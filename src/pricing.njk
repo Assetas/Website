@@ -3,37 +3,44 @@ layout: layouts/base.njk
 title: "Assetas Pricing: Plans for Every Size"
 description: "Compare Assetas plans — Standard, Professional, and Enterprise. Every tier includes the full data model and audit trail. Book a demo for pricing."
 permalink: /pricing.html
+pageClass: page--spacious
 compare: true
+cta:
+  heading: "Get a number that reflects your operation."
+  text: "Tell us how many users and what tier you need. We'll scope the tier and quote it — no drawn-out discovery cycle."
+  second:
+    button: "Talk to sales"
+    url: "/contact"
 ---
-<section class="hero">
+<section class="hero hero--navy">
   <div class="container">
-    <div class="section-head section-head--center">
-      <p class="eyebrow">Pricing</p>
-      <h1>Where scope meets scale.</h1>
-      <p class="lead">Plans that match how your organization grows — from a single facility to an enterprise portfolio, with straightforward terms.</p>
-    </div>
+    <h1 class="hero-statement">Where scope meets <em>scale.</em></h1>
+    <p class="lead">Plans that match how your organization grows — from a single facility to an enterprise portfolio, with straightforward terms.</p>
   </div>
 </section>
 
-<section class="section section--flush-top">
+{#- Home's pricing teaser repeats these figures and lines; keep them in step. -#}
+<section class="section section--surface">
   <div class="container">
-    <p class="measure">Every tier includes the full data model and audit trail. Tiers differ by modules, integrations, and administration — not by how trustworthy your records are or the number of records.</p>
-    <div class="plans">
-      <div class="plan">
-        <h2>Standard</h2>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every tier includes the full data model and audit trail. <span>Tiers differ by modules, integrations, and administration — not by how trustworthy your records are or the number of records.</span></h2>
+    </div>
+    <ul class="price-cards">
+      <li class="price-card">
+        <div class="price-card-top"><p class="price-card-figure">$0</p><p class="price-card-term">Forever</p></div>
+        <h3 class="price-card-name">Standard</h3>
         <p>For individuals getting off spreadsheets and paper processes. No commitments or end date.</p>
-        <p class="price"><span class="stat">$0</span> forever</p>
         <ul>
           <li>Standard modules</li>
           <li>Default mobile data collection</li>
           <li>Default workflows &amp; reporting</li>
         </ul>
         <a class="button button--outline" href="https://app.assetas.com/Identity/Account/Register">Start now</a>
-      </div>
-      <div class="plan">
-        <h2>Professional</h2>
+      </li>
+      <li class="price-card">
+        <div class="price-card-top"><p class="price-card-figure">$60</p><p class="price-card-term">Per user a month</p></div>
+        <h3 class="price-card-name">Professional</h3>
         <p>For small teams and operators with standard modules and workflows. Annual commitment.</p>
-        <p class="price"><span class="stat">$60</span>/user/mo.</p>
         <ul>
           <li>Professional modules</li>
           <li>Mobile data collection</li>
@@ -41,11 +48,11 @@ compare: true
           <li>Limited data integrations</li>
         </ul>
         <a class="button" href="/contact">Talk to sales</a>
-      </div>
-      <div class="plan">
-        <h2>Enterprise</h2>
+      </li>
+      <li class="price-card">
+        <div class="price-card-top"><p class="price-card-figure">$90</p><p class="price-card-term">Per user a month</p></div>
+        <h3 class="price-card-name">Enterprise</h3>
         <p>Portfolio-wide operations with full-platform capabilities. Annual commitment.</p>
-        <p class="price"><span class="stat">$90</span>/user/mo.</p>
         <ul>
           <li>All modules</li>
           <li>25 user minimum</li>
@@ -55,45 +62,35 @@ compare: true
           <li>Uptime guarantees</li>
         </ul>
         <a class="button" href="/contact">Talk to enterprise sales</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section dark-band">
-  <div class="container">
-    <p class="eyebrow">In every tier</p>
-    <h2>The record is never the upsell.</h2>
-    <p class="measure">Some vendors put complex pricing behind each tier. We don't. <strong>Every plan includes the full data model, complete traceability, and encrypted, role-controlled access.</strong> Higher tiers have additional capabilities and complexity to match your operating needs.</p>
-    <div class="ruled-grid">
-      <div><h3>The full data model</h3><p>Assets, telemetry, inspections, work orders, and requirements in one schema — no reduced version on smaller plans.</p></div>
-      <div><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with user, timestamp, and prior value. Immutable and exportable.</p></div>
-      <div><h3>Requirement mapping</h3><p>Records carry the rule they satisfy from day one, so compliance is a byproduct of running well.</p></div>
-      <div><h3>Offline field capture</h3><p>Crews work in dead zones on every plan. Capture time and coordinates are preserved on sync.</p></div>
-      <div><h3>Encryption &amp; access control</h3><p>Encryption in transit and at rest, plus role-based permissions — standard, not an add-on.</p></div>
-      <div><h3>Your data, exportable</h3><p>Full export of your records in open formats, any time. No hostage-taking at renewal.</p></div>
-    </div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <p class="eyebrow">Compare plans</p>
-      <h2>Compare Features</h2>
-      <p>Tiers differ by how much you need, the complexity of your operations, and the need to connect to other systems — not by the number of facilities, assets, or integrity of the record underneath.</p>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The record is never the upsell. <span>Some vendors put complex pricing behind each tier. We don't. Every plan includes the full data model, complete traceability, and encrypted, role-controlled access.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>The full data model</h3><p>Assets, telemetry, inspections, work orders, and requirements in one schema — no reduced version on smaller plans.</p></li>
+      <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with user, timestamp, and prior value. Immutable and exportable.</p></li>
+      <li><h3>Requirement mapping</h3><p>Records carry the rule they satisfy from day one, so compliance is a byproduct of running well.</p></li>
+      <li><h3>Offline field capture</h3><p>Crews work in dead zones on every plan. Capture time and coordinates are preserved on sync.</p></li>
+      <li><h3>Encryption &amp; access control</h3><p>Encryption in transit and at rest, plus role-based permissions — standard, not an add-on.</p></li>
+      <li><h3>Your data, exportable</h3><p>Full export of your records in open formats, any time. No hostage-taking at renewal.</p></li>
+    </ul>
+    <p class="chapter-links">Higher tiers have additional capabilities and complexity to match your operating needs.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Compare features. <span>Tiers differ by how much you need, the complexity of your operations, and the need to connect to other systems — not by the number of facilities, assets, or integrity of the record underneath.</span></h2>
     </div>
     {% include "partials/pricing-compare.html" %}
   </div>
 </section>
 
-<section class="cta-band cta-band--accent">
-  <div class="container">
-    <h2>Get a number that reflects your operation.</h2>
-    <p class="lead">Tell us how many users and what tier you need. We'll scope the tier and quote it — no drawn-out discovery cycle.</p>
-    <div class="button-row">
-      <a class="button" href="/contact">Book a demo</a>
-      <a class="button button--ghost" href="/contact">Talk to sales</a>
-    </div>
-  </div>
-</section>
+{% include "partials/cta-band.njk" %}

@@ -4,6 +4,7 @@ title: "Design system | Assetas"
 description: "Colors, type, buttons and patterns used across the Assetas website."
 permalink: /design-system.html
 sitemap: false
+rail: true
 ---
 {#- Internal reference page: not in the navigation or sitemap. Values come from static/css/tokens.css. -#}
 <section class="hero">
@@ -35,6 +36,9 @@ sitemap: false
       <li><span style="background:#d3e2f8"></span><strong>Border</strong><code>--color-border</code> #d3e2f8<br>Card outlines and dividers (decorative)</li>
       <li><span style="background:#7389b0"></span><strong>Field outline</strong><code>--color-border-input</code> #7389b0<br>Form fields · 3.5:1 on white</li>
       <li><span style="background:#b5c6e6"></span><strong>Text on navy</strong><code>--color-on-dark</code> #b5c6e6<br>Body text on navy bands · 9.6:1</li>
+      <li><span style="background:#a7adb7"></span><strong>Gray on navy</strong><code>--color-on-dark-gray</code> #a7adb7<br>The softer voice in a navy hero statement · about 7:1</li>
+      <li><span style="background:#f4f5f7"></span><strong>Light gray</strong><code>--color-section-alt</code> #f4f5f7<br>Light panels and cards (feature cards, statement panel, step block, price band)</li>
+      <li><span style="background:#cfe0fb"></span><strong>Deep ice</strong><code>--color-arc</code> #cfe0fb<br>The alpha mark on light panels (decorative)</li>
     </ul>
   </div>
 </section>
@@ -78,6 +82,87 @@ sitemap: false
         <p>Ice background, for grouped content.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Three page systems. <span>Home sets the look for the home-style pages, /ldar for the Programs, and /assets for the Platform.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Home style</h3><p>Home, /industry and the four industry pages, /pricing, and /contact. A navy hero (the engine on home, <code>.hero--navy</code> elsewhere), headline-run heads, light cards with a corner arrow, a pinned panel with stacking steps, a statement panel, centered client quotes, and price cards.</p></li>
+      <li><h3>Program style</h3><p>/programs, /ldar, and /spcc. The blue poster hero with product shots, headline-run heads, stat rows split by rules, top cards, a bento of real screens, a client story, and an FAQ.</p></li>
+      <li><h3>Platform style</h3><p>/platform and every Platform page. A white hero with a real screen, headline-run heads, feature runs, tall art tiles in a story rail, a navy statement band, and a client story.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Section heads are headline runs. <span>A bold statement, then its explanation in the softer voice at the same size. No eyebrows.</span></h2>
+    </div>
+    <div class="rail rail--plain" role="group" aria-label="Example cards">
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Light card</h3>
+          <p>Icon top left as a brand-blue mask. Name and a two-sentence line at the foot.</p>
+          <a class="rail-card-go" href="#"><span class="visually-hidden">Example link</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Corner arrow</h3>
+          <p>The round link sits in a notch cut from the card. Drag, swipe, or use the arrow keys.</p>
+          <a class="rail-card-go" href="#"><span class="visually-hidden">Example link</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Statement panel. <span>A light panel, a row of facts under hairlines, and the alpha mark in the corner.</span></h2>
+      <ul class="statement-facts">
+        <li><h3>Fact name</h3><p>One short line under each name.</p></li>
+        <li><h3>Second fact</h3><p>Three or four in a row on desktop.</p></li>
+        <li><h3>Third fact</h3><p>They stack on phones.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <ul class="price-cards">
+      <li class="price-card">
+        <div class="price-card-top"><p class="price-card-figure">$0</p><p class="price-card-term">Forever</p></div>
+        <h3 class="price-card-name">Price card</h3>
+        <p>Price bold top left, its term top right. Name and two sentences at the foot.</p>
+      </li>
+      <li class="price-card">
+        <div class="price-card-top"><p class="price-card-figure">$60</p><p class="price-card-term">Per user a month</p></div>
+        <h3 class="price-card-name">On light gray</h3>
+        <p>White cards on a light gray band. The names align across the row.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <figure class="quote-slide">
+      <blockquote>“A centered client quote, large and gray, with its <em>key phrase</em> in navy.”</blockquote>
+      <figcaption><b>Name or unit,</b> role and client</figcaption>
+      <a class="text-action" href="#">Story link</a>
+    </figure>
+    <ul class="stat-row" data-count="off">
+      <li><p class="stat">92%</p><p>Stat row: numbers split by thin rules, not boxed</p></li>
+      <li><p class="stat">80%</p><p>With the label under each figure</p></li>
+    </ul>
   </div>
 </section>
 

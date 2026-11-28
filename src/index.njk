@@ -250,7 +250,7 @@ cta:
 <section class="section" id="the-platform">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Capture in the field. Automated actions on the findings. Report out from the same record. <span>Seamlessly connect the field and office.</span></h2>
+      <h2 class="headline-run">Capture in the field, act on the findings, <span>report from the same record.</span></h2>
     </div>
     {#- The key features of Assetas as nine cards in the /assets story-rail style, in capture, act, report order: an
         abstract art tile drawn in CSS (a brand-color field, a pattern, and the feature's Platform menu icon glowing
@@ -319,7 +319,7 @@ cta:
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">AI Assistants</h3>
           <p>Models that flag anomalies and read permits. Each shows the data it used.</p>
-          <a class="rail-card-go" href="/ai"><span class="visually-hidden">See AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="rail-card-go" href="/ai"><span class="visually-hidden">See AI Assistants</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
@@ -364,9 +364,9 @@ cta:
     {#- After the Lexington statement panel: one large statement on a light panel, the systems it connects to in a
         row under hairlines, and a decorative arc in the corner. -#}
     <div class="statement-panel">
-      <h2 class="statement-panel-title">Connects to what's already running. <span>Data interoperability with enterprise architecture.</span></h2>
+      <h2 class="headline-run statement-panel-title">Connects to what's already running. <span>Data interoperability with enterprise architecture.</span></h2>
       <ul class="statement-facts">
-        <li><h3>SCADA &amp; historians</h3><p>Instrumentation and meter tags with telemetry stream onto each asset.</p></li>
+        <li><h3>SCADA &amp; historian</h3><p>Instrumentation and meter tags with telemetry stream onto each asset.</p></li>
         <li><h3>Production accounting</h3><p>Daily and monthly volumes to drive downstream allocations and workflows.</p></li>
         <li><h3>Enterprise apps</h3><p>Sync with ERP, GIS, Active Directory, and SharePoint.</p></li>
       </ul>
@@ -380,7 +380,10 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Clients on the record. <span>Defense, oil and gas, and water operators, in their own words.</span></h2>
     </div>
-    <div class="rail rail--stories" role="group" aria-label="Client stories">
+    {#- After Stripe's customer quote: one centered quote per slide (large gray type, the name in bold, then the
+        story link), arrows above, and the client names below as tabs that mark and jump to the current slide
+        (rail.js). Drag with a mouse or swipe to slide. -#}
+    <div class="rail rail--quotes" role="group" aria-label="Client stories">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
@@ -390,52 +393,27 @@ cta:
         </button>
       </div>
       <div class="rail-track" tabindex="0">
-        <article class="story">
-          <figure class="story-quote">
-            <div class="story-glass">
-              <blockquote>“The Assetas program is undeniably superior to our current program in every way. The ability to work <em>online/offline</em> is a must.”</blockquote>
-              <figcaption>MXS Section Supervisor, 437th MXS, US Air Force</figcaption>
-            </div>
-          </figure>
-          <div>
-            <ul class="stat-row stat-row--stack" data-count="off">
-              <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p></li>
-              <li><p class="stat">80%</p><p>reduction in lost tool search time</p></li>
-            </ul>
-            <a class="text-action" href="/defense#air-force-testimonial">Read the Air Force story</a>
-          </div>
-        </article>
-        <article class="story">
-          <figure class="story-quote">
-            <div class="story-glass">
-              <blockquote>“Switching to Assetas has been a game-changer for us. The platform is tailored perfectly to <em>our unique needs</em>.”</blockquote>
-              <figcaption>Laramie Energy, Colorado</figcaption>
-            </div>
-          </figure>
-          <div>
-            <ul class="stat-row stat-row--stack" data-count="off">
-              <li><p class="stat">32%</p><p>less time completing &amp; submitting inspections</p></li>
-            </ul>
-            <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
-          </div>
-        </article>
-        <article class="story">
-          <figure class="story-quote">
-            <div class="story-glass">
-              <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
-              <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
-            </div>
-          </figure>
-          <div>
-            <ul class="stat-row stat-row--stack" data-count="off">
-              <li><p class="stat">2,700</p><p>projects</p></li>
-              <li><p class="stat">57</p><p>countries</p></li>
-              <li><p class="stat">34,632</p><p>maintainable assets</p></li>
-            </ul>
-            <a class="text-action" href="/assets">See the asset registry</a>
-          </div>
-        </article>
+        <figure class="quote-slide" id="story-air-force">
+          <blockquote>“The Assetas program is undeniably superior to our current program in every way. The ability to work <em>online/offline</em> is a must.”</blockquote>
+          <figcaption><b>437th MXS,</b> US Air Force</figcaption>
+          <a class="text-action" href="/defense#air-force-testimonial">Read the Air Force story</a>
+        </figure>
+        <figure class="quote-slide" id="story-laramie">
+          <blockquote>“Switching to Assetas has been a game-changer for us. The platform is tailored perfectly to <em>our unique needs</em>.”</blockquote>
+          <figcaption><b>Laramie Energy,</b> Colorado</figcaption>
+          <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
+        </figure>
+        <figure class="quote-slide" id="story-water-mission">
+          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
+          <figcaption><b>George Greene IV, PE,</b> CEO, Water Mission</figcaption>
+          <a class="text-action" href="/assets">See the asset registry</a>
+        </figure>
       </div>
+      <ol class="quote-tabs" aria-label="Clients">
+        <li><a href="#story-air-force" data-rail-to="0">US Air Force</a></li>
+        <li><a href="#story-laramie" data-rail-to="1">Laramie Energy</a></li>
+        <li><a href="#story-water-mission" data-rail-to="2">Water Mission</a></li>
+      </ol>
     </div>
   </div>
 </section>
