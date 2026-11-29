@@ -47,6 +47,16 @@
     }
   }
   </script>
+  {#- The site name Google shows above each result. -#}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Assetas",
+    "alternateName": "Assetas Inc.",
+    "url": "{{ '/' | absoluteUrl }}"
+  }
+  </script>
   {%- endif %}
 
   <link rel="icon" href="/static/img/brand/favicon.ico" sizes="48x48 32x32">
