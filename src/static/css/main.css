@@ -218,6 +218,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .card { padding: var(--space-3); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease), border-color 0.25s var(--ease); }
 .card:hover { border-color: var(--color-brand); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 .split { display: grid; gap: var(--space-4); align-items: center; }
+.split + .split { margin-top: var(--space-5); }
 @media (min-width: 48rem) { .split { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 64rem) { .split--wide-left { grid-template-columns: minmax(0, 1fr) 28rem; } }
 
@@ -316,7 +317,7 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 .fan-outputs li:hover .fan-out { border-color: var(--color-brand); }
 @media (min-width: 48rem) {
   .fan { grid-template-columns: minmax(0, 16rem) minmax(4rem, 1fr) minmax(0, 24rem); gap: 0; align-items: center; }
-  .fan-lines { display: block; width: 100%; height: 100%; align-self: stretch; }
+  .fan-lines { display: block; width: 100%; height: auto; align-self: stretch; contain: size; }  /* no size of its own: it stretches to the row the outputs set, instead of growing to its 1:6 viewBox */
 }
 .fan:has(li:nth-child(1):hover) path:nth-child(1), .fan:has(li:nth-child(2):hover) path:nth-child(2),
 .fan:has(li:nth-child(3):hover) path:nth-child(3), .fan:has(li:nth-child(4):hover) path:nth-child(4),
@@ -469,6 +470,8 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 }
 .capability-kicker { color: var(--color-accent-text); font-weight: 600; margin-bottom: var(--space-1); }
 .capability h3 { color: var(--color-body); font-weight: 500; }
+.capability h3.headline-run, .capability h2.headline-run { color: var(--color-text); font-weight: 700; }  /* a headline run keeps its own two voices in a capability row */
+.capability .headline-run span { color: var(--color-muted); font-weight: 600; }
 .capability-media img { margin-inline: auto; }
 .cover-image { width: 100%; object-fit: cover; }
 .portrait-image { max-width: 18rem; margin-top: var(--space-3); }
@@ -1083,6 +1086,10 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 }
 .rail-track::-webkit-scrollbar { display: none; }
 .rail-track > * { scroll-snap-align: start; height: 100%; }
+/* rail.js lets a mouse drag the row: a grab cursor, and no snapping or text selection while it moves */
+.rail-track.is-draggable { cursor: grab; }
+.rail-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.rail-track.is-dragging a { pointer-events: none; }
 .rail-controls { display: flex; justify-content: flex-end; gap: var(--space-1); margin-bottom: var(--space-2); }
 .rail-btn {
   width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--radius-pill);
@@ -1120,6 +1127,7 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 }
 .rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--color-brand); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
 .rail-card-name { margin: auto 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
+.rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
 .rail-card--plain p { margin: 0; max-width: 17rem; min-height: calc(3 * 1.5em); line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow; three lines' room in every card, so the names align */
 .rail-card-go { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--color-dark); color: var(--color-on-fill); transition: background 0.2s var(--ease), transform 0.2s var(--ease); }
 .rail-card-go svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -1286,6 +1294,12 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 .hero--light h1, .hero--light .headline-run { color: var(--color-text); }
 .hero--light .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; }  /* the section-head run size: statement in navy, the rest in muted */
 .hero--light .headline-run span { color: var(--color-muted); }
+/* Anything else in a light hero reads as it would on a white section (the .hero rules are written for blue) */
+.hero--light p, .hero--light .lead { color: var(--color-body); }
+.hero--light a:not(.button) { color: var(--color-link); }
+.hero--light .tags li { color: var(--color-text); border-color: var(--color-border); background: var(--color-bg); }
+.hero--light .button--outline { color: var(--color-text); border-color: var(--color-border-input); }
+.hero--light .button--outline:hover { background: var(--color-surface); }
 .hero-screen img {
   display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius) 0 0 0;
   -webkit-mask-image: linear-gradient(90deg, #000 82%, rgb(0 0 0 / 0.75) 90%, rgb(0 0 0 / 0.3) 96%, transparent), linear-gradient(180deg, #000 82%, rgb(0 0 0 / 0.75) 90%, rgb(0 0 0 / 0.3) 96%, transparent);
@@ -1328,7 +1342,7 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 /* The headline as one statement in two voices (after a studio's intro line): upright medium in white, with
    phrases in Inter's true italic, regular weight, in the softer blue-gray */
 .hero-statement { max-width: 64rem; margin: 0; font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; color: var(--color-on-fill); }
-.hero-statement em { font-style: italic; font-weight: 400; color: var(--color-on-dark-muted); padding-right: 0.04em; }
+.hero-statement em { font-style: italic; font-weight: 400; color: var(--color-on-dark-gray); padding-right: 0.04em; }
 @media (max-width: 47.99rem) { .engine-links text { display: none; } }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -1372,6 +1386,27 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 @keyframes engine-fill { from { scale: 0 1; } }
 @keyframes engine-flag { from { fill: var(--color-hud-link); } }
 @keyframes engine-pop { from { opacity: 0; scale: 0.3; } }
+
+/* Navy hero (the home-style pages other than home: /industry, the four industry pages, /pricing, /contact): home's
+   engine-hero field without the engine. Deep navy falling to near-black, a brand-blue spotlight behind the visual
+   on the right, a cyan haze above it and a deep glow under the headline, and the drafting grid faded to a pool
+   around the visual. The H1 is a two-voice .hero-statement (upright white, then <em> phrases in the gray italic);
+   the lead and buttons follow; an optional .hero-visual sits beside it in the usual .split. */
+.hero--navy {
+  background:
+    radial-gradient(38rem 28rem at 74% 46%, color-mix(in srgb, var(--color-brand) 50%, transparent), transparent 70%),
+    radial-gradient(28rem 20rem at 88% 12%, color-mix(in srgb, var(--color-hud-link) 14%, transparent), transparent 70%),
+    radial-gradient(44rem 28rem at 14% 92%, color-mix(in srgb, var(--color-brand-deep) 40%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
+}
+.hero--navy::before {
+  -webkit-mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
+}
+.hero--navy .hero-statement { font-size: var(--text-run); }  /* beside a visual: the section-head size, not home's full width */
+.hero--navy .container:not(.split) .hero-statement { font-size: var(--text-run-hero); }
+.hero--navy .lead { max-width: 36rem; color: var(--color-on-dark); }
+.hero--navy .hero-statement + .lead { margin-top: var(--space-3); }
 
 /* Spacious rhythm (front matter pageClass: page--spacious; on trial on /ldar and /assets before it goes site-wide):
    fluid section padding that grows to 128px on wide screens, 160px for the hero, dark band and closing
@@ -1514,11 +1549,12 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
    under a short amber tick. --stack puts them in one column. */
 .feature-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4) calc(var(--space-3) * 2); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .feature-runs--stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
-.feature-runs li { min-width: 0; line-height: 1.5; }
-.feature-runs li::before { content: ""; display: block; width: var(--space-3); height: 3px; margin-bottom: var(--space-2); border-radius: var(--radius-pill); background: var(--color-amber); }
-.feature-runs :is(h3, h4), .feature-runs p { display: inline; margin: 0; font-size: var(--text-body); line-height: inherit; }
-.feature-runs :is(h3, h4) { font-family: var(--font-body); font-weight: 600; color: var(--color-text); }
-.feature-runs :is(h3, h4)::after { content: ". "; white-space: pre; }  /* the markup has no space between </h3> and <p> */
+@media (min-width: 64rem) { .feature-runs--thirds, .statement-facts--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six items as two even rows of three */
+.feature-runs > li { min-width: 0; line-height: 1.5; }
+.feature-runs > li::before { content: ""; display: block; width: var(--space-3); height: 3px; margin-bottom: var(--space-2); border-radius: var(--radius-pill); background: var(--color-amber); }
+.feature-runs > li > :is(h3, h4), .feature-runs > li > p { display: inline; margin: 0; font-size: var(--text-body); line-height: inherit; }
+.feature-runs > li > :is(h3, h4) { font-family: var(--font-body); font-weight: 600; color: var(--color-text); }
+.feature-runs > li > :is(h3, h4)::after { content: ". "; white-space: pre; }  /* the markup has no space between </h3> and <p> */
 .feature-runs p { color: var(--color-muted); }
 .section--dark .feature-runs h3 { color: var(--color-on-fill); }
 .section--dark .feature-runs p { color: var(--color-on-dark); }
@@ -1530,6 +1566,7 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 .top-card { min-width: 0; display: flex; flex-direction: column; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .top-card h3 { font-size: var(--text-h4); margin-bottom: var(--space-1); }
 .top-card p { margin: 0; color: var(--color-muted); max-width: 34rem; }
+.top-card > .text-action { margin-top: auto; padding-top: var(--space-2); }  /* links sit at the foot, so a row of cards lines them up */
 .top-card-panel { flex: 1; display: grid; align-content: center; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); padding: var(--space-4) var(--space-3) var(--space-3); border-bottom: 1px solid var(--color-border); background: var(--card-glow); }
 .top-card--fill { justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-3); background: var(--color-surface); }
 .top-card--fill p { color: var(--color-body); }
@@ -1537,9 +1574,9 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 .top-card .top-card-cite { font-size: var(--text-h3); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
 @media (min-width: 64rem) {
   .top-cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-  .top-card { grid-column: span 3; }
-  .top-card--wide { grid-column: span 4; }
-  .top-card--fill { grid-column: span 2; }
+  .top-cards > .top-card { grid-column: span 3; }  /* the spans belong to the six-column .top-cards grid only */
+  .top-cards > .top-card--wide { grid-column: span 4; }
+  .top-cards > .top-card--fill { grid-column: span 2; }
 }
 
 /* Leak clock: how long subpart W counts a found leak as open, one bar per survey cadence over a calendar
@@ -1571,6 +1608,20 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 .stat-row--stack { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
 .stat-row--stack li { padding: var(--space-3) 0; border-left: 0; border-top: 1px solid var(--color-border); }
 .stat-row--stack li:first-child { padding-top: 0; border-top: 0; }
+/* Statement panel (home integrations, after the Lexington statement panel): a light rounded panel with one large
+   statement, the connected systems in a row, each under a hairline with its name and one line, and the Assetas
+   alpha mark in pale blue in the bottom-right corner, cropped by the panel. */
+.statement-panel { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); background: var(--color-section-alt); }
+.statement-panel::after { content: ""; position: absolute; z-index: -1; right: -5rem; bottom: -9rem; width: 32rem; aspect-ratio: 1; background: var(--color-arc); -webkit-mask: url("../img/brand/alpha-light.svg") center / contain no-repeat; mask: url("../img/brand/alpha-light.svg") center / contain no-repeat; pointer-events: none; }  /* the Assetas alpha mark in one pale blue, cropped by the corner */
+.statement-panel-title { margin: 0 0 var(--space-5); color: var(--color-dark); }  /* the type is the shared .headline-run */
+.statement-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+.statement-facts li { padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }
+.statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
+.statement-facts p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.statement-panel-link { margin: var(--space-4) 0 0; }
+@media (min-width: 48rem) { .statement-panel { padding: calc(var(--space-5) * 1.5) var(--space-5); } }
+@media (max-width: 47.99rem) { .statement-panel::after { right: -4rem; bottom: -5rem; width: 18rem; } }  /* smaller on phones, clear of most of the text */
+
 /* Price cards (home pricing teaser): tall white cards on a light gray section, the price large in the top left
    with its term small in the top right, and the plan name and its line at the foot */
 .price-cards { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
@@ -1581,6 +1632,13 @@ h1 > .eyebrow { display: block; line-height: 1.4; }
 .price-card .price-card-term { margin: 0; font-size: var(--text-small); color: var(--color-muted); text-align: right; }
 .price-card-name { margin: 0 0 var(--space-1); font-size: var(--text-h4); }
 .price-card p:last-child { margin: 0; line-height: 1.5; color: var(--color-muted); }
+/* Full tier cards (/pricing): a short list of what the tier adds, then its button at the foot. The top keeps a
+   fixed gap instead of pushing the name down, so the names line up and the buttons line up at the bottom. */
+.price-card:has(> ul) .price-card-top { margin-bottom: 0; }
+.price-card > p:not(.price-card-figure):not(.price-card-term) { margin: 0; line-height: 1.5; color: var(--color-muted); }
+.price-card > ul { list-style: none; margin: var(--space-3) 0 var(--space-4); padding: var(--space-3) 0 0; display: grid; gap: var(--space-1); border-top: 1px solid var(--color-border); font-size: var(--text-small); color: var(--color-body); }
+.price-card > ul li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.6em; border-radius: 50%; background: var(--color-brand); vertical-align: 0.15em; }
+.price-card > .button { align-self: flex-start; margin-top: auto; }
 @media (min-width: 48rem) { .price-card p:last-child { min-height: calc(3 * 1.5em); } }  /* side by side, every line gets three lines' room so the plan names align */
 
 /* Story panel (/ldar): a client quote on a navy card beside the numbers it stands behind */
@@ -1706,27 +1764,45 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-lead h2 { margin: 0; font-size: var(--text-run); line-height: 1.1; color: var(--color-on-fill); }
 .approach-lead p:not(.eyebrow) { margin: 0; max-width: 32rem; font-size: var(--text-lead); color: var(--color-on-dark); }
 .approach-steps { list-style: none; margin: 0; padding: var(--space-3); display: grid; gap: var(--space-3); }
-.approach-step { padding: var(--space-4); border-radius: var(--radius); background: var(--color-bg); }
-.approach-step-head { display: flex; align-items: baseline; gap: var(--space-3); }
-.approach-num { font-size: var(--text-h2); font-style: italic; font-weight: 300; line-height: 1; color: var(--color-dark); }
-.approach-step h3 { margin: 0; font-size: var(--text-h4); color: var(--color-dark); }
-.approach-step p { margin: var(--space-2) 0 0; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); color: var(--color-muted); }
-.approach-shot { display: block; width: 100%; max-width: 30rem; height: auto; margin: var(--space-3) auto 0; }
+.approach-step { --num-col: 2.25rem; --num-gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }  /* the number keeps its own column; the run and the screen share one left edge after it */
+.approach-step-head { display: flex; align-items: flex-start; gap: var(--num-gap); }
+.approach-num { flex: none; width: var(--num-col); font-size: var(--text-h2); font-style: italic; font-weight: 300; line-height: 1; color: var(--color-border-input); }  /* muted: 3.5:1, for large text */
+.approach-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; color: var(--color-dark); }  /* a headline run: the title, then its line in the softer voice */
+.approach-step h3 span { font-weight: 500; color: var(--color-muted); }
+.approach-shot { display: block; width: calc(100% - var(--num-col) - var(--num-gap)); max-width: 30rem; height: auto; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
   .approach-lead { position: sticky; top: calc(var(--sticky-top) + var(--space-3)); align-self: start; min-height: calc(100vh - var(--sticky-top) - 2 * var(--space-3)); margin: var(--space-3) 0 var(--space-3) var(--space-3); border-radius: var(--radius); padding: var(--space-5); }
   .approach-steps { padding: var(--space-4); gap: var(--space-4); }
-  .approach-step { position: sticky; top: calc(var(--sticky-top) + var(--space-3) + var(--i) * var(--step-strip)); min-height: 30rem; }
-  .approach-step:last-child { margin-bottom: calc(var(--space-4) * 2); }
+  /* One height for every card, so a card stacked over a taller one never lets the taller one show beneath it;
+     each screen scales to the room left under its line */
+  .approach-step { position: sticky; top: calc(var(--sticky-top) + var(--space-3) + var(--i) * var(--step-strip)); display: flex; flex-direction: column; height: 36rem; }
+  .approach-shot { flex: 1 1 auto; min-height: 0; object-fit: contain; object-position: left top; }
+  /* The last card is taller by the room the others leave below it, so when the stack unpins at the end of the
+     section its bottom still covers the cards behind it */
+  .approach-step:last-child { height: calc(36rem + var(--space-4) * 2); }
 }
 
 
 /* A row of module links under a home section (the security band) */
 .chapter-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; }
 
-/* Story carousel (home): one .story per slide in a .rail, arrows above. */
-.rail--stories .rail-track { grid-auto-columns: 100%; padding-bottom: var(--space-4); }
-.rail--stories .story-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }  /* inside the scrolling track, Chromium's blur painted over the quote text at phone widths */
+/* Quote rail (home "Clients on the record", after Stripe's customer quote): one centered quote per slide, large
+   and gray with its key phrase in navy, the name in bold, and the story link; under the slides, the client names as
+   tabs on a hairline: rail.js marks the current one (dark, with a line above it) and slides to a name on click.
+   Without JS the names are plain links to each slide. */
+.rail--quotes .rail-track { grid-auto-columns: 100%; }
+.quote-slide { margin: 0; display: grid; justify-items: center; align-content: start; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-4); text-align: center; }
+.quote-slide blockquote { margin: 0; max-width: 46rem; font-size: var(--text-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-muted); }
+.quote-slide blockquote em { font-style: normal; color: var(--color-dark); }
+.quote-slide figcaption { color: var(--color-muted); }
+.quote-slide figcaption b { font-weight: 600; color: var(--color-dark); }
+.quote-tabs { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-border); }
+.quote-tabs a { position: relative; display: block; padding: var(--space-3) var(--space-1); font-size: var(--text-lead); font-weight: 700; letter-spacing: -0.01em; text-align: center; text-decoration: none; color: var(--color-border-input); transition: color 0.2s var(--ease); }
+.quote-tabs a::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--color-dark); transform: scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+.quote-tabs a:hover, .quote-tabs a.is-current { color: var(--color-dark); }
+.quote-tabs a.is-current::before { transform: scaleX(1); }
+@media (max-width: 47.99rem) { .quote-tabs a { font-size: var(--text-small); } }
 .story .text-action { margin-top: var(--space-2); }
 
 /* Asset child pages (/assets/telemetry, /assets/compliance, /assets/operations): a breadcrumb eyebrow, a record

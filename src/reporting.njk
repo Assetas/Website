@@ -3,12 +3,16 @@ layout: layouts/base.njk
 title: "Reporting Software for Field Data Decisions | Assetas"
 description: "Explore Assetas Reporting to turn asset, inspection, and telemetry data into clear, audit-ready decisions. Book a demo."
 permalink: /reporting.html
+pageClass: page--spacious
+cta:
+  heading: "See how reporting works with your data."
+  second: { button: "Talk to our engineer", url: "/contact" }
 ---
-<section class="hero">
+<section class="hero hero--light">
   <div class="container">
-    <p class="eyebrow">Reporting</p>
-    <h1>Reporting That Turns Field Data into Decisions</h1>
-    <p>The Assetas reporting module turns the data your teams collect on assets, work orders, inspections, compliance and telemetry into answers you can act on. Each report can be shown the way that reads best: a sortable table, a chart, a pivot table, a Gantt schedule, a calendar, a map, a key-value panel or a single headline number. Viewers narrow the results themselves with filters for date ranges, assets, contacts and selection lists. You can pin reports to dashboards, share chosen reports publicly with an IP allow list, pull them through the REST API, or schedule them to arrive by email as CSV or Excel attachments. Every run is logged, so you can see who is using what and catch failures early. Operations managers, engineers and compliance staff all work from the same live data, with no exports to stitch together and no spreadsheets to rebuild every month.</p>
+    <div class="hero-copy">
+      <h1 class="headline-run">Reporting that turns field data into decisions. <span>The Assetas reporting module turns the data your teams collect on assets, work orders, inspections, compliance, and telemetry into answers you can act on.</span></h1>
+    </div>
   </div>
 </section>
 
@@ -22,13 +26,26 @@ permalink: /reporting.html
   </div>
 </section>
 
-{#- Both buttons point to /contact until there's a dedicated target (see Open items in CLAUDE.md). -#}
-<section class="section closing">
+<section class="statement">
   <div class="container">
-    <h2>See how reporting works with your data.</h2>
-    <div class="button-row">
-      <a class="button" href="/contact">Book a demo</a>
-      <a class="button button--outline" href="/contact">Talk to our engineer</a>
-    </div>
+    <p>Operations managers, engineers, and compliance staff work from the same live data.</p>
+    <p>No exports to stitch together. No spreadsheets to rebuild every month.</p>
   </div>
 </section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One report, read the way it reads best. <span>Viewers narrow the results themselves, and every report goes where the work needs it.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Eight ways to show it</h3><p>A sortable table, a chart, a pivot table, a Gantt schedule, a calendar, a map, a key-value panel, or a single headline number.</p></li>
+      <li><h3>Filtered by the viewer</h3><p>Filters for date ranges, assets, contacts, and selection lists.</p></li>
+      <li><h3>Shared where it's used</h3><p>Pin reports to dashboards, share chosen reports publicly with an IP allow list, pull them through the REST API, or schedule them to arrive by email as CSV or Excel attachments.</p></li>
+      <li><h3>Every run logged</h3><p>See who is using what and catch failures early.</p></li>
+    </ul>
+  </div>
+</section>
+
+{#- Both closing buttons point to /contact until there's a dedicated target (see Open items in CLAUDE.md). -#}
+{% include "partials/cta-band.njk" %}

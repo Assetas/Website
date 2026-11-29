@@ -3,20 +3,28 @@ layout: layouts/base.njk
 title: "Contact | Assetas"
 description: "Assetas unifies asset management, digital inspections, and compliance workflows in one platform for oil & gas, utilities, defense, and infrastructure."
 permalink: /contact.html
+pageClass: page--spacious
+cta:
+  heading: "Where operational data meets the compliance record."
+  text: "One data model for assets, inspections, workflows, and requirements. No re-keying between field and office."
+  button: "See the platform"
+  url: "/platform"
+  second:
+    button: "See pricing"
+    url: "/pricing"
 ---
-<section class="hero">
+<section class="hero hero--navy">
   <div class="container">
-    <div class="section-head section-head--center">
-      <h1><span class="eyebrow">Book an Assetas demo</span> See where your operations meet your obligations.</h1>
-      <p class="lead">Thirty minutes. Your industry, your regulatory context, your questions.</p>
-      <p>Bring your complex workflow — we'll show you how it lands in the data model. Or ask sales anything about pricing, deployment, and rollout.</p>
-    </div>
+    <h1 class="hero-statement"><span class="eyebrow">Book an Assetas demo</span> See where your operations meet <em>your obligations.</em></h1>
+    <p class="lead">Thirty minutes. Your industry, your regulatory context, your questions. Bring your complex workflow — we'll show you how it lands in the data model. Or ask sales anything about pricing, deployment, and rollout.</p>
   </div>
 </section>
 
-<section class="section section--flush-top" id="contact">
+<section class="section" id="contact">
   <div class="container contact-stack">
-    <h2 class="contact-title">How can we help?</h2>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">How can we help?</h2>
+    </div>
 
     <form class="contact-form panel"{% if site.formAction %} action="{{ site.formAction }}" method="post"{% endif %}>
       {#- Web3Forms settings (https://docs.web3forms.com): access key, email subject and sender name,
@@ -92,3 +100,5 @@ permalink: /contact.html
     </div>
   </div>
 </section>
+
+{% include "partials/cta-band.njk" %}

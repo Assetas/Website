@@ -15,6 +15,7 @@
   --color-muted: #4e5f80;         /* secondary text: 6.4:1 on white, 5.8:1 on ice */
   --color-bg: #ffffff;            /* page */
   --color-surface: #edf4ff;       /* Ice: panels, icon circles, small surfaces */
+  --color-arc: #cfe0fb;           /* a deeper ice: the alpha mark on light panels (home integrations) */
   --color-section-alt: #f4f5f7;   /* Light gray: alternate page sections. Graphite text 15.5:1, muted 6.1:1, small blue text 5.8:1 */
   --color-panel-gray: #eef0f3;   /* Flat gray panel (home film): navy text 15:1, muted 5.8:1, small blue text 5.5:1 */
   --color-panel-line: #dcdfe5;   /* hairline around a flat gray panel and what sits on it (decorative) */
@@ -46,6 +47,7 @@
   --color-band: #021b4e;          /* dark bands and panels (stats, dark CTA, dark-band, tooltips) */
   --color-on-dark: #b5c6e6;       /* body text on navy: 9.6:1 */
   --color-on-dark-muted: #8fa3c8; /* secondary text on navy: 6.5:1 */
+  --color-on-dark-gray: #a7adb7;  /* neutral gray text on navy (home hero italics): about 7:1 */
   --color-accent-on-dark: #ffc21a;/* small accent text on navy: amber 10.2:1 */
   --color-on-fill: #ffffff;       /* text on blue (4.5:1) and navy (16.5:1) */
   --color-on-fill-line: rgb(255 255 255 / 0.22); /* rules and outlines on blue and navy */
@@ -160,7 +162,7 @@
   --radius-xl: 2rem;              /* 32px: testimonial card */
   --radius-pill: 999px;           /* buttons, tags */
   --sticky-top: 5rem;            /* height of the sticky site header (80px): where pinned parts stop */
-  --step-strip: 6.25rem;         /* how much of a stacked step card stays showing (its number and title) */
+  --step-strip: 7rem;            /* how much of a stacked step card stays showing: its number and two lines of its headline run */
   --grid-major: 120px;            /* drafting grid spacing */
   --grid-minor: 24px;
 

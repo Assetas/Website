@@ -1,14 +1,21 @@
 ---
 layout: layouts/base.njk
 title: "Telemetry & Anomaly Detection | Assetas"
-description: "Explore Telemetry and Anomaly Detection for smarter monitoring. See how Telemetry and Anomaly Detection helps your team act faster with us!"
+description: "Explore Telemetry and Anomaly Detection for smarter monitoring. See how Telemetry and Anomaly Detection helps your team act faster with us."
 permalink: /telemetry.html
+pageClass: page--spacious
+# Both buttons point to /contact until there's a dedicated target (see Open items in CLAUDE.md).
+cta:
+  heading: "See how anomaly detection works with your data."
+  second:
+    button: "Talk to our engineer"
+    url: "/contact"
 ---
-<section class="hero">
+<section class="hero hero--light">
   <div class="container">
-    <p class="eyebrow">Telemetry</p>
-    <h1>Telemetry and Anomaly Detection: Catch Equipment Problems Early</h1>
-    <p>Assetas keeps each asset’s sensor readings in the same place as its work orders, inspections and maintenance history. Readings such as pressures, temperatures, flow rates and run hours can come in through scheduled pulls from your field data systems or through data imports. Each reading is stored against its asset and sensor tag with its unit of measure and timestamp. You can mark readings as estimated or invalid, or correct them with an override, without losing the original value. Anomaly detection runs on a schedule for the assets and readings you pick. It compares each new reading with its recent neighbors and calculates an expected value and an upper and lower limit. Any reading outside those limits is flagged, so a failing pump or drifting sensor gets noticed before it causes a breakdown. You can adjust how sensitive each check is. The readings, flags and expected ranges are all available in reports, on dashboards and through the REST API, so your team can go from an alert to a work order in one system.</p>
+    <div class="hero-copy">
+      <h1 class="headline-run">Telemetry and anomaly detection: catch equipment problems early. <span>Assetas keeps each asset’s sensor readings in the same place as its work orders, inspections and maintenance history.</span></h1>
+    </div>
   </div>
 </section>
 
@@ -22,13 +29,30 @@ permalink: /telemetry.html
   </div>
 </section>
 
-{#- Both buttons point to /contact until there's a dedicated target (see Open items in CLAUDE.md). -#}
-<section class="section closing">
+<section class="section">
   <div class="container">
-    <h2>See how anomaly detection works with your data.</h2>
-    <div class="button-row">
-      <a class="button" href="/contact">Book a demo</a>
-      <a class="button button--outline" href="/contact">Talk to our engineer</a>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every reading, stored against its asset. <span>Readings such as pressures, temperatures, flow rates and run hours, kept beside the asset’s work orders, inspections and maintenance history.</span></h2>
     </div>
+    <ul class="feature-runs">
+      <li><h3>Pulled or imported</h3><p>Readings come in through scheduled pulls from your field data systems or through data imports.</p></li>
+      <li><h3>Stored with its context</h3><p>Each reading is stored against its asset and sensor tag with its unit of measure and timestamp.</p></li>
+      <li><h3>Corrected without losing the original</h3><p>You can mark readings as estimated or invalid, or correct them with an override, without losing the original value.</p></li>
+    </ul>
   </div>
 </section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Anomaly detection, on a schedule. <span>It runs for the assets and readings you pick, so a failing pump or drifting sensor gets noticed before it causes a breakdown.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>An expected range for every reading</h3><p>Each new reading is compared with its recent neighbors to calculate an expected value and an upper and lower limit.</p></li>
+      <li><h3>Outliers flagged</h3><p>Any reading outside those limits is flagged. You can adjust how sensitive each check is.</p></li>
+      <li><h3>From alert to work order</h3><p>The readings, flags and expected ranges are all available in reports, on dashboards and through the REST API, so your team can go from an alert to a work order in one system.</p></li>
+    </ul>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

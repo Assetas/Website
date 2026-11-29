@@ -1,5 +1,8 @@
-/* Card rails: a single scrolling row with arrows below. The markup works without
-   this script (the row still scrolls); the arrows are the enhancement. */
+/* Card rails: a single scrolling row with arrows above. The markup works without
+   this script (the row still scrolls, and swipes on touch); the script adds the arrow
+   buttons, tabs that name each slide ([data-rail-to]), the left and right arrow keys while the row has focus, and dragging the row
+   with a mouse (a grab cursor; it snaps to a card on release, and a drag doesn't count
+   as a click on the card's link). */
 (function () {
   var rails = document.querySelectorAll(".rail");
   Array.prototype.forEach.call(rails, function (rail) {
@@ -20,8 +23,16 @@
       var max = track.scrollWidth - track.clientWidth;
       var overflows = max > 2;
       if (controls) controls.hidden = !overflows;
+      track.classList.toggle("is-draggable", overflows);
       prev.disabled = track.scrollLeft <= 1;
       next.disabled = track.scrollLeft >= max - 1;
+      // Tabs that name each slide ([data-rail-to], home client quotes): mark the one in view
+      var current = Math.round(track.scrollLeft / step());
+      tabs.forEach(function (tab) {
+        var on = +tab.getAttribute("data-rail-to") === current;
+        tab.classList.toggle("is-current", on);
+        if (on) tab.setAttribute("aria-current", "true"); else tab.removeAttribute("aria-current");
+      });
     }
 
     function go(dir) {
@@ -29,8 +40,65 @@
       track.scrollBy({ left: dir * step(), behavior: still ? "auto" : "smooth" });
     }
 
+    var tabs = [].slice.call(rail.querySelectorAll("[data-rail-to]"));
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function (e) {
+        e.preventDefault();
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        track.scrollTo({ left: +tab.getAttribute("data-rail-to") * step(), behavior: still ? "auto" : "smooth" });
+      });
+    });
+
     prev.addEventListener("click", function () { go(-1); });
     next.addEventListener("click", function () { go(1); });
+
+    // Arrow keys move one card at a time while the row (or a link in it) has focus
+    track.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault();
+      go(e.key === "ArrowRight" ? 1 : -1);
+    });
+
+    // Mouse drag: the row follows the pointer; snapping is off while dragging and back on
+    // release, so it settles on the nearest card. Touch and pens keep native swiping.
+    var startX = 0, startLeft = 0, dragging = false, moved = false;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !track.classList.contains("is-draggable")) return;
+      dragging = true; moved = false;
+      startX = e.clientX; startLeft = track.scrollLeft;
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) {
+        moved = true;
+        track.classList.add("is-dragging");
+      }
+      if (moved) { e.preventDefault(); track.scrollLeft = startLeft - dx; }
+    });
+    window.addEventListener("pointerup", function (e) {
+      if (!dragging) return;
+      dragging = false;
+      if (!moved) return;
+      // Settle on a card: the nearest one, but a release past 15% of a card always moves on in the drag's
+      // direction, so a short flick on a full-width slide doesn't snap back
+      var dx = e.clientX - startX, w = step();
+      var from = Math.round(startLeft / w), to = Math.round(track.scrollLeft / w);
+      if (to === from && Math.abs(dx) > w * 0.15) to = from + (dx < 0 ? 1 : -1);
+      to = Math.max(0, Math.min(to, Math.round((track.scrollWidth - track.clientWidth) / w)));
+      track.classList.remove("is-dragging");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      track.scrollTo({ left: to * w, behavior: still ? "auto" : "smooth" });
+      // The click that follows this release (if any) is swallowed below; clear the flag after it
+      setTimeout(function () { moved = false; }, 0);
+    });
+    // A drag that ends on a link is not a click on it
+    track.addEventListener("click", function (e) {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    // No native image or link dragging inside the row
+    track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
     update();
