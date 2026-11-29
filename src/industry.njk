@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-title: "Industries We Serve: Oil & Gas, Defense, Utilities | Assetas"
+title: "Industries: Oil & Gas, Utilities, Defense | Assetas"
 description: "Asset and compliance management built for the regulations you answer to — oil & gas, municipalities and utilities, defense, and infrastructure."
 permalink: /industry.html
 pageClass: page--spacious
@@ -13,6 +13,51 @@ cta:
   <div class="container">
     <h1 class="hero-statement">Where operational data meets <em>the compliance record.</em></h1>
     <p class="lead">One data model for assets, inspections, workflows, and requirements. No re-keying between field and office.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Built for the regulations you answer to. <span>Oil and gas, municipalities and utilities, defense, and infrastructure, each on the same data model.</span></h2>
+    </div>
+    {#- The four industry pages. Each line is that page's blurb in the Industry menu (nav.json); keep them in step. -#}
+    <div class="rail rail--plain" role="group" aria-label="Industries">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Oil &amp; Gas</h3>
+          <p>Wells, tanks, and pipelines, tracked to PHMSA and EPA rules.</p>
+          <a class="rail-card-go" href="/oilandgas"><span class="visually-hidden">Explore oil &amp; gas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Municipalities</h3>
+          <p>Infrastructure and capital projects in one source of truth.</p>
+          <a class="rail-card-go" href="/municipality"><span class="visually-hidden">Explore municipalities</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Defense</h3>
+          <p>Custody, condition, and location on every asset.</p>
+          <a class="rail-card-go" href="/defense"><span class="visually-hidden">Explore defense</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Infrastructure</h3>
+          <p>One asset model across sites, fleets, and networks.</p>
+          <a class="rail-card-go" href="/infrastructure"><span class="visually-hidden">Explore infrastructure</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
