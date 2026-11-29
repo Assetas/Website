@@ -1,0 +1,397 @@
+// Collects the facts for an SEO review of the production build.
+//
+//   node .claude/skills/review-seo/collect.mjs --out <dir> [--pages home,ldar,platform/emissions] [--no-domain]
+//
+// Builds the site with SITE_ENV=production into <out>/site (the repo's _site/ is left alone), serves
+// it the way GitHub Pages does (extensionless URLs, 404.html with a 404 status), and loads every built
+// page in a phone viewport with analytics blocked. Writes <out>/report.md (site-level findings, then
+// one block per page), <out>/pages.json (everything collected) and <out>/text/<slug>.txt (each page's
+// visible main text). Unless --no-domain, it also reads https://www.assetas.com/sitemap.xml and lists
+// the paths this build neither serves nor redirects.
+import { spawnSync } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { dirname, extname, join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { chromium, devices } from "playwright";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
+const args = process.argv.slice(2);
+const opt = (name) => { const i = args.indexOf(name); return i === -1 ? null : args[i + 1]; };
+const out = resolve(opt("--out") || join(process.env.TEMP || process.env.TMPDIR || "/tmp", "assetas-seo"));
+// Git Bash rewrites arguments that start with "/" into Windows paths, so pages are also accepted
+// without the slash ("ldar,spcc"), with "home" for the home page.
+const only = opt("--pages") ? new Set(opt("--pages").split(",").map((p) => (/^(home|\/)$/i.test(p.trim()) ? "/" : norm(p.trim())))) : null;
+const checkDomain = !args.includes("--no-domain");
+const DOMAIN = "https://www.assetas.com/";
+
+function norm(p) {
+  // "/contact.html", "/contact/", "contact" -> "/contact"; "/" stays "/".
+  let s = "/" + String(p).replace(/^\/+/, "").replace(/[?#].*$/, "");
+  s = s.replace(/index\.html$/, "").replace(/\.html$/, "");
+  if (s.length > 1) s = s.replace(/\/+$/, "");
+  return s || "/";
+}
+
+// ---- 1. Production build ---------------------------------------------------------------------
+const siteDir = join(out, "site");
+rmSync(siteDir, { recursive: true, force: true });
+mkdirSync(join(out, "text"), { recursive: true });
+console.log(`Building production into ${siteDir} ...`);
+const build = spawnSync(process.execPath, [join(root, "node_modules/@11ty/eleventy/cmd.cjs"), `--output=${siteDir}`, "--quiet"], {
+  cwd: root, env: { ...process.env, SITE_ENV: "production" }, stdio: ["ignore", "inherit", "inherit"],
+});
+if (build.status !== 0) { console.error("Build failed."); process.exit(1); }
+
+// ---- 2. Serve it like GitHub Pages -----------------------------------------------------------
+const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
+  ".xml": "application/xml", ".txt": "text/plain", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png",
+  ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".ico": "image/x-icon", ".mp4": "video/mp4",
+  ".webm": "video/webm", ".pdf": "application/pdf", ".woff2": "font/woff2" };
+const fileFor = (urlPath) => {
+  let p;
+  try { p = decodeURIComponent(urlPath.split(/[?#]/)[0]); } catch { return null; }
+  const base = resolve(siteDir, "." + p);
+  if (base !== siteDir && !base.startsWith(siteDir + sep)) return null;
+  const isFile = (f) => existsSync(f) && statSync(f).isFile();
+  if (p.endsWith("/")) return isFile(join(base, "index.html")) ? join(base, "index.html") : null;
+  if (isFile(base)) return base;
+  if (isFile(base + ".html")) return base + ".html";
+  if (isFile(join(base, "index.html"))) return join(base, "index.html");
+  return null;
+};
+const server = createServer((req, res) => {
+  const f = fileFor(req.url);
+  if (!f) { res.writeHead(404, { "content-type": TYPES[".html"] }); res.end(readFileSync(join(siteDir, "404.html"))); return; }
+  res.writeHead(200, { "content-type": TYPES[extname(f).toLowerCase()] || "application/octet-stream" });
+  res.end(readFileSync(f));
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const origin = `http://127.0.0.1:${server.address().port}`;
+const bytesOf = (url) => {
+  try { const u = new URL(url); if (u.origin !== origin) return 0; const f = fileFor(u.pathname); return f ? statSync(f).size : 0; } catch { return 0; }
+};
+
+// ---- 3. Site-level inputs --------------------------------------------------------------------
+const robots = readFileSync(join(siteDir, "robots.txt"), "utf8").trim();
+const sitemapXml = readFileSync(join(siteDir, "sitemap.xml"), "utf8");
+const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
+const sitemap = new Set(sitemapLocs.map((l) => norm(new URL(l).pathname)));
+const nav = JSON.parse(readFileSync(join(root, "src/_data/nav.json"), "utf8"));
+const redirects = JSON.parse(readFileSync(join(root, "src/_data/redirects.json"), "utf8"));
+const redirectFrom = new Map(redirects.map((r) => [norm(r.from), norm(r.to)]));
+const group = new Map();
+for (const item of nav.header) {
+  if (item.children?.length) { group.set(norm(item.url), item.label); for (const c of item.children) if (!group.has(norm(c.url))) group.set(norm(c.url), item.label); }
+  else if (item.url && !group.has(norm(item.url))) group.set(norm(item.url), "Header");
+}
+for (const g of nav.footer) for (const l of g.links) if (l.url?.startsWith("/") && !group.has(norm(l.url))) group.set(norm(l.url), "Footer");
+for (const l of nav.legal) if (!group.has(norm(l.url))) group.set(norm(l.url), "Legal");
+
+// Every built HTML page is a candidate; links found while crawling add any the walk misses.
+const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? (e.name === "static" ? [] : walk(join(d, e.name))) : e.name.endsWith(".html") ? [join(d, e.name)] : []);
+const queue = [...new Set(["/", ...walk(siteDir).map((f) => norm(relative(siteDir, f).split(sep).join("/")))])];
+const seen = new Set(queue);
+
+// ---- 4. Crawl --------------------------------------------------------------------------------
+const browser = await chromium.launch();
+// Reduced motion so count-up stats read as written, not caught mid-count.
+const ctx = await browser.newContext({ ...devices["Pixel 7"], reducedMotion: "reduce" });
+// Keep the crawl out of GA4 and off other hosts; Google Fonts stay so layout and CLS are real.
+await ctx.route(/^https?:\/\//, (route) => {
+  const u = new URL(route.request().url());
+  if (u.origin === origin || /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return route.continue();
+  return route.abort();
+});
+const page = await ctx.newPage();
+const pages = [];
+
+while (queue.length) {
+  const path = queue.shift();
+  const url = origin + (path === "/" ? "/" : path);
+  const res = await fetch(url);
+  const html = await res.text();
+  const rec = { path, status: res.status, htmlBytes: Buffer.byteLength(html), inSitemap: sitemap.has(path), group: group.get(path) || null };
+  if (path === "/404") { rec.kind = "404"; pages.push(rec); continue; }
+  const refresh = html.match(/http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"']+)["']/i);
+  if (refresh) { rec.kind = "redirect"; rec.to = norm(refresh[1]); pages.push(rec); continue; }
+  if (res.status !== 200) { rec.kind = "missing"; pages.push(rec); continue; }
+  rec.kind = "page";
+
+  await page.goto(url, { waitUntil: "load" });
+  await page.waitForTimeout(400);
+  const d = await page.evaluate(async () => {
+    const meta = (sel) => document.querySelector(sel)?.getAttribute("content") ?? null;
+    const main = document.querySelector("main") || document.body;
+    const text = main.innerText.replace(/\n{3,}/g, "\n\n").trim();
+    const where = (el) => el.closest("main") ? "main" : el.closest("header, footer, nav") ? "nav" : "other";
+    const anchor = (a) => (a.innerText || a.getAttribute("aria-label") || a.querySelector("img")?.alt || a.title || "").replace(/\s+/g, " ").trim();
+    const headings = [...main.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => ({ level: +h.tagName[1], text: h.innerText.replace(/\s+/g, " ").trim() }));
+    const lcp = await new Promise((r) => {
+      let last = null;
+      new PerformanceObserver((l) => { const e = l.getEntries(); last = e[e.length - 1]; }).observe({ type: "largest-contentful-paint", buffered: true });
+      setTimeout(() => r(last && { tag: last.element?.tagName.toLowerCase() || null, url: last.url || null, size: last.size,
+        lazy: last.element?.getAttribute?.("loading") === "lazy", fetchpriority: last.element?.getAttribute?.("fetchpriority") || null,
+        text: last.url ? null : (last.element?.innerText || "").slice(0, 60) }), 300);
+    });
+    const cls = await new Promise((r) => {
+      let sum = 0;
+      new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) sum += e.value; }).observe({ type: "layout-shift", buffered: true });
+      setTimeout(() => r(Math.round(sum * 1000) / 1000), 200);
+    });
+    const dpr = window.devicePixelRatio;
+    return {
+      lang: document.documentElement.lang || null,
+      viewport: !!document.querySelector('meta[name="viewport"]'),
+      title: document.title,
+      description: meta('meta[name="description"]'),
+      robots: meta('meta[name="robots"]'),
+      canonical: document.querySelector('link[rel="canonical"]')?.href || null,
+      og: { title: meta('meta[property="og:title"]'), description: meta('meta[property="og:description"]'),
+        image: meta('meta[property="og:image"]'), url: meta('meta[property="og:url"]'), type: meta('meta[property="og:type"]') },
+      twitter: meta('meta[name="twitter:card"]'),
+      hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].length,
+      jsonld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => {
+        try { const j = JSON.parse(s.textContent); const g = Array.isArray(j) ? j : j["@graph"] || [j]; return { types: g.map((x) => x["@type"]).flat() }; }
+        catch (e) { return { error: String(e.message) }; }
+      }),
+      headings,
+      text,
+      words: (text.match(/[A-Za-z0-9][\w'’&.-]*/g) || []).length,
+      links: [...document.querySelectorAll("a[href]")].map((a) => ({ href: a.href, text: anchor(a), where: where(a), rel: a.rel || null })),
+      images: [...document.querySelectorAll("img")].map((img) => ({
+        src: img.currentSrc || img.src, alt: img.getAttribute("alt"), where: where(img),
+        sized: img.hasAttribute("width") && img.hasAttribute("height"), loading: img.getAttribute("loading"),
+        natural: img.naturalWidth, shown: Math.round(img.getBoundingClientRect().width),
+        // Vector images scale cleanly, so only raster images can be oversized.
+        oversized: !/\.svg(\?|$)/i.test(img.currentSrc || img.src) && img.naturalWidth > 0 && img.getBoundingClientRect().width > 0
+          && img.naturalWidth > img.getBoundingClientRect().width * dpr * 1.5,
+      })),
+      videos: [...document.querySelectorAll("video")].map((v) => ({
+        src: v.currentSrc || v.querySelector("source")?.src || v.src || null, poster: v.getAttribute("poster"),
+        autoplay: v.autoplay, preload: v.getAttribute("preload"), where: where(v),
+      })),
+      css: [...document.querySelectorAll('head link[rel="stylesheet"]')].map((l) => l.href),
+      syncScripts: [...document.querySelectorAll("head script[src]:not([async]):not([defer]):not([type=module])")].map((s) => s.src),
+      lcp, cls,
+    };
+  });
+  Object.assign(rec, d);
+  for (const img of rec.images) img.bytes = bytesOf(img.src);
+  for (const v of rec.videos) v.bytes = v.src ? bytesOf(v.src) : 0;
+  if (rec.lcp?.url) rec.lcp.bytes = bytesOf(rec.lcp.url);
+  const imgBytes = [...new Set(rec.images.map((i) => i.src))].reduce((s, src) => s + bytesOf(src), 0);
+  const vidBytes = [...new Set(rec.videos.map((v) => v.src).filter(Boolean))].reduce((s, src) => s + bytesOf(src), 0);
+  const assetBytes = [...rec.css, ...walkScripts(html)].reduce((s, u) => s + bytesOf(u), 0);
+  rec.weight = { html: rec.htmlBytes, images: imgBytes, videos: vidBytes, cssJs: assetBytes };
+  for (const l of rec.links) {
+    try {
+      const u = new URL(l.href);
+      if (u.origin === origin) {
+        l.internal = norm(u.pathname);
+        const isPage = !/\.[a-z0-9]{2,5}$/i.test(u.pathname) || /\.html$/i.test(u.pathname);
+        l.file = !isPage;
+        if (isPage && !u.pathname.startsWith("/static/") && !seen.has(l.internal)) { seen.add(l.internal); queue.push(l.internal); }
+      }
+    } catch {}
+  }
+  writeFileSync(join(out, "text", (path === "/" ? "home" : path.slice(1).replace(/\//g, "__")) + ".txt"), rec.text);
+  pages.push(rec);
+  process.stdout.write(".");
+}
+console.log("");
+await browser.close();
+
+function walkScripts(html) {
+  return [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map((m) => new URL(m[1], origin).href);
+}
+
+// ---- 5. The domain's current URLs --------------------------------------------------------------
+let domain = null;
+if (checkDomain) {
+  domain = { checked: [], missing: [], error: null };
+  try {
+    const locs = [];
+    const read = async (url, depth) => {
+      const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (compatible; site-review)" }, redirect: "follow" });
+      if (!r.ok) throw new Error(`${url} returned ${r.status}`);
+      const xml = await r.text();
+      const found = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/&amp;/g, "&"));
+      if (/<sitemapindex/i.test(xml) && depth < 2) { for (const s of found.slice(0, 25)) await read(s, depth + 1); }
+      else locs.push(...found);
+    };
+    await read(new URL("sitemap.xml", DOMAIN).href, 0);
+    for (const loc of [...new Set(locs)]) {
+      const p = new URL(loc).pathname;
+      const n = norm(p);
+      domain.checked.push(p);
+      const served = !!fileFor(p) || pages.some((x) => x.path === n && x.kind === "page");
+      if (!served && !redirectFrom.has(n)) {
+        const ci = pages.find((x) => x.kind === "page" && x.path.toLowerCase() === n.toLowerCase());
+        domain.missing.push({ path: p, hint: ci ? `case differs from ${ci.path}` : null });
+      }
+    }
+  } catch (e) { domain.error = String(e.message || e); }
+}
+server.close();
+
+// ---- 6. Derive site-level findings -------------------------------------------------------------
+const real = pages.filter((p) => p.kind === "page");
+const byPath = new Map(pages.map((p) => [p.path, p]));
+const inbound = new Map(real.map((p) => [p.path, { main: new Map(), nav: new Set(), anchors: new Map() }]));
+const toRedirect = [], broken = [], generic = [];
+const GENERIC = /^(learn more|read more|see more|more|click here|here|details|explore|continue|go|this page|link)$/i;
+for (const p of real) {
+  for (const l of p.links) {
+    if (!l.internal || l.file) continue;
+    const target = byPath.get(l.internal);
+    if (!target || target.kind === "missing") { broken.push(`${p.path} -> ${l.internal}`); continue; }
+    if (target.kind === "redirect") { toRedirect.push(`${p.path} -> ${l.internal} (forwards to ${target.to})`); continue; }
+    if (l.internal === p.path) continue;
+    const t = inbound.get(l.internal);
+    if (!t) continue;
+    if (l.where === "main") {
+      t.main.set(p.path, (t.main.get(p.path) || 0) + 1);
+      const a = l.text || "(no text)";
+      t.anchors.set(a, (t.anchors.get(a) || 0) + 1);
+      if (GENERIC.test(a.replace(/[→↗›»]/g, "").trim())) generic.push(`${p.path}: "${a}" -> ${l.internal}`);
+    } else t.nav.add(p.path);
+  }
+}
+const indexable = (p) => !/noindex/i.test(p.robots || "");
+const linked = (p) => { const t = inbound.get(p.path); return t && (t.main.size || t.nav.size); };
+const publicPages = real.filter((p) => indexable(p) && (p.inSitemap || linked(p) || p.path === "/"));
+const hiddenLinked = real.filter((p) => !p.inSitemap && indexable(p) && linked(p) && p.path !== "/");
+const unlinked = real.filter((p) => !linked(p) && p.path !== "/");
+const dupes = (key) => {
+  const m = new Map();
+  for (const p of publicPages) { const v = key(p); if (v) (m.get(v) || m.set(v, []).get(v)).push(p.path); }
+  return [...m].filter(([, ps]) => ps.length > 1);
+};
+const sitemapIssues = [];
+for (const loc of sitemapLocs) {
+  const u = new URL(loc);
+  const p = byPath.get(norm(u.pathname));
+  if (u.origin + "/" !== DOMAIN) sitemapIssues.push(`${loc}: not on ${DOMAIN}`);
+  if (!p || p.kind !== "page") { sitemapIssues.push(`${loc}: ${p ? p.kind : "not built"}`); continue; }
+  if (!indexable(p)) sitemapIssues.push(`${loc}: noindex`);
+  if (p.canonical && p.canonical !== loc) sitemapIssues.push(`${loc}: canonical is ${p.canonical}`);
+}
+const canonicalIssues = [];
+for (const p of publicPages) {
+  if (!p.canonical) { canonicalIssues.push(`${p.path}: no canonical`); continue; }
+  const c = new URL(p.canonical);
+  if (c.origin + "/" !== DOMAIN) canonicalIssues.push(`${p.path}: canonical on ${c.origin}`);
+  const t = byPath.get(norm(c.pathname));
+  if (!t || t.kind !== "page") canonicalIssues.push(`${p.path}: canonical ${c.pathname} is ${t ? t.kind : "not built"}`);
+  else if (t.path !== p.path) canonicalIssues.push(`${p.path}: canonical points to ${t.path}`);
+}
+
+// ---- 7. Write the report -----------------------------------------------------------------------
+const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB");
+const file = (u) => { try { return decodeURIComponent(new URL(u).pathname.split("/").pop()); } catch { return u; } };
+const L = [];
+L.push(`# SEO facts: production build (${new Date().toISOString().slice(0, 10)})`, "");
+L.push(`Pages built: ${real.length} · public (indexable and in the sitemap or linked): ${publicPages.length} · in sitemap: ${sitemap.size} · hidden but linked: ${hiddenLinked.length} · redirect pages: ${pages.filter((p) => p.kind === "redirect").length}`, "");
+L.push("## Site level", "");
+L.push("**robots.txt**", "```", robots, "```", "");
+const list = (title, items, none = "none") => { L.push(`**${title}** (${items.length})`); L.push(items.length ? items.map((i) => `- ${i}`).join("\n") : `- ${none}`); L.push(""); };
+list("Sitemap problems", sitemapIssues);
+list("Canonical problems", canonicalIssues);
+list("Production pages with noindex", real.filter((p) => !indexable(p)).map((p) => `${p.path} (${p.robots})`));
+list("Indexable, not in the sitemap, but linked (Google finds them anyway)", hiddenLinked.map((p) => {
+  const t = inbound.get(p.path); return `${p.path}: linked from ${[...t.main.keys(), ...t.nav].slice(0, 6).join(", ")}`; }));
+list("Indexable but not linked from any page", unlinked.filter(indexable).map((p) => `${p.path}${p.inSitemap ? " (in sitemap: an orphan)" : ""}`));
+list("Sitemap pages linked from menus only, never from another page's main content", publicPages.filter((p) => p.inSitemap && p.path !== "/" && !inbound.get(p.path).main.size && inbound.get(p.path).nav.size).map((p) => p.path));
+const outMain = (p) => [...new Set(p.links.filter((l) => l.where === "main" && l.internal && !l.file && l.internal !== p.path).map((l) => l.internal))];
+list("Dead ends: public pages whose main content links nowhere but /contact", publicPages.filter((p) => outMain(p).every((t) => t === "/contact")).map((p) => p.path));
+const lcpImg = publicPages.filter((p) => p.lcp?.tag === "img");
+list("LCP images without fetchpriority=\"high\"", lcpImg.filter((p) => p.lcp.fetchpriority !== "high").map((p) => `${p.path} (${file(p.lcp.url)}${p.lcp.lazy ? ", loading=lazy" : ""})`));
+list("Duplicate titles", dupes((p) => p.title).map(([v, ps]) => `"${v}": ${ps.join(", ")}`));
+list("Duplicate descriptions", dupes((p) => p.description).map(([v, ps]) => `"${v.slice(0, 70)}…": ${ps.join(", ")}`));
+list("Duplicate H1s", dupes((p) => p.headings.filter((h) => h.level === 1).map((h) => h.text).join(" | ")).map(([v, ps]) => `"${v}": ${ps.join(", ")}`));
+list("Generic link text in main content", generic);
+list("Links to redirect pages", [...new Set(toRedirect)]);
+list("Broken internal links", [...new Set(broken)]);
+if (domain) {
+  if (domain.error) list("www.assetas.com sitemap comparison", [`not checked: ${domain.error}`]);
+  else list(`www.assetas.com sitemap: paths this build neither serves nor redirects (of ${domain.checked.length} listed)`,
+    domain.missing.map((m) => m.path + (m.hint ? ` (${m.hint})` : "")));
+}
+const tpl = real.find((p) => p.path === "/") || real[0];
+L.push(`**Template** (home): lang=${tpl.lang}, viewport=${tpl.viewport}, twitter:card=${tpl.twitter}, hreflang links=${tpl.hreflang}`);
+const navImgs = tpl.images.filter((i) => i.where !== "main");
+L.push(`Header and footer images (on every page, so counted here, not per page): ${navImgs.length}, ${navImgs.filter((i) => i.alt === null).length} without alt, ${navImgs.filter((i) => !i.sized).length} without width/height, ${navImgs.filter((i) => i.oversized).length} raster over 1.5x display size`);
+L.push(`Render-blocking stylesheets in <head>: ${tpl.css.map((c) => c.startsWith(origin) ? file(c) : new URL(c).hostname).join(", ")}; sync scripts: ${tpl.syncScripts.length}`);
+const ogDefault = publicPages.filter((p) => /og-default/.test(p.og.image || "")).length;
+L.push(`og:image is the default card on ${ogDefault} of ${publicPages.length} public pages. JSON-LD on: ${publicPages.filter((p) => p.jsonld.length).map((p) => `${p.path} (${p.jsonld.map((j) => j.types?.join("+") || "ERROR " + j.error).join(", ")})`).join("; ") || "none"}`, "");
+
+L.push("## Pages", "");
+L.push("Order: home, then menu groups as in nav.json, then the rest. `in:` counts pages linking from main content, then menus. Lengths in characters. LCP is the element only: the crawl is local, so it gives no real timings. `title terms` lists title words and word pairs that never appear in the page's visible text.", "");
+const STOP = new Set("a an and the for of to in on with your our every per what we by at from is one need today it its how all you".split(" "));
+const flat = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+const stem = (w) => (w.length > 4 ? w.replace(/(ies|es|s)$/, "") : w);
+const missingTerms = (p) => {
+  const body = flat(p.text);
+  // Pairs only within a run of words: "Telemetry & Anomaly Detection" gives "anomaly detection", not "telemetry anomaly".
+  const runs = p.title.split(/[|&:,;—–/+()]|\s-\s/).map((s) => flat(s).trim().split(" ").filter((w) => w.length > 2 && w !== "assetas")).filter((r) => r.length);
+  const words = runs.flat();
+  const miss = [...new Set(words.filter((w) => !STOP.has(w) && !body.includes(` ${stem(w)}`)))];
+  for (const run of runs) for (let k = 0; k < run.length - 1; k++) {
+    const [a, b] = [run[k], run[k + 1]];
+    if (STOP.has(a) || STOP.has(b) || miss.includes(a) || miss.includes(b)) continue;
+    if (!body.includes(` ${a} ${stem(b)}`) && !miss.includes(`"${a} ${b}"`)) miss.push(`"${a} ${b}"`);
+  }
+  return miss;
+};
+const order = ["Header", "Industry", "Programs", "Platform", "Footer", "Legal"];
+const rank = (p) => (p.path === "/" ? -1 : p.group ? order.indexOf(p.group) : 99);
+const shown = [...publicPages, ...real.filter((p) => !publicPages.includes(p))].sort((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path));
+for (const p of shown) {
+  if (only && !only.has(p.path)) continue;
+  const t = inbound.get(p.path);
+  const h1 = p.headings.filter((h) => h.level === 1).map((h) => h.text);
+  const h2 = p.headings.filter((h) => h.level === 2).map((h) => h.text);
+  const skips = p.headings.some((h, k) => k > 0 && h.level - p.headings[k - 1].level > 1);
+  const imgs = p.images.filter((i) => i.where === "main");
+  const noAlt = imgs.filter((i) => i.alt === null);
+  const heavy = [...imgs].sort((a, b) => b.bytes - a.bytes)[0];
+  const status = !indexable(p) ? "NOINDEX" : p.inSitemap ? "sitemap" : linked(p) ? "hidden, linked" : "hidden, unlinked";
+  const flags = [];
+  if (p.title.length > 60) flags.push(`title ${p.title.length}`);
+  if (!/\| Assetas$/.test(p.title)) flags.push("title not '… | Assetas'");
+  if (!p.description) flags.push("no description");
+  else if (p.description.length < 120 || p.description.length > 160) flags.push(`description ${p.description.length}`);
+  if (h1.length !== 1) flags.push(`${h1.length} H1`);
+  if (skips) flags.push("heading level skipped");
+  if (noAlt.length) flags.push(`${noAlt.length} img without alt`);
+  if (imgs.some((i) => !i.sized)) flags.push(`${imgs.filter((i) => !i.sized).length} img without width/height`);
+  if (imgs.some((i) => i.oversized)) flags.push(`${imgs.filter((i) => i.oversized).length} img over 1.5x display size`);
+  if (p.lcp?.lazy) flags.push("LCP image is loading=lazy");
+  if (p.cls > 0.1) flags.push(`CLS ${p.cls}`);
+  if (p.videos.some((v) => v.autoplay && !v.poster)) flags.push("autoplay video without poster");
+  const miss = missingTerms(p);
+  if (miss.length) flags.push(`title terms not in text: ${miss.join(", ")}`);
+  if (p.jsonld.some((j) => j.error)) flags.push("JSON-LD parse error");
+  const total = p.weight.html + p.weight.images + p.weight.videos + p.weight.cssJs;
+  L.push(`### ${p.path}  [${status}${p.group ? " · " + p.group : ""}]`);
+  L.push(`- title (${p.title.length}): ${p.title}`);
+  L.push(`- description (${p.description?.length || 0}): ${p.description || "—"}`);
+  L.push(`- H1: ${h1.join(" | ") || "—"}`);
+  L.push(`- H2: ${h2.length ? h2.map((x) => x.slice(0, 80)).join(" · ") : "—"}`);
+  L.push(`- lead: ${p.text.replace(/\s+/g, " ").slice(0, 280)}…`);
+  L.push(`- words ${p.words} · images in main ${imgs.length}${heavy ? ` (heaviest ${file(heavy.src)} ${kb(heavy.bytes)})` : ""} · videos ${p.videos.length}${p.videos.length ? ` (${kb(p.weight.videos)})` : ""} · weight ${kb(total)} · LCP ${p.lcp ? (p.lcp.url ? `${p.lcp.tag} ${file(p.lcp.url)} ${kb(p.lcp.bytes || 0)}` : `${p.lcp.tag} text "${p.lcp.text}"`) : "—"} · CLS ${p.cls}`);
+  L.push(`- in: ${t.main.size} main${t.main.size ? ` (${[...t.main.keys()].slice(0, 8).join(", ")}${t.main.size > 8 ? ", …" : ""})` : ""}, ${t.nav.size} menus · anchors: ${[...t.anchors].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a, n]) => `"${a.slice(0, 50)}"${n > 1 ? " ×" + n : ""}`).join(", ") || "—"}`);
+  L.push(`- out (main content): ${outMain(p).join(", ") || "—"} · ${p.links.filter((l) => !l.internal && /^https?:/.test(l.href)).length} external links`);
+  L.push(`- schema: ${p.jsonld.map((j) => j.types?.join("+") || "error").join(", ") || "—"} · og:image ${/og-default/.test(p.og.image || "") ? "default" : file(p.og.image || "")} · canonical ${p.canonical ? new URL(p.canonical).pathname : "—"}`);
+  if (flags.length) L.push(`- flags: ${flags.join("; ")}`);
+  L.push("");
+}
+for (const p of pages.filter((x) => x.kind === "redirect")) L.push(`- redirect page ${p.path} -> ${p.to}`);
+
+writeFileSync(join(out, "report.md"), L.join("\n"));
+writeFileSync(join(out, "pages.json"), JSON.stringify({ origin, robots, sitemap: sitemapLocs, domain, pages }, null, 1));
+console.log(`${real.length} pages crawled, ${publicPages.length} public.`);
+console.log(`Report: ${join(out, "report.md")}`);
+console.log(`Data:   ${join(out, "pages.json")}  Text: ${join(out, "text")}`);

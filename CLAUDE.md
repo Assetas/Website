@@ -28,6 +28,7 @@ node tools/import-media.mjs <source> <dest> [--width 1600] [--quality 80] [--aud
 - **Ports:** `check` and `audit` default to `http://localhost:8080/Website/`. The `site` server in `.claude/launch.json` runs on 8090: use `npm run check -- --base http://localhost:8090/Website/`.
 - Both crawl `sitemap.xml`, so `sitemap: false` pages (except 404) go unchecked: `/ldar-rule-map` and the three `/assets/*` children need a manual check.
 - **`import-media`** writes to `src/static/<dest>`: images → resized WebP; videos → H.264 mp4 (max 1280 wide, muted unless `--audio`) + jpg poster, via `ffmpeg` on PATH; anything else copied as is.
+- **SEO review:** the `review-seo` skill (ask for an SEO review). Its `collect.mjs` builds production into a folder outside the repo and crawls every built page, hidden ones included, with GA blocked. It also checks that every URL in www.assetas.com's sitemap is served or redirected. The skill then ranks suggestions by impact × reach ÷ effort. It only reports; the report stays out of the repo.
 
 ## Architecture
 
@@ -170,7 +171,7 @@ The preview's `robots.txt` isn't at a domain root, so crawlers ignore it; the pa
 - `video/realtime-chart.mp4` (the home film's gas chart clip, 1.8 MB) is the Snipping Tool recording as is (H.264, a silent audio track), since ffmpeg wasn't installed: run it through `import-media.mjs` once ffmpeg is on PATH.
 - Performance: responsive images with `srcset` (`@11ty/eleventy-img`), preloaded fonts, no layout shift. Target 95+ in every Lighthouse category.
 - Accessibility: captions or transcripts for any video with narration.
-- SEO: SoftwareApplication structured data (Organization is done).
+- SEO: SoftwareApplication structured data (Organization is done). Run the `review-seo` skill before going live and act on its top items.
 - Pricing is linked from the header, the footer and the home pricing teaser; add contextual links elsewhere where they fit.
 
 **Decided, don't reopen without asking:** Industry, Programs and Platform stay the menu groups; `/oilandgas`, `/ldar` and `/spcc` stay separate pages; Pricing has no FAQ; Security stays under Platform.
