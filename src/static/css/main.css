@@ -1403,7 +1403,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--navy .lead { max-width: 36rem; color: var(--color-on-dark); }
 .hero--navy .hero-statement + .lead { margin-top: var(--space-3); }
 
-/* Spacious rhythm (front matter pageClass: page--spacious; on trial on /ldar and /assets before it goes site-wide):
+/* Spacious rhythm (front matter pageClass: page--spacious; on every page in the three page systems, not yet the base rhythm):
    fluid section padding that grows to 128px on wide screens, 160px for the hero, dark band and closing
    band, a thinner band for the logo strip, and more room under each section head. */
 .page--spacious .section { padding-block: var(--space-section); }

@@ -12,6 +12,15 @@ cta:
     url: "/platform"
 ---
 <section class="hero hero--engine">
+  {#- Engine hero. img/assets/hero-engine.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
+      set, not a client asset or product screen: mirrored so the machine is on the left, watermark cropped, its own
+      dashboard panels painted out and its blue backdrop keyed out, so the CSS background shows through (a one-off
+      script, not in the repo; a faint blue haze remains at the seam). The SVG below draws our panels in the image's
+      1800 x 1215 coordinates; the script that wrote it isn't in the repo either, so edit the markup by hand.
+      Panel values: fuel use follows PGEN.FuelUse.MCF.Monthly from /assets/telemetry (Jun–Oct, 280.09–327.82 band),
+      but August is 182.4 (60% of the others, as asked) instead of the demo's 9.66; the daily inspection is
+      illustrative; the NESHAP ZZZZ 1,500 hp actual / PTE figures are made up (78, 52 and 65% of a made-up PTE).
+      Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2). -#}
   <div class="engine-art">
     <img src="/static/img/assets/hero-engine.webp" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with August flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
     <svg class="engine-links" viewBox="0 0 1800 1215" preserveAspectRatio="xMidYMid meet" font-size="21" aria-hidden="true" focusable="false">
@@ -119,7 +128,16 @@ cta:
         screenshots are real Demo Sandbox screens at one scale (1504 x 940 at the app's 100% zoom, so text is the same
         size in each; img/home/flow/). Asset search and the compliance item are taller pages in a .flow-page that
         scrolls up by its --shift at data-shift-at. Without JS or with reduced motion only the .is-poster scene shows,
-        on its last screen (the Elm-02 asset record). -#}
+        on its last screen (the Elm-02 asset record).
+        New screenshots: capture at 100% zoom, crop (or extend with edge pixels) to 1504 x 940 with the target in view,
+        then read each target's x,y as % of the crop. In the Compliance split the record page starts a third of the way
+        in, so x px on it is at 33.33% + x/1504 of the window. .flow-dispatch-layer sits exactly over the 16:10 view, so
+        the iPad and its line ends are in the record's own 1504 x 940 pixels. The chart clip (video/realtime-chart.mp4,
+        1774 x 978) is wider, so its window is 1774/1504 as wide; it has no controls or loop because flow.js plays it
+        under the panel's pause button.
+        Data: the Title V permit is a real EPA permit with its operator and station lines (not clients) replaced by a
+        made-up Elm Ridge Refinery, Meeker County, Colorado, and a made-up location block to match. People and
+        facility names are Demo Sandbox data; signed-in profile photos are replaced with "JR" initials. -#}
     <div class="flow" data-loop data-hold="62200" data-cycle="62900" role="group" aria-label="Product film: a live dashboard and its gas withdrawal chart against expected values, a Title V permit and the compliance item that tracks its requirements, one person's task list and the LDAR work order in it, dispatched to Trek on an iPad for offline completion, asset search, and an inspection form">
       <div class="flow-stage">
         <div class="flow-scene flow-scene--laptop" data-at="300" data-off="3100">
@@ -224,7 +242,8 @@ cta:
   <div class="container">
     {#- Proof band, after Stripe's enterprise block: the statement, the client logos in a
         row on white, a wide field photo with a
-        phone rising from its bottom edge, and the client numbers in one quiet row under it. -#}
+        phone rising from its bottom edge, and the client numbers in one quiet row under it: one per industry, and
+        they don't count up (data-count="off"). -#}
     <div class="proof-head">
       <h2 class="headline-run">Proven where the work happens.</h2>
     </div>
@@ -252,11 +271,11 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Capture in the field, act on the findings, report from the same record. <span>Asset management and compliance software, built on one data model.</span></h2>
     </div>
-    {#- The key features of Assetas as nine cards in the /assets story-rail style, in capture, act, report order: an
-        abstract art tile drawn in CSS (a brand-color field, a pattern, and the feature's Platform menu icon glowing
-        white) with the name in its lower left, then the feature's Platform menu blurb and a link. Security has its own
-        band further down. The product screens that sat here (img/home/capture-tablet-record.webp and others) are kept
-        for later. -#}
+    {#- The key features as nine light .rail-card--plain cards, in order of importance to a buyer: the module's Platform
+        menu icon in brand blue (a CSS mask through --icon, set with the url filter, since the icon files are orange),
+        the name and two short sentences in home's own wording, and a round arrow link in a notch cut from the corner.
+        Security is on /security. The product screens that sat here are kept for later in img/home/
+        (capture-tablet-record.webp, capture-devices.webp); their signed-in profile photos need clearing before reuse. -#}
     <div class="rail rail--plain" role="group" aria-label="Key features of Assetas">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">

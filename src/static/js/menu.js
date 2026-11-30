@@ -1,4 +1,4 @@
-// Header menu and footer effects: the only page script besides analytics.
+// Header menu and footer effects, plus the shared behaviors every page can use (play once, loop, stat count-up).
 // Desktop: the Industry, Programs and Platform panels open on hover or keyboard focus in CSS alone; this adds
 // the amber bar that slides under the item you point at (and rests under the current section).
 // Phones and tablets: opens and closes the drawer and its expandable sections.

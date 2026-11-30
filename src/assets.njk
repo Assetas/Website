@@ -46,6 +46,8 @@ tour: true
     <div class="section-head section-head--run">
       <h2 class="headline-run">The asset record in 90 seconds. <span>Ten stops, from nameplate details to emissions and book value. Pick one to jump there.</span></h2>
     </div>
+    {#- Chapter times (data-t, data-tour-end) were read from the cuts in managing-assets.mp4; re-time them if the video
+        changes. The child pages' demo values come from the same video and telemetry-and-anomaly-detection.mp4. -#}
     <div class="tour" data-tour data-tour-end="84">
       <div class="tour-stage">
         <div class="media media--video">
@@ -458,6 +460,10 @@ tour: true
     <div class="section-head section-head--run">
       <h2 class="headline-run">Follow the record deeper. <span>The same asset record carries your sensor data, your environmental obligations, and your engineering information.</span></h2>
     </div>
+    {#- Routes to the hidden child pages (/assets/telemetry, /assets/compliance, and /assets/operations from the
+        association card) or to the Platform page that covers each topic. The art variants are styles, not topics: work
+        uses --depreciation, evaluation --attributes, emissions --anomaly. The dropped "One record, three uses" bento's
+        drawings (img/assets/condition.webp, registry.webp, criticality.webp) stay in the repo. -#}
     <div class="rail rail--story" role="group" aria-label="What the asset record holds">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
