@@ -1303,6 +1303,66 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   mask-composite: intersect;
 }
 
+/* Desk hero (/platform): real product screens (laptop, tablet, phone as cut-out PNGs) grouped as one desk layout
+   (phone and laptop side by side on top, tablet under the phone, edges lined up), upright (--desk-turn: 0deg)
+   and cropped by the hero's edges, over a flat drafting grid. The headline keeps the clear space on the left;
+   each device carries a drafting callout (below). Device positions are percentages of the
+   group (1480 x 1770); the group's center (--gx, --gy) and width (--gw) are percentages of the desk, which from
+   64rem is the whole hero and below that a strip under the headline. With data-play-once the devices settle in
+   one after another (--i). Set --desk-turn (say 45deg) to turn the whole group; the tags stay upright. */
+.hero.hero--desk { --desk-turn: 0deg; display: grid; align-items: center; padding-block: var(--space-section-lg); }
+.hero.hero--desk::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background-image: linear-gradient(var(--color-grid-light) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-light) 1px, transparent 1px), linear-gradient(var(--color-grid-light-fine) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-light-fine) 1px, transparent 1px);
+  background-size: var(--grid-major) var(--grid-major), var(--grid-major) var(--grid-major), var(--grid-minor) var(--grid-minor), var(--grid-minor) var(--grid-minor);
+}
+.hero--desk .container { position: relative; z-index: 1; }
+.hero--desk .headline-run { font-size: var(--text-run-hero); line-height: 1.05; letter-spacing: -0.03em; max-width: 28rem; }
+.hero-desk { position: relative; aspect-ratio: 1; margin: var(--space-4) 0 calc(-1 * var(--space-section-lg)); pointer-events: none; --gx: 58%; --gy: 50%; --gw: 86%; }
+.hero-desk-group { position: absolute; left: var(--gx); top: var(--gy); width: var(--gw); aspect-ratio: 1480 / 1770; transform: translate(-50%, -50%) rotate(var(--desk-turn)); container-type: inline-size; }  /* the tags scale with the group */
+.hero-desk-item { position: absolute; margin: 0; }
+.hero-desk-item img { display: block; width: 100%; height: auto; filter: var(--shadow-cutout); }
+.hero-desk-item--phone { left: 0.8%; top: 0.3%; width: 20.4%; z-index: 1; }
+.hero-desk-item--laptop { left: 16.6%; top: 0.3%; width: 83.4%; }
+.hero-desk-item--tablet { left: 0.8%; top: 42.1%; width: 52.9%; }
+/* Desk callouts: drafting-style notes pinned to a real detail on each screen. An amber pin with a white ring sits
+   at --px/--py (percent of the device); a dashed leader runs --len at angle --a (0deg points right, 90deg down);
+   the note card sits at the leader's end, its nearest edge on the end point (cos/sin of --a). The card: an amber
+   rule on its left, the place in small blue capitals, one line on what the screen shows. Sizes follow the group (cqi). */
+.hero-note { position: absolute; left: var(--px); top: var(--py); width: 0; height: 0; z-index: 2; font-size: clamp(0.5rem, 1.25cqi, 0.85rem); }
+.hero-note::before { content: ""; position: absolute; left: -0.55em; top: -0.55em; width: 1.1em; aspect-ratio: 1; border-radius: 50%; background: var(--color-amber); box-shadow: 0 0 0 0.3em var(--color-bg), 0 0 0 0.38em var(--color-dark), var(--shadow-raised); }  /* the pin */
+.hero-note::after { content: ""; position: absolute; left: 0; top: -0.75px; width: var(--len); border-top: 1.5px dashed var(--color-dark); transform-origin: 0 50%; transform: rotate(var(--a)); z-index: -1; }  /* the leader */
+.hero-note-card { position: absolute; left: calc(cos(var(--a)) * var(--len)); top: calc(sin(var(--a)) * var(--len)); translate: calc((cos(var(--a)) - 1) * 50%) calc((sin(var(--a)) - 1) * 50%);
+  display: grid; gap: 0.15em; padding: 0.6em 0.9em; border: 1px solid var(--color-border); border-left: 3px solid var(--color-amber); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-raised); white-space: nowrap; rotate: calc(-1 * var(--desk-turn)); }
+/* Where each pin points (the segment field, the gas withdrawal chart, the separator photo) and where its card goes */
+.hero-desk-item--phone .hero-note { --px: 34%; --py: 46%; --a: 200deg; --len: 7em; }
+.hero-desk-item--laptop .hero-note { --px: 83%; --py: 30%; --a: 100deg; --len: 28em; }
+.hero-desk-item--tablet .hero-note { --px: 78%; --py: 24%; --a: 20deg; --len: 12em; }
+@media (max-width: 40rem) {  /* phones: the cards go above the laptop, under it, and beside the tablet */
+  .hero-desk-item--phone .hero-note { --a: -40deg; --len: 9em; }
+  .hero-desk-item--laptop .hero-note { --a: 95deg; --len: 12em; }
+  .hero-desk-item--tablet .hero-note { --a: 40deg; --len: 14em; }
+}
+.hero-note-card b { font-size: 0.8em; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--color-accent-text); }
+.hero-note-card span:last-child { font-weight: 600; color: var(--color-text); }
+@media (max-width: 40rem) { .hero-note-card span:last-child { display: none; } }  /* phones: the place only */
+@media (min-width: 40.01rem) and (max-width: 63.99rem) {  /* a wider, shorter strip */
+  .hero-desk { aspect-ratio: 4 / 3; --gx: 60%; --gy: 52%; --gw: 70%; }
+  .hero-desk-item--phone .hero-note { --a: -40deg; --len: 9em; }  /* clear of the left edge */
+  .hero-desk-item--tablet .hero-note { --a: 40deg; --len: 16em; }  /* clear of the laptop note */
+}
+@media (min-width: 64rem) {
+  .hero.hero--desk { min-height: min(86vh, 50rem); }
+  .hero-desk { position: absolute; inset: 0; z-index: 0; aspect-ratio: auto; margin: 0; --gx: 69%; --gy: 62%; --gw: 54%; }
+}
+.hero--desk.is-armed .hero-desk-item { opacity: 0; transform: translateY(3rem); }
+.hero--desk.is-armed.is-in .hero-desk-item { opacity: 1; transform: none; transition: opacity 0.9s var(--ease) calc(var(--i, 0) * 0.18s), transform 1.4s var(--ease) calc(var(--i, 0) * 0.18s); }
+.hero--desk.is-armed .hero-note-card, .hero--desk.is-armed .hero-note::before { opacity: 0; }
+.hero--desk.is-armed .hero-note::after { transform: rotate(var(--a)) scaleX(0); }
+.hero--desk.is-armed.is-in .hero-note::before { opacity: 1; transition: opacity 0.4s var(--ease) calc(1s + var(--i, 0) * 0.25s); }  /* pin, then the leader draws out, then the card */
+.hero--desk.is-armed.is-in .hero-note::after { transform: rotate(var(--a)); transition: transform 0.6s var(--ease) calc(1.2s + var(--i, 0) * 0.25s); }
+.hero--desk.is-armed.is-in .hero-note-card { opacity: 1; transition: opacity 0.5s var(--ease) calc(1.6s + var(--i, 0) * 0.25s); }
+
 /* Engine hero (home): a generator drawn half as the machine and half as a blueprint wireframe, cut out of its
    generated backdrop (transparent around the machine and between the wireframe's lines), centered at the top of
    the hero with the headline under it. Over it, an SVG in the image's 1800 x 1215 coordinates draws glass

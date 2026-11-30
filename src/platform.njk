@@ -18,15 +18,29 @@ softwareApp: true
 cta:
   text: "Thirty minutes on your industry, your enterprise systems, and your field workflows. We'll show you how they land in one data model."
 ---
-{#- Laid out like /assets: light hero, logo strip, video tour, a split, the fan statement, a client story, a story
-    rail and a closing feature row. The .capability blocks are the Platform system's own. -#}
-<section class="hero hero--light">
-  <div class="container hero-split">
+{#- Laid out like /assets after a desk hero of real screens: logo strip, video tour, a split, the fan statement, a client
+    story, a story rail and a closing feature row. The .capability blocks are the Platform system's own. -#}
+<section class="hero hero--light hero--desk" data-play-once>
+  <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the work order meets the permit. <span>Assets, telemetry, inspections, and work orders in one data model, each record mapped to the requirement it satisfies.</span></h1>
+      <h1 class="headline-run">Where the work order meets the permit. <span>One record, from the field to the filing.</span></h1>
     </div>
-    <div class="hero-screen">
-      <img src="/static/img/platform/one-data-model.webp" width="611" height="556" alt="Skid A-114 at Cedar Ridge Plant as one record: telemetry, inspections, work orders, and asset data feed it, it is mapped to Title V and current, and it last synced 4 minutes ago.">
+  </div>
+  {#- Screens from the product (demo account), cut out with transparent corners. -#}
+  <div class="hero-desk">
+    <div class="hero-desk-group">
+      <figure class="hero-desk-item hero-desk-item--phone" style="--i:0">
+        <img src="/static/img/platform/hero-phone-form.webp" width="314" height="605" alt="A Pipeline Integrity Inspection form on a phone for segment KM-LNK-4693+15, with 180 feet inspected and a baseline assessment selected.">
+        <span class="hero-note" style="--i:0" aria-hidden="true"><span class="hero-note-card"><b>In the field</b><span>Offline with inspections, work orders, and documents</span></span></span>
+      </figure>
+      <figure class="hero-desk-item hero-desk-item--laptop" style="--i:1">
+        <img src="/static/img/platform/hero-laptop-dashboard.webp" width="1246" height="738" fetchpriority="high" alt="The Foreman dashboard in Assetas on a laptop: a task calendar with backflow, outfall monitoring, and LDAR work, engine maintenance in progress, an alarms and faults log, and monthly natural gas withdrawal and produced water recycling charts.">
+        <span class="hero-note" style="--i:1" aria-hidden="true"><span class="hero-note-card"><b>In the office</b><span>Real-time dashboards for every role</span></span></span>
+      </figure>
+      <figure class="hero-desk-item hero-desk-item--tablet" style="--i:2">
+        <img src="/static/img/platform/hero-tablet-asset.webp" width="799" height="1033" alt="The asset record for the Elm-02 Separator on a tablet: an active pressure vessel at the Elm-02 Production Facility in the DJ Basin, with its photo, QR code, attributes, depreciation, and the oil tanks it feeds.">
+        <span class="hero-note" style="--i:2" aria-hidden="true"><span class="hero-note-card"><b>At the asset</b><span>In the field with connectivity</span></span></span>
+      </figure>
     </div>
   </div>
 </section>
@@ -171,7 +185,7 @@ cta:
           <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
           <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
         </div>
-      </figure>
+    </figure>
       <div>
         <ul class="stat-row stat-row--stack" data-count="off">
           <li><p class="stat">34,632</p><p>maintainable assets across 57 countries</p><p class="stat-source">— Water Mission</p></li>
