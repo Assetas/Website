@@ -12,28 +12,37 @@ outputs: ["/platform.html", "/platform/index.html"]
 permalink: "{{ output }}"
 canonicalPath: /platform
 pageClass: page--spacious
+rail: true
+tour: true
+softwareApp: true
 cta:
-  accent: true
-  text: "Thirty minutes on your industry, your enterprise systems, your operational workflows. We'll show you how it lands in the data model."
-  button: "Book a live demo"
+  text: "Thirty minutes on your industry, your enterprise systems, and your field workflows. We'll show you how they land in one data model."
 ---
+{#- Laid out like /assets: light hero, logo strip, video tour, a split, the fan statement, a client story, a story
+    rail and a closing feature row. The .capability blocks are the Platform system's own. -#}
 <section class="hero hero--light">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where operational execution meets regulatory compliance. <span>One data model for assets, telemetry, inspections, and work orders, mapped to the regulatory requirement each satisfies.</span></h1>
+      <h1 class="headline-run">Where the work order meets the permit. <span>Assets, telemetry, inspections, and work orders in one data model, each record mapped to the requirement it satisfies.</span></h1>
     </div>
     <div class="hero-screen">
-      <img src="/static/img/platform/one-data-model.webp" width="611" height="556" alt="One data model: Skid A-114 at Cedar Ridge Plant. Telemetry, inspections, work orders, and assets feed one unified record, mapped to Title V, current, last synced 4 minutes ago. Capture once, prove anywhere: no re-keying. Requirement mapping: 100% of records.">
+      <img src="/static/img/platform/one-data-model.webp" width="611" height="556" alt="Skid A-114 at Cedar Ridge Plant as one record: telemetry, inspections, work orders, and asset data feed it, it is mapped to Title V and current, and it last synced 4 minutes ago.">
     </div>
   </div>
 </section>
 
 <section class="section section--flush-top">
   <div class="container">
-    <div class="media media--video">
-      <video autoplay muted loop playsinline controls poster="/static/video/platform-features.jpg" width="1280" height="720">
-        <source src="/static/video/platform-features.mp4" type="video/mp4">
-      </video>
+    {#- Same logos and scales as /assets; keep them in step. -#}
+    <div class="logo-strip logo-strip--optical">
+      <p class="logo-strip-title">Trusted by leading operators</p>
+      <ul>
+        <li><img style="--logo-scale:1.09" src="/static/img/logos/chevron.svg" width="82" height="91" alt="Chevron"></li>
+        <li><img style="--logo-scale:1.00" src="/static/img/logos/el-dorado-county.webp" width="94" height="94" alt="El Dorado County, California"></li>
+        <li><img style="--logo-scale:0.91" src="/static/img/logos/utah-gas-corp.webp" width="174" height="94" alt="Utah Gas Corp"></li>
+        <li><img style="--logo-scale:1.15" src="/static/img/logos/us-air-force.svg" width="116" height="91" alt="U.S. Air Force"></li>
+        <li><img style="--logo-scale:0.97" src="/static/img/logos/validus-energy.webp" width="231" height="94" alt="Validus Energy"></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -41,65 +50,86 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Everything you run, on one operational record. <span>Most stacks scatter assets, telemetry, inspections, and work orders across disconnected tools, so no one sees the whole asset. Assetas joins them at the data layer.</span></h2>
+      <h2 class="headline-run">The platform in 90 seconds. <span>Seven stops, from offline field capture to the data foundation underneath. Pick one to jump there.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Unified entities</h3><p>Assets, sites, telemetry, inspections, work orders, and requirements share one schema and one identifier space.</p><div class="after-rows"><a class="text-action" href="/assets">See the asset registry</a></div></li>
-      <li><h3>Connected workflows</h3><p>Emission thresholds, visual inspections, and maintenance work orders originate from the same record — a drift in a reading becomes a dispatched crew, not a missed signal.</p><div class="after-rows"><a class="text-action" href="/workflows">See Workflow Automation</a></div></li>
-      <li><h3>Audit-ready by default</h3><p>Because every record already carries the rule it satisfies, compliance is a byproduct of running well — not a separate project.</p><div class="after-rows"><a class="text-action" href="/compliance">See Compliance &amp; Emissions</a></div></li>
-    </ul>
+    {#- Chapter times (data-t, data-tour-end) are where each chapter's title appears in platform-features.mp4; the outro
+        (logo and "Operate wisely.") starts at 81.5 s. Re-time them if the video changes. -#}
+    <div class="tour" data-tour data-tour-end="81.5">
+      <div class="tour-stage">
+        <div class="media media--video">
+          <video autoplay muted loop playsinline controls poster="/static/video/platform-features.jpg" width="1280" height="720">
+            <source src="/static/video/platform-features.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <ol class="tour-chapters">
+        <li data-t="0"><span class="tour-step"><span class="tour-time">0:00</span><span class="tour-topic">Offline</span><span class="tour-title">Works with or without a signal</span></span></li>
+        <li data-t="8"><span class="tour-step"><span class="tour-time">0:08</span><span class="tour-topic">One platform</span><span class="tour-title">Operations, EHS, and corporate on one record</span></span></li>
+        <li data-t="16"><span class="tour-step"><span class="tour-time">0:16</span><span class="tour-topic">Field operations</span><span class="tour-title">Inspections, tasks, maintenance, and Management of Change</span></span></li>
+        <li data-t="30"><span class="tour-step"><span class="tour-time">0:30</span><span class="tour-topic">Compliance</span><span class="tour-title">Permits, leak detection, emissions, and health &amp; safety</span></span></li>
+        <li data-t="44"><span class="tour-step"><span class="tour-time">0:44</span><span class="tour-topic">Corporate</span><span class="tour-title">Asset registry, KPIs, governance, and analytics</span></span></li>
+        <li data-t="61"><span class="tour-step"><span class="tour-time">1:01</span><span class="tour-topic">AI</span><span class="tour-title">Chat search, report builder, regulatory assistant, and photo OCR</span></span></li>
+        <li data-t="72"><span class="tour-step"><span class="tour-time">1:12</span><span class="tour-topic">Connected data</span><span class="tour-title">SCADA, APIs, bulk import, and enterprise systems</span></span></li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Built for the field, wired to your enterprise stack. <span>Four groups of capability, one continuous record — from getting operational data in, to acting on it in the field, to keeping every asset running and accountable.</span></h2>
+      <h2 class="headline-run">One record for everything you run. <span>Assets sit in one system, readings in a historian, inspections on paper, work orders in the EAM. Assetas joins them at the data layer.</span></h2>
+    </div>
+    <div class="split split--top">
+      <div>
+        <ul class="feature-runs feature-runs--stack">
+          <li><h3>One data model</h3><p>Assets, sites, readings, inspections, work orders, and requirements share one schema and one ID. A valve is the same valve in every report.</p></li>
+          <li><h3>Connected workflows</h3><p>A reading out of spec opens an inspection or work order on the same record. The drift becomes a dispatched crew, not a missed signal.</p></li>
+          <li><h3>Audit-ready by default</h3><p>Every record carries the rule it satisfies, so the audit file builds as you work — not rebuilt when the auditor calls.</p></li>
+        </ul>
+      </div>
+      <div>
+        <div class="top-card">
+          <div class="top-card-panel">
+            <img src="/static/img/platform/integrations-panel.webp" width="563" height="391" alt="Integrations, live streams: OPC-UA from a compressor station historian (1,240 tags), Modbus TCP from a metering skid RTU cluster (streaming), MQTT from remote site edge gateways (18 sites), and a bi-directional REST API for EAM work order sync." loading="lazy">
+          </div>
+          <p>Historian and SCADA streams with backfill; REST, GraphQL, and webhooks; and two-way EAM and ERP sync over a versioned API. One schema at every ingestion point.</p>
+          <a class="text-action" href="/telemetry">See telemetry and anomaly detection</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">From the field to the filing. <span>Crews capture the work at the asset, the record maps it to the rule, and the trail shows who did what.</span></h2>
     </div>
 
     <div class="capability">
       <div>
-        <h3>Data &amp; integrations</h3>
-        <p>Operational data, meet your system of record. Assetas sits alongside the systems you already run and pulls their data into one unified asset-based record. Conflict-free sync with unified schemas across all ingestion points.</p>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h4>APIs &amp; ingestion</h4><p>REST, webhooks, JSON, and GraphQL plus scheduled and streaming ingestion.</p></li>
-          <li><h4>Historian &amp; SCADA</h4><p>Connectors with backfill, so historical trends land alongside live reads.</p></li>
-          <li><h4>Bi-directional sync</h4><p>Sync with EAM/ERP systems over a documented, versioned API.</p></li>
-          <li><h4>Threshold rules</h4><p>Trigger inspections or work orders the moment a reading drifts out of spec.</p></li>
-        </ul>
-        <p class="after-rows"><a class="text-action" href="/telemetry">See telemetry and anomaly detection</a></p>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/platform/integrations-panel.webp" width="563" height="391" alt="Integrations, live streams: OPC-UA from a compressor station historian (1,240 tags), Modbus TCP from a metering skid RTU cluster (streaming), MQTT from remote site edge gateways (18 sites), and a bi-directional REST API for EAM work order sync." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <div>
         <h3>Mobile field capture</h3>
-        <p>The field, captured where it happens. Crews record inspections at the asset with dispatch, photos, geotagging, smart logic, and workflows. No clipboards, no re-keying back at the office.</p>
+        <p>Crews record the inspection at the asset: offline, timestamped, and geotagged, with photos and signatures. No clipboards, no re-keying back at the office.</p>
         <ul class="feature-runs feature-runs--stack">
-          <li><h4>Offline-first</h4><p>Complete rounds with no signal; nothing is lost, nothing is invented on sync.</p></li>
-          <li><h4>Guided inspections</h4><p>Surface only the applicable requirements to save time and frustration.</p></li>
-          <li><h4>Photo, geotag, sign</h4><p>Attach rich data to each record at the point of capture.</p></li>
-          <li><h4>Conflict-free sync</h4><p>Preserves original capture time — not upload time — for a defensible record.</p></li>
+          <li><h4>Offline-first</h4><p>Finish a round with no signal. Nothing is lost on sync, and nothing is filled in after the fact.</p></li>
+          <li><h4>Guided inspections</h4><p>The form shows only the requirements that apply to that asset.</p></li>
+          <li><h4>Capture time kept</h4><p>Sync keeps the original capture time, not the upload time, so offline work holds up.</p></li>
         </ul>
-        <p class="after-rows"><a class="text-action" href="/trek">See Trek, the mobile app</a></p>
       </div>
       <div class="capability-media">
         <img src="/static/img/platform/mobile-capture-phone.webp" width="352" height="661" alt="Phone showing an offline inspection round on Pipeline Segment 7 (PHMSA 192.739 valve inspection) with 4 records queued: no leakage observed, 742 psi within spec, a geotagged photo, and a Sign &amp; queue button." loading="lazy">
       </div>
     </div>
 
-    <div class="capability">
+    <div class="capability capability--flip">
       <div>
         <h3>Compliance engine</h3>
-        <p>Every record knows its requirement. Turn "are we compliant?" from a fire drill into a live status you can see any day of the year. Map every asset to specific obligations.</p>
+        <p>Every record knows its requirement. Map each asset to its obligations, and "are we compliant?" becomes a status you can check any day of the year, not a fire drill before the audit.</p>
         <ul class="feature-runs feature-runs--stack">
-          <li><h4>Requirements library</h4><p>Site permits, PHMSA, EPA, DoD, and state commission frameworks — extensible to yours.</p></li>
-          <li><h4>Live status</h4><p>What's satisfied, what's due, and what's overdue, by asset and by site.</p></li>
-          <li><h4>Evidence packages</h4><p>Assembled from the underlying records — GPS, time completed, user, photos.</p></li>
-          <li><h4>Change-aware</h4><p>Update a requirement once and every mapped record reflects it.</p></li>
+          <li><h4>Requirements library</h4><p>Site permits, PHMSA, EPA, DoD, and state commission rules, extensible to your own.</p></li>
+          <li><h4>Live status</h4><p>Satisfied, due, and overdue, by asset and by site. Update a requirement once and every mapped record follows.</p></li>
+          <li><h4>Evidence packages</h4><p>Built from the underlying records: who did the work, when, where, and the photos.</p></li>
         </ul>
       </div>
       <div class="capability-media">
@@ -107,15 +137,14 @@ cta:
       </div>
     </div>
 
-    <div class="capability capability--flip">
+    <div class="capability">
       <div>
         <h3>Complete audit trail</h3>
-        <p>Nothing changes without leaving a trace. When an auditor asks who did what and when, the answer is already on record — not reconstructed after the fact.</p>
+        <p>Nothing changes without leaving a trace. When an auditor asks who did what and when, the answer is already on the record — not reconstructed after the fact.</p>
         <ul class="feature-runs feature-runs--stack">
-          <li><h4>Full history</h4><p>Field-level before and after values on every change, attributed to a user.</p></li>
           <li><h4>Immutable logs</h4><p>Every create, edit, sync, and sign-off is logged with the user, time, and prior value.</p></li>
-          <li><h4>Sync provenance</h4><p>Distinguishes capture time from upload time, so offline work holds up.</p></li>
-          <li><h4>Export on demand</h4><p>Any asset, dataset, date range, or requirement.</p></li>
+          <li><h4>Roles &amp; sign-off</h4><p>Technicians capture, reviewers sign off, auditors read. Roles reach down to the site, the team, and the field.</p></li>
+          <li><h4>Export on demand</h4><p>By asset, dataset, date range, or requirement.</p></li>
         </ul>
       </div>
       <div class="capability-media">
@@ -125,7 +154,8 @@ cta:
   </div>
 </section>
 
-<section class="statement">
+<section class="statement statement--fan" data-play-once data-loop>
+  {% include "partials/statement-rays.njk" %}
   <div class="container">
     <p>Crews capture <em>once</em>.</p>
     <p>Compliance reports generate from the same record.</p>
@@ -134,26 +164,122 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Enterprise-grade where it counts. <span>Reporting, access, and security on the same live record.</span></h2>
+    {#- The quote and figures also appear on home (proof band), /assets and /defense; keep them in step. -#}
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
+          <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
+        </div>
+      </figure>
+      <div>
+        <ul class="stat-row stat-row--stack" data-count="off">
+          <li><p class="stat">34,632</p><p>maintainable assets across 57 countries</p><p class="stat-source">— Water Mission</p></li>
+          <li><p class="stat">32%</p><p>less time completing &amp; submitting inspections</p><p class="stat-source">— Laramie Energy</p></li>
+          <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p><p class="stat-source">— 437th MXS, US Air Force</p></li>
+        </ul>
+        <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the Laramie Energy case study ↗</a>
+      </div>
     </div>
-    <div class="grid">
-      <div class="top-card">
-        <h3>Reporting</h3>
-        <p>Turn the live record into scheduled reports, dashboards, and regulator-ready exports — assembled from source data, not copied into a deck.</p>
-        <ul class="tags"><li>Dashboards</li><li>Regulator formats</li><li>Formatted reports</li><li>Email delivery</li></ul>
-        <div class="after-rows"><a class="text-action" href="/reporting">See Reporting</a></div>
+  </div>
+</section>
+
+<section class="section" id="modules">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every module writes to the same record. <span>Start with the one your audit depends on; the rest read and write the same data.</span></h2>
+    </div>
+    {#- One card per Platform menu page, icons from nav.json. The art variants are styles, not topics (see /assets). -#}
+    <div class="rail rail--story" role="group" aria-label="Platform modules">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
-      <div class="top-card">
-        <h3>Roles &amp; permissions</h3>
-        <p>Role-based access down to the field, site, and team structure. Technicians capture, reviewers sign off, auditors read.</p>
-        <ul class="tags"><li>RBAC</li><li>HIPAA</li><li>Site and team scoping</li></ul>
-      </div>
-      <div class="top-card">
-        <h3>Security posture</h3>
-        <p>Encryption in transit and at rest, single sign-on, and a controls program aligned to the standards regulated operators are held to.</p>
-        <ul class="tags"><li>Zero Trust</li><li>SOC 2 aligned</li><li>AES encryption</li><li>SSO/SAML</li></ul>
-        <div class="after-rows"><a class="text-action" href="/security">See platform security</a></div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--association">
+            <img class="rail-card-icon" src="/static/img/icons/assets.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Assets</h3>
+          </div>
+          <p>One registry: nameplate data, hierarchy, history, and the rules each asset falls under.</p>
+          <a class="text-action" href="/assets">See the asset registry</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--forms">
+            <img class="rail-card-icon" src="/static/img/icons/forms.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Smart Forms</h3>
+          </div>
+          <p>Offline inspection forms with photos, GPS, and signatures, mapped to their requirement.</p>
+          <a class="text-action" href="/forms">See Smart Forms</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--compliance">
+            <img class="rail-card-icon" src="/static/img/icons/compliance.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Compliance</h3>
+          </div>
+          <p>Permits, conditions, and findings tracked against the rule, with live status by site.</p>
+          <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--telemetry">
+            <img class="rail-card-icon" src="/static/img/icons/sensor-feeds.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Telemetry</h3>
+          </div>
+          <p>SCADA and historian feeds on the asset, watched against each one's own baseline.</p>
+          <a class="text-action" href="/telemetry">See telemetry</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--anomaly">
+            <img class="rail-card-icon" src="/static/img/icons/regulatory-emissions.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Emissions</h3>
+          </div>
+          <p>GHG inventory and permit limits calculated from the field records.</p>
+          <a class="text-action" href="/platform/emissions">See emissions</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--depreciation">
+            <img class="rail-card-icon" src="/static/img/icons/workflows.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Workflows</h3>
+          </div>
+          <p>Work orders routed to the right crew, and overdue items escalated before they become findings.</p>
+          <a class="text-action" href="/workflows">See Workflow Automation</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--documentation">
+            <img class="rail-card-icon" src="/static/img/icons/aggregate.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Reporting</h3>
+          </div>
+          <p>Dashboards, scheduled reports, and regulator-ready exports, built from source records.</p>
+          <a class="text-action" href="/reporting">See Reporting</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--attributes">
+            <img class="rail-card-icon" src="/static/img/icons/ai-node.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">AI</h3>
+          </div>
+          <p>Models that read the structured record: sensor feeds, notes, permits, and photos.</p>
+          <a class="text-action" href="/ai">See the AI models</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--location">
+            <img class="rail-card-icon" src="/static/img/icons/capture.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Trek</h3>
+          </div>
+          <p>The field app for iOS, Android, and Windows. Rounds run offline and sync to the record.</p>
+          <a class="text-action" href="/trek">See Trek, the mobile app</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--compliance">
+            <img class="rail-card-icon" src="/static/img/icons/risk-controls.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Security</h3>
+          </div>
+          <p>Zero-Trust on Microsoft Azure: TLS 1.2+ in transit, AES-256 at rest, SSO with MFA.</p>
+          <a class="text-action" href="/security">See platform security</a>
+        </article>
       </div>
     </div>
   </div>
@@ -162,26 +288,13 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Better operations run on one honest record. <span>What operators see once field data and workflows live in one system.</span></h2>
-    </div>
-    <ul class="stat-row">
-      <li><p class="stat">1</p><p>source of truth for every asset, site, crew, and permit</p></li>
-      <li><p class="stat">0</p><p>re-keying between the field and the office</p></li>
-      <li><p class="stat">Live</p><p>operational status — issues surface the moment data drifts</p></li>
-      <li><p class="stat">100%</p><p>of records mapped to the requirement they satisfy</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Where today's operational data meets tomorrow's AI. <span>AI is only as good as the data underneath it. Structured, governed, requirement-mapped records are the prerequisite for AI you can trust in a regulated operation — not a bolt-on afterward.</span></h2>
+      <h2 class="headline-run">AI that works on the record. <span>A model is only as good as the data it reads. Each Assetas model reads the same structured, requirement-mapped record the rest of the platform builds.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Consistent entities</h3><p>One naming scheme and schema across every asset, site, and record.</p></li>
-      <li><h3>Governed &amp; traceable</h3><p>Full lineage and access control — you know where every value came from.</p></li>
-      <li><h3>Requirement-labeled</h3><p>Records already carry the context that makes them useful to a model.</p></li>
+      <li><h3>Anomaly detection</h3><p>Reads SCADA and historian feeds and flags a reading that drifts from that asset's learned baseline, before it breaches a limit.</p></li>
+      <li><h3>Permit retrieval</h3><p>Reads your permit text and answers against it, citing the condition in your document.</p></li>
+      <li><h3>Equipment recognition</h3><p>Reads a photo of a nameplate or stencil and matches the make, model, and serial to the asset registry.</p></li>
+      <li><h3>Sentiment analysis</h3><p>Reads inspection and work order notes and flags language that signals urgency, for a person to review.</p></li>
     </ul>
   </div>
 </section>

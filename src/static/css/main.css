@@ -767,7 +767,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement p { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1.2; color: var(--color-on-fill); }
 .statement p + p { color: var(--color-on-dark-muted); }
 .statement em { font-style: normal; color: var(--color-amber); }
-/* Fan statement (/assets): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
+/* Fan statement (/assets, /platform; the SVG is partials/statement-rays.njk): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
    edge and running past the frame (.statement-rays, inline SVG, sliced to fill), over a faint amber glow. With
    data-play-once the lines sweep out once from the vertical to the sides and the text rises in. Then, with
    data-loop, a 10 s cycle repeats: an amber wave leaves the hub, sparks run out to 39 dots that flash amber and

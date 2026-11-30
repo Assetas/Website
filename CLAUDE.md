@@ -35,8 +35,8 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--audio]
 - **Environments:** `SITE_ENV` drives `src/_data/site.js` (`url`, `pathPrefix`, `noindex`, `gaId`). It also holds `formAction` and `formAccessKey` (Web3Forms; public by design) and `trekRelease`.
 - **Links:** root-relative (`/contact`, `/static/...`). `HtmlBasePlugin` adds `/Website/` to HTML attributes but not inside `<script>`; there, use the `url` filter.
 - **Pages:** one `src/*.njk` (or `src/platform/`, `src/assets/`) each, with `permalink: /slug.html`; Pages serves it extensionless. Keep URLs stable; add a redirect if one moves. `/platform` and `/assets` build twice (`x.html` and `x/index.html`) because their folders hold child pages; the duplicates stay out of the sitemap and the 404 index. `cleanUrl` strips `.html` for canonicals and the sitemap.
-- **Front matter:** `layout: layouts/base.njk`, `title`, `description`, `permalink`. Optional: `canonicalPath`, `ogImage`, `sitemap: false`, `pageClass`, `cta: { heading, text, button, url, second: { button, url } }`, and the script flags below.
-- **Shell:** `layouts/base.njk` (meta, OG, Organization and WebSite JSON-LD on home, GA) + `_includes/partials/`. Menus, footer, social and legal links: `src/_data/nav.json` (`intro` per menu; `blurb` plus `icon` or `image` per child). From 64rem the header menus open as CSS-only panels; below, a drawer.
+- **Front matter:** `layout: layouts/base.njk`, `title`, `description`, `permalink`. Optional: `canonicalPath`, `ogImage`, `sitemap: false`, `pageClass`, `cta: { heading, text, button, url, second: { button, url } }`, `softwareApp: true` (SoftwareApplication JSON-LD), and the script flags below.
+- **Shell:** `layouts/base.njk` (meta, OG, Organization and WebSite JSON-LD on home, SoftwareApplication where `softwareApp` is set, GA) + `_includes/partials/`. Menus, footer, social and legal links: `src/_data/nav.json` (`intro` per menu; `blurb` plus `icon` or `image` per child). From 64rem the header menus open as CSS-only panels; below, a drawer.
 - **Static files:** `src/static/` publishes to `/static/` (`/assets` is a page).
 
 ### Scripts
@@ -48,7 +48,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--audio]
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
 | `rail.js` | `rail: true` | home, `/industry`, `/defense`, `/municipality`, `/assets`, most Platform pages | Card rails: arrows, keys, mouse drag, slide tabs (`data-rail-to`) |
 | `flow.js` | `flow: true` | home | The product film; all timing is in the markup |
-| `tour.js` | `tour: true` | `/assets` | Chapter list that jumps the tour video |
+| `tour.js` | `tour: true` | `/assets`, `/platform` | Chapter list that jumps the tour video |
 | `survey.js` | `survey: true` | `/ldar` | Canvas survey diagram with a pause button |
 | `compare.js` | `compare: true` | `/pricing` | Compare-table marks and row highlight |
 | `stepper.js` | `stepper: true` | none | Unused; see Backlog |
@@ -66,7 +66,7 @@ Shared behaviors in `menu.js`:
 - **404 page:** `src/404.njk`. Its inline script uses the `pageIndex` filter and `redirects.json` to forward near misses (case, trailing slash, `.htm`, dashes/underscores), else suggests the three closest pages. Works without JS.
 - **Trek downloads:** zips live on the GitHub Release `trek-v4.0.2.0` (over git's 100 MB limit). New version: publish a release, update `site.trekRelease`.
 - **Hidden pages** (not in nav or sitemap): `/design-system` (the visual reference), `/ldar-rule-map` (static as of Nov 19, 2026, linked from the `/ldar` stat row; recheck every status when you change its date) and `/assets/telemetry`, `/assets/compliance`, `/assets/operations` (their values come from the demo records in `managing-assets.mp4` and `telemetry-and-anomaly-detection.mp4`; keep them in step).
-- **Kept in step by hand:** the home pricing teaser and `/pricing` (every figure and line).
+- **Kept in step by hand:** the home pricing teaser, the SoftwareApplication offers in `base.njk` and `/pricing` (every figure and line).
 
 ## Design rules
 
@@ -76,7 +76,7 @@ Shared behaviors in `menu.js`:
   |---|---|---|---|
   | Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | navy (`.hero--engine` on home, `.hero--navy`) with a two-voice `.hero-statement` | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
   | Program | `/programs`, `/ldar`, `/spcc` | blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.story`, FAQ |
-  | Platform | `/platform` and every Platform page, `/assets/*` | white `.hero--light` with `.hero-screen` (real screen) or `.hero-visual` (drawn card) | `.feature-runs`, `.capability`, `.rail--story`, navy `.statement`, `.story` |
+  | Platform | `/platform` and every Platform page, `/assets/*` | white `.hero--light` with `.hero-screen` (real screen) or `.hero-visual` (drawn card) | `.feature-runs`, `.capability`, `.tour`, `.rail--story`, `.statement` (navy; the light `.statement--fan` on `/assets` and `/platform`), `.story`, `.logo-strip` |
 
 - **Components:** change a component in `main.css`, never per page, so every page improves together.
 - **Tokens:** `src/static/css/tokens.css` holds every color, font, size and spacing value, with contrast notes. `main.css` uses only tokens; add one if the scale lacks it.
@@ -139,11 +139,11 @@ Nothing changes in DNS until we decide to go live. Then:
 - `/ldar` export card due dates (checked Nov 20, 2026): subpart W Mar 31 (RY2025 extended to Mar 10, 2027); OOOOb "Startup anniversary" wording (60.5420b(b) text unverified); Texas EI Mar 31; Colorado ONGAEIR Jun 30.
 - `/ldar-rule-map` rows (as of Nov 19, 2026), with whoever owns regulatory claims. Watch: OOOOb/c reconsideration, OOOOc state plans (due Jan 22, 2027), BLM 3179 replacement, withdrawn PHMSA LDAR rule, proposed subpart W suspension to 2034. Swap CA, NM and WY secondary sources for rule text. Unmapped: OH, WV, ND, OK, LA, NJ/IL/DE refineries.
 - `/ldar` proof: Laramie's quote is the generic "game-changer" line; get an LDAR-specific one. 45% and 53% (also on `/programs`, `/oilandgas`) have no source; only 32% is credited.
-- Page-system restructure (Nov 28, 2026): `/ai` credits a permit extraction to Wind River Resources (not a client); `/security` and `/platform` certification-like tags (SOC 2, ISO 27001, Azure Government, HIPAA, "100% of records mapped"); `/municipality` CIP/GASB 34 wording; unsourced stats on `/municipality` (18%, 60%, 12k) and `/infrastructure` (28%, 35%, 60%, $1.8B+); tag shading on `/compliance` and `/platform/emissions`; emissions FAQ WEC dates.
+- Page-system restructure (Nov 28, 2026): `/ai` credits a permit extraction to Wind River Resources (not a client); `/security` certification-like tags (SOC 2, ISO 27001, Azure Government, HIPAA); the `/platform` hero image (`one-data-model.webp`) still shows "Requirement mapping: 100% of records" and "Capture once, prove anywhere" (the page text and alt no longer claim it; re-render the image or confirm); `/municipality` CIP/GASB 34 wording; unsourced stats on `/municipality` (18%, 60%, 12k) and `/infrastructure` (28%, 35%, 60%, $1.8B+); tag shading on `/compliance` and `/platform/emissions`; emissions FAQ WEC dates.
 - `/assets` hub: historical location tracking, "parent/child/flow associations", the regulation tags, bulk import and the Trek walkdown in "Start from the records you have". "No Operational Excellence without an asset" keeps its capitals as requested.
 - `/assets` children: runtime-vs-book-value reporting (the utilization panel is a drawn placeholder), depreciation methods besides declining balance, the `/assets/compliance` regulatory lines.
 - Home: Enterprise apps line (ERP, GIS, Active Directory, SharePoint sync); hero image is AI-generated and its panel figures made up; flow film demo names (Roberts, Jane; Duong, Tom is a real Assetas name; Logevall, Fred) and the edited Title V permit (no Meeker County exists, and Region 8 wouldn't issue that permit); Water Mission figure shows scale, not an outcome.
-- `/defense` Air Force stats: 92% (check-in time) and 80% (lost-tool search) pairings.
+- `/defense` Air Force stats: 92% (check-in time) and 80% (lost-tool search) pairings (92% also on home and `/platform`).
 - `/pricing` compare table tier values for the ten newer rows (bulk import through security documentation).
 
 **Waiting on assets or input:**
@@ -156,17 +156,17 @@ Nothing changes in DNS until we decide to go live. Then:
 - Contact form: send one test from the preview and confirm it reaches sales@assetas.com.
 - Preview analytics: create a separate GA4 property if preview data is wanted.
 
-**Copy to review:** `nav.json` intros and blurbs; `/programs`; H1s on `/telemetry` and `/reporting`; home's new section heads and feature lines; the SEO-pass lines of Nov 29, 2026 (category-first leads on the industry pages, `/ldar` and `/programs`; new titles and descriptions).
+**Copy to review:** `nav.json` intros and blurbs; `/programs`; H1s on `/telemetry` and `/reporting`; home's new section heads and feature lines; the SEO-pass lines of Nov 29, 2026 (category-first leads on the industry pages, `/ldar` and `/programs`; new titles and descriptions); the `/platform` rewrite of Nov 30, 2026 (new H1, AI section naming each model and what it reads, proof section, tour chapter titles, module rail lines).
 
 **Backlog:**
 - Spacing: `page--spacious` is on every page-system page. Move its values into the base `.section`, `.section--dark`, `.cta-band`, hero and `.section-head` rules, then drop the class. `/about`, the legal pages, `/trek-app-downloads` and `/ldar-rule-map` still use the base rhythm.
-- Closing bands: `/ldar` hand-writes its band (with `cta-band--accent`, which has no CSS); `/about`, the legal pages and `/trek-app-downloads` have none. The partial's lead always prints, so pages that set only `cta.heading` show the default line; give each a `cta.text`. Remove `cta.accent` (only `/platform` sets it). Confirm `/contact`'s band.
+- Closing bands: `/ldar` hand-writes its band (with `cta-band--accent`, which has no CSS); `/about`, the legal pages and `/trek-app-downloads` have none. The partial's lead always prints, so pages that set only `cta.heading` show the default line; give each a `cta.text`. Confirm `/contact`'s band.
 - Dead CSS and JS: `.tile*`, `.testimonial*`, `.steps`, `.chip-band`, old `.card` grids, `.split-card` outside `/spcc`, `.stepper` and `stepper.js`. Audit and remove.
 - Tokens: replace the raw spacing values and font sizes in `main.css`.
 - `video/realtime-chart.mp4` is an unprocessed screen recording; run it through `import-media.mjs`.
 - Performance: `srcset` (`@11ty/eleventy-img`), self-hosted and preloaded Inter, no layout shift, `fetchpriority="high"` on hero images, `hero-engine.webp` under 200 KB, re-encode the videos on `/trek`, `/compliance`, `/reporting`. Target 95+ in every Lighthouse category (accessibility was 100 before the Blueprint redesign).
 - Accessibility: captions or transcripts for any narrated video.
-- SEO (from `review-seo`, Nov 29, 2026; rerun before going live): SoftwareApplication, VideoObject and BreadcrumbList JSON-LD; more depth on `/trek`, `/reporting`, `/telemetry`, `/programs`; decide whether "See Compliance & Emissions" links to `/compliance` should read "See Compliance"; per-page og images; sitemap or `noindex` for the hidden pages once confirmed; per-page `noindex` for `/design-system` and `/contact-thanks`; link `/trek-app-downloads` from `/trek` or drop it from the sitemap; "OOOOB/C" → "OOOOb/c" in a `/programs` tag.
+- SEO (from `review-seo`, Nov 29, 2026; rerun before going live): VideoObject and BreadcrumbList JSON-LD (SoftwareApplication is on `/platform`); more depth on `/trek`, `/reporting`, `/telemetry`, `/programs`; decide whether "See Compliance & Emissions" links to `/compliance` should read "See Compliance"; per-page og images; sitemap or `noindex` for the hidden pages once confirmed; per-page `noindex` for `/design-system` and `/contact-thanks`; link `/trek-app-downloads` from `/trek` or drop it from the sitemap; "OOOOB/C" → "OOOOb/c" in a `/programs` tag.
 - Contextual links to `/pricing` beyond the header, footer and home teaser.
 
 **Decided, don't reopen without asking:** Industry, Programs and Platform stay the menu groups; `/oilandgas`, `/ldar` and `/spcc` stay separate pages; Pricing has no FAQ; Security stays under Platform.

@@ -58,6 +58,28 @@
   }
   </script>
   {%- endif %}
+  {%- if softwareApp %}
+  {#- The product, for pages that set `softwareApp: true` (/platform). Prices follow /pricing; keep them in step. -#}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Assetas",
+    "url": "{{ canonical }}",
+    "description": {{ description | dump | safe }},
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web, iOS, Android, Windows",
+    "offers": [
+      { "@type": "Offer", "name": "Standard", "price": "0", "priceCurrency": "USD", "url": "{{ '/pricing' | absoluteUrl }}" },
+      { "@type": "Offer", "name": "Professional", "price": "60", "priceCurrency": "USD", "url": "{{ '/pricing' | absoluteUrl }}",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "60", "priceCurrency": "USD", "unitText": "per user a month" } },
+      { "@type": "Offer", "name": "Enterprise", "price": "90", "priceCurrency": "USD", "url": "{{ '/pricing' | absoluteUrl }}",
+        "priceSpecification": { "@type": "UnitPriceSpecification", "price": "90", "priceCurrency": "USD", "unitText": "per user a month" } }
+    ],
+    "publisher": { "@type": "Organization", "name": "Assetas Inc.", "url": "{{ '/' | absoluteUrl }}" }
+  }
+  </script>
+  {%- endif %}
 
   <link rel="icon" href="/static/img/brand/favicon.ico" sizes="48x48 32x32">
   <link rel="preconnect" href="https://fonts.googleapis.com">
