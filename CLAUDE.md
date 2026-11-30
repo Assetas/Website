@@ -48,7 +48,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpe
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop`, `data-scroll-hide` |
 | `rail.js` | `rail: true` | home, `/industry`, `/defense`, `/municipality`, `/assets`, most Platform pages | Card rails: arrows, keys, mouse drag, slide tabs (`data-rail-to`) |
 | `flow.js` | `flow: true` | home | The product film; all timing is in the markup |
-| `tour.js` | `tour: true` | `/assets`, `/platform` | Chapter list that jumps the tour video |
+| `tour.js` | `tour: true` | `/assets` | Chapter list that jumps the tour video |
 | `survey.js` | `survey: true` | `/ldar` | Canvas survey diagram with a pause button |
 | `compare.js` | `compare: true` | `/pricing` | Compare-table marks and row highlight |
 | `stepper.js` | `stepper: true` | none | Unused; see Backlog |
@@ -77,7 +77,7 @@ Shared behaviors in `menu.js`:
   |---|---|---|---|
   | Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | navy (`.hero--engine` on home, `.hero--navy`) with a two-voice `.hero-statement` | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
   | Program | `/programs`, `/ldar`, `/spcc` | blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.story`, FAQ |
-  | Platform | `/platform` and every Platform page, `/assets/*` | white `.hero--light` with `.hero-screen` (real screen) or `.hero-visual` (drawn card); `/platform` uses `.hero--desk` (real device screens grouped on a full-bleed grid, cropped by the edges) | `.feature-runs`, `.capability`, `.tour`, `.rail--story`, `.statement` (navy; the light `.statement--fan` on `/assets` and `/platform`), `.story`, `.logo-strip` |
+  | Platform | `/platform` and every Platform page, `/assets/*` | white `.hero--light` with `.hero-screen` (real screen) or `.hero-visual` (drawn card); `/platform` uses `.hero--desk` (real device screens grouped on a full-bleed grid, cropped by the edges) | `.feature-runs`, `.capability`, `.tour`, `.infographic`, `.rail--story`, `.statement` (navy; the light `.statement--fan` on `/assets` and `/platform`), `.story`, `.logo-strip` |
 
 - **Components:** change a component in `main.css`, never per page, so every page improves together.
 - **Tokens:** `src/static/css/tokens.css` holds every color, font, size and spacing value, with contrast notes. `main.css` uses only tokens; add one if the scale lacks it.
@@ -145,6 +145,7 @@ Nothing changes in DNS until we decide to go live. Then:
 - `/assets` hub: historical location tracking, "parent/child/flow associations", the regulation tags, bulk import and the Trek walkdown in "Start from the records you have". "No Operational Excellence without an asset" keeps its capitals as requested.
 - `/assets` children: runtime-vs-book-value reporting (the utilization panel is a drawn placeholder), depreciation methods besides declining balance, the `/assets/compliance` regulatory lines.
 - Home: Enterprise apps line (ERP, GIS, Active Directory, SharePoint sync); hero image is AI-generated and its panel figures made up; flow film demo names (Roberts, Jane; Duong, Tom is a real Assetas name; Logevall, Fred) and the edited Title V permit (no Meeker County exists, and Region 8 wouldn't issue that permit); Water Mission figure shows scale, not an outcome.
+- `/platform` infographic: the P-F curve spacing, Pump P-101 work order and January–June tCO₂e bars are illustrative and no longer labeled as such; "default models" for anomaly detection is a product claim to confirm.
 - `/defense` Air Force stats: 92% (check-in time) and 80% (lost-tool search) pairings (92% also on home and `/platform`).
 - `/pricing` compare table tier values for the ten newer rows (bulk import through security documentation).
 
@@ -158,7 +159,7 @@ Nothing changes in DNS until we decide to go live. Then:
 - Contact form: send one test from the preview and confirm it reaches sales@assetas.com.
 - Preview analytics: create a separate GA4 property if preview data is wanted.
 
-**Copy to review:** `nav.json` intros and blurbs; `/programs`; H1s on `/telemetry` and `/reporting`; home's new section heads and feature lines; the SEO-pass lines of Nov 29, 2026 (category-first leads on the industry pages, `/ldar` and `/programs`; new titles and descriptions); the `/platform` rewrite of Nov 30, 2026 (new H1, AI section naming each model and what it reads, proof section, tour chapter titles, module rail lines, the short hero line and the three hero callouts).
+**Copy to review:** `nav.json` intros and blurbs; `/programs`; H1s on `/telemetry` and `/reporting`; home's new section heads and feature lines; the SEO-pass lines of Nov 29, 2026 (category-first leads on the industry pages, `/ldar` and `/programs`; new titles and descriptions); the `/platform` rewrite of Nov 30, 2026 (new H1, AI section naming each model and what it reads, proof section, tour chapter titles, module rail lines, the short hero line and the three hero callouts; the 30-second infographic titles and captions).
 
 **Backlog:**
 - Spacing: `page--spacious` is on every page-system page. Move its values into the base `.section`, `.section--dark`, `.cta-band`, hero and `.section-head` rules, then drop the class. `/about`, the legal pages, `/trek-app-downloads` and `/ldar-rule-map` still use the base rhythm.
