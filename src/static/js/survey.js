@@ -1,4 +1,4 @@
-/* Survey map: a diagram of one facility record branching to pads, equipment and components, drawn
+/* Survey map: a diagram of one facility record branching to sites, equipment and components, drawn
    on <canvas class="survey-canvas"> inside .survey-map. Loaded only on pages with `survey: true` (currently
    /ldar). Pulses run from the record out to components; amber dots are leak findings that flare, with a "WO" (work order) tag, when a pulse
    reaches them. Colors come from the --color-survey-* tokens. It pauses offscreen and in a background tab,
@@ -24,23 +24,24 @@
 
   // The Assetas alpha mark at the record: a hidden <img class="survey-mark"> in .survey-map (so the build adds
   // the path prefix); until it loads, or without it, the record is drawn as a ringed blue dot
-  var mark = box.querySelector(".survey-mark"), MARK = 26;
+  var mark = box.querySelector(".survey-mark"), MARK = 26, DISC = 21;  // mark size; radius of the disc behind it, clear of its corners
   function markReady() { return mark && mark.complete && mark.naturalWidth > 0; }
 
+  var SITES = ["David 23-07", "Grand Valley CS", "TEX Terminal", "Valencia Refinery"];  // the first two on narrow screens
   var EQUIPMENT = ["Wellhead", "Separator", "Tank battery", "Compressor", "Dehydrator", "Pneumatics", "Flare", "Meter run"];
   var seed, root, leaves, size = "";
 
   // The same diagram on every visit: a small seeded generator instead of Math.random
   function rand() { seed = seed * 16807 % 2147483647; return (seed - 1) / 2147483646; }
 
-  // Root (labeled Assetas Dispatch) > pads > equipment > components; fewer branches on narrow screens
+  // Root (labeled Assetas Dispatch) > sites > equipment > components; fewer branches on narrow screens
   function build(narrow) {
     seed = 11;
     leaves = [];
     root = { label: "Assetas Dispatch", kids: [] };
     var pads = narrow ? 2 : 4, k = 0;
     for (var p = 0; p < pads; p++) {
-      var pad = { label: "Pad " + "ABCD".charAt(p), kids: [] };
+      var pad = { label: SITES[p], kids: [] };
       var eq = narrow ? 2 : 2 + Math.floor(rand() * 2);
       for (var e = 0; e < eq; e++) {
         var unit = { label: EQUIPMENT[k++ % EQUIPMENT.length], kids: [] };
@@ -175,9 +176,9 @@
       if (!node.kids) return;
       if (depth === 0 && markReady()) {
         ctx.fillStyle = rgba(BG, 1);
-        ctx.beginPath(); ctx.arc(node.x, node.y, MARK * 0.62, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(node.x, node.y, DISC, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = rgba(PULSE, 0.35); ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.arc(node.x, node.y, MARK * 0.62, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(node.x, node.y, DISC, 0, Math.PI * 2); ctx.stroke();
         ctx.drawImage(mark, node.x - MARK / 2, node.y - MARK / 2, MARK, MARK);
       } else if (depth === 0) {
         ctx.fillStyle = rgba(PULSE, 1);
@@ -197,7 +198,7 @@
     ctx.textBaseline = "middle";
     ctx.font = "600 12px " + FONT;
     ctx.textAlign = "left";
-    ctx.fillText(root.label, root.x + (markReady() ? MARK * 0.62 + 8 : 16), root.y);
+    ctx.fillText(root.label, root.x + (markReady() ? DISC + 8 : 16), root.y);
     ctx.font = "500 11px " + FONT;
     root.kids.forEach(function (pad) {
       ctx.fillText(pad.label, pad.x + 9, pad.y);
