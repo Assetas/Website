@@ -122,6 +122,7 @@
   --shadow-hover: 0 20px 40px -24px rgb(0 109 255 / 0.6);
   /* A filter, not a box-shadow: follows the alpha edge of a cut-out image such as a phone frame */
   --shadow-cutout: drop-shadow(0 24px 28px rgb(2 27 78 / 0.45)) drop-shadow(0 4px 8px rgb(2 27 78 / 0.25));
+  --shadow-cutout-light: drop-shadow(0 24px 28px rgb(110 120 135 / 0.28)) drop-shadow(0 4px 8px rgb(110 120 135 / 0.18)); /* ...in light gray, for devices on the white desk hero */
 
   /* Fonts: Inter for everything (variable, with optical sizes) */
   --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;

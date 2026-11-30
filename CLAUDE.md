@@ -21,13 +21,13 @@ npm run build                        # preview: /Website/ prefix, noindex, no GA
 SITE_ENV=production npm run build    # www.assetas.com: no prefix, indexable, GA4
 npm run check                        # the gate (needs a running server)
 node tools/audit.mjs [--base URL]    # titles, descriptions, headings, alt text, external links
-node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--audio]
+node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpen] [--audio]
 ```
 
 - **`check`** (no unit tests; this is the gate): broken internal links and assets, pages wider than 390px, and the 404 page (loads `/spc`, expects a 404 and a suggestion). CI runs it on every push and PR to `main`; a failure blocks the deploy.
 - **Port:** `check` and `audit` default to `localhost:8080`. The `site` server in `.claude/launch.json` is on 8090: `npm run check -- --base http://localhost:8090/Website/`.
 - Both crawl `sitemap.xml`, so `sitemap: false` pages (`/ldar-rule-map`, `/assets/*`) need a manual check.
-- **`import-media`** writes to `src/static/<dest>`: images → WebP; videos → H.264 mp4 (≤1280 wide, muted unless `--audio`) + jpg poster. Needs `ffmpeg` on PATH.
+- **`import-media`** writes to `src/static/<dest>`: images → WebP (`--sharpen` for UI screenshots: light unsharp mask, quality 95); videos → H.264 mp4 (≤1280 wide, muted unless `--audio`) + jpg poster. Needs `ffmpeg` on PATH.
 - **Skills:** `github-pages-usage` (site and repo size against Pages limits), `review-seo` (crawls a production build and ranks SEO fixes; reports only, nothing saved to the repo).
 
 ## Architecture
@@ -45,7 +45,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--audio]
 
 | Script | Flag | Used on | Does |
 |---|---|---|---|
-| `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
+| `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop`, `data-scroll-hide` |
 | `rail.js` | `rail: true` | home, `/industry`, `/defense`, `/municipality`, `/assets`, most Platform pages | Card rails: arrows, keys, mouse drag, slide tabs (`data-rail-to`) |
 | `flow.js` | `flow: true` | home | The product film; all timing is in the markup |
 | `tour.js` | `tour: true` | `/assets`, `/platform` | Chapter list that jumps the tour video |
@@ -56,6 +56,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--audio]
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` on scroll-in; the component's CSS defines both.
 - **`data-loop`:** adds a pause button and `.is-paused` / `.is-offscreen`; the CSS pauses on both. Any motion over 5 s must use it (WCAG 2.2.2).
+- **`data-scroll-hide`:** adds `.is-scrolled` while the page is scrolled past 40px; the component's CSS decides what hides (the `/platform` hero callouts).
 - **Stat count-up:** `.stat` figures of 10 or more (optional `$`/`+` before, `%`/`+`/`k`/`x` after) count up once. Prices and `data-count="off"` stay static.
 - Without JS or with reduced motion, everything shows finished and still.
 
@@ -165,7 +166,7 @@ Nothing changes in DNS until we decide to go live. Then:
 - Dead CSS and JS: `.tile*`, `.testimonial*`, `.steps`, `.chip-band`, old `.card` grids, `.split-card` outside `/spcc`, `.stepper` and `stepper.js`. Audit and remove.
 - Tokens: replace the raw spacing values and font sizes in `main.css`.
 - `video/realtime-chart.mp4` is an unprocessed screen recording; run it through `import-media.mjs`.
-- Performance: a sharper phone capture for the `/platform` desk hero (`hero-phone-form.webp` is only 314 px wide); `srcset` (`@11ty/eleventy-img`), self-hosted and preloaded Inter, no layout shift, `fetchpriority="high"` on hero images, `hero-engine.webp` under 200 KB, re-encode the videos on `/trek`, `/compliance`, `/reporting`. Target 95+ in every Lighthouse category (accessibility was 100 before the Blueprint redesign).
+- Performance: 2x captures of the three `/platform` desk hero screens (the files are 314, 1246 and 799 px wide, about what they display at, so small text stays soft; import with `--quality 95`, no sharpening); `srcset` (`@11ty/eleventy-img`), self-hosted and preloaded Inter, no layout shift, `fetchpriority="high"` on hero images, `hero-engine.webp` under 200 KB, re-encode the videos on `/trek`, `/compliance`, `/reporting`. Target 95+ in every Lighthouse category (accessibility was 100 before the Blueprint redesign).
 - Accessibility: captions or transcripts for any narrated video.
 - SEO (from `review-seo`, Nov 29, 2026; rerun before going live): VideoObject and BreadcrumbList JSON-LD (SoftwareApplication is on `/platform`); more depth on `/trek`, `/reporting`, `/telemetry`, `/programs`; decide whether "See Compliance & Emissions" links to `/compliance` should read "See Compliance"; per-page og images; sitemap or `noindex` for the hidden pages once confirmed; per-page `noindex` for `/design-system` and `/contact-thanks`; link `/trek-app-downloads` from `/trek` or drop it from the sitemap; "OOOOB/C" → "OOOOb/c" in a `/programs` tag.
 - Contextual links to `/pricing` beyond the header, footer and home teaser.
