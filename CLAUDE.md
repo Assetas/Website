@@ -116,7 +116,7 @@ For all new or rewritten copy: page text, headings, buttons, `nav.json`, titles,
 
 ## GitHub Pages limits
 
-The free plan needs a public repo. On Nov 20, 2026 the built site was about 43 MB (videos 37 MB) and the repo about 41 MB; measure with the `github-pages-usage` skill.
+The free plan needs a public repo. On Nov 29, 2026 the built site was about 46 MB (videos 39 MB) and the repo about 45 MB; measure with the `github-pages-usage` skill.
 - **Hard:** site ≤ 1 GB; repo under 1 GB; git rejects files over 100 MB (large downloads go on a GitHub Release); a deploy fails after 10 minutes.
 - **Soft:** 100 GB bandwidth a month, mostly videos, so compress them. GitHub doesn't report bandwidth; watch GA4.
 - **Policy:** a marketing site only; no e-commerce or collecting passwords or payments.
