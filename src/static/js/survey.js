@@ -19,8 +19,13 @@
   }
   function rgba(c, a) { return "rgba(" + c[0] + "," + c[1] + "," + c[2] + "," + a + ")"; }
   var LINE = rgb("--color-survey-line"), INK = rgb("--color-survey-ink"), PULSE = rgb("--color-survey-pulse"),
-      LEAK = rgb("--color-survey-leak"), RING = rgb("--color-survey-ring");
+      LEAK = rgb("--color-survey-leak"), RING = rgb("--color-survey-ring"), BG = rgb("--color-bg");
   var FONT = css.getPropertyValue("--font-body").trim() || "sans-serif";
+
+  // The Assetas alpha mark at the record: a hidden <img class="survey-mark"> in .survey-map (so the build adds
+  // the path prefix); until it loads, or without it, the record is drawn as a ringed blue dot
+  var mark = box.querySelector(".survey-mark"), MARK = 26;
+  function markReady() { return mark && mark.complete && mark.naturalWidth > 0; }
 
   var EQUIPMENT = ["Wellhead", "Separator", "Tank battery", "Compressor", "Dehydrator", "Pneumatics", "Flare", "Meter run"];
   var seed, root, leaves, size = "";
@@ -165,10 +170,16 @@
       });
     }
 
-    // Junctions: the record as a ringed blue node, pads and equipment as small navy squares
+    // Junctions: the record as the alpha mark (or a ringed blue node), pads and equipment as small navy squares
     (function nodes(node, depth) {
       if (!node.kids) return;
-      if (depth === 0) {
+      if (depth === 0 && markReady()) {
+        ctx.fillStyle = rgba(BG, 1);
+        ctx.beginPath(); ctx.arc(node.x, node.y, MARK * 0.62, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = rgba(PULSE, 0.35); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.arc(node.x, node.y, MARK * 0.62, 0, Math.PI * 2); ctx.stroke();
+        ctx.drawImage(mark, node.x - MARK / 2, node.y - MARK / 2, MARK, MARK);
+      } else if (depth === 0) {
         ctx.fillStyle = rgba(PULSE, 1);
         ctx.beginPath(); ctx.arc(node.x, node.y, 5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = rgba(PULSE, 0.45); ctx.lineWidth = 1;
@@ -186,7 +197,7 @@
     ctx.textBaseline = "middle";
     ctx.font = "600 12px " + FONT;
     ctx.textAlign = "left";
-    ctx.fillText(root.label, root.x + 16, root.y);
+    ctx.fillText(root.label, root.x + (markReady() ? MARK * 0.62 + 8 : 16), root.y);
     ctx.font = "500 11px " + FONT;
     root.kids.forEach(function (pad) {
       ctx.fillText(pad.label, pad.x + 9, pad.y);
@@ -248,6 +259,7 @@
   window.addEventListener("resize", function () { if (!raf) draw(clock, false); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!raf) draw(clock, false); });
 
+  if (mark && !markReady()) mark.addEventListener("load", function () { if (!raf) draw(clock, false); });
   draw(clock, false);
   update();
 })();
