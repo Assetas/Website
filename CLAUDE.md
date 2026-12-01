@@ -48,7 +48,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpe
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
 | `rail.js` | `rail: true` | home, `/industry`, `/defense`, `/municipality`, `/assets`, most Platform pages | Card rails: arrows, keys, mouse drag, slide tabs (`data-rail-to`) |
 | `flow.js` | `flow: true` | home | The product film; all timing is in the markup |
-| `tour.js` | `tour: true` | `/assets` | Chapter list that jumps the tour video |
+| `tour.js` | `tour: true` | `/assets`, `/forms` | Chapter list that jumps the tour video |
 | `survey.js` | `survey: true` | `/ldar` | Canvas survey diagram with a pause button |
 | `compare.js` | `compare: true` | `/pricing` | Compare-table marks and row highlight |
 | `stepper.js` | `stepper: true` | none | Unused; see Backlog |
@@ -138,6 +138,7 @@ Nothing changes in DNS until we decide to go live. Then:
 - `/ldar` stat row and subpart W point: 25+ Method 21 standards (EPA-305-D-07-001 §3.2; the "+" counts VVa, GGGa, OOOOa, OOOOb; its source line credits EPA but links our own `/ldar-rule-map`); $1,500 Waste Emissions Charge (CAA §136(c); delayed to 2034 and 40 CFR 99 repealed, so nothing is collected now); 28x GWP (40 CFR 98 Table A-1); leak duration (98.233(q), Eq. W-30); the EU Methane Regulation FAQ answer.
 - `/ldar` export card due dates (checked Nov 20, 2026): subpart W Mar 31 (RY2025 extended to Mar 10, 2027); OOOOb "Startup anniversary" wording (60.5420b(b) text unverified); Texas EI Mar 31; Colorado ONGAEIR Jun 30.
 - `/ldar-rule-map` rows (as of Nov 19, 2026), with whoever owns regulatory claims. Watch: OOOOb/c reconsideration, OOOOc state plans (due Jan 22, 2027), BLM 3179 replacement, withdrawn PHMSA LDAR rule, proposed subpart W suspension to 2034. Swap CA, NM and WY secondary sources for rule text. Unmapped: OH, WV, ND, OK, LA, NJ/IL/DE refineries.
+- `/forms` story (from `smart-forms-case-study.pdf`, which names no client: "a midsize upstream operator in Colorado's Piceance Basin"): confirm we may credit Laramie Energy with its figures and quote. The quote there ends "…stay ahead of ever-changing regulations" (its "!" set as a period); home and `/ldar` end it "…tailored perfectly to our unique needs", so confirm the client's words. The PDF gives 33% less inspection time where the site says 32%, and calls 16,776 hours both "annually" and the total (16,776 × $100 ≈ the 3-year $1.7M, so total); `/forms` says only "hours saved". Product claims from `creating-a-new-form.mp4` and nav: AI builds a form from a PDF, image, spreadsheet or document; over 100 languages; photos, GPS and signatures offline.
 - `/ldar` proof: Laramie's quote is the generic "game-changer" line; get an LDAR-specific one. 45% and 53% (also on `/programs`, `/oilandgas`) have no source; only 32% is credited.
 - Page-system restructure (Nov 28, 2026): `/ai` credits a permit extraction to Wind River Resources (not a client); `/security` certification-like tags (SOC 2, ISO 27001, Azure Government, HIPAA); home's approach image (`one-data-model.webp`, no longer on `/platform`) shows "Requirement mapping: 100% of records" and its alt repeats it; re-render the image or confirm; `/municipality` CIP/GASB 34 wording; unsourced stats on `/municipality` (18%, 60%, 12k) and `/infrastructure` (28%, 35%, 60%, $1.8B+); tag shading on `/compliance` and `/platform/emissions`; emissions FAQ WEC dates.
 - `/platform` desk hero screens (demo account): they show Travis AFB, Valencia WRP Outfall 100, BMGG Pipelines, CW&EP, the demo name "Roberts, Jane" and a user photo. Confirm each is fine to publish.
@@ -158,7 +159,7 @@ Nothing changes in DNS until we decide to go live. Then:
 - Contact form: send one test from the preview and confirm it reaches sales@assetas.com.
 - Preview analytics: create a separate GA4 property if preview data is wanted.
 
-**Copy to review:** `nav.json` intros and blurbs; `/programs`; H1s on `/telemetry` and `/reporting`; home's new section heads and feature lines; the SEO-pass lines of Nov 29, 2026 (category-first leads on the industry pages, `/ldar` and `/programs`; new titles and descriptions); the `/platform` rewrite of Nov 30, 2026 (hero line, infographic titles and captions, the "Assetas keeps one registry" band, module rail lines, "Proven in the field" band).
+**Copy to review:** `nav.json` intros and blurbs; `/programs`; H1s on `/telemetry` and `/reporting`; home's new section heads and feature lines; the SEO-pass lines of Nov 29, 2026 (category-first leads on the industry pages, `/ldar` and `/programs`; new titles and descriptions); the `/platform` rewrite of Nov 30, 2026 (hero line, infographic titles and captions, the "Assetas keeps one registry" band, module rail lines, "Proven in the field" band); the `/forms` rewrite of Nov 30, 2026 (all of it, including the new description and the closing band).
 
 **Backlog:**
 - Sunrise animation (`partials/sunrise.njk` + `.statement--fan`, the ray fan behind a centered statement): on `/assets`, saved to reuse elsewhere; taken off `/platform` on Nov 30, 2026.

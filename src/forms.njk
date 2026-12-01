@@ -1,33 +1,43 @@
 ---
 layout: layouts/base.njk
 title: "Smart Forms: Digital Inspection Forms | Assetas"
-description: "Build offline forms that capture photos, GPS, and signatures at the asset — then map every user entry to workflow automation."
+description: "Offline inspection forms, work orders, and regulatory checklists built from your PDFs, with photos, GPS, and signatures, each saved to its asset record."
 permalink: /forms.html
 pageClass: page--spacious
 rail: true
+tour: true
 cta:
-  heading: "See a form adapt in real time."
+  heading: "See your paper form as a Smart Form."
+  text: "Thirty minutes on your inspection rounds, work orders, and regulatory forms, and the records their answers land on."
   second:
     button: "See the platform"
     url: "/platform"
 ---
+{#- Laid out like /assets: hero, logo strip, chaptered tour, a split, capability cards, client story, story rail. The
+    hero and capability images are drawn cards (sample data), not product screens. -#}
 <section class="hero hero--light">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the tablet meets the work. <span>Every field inspection, maintenance check, work order, and regulatory form — captured once, routed automatically, and tied to the record it satisfies.</span></h1>
+      <h1 class="headline-run">Where the field form meets the audit trail. <span>Inspections, work orders, and regulatory forms that run offline, fill in from the asset record, and route what they find.</span></h1>
     </div>
-    <div class="hero-screen">
-      <img src="/static/img/forms/hero-form-in-progress.webp" width="639" height="407" alt="Leak inspection form FORM-2281 in progress for Skid A-114, relief valve RV-22, started offline at 9:42 AM: leak observed yes, estimated leak rate 42 SCFH, component auto-filled from the registry. The leak-rate field appeared automatically after answering Yes.">
+    <div class="hero-visual">
+      <img src="/static/img/forms/hero-form-in-progress.webp" width="639" height="407" fetchpriority="high" alt="Leak inspection form FORM-2281 in progress for Skid A-114, relief valve RV-22, started offline at 9:42 AM: leak observed yes, estimated leak rate 42 SCFH, component auto-filled from the registry. The leak-rate field appeared automatically after answering Yes.">
     </div>
   </div>
 </section>
 
 <section class="section section--flush-top">
   <div class="container">
-    <div class="media media--video">
-      <video autoplay muted loop playsinline controls poster="/static/video/creating-a-new-form.jpg" width="1280" height="720">
-        <source src="/static/video/creating-a-new-form.mp4" type="video/mp4">
-      </video>
+    {#- Same logos and scales as /assets and /platform; keep them in step. -#}
+    <div class="logo-strip logo-strip--optical">
+      <p class="logo-strip-title">Trusted by leading operators</p>
+      <ul>
+        <li><img style="--logo-scale:1.09" src="/static/img/logos/chevron.svg" width="82" height="91" alt="Chevron"></li>
+        <li><img style="--logo-scale:1.00" src="/static/img/logos/el-dorado-county.webp" width="94" height="94" alt="El Dorado County, California"></li>
+        <li><img style="--logo-scale:0.91" src="/static/img/logos/utah-gas-corp.webp" width="174" height="94" alt="Utah Gas Corp"></li>
+        <li><img style="--logo-scale:1.15" src="/static/img/logos/us-air-force.svg" width="116" height="91" alt="U.S. Air Force"></li>
+        <li><img style="--logo-scale:0.97" src="/static/img/logos/validus-energy.webp" width="231" height="94" alt="Validus Energy"></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -35,17 +45,41 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One form engine, four kinds of field work. <span>Paper forms and static PDFs are the weak link in field data. Smart Forms replaces them with digital forms that behave like software, and because field work doesn't stop where cell coverage does, they work fully offline.</span></h2>
+      <h2 class="headline-run">Start from the form you already use. <span>Upload the PDF, and AI builds the digital form from its sections and questions. Pick a step to jump there.</span></h2>
+    </div>
+    {#- Chapter times (data-t, data-tour-end) are where each step's title comes in on creating-a-new-form.mp4 (60 s; the
+        outro starts at 55 s). Re-time them if the video changes. -#}
+    <div class="tour" data-tour data-tour-end="55">
+      <div class="tour-stage">
+        <div class="media media--video">
+          <video autoplay muted loop playsinline controls poster="/static/video/creating-a-new-form.jpg" width="1280" height="720">
+            <source src="/static/video/creating-a-new-form.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <ol class="tour-chapters">
+        <li data-t="6"><span class="tour-step"><span class="tour-time">0:06</span><span class="tour-topic">Your form</span><span class="tour-title">A PDF, image, spreadsheet, or document</span></span></li>
+        <li data-t="14.5"><span class="tour-step"><span class="tour-time">0:15</span><span class="tour-topic">Upload</span><span class="tour-title">Drop it into the Assetas uploader</span></span></li>
+        <li data-t="23"><span class="tour-step"><span class="tour-time">0:23</span><span class="tour-topic">AI build</span><span class="tour-title">Every section, question, and data type read in seconds</span></span></li>
+        <li data-t="34"><span class="tour-step"><span class="tour-time">0:34</span><span class="tour-topic">Ready for the field</span><span class="tour-title">Each section of the paper form, now a digital one</span></span></li>
+        <li data-t="46"><span class="tour-step"><span class="tour-time">0:46</span><span class="tour-topic">Languages</span><span class="tour-title">Over 100, with answers converted back for reporting</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Four kinds of field work, one form engine. <span>Smart Forms &amp; Tasks runs your rounds, regulatory forms, work orders, and test records the same way: offline, on the asset.</span></h2>
     </div>
     <div class="split split--top">
-      <div>
-        <p>Paper means questions that don't apply, handwriting re-keyed later, and no way to route a failed inspection until someone remembers to call it in. Smart Forms adapts to what's entered, pulls known data instead of asking twice, and moves the next step along on its own.</p>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>Field &amp; regulatory inspections</h3><p>Routine rounds and regulatory submissions run on the same conditional, data-aware form engine.</p></li>
-          <li><h3>Work orders</h3><p>Preventive and corrective maintenance forms pull equipment history straight from the asset record.</p></li>
-          <li><h3>Testing</h3><p>Capture mechanical integrity, engine stack, and well integrity results without a separate system.</p></li>
-        </ul>
-      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Field inspections</h3><p>Well integrity, leak detection, equipment blowdown, stormwater, and staking rounds, each filed on the asset it covers.</p></li>
+        <li><h3>Regulatory forms</h3><p>Built from the agency's own checklist and tied to the requirement it satisfies, so the answers are ready to report.</p></li>
+        <li><h3>Work orders</h3><p>Preventive and corrective maintenance forms open with the equipment's history already loaded from the asset record.</p></li>
+        <li><h3>Testing</h3><p>Mechanical integrity, engine stack, and well integrity results, captured on the same form engine.</p></li>
+      </ul>
       <div class="capability-media">
         <img src="/static/img/forms/sync-status.webp" width="530" height="267" alt="Sync status while offline: 14 forms queued, 0 records lost, 2 minutes since last sync. Queued: 9 inspections, 4 work orders, 1 regulatory form." loading="lazy">
       </div>
@@ -56,65 +90,69 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Built-in intelligence, not add-on logic. <span>Forms adapt as they're filled out. Every form carries the same four capabilities — none of them require a separate tool or a workaround.</span></h2>
+      <h2 class="headline-run">Forms that know the asset. <span>Every form adapts to its answers, fills in what the registry already knows, and moves the next step along.</span></h2>
     </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Conditional show/hide logic</h3><p>Follow-up fields appear only when the answer calls for them. Shorter forms, fewer wrong answers, and nothing irrelevant to scroll past on a phone screen in the rain.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/forms/conditional-logic.webp" width="531" height="346" alt="Leak inspection logic: Leak observed? answered Yes and shown; Estimated leak rate revealed by Yes and required; Repair already attempted? hidden until a leak is confirmed." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Data-driven dropdowns</h3><p>Fields pull live from the asset registry and prior records — ID, location, history — instead of free text a technician has to remember or guess. Select the asset, and the form already knows it.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/forms/data-driven-dropdowns.webp" width="531" height="288" alt="Asset lookup for Skid A-114, auto-filled from the registry: location Cedar Ridge Plant, last inspection Jul 29, 2026, criticality High." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Dispatch, escalation &amp; multi-step workflows</h3><p>A completed form can trigger the next step on its own: dispatch a work order, escalate a failed inspection, or route a regulatory form for sign-off — no one has to remember to follow up.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/forms/dispatch-workflow.webp" width="531" height="266" alt="Workflow for FORM-2281: form submitted offline at 9:47 AM (done), escalated to supervisor because the leak rate is above threshold (in progress), work order dispatched (queued, waiting on escalation)." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Offline-first field capture</h3><p>Forms work with zero signal — no internet, no cell data, no exceptions for remote sites. Everything syncs automatically the moment connectivity returns.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/forms/offline-capture.webp" width="531" height="318" alt="Field tablet 04, offline since 8:52 AM with 3 forms pending sync: 2 inspections and 1 work order captured. They will sync automatically when signal returns, with no re-entry required." loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Fewer lost forms, more productive crews. <span>Reported by a client, an independent O&amp;G producer.</span></h2>
-    </div>
-    <ul class="stat-row">
-      <li><p class="stat">24,800</p><p>offline forms submitted last year</p></li>
-      <li><p class="stat">16,776</p><p>hours saved</p></li>
-      <li><p class="stat">$1.7M</p><p>labor cost savings</p></li>
+    <ul class="top-cards">
+      <li class="top-card">
+        <div class="top-card-panel">
+          <img src="/static/img/forms/conditional-logic.webp" width="531" height="346" alt="Leak inspection logic: Leak observed? answered Yes and shown; Estimated leak rate revealed by Yes and required; Repair already attempted? hidden until a leak is confirmed." loading="lazy">
+        </div>
+        <h3>Conditional logic</h3>
+        <p>Follow-up questions appear only when an answer calls for them. A Yes on "Leak observed?" opens a required leak rate.</p>
+      </li>
+      <li class="top-card">
+        <div class="top-card-panel">
+          <img src="/static/img/forms/data-driven-dropdowns.webp" width="531" height="288" alt="Asset lookup for Skid A-114, auto-filled from the registry: location Cedar Ridge Plant, last inspection Jul 29, 2026, criticality High." loading="lazy">
+        </div>
+        <h3>Fields from the registry</h3>
+        <p>Pick the asset, and the form fills in its location, criticality, and last inspection. No free text to remember or guess.</p>
+      </li>
+      <li class="top-card">
+        <div class="top-card-panel">
+          <img src="/static/img/forms/dispatch-workflow.webp" width="531" height="266" alt="Workflow for FORM-2281: form submitted offline at 9:47 AM (done), escalated to supervisor because the leak rate is above threshold (in progress), work order dispatched (queued, waiting on escalation)." loading="lazy">
+        </div>
+        <h3>Dispatch and escalation</h3>
+        <p>A submitted form can dispatch a work order, escalate a failed inspection, or route a regulatory form for sign-off.</p>
+      </li>
+      <li class="top-card">
+        <div class="top-card-panel">
+          <img src="/static/img/forms/offline-capture.webp" width="531" height="318" alt="Field tablet 04, offline since 8:52 AM with 3 forms pending sync: 2 inspections and 1 work order captured. They will sync automatically when signal returns, with no re-entry required." loading="lazy">
+        </div>
+        <h3>Offline capture</h3>
+        <p>Forms work with no signal. Photos, GPS, and signatures wait on the device and sync when coverage returns.</p>
+      </li>
     </ul>
-    <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">See the case study &#8599;</a>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One form, feeding every module.</h2>
+      <h2 class="headline-run">No paper left in the field. <span>Laramie Energy took its Colorado field crews off paper. These are its numbers.</span></h2>
+    </div>
+    {#- Quote and figures from static/files/smart-forms-case-study.pdf (Feb 2025): the quote is its VP Operations', the
+        24,800 inspections are the last 365 days, and the $1.7M is three years of labor at $100 an hour. -#}
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“Switching to Assetas has been a game-changer for us. It has streamlined our processes and made it much easier to <em>stay ahead of ever-changing regulations</em>.”</blockquote>
+          <figcaption>Laramie Energy, Colorado</figcaption>
+        </div>
+      </figure>
+      <ul class="stat-row stat-row--stack" data-count="off">
+        <li><p class="stat">24,800</p><p>inspections in one year, all on Smart Forms</p></li>
+        <li><p class="stat">16,776</p><p>hours saved</p></li>
+        <li><p class="stat">$1.7M</p><p>labor savings over three years</p></li>
+      </ul>
+    </div>
+    <p class="chapter-links"><a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study &#8599;</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One form, feeding every module. <span>What a crew submits in the field lands on the records the rest of the platform runs on.</span></h2>
     </div>
     <div class="rail rail--story" role="group" aria-label="Modules a form feeds">
       <div class="rail-controls">
@@ -128,26 +166,43 @@ cta:
       <div class="rail-track" tabindex="0">
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--attributes">
-            <img class="rail-card-icon" src="/static/img/icons/readiness.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Feeds Smart Inspections</h3>
+            <img class="rail-card-icon" src="/static/img/icons/assets.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Assets</h3>
           </div>
-          <p>Inspection forms and scheduling share the same underlying record — no duplicate entry.</p>
+          <p>Readings, photos, and findings land on the asset the form was filled for.</p>
+          <a class="text-action" href="/assets">See the asset registry</a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--association">
             <img class="rail-card-icon" src="/static/img/icons/workflows.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Triggers Workflow Automation</h3>
+            <h3 class="rail-card-title">Workflow Automation</h3>
           </div>
-          <p>A form submission is a workflow trigger — dispatch, escalation, and sign-off all start from the same event.</p>
+          <p>A submission is a trigger: dispatch, escalation, and sign-off start from it.</p>
           <a class="text-action" href="/workflows">See Workflow Automation</a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--compliance">
             <img class="rail-card-icon" src="/static/img/icons/compliance.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Feeds Compliance &amp; Emissions</h3>
+            <h3 class="rail-card-title">Compliance</h3>
           </div>
-          <p>Regulatory forms map directly to the requirement they satisfy, ready for reporting the moment they sync.</p>
+          <p>Regulatory forms map to the requirement they satisfy, ready to report once they sync.</p>
           <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--documentation">
+            <img class="rail-card-icon" src="/static/img/icons/aggregate.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Reporting</h3>
+          </div>
+          <p>Dashboards and regulator exports built from submitted forms, not re-keyed.</p>
+          <a class="text-action" href="/reporting">See Reporting</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--location">
+            <img class="rail-card-icon" src="/static/img/icons/capture.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Trek</h3>
+          </div>
+          <p>The field app the forms run in, offline on iOS, Android, and Windows.</p>
+          <a class="text-action" href="/trek">See Trek field capture</a>
         </article>
       </div>
     </div>

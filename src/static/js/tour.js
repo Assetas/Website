@@ -1,7 +1,7 @@
 /* Tour chapters: beside a product tour video, a list of its chapters. Each chapter becomes a button that
    jumps the video to that point and plays it; as the video runs, the current chapter is marked and a thin
    bar under it fills to show how far into that chapter it is. Loaded only on pages with `tour: true`
-   (/assets). Without JS the chapters show as a plain list with their start times. */
+   (/assets, /forms). Without JS the chapters show as a plain list with their start times. */
 (function () {
   [].forEach.call(document.querySelectorAll("[data-tour]"), function (tour) {
     var video = tour.querySelector("video");
