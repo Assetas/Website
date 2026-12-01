@@ -7,27 +7,39 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See your compliance status, live."
+  text: "Thirty minutes on your permits, inspection intervals, and filings, and the records that prove each one."
   second:
     button: "See the platform"
     url: "/platform"
 ---
-<section class="hero hero--light">
+{#- Laid out like /forms: hero, the regulations film rising into it, the authorities split, capability bento, sectors,
+    submissions, module rail, closing band. Every image is a drawn card (sample data), not a product screen. Waiting on
+    material (see Open items): real screens for a horizontal stack (.hstack, as on /forms) after the authorities
+    section, and a compliance client story (.proof-story) before the module rail. Backgrounds as on /forms: the bento
+    on the faint wash, the module rail on the gray band, everything else white. -#}
+<section class="hero hero--light hero--brush hero--film">
   <div class="container hero-split">
     <div class="hero-copy">
       <h1 class="headline-run">Where your data meets its requirements. <span>One system tracks every requirement your operations answer to — permits, standards, licenses, and agency obligations — mapped asset by asset, across every sector you operate in.</span></h1>
     </div>
-    <div class="hero-screen">
-      <img src="/static/img/compliance/hero-requirement-mapping.webp" width="569" height="406" alt="Requirement mapping: an LDAR Method 21 survey on Skid A-114 maps to the NSPS OOOOb methane rule, a berm inspection at Dry Creek Pad maps to SPCC 40 CFR 112 spill prevention, and a Title V annual report auto-drafted from readings maps to the EPA Title V operating permit. Every field record links to the exact citation it satisfies.">
+    <div class="hero-visual">
+      <img src="/static/img/compliance/hero-requirement-mapping.webp" width="569" height="406" fetchpriority="high" alt="Requirement mapping: an LDAR Method 21 survey on Skid A-114 maps to the NSPS OOOOb methane rule, a berm inspection at Dry Creek Pad maps to SPCC 40 CFR 112 spill prevention, and a Title V annual report auto-drafted from readings maps to the EPA Title V operating permit. Every field record links to the exact citation it satisfies.">
     </div>
   </div>
 </section>
 
-<section class="section section--flush-top">
+<section class="film-section" aria-label="Importing compliance regulations">
   <div class="container">
-    <div class="media media--video">
-      <video autoplay muted loop playsinline controls poster="/static/video/importing-compliance-regulations.jpg" width="1280" height="720">
-        <source src="/static/video/importing-compliance-regulations.mp4" type="video/mp4">
-      </video>
+    {#- importing-compliance-regulations.mp4 (86 s): start from a regulation, permit, or compliance item (PDF, image,
+        spreadsheet, or document); AI reads it and extracts the sections and requirements (40 CFR 60 Subpart JJJJ in
+        the demo); each requirement comes out with its type, interval, start date, and description. -#}
+    <div class="film">
+      <div class="media media--video">
+        <video autoplay muted loop playsinline controls poster="/static/video/importing-compliance-regulations.jpg" width="1280" height="720">
+          <source src="/static/video/importing-compliance-regulations.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="film-caption">Upload a permit or rule, and AI extracts each requirement with its type, interval, and start date.</p>
     </div>
   </div>
 </section>
@@ -63,47 +75,52 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section section--wash">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">From field events to filed report. <span>Four capabilities carry every filing, in every sector, from raw field data to a submission you can stand behind.</span></h2>
     </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Requirement mapping</h3><p>Every asset, inspection, and form is tied to the specific regulation it satisfies — a permit condition, an inspection interval, a service instruction — down to the citation. Not a checkbox labeled "compliant."</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="Requirements for Skid A-114, mapped: 3 active requirements. Quarterly LDAR next due Oct 15, SPCC inspection current, Title V monitoring continuous and on track." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Obligation &amp; permit register</h3><p>Every permit, license, and recurring obligation in one register: what it covers, which assets it applies to, when it renews, what conditions attach, and who owns it. Expirations and reporting deadlines surface before they're a problem.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/compliance/emissions-vs-limits.webp" width="512" height="220" alt="Emissions against permitted limits: CO2 at 72%, NOx at 58%, SO2 at 89%, VOC at 46%." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Evidence &amp; audit trail</h3><p>The proof sits with the requirement. Inspections, readings, corrective actions, and sign-offs are attached to the obligation they satisfy — timestamped, geotagged, and attributable — so producing evidence is a query, not a search.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="Filing status for Q3: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Cross-sector configuration</h3><p>The same engine runs different regulatory sets for different sectors — swap the requirement library, not the platform. What counts as "compliant" changes; how you prove it doesn't.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions." loading="lazy">
-      </div>
-    </div>
+    {#- Bento (.top-cards--matched, as on /forms): two wide-narrow rows. The drawings share one scale (about 1,024 px
+        files), so they show at one width; keep each under 0.66 of its width tall, or it overruns its panel. -#}
+    <ul class="top-cards top-cards--matched">
+      <li class="top-card top-card--wide">
+        <div class="top-card-panel">
+          <img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="Requirements for Skid A-114, mapped: 3 active requirements. Quarterly LDAR next due Oct 15, SPCC inspection current, Title V monitoring continuous and on track." loading="lazy">
+        </div>
+        <div class="top-card-text">
+          <h3>Requirement mapping</h3>
+          <p>Every asset, inspection, and form ties to the regulation it satisfies — a permit condition, an inspection interval, a service instruction — down to the citation.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel">
+          <img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="Filing status for Q3 across three authorities: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle." loading="lazy">
+        </div>
+        <div class="top-card-text">
+          <h3>Obligation &amp; permit register</h3>
+          <p>Every permit, license, and recurring obligation in one register, with its assets, renewal date, conditions, and owner. Deadlines surface before they're a problem.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--wide">
+        <div class="top-card-panel">
+          <img src="/static/img/compliance/audit-trail.webp" width="564" height="360" alt="Audit trail for Valve V-114: M. Ortega captures the inspection, geotagged in the field; Device 7A syncs it from offline with the original time preserved; L. Park reviews it, adds a corrosion note, and signs off, mapped to PHMSA 192.739." loading="lazy">
+        </div>
+        <div class="top-card-text">
+          <h3>Evidence &amp; audit trail</h3>
+          <p>Inspections, readings, corrective actions, and sign-offs sit with the obligation they satisfy — timestamped, geotagged, and attributable. Producing evidence is a query, not a search.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel">
+          <img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions." loading="lazy">
+        </div>
+        <div class="top-card-text">
+          <h3>Cross-sector configuration</h3>
+          <p>The same engine runs each sector's regulatory set. What counts as compliant changes; how you prove it doesn't.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="chapter-links chapter-links--spread"><a class="text-action" href="/ldar">See LDAR</a><a class="text-action" href="/spcc">See SPCC</a><a class="text-action" href="/platform/emissions">See emissions reporting</a><a class="text-action" href="/reporting">See Reporting</a></p>
   </div>
 </section>
 
@@ -113,11 +130,12 @@ cta:
       <h2 class="headline-run">Compliance by sector. <span>Swap the requirement library, not the platform.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Oil &amp; Gas</h3><p>Integrity intervals, tank inspections, and spill prevention provisions tracked against the assets they govern — with the survey, reading, or repair record attached to the asset.</p><div class="card-footnote">PHMSA 49 CFR 192 &amp; 195 · API 653 · SPCC 40 CFR 112 · Title V · NSPS OOOOB/C · Method 21 · State O&amp;G commissions</div></li>
+      <li><h3>Oil &amp; Gas</h3><p>Integrity intervals, tank inspections, and spill prevention provisions tracked against the assets they govern — with the survey, reading, or repair record attached to the asset.</p><div class="card-footnote">PHMSA 49 CFR 192 &amp; 195 · API 653 · SPCC 40 CFR 112 · Title V · NSPS OOOOb/c · Method 21 · State O&amp;G commissions</div></li>
       <li><h3>Municipalities &amp; Utilities</h3><p>Sampling schedules, discharge limits, and permit conditions connected to the assets that produce them — so a state audit and an annual report all draw from the same record.</p><div class="card-footnote">SDWA and NPDES · Lead and Copper Rule Revisions · PFAS drinking water standards · Consumer Confidence Reports · GASB 34 · State PUC reporting</div></li>
       <li><h3>Defense</h3><p>Custody, condition, and location maintained against the standard your inspectors apply, with a complete chain of custody behind every asset record.</p><div class="card-footnote">DoDI 4151.22 · service instruction series · property accountability and custody · self-inspection cycles · audit readiness</div></li>
       <li><h3>Infrastructure</h3><p>One requirement set per site, per jurisdiction — so a distributed portfolio proves compliance locally without being managed locally.</p><div class="card-footnote">FHWA and NBI inspection intervals · FTA transit asset management · NERC CIP · FEMA grant conditions · ASCE and ASME standards</div></li>
     </ul>
+    <p class="chapter-links"><a class="text-action" href="/oilandgas">Explore oil &amp; gas</a><a class="text-action" href="/municipality">Explore municipalities</a><a class="text-action" href="/defense">Explore defense</a><a class="text-action" href="/infrastructure">Explore infrastructure</a></p>
   </div>
 </section>
 
@@ -142,7 +160,7 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every Assetas module feeds the filing.</h2>
