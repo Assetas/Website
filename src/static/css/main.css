@@ -1366,7 +1366,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    (preserveAspectRatio none): from 64rem it rises behind the right column; below that it runs under the stacked
    visual only, clear of the headline. Its gradient leads with amber (the ribbon leads with blue), ice between amber
    and blue, and drifts diagonally on a 22 s loop (data-loop: pause button bottom right, paused offscreen).
-   Still with reduced motion. */
+   Still with reduced motion. Padded like the desk hero, so the stroke trails off below the visual with room to spare
+   before the next section. */
+.hero.hero--brush { padding-block: var(--space-section-lg); }
 .hero.hero--brush::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(150deg, var(--color-amber-light) 0%, var(--color-amber) 18%, var(--color-amber-light) 30%, var(--color-surface) 38%, var(--color-chart-highlight) 46%, var(--color-brand) 62%, var(--color-chart-highlight) 76%, var(--color-surface) 84%, var(--color-amber-light) 92%, var(--color-amber) 100%);
