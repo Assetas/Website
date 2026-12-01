@@ -1360,6 +1360,28 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--desk.is-armed .hero-desk-item { opacity: 0; transform: translateY(3rem); }
 .hero--desk.is-armed.is-in .hero-desk-item { opacity: 1; transform: none; transition: opacity 0.9s var(--ease) calc(var(--i, 0) * 0.18s), transform 1.4s var(--ease) calc(var(--i, 0) * 0.18s); }
 
+/* Brush hero (/forms; any .hero--light): a variation on the desk ribbon. Instead of a straight slanted band over a
+   grid, one curved brush stroke on plain white sweeps up behind the hero visual, from a tapered tail low in the middle
+   to the right edge, with a thin second bristle line under it. The stroke is an SVG mask stretched to the hero
+   (preserveAspectRatio none): from 64rem it rises behind the right column; below that it runs under the stacked
+   visual only, clear of the headline. Its gradient leads with amber (the ribbon leads with blue), ice between amber
+   and blue, and drifts diagonally on a 22 s loop (data-loop: pause button bottom right, paused offscreen).
+   Still with reduced motion. */
+.hero.hero--brush::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(150deg, var(--color-amber-light) 0%, var(--color-amber) 18%, var(--color-amber-light) 30%, var(--color-surface) 38%, var(--color-chart-highlight) 46%, var(--color-brand) 62%, var(--color-chart-highlight) 76%, var(--color-surface) 84%, var(--color-amber-light) 92%, var(--color-amber) 100%);
+  background-size: 200% 200%;  /* half the gradient in view and the ice stops kept narrow, so amber or blue always shows */
+  -webkit-mask: var(--brush) center / 100% 100% no-repeat; mask: var(--brush) center / 100% 100% no-repeat;
+  --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M4 88C18 82 40 70 62 64S90 56 100 50L100 80C84 84 64 90 44 95S16 100 4 88Z'/%3E%3Cpath d='M30 99C52 95 76 90 100 86L100 88C76 92 52 97 30 99Z'/%3E%3C/svg%3E");
+}
+@media (min-width: 64rem) {
+  .hero.hero--brush::after { --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M30 100C42 92 56 80 68 62S86 18 100 0L100 44C92 56 86 70 80 82S70 100 58 100Z'/%3E%3Cpath d='M64 100C75 90 87 78 100 64L100 70C88 81 77 91 70 100Z'/%3E%3C/svg%3E"); }
+}
+@media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 22s ease-in-out infinite alternate; } }
+.hero--brush.is-paused::after, .hero--brush.is-offscreen::after { animation-play-state: paused; }
+.hero--brush .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 3; }
+@keyframes hero-brush { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
+
 /* Engine hero (home): a generator drawn half as the machine and half as a blueprint wireframe, cut out of its
    generated backdrop (transparent around the machine and between the wireframe's lines), centered at the top of
    the hero with the headline under it. Over it, an SVG in the image's 1800 x 1215 coordinates draws glass
