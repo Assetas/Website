@@ -1790,10 +1790,11 @@ button.tour-step:hover { background: var(--color-section-alt); }
                              var(--color-section-alt); }
 /* Stat band (/platform "Proven in the field"): a headline run and the client figures in a row along the bottom, big and
    filled with an amber-to-light-blue gradient, over a photo of a crew in a C-5 cargo hold under a navy gradient
-   (solid at the top left where the headline sits, thinner toward the lit hold on the right). */
+   (solid at the top left where the headline sits, thinner toward the lit hold on the right, and solid again at the
+   bottom edge so the photo fades into the navy footer). */
 .stat-wave { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-section-lg);
   background: linear-gradient(100deg, color-mix(in srgb, var(--color-dark) 78%, transparent) 15%, color-mix(in srgb, var(--color-dark) 50%, transparent) 55%, color-mix(in srgb, var(--color-dark) 20%, transparent)),
-              linear-gradient(0deg, color-mix(in srgb, var(--color-dark) 85%, transparent), transparent 40%),
+              linear-gradient(0deg, var(--color-dark) 8%, color-mix(in srgb, var(--color-dark) 80%, transparent) 26%, transparent 55%),  /* solid navy at the bottom edge: fades into the footer */
               url("../img/platform/stats-cargo-hold.webp") center / cover no-repeat var(--color-dark); }
 .stat-wave-credit { position: absolute; left: 0; right: 0; bottom: var(--space-3); margin-inline: auto; }  /* the photo credit, lower left */
 .stat-wave-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
