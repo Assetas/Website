@@ -1371,8 +1371,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    to the right edge, with a thin second bristle line under it. The stroke is an SVG mask stretched to the hero
    (preserveAspectRatio none): from 64rem it rises behind the right column; below that it runs under the stacked
    visual only, clear of the headline. Its gradient leads with amber (the ribbon leads with blue), ice between amber
-   and blue, and drifts diagonally on a 22 s loop (data-loop: pause button bottom right, paused offscreen).
-   Still with reduced motion. Padded like the desk hero, so the stroke trails off below the visual with room to spare
+   and blue, and drifts diagonally once on load, in 4.5 s, then holds (under 5 s, so no pause button is needed,
+   WCAG 2.2.2). Still with reduced motion. Padded like the desk hero, so the stroke trails off below the visual with room to spare
    before the next section. */
 .hero.hero--brush { padding-block: var(--space-section-lg); }
 .hero.hero--brush::after {
@@ -1385,14 +1385,12 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (min-width: 64rem) {
   .hero.hero--brush::after { --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M30 100C42 92 56 80 68 62S86 18 100 0L100 44C92 56 86 70 80 82S70 100 58 100Z'/%3E%3Cpath d='M64 100C75 90 87 78 100 64L100 70C88 81 77 91 70 100Z'/%3E%3C/svg%3E"); }
 }
-@media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 22s ease-in-out infinite alternate; } }
-.hero--brush.is-paused::after, .hero--brush.is-offscreen::after { animation-play-state: paused; }
-.hero--brush .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 3; }
+.hero.hero--brush::after { background-position: 100% 100%; }  /* the resting state, also without motion */
+@media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 4.5s ease-out 1 both; } }
 /* Hero film (/forms), set like the home .flow film without its scenes: one product video filling a flat gray panel
    (hairline border, large radius), which rises into the bottom of the hero by --space-film-overlap. The hero takes
    .hero--film for the extra bottom padding that room needs; the panel's section follows it directly. */
 .hero.hero--film { padding-bottom: calc(var(--space-section-lg) + var(--space-film-overlap)); }
-.hero--film .loop-toggle { top: var(--space-3); bottom: auto; }  /* the panel covers the hero's bottom corner */
 .film-section { position: relative; z-index: 1; margin-top: calc(-1 * var(--space-film-overlap)); padding-bottom: var(--space-section); }
 .film { padding: var(--space-2); border: 1px solid var(--color-panel-line); border-radius: var(--radius-lg); background: var(--color-panel-gray); box-shadow: var(--shadow-raised); }
 @media (min-width: 40rem) { .film { padding: var(--space-3); } }
