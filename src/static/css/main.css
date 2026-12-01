@@ -1387,6 +1387,28 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 .hero.hero--brush::after { background-position: 100% 100%; }  /* the resting state, also without motion */
 @media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 4.5s ease-out 1 both; } }
+/* Streams hero (/compliance; any .hero--light): a horizontal take on the brush. Lines in the brand blues and the
+   wireframe cyan fan in from the left edge, converge into one band at the knee, and run right behind the hero visual
+   as arrows (partials/hero-streams.njk, an inline SVG). A mask in the SVG keeps everything left of the knee pale, so
+   the fan stays soft behind the headline. From 64rem it fills the hero, pinned to the right edge (xMaxYMid slice);
+   below that it is a band along the bottom, under the stacked visual. On load the lines draw left to right, staggered,
+   and the arrowheads slide in as they arrive: once, about 3.4 s, then still (under 5 s, so no pause button, WCAG
+   2.2.2). Drawn and still with reduced motion. */
+.hero.hero--streams { padding-block: var(--space-section-lg); }
+.hero-streams { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: 60%; pointer-events: none; }
+@media (min-width: 64rem) { .hero-streams { top: 0; height: 100%; } }
+.hero-streams-lines path { fill: none; stroke: var(--tone); }
+.hero-streams-heads path { fill: var(--tone); }
+.hero-streams .is-a { --tone: var(--color-brand); }
+.hero-streams .is-b { --tone: var(--color-chart-highlight); }
+.hero-streams .is-c { --tone: var(--color-hud-link); }
+.hero-streams .is-d { --tone: var(--color-accent-hover); }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-streams-lines path { stroke-dasharray: 1 1; animation: hero-streams-draw 2.4s var(--ease) calc(var(--i, 0) * 0.12s) both; }
+  .hero-streams-heads path { animation: hero-streams-head 0.7s var(--ease) calc(1.8s + var(--i, 0) * 0.12s) both; }
+}
+@keyframes hero-streams-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes hero-streams-head { from { opacity: 0; transform: translateX(-24px); } to { opacity: 1; transform: none; } }
 /* Hero film (/forms), set like the home .flow film without its scenes: one product video filling a flat gray panel
    (hairline border, large radius), which rises into the bottom of the hero by --space-film-overlap. The hero takes
    .hero--film for the extra bottom padding that room needs; the panel's section follows it directly. */
