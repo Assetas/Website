@@ -1,7 +1,9 @@
 {#- Closing call to action used at the bottom of most pages.
     Override with front matter:  cta: { heading, text, button, url, second: { button, url } }
-    `second` adds an outline button beside the main one (home: "See the platform"). -#}
-<section class="cta-band">
+    `second` adds an outline button beside the main one (home: "See the platform").
+    `streams: true` draws the /compliance hero streams behind it, still, in place of the drafting grid. -#}
+<section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}">
+  {%- if cta.streams %}{% set streamsId = "cta-streams" %}{% include "partials/hero-streams.njk" %}{% endif %}
   <div class="container">
     <h2>{{ cta.heading or "See where your operations meet your obligations." }}</h2>
     <p class="lead">{{ cta.text or "Thirty minutes. Your industry, your regulatory context, and your questions." }}</p>

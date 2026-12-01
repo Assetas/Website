@@ -4,20 +4,19 @@ title: "Permit & Regulatory Compliance Software | Assetas"
 description: "Track permits, standards, and agency obligations asset by asset, from EPA and PHMSA to GASB and DoD, with every inspection mapped to the citation it satisfies."
 permalink: /compliance.html
 pageClass: page--spacious
-rail: true
 cta:
+  streams: true
   heading: "See your compliance status, live."
   text: "Thirty minutes on your permits, inspection intervals, and filings, and the records that prove each one."
   second:
     button: "See the platform"
     url: "/platform"
 ---
-{#- Laid out like /forms: hero, the regulations film rising into it, the authorities split, capability bento, sectors,
-    submissions, module rail, closing band. Every image is a drawn card (sample data), not a product screen. Waiting on
+{#- Laid out like /forms: hero, the regulations film rising into it, the authorities split, capability glide, sectors,
+    submissions, program grid, closing band. Every image is a drawn card (sample data), not a product screen. Waiting on
     material (see Open items): real screens for a horizontal stack (.hstack, as on /forms) after the authorities
-    section, and a compliance client story (.proof-story) before the module rail. Backgrounds as on /forms: the bento
-    on the faint wash, the module rail on the gray band, everything else white. -#}
-<section class="hero hero--light hero--streams hero--film">
+    section, and a compliance client story (.proof-story) before the program grid. Backgrounds as on /forms: the program grid on the gray band, everything else white. -#}
+<section class="hero hero--light hero--streams hero--film" data-loop>
   {% include "partials/hero-streams.njk" %}
   <div class="container hero-split">
     <div class="hero-copy">
@@ -48,25 +47,17 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your assets answer to more than one authority. <span>One requirements engine, configured per sector. Every asset record, inspection, and form maps to the specific citation it satisfies — not a generic compliance tag.</span></h2>
+      <h2 class="headline-run">Your assets answer to more than one authority. <span>One requirements engine maps every record to the citation it satisfies.</span></h2>
     </div>
     <div class="split split--top">
       <div>
-        <p>An oil and gas operator tracks permit conditions, integrity intervals, and spill prevention plans. A utility tracks discharge limits, water quality sampling, and capital reporting to a council. A defense installation tracks property accountability and self-inspection cycles. An infrastructure owner tracks bridge inspection intervals and federal funding conditions across every jurisdiction its assets sit in.</p>
-        <p>The engine underneath is the same.</p>
+        <p>Permit conditions for an operator, discharge limits for a utility, self-inspection cycles for an installation, bridge intervals for an infrastructure owner. The engine underneath is the same.</p>
         <ul class="tags">
           <li class="is-regulation">EPA • Air, water, and waste</li>
           <li class="is-regulation">State Agencies • Permits, audits, inspections</li>
           <li class="is-regulation">DOT PHMSA • Pipelines</li>
           <li class="is-regulation">OSHA • Workplace safety</li>
-          <li class="is-regulation">EPA • Drinking water and discharge</li>
-          <li class="is-regulation">State PUC/PSC</li>
-          <li>GASB • Public assets</li>
-          <li class="is-regulation">DoD • Service instructions</li>
-          <li class="is-regulation">FHWA/FTA • Bridges and transit assets</li>
           <li class="is-regulation">NERC/FERC • Electrical and interstate operations</li>
-          <li>ASME/ASCE • Pressure equipment and structural codes</li>
-          <li>API • Oil &amp; gas standards</li>
         </ul>
       </div>
       <div class="capability-media">
@@ -76,52 +67,60 @@ cta:
   </div>
 </section>
 
-<section class="section section--wash">
+<section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">From field events to filed report. <span>Four capabilities carry every filing, in every sector, from raw field data to a submission you can stand behind.</span></h2>
-    </div>
-    {#- Bento (.top-cards--matched, as on /forms): two wide-narrow rows. The drawings share one scale (about 1,024 px
-        files), so they show at one width; keep each under 0.66 of its width tall, or it overruns its panel. -#}
-    <ul class="top-cards top-cards--matched">
-      <li class="top-card top-card--wide">
-        <div class="top-card-panel">
-          <img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="Requirements for Skid A-114, mapped: 3 active requirements. Quarterly LDAR next due Oct 15, SPCC inspection current, Title V monitoring continuous and on track." loading="lazy">
-        </div>
-        <div class="top-card-text">
+    {#- Glide (.glide in main.css): the head stays put; the four capability cards glide past two at a time,
+        under the data-loop pause button. The second set of cards is the loop's copy (aria-hidden, inert, empty alt);
+        keep the two sets in step. -#}
+    <div class="glide">
+      <div class="glide-intro">
+        <h2 class="headline-run">From field events to filed report. <span>Four capabilities carry every filing, from raw field data to a submission you can stand behind.</span></h2>
+      </div>
+      <div class="glide-viewport" data-loop role="group" aria-label="Compliance capabilities" tabindex="0">
+        <ul class="glide-track">
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/link-compliance.svg' | url }})">
+          <div class="glide-card-art"><img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="Requirements for Skid A-114, mapped: 3 active requirements. Quarterly LDAR next due Oct 15, SPCC inspection current, Title V monitoring continuous and on track." loading="lazy"></div>
           <h3>Requirement mapping</h3>
-          <p>Every asset, inspection, and form ties to the regulation it satisfies — a permit condition, an inspection interval, a service instruction — down to the citation.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel">
-          <img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="Filing status for Q3 across three authorities: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle." loading="lazy">
-        </div>
-        <div class="top-card-text">
-          <h3>Obligation &amp; permit register</h3>
-          <p>Every permit, license, and recurring obligation in one register, with its assets, renewal date, conditions, and owner. Deadlines surface before they're a problem.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--wide">
-        <div class="top-card-panel">
-          <img src="/static/img/compliance/audit-trail.webp" width="564" height="360" alt="Audit trail for Valve V-114: M. Ortega captures the inspection, geotagged in the field; Device 7A syncs it from offline with the original time preserved; L. Park reviews it, adds a corrosion note, and signs off, mapped to PHMSA 192.739." loading="lazy">
-        </div>
-        <div class="top-card-text">
+          <p>Every record tied to the exact citation it satisfies.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})">
+          <div class="glide-card-art"><img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="Filing status for Q3 across three authorities: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle." loading="lazy"></div>
+          <h3>Permit register</h3>
+          <p>Every permit and obligation, with its assets, owner, and next deadline.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})">
+          <div class="glide-card-art"><img src="/static/img/compliance/audit-trail.webp" width="564" height="360" alt="Audit trail for Valve V-114: M. Ortega captures the inspection, geotagged in the field; Device 7A syncs it from offline with the original time preserved; L. Park reviews it, adds a corrosion note, and signs off, mapped to PHMSA 192.739." loading="lazy"></div>
           <h3>Evidence &amp; audit trail</h3>
-          <p>Inspections, readings, corrective actions, and sign-offs sit with the obligation they satisfy — timestamped, geotagged, and attributable. Producing evidence is a query, not a search.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel">
-          <img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions." loading="lazy">
-        </div>
-        <div class="top-card-text">
-          <h3>Cross-sector configuration</h3>
-          <p>The same engine runs each sector's regulatory set. What counts as compliant changes; how you prove it doesn't.</p>
-        </div>
-      </li>
-    </ul>
-    <p class="chapter-links chapter-links--spread"><a class="text-action" href="/ldar">See LDAR</a><a class="text-action" href="/spcc">See SPCC</a><a class="text-action" href="/platform/emissions">See emissions reporting</a><a class="text-action" href="/reporting">See Reporting</a></p>
+          <p>Readings, repairs, and sign-offs, timestamped and geotagged on the obligation.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})">
+          <div class="glide-card-art"><img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions." loading="lazy"></div>
+          <h3>Cross-sector rules</h3>
+          <p>Each sector's rule set on the same engine.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/link-compliance.svg' | url }})" aria-hidden="true" inert>
+          <div class="glide-card-art"><img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="" loading="lazy"></div>
+          <h3>Requirement mapping</h3>
+          <p>Every record tied to the exact citation it satisfies.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true" inert>
+          <div class="glide-card-art"><img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="" loading="lazy"></div>
+          <h3>Permit register</h3>
+          <p>Every permit and obligation, with its assets, owner, and next deadline.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true" inert>
+          <div class="glide-card-art"><img src="/static/img/compliance/audit-trail.webp" width="564" height="360" alt="" loading="lazy"></div>
+          <h3>Evidence &amp; audit trail</h3>
+          <p>Readings, repairs, and sign-offs, timestamped and geotagged on the obligation.</p>
+        </li>
+        <li class="glide-card" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true" inert>
+          <div class="glide-card-art"><img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="" loading="lazy"></div>
+          <h3>Cross-sector rules</h3>
+          <p>Each sector's rule set on the same engine.</p>
+        </li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -130,13 +129,37 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Compliance by sector. <span>Swap the requirement library, not the platform.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Oil &amp; Gas</h3><p>Integrity intervals, tank inspections, and spill prevention provisions tracked against the assets they govern — with the survey, reading, or repair record attached to the asset.</p><div class="card-footnote">PHMSA 49 CFR 192 &amp; 195 · API 653 · SPCC 40 CFR 112 · Title V · NSPS OOOOb/c · Method 21 · State O&amp;G commissions</div></li>
-      <li><h3>Municipalities &amp; Utilities</h3><p>Sampling schedules, discharge limits, and permit conditions connected to the assets that produce them — so a state audit and an annual report all draw from the same record.</p><div class="card-footnote">SDWA and NPDES · Lead and Copper Rule Revisions · PFAS drinking water standards · Consumer Confidence Reports · GASB 34 · State PUC reporting</div></li>
-      <li><h3>Defense</h3><p>Custody, condition, and location maintained against the standard your inspectors apply, with a complete chain of custody behind every asset record.</p><div class="card-footnote">DoDI 4151.22 · service instruction series · property accountability and custody · self-inspection cycles · audit readiness</div></li>
-      <li><h3>Infrastructure</h3><p>One requirement set per site, per jurisdiction — so a distributed portfolio proves compliance locally without being managed locally.</p><div class="card-footnote">FHWA and NBI inspection intervals · FTA transit asset management · NERC CIP · FEMA grant conditions · ASCE and ASME standards</div></li>
+    {#- Bento (.bento--split, text cards): 60/40, then 40/60; the wide cards tinted. -#}
+    <ul class="bento bento--split">
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
+        <h3>Oil &amp; Gas</h3>
+        <p>Integrity intervals, tank inspections, and spill prevention provisions tracked against the assets they govern — with the survey, reading, or repair record attached to the asset.</p>
+        <p class="card-footnote">PHMSA 49 CFR 192 &amp; 195 · API 653 · SPCC 40 CFR 112 · Title V · NSPS OOOOb/c · Method 21 · State O&amp;G commissions</p>
+        <a class="text-action" href="/oilandgas">Explore oil &amp; gas</a>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span>
+        <h3>Municipalities &amp; Utilities</h3>
+        <p>Sampling schedules, discharge limits, and permit conditions connected to the assets that produce them — so a state audit and an annual report all draw from the same record.</p>
+        <p class="card-footnote">SDWA and NPDES · Lead and Copper Rule Revisions · PFAS drinking water standards · Consumer Confidence Reports · GASB 34 · State PUC reporting</p>
+        <a class="text-action" href="/municipality">Explore municipalities</a>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
+        <h3>Defense</h3>
+        <p>Custody, condition, and location maintained against the standard your inspectors apply, with a complete chain of custody behind every asset record.</p>
+        <p class="card-footnote">DoDI 4151.22 · service instruction series · property accountability and custody · self-inspection cycles · audit readiness</p>
+        <a class="text-action" href="/defense">Explore defense</a>
+      </li>
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span>
+        <h3>Infrastructure</h3>
+        <p>One requirement set per site, per jurisdiction — so a distributed portfolio proves compliance locally without being managed locally.</p>
+        <p class="card-footnote">FHWA and NBI inspection intervals · FTA transit asset management · NERC CIP · FEMA grant conditions · ASCE and ASME standards</p>
+        <a class="text-action" href="/infrastructure">Explore infrastructure</a>
+      </li>
     </ul>
-    <p class="chapter-links"><a class="text-action" href="/oilandgas">Explore oil &amp; gas</a><a class="text-action" href="/municipality">Explore municipalities</a><a class="text-action" href="/defense">Explore defense</a><a class="text-action" href="/infrastructure">Explore infrastructure</a></p>
   </div>
 </section>
 
@@ -164,44 +187,71 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every Assetas module feeds the filing.</h2>
+      <h2 class="headline-run">Compliance work we've done. <span>Twelve programs our clients run on Assetas, from the site permit to the annual inventory.</span></h2>
     </div>
-    <div class="rail rail--story" role="group" aria-label="Modules that feed the filing">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--forms">
-            <img class="rail-card-icon" src="/static/img/icons/forms.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Fed by Smart Forms</h3>
-          </div>
-          <p>Regulatory forms map directly to the requirement they satisfy, ready for reporting the moment they sync.</p>
-          <a class="text-action" href="/forms">See Smart Forms</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--association">
-            <img class="rail-card-icon" src="/static/img/icons/workflows.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Fed by Workflow Automation</h3>
-          </div>
-          <p>The full escalation and close-out history becomes the audit trail a regulatory submission relies on.</p>
-          <a class="text-action" href="/workflows">See Workflow Automation</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--attributes">
-            <img class="rail-card-icon" src="/static/img/icons/assets.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Fed by Asset Intelligence</h3>
-          </div>
-          <p>Condition and criticality data drive which requirements apply to which assets, automatically.</p>
-          <a class="text-action" href="/assets">See the asset registry</a>
-        </article>
-      </div>
-    </div>
+    {#- Program grid (.program-grid in main.css). The list of programs is ours to confirm (see Open items). -#}
+    <ul class="program-grid">
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true"></span>
+        <h3>Site permits</h3>
+        <p>Air, water, and land-use permits, each condition tied to the asset it governs.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+        <h3>Title V</h3>
+        <p>Operating permit conditions, monitoring, deviations, and the annual compliance certification.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
+        <h3>GHG reporting</h3>
+        <p>40 CFR 98 inventories, subpart W included, calculated from field records.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
+        <h3>State emissions inventories</h3>
+        <p>Annual point-source inventories for every state you operate in.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ldar-capture.svg' | url }})" aria-hidden="true"></span>
+        <h3>Methane: OOOO through OOOOb</h3>
+        <p>Fugitive surveys, repair clocks, and annual reports under each NSPS subpart.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true"></span>
+        <h3>Corporate social responsibility</h3>
+        <p>ESG and sustainability reports drawn from the same emissions and incident records.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
+        <h3>Produced water</h3>
+        <p>Volumes, hauling, and disposal tracked from the well to the injection site.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span>
+        <h3>Water quality</h3>
+        <p>NPDES and stormwater sampling, discharge limits, and DMRs.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
+        <h3>Injection permits</h3>
+        <p>UIC well permits: pressures, volumes, and mechanical integrity tests against permit limits.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <h3>Pipeline safety</h3>
+        <p>PHMSA 49 CFR 192 and 195 patrols, inspections, and integrity records.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
+        <h3>Mechanical integrity</h3>
+        <p>PSM and API inspection intervals for vessels, tanks, and piping.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+        <h3>Industrial hygiene</h3>
+        <p>Exposure monitoring, sampling, and OSHA recordkeeping by site and worker.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
