@@ -112,24 +112,6 @@ if (playOnce.length && "IntersectionObserver" in window && !window.matchMedia("(
   });
 }
 
-// Scroll hide: an element with data-scroll-hide gets .is-scrolled while the page is scrolled more than 40px from
-// the top, and loses it back at the top; its CSS decides what hides (the /platform hero callouts).
-// Without JS nothing hides.
-const scrollHide = document.querySelectorAll("[data-scroll-hide]");
-
-if (scrollHide.length) {
-  let ticking = false;
-  const update = () => {
-    const scrolled = window.scrollY > 40;
-    scrollHide.forEach((el) => el.classList.toggle("is-scrolled", scrolled));
-    ticking = false;
-  };
-  window.addEventListener("scroll", () => {
-    if (!ticking) { ticking = true; requestAnimationFrame(update); }
-  }, { passive: true });
-  update();
-}
-
 // Loop: an element with data-loop runs a CSS animation that repeats, so it gets a pause button (WCAG 2.2.2: motion
 // over 5 s needs one) and pauses while offscreen (.is-offscreen). Its CSS pauses on .is-paused and .is-offscreen.
 // Without JS or with reduced motion there is no button and the CSS leaves it still.
