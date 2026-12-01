@@ -767,7 +767,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement p { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1.2; color: var(--color-on-fill); }
 .statement p + p { color: var(--color-on-dark-muted); }
 .statement em { font-style: normal; color: var(--color-amber); }
-/* Fan statement (/assets, /platform; the SVG is partials/statement-rays.njk): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
+/* Fan statement, the "sunrise" (/assets; the SVG is partials/sunrise.njk, ready to reuse on any page): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
    edge and running past the frame (.statement-rays, inline SVG, sliced to fill), over a faint amber glow. With
    data-play-once the lines sweep out once from the vertical to the sides and the text rises in. Then, with
    data-loop, a 10 s cycle repeats: an amber wave leaves the hub, sparks run out to 39 dots that flash amber and
@@ -1116,6 +1116,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rail-card--plain { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 26rem; padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--space-2)); }
 .rail-card--plain::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-lg); background: var(--color-section-alt);
+  --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+}
+/* Outlined plain cards (/platform, on a gray section): a white fill inset 1px over a fill in the border color, both
+   cut by the same notch mask, so the thin outline follows the notch too. */
+.rail--outlined .rail-card--plain::before { inset: 1px; border-radius: calc(var(--radius-lg) - 1px); background: var(--color-bg); }
+.rail--outlined .rail-card--plain::after {
+  content: ""; position: absolute; inset: 0; z-index: -2; border-radius: var(--radius-lg); background: var(--color-border);
   --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
   -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
   mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
@@ -1779,6 +1788,22 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .section--wash { background: radial-gradient(60rem 30rem at 100% 0%, color-mix(in srgb, var(--color-chart-highlight) 22%, transparent), transparent 70%),
                              radial-gradient(50rem 26rem at 0% 100%, color-mix(in srgb, var(--color-amber) 18%, transparent), transparent 70%),
                              var(--color-section-alt); }
+/* Stat band (/platform "Proven in the field"): a headline run and the client figures in a row along the bottom, big and
+   filled with an amber-to-light-blue gradient, over a photo of a crew in a C-5 cargo hold under a navy gradient
+   (solid at the top left where the headline sits, thinner toward the lit hold on the right). */
+.stat-wave { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-section-lg);
+  background: linear-gradient(100deg, color-mix(in srgb, var(--color-dark) 78%, transparent) 15%, color-mix(in srgb, var(--color-dark) 50%, transparent) 55%, color-mix(in srgb, var(--color-dark) 20%, transparent)),
+              linear-gradient(0deg, color-mix(in srgb, var(--color-dark) 85%, transparent), transparent 40%),
+              url("../img/platform/stats-cargo-hold.webp") center / cover no-repeat var(--color-dark); }
+.stat-wave-credit { position: absolute; left: 0; right: 0; bottom: var(--space-3); margin-inline: auto; }  /* the photo credit, lower left */
+.stat-wave-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
+.stat-wave .headline-run { max-width: 44rem; }
+.stat-wave-stats { list-style: none; margin: clamp(12rem, 24vw, 22rem) 0 0; padding: 0; display: grid; gap: var(--space-4) var(--space-5); }
+@media (min-width: 48rem) { .stat-wave-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.stat-wave-stats p { margin: 0; color: var(--color-on-fill); }
+.stat-wave-stats .stat { font-size: clamp(3rem, 4vw + 1.5rem, 5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-bottom: var(--space-2);
+  background: linear-gradient(90deg, var(--color-amber-light), var(--color-chart-highlight)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.stat-wave-stats .stat-source { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-on-dark-muted); }
 /* Chart parts */
 .ig-axis { stroke: var(--color-border-input); stroke-width: 1; }
 .ig-bar { fill: var(--color-chart-highlight); transform-box: fill-box; transform-origin: 50% 100%; }

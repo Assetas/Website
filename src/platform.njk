@@ -17,8 +17,8 @@ softwareApp: true
 cta:
   text: "Thirty minutes on your industry, your enterprise systems, and your field workflows. We'll show you how they land in one data model."
 ---
-{#- Laid out like /assets after a desk hero of real screens: logo strip, a 30 s infographic, a split, the fan statement, a client
-    story, a story rail and a closing feature row. The .capability blocks are the Platform system's own. -#}
+{#- A desk hero of real screens, the logo strip, the bento infographic, the module rail in the gray band, and the
+    navy client-stats band over the cargo-hold photo. No closing band. -#}
 <section class="hero hero--light hero--desk" data-play-once data-loop>
   <div class="container">
     <div class="hero-copy">
@@ -211,124 +211,14 @@ cta:
   </div>
 </section>
 
-<section class="statement statement--fan" data-play-once data-loop>
-  {% include "partials/statement-rays.njk" %}
-  <div class="container">
-    <p>Crews capture <em>once</em>.</p>
-    <p>Compliance reports generate from the same record.</p>
-  </div>
-</section>
-
-<section class="section">
+<section class="section section--surface" id="modules">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One record for everything you run. <span>Assets sit in one system, readings in a historian, inspections on paper, work orders in the EAM. Assetas joins them at the data layer.</span></h2>
-    </div>
-    <div class="split split--top">
-      <div>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>One data model</h3><p>Assets, sites, readings, inspections, work orders, and requirements share one schema and one ID. A valve is the same valve in every report.</p></li>
-          <li><h3>Connected workflows</h3><p>A reading out of spec opens an inspection or work order on the same record. The drift becomes a dispatched crew, not a missed signal.</p></li>
-          <li><h3>Audit-ready by default</h3><p>Every record carries the rule it satisfies, so the audit file builds as you work — not rebuilt when the auditor calls.</p></li>
-        </ul>
-      </div>
-      <div>
-        <div class="top-card">
-          <div class="top-card-panel">
-            <img src="/static/img/platform/integrations-panel.webp" width="563" height="391" alt="Integrations, live streams: OPC-UA from a compressor station historian (1,240 tags), Modbus TCP from a metering skid RTU cluster (streaming), MQTT from remote site edge gateways (18 sites), and a bi-directional REST API for EAM work order sync." loading="lazy">
-          </div>
-          <p>Historian and SCADA streams with backfill; REST, GraphQL, and webhooks; and two-way EAM and ERP sync over a versioned API. One schema at every ingestion point.</p>
-          <a class="text-action" href="/telemetry">See telemetry and anomaly detection</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">From the field to the filing. <span>Crews capture the work at the asset, the record maps it to the rule, and the trail shows who did what.</span></h2>
-    </div>
-
-    <div class="capability">
-      <div>
-        <h3>Mobile field capture</h3>
-        <p>Crews record the inspection at the asset: offline, timestamped, and geotagged, with photos and signatures. No clipboards, no re-keying back at the office.</p>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h4>Offline-first</h4><p>Finish a round with no signal. Nothing is lost on sync, and nothing is filled in after the fact.</p></li>
-          <li><h4>Guided inspections</h4><p>The form shows only the requirements that apply to that asset.</p></li>
-          <li><h4>Capture time kept</h4><p>Sync keeps the original capture time, not the upload time, so offline work holds up.</p></li>
-        </ul>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/platform/mobile-capture-phone.webp" width="352" height="661" alt="Phone showing an offline inspection round on Pipeline Segment 7 (PHMSA 192.739 valve inspection) with 4 records queued: no leakage observed, 742 psi within spec, a geotagged photo, and a Sign &amp; queue button." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <div>
-        <h3>Compliance engine</h3>
-        <p>Every record knows its requirement. Map each asset to its obligations, and "are we compliant?" becomes a status you can check any day of the year, not a fire drill before the audit.</p>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h4>Requirements library</h4><p>Site permits, PHMSA, EPA, DoD, and state commission rules, extensible to your own.</p></li>
-          <li><h4>Live status</h4><p>Satisfied, due, and overdue, by asset and by site. Update a requirement once and every mapped record follows.</p></li>
-          <li><h4>Evidence packages</h4><p>Built from the underlying records: who did the work, when, where, and the photos.</p></li>
-        </ul>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/platform/compliance-record-panel.webp" width="558" height="369" alt="Compliance record REC-40218 for Valve V-114, Segment 7 at Northridge Energy: requirement satisfied. The inspection record maps to PHMSA 192.739, pressure telemetry to EPA 40 CFR 60, and the next annual obligation is auto-scheduled in 214 days." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <div>
-        <h3>Complete audit trail</h3>
-        <p>Nothing changes without leaving a trace. When an auditor asks who did what and when, the answer is already on the record — not reconstructed after the fact.</p>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h4>Immutable logs</h4><p>Every create, edit, sync, and sign-off is logged with the user, time, and prior value.</p></li>
-          <li><h4>Roles &amp; sign-off</h4><p>Technicians capture, reviewers sign off, auditors read. Roles reach down to the site, the team, and the field.</p></li>
-          <li><h4>Export on demand</h4><p>By asset, dataset, date range, or requirement.</p></li>
-        </ul>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/platform/audit-trail-panel.webp" width="575" height="367" alt="Audit trail for Valve V-114: captured in the field by M. Ortega, synced from offline by Device 7A with original time preserved, reviewed by L. Park, then signed off and mapped to PHMSA 192.739." loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<section class="section">
-  <div class="container">
-    {#- The quote and figures also appear on home (proof band), /assets and /defense; keep them in step. -#}
-    <div class="story">
-      <figure class="story-quote">
-        <div class="story-glass">
-          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
-          <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
-        </div>
-    </figure>
-      <div>
-        <ul class="stat-row stat-row--stack" data-count="off">
-          <li><p class="stat">34,632</p><p>maintainable assets across 57 countries</p><p class="stat-source">— Water Mission</p></li>
-          <li><p class="stat">32%</p><p>less time completing &amp; submitting inspections</p><p class="stat-source">— Laramie Energy</p></li>
-          <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p><p class="stat-source">— 437th MXS, US Air Force</p></li>
-        </ul>
-        <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the Laramie Energy case study ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="modules">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every module writes to the same record. <span>Start with the one your audit depends on; the rest read and write the same data.</span></h2>
+      <h2 class="headline-run">Assetas keeps one registry of what you own and how you run it. <span>Assets, field inspections, maintenance, telemetry, and compliance on one platform.</span></h2>
     </div>
     {#- One card per Platform menu page, as home's .rail--plain cards: the menu icon in brand blue (a CSS mask through
         --icon, set with the url filter), the name, one or two short lines, and the round arrow link in the notched corner. -#}
-    <div class="rail rail--plain" role="group" aria-label="Platform modules">
+    <div class="rail rail--plain rail--outlined" role="group" aria-label="Platform modules">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
@@ -403,18 +293,17 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section section--dark stat-wave">
+  {#- Background: a maintenance crew walking through a C-5 cargo hold (img/platform/stats-cargo-hold.webp) under a
+      navy gradient. 24,800 inspections: Laramie Energy. 19+ countries: the cities in a recent-connections export (18 countries, rows stopping at 11.9° N) plus the US. 80%: the lost-tool figure on /defense. -#}
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">AI that works on the record. <span>A model is only as good as the data it reads. Each Assetas model reads the same structured, requirement-mapped record the rest of the platform builds.</span></h2>
-    </div>
-    <ul class="feature-runs">
-      <li><h3>Anomaly detection</h3><p>Reads SCADA and historian feeds and flags a reading that drifts from that asset's learned baseline, before it breaches a limit.</p></li>
-      <li><h3>Permit retrieval</h3><p>Reads your permit text and answers against it, citing the condition in your document.</p></li>
-      <li><h3>Equipment recognition</h3><p>Reads a photo of a nameplate or stencil and matches the make, model, and serial to the asset registry.</p></li>
-      <li><h3>Sentiment analysis</h3><p>Reads inspection and work order notes and flags language that signals urgency, for a person to review.</p></li>
+    <h2 class="headline-run">Proven in the field. <span>Supporting wells in Colorado, pipelines across North America, and Air Force maintenance.</span></h2>
+    <ul class="stat-wave-stats">
+      <li><p class="stat">24,800</p><p>digital, offline inspections</p><p class="stat-source">Laramie Energy</p></li>
+      <li><p class="stat">19+</p><p>countries where crews sign in to Assetas</p><p class="stat-source">Assetas sign-in records, Nov 2026</p></li>
+      <li><p class="stat">80%</p><p>less time finding lost tools</p><p class="stat-source">437th MXS, US Air Force</p></li>
     </ul>
   </div>
+  <div class="container stat-wave-credit"><p>Photo: Assetas field testing on a USAF C-5M Super Galaxy.</p></div>
 </section>
 
-{% include "partials/cta-band.njk" %}
