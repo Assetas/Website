@@ -2144,6 +2144,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
    card rises, the spine grows and the groups follow down it (--d), the bars fill, and the figures count up (.stat,
    menu.js). Under 5 s and once, so no pause button. Without JS or with reduced motion, all shown at once. */
 .registry { margin: 0; display: grid; gap: var(--space-2); }
+.registry-note { margin: 0; max-width: 46rem; font-size: var(--text-label); line-height: 1.6; color: var(--color-muted); }  /* a footnote under the card (/telemetry) */
 .registry-photo { display: block; width: 100%; height: auto; border-radius: var(--radius-lg); }
 .registry-card { padding: var(--space-3); border: 1px solid var(--color-hud-line); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); line-height: 1.4; }
 .registry-card p { margin: 0; }
@@ -2174,6 +2175,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 @media (min-width: 64rem) {
   .registry { position: relative; display: block; container-type: inline-size; }
   .registry-card { --cols: 8.4em minmax(0, 1fr) 6.6em; }
+  .registry-note { position: absolute; left: var(--x); bottom: 7%; width: var(--w); }
   .registry-card { position: absolute; left: var(--x); top: var(--y); width: var(--w); padding: 1.4cqw 1.5cqw 1.1cqw; font-size: 1.1cqw; background: var(--color-hud-fill); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
 }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {  /* the stacked phone layout shows at once */
@@ -2185,9 +2187,9 @@ button.tour-step:hover { background: var(--color-section-alt); }
   .registry.is-in .registry-bar > span { animation: engine-fill 0.9s calc(var(--d, 0s) + 0.3s) var(--ease) both; }
 }
 @keyframes registry-spine { from { scale: 1 0; } }
-/* Chart stage (/telemetry "One bad month, caught"): the registry stage with a drawn chart (an inline SVG,
-   .registry-chart) in place of the photo: five months of one reading on an ice wash, the expected range as a blue
-   band at the flagged month, and the flagged reading as an amber dot in a ring. The card is that reading's record,
+/* Chart stage (/telemetry "Drowning in data?"): the registry stage with a drawn chart (an inline SVG,
+   .registry-chart) in place of the photo: five months of one reading on an ice wash, the expected range as a dark gray
+   candlestick, its three values beside it, at the flagged month, and the flagged reading as an amber dot in a ring. The card is that reading's record,
    its alert bar and answer in amber. The chart leaves its left third clear for the card; below 64rem, where the
    card stacks under it, the SVG crops to its right part (xMaxYMid slice). With data-play-once (from 64rem): as the
    card rises, the line draws left to right, the band follows, and the flag lands last, once, in under 3 s. */
@@ -2198,9 +2200,16 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .rc-axis text { font-size: 22px; }
 @media (min-width: 64rem) { .registry-chart text { font-size: 15px; } .rc-axis text { font-size: 13px; } }
 .rc-months .is-flag { fill: var(--color-text); font-weight: 800; }
-.rc-band rect { fill: color-mix(in srgb, var(--color-chart-highlight) 22%, transparent); stroke: var(--color-accent); stroke-width: 1.5; }
-.rc-band line { stroke: var(--color-accent); stroke-width: 2.5; }
-.rc-band text { fill: var(--color-accent-text); font-weight: 700; }
+/* The expected range as a candlestick: the wick and its caps span the range (280.09–327.82, three spreads either
+   side of expected), the body one spread either side (296.0–311.9), and the tick in the body is the expected value. */
+.rc-band rect { fill: color-mix(in srgb, var(--color-body) 14%, var(--color-bg)); stroke: var(--color-body); stroke-width: 1.5; }
+.rc-band line { stroke: var(--color-body); stroke-width: 2; stroke-linecap: round; }
+.rc-band .rc-mid { stroke-width: 2.5; stroke-linecap: butt; }
+.rc-band text { fill: var(--color-body); font-weight: 700; }
+.rc-band-values text { font-weight: 600; }
+.rc-band > text { font-size: 20px; translate: 0 -6px; }  /* phones: clear of the upper value */
+.rc-band-values text { font-size: 16px; }  /* beside the caps and the tick, flush left: upper, expected, lower */
+@media (min-width: 64rem) { .rc-band > text { font-size: 12px; translate: 0 6px; } .rc-band-values text { font-size: 11px; } }
 .rc-line { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linejoin: round; }
 .rc-points circle { fill: var(--color-bg); stroke: var(--color-brand); stroke-width: 3; }
 .rc-ring { fill: color-mix(in srgb, var(--color-amber) 25%, transparent); stroke: var(--color-amber); stroke-width: 2; }
@@ -2209,6 +2218,12 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .rc-flag { transform-box: fill-box; transform-origin: 0 50%; }
 .registry-bar--alert > span { background: var(--color-amber); }
 .registry-rows--alert b { color: var(--color-amber); }
+/* The chart card takes the /telemetry intake card's look (near-black fill, banded glow), with no spine: its groups
+   sit flush left. */
+.registry--chart .registry-card { background: color-mix(in srgb, var(--color-dark-night) 94%, transparent); border-radius: var(--radius-lg); box-shadow: 0 0 0 0.4rem var(--color-hud-band), 0 0 3rem var(--color-hud-glow); }
+.registry--chart .registry-groups { padding-left: 0; }
+.registry--chart :is(.registry-groups, .registry-group)::before { content: none; }
+.registry--chart .registry-sub + .registry-sub { margin-top: 0.15em; }
 @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
   .registry.is-armed:not(.is-in) :is(.rc-line, .rc-points, .rc-band, .rc-flag) { opacity: 0; }
   .registry.is-in .rc-line { stroke-dasharray: 1; animation: rc-draw 1.4s 0.5s var(--ease) both; }

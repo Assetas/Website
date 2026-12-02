@@ -123,8 +123,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One bad month, caught. <span>The primary generator burned about 300 mcf of fuel a month. In August the record said 9.66.</span></h2>
-      <p class="lead">Each new reading is compared with its neighbors to set an expected value and a normal range. August fell far outside it and was flagged on the asset.</p>
+      <h2 class="headline-run">Drowning in data? <span>Anomaly Detection finds out-of-range readings and alerts your staff. Set your own historical window and sensitivity threshold, or let auto assistant mode set them.</span></h2>
     </div>
     {#- Chart stage (.registry--chart in main.css): the /compliance registry stage with a drawn chart in place of the
         field photo. The record card is the flagged reading, as the demo record shows it. The chart is drawn in
@@ -148,9 +147,17 @@ cta:
           <text x="540" y="598">Jun</text><text x="690" y="598">Jul</text><text class="is-flag" x="840" y="598">Aug</text><text x="990" y="598">Sep</text><text x="1140" y="598">Oct</text>
         </g>
         <g class="rc-band">
-          <rect x="802" y="126.1" width="76" height="63.2" rx="4"/>
-          <line x1="794" y1="157.7" x2="886" y2="157.7"/>
-          <text x="840" y="110" text-anchor="middle">Expected 280.09–327.82</text>
+          <line class="rc-wick" x1="840" y1="126.1" x2="840" y2="189.3"/>
+          <line class="rc-cap" x1="830" y1="126.1" x2="850" y2="126.1"/>
+          <line class="rc-cap" x1="830" y1="189.3" x2="850" y2="189.3"/>
+          <rect x="826" y="147.1" width="28" height="21.1" rx="2"/>
+          <line class="rc-mid" x1="826" y1="157.7" x2="854" y2="157.7"/>
+          <text x="840" y="110" text-anchor="middle">Expected range</text>
+          <g class="rc-band-values">
+            <text x="860" y="130.6">327.82</text>
+            <text x="860" y="162.2">303.96</text>
+            <text x="860" y="193.8">280.09</text>
+          </g>
         </g>
         <polyline class="rc-line" pathLength="1" points="540,163.1 690,152.3 840,547.2 990,163.1 1140,152.3"/>
         <g class="rc-points">
@@ -165,7 +172,8 @@ cta:
       <div class="registry-card" style="--x: 3%; --y: 7%; --w: 33%">
         <div class="registry-head">
           <p class="registry-name">Primary generator</p>
-          <p class="registry-sub">PGEN.FuelUse.MCF.Monthly · Mountain Standard Time</p>
+          <p class="registry-sub">Asset tag CDRTR-EG-MD-ENG1B</p>
+          <p class="registry-sub">Univariate anomaly detection</p>
         </div>
         <ol class="registry-groups">
           <li class="registry-group" style="--d: 0.45s">
@@ -184,13 +192,13 @@ cta:
             </ul>
           </li>
           <li class="registry-group" style="--d: 0.85s">
-            <p class="registry-tag">Anomaly check <span>Univariate</span></p>
             <ul class="registry-rows registry-rows--alert">
               <li><span>Outside the range</span><b>Yes</b></li>
             </ul>
           </li>
         </ol>
       </div>
+      <p class="registry-note" style="--x: 3%; --w: 33%">Anomaly Detection uses machine learning to learn what normal looks like for each tag. A simple moving average only draws a straight line through the last few readings; our models fit the nonlinear patterns your equipment actually follows, so a reading that breaks the pattern stands out. It’s not magic, just advanced statistics.</p>
     </figure>
   </div>
 </section>
