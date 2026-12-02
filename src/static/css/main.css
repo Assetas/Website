@@ -288,6 +288,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hud-dot { fill: var(--color-hud-link); filter: drop-shadow(0 0 6px var(--color-hud-glow)); transform-box: fill-box; transform-origin: center; }
 .hud-status-box { fill: var(--color-hud-band); stroke: var(--color-hud-line); stroke-width: 1.5; }
 .hud-value { font-weight: 700; }
+.hud-status--warn .engine-check-box { fill: var(--color-amber); } /* a status that needs attention */
 @media (prefers-reduced-motion: no-preference) {
   .hud-trace { animation: engine-draw 1.4s 0.7s cubic-bezier(0.4, 0, 0.6, 1) both; }
   .hud-dot { animation: engine-pop 0.4s 2.1s var(--ease-spring) both; }
@@ -295,7 +296,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hud-panels .engine-panel { animation: none; }  /* the panels and tiles stand still; only their contents move */
 }
 
-/* Fan-out (/platform/emissions, "One measurement. Six outputs."): one reading on the left, curves to its six
+/* Fan-out (/platform/emissions, "One event. Six outputs."): one event on the left, curves to its six
    outputs on the right, each a card with its title (h3) and one or two sentences. From 48rem the outputs share equal rows, so
    each curve's end (the SVG's 50, 150 … 550 of 600) meets the middle of its card. Pointing at an output lights its
    curve. With data-play-once (menu.js) the curves sweep out and the outputs follow, once; without JS or with reduced
@@ -328,7 +329,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    with a round cap and a non-scaling stroke, so it stays round in the stretched SVG; CSS offset-path carries it along
    its curve. Hidden without the button (no JS, reduced motion) or without offset-path support; paused offscreen or by
    the button. */
-.fan-lines .fan-dot { display: none; stroke: var(--color-brand); stroke-width: 7; stroke-linecap: round; transform-box: view-box; offset-anchor: 0 0; offset-rotate: 0deg; }
+.fan-lines .fan-dot { display: none; stroke: var(--color-amber); stroke-width: 7; stroke-linecap: round; transform-box: view-box; offset-anchor: 0 0; offset-rotate: 0deg; }
 @supports (offset-path: path("M0 0")) {
   .fan:has(> .loop-toggle) .fan-dot { display: inline; animation: fan-dot 7s linear 1.6s infinite both; }
 }
@@ -799,6 +800,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement { background: var(--color-dark); text-align: center; padding-block: clamp(4rem, 10vw, 9rem); }
 .statement p { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1.2; color: var(--color-on-fill); }
 .statement p + p { color: var(--color-on-dark-muted); }
+@media (min-width: 48rem) { .statement:not(.statement--fan) p { max-width: 66.667vw; margin-inline: auto; } }  /* two-thirds of the page wide, so the line breaks shorter */
 .statement em { font-style: normal; color: var(--color-amber); }
 /* Fan statement, the "sunrise" (/assets; the SVG is partials/sunrise.njk, ready to reuse on any page): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
    edge and running past the frame (.statement-rays, inline SVG, sliced to fill), over a faint amber glow. With
