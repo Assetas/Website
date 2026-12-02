@@ -4,17 +4,22 @@ title: "Emissions Reporting & GHG Inventory Software | Assetas"
 description: "Track emissions against permitted limits — GHG inventory under 40 CFR 98, state inventories, and eGGRT submissions generated from your field records."
 permalink: /platform/emissions.html
 pageClass: page--spacious
-rail: true
 cta:
   heading: "See where your emissions stand before a regulator does."
+  text: "Thirty minutes on your emission units, factors, and filings, traced from one reading to the report."
   second:
     button: "See the platform"
     url: "/platform"
 ---
+{#- Laid out after the finished Platform pages, varied: the light hero keeps the limit chart; the fan (one reading,
+    six outputs) on the gray band; the six regimes as narrow top cards with their drawn cards (sample data) under the
+    authorities; the calculation chain beside the lineage card, with the four audit points under them; the navy
+    statement; the FAQ beside its head (.faq-split with the plain .faq); the closing band. Delivery formats and
+    sector rule sets live on /compliance; this page links there rather than repeating them. -#}
 <section class="hero hero--light">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the reading meets the limit. <span>One emissions record, every destination it has to reach. Calculated from the same source data, defensible to the same audit.</span></h1>
+      <h1 class="headline-run">Where the reading meets the limit. <span>One emissions record, calculated from source data and sent to every program it has to reach.</span></h1>
     </div>
     {#- The limit chart is drawn for a blue field (white lines and labels), so it sits on a navy panel in the light hero. #}
     <div class="panel panel--dark">
@@ -41,9 +46,8 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One measurement. Six methodologies. Six outputs. <span>In many operations they are separate calculations, stored in different data sets, run by different people, generated at different intervals, and using different inputs.</span></h2>
+      <h2 class="headline-run">One measurement. Six outputs. <span>In many operations they're separate calculations, in separate data sets, run by different people on different schedules from different inputs.</span></h2>
     </div>
-    <p class="measure">A single source can generate emission numbers for greenhouse gas submission, a state emission inventory, a Title V deviation report, a HAP major-source determination, and an investor's ESG disclosure.</p>
     <div class="fan" data-play-once>
       <div class="fan-source">
         <p class="fan-kicker">One reading</p>
@@ -67,18 +71,17 @@ cta:
         <li style="--i:5"><span class="fan-out"><b>ESG disclosure</b> Scope 1 and 2, assurance-ready</span></li>
       </ul>
     </div>
-    <p class="panel-tagline">Master your emissions process in one place.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every obligation your emissions data has to satisfy. <span>Six reporting regimes, one source of truth underneath them.</span></h2>
+      <h2 class="headline-run">Six regimes, one record underneath. <span>Each program's method and threshold applied per emission unit, from the same source data.</span></h2>
       <ul class="tags" aria-label="The authorities over your emissions">
         <li class="is-regulation">EPA • Greenhouse gas, 40 CFR 98</li>
         <li class="is-regulation">EPA • Title V operating permits</li>
-        <li class="is-regulation">EPA • NSPS 40 CFR 60, OOOOB/C</li>
+        <li class="is-regulation">EPA • NSPS 40 CFR 60, OOOOb/c</li>
         <li class="is-regulation">EPA • National Emissions Inventory</li>
         <li class="is-regulation">States • Permits &amp; annual emission inventories</li>
         <li class="is-regulation">Colorado APCD • APENs &amp; Reg 7</li>
@@ -90,76 +93,76 @@ cta:
         <li>CDP • Investor disclosure</li>
       </ul>
     </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>GHG inventory and mandatory reporting</h3><p>Emissions calculated from source data under 40 CFR Part 98 — Subpart W for petroleum and natural gas systems, Subpart C for stationary combustion, and the subparts that apply to your source types. Every calculated figure retains the readings, run hours, throughput, and equipment counts behind it.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/ghg.webp" width="599" height="272" alt="CO2 (842 mt), CH4 (14.2 mt) and N2O (0.9 mt) weighted by GWP 1, 28 and 265 roll up to an annual total of 1,284 mt CO2e for Subpart W, facility 07. Tags: 40 CFR 98 Subpart W, Subpart C, GWP set per reporting year, eGGRT export." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>State emission inventories</h3><p>Every state runs its own inventory program, on its own schedule, in its own format. Assetas maintains the source-level detail each one expects — throughput, control efficiency, operating schedule, source classification — held per emission unit, so a change at one site updates the inventory rather than triggering a rebuild.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/state-inventories.webp" width="528" height="285" alt="One emission unit, DEHY-04 (throughput, run hours, controls), feeds three state programs: Colorado APCD APEN, Texas TCEQ emissions inventory filed via STEERS, and California CARB mandatory reporting. Same source data, three different field sets, formats and schedules." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Criteria pollutants and NAAQS</h3><p>NOₓ, SO₂, CO, PM₁₀ and PM₂.₅, VOC as an ozone precursor, and lead — <strong>tracked per emission unit against the thresholds</strong> that decide your permitting status. Potential to Emit (PTE) and Actual emissions maintained side by side, because the difference between them is what makes you a major source.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/criteria-pollutants.webp" width="565" height="274" alt="Potential to emit of 118 tpy against actual emissions of 74 tpy, with a 100 tpy major-source threshold: major source, because permitting status follows potential to emit, not actuals." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Hazardous air pollutants</h3><p>The pollutants listed under Clean Air Act section 112 tracked at unit level, against both thresholds that matter: <strong>10 tons per year for any single HAP</strong> and <strong>25 tons per year aggregate</strong>. Applicable NESHAP subparts attach to the equipment they govern, with the monitoring and notification obligations each one carries.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/haps.webp" width="560" height="282" alt="Largest single HAP at 6.2 tpy against the 10 tpy test, aggregate HAPs (benzene, n-hexane, formaldehyde, toluene and others) at 22.4 tpy against the 25 tpy test: below both thresholds, so an area source." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Permit conditions and deviations</h3><p>Title V and minor-source conditions held as live limits, not as a PDF in a folder. Rolling 12-month totals calculate continuously, so you see a limit approaching rather than discovering it was exceeded. Deviations are captured when they happen — cause, duration, corrective action, and the reporting clock they started.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/permit-limits.webp" width="596" height="289" alt="An excursion above the permit limit, tracked from detection at the reading, to logged cause and duration, corrective action assigned and closed, and reported in semiannual monitoring. The reporting clock starts at detection, not at discovery." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>ESG emissions and investor reporting</h3><p>Scope 1 and Scope 2 built from the operational record rather than estimated from spend — and the Scope 3 categories you can actually substantiate. Because the calculation lineage is intact, an assurance provider can trace a reported figure back to the reading that produced it.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/esg.webp" width="570" height="285" alt="Scope 1 direct emissions from the operational record, Scope 2 purchased energy from metered utility data, and Scope 3 value chain categories you can substantiate, all traceable to source with readings and factor versions retained for assurance." loading="lazy">
-      </div>
-    </div>
+    <ul class="top-cards top-cards--matched">
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel"><img src="/static/img/emissions/ghg.webp" width="599" height="272" loading="lazy" alt="CO2 (842 mt), CH4 (14.2 mt) and N2O (0.9 mt) weighted by GWP 1, 28 and 265 roll up to an annual total of 1,284 mt CO2e for Subpart W, facility 07. Tags: 40 CFR 98 Subpart W, Subpart C, GWP set per reporting year, eGGRT export."></div>
+        <div class="top-card-text">
+          <h3>GHG inventory</h3>
+          <p>40 CFR 98: subpart W for oil and gas systems, subpart C for combustion. Each figure keeps the readings, run hours, and counts behind it.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel"><img src="/static/img/emissions/state-inventories.webp" width="528" height="285" loading="lazy" alt="One emission unit, DEHY-04 (throughput, run hours, controls), feeds three state programs: Colorado APCD APEN, Texas TCEQ emissions inventory filed via STEERS, and California CARB mandatory reporting. Same source data, three different field sets, formats and schedules."></div>
+        <div class="top-card-text">
+          <h3>State inventories</h3>
+          <p>Throughput, control efficiency, schedule, and source classification held per unit, so a change at one site updates the inventory instead of a rebuild.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel"><img src="/static/img/emissions/criteria-pollutants.webp" width="565" height="274" loading="lazy" alt="Potential to emit of 118 tpy against actual emissions of 74 tpy, with a 100 tpy major-source threshold: major source, because permitting status follows potential to emit, not actuals."></div>
+        <div class="top-card-text">
+          <h3>Criteria pollutants</h3>
+          <p>NOₓ, SO₂, CO, PM₁₀, PM₂.₅, VOC, and lead per unit, with potential to emit beside actuals, since PTE decides major-source status.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel"><img src="/static/img/emissions/haps.webp" width="560" height="282" loading="lazy" alt="Largest single HAP at 6.2 tpy against the 10 tpy test, aggregate HAPs (benzene, n-hexane, formaldehyde, toluene and others) at 22.4 tpy against the 25 tpy test: below both thresholds, so an area source."></div>
+        <div class="top-card-text">
+          <h3>Hazardous air pollutants</h3>
+          <p>CAA section 112 HAPs against 10 tpy single and 25 tpy aggregate, with NESHAP subparts on the equipment they govern.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel"><img src="/static/img/emissions/permit-limits.webp" width="596" height="289" loading="lazy" alt="An excursion above the permit limit, tracked from detection at the reading, to logged cause and duration, corrective action assigned and closed, and reported in semiannual monitoring. The reporting clock starts at detection, not at discovery."></div>
+        <div class="top-card-text">
+          <h3>Permit conditions</h3>
+          <p>Title V and minor-source limits as live rolling 12-month totals. Deviations logged with cause, duration, corrective action, and the clock they started.</p>
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel"><img src="/static/img/emissions/esg.webp" width="570" height="285" loading="lazy" alt="Scope 1 direct emissions from the operational record, Scope 2 purchased energy from metered utility data, and Scope 3 value chain categories you can substantiate, all traceable to source with readings and factor versions retained for assurance."></div>
+        <div class="top-card-text">
+          <h3>ESG disclosure</h3>
+          <p>Scope 1 and 2 from the operational record, not estimated from spend, plus the Scope 3 categories you can substantiate.</p>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One calculation chain, from reading to submission.</h2>
+      <h2 class="headline-run">Every number traces back to a reading. <span>When an inspector, verifier, or assurance provider asks where a figure came from, the answer takes minutes.</span></h2>
     </div>
     <ol class="chain">
-      <li><span class="chain-step">Capture inputs at the source</span>Meter readings, run hours, and throughput from telemetry plus inspection results from a technician's tablet — each tied to the source asset that produced it, timestamped at capture rather than at upload.</li>
-      <li><span class="chain-step">Calculate with the appropriate methodology</span>Emission factors, calculations, simulation and modeling, and mass balance applied per source type and reporting program, with the method and factor version recorded alongside the result.</li>
-      <li><span class="chain-step">Aggregate to every threshold</span>Unit totals roll to source, site, and organization on the schedules each program requires — annual for inventory, rolling 12-month for permits, continuous for internal review.</li>
-      <li><span class="chain-step">Submit in the required format</span>The same underlying data delivered as the report, spreadsheet, or machine-readable file each destination expects — built to the schema the recipient actually publishes.</li>
+      <li><span class="chain-step">Capture at the source</span>Meter readings, run hours, throughput, and inspection results, each tied to its asset and timestamped at capture, not upload.</li>
+      <li><span class="chain-step">Calculate by method</span>Emission factors, engineering calculations, simulation, or mass balance per source type and program, with the method and factor version stored beside the result.</li>
+      <li><span class="chain-step">Aggregate to every threshold</span>Unit to source, site, and organization: annual for inventories, rolling 12-month for permits, continuous for internal review.</li>
+      <li><span class="chain-step">Submit in the required format</span>The same data as the file each destination publishes a schema for, from eGGRT to the state portal.</li>
     </ol>
-    <a class="text-action" href="/assets">See it on your assets</a>
-    <img class="wide-figure" src="/static/img/emissions/rolling-limit.webp" width="1022" height="316" alt="Rolling 12-month total as a percentage of the permitted limit, September to August, rising to 96%. An alert fires in June when the total crosses the 90% review threshold, nine months before the filing." loading="lazy">
+    <div class="split">
+      <div class="capability-media">
+        <img src="/static/img/emissions/lineage.webp" width="570" height="432" alt="Calculation lineage from a submitted figure of 1,284 mt CO2e in the annual GHG report, through the site roll-up for facility 07 (14 emission units), the unit total for DEHY-04 still vent (8,412 run hours), and emission factor set v2.1 effective 01 Jan, down to the source reading captured offline at 09:14 MDT by R. Alvarez." loading="lazy">
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Calculation lineage</h3><p>The source readings behind every reported figure.</p></li>
+        <li><h3>Factor versions</h3><p>The method and factor in effect when it was calculated.</p></li>
+        <li><h3>Point-in-time limits</h3><p>What the limit was on the date the work was done.</p></li>
+        <li><h3>Audit log &amp; retention</h3><p>Who entered what and what changed since, held for the periods Part 98 and Title V require.</p></li>
+      </ul>
+      </div>
+    <p class="chapter-links"><a class="text-action" href="/compliance">See delivery formats on Compliance</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/ldar">See LDAR programs</a></p>
   </div>
 </section>
 
@@ -170,123 +173,34 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every number traces back to a reading. <span>When an agency inspector, a third-party verifier, or an assurance provider asks where a number came from, the answer should take minutes.</span></h2>
-    </div>
-    <div class="split split--top">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Calculation lineage</h3><p>The source readings behind every reported figure.</p></li>
-        <li><h3>Factor versioning</h3><p>The method and emission factor in effect when it was calculated.</p></li>
-        <li><h3>Point-in-time requirements</h3><p>What the limit was on the date the work was done.</p></li>
-        <li><h3>Immutable audit log</h3><p>Who entered what, and what changed since.</p></li>
-        <li><h3>Retention schedules</h3><p>Records held for the periods Part 98 and Title V require.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/emissions/lineage.webp" width="570" height="432" alt="Calculation lineage from a submitted figure of 1,284 mt CO2e in the annual GHG report, through the site roll-up for facility 07 (14 emission units), the unit total for DEHY-04 still vent (8,412 run hours), and emission factor set v2.1 effective 01 Jan, down to the source reading captured offline at 09:14 MDT by R. Alvarez." loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Delivered the way the regulator wants it. <span>Every agency has its own portal, its own schema, and its own idea of a complete submission.</span></h2>
-    </div>
-    <div class="split split--top">
-      <div>
-        <p>Assetas maps your records to each destination and generates the reporting output automatically, consistently, and with confidence.</p>
-        <ul class="tags"><li>EPA eGGRT</li><li>State agency portals</li><li>Permit reporting</li><li>ESG and assurance</li><li>Internal tracking</li><li>Commodity buyers</li></ul>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/compliance/electronic-submissions.webp" width="543" height="460" alt="Electronic submissions this reporting period, on track across 4 destinations and 3 formats: EPA eGGRT Subpart W submitted as XML to the agency schema, Texas state emission inventory in draft and due Mar 31, FERC Form 2 via eTariff scheduled for the Q3 filing window, and a structured agency data feed delivered as a JSON payload." loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Same computational engine. <span>Different requirement library.</span></h2>
-    </div>
-    <div class="rail rail--story" role="group" aria-label="Emissions by industry">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--anomaly">
-            <img class="rail-card-icon" src="/static/img/icons/sector-oil-gas.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Oil &amp; Gas</h3>
-          </div>
-          <p>Subpart W · Title V · NESHAP · OGMP 2.0. Tank and dehydrator HAPs, engine NESHAP, and rolling permit limits. <a class="text-link" href="/ldar">LDAR surveys</a>. Equipment venting. Fugitives.</p>
-          <a class="text-action" href="/oilandgas">See oil &amp; gas</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--location">
-            <img class="rail-card-icon" src="/static/img/icons/sector-municipalities.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Municipalities &amp; Utilities</h3>
-          </div>
-          <p>Combustion sources · GenSets · Digester gas. Treatment plant and pump station sources, plus fleet emissions — reported to the state and to the council in the same cycle.</p>
-          <a class="text-action" href="/municipality">See municipalities</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--attributes">
-            <img class="rail-card-icon" src="/static/img/icons/sector-defense.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Defense</h3>
-          </div>
-          <p>Installation inventories · Boilers · Fuel systems. Installation-level inventories maintained to the standard an environmental audit applies.</p>
-          <a class="text-action" href="/defense">See defense</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--association">
-            <img class="rail-card-icon" src="/static/img/icons/sector-infrastructure.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Infrastructure</h3>
-          </div>
-          <p>Distributed sources · multi-jurisdiction limits. Sources across sites and jurisdictions, each with its own applicable limits, rolled to one organizational total.</p>
-          <a class="text-action" href="/infrastructure">See infrastructure</a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Emissions reporting trends. <span>Common topics with our clients.</span></h2>
+      <h2 class="headline-run">Emissions reporting trends. <span>What clients ask us about most.</span></h2>
     </div>
     <div class="faq">
       <details>
-        <summary>EPA proposed delaying parts of GHG report to 2034. Can we stop reporting?</summary>
-        <div><p>No. EPA's September 2025 proposal would suspend Subpart W reporting. Until final action occurs, the GHGRP remains in effect. In October 2026, EPA extended the reporting deadline again to March 2027.</p><p>Separately, the Waste Emissions Charge rule was disapproved under the Congressional Review Act in March 2025, though the joint resolution did not repeal the underlying tax — that would require the ordinary legislative process. So the fee exposure is dormant while the reporting obligation is live.</p></div>
+        <summary>EPA proposed delaying parts of GHG reporting to 2034. Can we stop reporting?</summary>
+        <div><p>No. EPA's September 2025 proposal would suspend subpart W reporting, but until final action the GHGRP stays in effect, and in October 2026 EPA extended the deadline again, to March 2027. The Waste Emissions Charge rule was disapproved under the Congressional Review Act in March 2025; the charge itself wasn't repealed. The fee exposure is dormant; the reporting obligation is live.</p></div>
       </details>
       <details>
-        <summary>EPA could require measurement-informed data (continuous monitors, surveys) to improve accuracy. What does that actually change for us?</summary>
-        <div><p>A conventional inventory multiplies equipment counts and activity data by published emission factors. A measurement-informed one starts from the same structure but has to absorb actual measurement — continuous monitors, aerial surveys, direct source quantification — and correct the estimate against it. Under the 2024 Subpart W amendments, measurement-based data must be used when available, including data collected for other regulatory or voluntary programs. The practical shift is that you're no longer producing one number from one method. You're reconciling several methods into a number you can defend, which makes the audit trail as important as the arithmetic.</p></div>
+        <summary>What does measurement-informed reporting change for us?</summary>
+        <div><p>A conventional inventory multiplies equipment counts and activity data by published factors. A measurement-informed one reconciles that estimate against continuous monitors, aerial surveys, and direct quantification. Under the 2024 subpart W amendments, measurement data must be used when available, including data collected for other programs. You defend a reconciliation, not one method, so the audit trail matters as much as the arithmetic.</p></div>
       </details>
       <details>
         <summary>US rules are loosening. Why invest in more measurement now?</summary>
-        <div><p>While "loosening" describes current Federal attitudes, there are additional considerations. Federal requirements softened, but states moved the other way — your binding obligation is the strictest state you operate in, not the federal floor. Investors pulled back on mandate, not on the question: US private equity investors want emission intensity and can tie lending rates to intensity reduction targets and the EU's Omnibus narrowed CSRD scope, but the same data requests now arrive from customers and banks instead of regulators. EU buyers are tightening outright — from January 2027, EU importers must show MRV equivalence, with reconciliation and independent verification. Scope your measurement to what actually binds you, and build the record underneath it once.</p></div>
+        <div><p>Federal requirements softened; states moved the other way, and your binding obligation is the strictest state you operate in. Investors and lenders still ask for emission intensity, and from January 2027 EU importers must show MRV equivalence, with reconciliation and independent verification. Measure to what binds you, and build the record once.</p></div>
       </details>
       <details>
         <summary>Why does the annual inventory take three months when the math takes an afternoon?</summary>
-        <div><p>Because the calculation was never the hard part. The work is assembling the inputs: what equipment exists, what it ran, under what controls, with what malfunction rate — data that lives in SCADA, in maintenance records, in a contractor's spreadsheet, and in one person's memory. The 2024 Subpart W amendments added new emission sources to improve inventory accuracy, so equipment lists that were complete last year aren't now. Then the same underlying data has to be reshaped for each destination — Colorado's ONGAEIR workbooks are due 30 June each year under Regulation 7, Texas wants a different set through STEERS, and eGGRT wants a third. Three months of assembly, one afternoon of arithmetic.</p></div>
+        <div><p>The work is assembling inputs: what equipment exists, what it ran, under what controls, from SCADA, maintenance records, and a contractor's spreadsheet. The 2024 subpart W amendments added sources, so last year's equipment list is incomplete. Then the data is reshaped per destination: Colorado's ONGAEIR workbooks under Regulation 7, due June 30; Texas through STEERS; eGGRT.</p></div>
       </details>
       <details>
-        <summary>Our bottom-up inventory and our aerial survey don't agree. How should we think about this?</summary>
-        <div><p>Often neither, and the gap can be enormous. One published study found a 96% difference between an operator's bottom-up inventory at 20.5 scfh and an end-of-project top-down average of 508 scfh — traced to a single one-off tank event captured during a flyover. Two snapshots taken by different methods can't explain each other; continuous data can, because it distinguishes a persistent baseline from a short-lived event. This is why reconciliation has become a formal requirement rather than good practice — UT Austin's CEESA protocol, published in August 2026, establishes requirements for site-level measurement and for reconciling source-level and site-level evidence into a producer-level inventory, with defined documentation, data-management and QA/QC requirements.</p></div>
+        <summary>Our bottom-up inventory and our aerial survey don't agree. Which is right?</summary>
+        <div><p>Often neither alone. One published study found a 96% gap between an operator's bottom-up inventory (20.5 scfh) and a top-down average (508 scfh), traced to one tank event caught during a flyover. Continuous data separates a persistent baseline from a short event. UT Austin's CEESA protocol (August 2026) sets requirements for reconciling source- and site-level evidence into a producer-level inventory.</p></div>
       </details>
       <details>
-        <summary>We already conduct aerial surveys. Isn't that enough?</summary>
-        <div><p>It catches what's dramatic, not what's large in aggregate. The IEA's 2026 Global Methane Tracker cites a continuous-monitoring study across 940 US upstream facilities that found 80–90% of estimated methane mass came from sources emitting below 100 kg/hr, while super-emitter events accounted for only 10–20% of the total over the study period. Routine surveys can reduce small component leaks but may miss larger combustion and venting sources, which is driving interest in combining handheld OGI with portable mass-flux instruments or aerial systems to build fuller site-level inventories. A defensible inventory has to represent the persistent long tail, and that means unit-level operational data collected continuously — not periodic campaign results alone.</p></div>
+        <summary>We already run aerial surveys. Isn't that enough?</summary>
+        <div><p>Surveys catch the dramatic, not the large in aggregate. The IEA's 2026 Global Methane Tracker cites a study of 940 US upstream facilities where 80–90% of estimated methane came from sources under 100 kg/hr. A defensible inventory covers that long tail with unit-level data collected continuously, not campaign results alone.</p></div>
       </details>
     </div>
   </div>

@@ -6,142 +6,99 @@ permalink: /security.html
 pageClass: page--spacious
 cta:
   heading: "Bring your security team to the demo."
+  text: "Thirty minutes on identity, encryption, logging, and recovery, with the documentation your reviewers will ask for."
   second: { button: "Request security documentation", url: "/contact" }
 ---
+{#- Laid out after the finished Platform pages, varied: the light hero keeps its posture card; the posture figures
+    straight under it; Zero-Trust beside the defense-in-depth card; every control layer by layer as a spec sheet on
+    the navy band (.spec-sheet, the six layers that were capability rows, plus the network layer from the Zero-Trust
+    text); the frameworks; data residency and shared responsibility; the closing band. The framework tags and every
+    figure are unchanged from the earlier page (see Open items). -#}
 <section class="hero hero--light">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where your record meets its defenses. <span>Assetas runs on a Zero-Trust architecture over Microsoft Azure: encrypted end to end, monitored around the clock, and replicated across regions.</span></h1>
+      <h1 class="headline-run">Where your record meets its defenses. <span>Zero-Trust on Microsoft Azure: encrypted end to end, monitored around the clock, replicated across regions.</span></h1>
     </div>
     <div class="hero-visual">
-      <img src="/static/img/security/hero-security-posture.webp" width="611" height="688" alt="Security posture, live: Zero-Trust architecture on a Microsoft Azure foundation with all controls active. 24x7 SOC monitoring, a 15-minute recovery point objective, 2 paired regions. Encryption in transit and at rest (TLS 1.2+, AES-256) active, SSO and MFA through Entra ID conditional access enforced, active-active replication across paired regions with daily backups healthy.">
+      <img src="/static/img/security/hero-security-posture.webp" width="611" height="688" fetchpriority="high" alt="Security posture, live: Zero-Trust architecture on a Microsoft Azure foundation with all controls active. 24x7 SOC monitoring, a 15-minute recovery point objective, 2 paired regions. Encryption in transit and at rest (TLS 1.2+, AES-256) active, SSO and MFA through Entra ID conditional access enforced, active-active replication across paired regions with daily backups healthy.">
     </div>
   </div>
 </section>
 
 <section class="section section--flush-top">
   <div class="container">
-    <div class="top-card">
-      <div class="top-card-panel">
-        <ul class="tags tags--white">
-          <li>NIST • SP 800-171</li><li>ISO/IEC 27001</li><li>SOC 2 Type II</li><li>NIST • SP 800-53</li><li>NIST • SP 800-61 (incident response)</li><li>CIS Benchmarks</li><li>OWASP • Top 10</li><li>GDPR • CCPA • PIPEDA</li><li>Azure Government</li><li>OSHA • HIPAA</li>
-        </ul>
-      </div>
-      <p>Aligned to control frameworks and standards.</p>
-    </div>
+    <ul class="stat-row">
+      <li><p class="stat">24/7</p><p>SOC monitoring and automated containment</p></li>
+      <li><p class="stat">≤15 min</p><p>recovery point objective</p></li>
+      <li><p class="stat">≤4 hrs</p><p>recovery time objective</p></li>
+      <li><p class="stat">1 yr</p><p>audit log retention by default, configurable to 7</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Zero-Trust, not perimeter trust. <span>Operational data that proves compliance has to be data no one can quietly alter.</span></h2>
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Zero-Trust, not perimeter trust. <span>If anyone could quietly alter a reading after the fact, the audit trail would prove nothing.</span></h2>
+      </div>
+      <p>Nothing is trusted by default: not a network location, not a session, not an admin account. Assetas inherits Azure's defense-in-depth foundation and layers its own controls on top, under a shared-responsibility model.</p>
     </div>
-    <div class="split">
-      <div>
-        <p>An operational record is only worth what its integrity is worth. If anyone could alter a reading after the fact, the audit trail proves nothing. Assetas is built on Zero-Trust principles: nothing is trusted by default — not a network location, not a session, not an admin account.</p>
-        <p>The platform inherits Microsoft Azure's defense-in-depth cloud foundation — ISO 27001-certified facilities, segmented virtual networks with deny-by-default outbound policy, hardware-backed key storage — and layers Assetas-specific controls on top under a shared-responsibility model.</p>
-        <p class="chapter-links"><a class="text-action" href="/platform">See the platform</a></p>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/security/defense-in-depth.webp" width="578" height="434" alt="Defense in depth, six layers: physical and environmental (biometric, 24x7), network isolation (deny-by-default), identity and access (SSO, MFA, JIT), secrets and keys (HSM-backed), threat protection (continuous), and monitoring and logging (centralized SIEM)." loading="lazy">
-      </div>
+    <div class="capability-media">
+      <img src="/static/img/security/defense-in-depth.webp" width="578" height="434" alt="Defense in depth, six layers: physical and environmental (biometric, 24x7), network isolation (deny-by-default), identity and access (SSO, MFA, JIT), secrets and keys (HSM-backed), threat protection (continuous), and monitoring and logging (centralized SIEM)." loading="lazy">
     </div>
   </div>
 </section>
 
-{#- The four controls buyers ask about first, in brief (the home security band, kept here); the six layers below give the detail. -#}
 <section class="section section--dark">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Security built into the record. <span>Hosted on Microsoft Azure, with the controls your IT and security reviewers ask about.</span></h2>
+      <h2 class="headline-run">Controls, layer by layer. <span>What your security reviewer will ask about, and the standard each layer follows.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Least privilege, enforced</h3><p>Entra ID single sign-on with conditional access and MFA on privileged roles; roles reach down to record and field level.</p></li>
-      <li><h3>Encrypted everywhere</h3><p>TLS 1.2+ in transit, AES-256 at rest, and keys in hardware-backed vaults.</p></li>
-      <li><h3>Immutable logs</h3><p>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value, exportable to your SIEM.</p></li>
-      <li><h3>Regional redundancy</h3><p>Active-active replication across paired Azure regions, with a recovery point objective of 15 minutes or less.</p></li>
-    </ul>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>Identity &amp; access <span>Entra ID</span></dt><dd><ul>
+        <li>SAML and Entra ID single sign-on with conditional access.</li>
+        <li>MFA enforced on privileged roles; just-in-time admin elevation instead of standing access.</li>
+        <li>Client-managed roles down to record and field level.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Encryption</dt><dd><ul>
+        <li>TLS 1.2+ with forward secrecy in transit; HSTS on every endpoint.</li>
+        <li>AES-256 at rest through Azure Transparent Data Encryption and storage service encryption.</li>
+        <li>Keys in an HSM-backed vault with automated rotation; customer-managed keys on request.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Network &amp; hosting <span>Microsoft Azure</span></dt><dd><ul>
+        <li>Segmented virtual networks with deny-by-default outbound policy.</li>
+        <li>ISO 27001-certified Azure facilities.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Detection &amp; response <span>NIST SP 800-61</span></dt><dd><ul>
+        <li>Continuous threat detection with automated containment, backed by a 24/7 SOC.</li>
+        <li>SEV-1 client notification within 1 hour; post-incident review within 5 business days.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Development <span>OWASP Top 10</span></dt><dd><ul>
+        <li>SAST, DAST, and dependency scans in CI/CD on every build.</li>
+        <li>Production changes gated by peer review, automated tests, and a change-approval board.</li>
+        <li>Continuous scanning across OS, container, and code; critical patches within 72 hours.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Resilience</dt><dd><ul>
+        <li>Active-active replication across paired Azure regions, with automatic failover.</li>
+        <li>RPO 15 minutes or less, RTO 4 hours or less; point-in-time restore for the last 7 days.</li>
+        <li>Weekly and monthly rolling offsite backups, encrypted at rest.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Audit &amp; assurance <span>Exportable to your SIEM</span></dt><dd><ul>
+        <li>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value.</li>
+        <li>365 days' retention by default, configurable to 7 years; export through Event Hub and Log Analytics.</li>
+        <li>Third-party penetration tests; redacted reports available under NDA.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Frameworks <span>Control frameworks and standards the platform is aligned to</span></dt><dd>
+        <ul class="tags tags--on-dark">
+          <li>NIST • SP 800-171</li><li>ISO/IEC 27001</li><li>SOC 2 Type II</li><li>NIST • SP 800-53</li><li>NIST • SP 800-61 (incident response)</li><li>CIS Benchmarks</li><li>OWASP • Top 10</li><li>GDPR • CCPA • PIPEDA</li><li>Azure Government</li><li>OSHA • HIPAA</li>
+        </ul>
+      </dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Six layers, continuously verified. <span>Identity, encryption, detection, development, resilience, and assurance, each with its own controls and its own evidence.</span></h2>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Identity &amp; access: least privilege, enforced</h3><p>Entra ID single sign-on with conditional access and MFA on privileged roles. Administrators get just-in-time elevation rather than standing access, and client-managed roles reach down to record-level and field-level permissions.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/security/identity-access.webp" width="512" height="320" alt="Access control with least-privilege role scoping through Entra ID RBAC: SAML and Entra ID single sign-on, MFA enforced on privileged roles, just-in-time admin elevation, and record- and field-level permissions." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Encryption: everywhere, keys in hardware</h3><p>TLS 1.2+ with forward secrecy in transit and HSTS forced on every endpoint. AES-256 at rest through Azure Transparent Data Encryption. Keys live in hardware-backed vaults with rotation automation — customer-managed keys available on request.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/security/encryption-keys.webp" width="510" height="298" alt="Encryption and keys: TLS 1.2+ with forward secrecy in transit, AES-256 with TDE and SSE at rest, HSM-backed key vault, customer-managed keys available on request." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Detection &amp; response: 24/7 monitoring, defined response times</h3><p>Continuous threat detection with automated containment, backed by a 24/7 SOC. Incident playbooks follow NIST 800-61, with severity levels that carry defined client-notification SLAs — a critical incident is a sub-hour notification, not a call whenever someone gets to it.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/security/incident-response.webp" width="519" height="318" alt="Incident response posture with a 24x7 SOC and NIST 800-61 playbooks: SEV-1 client notification within 1 hour, post-incident review within 5 business days, continuous threat detection with automated containment." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>DevSecOps: security in the pipeline, not after it</h3><p>OWASP Top 10-aligned coding standards with automated SAST, DAST, and dependency checks running in CI/CD. Production changes are gated by peer review, automated testing, and a change-approval board — with continuous vulnerability scanning across OS, container, and code.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/security/secure-sdlc.webp" width="540" height="375" alt="Secure SDLC: SAST and DAST passing in CI/CD on every build, continuous CVSS-scored dependency scanning clean, critical patches deployed within 72 hours, and a change approval board gated on peer review and automated testing." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Resilience: deep backups, regional redundancy</h3><p>Active-active replication across paired Azure regions with automatic failover. Point-in-time recovery, rolling weekly and monthly offsite backups, and a recovery point objective measured in minutes — because an asset record you can't recover isn't a record.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/security/continuity-recovery.webp" width="518" height="356" alt="Continuity and recovery: active-active multi-region replication with a primary and failover pair, recovery point objective of 15 minutes or less, recovery time objective of 4 hours or less, point-in-time recovery for the last 7 days, and weekly and monthly rolling offsite backups, all encrypted at rest." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Audit &amp; assurance: immutable logs, exportable evidence</h3><p>Every create, edit, sync, and sign-off is logged with the user, timestamp, and prior value — retained by default and configurable to multi-year windows. Logs export to your own SIEM, so the evidence supporting a NIST, ISO, or SOC 2 assessment lives in your environment too, not only in ours.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/security/audit-trail.webp" width="526" height="336" alt="Audit trail with immutable, centralized logging: 365-day default retention configurable to 7 years, SIEM export through Event Hub and Log Analytics, and third-party penetration tests and scans. Redacted penetration test reports are available under NDA." loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">The numbers behind the posture.</h2>
-    </div>
-    <ul class="stat-row">
-      <li><p class="stat">24/7</p><p>SOC monitoring &amp; automated containment</p></li>
-      <li><p class="stat">≤15 min</p><p>recovery point objective</p></li>
-      <li><p class="stat">≤ 4 hrs</p><p>recovery time objective</p></li>
-      <li><p class="stat">1 yr</p><p>audit log retention, configurable</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
+<section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Your data, your jurisdiction, your control. <span>Where it lives, who owns it, and who answers for what.</span></h2>
@@ -150,12 +107,12 @@ cta:
       <ul class="feature-runs feature-runs--stack">
         <li><h3>Local &amp; regional residency</h3><p>Production data is stored in local and regional Azure centers, with defined continuity rollover.</p></li>
         <li><h3>You remain the controller</h3><p>Clients own their data. Assetas acts as processor under a data-processing addendum.</p></li>
-        <li><h3>Classification &amp; discovery</h3><p>Automated discovery of sensitive data with policy enforcement across the environment.</p></li>
+        <li><h3>Classification &amp; discovery</h3><p>Sensitive data is discovered automatically, with policy enforced across the environment.</p></li>
         <li><h3>Privacy frameworks</h3><p>DPA support for GDPR, CCPA, and PIPEDA, with HIPAA-aligned handling where applicable.</p></li>
       </ul>
       <div class="top-card top-card--fill">
         <h3>Shared responsibility, stated plainly</h3>
-        <p>Assetas secures the application and the underlying cloud stack. Clients remain responsible for end-user devices and local network security, assigning and periodically reviewing user roles, and configuring data-retention settings to internal policy. We'd rather say that up front than let it surface during an audit.</p>
+        <p>Assetas secures the application and the cloud stack under it. You secure end-user devices and local networks, assign and review user roles, and set data retention to your policy. Better said now than found in an audit.</p>
       </div>
     </div>
   </div>

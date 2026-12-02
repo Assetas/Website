@@ -1898,7 +1898,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .survey-panel { margin-bottom: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); }
 .survey-panel .stat-row { margin: 0; padding: var(--space-4) var(--space-3); }
 
-/* Tour (/assets): a product tour video beside its chapter list, in one outlined panel like .survey-panel.
+/* Tour (/assets, /trek): a product tour video beside its chapter list, in one outlined panel like .survey-panel.
    The video sits on the card glow; the chapters (time, topic, title) are buttons once tour.js runs, and
    the playing chapter gets an ice fill, its detail line, and a thin bar that fills as the chapter plays; the
    others show time and topic only, so the list stays about as tall as the video. Without JS every chapter
@@ -2050,10 +2050,10 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .survey-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .survey-toggle svg { width: 1rem; height: 1rem; fill: currentColor; }
 
-/* Step switcher (home "Follow one finding", static/js/stepper.js): the steps listed beside one stage, outlined
+/* Step switcher (/ai "Five models, five jobs"; static/js/stepper.js): the steps listed beside one stage, outlined
    like .survey-panel (white, hairline border, the --card-glow drawing area), that shows the active step's
-   screen. Each title becomes a button; the blue rule marks the open step. Without JS every step and every
-   screen shows, stacked. */
+   screen. Each title becomes a button; the blue rule marks the open step. A step's body can end in .stepper-io,
+   what the step reads and returns, and a link. Without JS every step and every screen shows, stacked. */
 .stepper { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
 @media (min-width: 64rem) { .stepper { grid-template-columns: minmax(0, 0.618fr) minmax(0, 1fr); align-items: center; } }
 .stepper-list { list-style: none; margin: 0; padding: 0; }
@@ -2071,6 +2071,10 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stepper.is-live .stepper-item:not(.is-active) .stepper-title:hover { color: var(--color-text); }
 .stepper-body { padding-top: var(--space-1); }
 .stepper-body p { margin: 0; }
+.stepper-io { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--space-2); margin: var(--space-2) 0 0; font-size: var(--text-small); }
+.stepper-io dt { font-weight: 600; color: var(--color-text); }
+.stepper-io dd { margin: 0; color: var(--color-muted); }
+.stepper-body .text-action { display: inline-block; margin-top: var(--space-2); font-size: var(--text-small); }
 .stepper-stage {
   display: grid; gap: var(--space-4); padding: var(--space-4) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden;
   background: var(--card-glow);
@@ -2087,11 +2091,12 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stepper:not(.is-ready) .stepper-media, .stepper:not(.is-ready) .stepper-item::before { transition: none !important; }  /* none on first paint */
 .stepper.is-live .stepper-media.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s; }
 .stepper-media img { max-width: 34rem; height: auto; }
-/* Approach (home "Follow one finding", after the Carrington "Our Approach" section): one rounded block, a navy panel
+/* Approach (home "Follow one finding", /workflows; after the Carrington "Our Approach" section): one rounded block, a navy panel
    over a dimmed field photo pinned on the left, and the steps on the right as white cards on light gray. From 64rem
    each card is sticky, a --step-strip lower than the one before (--i), so the next card slides over it and leaves
    its number and title showing: the steps collapse to their titles as the reader scrolls. Below 64rem, a plain
    stack. The block uses overflow: clip, not hidden, so the sticky parts still follow the page. */
+.stat-row--formats + .approach { margin-top: var(--space-5); }  /* the rule anatomy above the steps (/workflows) */
 .approach { display: grid; overflow: clip; border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .approach-lead { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); background: var(--color-dark-deep); color: var(--color-on-dark); }
 .approach-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
@@ -2361,6 +2366,41 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .program-tile .rail-card-glyph { width: var(--space-4); height: var(--space-4); margin-bottom: var(--space-2); }
 .program-tile h3 { margin: 0 0 var(--space-1); font-size: var(--text-lead); line-height: 1.3; }
 .program-tile p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+
+/* Spec sheet (/security "Controls, layer by layer", /trek "What Trek runs on", /reporting "Your words become
+   filters"): a technical sheet for the reviewer who wants the specifics. A <dl> of rows (.spec-row, a div around
+   each dt and dd), split by hairline rules under one strong rule: the term in navy, with an optional standard or
+   note under it (dt span), beside its detail, a sentence or a list of facts on amber ticks. The term takes a left
+   column from 48rem. On navy (.section--dark) it reads light. --code (/reporting) sets each fact as a query line on
+   an ice chip, for the filters the report AI writes. .spec-card holds a sheet in a white outlined card under a
+   quoted prompt (.spec-card-prompt). */
+.spec-sheet { margin: 0; border-top: 2px solid var(--color-rule); }
+.spec-row { display: grid; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
+@media (min-width: 48rem) { .spec-row { grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr); } }
+.spec-row dt { margin: 0; font-weight: 600; line-height: 1.35; color: var(--color-text); }
+.spec-row dt span { display: block; margin-top: 0.25rem; font-size: var(--text-small); font-weight: 400; color: var(--color-muted); }
+.spec-row dd { margin: 0; color: var(--color-body); }
+.spec-row dd ul:not(.tags) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.spec-row dd ul:not(.tags) > li { position: relative; padding-left: var(--space-3); }
+.spec-row dd ul:not(.tags) > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: var(--space-2); height: 2px; border-radius: var(--radius-pill); background: var(--color-amber); }
+.section--dark .spec-sheet { border-top-color: var(--color-on-fill-line); }
+.section--dark .spec-row { border-bottom-color: var(--color-on-fill-line); }
+.section--dark .spec-row dt { color: var(--color-on-fill); }
+.section--dark .spec-row dt span { color: var(--color-on-dark-muted); }
+.section--dark .spec-row dd { color: var(--color-on-dark); }
+.spec-sheet--code .spec-row { padding: var(--space-2) 0; }
+.spec-sheet--code dd ul:not(.tags) > li { padding-left: 0; }
+.spec-row dd .tags { margin: 0; }
+.spec-sheet--code dd ul:not(.tags) > li::before { content: none; }
+.spec-sheet--code code { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.4rem; background: var(--color-surface); font-family: var(--font-body); font-size: var(--text-small); font-feature-settings: "tnum"; color: var(--color-text); }
+.spec-sheet--code mark { padding: 0; background: none; color: var(--color-accent-text); font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em; }  /* the word from the prompt */
+.spec-card { margin: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+@media (min-width: 40rem) { .spec-card { padding: var(--space-4); } }
+.spec-card-prompt { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); font-weight: 500; color: var(--color-text); }
+.spec-card-prompt span { display: block; margin-bottom: 0.25rem; font-size: var(--text-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent-text); }
+.spec-card figcaption { margin-top: var(--space-2); font-size: var(--text-note); color: var(--color-muted); }
+.spec-card .spec-row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40rem) { .spec-card .spec-row { grid-template-columns: 7rem minmax(0, 1fr); } }
 
 /* Glide (/compliance "From field events to filed report"): static text on the left, and on the right a row of light
    gray cards, two in view, that glides left on its own, slowly and without stopping. Each card holds a drawn card, its

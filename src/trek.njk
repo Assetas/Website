@@ -4,39 +4,92 @@ title: "Trek: Offline Field Inspection & Work Order App | Assetas"
 description: "Trek, the Assetas mobile app for iOS, Android, and Windows: inspections, maintenance checks, and work orders completed offline, then synced to the record."
 permalink: /trek.html
 pageClass: page--spacious
+tour: true
 cta:
   heading: "See Assetas in the office and the field."
+  text: "Thirty minutes on your crews' rounds, tasks, and forms, run on a phone with no signal."
   second: { button: "See the platform", url: "/platform" }
 ---
+{#- Laid out after /assets, varied: the light hero keeps the phone; the overview video becomes a tour (.tour, tour.js)
+    with its chapters beside it; the field spec as a spec sheet (.spec-sheet) on the gray band; the download codes;
+    the closing band. Chapter times (data-t, data-tour-end) were read from the cuts in trek-overview.mp4 (104 s);
+    re-time them if the video changes. The spec rows come from the video (tasks, evaluations, data types, documents)
+    and from /forms (offline sync, versions, field-level security); keep them in step. -#}
 <section class="hero hero--light">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Your work, in your pocket. <span>Trek is the Assetas mobile app for the field: every inspection, maintenance check, work order, and document in your hands, offline capable.</span></h1>
+      <h1 class="headline-run">Your work, in your pocket. <span>Trek is the Assetas field app for iOS, Android, and Windows: tasks, asset reviews, forms, and documents, offline, filed on the asset record.</span></h1>
     </div>
     <div class="trek-visual">
-      <img src="/static/img/trek/trek-app.webp" width="302" height="623" alt="Trek home screen, synchronized: 4 tasks, 1 evaluation, 4 draft forms and 5 documents, with shortcuts for a new form, lookup and the outbox.">
-    </div>
-  </div>
-</section>
-
-<section class="section section--flush-top" id="get-trek">
-  <div class="container">
-    <div class="split">
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Get Trek. <span>Scan a code to download it from the App Store, Google Play, or the Microsoft Store.</span></h2>
-        <ul class="tags"><li>Works offline</li><li>iOS and Android</li><li>Auto sync</li></ul>
-      </div>
-      <img class="qr-codes" src="/static/img/trek/trek-qr-codes.webp" width="563" height="221" alt="QR codes to download Trek from the App Store, Google Play and the Microsoft Store" loading="lazy">
+      <img src="/static/img/trek/trek-app.webp" width="302" height="623" fetchpriority="high" alt="Trek home screen, synchronized: 4 tasks, 1 evaluation, 4 draft forms and 5 documents, with shortcuts for a new form, lookup and the outbox.">
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="media media--video">
-      <video autoplay muted loop playsinline controls poster="/static/video/trek-overview.jpg" width="1280" height="720">
-        <source src="/static/video/trek-overview.mp4" type="video/mp4">
-      </video>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A field shift in Trek. <span>Pick a chapter to jump the tour.</span></h2>
+    </div>
+    <div class="tour" data-tour data-tour-end="94">
+      <div class="tour-stage">
+        <div class="media media--video">
+          <video autoplay muted loop playsinline controls poster="/static/video/trek-overview.jpg" width="1280" height="720">
+            <source src="/static/video/trek-overview.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <ol class="tour-chapters">
+        <li data-t="6"><span class="tour-step"><span class="tour-time">0:06</span><span class="tour-topic">Home</span><span class="tour-title">Tasks, evaluations, drafts, and documents</span></span></li>
+        <li data-t="11"><span class="tour-step"><span class="tour-time">0:11</span><span class="tour-topic">Offline</span><span class="tour-title">Keeps working with no signal</span></span></li>
+        <li data-t="16"><span class="tour-step"><span class="tour-time">0:16</span><span class="tour-topic">Platforms</span><span class="tour-title">Android, iOS, and Windows</span></span></li>
+        <li data-t="20.5"><span class="tour-step"><span class="tour-time">0:21</span><span class="tour-topic">My tasks</span><span class="tour-title">Overdue and upcoming, at a glance</span></span></li>
+        <li data-t="30"><span class="tour-step"><span class="tour-time">0:30</span><span class="tour-topic">Task details</span><span class="tour-title">Due date, priority, assets, and photos</span></span></li>
+        <li data-t="40"><span class="tour-step"><span class="tour-time">0:40</span><span class="tour-topic">Evaluations</span><span class="tour-title">Asset records reviewed in the field</span></span></li>
+        <li data-t="50"><span class="tour-step"><span class="tour-time">0:50</span><span class="tour-topic">Asset review</span><span class="tour-title">Each field marked correct or not</span></span></li>
+        <li data-t="60"><span class="tour-step"><span class="tour-time">1:00</span><span class="tour-topic">Forms</span><span class="tour-title">On demand or on schedule</span></span></li>
+        <li data-t="70"><span class="tour-step"><span class="tour-time">1:10</span><span class="tour-topic">Smart Forms</span><span class="tour-title">Pre-filled, reacting as you answer</span></span></li>
+        <li data-t="77.5"><span class="tour-step"><span class="tour-time">1:18</span><span class="tour-topic">Data types</span><span class="tour-title">Photos, signatures, and location</span></span></li>
+        <li data-t="82"><span class="tour-step"><span class="tour-time">1:22</span><span class="tour-topic">Documents</span><span class="tour-title">Drawings and files shared with the crew</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What Trek does in the field. <span>The specifics, for whoever has to roll it out.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>Platforms <span>App Store, Google Play, Microsoft Store</span></dt><dd>iOS, Android, and Windows, one app on every crew device.</dd></div>
+      <div class="spec-row"><dt>Offline</dt><dd><ul>
+        <li>Tasks, evaluations, forms, and documents work with no signal.</li>
+        <li>Photos, GPS, and signatures wait on the device, and the outbox syncs them when coverage returns.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Tasks</dt><dd><ul>
+        <li>Overdue and upcoming in one list.</li>
+        <li>Each task carries its due date, status, priority, type, assigned contact, linked assets, and photos, and closes out in the field.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Asset evaluations</dt><dd>Walk an asset's record field by field and mark each one correct, not correct, or not evaluated, with the corrected value.</dd></div>
+      <div class="spec-row"><dt>Forms</dt><dd><ul>
+        <li>Any form type on demand, or on a schedule. Fields pre-fill from the registry and follow-up questions appear as you answer.</li>
+        <li>Each change pushes a new version to every device; records keep the version they were filled on.</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Capture</dt><dd>Photos, signatures, and real-time location on any form.</dd></div>
+      <div class="spec-row"><dt>Access</dt><dd>Who sees and edits what, set at the form, section, and field level.</dd></div>
+    </dl>
+    <p class="chapter-links"><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/workflows">See Workflow Automation</a></p>
+  </div>
+</section>
+
+<section class="section" id="get-trek">
+  <div class="container">
+    <div class="split">
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Get Trek. <span>Scan a code to download it from the App Store, Google Play, or the Microsoft Store.</span></h2>
+      </div>
+      <img class="qr-codes" src="/static/img/trek/trek-qr-codes.webp" width="563" height="221" alt="QR codes to download Trek from the App Store, Google Play and the Microsoft Store" loading="lazy">
     </div>
   </div>
 </section>

@@ -6,43 +6,127 @@ permalink: /reporting.html
 pageClass: page--spacious
 cta:
   heading: "See how reporting works with your data."
+  text: "Thirty minutes on the report you rebuild every month, built live from your own records."
   second: { button: "Talk to our engineer", url: "/contact" }
 ---
-<section class="hero hero--light">
+{#- Laid out after /forms, varied: a headline-only light hero with the report film rising into it (.hero--film); the
+    query the AI writes, as a spec card (.spec-card, .spec-sheet--code) beside the steps; the eight views on the gray
+    band (.program-grid); where reports go, as a stat row of words; the closing band. Everything in the film and the
+    spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source, type,
+    and confidence, the filters (In-Service Date >= YearStartDate -18 is 2008 from 2026), the sort, the preview of
+    real rows, "Not quite right?" with a limit on changes, and save, run, print, or export. -#}
+<section class="hero hero--light hero--film">
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Reporting that turns field data into decisions. <span>The Assetas reporting module turns the data your teams collect on assets, work orders, inspections, compliance, and telemetry into answers you can act on.</span></h1>
+      <h1 class="headline-run">Where field records meet the report. <span>Describe it in plain English. AI picks the data, writes the filters, and shows real rows before anything is saved.</span></h1>
     </div>
   </div>
 </section>
 
-<section class="section section--flush-top">
+<section class="film-section" aria-label="Building a report with AI">
   <div class="container">
-    <div class="media media--video">
-      <video autoplay muted loop playsinline controls poster="/static/video/building-a-report-with-ai.jpg" width="1280" height="720">
-        <source src="/static/video/building-a-report-with-ai.mp4" type="video/mp4">
-      </video>
+    <div class="film">
+      <div class="media media--video">
+        <video autoplay muted loop playsinline controls poster="/static/video/building-a-report-with-ai.jpg" width="1280" height="720">
+          <source src="/static/video/building-a-report-with-ai.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="film-caption">One sentence in, a saved report out: active Colorado engines of 500 hp or more, with photos.</p>
     </div>
-  </div>
-</section>
-
-<section class="statement">
-  <div class="container">
-    <p>Operations managers, engineers, and compliance staff work from the same live data.</p>
-    <p>No exports to stitch together. No spreadsheets to rebuild every month.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One report, read the way it reads best. <span>Viewers narrow the results themselves, and every report goes where the work needs it.</span></h2>
+      <h2 class="headline-run">Your words become filters. <span>The prompt is parsed into a data source, columns, filters, and a sort you can read and change.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Eight ways to show it</h3><p>A sortable table, a chart, a pivot table, a Gantt schedule, a calendar, a map, a key-value panel, or a single headline number.</p></li>
-      <li><h3>Filtered by the viewer</h3><p>Filters for date ranges, assets, contacts, and selection lists.</p></li>
-      <li><h3>Shared where it's used</h3><p>Pin reports to dashboards, share chosen reports publicly with an IP allow list, pull them through the REST API, or schedule them to arrive by email as CSV or Excel attachments.</p></li>
-      <li><h3>Every run logged</h3><p>See who is using what and catch failures early.</p></li>
+    <div class="split split--top">
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Check the pick</h3><p>AI names the data source and report type with a confidence level. Change either before it builds.</p></li>
+        <li><h3>Preview real rows</h3><p>Results show before the report is saved, so a wrong filter shows up as wrong rows.</p></li>
+        <li><h3>Ask for more</h3><p>"Include the manufacturer, model, and a photo" adds the columns. No query editor needed.</p></li>
+        <li><h3>Save it once</h3><p>Run, print, or export it anytime. Dates written relative to the year stay current.</p></li>
+      </ul>
+    <figure class="spec-card">
+      <p class="spec-card-prompt"><span>Prompt</span>A list of active Engines in Colorado with a HP of 500 or more that are in service on or after 2008-01-01.</p>
+      <dl class="spec-sheet spec-sheet--code">
+        <div class="spec-row"><dt>Source</dt><dd><code>Asset</code> · <code>Table</code> · confidence high</dd></div>
+        <div class="spec-row"><dt>Filters</dt><dd><ul>
+          <li><code>Asset Status.Name = <mark>Active</mark></code></li>
+          <li><code>Asset Type.Name = <mark>Engine</mark></code></li>
+          <li><code>Address State.Name = <mark>Colorado</mark></code></li>
+          <li><code>Engine Attributes.HP &gt;= 500</code></li>
+          <li><code>Asset.In-Service Date &gt;= {YearStartDate -18}</code></li>
+        </ul></dd></div>
+        <div class="spec-row"><dt>Sort</dt><dd><code>Asset.Name Asc</code></dd></div>
+      </dl>
+      <figcaption>The query as the report AI wrote it, from the demo account.</figcaption>
+    </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Eight ways to show it. <span>One report definition, shown the way the data reads best, and filtered by whoever's viewing it.</span></h2>
+    </div>
+    <ul class="program-grid">
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true"></span>
+        <h3>Table</h3>
+        <p>Sortable, searchable rows, photos included.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
+        <h3>Chart</h3>
+        <p>Trends and comparisons across assets and sites.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
+        <h3>Pivot table</h3>
+        <p>Totals by site, type, status, or month.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span>
+        <h3>Gantt schedule</h3>
+        <p>Work orders and tasks laid out against time.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/deadlines.svg' | url }})" aria-hidden="true"></span>
+        <h3>Calendar</h3>
+        <p>Inspections and due dates by day and week.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <h3>Map</h3>
+        <p>Assets and findings where they sit.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+        <h3>Key-value panel</h3>
+        <p>One record's fields, laid out to read.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
+        <h3>Headline number</h3>
+        <p>A single figure, such as open work orders.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run section-head--center">
+      <h2 class="headline-run">Delivered where it's read. <span>No exports to stitch together. Every run is logged: who uses which report, and which runs failed.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--formats" data-count="off">
+      <li><p class="stat">Dashboard</p><p>Pinned reports, filtered by date range, asset, contact, or selection list.</p></li>
+      <li><p class="stat">REST API</p><p>The same report, pulled into your own systems.</p></li>
+      <li><p class="stat">Email</p><p>On a schedule, with CSV or Excel attached.</p></li>
+      <li><p class="stat">Public link</p><p>Chosen reports shared outside the login, behind an IP allow list.</p></li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/compliance">See Compliance</a></p>
   </div>

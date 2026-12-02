@@ -4,18 +4,24 @@ title: "AI Assistants for Asset & Compliance Data | Assetas"
 description: "AI is only as good as the record beneath it. Assetas structures asset, telemetry, and inspection data so models run on governed, traceable history."
 permalink: /ai.html
 pageClass: page--spacious
-rail: true
+stepper: true
 cta:
   heading: "See the AI Assistant work with your data."
+  text: "Thirty minutes on your sensor tags, permits, and field notes, and what each model reads from them."
   second: { button: "Talk to our engineer", url: "/contact" }
 ---
+{#- Laid out after the finished Platform pages, varied: the light hero keeps its drawn activity card; the five models
+    are a step switcher (.stepper, stepper.js), each step naming what the model reads and returns, its drawn card on
+    the stage; the guardrails on the gray band; the proof figures as a stat row; the closing band. Every drawn card is
+    sample data. The model lines are the earlier capability rows, trimmed; "editable before it runs" is read from
+    building-a-report-with-ai.mp4 (the AI's picks, a confidence level, "Everything is editable"). -#}
 <section class="hero hero--light">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where a pattern meets its proof. <span>AI trained for industrial data watches every sensor feed, inspection, and permit, and surfaces what needs attention before it becomes a finding.</span></h1>
+      <h1 class="headline-run">Where a pattern meets its proof. <span>Five models trained for industrial data, each reading one part of the record: sensor feeds, field notes, permit text, and equipment photos.</span></h1>
     </div>
     <div class="hero-visual">
-      <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" alt="AI activity, live: 24/7 monitoring active across all connected feeds, with 3 anomalies flagged, 1 elevated sentiment and 12 IDs reconciled. A vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in WO-8823 notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry.">
+      <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" fetchpriority="high" alt="AI activity, live: 24/7 monitoring active across all connected feeds, with 3 anomalies flagged, 1 elevated sentiment and 12 IDs reconciled. A vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in WO-8823 notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry.">
     </div>
   </div>
 </section>
@@ -23,124 +29,85 @@ cta:
 <section class="section" id="how-it-works">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Five models, one purpose-built foundation. <span>General-purpose AI doesn't know what a compressor baseline looks like, or what a permit limit means. Each Assetas model is trained on industrial data and does one job well.</span></h2>
+      <h2 class="headline-run">Five models, five jobs. <span>Each one reads one kind of input and writes its result back to the record.</span></h2>
     </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Anomaly detection, 24/7, across SCADA &amp; historian feeds</h3><p>Every connected sensor and instrument feed is watched continuously against its own learned baseline — not a fixed threshold someone set once and forgot. A reading doesn't have to breach a hard limit to get flagged, just behave differently than it normally does.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Sentiment analysis of inspections &amp; work orders</h3><p>Written notes carry more than the checkbox does — a technician's language can signal urgency or frustration well before it's stated outright. Sentiment analysis flags that tone and prioritizes attention; it doesn't replace a person's judgment.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>RAG on your permit conditions</h3><p>Permit documents run to dozens of pages of specific, binding conditions. Retrieval-augmented generation reads your actual permit text and answers against it directly — the citation comes from your document, not a generic answer about what permits usually say.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b)." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability capability--flip">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>An AI assistant for regulatory &amp; environmental questions</h3><p>The same retrieval layer sits behind a chat interface, so anyone on the team can ask a plain-language question about a regulation, a permit condition, an asset's current status, or your own data and get an answer sourced from your actual records.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register." loading="lazy">
-      </div>
-    </div>
-
-    <div class="capability">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Object recognition for equipment identification</h3><p>Point a camera at a piece of equipment and the model identifies its class and reads its markings — stencil ID, serial number, make and model — then reconciles that against the asset registry automatically, instead of a technician typing it in by hand.</p></li>
-      </ul>
-      <div class="capability-media">
-        <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry." loading="lazy">
+    <div class="stepper">
+      <ol class="stepper-list">
+        <li class="stepper-item">
+          <h3 class="stepper-title"><span class="stepper-kicker">Sensor feeds</span>Anomaly detection</h3>
+          <div class="stepper-body">
+            <p>Each tag is watched around the clock against its own learned baseline, not a fixed threshold set once. A reading gets flagged when it behaves differently than it normally does.</p>
+            <dl class="stepper-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>Returns</dt><dd>A flag with the expected value and range</dd></dl>
+            <a class="text-action" href="/telemetry">See Telemetry</a>
+          </div>
+        </li>
+        <li class="stepper-item">
+          <h3 class="stepper-title"><span class="stepper-kicker">Field notes</span>Sentiment analysis</h3>
+          <div class="stepper-body">
+            <p>A technician's words can signal urgency before the checkbox does. The model flags the tone and routes it for review; a person still makes the call.</p>
+            <dl class="stepper-io"><dt>Reads</dt><dd>Inspection and work order notes</dd><dt>Returns</dt><dd>Tone and urgency, routed to a supervisor</dd></dl>
+            <a class="text-action" href="/forms">See Smart Forms</a>
+          </div>
+        </li>
+        <li class="stepper-item">
+          <h3 class="stepper-title"><span class="stepper-kicker">Permit text</span>Permit retrieval</h3>
+          <div class="stepper-body">
+            <p>Retrieval-augmented generation reads your actual permit and answers against it. The citation comes from your document, not from what permits usually say.</p>
+            <dl class="stepper-io"><dt>Reads</dt><dd>Your permits and regulation text</dd><dt>Returns</dt><dd>The answer, with page and condition cited</dd></dl>
+            <a class="text-action" href="/compliance">See Compliance</a>
+          </div>
+        </li>
+        <li class="stepper-item">
+          <h3 class="stepper-title"><span class="stepper-kicker">Your records</span>AI Assistant</h3>
+          <div class="stepper-body">
+            <p>The same retrieval layer behind a chat. Ask about a regulation, a permit condition, or an asset's status, and get an answer sourced from your records.</p>
+            <dl class="stepper-io"><dt>Reads</dt><dd>Permits, the requirement register, and asset records</dd><dt>Returns</dt><dd>A plain-language answer with its sources</dd></dl>
+            <a class="text-action" href="/reporting">See Reporting</a>
+          </div>
+        </li>
+        <li class="stepper-item">
+          <h3 class="stepper-title"><span class="stepper-kicker">Equipment photos</span>Object recognition</h3>
+          <div class="stepper-body">
+            <p>Point a camera at the equipment. The model identifies its class, reads the stencil ID, serial number, make, and model, and matches them to the registry.</p>
+            <dl class="stepper-io"><dt>Reads</dt><dd>Photos of nameplates and markings</dd><dt>Returns</dt><dd>A match to the existing asset record</dd></dl>
+            <a class="text-action" href="/assets">See the asset registry</a>
+          </div>
+        </li>
+      </ol>
+      <div class="stepper-stage">
+        <figure class="stepper-media"><img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" loading="lazy" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag."></figure>
+        <figure class="stepper-media"><img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" loading="lazy" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call."></figure>
+        <figure class="stepper-media"><img src="/static/img/ai/permit-query.webp" width="455" height="237" loading="lazy" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b)."></figure>
+        <figure class="stepper-media"><img src="/static/img/ai/ai-assistant.webp" width="455" height="291" loading="lazy" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register."></figure>
+        <figure class="stepper-media"><img src="/static/img/ai/reality-capture.webp" width="455" height="313" loading="lazy" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry."></figure>
       </div>
     </div>
   </div>
 </section>
 
-<section class="statement">
+<section class="section section--surface">
   <div class="container">
-    <p>Purpose-built now.</p>
-    <p>The foundation for what's next.</p>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">AI that works on the record. <span>Every model shows its source, and nothing it touches loses its history.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Sourced answers</h3><p>Permit and assistant answers cite the document, page, and condition they came from.</p></li>
+      <li><h3>A person decides</h3><p>Anomaly and sentiment flags route to the right reviewer. The model prioritizes; it doesn't sign off.</p></li>
+      <li><h3>Originals kept</h3><p>A flagged reading can be marked estimated, error, or overridden. The original value stays in the history.</p></li>
+      <li><h3>Editable before it runs</h3><p>An AI-built report shows the data it picked, with a confidence level, and stays editable before it's saved.</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Four kinds of input, one structured output. <span>Sensor readings, written notes, permit text, or a photograph: every model reads from the same structured record the rest of the platform already builds.</span></h2>
-    </div>
-    <div class="rail rail--story" role="group" aria-label="What the AI models read">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--telemetry">
-            <img class="rail-card-icon" src="/static/img/icons/sensor-feeds.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Sensor &amp; SCADA feeds</h3>
-          </div>
-          <p>Continuous instrument data compared against learned, asset-specific baselines.</p>
-          <a class="text-action" href="/telemetry">See Telemetry</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--documentation">
-            <img class="rail-card-icon" src="/static/img/icons/field-documentation.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Field documentation</h3>
-          </div>
-          <p>Inspection and work order notes, read for tone as well as content.</p>
-          <a class="text-action" href="/forms">See Smart Forms</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--compliance">
-            <img class="rail-card-icon" src="/static/img/icons/permits.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Permits &amp; regulations</h3>
-          </div>
-          <p>Full permit and regulation text, queried directly rather than summarized from memory.</p>
-          <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--attributes">
-            <img class="rail-card-icon" src="/static/img/icons/equipment.svg" width="64" height="64" alt="">
-            <h3 class="rail-card-title">Equipment in the field</h3>
-          </div>
-          <p>Photos of nameplates and markings, matched to the asset registry automatically.</p>
-          <a class="text-action" href="/assets">See Assets</a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Caught earlier. Answered faster.</h2>
+      <h2 class="headline-run">Caught earlier. Answered faster. <span>Figures from client and benchmark data.</span></h2>
     </div>
     <ul class="stat-row">
-      <li><p class="stat">37 sec.</p><p>time to extract 108 conditions, including emission limits, from a 49-page Title V permit.</p><p class="stat-source">— Wind River Resources</p></li>
-      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">— Steam Cogen Facility, California</p></li>
-      <li><p class="stat">2.9x</p><p>improvement in precision, recall, and F1 from Assetas-tuned anomaly detection.</p><p class="stat-source">— Benchmark Study</p></li>
+      <li><p class="stat">37 sec.</p><p>to extract 108 conditions, including emission limits, from a 49-page Title V permit</p><p class="stat-source">Wind River Resources</p></li>
+      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">Steam Cogen Facility, California</p></li>
+      <li><p class="stat">2.9x</p><p>better precision, recall, and F1 with Assetas-tuned anomaly detection</p><p class="stat-source">Benchmark Study</p></li>
     </ul>
   </div>
 </section>
