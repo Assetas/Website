@@ -812,6 +812,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement p + p { color: var(--color-on-dark-muted); }
 @media (min-width: 48rem) { .statement:not(.statement--fan) p { max-width: 66.667vw; margin-inline: auto; } }  /* two-thirds of the page wide, so the line breaks shorter */
 .statement em { font-style: normal; color: var(--color-amber); }
+/* Screen statement (/platform/emissions): a taller band with a product screen behind the text, pinned top center at
+   about two-thirds of the page wide so most of it shows, its bottom fading into the navy, under a navy wash heavy
+   enough that the white text keeps its contrast. The screen is decorative (alt=""). */
+.statement--screen { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(6rem, 16vw, 13rem); }
+.statement-screen { position: absolute; z-index: -2; top: var(--space-4); left: 50%; width: min(56rem, 88%); height: auto; transform: translateX(-50%); border-radius: var(--radius-lg);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 95%); mask-image: linear-gradient(180deg, #000 55%, transparent 95%); }
+.statement--screen::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--color-dark) 78%, transparent); }
 /* Fan statement, the "sunrise" (/assets; the SVG is partials/sunrise.njk, ready to reuse on any page): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
    edge and running past the frame (.statement-rays, inline SVG, sliced to fill), over a faint amber glow. With
    data-play-once the lines sweep out once from the vertical to the sides and the text rises in. Then, with
