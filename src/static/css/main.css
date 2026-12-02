@@ -554,7 +554,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .faq summary::after { content: "+"; color: var(--color-body); }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details > div { padding: 0 var(--space-3) var(--space-2); font-size: var(--text-small); }
-/* Stacking FAQ (/telemetry): the section head beside a numbered pile of cards, every answer open. Each card sticks a
+/* Stacking cards (/telemetry FAQ, every answer open; /platform/emissions chain): the section head beside a numbered pile of cards. Each card sticks a
    little lower than the one before (--i) and takes a little more of the ice tint, so as the page scrolls the cards
    slide up over each other and leave their tops showing, like a stack of index cards. From 64rem the head sits in
    the left column and sticks with them. Sticky only, no script; with reduced motion it behaves the same, since the
@@ -568,9 +568,19 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .faq-card::before { content: counter(faq, decimal-leading-zero); display: block; margin-bottom: var(--space-3); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent-text); }  /* shows in the strip above the next card */
 .faq-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; color: var(--color-text); }
 .faq-card p { margin: 0; max-width: 40rem; color: var(--color-body); }
+/* A card with a product screen (/platform/emissions, the calculation chain): the screen fills a frame under the text,
+   cropped from its top unless the figure sets --focus (an object-position). Phones keep the cards in a plain column,
+   since cards of different heights would show the taller ones under the shorter. From 64rem every card is one height,
+   the frame taking what the text leaves, so a card stacked over another always covers it. */
+.faq-card-shot { margin: var(--space-3) 0 0; aspect-ratio: 3 / 2; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.faq-card-shot > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 0); }
+@media (max-width: 63.99rem) { .faq-card--shot { position: relative; top: auto; } }
+.faq-split + .feature-runs { margin-top: var(--space-5); }  /* room under the pile before the points that follow it */
 @media (min-width: 64rem) {
   .faq-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-5); align-items: start; }
   .faq-split > .section-head { position: sticky; top: 7rem; }
+  .faq-card--shot { display: flex; flex-direction: column; height: min(36rem, calc(100vh - 16rem)); min-height: 28rem; }
+  .faq-card--shot .faq-card-shot { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
 }
 
 /* Bulleted list with bold lead-ins (on navy) */
@@ -2108,33 +2118,33 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stepper:not(.is-ready) .stepper-media, .stepper:not(.is-ready) .stepper-item::before { transition: none !important; }  /* none on first paint */
 .stepper.is-live .stepper-media.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s; }
 .stepper-media img { max-width: 34rem; height: auto; }
-/* Screens of mixed shapes (/platform/emissions): each keeps its proportions inside the stage, a tall one capped
-   in height so the stage doesn't grow for one screen. */
-.stepper--screens .stepper-media img { width: auto; max-width: 100%; max-height: 32rem; }
-.stepper--screens .report-run { max-width: none; }  /* as wide as the stage, so small type in the screens stays legible */
-.stepper + .feature-runs { margin-top: var(--space-5); }  /* the points under the switcher */
-/* Report run (/platform/emissions, step 4): three screens stacked on one spot that play in order each time the step
-   opens (data in Assetas, the agency template and year with a press on Generate, the generated file), with a row of
-   labels under them lit in step. About 3.5 s and it ends on the last screen, so no pause control (WCAG 2.2.2).
-   Without JS, with reduced motion, or before the step opens it shows the last screen. */
-.report-run { display: grid; gap: var(--space-2); width: 100%; max-width: 34rem; }
-.report-run-frames { list-style: none; margin: 0; padding: 0; display: grid; }
-.report-run-frames > li { position: relative; grid-area: 1 / 1; align-self: start; }
+/* Report run (/platform/emissions, the last stacking card): three screens stacked on one spot that play in order
+   once it scrolls into view (data-play-once: data in Assetas, the agency template and year with a press on
+   Generate, the generated file), with a row of labels under them lit in step. About 3.5 s and it ends on the last
+   screen, so no pause control (WCAG 2.2.2). Held on the first screen until it plays; without JS or with reduced
+   motion it shows the last. It fills its .faq-card-shot frame: each screen cropped from its top left corner, so the
+   press on Generate lines up. Phones drop the label row, which would wrap and take half the frame. */
+.report-run { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
+.report-run-frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; }
+.report-run-frames > li { position: relative; grid-area: 1 / 1; min-height: 0; }
 .report-run-frames > li:not(:last-child) { opacity: 0; }
-.report-run-frames img { display: block; }
+.report-run-frames img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
 .report-run-press { position: absolute; border: 2px solid var(--color-amber); border-radius: var(--radius); opacity: 0; pointer-events: none; }
-.report-run-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
+.report-run-steps { list-style: none; margin: 0; padding: var(--space-2); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); border-top: 1px solid var(--color-border); background: var(--color-bg); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
 .report-run-steps li:not(:last-child)::after { content: "→"; margin-left: var(--space-2); color: var(--color-border-input); }  /* on the label before it, so a wrapped row never starts with an arrow */
 .report-run-steps li:last-child { color: var(--color-accent-text); }
-@media (prefers-reduced-motion: no-preference) {
-  .stepper.is-live .is-active .report-run-frames > li:nth-child(1) { animation: report-first 1.8s var(--ease) both; }
-  .stepper.is-live .is-active .report-run-frames > li:nth-child(2) { animation: report-mid 1.9s 1.5s var(--ease) both; }
-  .stepper.is-live .is-active .report-run-frames > li:nth-child(3) { animation: report-last 0.4s 3.1s var(--ease) both; }
-  .stepper.is-live .is-active .report-run-press { animation: report-press 0.6s 2.5s var(--ease) both; }
-  .stepper.is-live .is-active .report-run-steps li:nth-child(1) { animation: report-label-first 1.8s both; }
-  .stepper.is-live .is-active .report-run-steps li:nth-child(2) { animation: report-label-mid 1.9s 1.5s both; }
-  .stepper.is-live .is-active .report-run-steps li:nth-child(3) { animation: report-label-last 0.4s 3.1s both; }
-}
+@media (max-width: 39.99rem) { .report-run-steps { display: none; } }
+.is-armed:not(.is-in) .report-run-frames > li:first-child { opacity: 1; }
+.is-armed:not(.is-in) .report-run-frames > li:last-child { opacity: 0; }
+.is-armed:not(.is-in) .report-run-steps li:first-child { color: var(--color-accent-text); }
+.is-armed:not(.is-in) .report-run-steps li:last-child { color: var(--color-muted); }
+.is-in .report-run-frames > li:nth-child(1) { animation: report-first 1.8s 0.4s var(--ease) both; }
+.is-in .report-run-frames > li:nth-child(2) { animation: report-mid 1.9s 1.9s var(--ease) both; }
+.is-in .report-run-frames > li:nth-child(3) { animation: report-last 0.4s 3.5s var(--ease) both; }
+.is-in .report-run-press { animation: report-press 0.6s 2.9s var(--ease) both; }
+.is-in .report-run-steps li:nth-child(1) { animation: report-label-first 1.8s 0.4s both; }
+.is-in .report-run-steps li:nth-child(2) { animation: report-label-mid 1.9s 1.9s both; }
+.is-in .report-run-steps li:nth-child(3) { animation: report-label-last 0.4s 3.5s both; }
 @keyframes report-first { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes report-mid { 0% { opacity: 0; transform: translateY(var(--space-1)); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 @keyframes report-last { from { opacity: 0; transform: translateY(var(--space-1)); } to { opacity: 1; transform: none; } }

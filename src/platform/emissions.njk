@@ -4,7 +4,6 @@ title: "Emissions Reporting & GHG Inventory Software | Assetas"
 description: "Track emissions against permitted limits — GHG inventory under 40 CFR 98, state inventories, and eGGRT submissions generated from your field records."
 permalink: /platform/emissions.html
 pageClass: page--spacious
-stepper: true
 cta:
   heading: "See where your emissions stand before a regulator does."
   text: "Thirty minutes on your emission units, factors, and filings, traced from one reading to the report."
@@ -15,7 +14,7 @@ cta:
 {#- Laid out after the finished Platform pages, varied: the dark station hero (the compressor station photo filling it, dashboard panels beside the headline); the fan (one reading,
     six outputs, each with its line) on the gray band; the six regimes once had their own
     top cards with drawn panels (img/emissions/ghg.webp and the five beside it, sample data), folded into the fan on
-    Dec 2, 2026 because they repeated it; the calculation chain as a step switcher (each step opening its product screen; img/emissions/lineage.webp, a drawn card, sat beside the chain until Dec 2, 2026), with the four audit points under it; the navy
+    Dec 2, 2026 because they repeated it; the calculation chain as stacking cards beside its head (one card per step with its product screen; img/emissions/lineage.webp, a drawn card, sat beside the chain until Dec 2, 2026), with the four audit points under them; the navy
     statement; the FAQ beside its head (.faq-split with the plain .faq); the closing band. Delivery formats and
     sector rule sets live on /compliance; this page links there rather than repeating them. -#}
 <section class="hero hero--night hero--station">
@@ -134,60 +133,50 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every number traces back to a reading. <span>When an inspector, verifier, or assurance provider asks where a figure came from, the answer takes minutes.</span></h2>
-    </div>
-    {#- The chain as a step switcher (.stepper, stepper.js, as on /ai): each step opens its product screen on the stage
-        (demo account screens, imported Dec 2, 2026 with import-media.mjs --sharpen; .stepper--screens fits tall ones).
-        Step 4 is .report-run: three screens that play in order each time the step opens (the emission list, the agency
-        template with its reporting year, the generated spreadsheet), about 3.5 s, so no pause button; without motion
-        it shows the last screen. -#}
-    <div class="stepper stepper--screens">
-      <ol class="stepper-list">
-        <li class="stepper-item">
-          <h3 class="stepper-title">Capture at the source</h3>
-          <div class="stepper-body">
-            <p>Meter readings, run hours, throughput, and inspection results, each tied to its asset and timestamped at capture, not upload.</p>
-          </div>
+    <div class="faq-split">
+      <div class="section-head section-head--run">
+        <h2 class="headline-run">Every number traces back to a reading. <span>When an inspector, verifier, or assurance provider asks where a figure came from, the answer takes minutes.</span></h2>
+      </div>
+      {#- The chain as stacking cards (.faq-stack, as /telemetry's FAQ): one card per step, each with its product screen
+          (demo account screens, imported Dec 2, 2026 with import-media.mjs --sharpen), cropped to one frame (--focus
+          picks the crop). Card 4 holds .report-run: three screens that play in order once it scrolls into view (the
+          emission list, the agency template with its reporting year, the generated spreadsheet), about 3.5 s, so no
+          pause button; without motion it shows the last screen. -#}
+      <ol class="faq-stack">
+        <li class="faq-card faq-card--shot" style="--i: 0">
+          <h3>Capture at the source</h3>
+          <p>Meter readings, run hours, throughput, and inspection results, each tied to its asset and timestamped at capture, not upload.</p>
+          <figure class="faq-card-shot"><img src="/static/img/emissions/step-capture.webp" width="840" height="966" loading="lazy" alt="The Elm-02 Comp Engine asset record in Assetas: an active engine at the Elm-02 Production Facility in the DJ Basin, its Corken nameplate photo and QR tracking code, and two telemetry tags, monthly fuel use in scf/month and daily runtime in hr/day."></figure>
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title">Calculate by method</h3>
-          <div class="stepper-body">
-            <p>Emission factors, engineering calculations, simulation, or mass balance per source type and program, with the method and factor version stored beside the result.</p>
-          </div>
+        <li class="faq-card faq-card--shot" style="--i: 1">
+          <h3>Calculate by method</h3>
+          <p>Emission factors, engineering calculations, simulation, or mass balance per source type and program, with the method and factor version stored beside the result.</p>
+          <figure class="faq-card-shot" style="--focus: 50% 20%"><img src="/static/img/emissions/step-calculate.webp" width="1200" height="1058" loading="lazy" alt="The Engine Emissions calculation group for engine combustion sources: monthly acetaldehyde, acrolein, and carbon monoxide calculations, each naming its inputs: emission factor, heating value, fuel use rate, brake horsepower, and monthly operating hours."></figure>
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title">Aggregate to every threshold</h3>
-          <div class="stepper-body">
-            <p>Unit to source, site, and organization: annual for inventories, rolling 12-month for permits, continuous for internal review.</p>
-          </div>
+        <li class="faq-card faq-card--shot" style="--i: 2">
+          <h3>Aggregate to every threshold</h3>
+          <p>Unit to source, site, and organization: annual for inventories, rolling 12-month for permits, continuous for internal review.</p>
+          <figure class="faq-card-shot" style="--focus: 50% 50%"><img src="/static/img/emissions/step-aggregate.webp" width="1200" height="870" loading="lazy" alt="Requirement I.A.1, condensate tank battery eligibility, at Elm Ridge Refinery: a limit of 4.20 tons of VOC per year on the rolling 12-month total of actual emissions, applied to two vessels, tanks 56 and A2."></figure>
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title">Submit in the required format</h3>
-          <div class="stepper-body">
-            <p>The same data as the file each destination publishes a schema for, from eGGRT to the state portal.</p>
-          </div>
+        <li class="faq-card faq-card--shot" style="--i: 3">
+          <h3>Submit in the required format</h3>
+          <p>The same data as the file each destination publishes a schema for, from eGGRT to the state portal.</p>
+          <figure class="faq-card-shot faq-card-shot--run" data-play-once>
+            <div class="report-run">
+              <ol class="report-run-frames">
+                <li><img src="/static/img/emissions/step-submit-emissions.webp" width="1200" height="697" loading="lazy" alt="The emission list for engine Orcutt AGC-ENG224: March 2026 actuals for acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC, each with the calculation that produced it."></li>
+                <li><img src="/static/img/emissions/step-submit-template.webp" width="1200" height="648" loading="lazy" alt="Generating a document from the CO emissions inventory state reporting template for upstream sources, with 2026 chosen as the calendar year."><span class="report-run-press" style="left: 3.6%; top: 72.1%; width: 10.9%; height: 6.7%"></span></li>
+                <li><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year."></li>
+              </ol>
+              <ol class="report-run-steps" aria-hidden="true">
+                <li>Emissions in Assetas</li>
+                <li>Template and year</li>
+                <li>Agency format</li>
+              </ol>
+            </div>
+          </figure>
         </li>
       </ol>
-      <div class="stepper-stage">
-        <figure class="stepper-media"><img src="/static/img/emissions/step-capture.webp" width="840" height="966" loading="lazy" alt="The Elm-02 Comp Engine asset record in Assetas: an active engine at the Elm-02 Production Facility in the DJ Basin, its Corken nameplate photo and QR tracking code, and two telemetry tags, monthly fuel use in scf/month and daily runtime in hr/day."></figure>
-        <figure class="stepper-media"><img src="/static/img/emissions/step-calculate.webp" width="1200" height="1058" loading="lazy" alt="The Engine Emissions calculation group for engine combustion sources: monthly acetaldehyde, acrolein, and carbon monoxide calculations, each naming its inputs: emission factor, heating value, fuel use rate, brake horsepower, and monthly operating hours."></figure>
-        <figure class="stepper-media"><img src="/static/img/emissions/step-aggregate.webp" width="1200" height="870" loading="lazy" alt="Requirement I.A.1, condensate tank battery eligibility, at Elm Ridge Refinery: a limit of 4.20 tons of VOC per year on the rolling 12-month total of actual emissions, applied to two vessels, tanks 56 and A2."></figure>
-        <figure class="stepper-media">
-          <div class="report-run">
-            <ol class="report-run-frames">
-              <li><img src="/static/img/emissions/step-submit-emissions.webp" width="1200" height="697" loading="lazy" alt="The emission list for engine Orcutt AGC-ENG224: March 2026 actuals for acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC, each with the calculation that produced it."></li>
-              <li><img src="/static/img/emissions/step-submit-template.webp" width="1200" height="648" loading="lazy" alt="Generating a document from the CO emissions inventory state reporting template for upstream sources, with 2026 chosen as the calendar year."><span class="report-run-press" style="left: 3.6%; top: 72.1%; width: 10.9%; height: 6.7%"></span></li>
-              <li><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year."></li>
-            </ol>
-            <ol class="report-run-steps" aria-hidden="true">
-              <li>Emissions in Assetas</li>
-              <li>Template and year</li>
-              <li>Agency format</li>
-            </ol>
-          </div>
-        </figure>
-      </div>
     </div>
     <ul class="feature-runs">
       <li><h3>Calculation lineage</h3><p>The source readings behind every reported figure.</p></li>
