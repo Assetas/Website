@@ -4,6 +4,7 @@ title: "Permit & Regulatory Compliance Software | Assetas"
 description: "Track permits, standards, and agency obligations asset by asset, from EPA and PHMSA to GASB and DoD, with every inspection mapped to the citation it satisfies."
 permalink: /compliance.html
 pageClass: page--spacious
+burst: true
 cta:
   streams: true
   heading: "See your compliance status, live."
@@ -60,7 +61,6 @@ cta:
       <img class="registry-photo" src="/static/img/compliance/registry-tank.webp" width="1200" height="667" loading="lazy" alt="The white shell of a storage tank, with a steel staircase and handrail climbing its side in hard sunlight.">
       <div class="registry-card" style="--x: 3%; --y: 5%; --w: 33%">
         <div class="registry-head">
-          <p class="registry-tag">Source asset</p>
           <p class="registry-name">Cedar Ridge tank battery</p>
           <p class="registry-sub">Asset TB-07 · 4 linked records</p>
         </div>
@@ -74,7 +74,7 @@ cta:
             </ul>
           </li>
           <li class="registry-group" style="--d: 0.65s">
-            <p class="registry-tag">State emissions inventory · RY2025 <span>From the permit's readings</span></p>
+            <p class="registry-tag">State emissions inventory · RY2026 <span>Site-specific EFs, AP-42 calculations</span></p>
             <ul class="registry-rows registry-rows--chips">
               <li><span>VOC</span><span><b class="stat">38</b> tpy</span></li>
               <li><span>BTEX</span><span><b class="stat" data-count="decimal">6.5</b> tpy</span></li>
@@ -92,7 +92,7 @@ cta:
           <li class="registry-group" style="--d: 1.05s">
             <p class="registry-tag">Flare status</p>
             <ul class="registry-rows registry-rows--flag">
-              <li><span>Controlled</span><b class="registry-yes">Yes</b></li>
+              <li><span>Controlled</span><b>Yes</b></li>
             </ul>
           </li>
         </ol>
@@ -169,28 +169,24 @@ cta:
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
         <h3>Oil &amp; Gas</h3>
         <p>Integrity intervals, tank inspections, and spill prevention provisions tracked against the assets they govern — with the survey, reading, or repair record attached to the asset.</p>
-        <p class="card-footnote">PHMSA 49 CFR 192 &amp; 195 · API 653 · SPCC 40 CFR 112 · Title V · NSPS OOOOb/c · Method 21 · State O&amp;G commissions</p>
         <a class="text-action" href="/oilandgas">Explore oil &amp; gas</a>
       </li>
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span>
         <h3>Municipalities &amp; Utilities</h3>
         <p>Sampling schedules, discharge limits, and permit conditions connected to the assets that produce them — so a state audit and an annual report all draw from the same record.</p>
-        <p class="card-footnote">SDWA and NPDES · Lead and Copper Rule Revisions · PFAS drinking water standards · Consumer Confidence Reports · GASB 34 · State PUC reporting</p>
         <a class="text-action" href="/municipality">Explore municipalities</a>
       </li>
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
         <h3>Defense</h3>
         <p>Custody, condition, and location maintained against the standard your inspectors apply, with a complete chain of custody behind every asset record.</p>
-        <p class="card-footnote">DoDI 4151.22 · service instruction series · property accountability and custody · self-inspection cycles · audit readiness</p>
         <a class="text-action" href="/defense">Explore defense</a>
       </li>
       <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span>
         <h3>Infrastructure</h3>
         <p>One requirement set per site, per jurisdiction — so a distributed portfolio proves compliance locally without being managed locally.</p>
-        <p class="card-footnote">FHWA and NBI inspection intervals · FTA transit asset management · NERC CIP · FEMA grant conditions · ASCE and ASME standards</p>
         <a class="text-action" href="/infrastructure">Explore infrastructure</a>
       </li>
     </ul>
@@ -199,22 +195,31 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Delivered the way the regulator wants it. <span>The same underlying record, delivered as the formatted report, spreadsheet, or machine-readable file each destination requires.</span></h2>
+    <div class="section-head section-head--run section-head--center">
+      <h2 class="headline-run">Captured once. Delivered everywhere it's owed. <span>Every agency has its own portal and its own schema. Assetas sends the same record to each, as the file it requires — machine-readable, not a PDF to retype.</span></h2>
     </div>
-    <div class="split split--top">
-      <div>
-        <p>Every agency has its own portal, its own schema, its own idea of a "complete" submission — EPA's eGGRT for greenhouse gas reporting, a state's own emission inventory system, FERC's eTariff system, an agency-specific data feed for defense reporting. Assetas maps your data to each report.</p>
-        <p>That includes structured formats built to each agency's published schema — not just PDFs meant for a human reviewer.</p>
-        <ul class="tags">
-          <li class="is-dark">EDD</li><li>EPA eGGRT</li><li>State emission inventory</li><li>FERC eTariff</li><li>Agency-mapped templates</li><li class="is-accent">JSON</li><li>XML</li><li>XLS</li>
-        </ul>
-        <p class="after-rows"><a class="text-action" href="/platform/emissions">See emissions reporting<span class="visually-hidden"> for GHG, state inventories and permits</span></a></p>
-      </div>
-      <div class="capability-media">
-        <img src="/static/img/compliance/electronic-submissions.webp" width="543" height="460" alt="Electronic submissions this reporting period, on track across 4 destinations and 3 formats: EPA eGGRT Subpart W submitted as XML to the agency schema, Texas state emission inventory in draft and due Mar 31, FERC Form 2 via eTariff scheduled for the Q3 filing window, and a structured agency data feed delivered as a JSON payload." loading="lazy">
-      </div>
-    </div>
+    {#- The formats, as a stat row of words (data-count="off"), then the burst (.burst in main.css, static/js/burst.js):
+        the source asset at the bottom, rays out to where its data goes, five of them labeled. Keep the labels to
+        destinations the page names. -#}
+    <ul class="stat-row stat-row--formats" data-count="off">
+      <li><p class="stat">XML</p><p>Built to the agency's published schema, as EPA's eGGRT expects.</p></li>
+      <li><p class="stat">JSON</p><p>Structured feeds for agency and partner systems.</p></li>
+      <li><p class="stat">EDD</p><p>Electronic data deliverables in the format each agency publishes.</p></li>
+      <li><p class="stat">XLS</p><p>Agency-mapped templates, for the reviewer who still wants a spreadsheet.</p></li>
+    </ul>
+    <figure class="burst" data-loop>
+      <canvas class="burst-canvas" aria-hidden="true"></canvas>
+      <ul class="burst-ends" aria-label="Where the record goes">
+        <li data-angle="-158">EPA eGGRT</li>
+        <li data-angle="-124">State emissions inventory</li>
+        <li data-angle="-90">FERC eTariff</li>
+        <li data-angle="-56">Agency data feed</li>
+        <li data-angle="-22">Auditor</li>
+      </ul>
+      <p class="burst-source"><span class="burst-source-dot" aria-hidden="true"></span>Cedar Ridge tank battery</p>
+      <figcaption class="visually-hidden">One source asset record, sent as the file each destination requires: EPA eGGRT, the state emissions inventory, FERC eTariff, agency data feeds, and auditors.</figcaption>
+    </figure>
+    <p class="burst-link"><a class="text-action" href="/platform/emissions">See emissions reporting<span class="visually-hidden"> for GHG, state inventories and permits</span></a></p>
   </div>
 </section>
 
