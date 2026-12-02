@@ -1,6 +1,6 @@
 /* Step switcher: turns each .stepper block into steps beside one stage. Each .stepper-title becomes a button
    that opens its step and shows its screen (.stepper-media, in the same order) on the stage. Loaded only on
-   pages with `stepper: true` (/ai). Without JS every step and screen shows, stacked. */
+   pages with `stepper: true` (/ai, /platform/emissions). Without JS every step and screen shows, stacked. */
 (function () {
   [].forEach.call(document.querySelectorAll(".stepper"), function (root, r) {
     var steps = [].slice.call(root.querySelectorAll(".stepper-item"));
@@ -29,8 +29,7 @@
         media[i].classList.toggle("is-active", on);
         media[i].setAttribute("aria-hidden", on ? "false" : "true");
         // Inactive screens are stacked behind the active one; load them now so switching doesn't flash
-        var img = media[i].querySelector("img");
-        if (img) img.loading = "eager";
+        [].forEach.call(media[i].querySelectorAll("img"), function (img) { img.loading = "eager"; });
       });
     }
 

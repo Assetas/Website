@@ -2108,6 +2108,40 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stepper:not(.is-ready) .stepper-media, .stepper:not(.is-ready) .stepper-item::before { transition: none !important; }  /* none on first paint */
 .stepper.is-live .stepper-media.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s; }
 .stepper-media img { max-width: 34rem; height: auto; }
+/* Screens of mixed shapes (/platform/emissions): each keeps its proportions inside the stage, a tall one capped
+   in height so the stage doesn't grow for one screen. */
+.stepper--screens .stepper-media img { width: auto; max-width: 100%; max-height: 32rem; }
+.stepper--screens .report-run { max-width: none; }  /* as wide as the stage, so small type in the screens stays legible */
+.stepper + .feature-runs { margin-top: var(--space-5); }  /* the points under the switcher */
+/* Report run (/platform/emissions, step 4): three screens stacked on one spot that play in order each time the step
+   opens (data in Assetas, the agency template and year with a press on Generate, the generated file), with a row of
+   labels under them lit in step. About 3.5 s and it ends on the last screen, so no pause control (WCAG 2.2.2).
+   Without JS, with reduced motion, or before the step opens it shows the last screen. */
+.report-run { display: grid; gap: var(--space-2); width: 100%; max-width: 34rem; }
+.report-run-frames { list-style: none; margin: 0; padding: 0; display: grid; }
+.report-run-frames > li { position: relative; grid-area: 1 / 1; align-self: start; }
+.report-run-frames > li:not(:last-child) { opacity: 0; }
+.report-run-frames img { display: block; }
+.report-run-press { position: absolute; border: 2px solid var(--color-amber); border-radius: var(--radius); opacity: 0; pointer-events: none; }
+.report-run-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
+.report-run-steps li:not(:last-child)::after { content: "→"; margin-left: var(--space-2); color: var(--color-border-input); }  /* on the label before it, so a wrapped row never starts with an arrow */
+.report-run-steps li:last-child { color: var(--color-accent-text); }
+@media (prefers-reduced-motion: no-preference) {
+  .stepper.is-live .is-active .report-run-frames > li:nth-child(1) { animation: report-first 1.8s var(--ease) both; }
+  .stepper.is-live .is-active .report-run-frames > li:nth-child(2) { animation: report-mid 1.9s 1.5s var(--ease) both; }
+  .stepper.is-live .is-active .report-run-frames > li:nth-child(3) { animation: report-last 0.4s 3.1s var(--ease) both; }
+  .stepper.is-live .is-active .report-run-press { animation: report-press 0.6s 2.5s var(--ease) both; }
+  .stepper.is-live .is-active .report-run-steps li:nth-child(1) { animation: report-label-first 1.8s both; }
+  .stepper.is-live .is-active .report-run-steps li:nth-child(2) { animation: report-label-mid 1.9s 1.5s both; }
+  .stepper.is-live .is-active .report-run-steps li:nth-child(3) { animation: report-label-last 0.4s 3.1s both; }
+}
+@keyframes report-first { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes report-mid { 0% { opacity: 0; transform: translateY(var(--space-1)); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes report-last { from { opacity: 0; transform: translateY(var(--space-1)); } to { opacity: 1; transform: none; } }
+@keyframes report-press { 0% { opacity: 0; transform: scale(1.25); } 40% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes report-label-first { 0%, 85% { color: var(--color-accent-text); } 100% { color: var(--color-muted); } }
+@keyframes report-label-mid { 0% { color: var(--color-muted); } 15%, 85% { color: var(--color-accent-text); } 100% { color: var(--color-muted); } }
+@keyframes report-label-last { from { color: var(--color-muted); } to { color: var(--color-accent-text); } }
 /* Approach (home "Follow one finding", /workflows; after the Carrington "Our Approach" section): one rounded block, a navy panel
    over a dimmed field photo pinned on the left, and the steps on the right as white cards on light gray. From 64rem
    each card is sticky, a --step-strip lower than the one before (--i), so the next card slides over it and leaves
