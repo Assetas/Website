@@ -1466,6 +1466,39 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-streams .is-f { --tone: var(--color-brand-muted); }
 .hero-streams .is-g { --tone: color-mix(in srgb, var(--color-hud-link) 45%, var(--color-surface)); }
 @keyframes hero-streams-flow { from { stroke-dashoffset: 0.1; } to { stroke-dashoffset: -1.1; } }
+/* Parade hero (/ai; any .hero--light), after Stripe's payment-methods hero: the headline on top, then a full-bleed row
+   of white product cards (.hero-parade), each with a colored top strip (--strip) and a name over its screen, set
+   high and low in turn (.hero-parade-card--low). Behind them a band of brand color rises from a thin sliver low on
+   the left to most of the hero's height on the right, its gradient drifting like the desk ribbon. The row holds the
+   cards twice (the second set aria-hidden and inert, its high/low pattern the same as the first, so keep an even
+   count) and moves right to left by half, which loops without a seam. The hero takes data-loop: the row moves and the
+   band drifts only once menu.js has added the pause button (never without JS or with reduced motion), and both hold
+   while paused or offscreen; the row also holds while hovered or focused. Without the motion the duplicates hide
+   and the row scrolls sideways by hand. */
+.hero.hero--parade { padding-block: var(--space-section-lg) 0; }
+.hero.hero--parade::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  clip-path: polygon(0 90%, 100% 44%, 100% 100%, 0 97%);  /* phones: the tip stays below the taller headline */
+  background: linear-gradient(115deg, var(--color-brand) 0%, var(--color-chart-highlight) 22%, var(--color-brand) 42%, var(--color-accent-hover) 55%, var(--color-brand) 68%, var(--color-chart-highlight) 80%, var(--color-surface) 88%, var(--color-amber-light) 94%, var(--color-amber) 100%);  /* blue-led, the band being large; amber only at the far end, ice before it */
+  background-size: 200% 100%;
+}
+@media (min-width: 64rem) { .hero.hero--parade::after { clip-path: polygon(0 82%, 100% 22%, 100% 100%, 0 92%); } }
+.hero--parade:has(> .loop-toggle)::after { animation: desk-ribbon 18s ease-in-out infinite alternate; }
+.hero--parade:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
+.hero--parade .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+.hero-parade { --card: min(24rem, 78vw); --gap: var(--space-4); position: relative; margin-top: var(--space-5); padding: var(--space-2) var(--space-3) var(--space-5); overflow-x: auto; scroll-snap-type: x mandatory; }
+.hero-parade-track { list-style: none; margin: 0; padding: 0; display: flex; align-items: flex-start; width: max-content; }
+.hero-parade-card { flex: none; width: var(--card); margin: 0 var(--gap) 0 0; overflow: hidden; scroll-snap-align: start; border-top: 0.375rem solid var(--strip, var(--color-brand)); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); }  /* each card carries its gap as a right margin, so half the row is exact */
+.hero-parade-card--low { margin-top: var(--space-4); }
+.hero-parade-name { margin: 0; padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--color-border); font-size: var(--text-note); font-weight: 600; color: var(--color-text); }
+.hero-parade-card img { display: block; width: 100%; height: auto; }
+.hero-parade-track > [aria-hidden="true"] { display: none; }
+/* Moving: the duplicates show, the row runs edge to edge and stops scrolling by hand */
+.hero--parade:has(> .loop-toggle) .hero-parade { overflow: hidden; padding-inline: 0; }
+.hero--parade:has(> .loop-toggle) .hero-parade-track { animation: hero-parade 64s linear infinite; }
+.hero--parade:has(> .loop-toggle) .hero-parade-track > [aria-hidden="true"] { display: block; }
+.hero--parade:is(.is-paused, .is-offscreen) .hero-parade-track, .hero-parade:is(:hover, :focus-within) .hero-parade-track { animation-play-state: paused; }
+@keyframes hero-parade { to { transform: translateX(-50%); } }
 /* Night hero (/telemetry): a dark photo (.hero-photo: a pump jack against market-style charts) filling the whole hero
    edge to edge under the headline, its top fading into the navy of the menu bar (.hero-photo::after) so header and
    hero read as one dark surface; enlarged a little from its left edge so the pump jack sits right
@@ -2181,6 +2214,20 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; color: var(--color-dark); }  /* a headline run: the title, then its line in the softer voice */
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
 .approach-shot { display: block; width: calc(100% - var(--num-col) - var(--num-gap)); max-width: 30rem; height: auto; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
+.approach-lead .headline-run span { color: var(--color-on-dark); }  /* a run as the panel's head (/ai) */
+@media (max-width: 39.99rem) {  /* phones: the number above the run, so the text, rows, and screen take the card's full width */
+  .approach-steps { padding: var(--space-2); gap: var(--space-2); }
+  .approach-step { --num-col: 0px; --num-gap: 0px; padding: var(--space-3); }
+  .approach-step-head { flex-direction: column; gap: var(--space-1); }
+  .approach-num { width: auto; }
+}
+.approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
+.approach--tight .approach-num { margin-top: -0.5rem; }  /* raised to the title's cap height, so the digit ends inside the strip */
+/* Optional, between the run and the screen (/ai): what the step reads and returns, then a link to its module */
+.approach-io { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--space-2); margin: var(--space-2) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
+.approach-io dt { font-weight: 600; color: var(--color-text); }
+.approach-io dd { margin: 0; color: var(--color-muted); }
+.approach-step > .text-action { align-self: start; margin: var(--space-1) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
   .approach-lead { position: sticky; top: calc(var(--sticky-top) + var(--space-3)); align-self: start; min-height: calc(100vh - var(--sticky-top) - 2 * var(--space-3)); margin: var(--space-3) 0 var(--space-3) var(--space-3); border-radius: var(--radius); padding: var(--space-5); }

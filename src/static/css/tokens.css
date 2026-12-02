@@ -168,6 +168,7 @@
   --radius-pill: 999px;           /* buttons, tags */
   --sticky-top: 5rem;            /* height of the sticky site header (80px): where pinned parts stop */
   --step-strip: 7rem;           /* how much of a stacked step card stays showing: its number and two lines of its headline run */
+  --step-strip-tight: 4.75rem;  /* ...its number and the first line only, for five or more steps (.approach--tight, /ai) */
   --grid-major: 120px;            /* drafting grid spacing */
   --grid-minor: 24px;
 

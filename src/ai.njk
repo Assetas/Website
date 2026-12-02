@@ -4,83 +4,120 @@ title: "AI Assistants for Asset & Compliance Data | Assetas"
 description: "AI is only as good as the record beneath it. Assetas structures asset, telemetry, and inspection data so models run on governed, traceable history."
 permalink: /ai.html
 pageClass: page--spacious
-stepper: true
 cta:
   heading: "See the AI Assistant work with your data."
   text: "Thirty minutes on your sensor tags, permits, and field notes, and what each model reads from them."
   second: { button: "Talk to our engineer", url: "/contact" }
 ---
-{#- Laid out after the finished Platform pages, varied: the light hero keeps its drawn activity card; the five models
-    are a step switcher (.stepper, stepper.js), each step naming what the model reads and returns, its drawn card on
-    the stage; the guardrails on the gray band; the proof figures as a stat row; the closing band. Every drawn card is
-    sample data. The model lines are the earlier capability rows, trimmed; "editable before it runs" is read from
-    building-a-report-with-ai.mp4 (the AI's picks, a confidence level, "Everything is editable"). -#}
-<section class="hero hero--light">
-  <div class="container hero-split">
+{#- Laid out after the finished Platform pages, varied: the light hero is a parade (.hero--parade in main.css), the
+    headline over a row of model cards moving right to left over a rising band; its cards are the drawn cards below
+    until real screens replace them (Open items). The five models are stacking cards (.approach), each naming what
+    the model reads and returns, with its drawn card; the guardrails on the gray band; the proof figures as a stat
+    row; the closing band. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
+    "editable before it runs" is read from building-a-report-with-ai.mp4 (the AI's picks, a confidence level,
+    "Everything is editable"). -#}
+<section class="hero hero--light hero--parade" data-loop>
+  <div class="container">
     <div class="hero-copy">
       <h1 class="headline-run">Where a pattern meets its proof. <span>Five models trained for industrial data, each reading one part of the record: sensor feeds, field notes, permit text, and equipment photos.</span></h1>
     </div>
-    <div class="hero-visual">
-      <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" fetchpriority="high" alt="AI activity, live: 24/7 monitoring active across all connected feeds, with 3 anomalies flagged, 1 elevated sentiment and 12 IDs reconciled. A vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in WO-8823 notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry.">
-    </div>
+  </div>
+  <div class="hero-parade" role="group" aria-label="The models at work" tabindex="0">
+    <ul class="hero-parade-track">
+      <li class="hero-parade-card" style="--strip: var(--color-brand)">
+        <p class="hero-parade-name">AI activity</p>
+        <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" fetchpriority="high" alt="AI activity, live: 24/7 monitoring active across all connected feeds, with 3 anomalies flagged, 1 elevated sentiment and 12 IDs reconciled. A vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in WO-8823 notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry.">
+      </li>
+      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-amber)">
+        <p class="hero-parade-name">Anomaly detection</p>
+        <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag.">
+      </li>
+      <li class="hero-parade-card" style="--strip: var(--color-dark)">
+        <p class="hero-parade-name">Sentiment analysis</p>
+        <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call.">
+      </li>
+      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-chart-highlight)">
+        <p class="hero-parade-name">Permit retrieval</p>
+        <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b).">
+      </li>
+      <li class="hero-parade-card" style="--strip: var(--color-brand-muted)">
+        <p class="hero-parade-name">AI Assistant</p>
+        <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register.">
+      </li>
+      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-hud-link)">
+        <p class="hero-parade-name">Object recognition</p>
+        <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry.">
+      </li>
+      <li class="hero-parade-card" style="--strip: var(--color-brand)" aria-hidden="true" inert>
+        <p class="hero-parade-name">AI activity</p>
+        <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" alt="">
+      </li>
+      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-amber)" aria-hidden="true" inert>
+        <p class="hero-parade-name">Anomaly detection</p>
+        <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="">
+      </li>
+      <li class="hero-parade-card" style="--strip: var(--color-dark)" aria-hidden="true" inert>
+        <p class="hero-parade-name">Sentiment analysis</p>
+        <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="">
+      </li>
+      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-chart-highlight)" aria-hidden="true" inert>
+        <p class="hero-parade-name">Permit retrieval</p>
+        <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="">
+      </li>
+      <li class="hero-parade-card" style="--strip: var(--color-brand-muted)" aria-hidden="true" inert>
+        <p class="hero-parade-name">AI Assistant</p>
+        <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="">
+      </li>
+      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-hud-link)" aria-hidden="true" inert>
+        <p class="hero-parade-name">Object recognition</p>
+        <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="">
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="section" id="how-it-works">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Five models, five jobs. <span>Each one reads one kind of input and writes its result back to the record.</span></h2>
-    </div>
-    <div class="stepper">
-      <ol class="stepper-list">
-        <li class="stepper-item">
-          <h3 class="stepper-title"><span class="stepper-kicker">Sensor feeds</span>Anomaly detection</h3>
-          <div class="stepper-body">
-            <p>Each tag is watched around the clock against its own learned baseline, not a fixed threshold set once. A reading gets flagged when it behaves differently than it normally does.</p>
-            <dl class="stepper-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>Returns</dt><dd>A flag with the expected value and range</dd></dl>
-            <a class="text-action" href="/telemetry">See Telemetry</a>
-          </div>
+    {#- Stacking cards (.approach, as on home and /workflows): the section head on the navy panel pinned on the left,
+        one card per model on the right, each sliding over the one before. Each card names what the model reads and
+        returns, links to its module, and shows its drawn card (sample data). -#}
+    <div class="approach approach--tight">
+      <div class="approach-lead">
+        <img class="approach-photo" src="/static/img/ai/lead-regression-chart.webp" width="2000" height="1290" loading="lazy" alt="">
+        <h2 class="headline-run">Five models, five jobs. <span>Each one reads one kind of input and writes its result back to the record.</span></h2>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Anomaly detection. <span>Every tag on a sensor feed is watched around the clock against its own learned baseline, not a fixed threshold set once. A reading gets flagged when it behaves differently than it normally does.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>Returns</dt><dd>A flag with the expected value and range</dd></dl>
+          <a class="text-action" href="/telemetry">See Telemetry</a>
+          <img class="approach-shot" src="/static/img/ai/anomaly-detection.webp" width="455" height="279" loading="lazy" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag.">
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title"><span class="stepper-kicker">Field notes</span>Sentiment analysis</h3>
-          <div class="stepper-body">
-            <p>A technician's words can signal urgency before the checkbox does. The model flags the tone and routes it for review; a person still makes the call.</p>
-            <dl class="stepper-io"><dt>Reads</dt><dd>Inspection and work order notes</dd><dt>Returns</dt><dd>Tone and urgency, routed to a supervisor</dd></dl>
-            <a class="text-action" href="/forms">See Smart Forms</a>
-          </div>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Sentiment analysis. <span>A technician's words in the field notes can signal urgency before the checkbox does. The model flags the tone and routes it for review; a person still makes the call.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes</dd><dt>Returns</dt><dd>Tone and urgency, routed to a supervisor</dd></dl>
+          <a class="text-action" href="/forms">See Smart Forms</a>
+          <img class="approach-shot" src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" loading="lazy" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call.">
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title"><span class="stepper-kicker">Permit text</span>Permit retrieval</h3>
-          <div class="stepper-body">
-            <p>Retrieval-augmented generation reads your actual permit and answers against it. The citation comes from your document, not from what permits usually say.</p>
-            <dl class="stepper-io"><dt>Reads</dt><dd>Your permits and regulation text</dd><dt>Returns</dt><dd>The answer, with page and condition cited</dd></dl>
-            <a class="text-action" href="/compliance">See Compliance</a>
-          </div>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Permit retrieval. <span>Retrieval-augmented generation reads your actual permit text and answers against it. The citation comes from your document, not from what permits usually say.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Your permits and regulation text</dd><dt>Returns</dt><dd>The answer, with page and condition cited</dd></dl>
+          <a class="text-action" href="/compliance">See Compliance</a>
+          <img class="approach-shot" src="/static/img/ai/permit-query.webp" width="455" height="237" loading="lazy" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b).">
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title"><span class="stepper-kicker">Your records</span>AI Assistant</h3>
-          <div class="stepper-body">
-            <p>The same retrieval layer behind a chat. Ask about a regulation, a permit condition, or an asset's status, and get an answer sourced from your records.</p>
-            <dl class="stepper-io"><dt>Reads</dt><dd>Permits, the requirement register, and asset records</dd><dt>Returns</dt><dd>A plain-language answer with its sources</dd></dl>
-            <a class="text-action" href="/reporting">See Reporting</a>
-          </div>
+        <li class="approach-step" style="--i: 3">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>AI Assistant. <span>The same retrieval layer behind a chat. Ask about a regulation, a permit condition, or an asset's status, and get an answer sourced from your records.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Permits, the requirement register, and asset records</dd><dt>Returns</dt><dd>A plain-language answer with its sources</dd></dl>
+          <a class="text-action" href="/reporting">See Reporting</a>
+          <img class="approach-shot" src="/static/img/ai/ai-assistant.webp" width="455" height="291" loading="lazy" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register.">
         </li>
-        <li class="stepper-item">
-          <h3 class="stepper-title"><span class="stepper-kicker">Equipment photos</span>Object recognition</h3>
-          <div class="stepper-body">
-            <p>Point a camera at the equipment. The model identifies its class, reads the stencil ID, serial number, make, and model, and matches them to the registry.</p>
-            <dl class="stepper-io"><dt>Reads</dt><dd>Photos of nameplates and markings</dd><dt>Returns</dt><dd>A match to the existing asset record</dd></dl>
-            <a class="text-action" href="/assets">See the asset registry</a>
-          </div>
+        <li class="approach-step" style="--i: 4">
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Object recognition. <span>Point a camera at the equipment. From the photo, the model identifies its class, reads the stencil ID, serial number, make, and model, and matches them to the registry.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Photos of nameplates and markings</dd><dt>Returns</dt><dd>A match to the existing asset record</dd></dl>
+          <a class="text-action" href="/assets">See the asset registry</a>
+          <img class="approach-shot" src="/static/img/ai/reality-capture.webp" width="455" height="313" loading="lazy" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry.">
         </li>
       </ol>
-      <div class="stepper-stage">
-        <figure class="stepper-media"><img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" loading="lazy" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag."></figure>
-        <figure class="stepper-media"><img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" loading="lazy" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call."></figure>
-        <figure class="stepper-media"><img src="/static/img/ai/permit-query.webp" width="455" height="237" loading="lazy" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b)."></figure>
-        <figure class="stepper-media"><img src="/static/img/ai/ai-assistant.webp" width="455" height="291" loading="lazy" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register."></figure>
-        <figure class="stepper-media"><img src="/static/img/ai/reality-capture.webp" width="455" height="313" loading="lazy" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry."></figure>
-      </div>
     </div>
   </div>
 </section>
