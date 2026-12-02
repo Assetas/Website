@@ -537,6 +537,24 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .faq summary::after { content: "+"; color: var(--color-body); }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details > div { padding: 0 var(--space-3) var(--space-2); font-size: var(--text-small); }
+/* Stacking FAQ (/telemetry): the section head beside a numbered pile of cards, every answer open. Each card sticks a
+   little lower than the one before (--i) and takes a little more of the ice tint, so as the page scrolls the cards
+   slide up over each other and leave their tops showing, like a stack of index cards. From 64rem the head sits in
+   the left column and sticks with them. Sticky only, no script; with reduced motion it behaves the same, since the
+   visitor's own scroll is the only motion. */
+.faq-split { display: grid; gap: var(--space-4); }
+.faq-split > .section-head { margin: 0; }
+.faq-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); counter-reset: faq; }
+.faq-card { counter-increment: faq; position: sticky; top: calc(6.5rem + var(--i) * 2.6rem); min-height: 13rem; padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border); border-radius: var(--radius-lg); box-shadow: var(--shadow-soft);
+  background: color-mix(in srgb, var(--color-surface) calc(var(--i) * 30%), var(--color-bg)); }
+.faq-card::before { content: counter(faq, decimal-leading-zero); display: block; margin-bottom: var(--space-3); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent-text); }  /* shows in the strip above the next card */
+.faq-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; color: var(--color-text); }
+.faq-card p { margin: 0; max-width: 40rem; color: var(--color-body); }
+@media (min-width: 64rem) {
+  .faq-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-5); align-items: start; }
+  .faq-split > .section-head { position: sticky; top: 7rem; }
+}
 
 /* Bulleted list with bold lead-ins (on navy) */
 .lead-list { padding-left: 1.2rem; line-height: 1.9; }
@@ -1964,6 +1982,15 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stat-wave-stats .stat { font-size: clamp(3rem, 4vw + 1.5rem, 5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; margin-bottom: var(--space-2);
   background: linear-gradient(90deg, var(--color-amber-light), var(--color-chart-highlight)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .stat-wave-stats .stat-source { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-on-dark-muted); }
+/* --grid (/telemetry): the same band without a photo, on the intake panel's grid and glow, the figures closer under
+   the headline, two across. */
+.stat-wave--grid { background:
+    linear-gradient(var(--color-hud-band) 1px, transparent 1px) 0 0 / 100% var(--space-4),
+    linear-gradient(90deg, var(--color-hud-band) 1px, transparent 1px) 0 0 / var(--space-4) 100%,
+    radial-gradient(45% 80% at 88% 100%, color-mix(in srgb, var(--color-brand) 40%, transparent), transparent 72%),
+    linear-gradient(160deg, var(--color-dark) 0%, var(--color-dark-night) 100%); }
+.stat-wave--grid .stat-wave-stats { margin-top: var(--space-5); }
+@media (min-width: 48rem) { .stat-wave--grid .stat-wave-stats { grid-template-columns: repeat(2, minmax(0, 24rem)); } }
 /* Chart parts */
 .ig-axis { stroke: var(--color-border-input); stroke-width: 1; }
 .ig-bar { fill: var(--color-chart-highlight); transform-box: fill-box; transform-origin: 50% 100%; }

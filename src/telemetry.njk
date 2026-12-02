@@ -4,6 +4,7 @@ title: "Telemetry & Anomaly Detection | Assetas"
 description: "SCADA, IIoT, and production accounting readings stored on each asset with tag, unit, and timestamp, then checked against an expected range to flag outliers."
 permalink: /telemetry.html
 pageClass: page--spacious
+rail: true
 # "Talk to our engineer" points to /contact until there's a dedicated target (see Open items in CLAUDE.md).
 cta:
   streams: mesh
@@ -16,7 +17,8 @@ cta:
 {#- Laid out after /compliance, varied: the hero is dark, a photo of a pump jack against charts that wipe in from the left
     (.hero--night), where /compliance draws light streams; the film rises into it; the burst becomes an intake (.intake: each feed's signal merging on one asset)
     and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
-    a field photo; then text bento, a proof row, the readings' uses on the gray band, an FAQ, and the closing band.
+    a field photo; then the plain feature rail (as on /forms), the proof figures on a dark grid band (.stat-wave--grid),
+    the readings' uses on the gray band, the FAQ as stacking cards (.faq-stack), and the closing band.
     Every figure is the primary generator's demo record from telemetry-and-anomaly-detection.mp4 (as on
     /assets/telemetry; keep them in step), except the two proof figures, which are published on /ai. -#}
 <section class="hero hero--night hero--film">
@@ -208,41 +210,50 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">After the flag. <span>Tune the check, correct the reading, or open the work order, all on the asset record.</span></h2>
     </div>
-    {#- Bento (.bento--split, text cards): 40/60, then 60/40 (the reverse of /compliance); the wide cards tinted. -#}
-    <ul class="bento bento--split">
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
-        <h3>Checks you pick</h3>
-        <p>Turn anomaly detection on for the assets and readings that matter, over the date range you choose. It runs on a schedule.</p>
-      </li>
-      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
-        <h3>Sensitivity per check</h3>
-        <p>Set the window and the threshold for each one. A noisy flow meter and a steady run-hour counter don't need the same limits.</p>
-      </li>
-      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span>
-        <h3>From flag to work order</h3>
-        <p>The flag sits on the asset, not in a separate alarm list, beside its work orders, inspections, and maintenance history. The next step happens in the same system.</p>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
-        <h3>Corrected without erasing</h3>
-        <p>Confirm a reading, mark it as estimated or as an error, or override it. The original value stays in the history.</p>
-      </li>
-    </ul>
+    {#- Feature cards in the plain rail (.rail--plain, rail.js), as on /forms: what happens after a reading is flagged. -#}
+    <div class="rail rail--plain rail--aligned" role="group" aria-label="After a reading is flagged">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Checks you pick</h3>
+          <p>Turn anomaly detection on for the assets and readings that matter, over the date range you choose. It runs on a schedule.</p>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Sensitivity per check</h3>
+          <p>Set the window and the threshold for each one, or let auto assistant mode set them. A noisy flow meter and a steady run-hour counter don't need the same limits.</p>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">From flag to work order</h3>
+          <p>The flag sits on the asset, beside its work orders, inspections, and maintenance history, not in a separate alarm list.</p>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Corrected without erasing</h3>
+          <p>Confirm a reading, mark it as estimated or as an error, or override it. The original value stays in the history.</p>
+        </article>
+      </div>
+    </div>
     <p class="chapter-links"><a class="text-action" href="/workflows">See Workflow Automation</a><a class="text-action" href="/ai">See AI Assistants</a></p>
   </div>
 </section>
 
-<section class="section">
+<section class="section section--dark stat-wave stat-wave--grid">
+  {#- The /platform stat band without its photo: the intake panel's grid and glow on navy. Both figures are published on /ai. -#}
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Anomaly detection in production. <span>Figures from client and benchmark data, as published on our AI page.</span></h2>
-    </div>
-    <ul class="stat-row" data-count="off">
-      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">— Steam Cogen Facility, California</p></li>
-      <li><p class="stat">2.9x</p><p>improvement in precision, recall, and F1 from Assetas-tuned anomaly detection</p><p class="stat-source">— Benchmark Study</p></li>
+    <h2 class="headline-run">Anomaly detection in production. <span>Figures from client and benchmark data, as published on our AI page.</span></h2>
+    <ul class="stat-wave-stats">
+      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">Steam Cogen Facility, California</p></li>
+      <li><p class="stat">2.9x</p><p>better precision, recall, and F1 with Assetas-tuned anomaly detection</p><p class="stat-source">Benchmark Study</p></li>
     </ul>
   </div>
 </section>
@@ -280,28 +291,30 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
       <h2 class="headline-run">What engineers ask about telemetry. <span>The short answers, before the demo.</span></h2>
     </div>
-    <div class="faq">
-      <details>
-        <summary>Which systems can feed it?</summary>
-        <div><p>SCADA, production accounting, IIoT sensors, spreadsheets, or any external system, by scheduled pull or import. Readings can also be entered by hand.</p></div>
-      </details>
-      <details>
-        <summary>What does the anomaly check actually do?</summary>
-        <div><p>It is univariate: each new reading is compared with its recent neighbors to calculate an expected value with an upper and lower limit. Anything outside is flagged. You set the window and the threshold.</p></div>
-      </details>
-      <details>
-        <summary>Does a flagged reading get deleted?</summary>
-        <div><p>No. Mark it as estimated or as an error, or override it. The original value stays on the record.</p></div>
-      </details>
-      <details>
-        <summary>Can our analysts pull the data?</summary>
-        <div><p>Yes. Readings, flags, and expected ranges are available in reports, on dashboards, and through the REST API.</p></div>
-      </details>
-    </div>
+    {#- Stacking cards (.faq-stack in main.css): every answer open, each card sticking a little lower than the one
+        before, so they pile up as the page scrolls. -#}
+    <ol class="faq-stack">
+      <li class="faq-card" style="--i: 0">
+        <h3>Which systems can feed it?</h3>
+        <p>SCADA, IIoT sensors, and production accounting by scheduled pull; digital inspections from Trek forms; spreadsheets and other external systems by import. Readings can also be entered by hand.</p>
+      </li>
+      <li class="faq-card" style="--i: 1">
+        <h3>What does the anomaly check actually do?</h3>
+        <p>It checks one tag at a time. A model learns the tag's normal pattern from a window of readings and sets an expected value with upper and lower limits; anything outside is flagged. Set the window and threshold yourself, or let auto assistant mode set them.</p>
+      </li>
+      <li class="faq-card" style="--i: 2">
+        <h3>Does a flagged reading get deleted?</h3>
+        <p>No. Mark it as estimated or as an error, or override it. The original value stays on the record.</p>
+      </li>
+      <li class="faq-card" style="--i: 3">
+        <h3>Can our analysts pull the data?</h3>
+        <p>Yes. Readings, flags, and expected ranges are available in reports, on dashboards, and through the REST API.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
