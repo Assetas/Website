@@ -12,7 +12,7 @@ cta:
     url: "/platform"
 ---
 {#- Laid out after the finished Platform pages, varied: the dark station hero (the compressor station photo filling it, dashboard panels beside the headline); the fan (one reading,
-    six outputs, each with its line) on the gray band, the authorities under it; the six regimes once had their own
+    six outputs, each with its line) on the gray band; the six regimes once had their own
     top cards with drawn panels (img/emissions/ghg.webp and the five beside it, sample data), folded into the fan on
     Dec 2, 2026 because they repeated it; the calculation chain beside the lineage card, with the four audit points under them; the navy
     statement; the FAQ beside its head (.faq-split with the plain .faq); the closing band. Delivery formats and
@@ -100,11 +100,10 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">One measurement. Six outputs. <span>In many operations they're separate calculations, in separate data sets, run by different people on different schedules from different inputs.</span></h2>
     </div>
-    <div class="fan" data-play-once>
+    <div class="fan" data-play-once data-loop>
       <div class="fan-source">
-        <p class="fan-kicker">One reading</p>
-        <p class="fan-title">DEHY-04 still vent</p>
-        <p>Captured offline at 09:14 MDT</p>
+        <p class="fan-title">Compressor blowdown</p>
+        <p>Routed to flare. 09:14 AM MDT</p>
       </div>
       <svg class="fan-lines" viewBox="0 0 100 600" preserveAspectRatio="none" aria-hidden="true">
         <path d="M0,300 C55,300 45,50 100,50"/>
@@ -113,6 +112,12 @@ cta:
         <path d="M0,300 C55,300 45,350 100,350"/>
         <path d="M0,300 C55,300 45,450 100,450"/>
         <path d="M0,300 C55,300 45,550 100,550"/>
+        <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,50 100,50')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,150 100,150')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,250 100,250')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,350 100,350')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,450 100,450')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,550 100,550')" d="M0,0 h0.01"/>
       </svg>
       <ul class="fan-outputs" aria-label="Six outputs from the same reading">
         <li style="--i:0"><div class="fan-out"><h3>GHG inventory</h3><p>40 CFR 98: subpart W for oil and gas systems, subpart C for combustion. Each figure keeps the readings, run hours, and counts behind it.</p></div></li>
@@ -123,20 +128,6 @@ cta:
         <li style="--i:5"><div class="fan-out"><h3>ESG disclosure</h3><p>Scope 1 and 2 from the operational record, not estimated from spend, plus the Scope 3 categories you can substantiate.</p></div></li>
       </ul>
     </div>
-    <ul class="tags" aria-label="The authorities over your emissions">
-      <li class="is-regulation">EPA • Greenhouse gas, 40 CFR 98</li>
-      <li class="is-regulation">EPA • Title V operating permits</li>
-      <li class="is-regulation">EPA • NSPS 40 CFR 60, OOOOb/c</li>
-      <li class="is-regulation">EPA • National Emissions Inventory</li>
-      <li class="is-regulation">States • Permits &amp; annual emission inventories</li>
-      <li class="is-regulation">Colorado APCD • APENs &amp; Reg 7</li>
-      <li class="is-regulation">Texas TCEQ • Emissions inventory via STEERS</li>
-      <li class="is-regulation">New Mexico NMED • Ozone precursor rules</li>
-      <li>GHG Protocol • Scope 1, 2 &amp; 3</li>
-      <li>UNEP OGMP 2.0 • Methane reporting</li>
-      <li class="is-regulation">EU Methane • Importer requirements</li>
-      <li>CDP • Investor disclosure</li>
-    </ul>
   </div>
 </section>
 
