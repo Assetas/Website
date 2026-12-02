@@ -1424,9 +1424,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    and hold while paused or offscreen. Still, the cores show lit and the rings and signals hide. The headline run reads
    white, then the muted gray-blue for its explanation. */
 .hero.hero--mesh { padding-block: var(--space-section-lg); background:
-    radial-gradient(40rem 26rem at 76% 62%, color-mix(in srgb, var(--color-brand) 42%, transparent), transparent 70%),
-    radial-gradient(30rem 18rem at 92% 100%, color-mix(in srgb, var(--color-hud-link) 12%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 12%, var(--color-dark-deep) 100%); }
+    radial-gradient(40rem 26rem at 76% 62%, color-mix(in srgb, var(--color-brand) 20%, transparent), transparent 70%),
+    radial-gradient(30rem 18rem at 92% 100%, color-mix(in srgb, var(--color-hud-link) 7%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark-deep) 38%, var(--color-dark-night) 100%); }
 .hero--mesh::before { content: none; }
 .hero--mesh .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; color: var(--color-on-fill); }
 .hero--mesh .headline-run span { color: var(--color-on-dark-muted); }
