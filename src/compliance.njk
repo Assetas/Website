@@ -12,9 +12,9 @@ cta:
     button: "See the platform"
     url: "/platform"
 ---
-{#- Laid out like /forms: hero, the regulations film rising into it, the authorities split, capability glide, sectors,
+{#- Laid out like /forms: hero, the regulations film rising into it, the registry stage, capability glide, sectors,
     submissions, program grid, closing band. Every image is a drawn card (sample data), not a product screen. Waiting on
-    material (see Open items): real screens for a horizontal stack (.hstack, as on /forms) after the authorities
+    material (see Open items): real screens for a horizontal stack (.hstack, as on /forms) after the registry
     section, and a compliance client story (.proof-story) before the program grid. Backgrounds as on /forms: the program grid on the gray band, everything else white. -#}
 <section class="hero hero--light hero--streams hero--film" data-loop>
   {% include "partials/hero-streams.njk" %}
@@ -47,23 +47,57 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your assets answer to more than one authority. <span>One requirements engine maps every record to the citation it satisfies.</span></h2>
+      <h2 class="headline-run">One registry for every obligation. <span>Permits, plans, and inventories in one register, each linked to the asset it covers.</span></h2>
+      <p class="lead">Open the tank battery and see every rule it answers to. Its readings roll up to the permit limit and the state inventory from the same record.</p>
     </div>
-    <div class="split split--top">
-      <div>
-        <p>Permit conditions for an operator, discharge limits for a utility, self-inspection cycles for an installation, bridge intervals for an infrastructure owner. The engine underneath is the same.</p>
-        <ul class="tags">
-          <li class="is-regulation">EPA • Air, water, and waste</li>
-          <li class="is-regulation">State Agencies • Permits, audits, inspections</li>
-          <li class="is-regulation">DOT PHMSA • Pipelines</li>
-          <li class="is-regulation">OSHA • Workplace safety</li>
-          <li class="is-regulation">NERC/FERC • Electrical and interstate operations</li>
-        </ul>
+    {#- Registry stage (.registry in main.css): a field photo with the asset's record card at its left. The card leads
+        with the source asset; a cyan spine threads its four linked records (permit, inventory, SPCC plan, flare status).
+        The card sits at --x/--y/--w in percent of the photo and scales with it (cqw). On scroll-in the card rises, its
+        groups follow down the spine, the bars fill, and the figures count up (.stat), once. Sample data: the battery,
+        limits, tank counts, inventory, and flare status are illustrative; the permit actuals and the inventory match
+        on purpose. -#}
+    <figure class="registry" data-play-once>
+      <img class="registry-photo" src="/static/img/compliance/registry-tank.webp" width="1200" height="667" loading="lazy" alt="The white shell of a storage tank, with a steel staircase and handrail climbing its side in hard sunlight.">
+      <div class="registry-card" style="--x: 3%; --y: 5%; --w: 33%">
+        <div class="registry-head">
+          <p class="registry-tag">Source asset</p>
+          <p class="registry-name">Cedar Ridge tank battery</p>
+          <p class="registry-sub">Asset TB-07 · 4 linked records</p>
+        </div>
+        <ol class="registry-groups">
+          <li class="registry-group" style="--d: 0.45s">
+            <p class="registry-tag">Title V operating permit <span>Limits, rolling 12 months</span></p>
+            <ul class="registry-rows">
+              <li><span>VOC</span><span class="registry-bar"><span style="--v: 0.76"></span></span><span><b class="stat">38</b> / 50 tpy</span></li>
+              <li><span>BTEX</span><span class="registry-bar"><span style="--v: 0.65"></span></span><span><b class="stat" data-count="decimal">6.5</b> / 10 tpy</span></li>
+              <li><span>CO<sub>2</sub></span><span class="registry-bar"><span style="--v: 0.79"></span></span><span><b class="stat" data-count="decimal">47.6</b> / 60 tpy</span></li>
+            </ul>
+          </li>
+          <li class="registry-group" style="--d: 0.65s">
+            <p class="registry-tag">State emissions inventory · RY2025 <span>From the permit's readings</span></p>
+            <ul class="registry-rows registry-rows--chips">
+              <li><span>VOC</span><span><b class="stat">38</b> tpy</span></li>
+              <li><span>BTEX</span><span><b class="stat" data-count="decimal">6.5</b> tpy</span></li>
+              <li><span>CO<sub>2</sub></span><span><b class="stat" data-count="decimal">47.6</b> tpy</span></li>
+            </ul>
+          </li>
+          <li class="registry-group" style="--d: 0.85s">
+            <p class="registry-tag">SPCC plan · 40 CFR 112 <span><b class="stat">14</b> tanks · <b class="stat">50k</b> bbl</span></p>
+            <ul class="registry-rows">
+              <li><span>Crude oil</span><span class="registry-bar"><span style="--v: 0.57"></span></span><span><b>8</b> tanks</span></li>
+              <li><span>Distillate fuel oil</span><span class="registry-bar"><span style="--v: 0.29"></span></span><span><b>4</b> tanks</span></li>
+              <li><span>Gasoline</span><span class="registry-bar"><span style="--v: 0.14"></span></span><span><b>2</b> tanks</span></li>
+            </ul>
+          </li>
+          <li class="registry-group" style="--d: 1.05s">
+            <p class="registry-tag">Flare status</p>
+            <ul class="registry-rows registry-rows--flag">
+              <li><span>Controlled</span><b class="registry-yes">Yes</b></li>
+            </ul>
+          </li>
+        </ol>
       </div>
-      <div class="capability-media">
-        <img src="/static/img/compliance/compliance-register.webp" width="514" height="478" alt="Compliance register: 3 reports due with drafts auto-ready, 47 of 98 filed year to date (100% on time), 5 of 5 pollutants within limits. EPA Title V annual report in draft, SPCC plan amendment filed and accepted, FERC quarterly operations upcoming, and a state emission inventory overdue by 3 days." loading="lazy">
-      </div>
-    </div>
+    </figure>
   </div>
 </section>
 

@@ -142,7 +142,8 @@ if (loops.length && !window.matchMedia("(prefers-reduced-motion: reduce)").match
 // so without JS, with reduced motion, or for screen readers (they read a hidden copy) it shows as written.
 // Counts plain figures of 10 or more with an optional $ or + in front and %, +, k or x after ("92%",
 // "34,632", "+86", "$1,500", "25+"); anything else ("24/7", "≤ 4 hrs", "$1.8B+") is left alone, as are
-// prices and any stat marked data-count="off".
+// prices and any stat marked data-count="off". A stat marked data-count="decimal" also counts a figure with
+// decimals, of any size ("6.5", "47.6"), keeping its places.
 const stats = [...document.querySelectorAll(".stat")].filter((el) => !el.closest(".price, [data-count='off']"));
 
 if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -151,11 +152,14 @@ if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(pre
 
   stats.forEach((el) => {
     const text = el.textContent.trim();
-    const match = text.match(pattern);
-    if (!match || el.children.length) return;
+    if (el.children.length) return;
+    const decimal = el.dataset.count === "decimal" ? text.match(/^([$+]?)(\d+\.(\d+))(%|\+|k|x)?$/) : null;
+    const match = decimal ? [decimal[0], decimal[1], decimal[2], decimal[4]] : text.match(pattern);
+    if (!match) return;
     const [, before, digits, after = ""] = match;
+    const places = decimal ? decimal[3].length : 0;
     const value = Number(digits.replace(/,/g, ""));
-    if (value < 10) return;
+    if (!places && value < 10) return;
     const grouped = digits.includes(",");
     const shown = document.createElement("span");
     shown.setAttribute("aria-hidden", "true");
@@ -167,7 +171,8 @@ if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(pre
     shown.style.display = "inline-block";
     shown.textContent = text;
     shown.style.minWidth = `${shown.getBoundingClientRect().width / parseFloat(getComputedStyle(shown).fontSize)}em`;
-    const format = (n) => before + (grouped ? n.toLocaleString("en-US") : String(n)) + after;
+    // Whole figures round each frame; decimals keep their places
+    const format = (n) => before + (places ? n.toFixed(places) : grouped ? Math.round(n).toLocaleString("en-US") : String(Math.round(n))) + after;
     shown.textContent = format(0);
     counters.set(el, { shown, value, format });
   });
@@ -176,7 +181,7 @@ if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(pre
     const start = performance.now();
     const step = (now) => {
       const t = Math.min(1, (now - start) / 1600);
-      shown.textContent = format(Math.round(value * (1 - Math.pow(1 - t, 3))));
+      shown.textContent = format(value * (1 - Math.pow(1 - t, 3)));
       if (t < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
