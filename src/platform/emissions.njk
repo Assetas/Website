@@ -11,10 +11,10 @@ cta:
     button: "See the platform"
     url: "/platform"
 ---
-{#- Laid out after the finished Platform pages, varied: the dark station hero (the compressor station photo filling it, dashboard panels beside the headline); the fan (one reading,
+{#- Laid out after the finished Platform pages, varied: the dark station hero (the compressor station photo filling it, dashboard panels beside the headline); the fan (one event,
     six outputs, each with its line) on the gray band; the six regimes once had their own
     top cards with drawn panels (img/emissions/ghg.webp and the five beside it, sample data), folded into the fan on
-    Dec 2, 2026 because they repeated it; the calculation chain as stacking cards beside its head (one card per step with its product screen; img/emissions/lineage.webp, a drawn card, sat beside the chain until Dec 2, 2026), with the four audit points under them; the navy
+    Dec 2, 2026 because they repeated it; the calculation chain as stacking cards beside its head (one card per step with its product screen; img/emissions/lineage.webp, a drawn card, sat beside the chain until Dec 2, 2026), with two audit points under them (lineage and factor versions dropped Dec 2, 2026, since the cards show both); the navy
     statement; the FAQ beside its head (.faq-split with the plain .faq); the closing band. Delivery formats and
     sector rule sets live on /compliance; this page links there rather than repeating them. -#}
 <section class="hero hero--night hero--station">
@@ -119,7 +119,7 @@ cta:
         <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,450 100,450')" d="M0,0 h0.01"/>
         <path class="fan-dot" style="offset-path: path('M0,300 C55,300 45,550 100,550')" d="M0,0 h0.01"/>
       </svg>
-      <ul class="fan-outputs" aria-label="Six outputs from the same reading">
+      <ul class="fan-outputs" aria-label="Six outputs from the same event">
         <li style="--i:0"><div class="fan-out"><h3>GHG inventory</h3><p>40 CFR 98: subpart W for oil and gas systems, subpart C for combustion. Each figure keeps the readings, run hours, and counts behind it.</p></div></li>
         <li style="--i:1"><div class="fan-out"><h3>State inventories</h3><p>Throughput, control efficiency, schedule, and source classification held per unit, so a change at one site updates the inventory instead of a rebuild.</p></div></li>
         <li style="--i:2"><div class="fan-out"><h3>Criteria pollutants</h3><p>NOₓ, SO₂, CO, PM₁₀, PM₂.₅, VOC, and lead per unit, with potential to emit beside actuals, since PTE decides major-source status.</p></div></li>
@@ -160,7 +160,7 @@ cta:
         </li>
         <li class="faq-card faq-card--shot" style="--i: 3">
           <h3>Submit in the required format</h3>
-          <p>The same data as the file each destination publishes a schema for, from eGGRT to the state portal.</p>
+          <p>The same data, in the format each destination requires, from eGGRT to the state portal.</p>
           <figure class="faq-card-shot faq-card-shot--run" data-play-once>
             <div class="report-run">
               <ol class="report-run-frames">
@@ -179,12 +179,10 @@ cta:
       </ol>
     </div>
     <ul class="feature-runs">
-      <li><h3>Calculation lineage</h3><p>The source readings behind every reported figure.</p></li>
-      <li><h3>Factor versions</h3><p>The method and factor in effect when it was calculated.</p></li>
       <li><h3>Point-in-time limits</h3><p>What the limit was on the date the work was done.</p></li>
       <li><h3>Audit log &amp; retention</h3><p>Who entered what and what changed since, held for the periods Part 98 and Title V require.</p></li>
     </ul>
-    <p class="chapter-links"><a class="text-action" href="/compliance">See delivery formats on Compliance</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/ldar">See LDAR programs</a></p>
+    <p class="chapter-links"><a class="text-action" href="/compliance">See delivery formats on Compliance</a><a class="text-action" href="/workflows">See Workflow Automation</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/ldar">See LDAR programs</a></p>
   </div>
 </section>
 
