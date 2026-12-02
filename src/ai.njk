@@ -81,7 +81,7 @@ cta:
     {#- Stacking cards (.approach, as on home and /workflows): the section head on the navy panel pinned on the left,
         one card per model on the right, each sliding over the one before. Each card names what the model reads and
         returns, links to its module, and shows its drawn card (sample data). -#}
-    <div class="approach approach--tight">
+    <div class="approach approach--tight approach--wide-cards">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ai/lead-regression-chart.webp" width="2000" height="1290" loading="lazy" alt="">
         <h2 class="headline-run">Five models, five jobs. <span>Each one reads one kind of input and writes its result back to the record.</span></h2>
@@ -91,7 +91,7 @@ cta:
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Anomaly detection. <span>Every tag on a sensor feed is watched around the clock against its own learned baseline, not a fixed threshold set once. A reading gets flagged when it behaves differently than it normally does.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>Returns</dt><dd>A flag with the expected value and range</dd></dl>
           <a class="text-action" href="/telemetry">See Telemetry</a>
-          <img class="approach-shot" src="/static/img/ai/anomaly-detection.webp" width="455" height="279" loading="lazy" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag.">
+          <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/anomaly-expected-value.jpg" width="1280" height="722" aria-label="Natural Gas Withdrawal by State, monthly mcf from 1991: each month's reading in blue against its expected value in gray, a readout of both for a month, and a zoom into the 1994 to 1997 step."><source src="/static/video/anomaly-expected-value.mp4" type="video/mp4"></video>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Sentiment analysis. <span>A technician's words in the field notes can signal urgency before the checkbox does. The model flags the tone and routes it for review; a person still makes the call.</span></h3></div>
