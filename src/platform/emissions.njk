@@ -12,8 +12,9 @@ cta:
     url: "/platform"
 ---
 {#- Laid out after the finished Platform pages, varied: the light hero keeps the limit chart; the fan (one reading,
-    six outputs) on the gray band; the six regimes as narrow top cards with their drawn cards (sample data) under the
-    authorities; the calculation chain beside the lineage card, with the four audit points under them; the navy
+    six outputs, each with its line) on the gray band, the authorities under it; the six regimes once had their own
+    top cards with drawn panels (img/emissions/ghg.webp and the five beside it, sample data), folded into the fan on
+    Dec 2, 2026 because they repeated it; the calculation chain beside the lineage card, with the four audit points under them; the navy
     statement; the FAQ beside its head (.faq-split with the plain .faq); the closing band. Delivery formats and
     sector rule sets live on /compliance; this page links there rather than repeating them. -#}
 <section class="hero hero--light">
@@ -63,79 +64,27 @@ cta:
         <path d="M0,300 C55,300 45,550 100,550"/>
       </svg>
       <ul class="fan-outputs" aria-label="Six outputs from the same reading">
-        <li style="--i:0"><span class="fan-out"><b>GHG inventory</b> 40 CFR 98, eGGRT</span></li>
-        <li style="--i:1"><span class="fan-out"><b>State emission inventory</b> Agency portal and schema</span></li>
-        <li style="--i:2"><span class="fan-out"><b>Criteria pollutants</b> NOₓ, SO₂, CO, PM, VOC and lead</span></li>
-        <li style="--i:3"><span class="fan-out"><b>Hazardous air pollutants</b> 10/25 tpy, NESHAP</span></li>
-        <li style="--i:4"><span class="fan-out"><b>Permit limits</b> Title V, rolling 12-month</span></li>
-        <li style="--i:5"><span class="fan-out"><b>ESG disclosure</b> Scope 1 and 2, assurance-ready</span></li>
+        <li style="--i:0"><div class="fan-out"><h3>GHG inventory</h3><p>40 CFR 98: subpart W for oil and gas systems, subpart C for combustion. Each figure keeps the readings, run hours, and counts behind it.</p></div></li>
+        <li style="--i:1"><div class="fan-out"><h3>State inventories</h3><p>Throughput, control efficiency, schedule, and source classification held per unit, so a change at one site updates the inventory instead of a rebuild.</p></div></li>
+        <li style="--i:2"><div class="fan-out"><h3>Criteria pollutants</h3><p>NOₓ, SO₂, CO, PM₁₀, PM₂.₅, VOC, and lead per unit, with potential to emit beside actuals, since PTE decides major-source status.</p></div></li>
+        <li style="--i:3"><div class="fan-out"><h3>Hazardous air pollutants</h3><p>CAA section 112 HAPs against 10 tpy single and 25 tpy aggregate, with NESHAP subparts on the equipment they govern.</p></div></li>
+        <li style="--i:4"><div class="fan-out"><h3>Permit conditions</h3><p>Title V and minor-source limits as live rolling 12-month totals. Deviations logged with cause, duration, corrective action, and the clock they started.</p></div></li>
+        <li style="--i:5"><div class="fan-out"><h3>ESG disclosure</h3><p>Scope 1 and 2 from the operational record, not estimated from spend, plus the Scope 3 categories you can substantiate.</p></div></li>
       </ul>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Six regimes, one record underneath. <span>Each program's method and threshold applied per emission unit, from the same source data.</span></h2>
-      <ul class="tags" aria-label="The authorities over your emissions">
-        <li class="is-regulation">EPA • Greenhouse gas, 40 CFR 98</li>
-        <li class="is-regulation">EPA • Title V operating permits</li>
-        <li class="is-regulation">EPA • NSPS 40 CFR 60, OOOOb/c</li>
-        <li class="is-regulation">EPA • National Emissions Inventory</li>
-        <li class="is-regulation">States • Permits &amp; annual emission inventories</li>
-        <li class="is-regulation">Colorado APCD • APENs &amp; Reg 7</li>
-        <li class="is-regulation">Texas TCEQ • Emissions inventory via STEERS</li>
-        <li class="is-regulation">New Mexico NMED • Ozone precursor rules</li>
-        <li>GHG Protocol • Scope 1, 2 &amp; 3</li>
-        <li>UNEP OGMP 2.0 • Methane reporting</li>
-        <li class="is-regulation">EU Methane • Importer requirements</li>
-        <li>CDP • Investor disclosure</li>
-      </ul>
-    </div>
-    <ul class="top-cards top-cards--matched">
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel"><img src="/static/img/emissions/ghg.webp" width="599" height="272" loading="lazy" alt="CO2 (842 mt), CH4 (14.2 mt) and N2O (0.9 mt) weighted by GWP 1, 28 and 265 roll up to an annual total of 1,284 mt CO2e for Subpart W, facility 07. Tags: 40 CFR 98 Subpart W, Subpart C, GWP set per reporting year, eGGRT export."></div>
-        <div class="top-card-text">
-          <h3>GHG inventory</h3>
-          <p>40 CFR 98: subpart W for oil and gas systems, subpart C for combustion. Each figure keeps the readings, run hours, and counts behind it.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel"><img src="/static/img/emissions/state-inventories.webp" width="528" height="285" loading="lazy" alt="One emission unit, DEHY-04 (throughput, run hours, controls), feeds three state programs: Colorado APCD APEN, Texas TCEQ emissions inventory filed via STEERS, and California CARB mandatory reporting. Same source data, three different field sets, formats and schedules."></div>
-        <div class="top-card-text">
-          <h3>State inventories</h3>
-          <p>Throughput, control efficiency, schedule, and source classification held per unit, so a change at one site updates the inventory instead of a rebuild.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel"><img src="/static/img/emissions/criteria-pollutants.webp" width="565" height="274" loading="lazy" alt="Potential to emit of 118 tpy against actual emissions of 74 tpy, with a 100 tpy major-source threshold: major source, because permitting status follows potential to emit, not actuals."></div>
-        <div class="top-card-text">
-          <h3>Criteria pollutants</h3>
-          <p>NOₓ, SO₂, CO, PM₁₀, PM₂.₅, VOC, and lead per unit, with potential to emit beside actuals, since PTE decides major-source status.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel"><img src="/static/img/emissions/haps.webp" width="560" height="282" loading="lazy" alt="Largest single HAP at 6.2 tpy against the 10 tpy test, aggregate HAPs (benzene, n-hexane, formaldehyde, toluene and others) at 22.4 tpy against the 25 tpy test: below both thresholds, so an area source."></div>
-        <div class="top-card-text">
-          <h3>Hazardous air pollutants</h3>
-          <p>CAA section 112 HAPs against 10 tpy single and 25 tpy aggregate, with NESHAP subparts on the equipment they govern.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel"><img src="/static/img/emissions/permit-limits.webp" width="596" height="289" loading="lazy" alt="An excursion above the permit limit, tracked from detection at the reading, to logged cause and duration, corrective action assigned and closed, and reported in semiannual monitoring. The reporting clock starts at detection, not at discovery."></div>
-        <div class="top-card-text">
-          <h3>Permit conditions</h3>
-          <p>Title V and minor-source limits as live rolling 12-month totals. Deviations logged with cause, duration, corrective action, and the clock they started.</p>
-        </div>
-      </li>
-      <li class="top-card top-card--narrow">
-        <div class="top-card-panel"><img src="/static/img/emissions/esg.webp" width="570" height="285" loading="lazy" alt="Scope 1 direct emissions from the operational record, Scope 2 purchased energy from metered utility data, and Scope 3 value chain categories you can substantiate, all traceable to source with readings and factor versions retained for assurance."></div>
-        <div class="top-card-text">
-          <h3>ESG disclosure</h3>
-          <p>Scope 1 and 2 from the operational record, not estimated from spend, plus the Scope 3 categories you can substantiate.</p>
-        </div>
-      </li>
+    <ul class="tags" aria-label="The authorities over your emissions">
+      <li class="is-regulation">EPA • Greenhouse gas, 40 CFR 98</li>
+      <li class="is-regulation">EPA • Title V operating permits</li>
+      <li class="is-regulation">EPA • NSPS 40 CFR 60, OOOOb/c</li>
+      <li class="is-regulation">EPA • National Emissions Inventory</li>
+      <li class="is-regulation">States • Permits &amp; annual emission inventories</li>
+      <li class="is-regulation">Colorado APCD • APENs &amp; Reg 7</li>
+      <li class="is-regulation">Texas TCEQ • Emissions inventory via STEERS</li>
+      <li class="is-regulation">New Mexico NMED • Ozone precursor rules</li>
+      <li>GHG Protocol • Scope 1, 2 &amp; 3</li>
+      <li>UNEP OGMP 2.0 • Methane reporting</li>
+      <li class="is-regulation">EU Methane • Importer requirements</li>
+      <li>CDP • Investor disclosure</li>
     </ul>
   </div>
 </section>
@@ -175,7 +124,7 @@ cta:
 <section class="section">
   <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Emissions reporting trends. <span>What clients ask us about most.</span></h2>
+      <h2 class="headline-run">The rules keep moving. <span>What clients ask us about most.</span></h2>
     </div>
     <div class="faq">
       <details>

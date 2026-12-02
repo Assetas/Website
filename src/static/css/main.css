@@ -296,10 +296,12 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes limit-pop { from { opacity: 0; transform: scale(0); } }
 @keyframes limit-drop { from { opacity: 0; transform: translateY(-24px); } }
 
-/* Fan-out (/platform/emissions, "One measurement. Six methodologies."): one reading on the left, curves to its six
-   outputs on the right. Pointing at an output lights its curve. With data-play-once (menu.js) the curves sweep out
-   and the outputs follow, once; without JS or with reduced motion it shows finished. Phones stack it, no curves. */
-.fan { display: grid; gap: var(--space-2); margin-block: var(--space-4); }
+/* Fan-out (/platform/emissions, "One measurement. Six outputs."): one reading on the left, curves to its six
+   outputs on the right, each a card with its title (h3) and one or two sentences. From 48rem the outputs share equal rows, so
+   each curve's end (the SVG's 50, 150 … 550 of 600) meets the middle of its card. Pointing at an output lights its
+   curve. With data-play-once (menu.js) the curves sweep out and the outputs follow, once; without JS or with reduced
+   motion it shows finished. Phones stack it, no curves. */
+.fan { display: grid; gap: var(--space-2); margin-block: var(--space-4) 0; }
 .fan-source { padding: var(--space-3); border: 1.5px solid var(--color-brand); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-hover); }
 .fan-source p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .fan-source .fan-kicker { font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); margin-bottom: var(--space-1); }
@@ -307,12 +309,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .fan-lines { display: none; }
 .fan-lines path { fill: none; stroke: var(--color-border-input); stroke-width: 1.5; vector-effect: non-scaling-stroke; transition: stroke 0.2s var(--ease), stroke-width 0.2s var(--ease); }
 .fan-outputs { list-style: none; margin: 0; padding: 0; }
-.fan-outputs li { padding-block: 0.3rem; }
-.fan-out { display: block; padding: 0.7rem var(--space-2); border: 1.5px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-size: var(--text-small); color: var(--color-muted); transition: border-color 0.2s var(--ease); }
-.fan-out b { color: var(--color-text); margin-right: 0.35em; }
+.fan-outputs li { display: flex; padding-block: 0.35rem; }
+.fan-out { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: var(--space-2) var(--space-3); border: 1.5px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-size: var(--text-small); color: var(--color-muted); transition: border-color 0.2s var(--ease); }
+.fan-out h3 { margin: 0 0 0.25rem; font-size: var(--text-body); color: var(--color-text); }
+.fan-out p { margin: 0; }
 .fan-outputs li:hover .fan-out { border-color: var(--color-brand); }
 @media (min-width: 48rem) {
-  .fan { grid-template-columns: minmax(0, 16rem) minmax(4rem, 1fr) minmax(0, 24rem); gap: 0; align-items: center; }
+  .fan { grid-template-columns: minmax(0, 19rem) minmax(5rem, 1fr) minmax(0, 36rem); gap: 0; align-items: center; }
+  .fan-outputs { display: grid; grid-auto-rows: 1fr; }
   .fan-lines { display: block; width: 100%; height: auto; align-self: stretch; contain: size; }  /* no size of its own: it stretches to the row the outputs set, instead of growing to its 1:6 viewBox */
 }
 .fan:has(li:nth-child(1):hover) path:nth-child(1), .fan:has(li:nth-child(2):hover) path:nth-child(2),
@@ -488,6 +492,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Small outlined tags */
 .tags { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tags li { padding: 0.25rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--text-small); font-weight: 500; }
+@media (max-width: 39.99rem) { .tags li { padding: 0.2rem 0.6rem; font-size: var(--text-label); } }  /* phones: a long list (a dozen authorities) stays about half as tall, each tag on one line */
+.fan + .tags { margin-top: var(--space-4); }
 
 /* Navy band of outlined stat boxes */
 .stats-band { background: var(--color-band); color: var(--color-on-dark); text-align: center; }
