@@ -7,7 +7,7 @@
 /* Base */
 :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .site-footer :focus-visible, .dark-band :focus-visible, .stats-band :focus-visible, .section--dark :focus-visible,
-.statement :focus-visible, .panel--dark :focus-visible, .cta-band--dark :focus-visible { outline-color: var(--color-focus-on-dark); }
+.statement :focus-visible, .cta-band--dark :focus-visible { outline-color: var(--color-focus-on-dark); }
 .dark-band .eyebrow, .stats-band .eyebrow, .cta-band--dark .eyebrow, .section--dark .eyebrow { color: var(--color-accent-on-dark); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: 6rem; }
@@ -270,31 +270,30 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-visual img { margin-inline: auto; background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
 .hero-visual .mock { max-width: 36rem; margin-inline: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }  /* a drawn card in place of an image (/telemetry) */
 
-/* Emissions hero (/platform/emissions): a rolling total climbs toward the permit limit; where it crosses, the
-   line turns amber and a work order drops in. Plays once on load, in CSS alone; with reduced motion it shows
-   finished. */
-.limit-chart { margin: 0; padding: var(--space-3); border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-lg); background: var(--color-on-fill-tint); }
-.limit-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.limit-chart text { font-family: var(--font-body); }
-.limit-chart-limit { stroke: var(--color-on-fill); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.8; }
-.limit-chart-label { fill: var(--color-on-fill); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.limit-chart-trace, .limit-chart-over { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
-.limit-chart-trace { stroke: var(--color-on-fill); }
-.limit-chart-over { stroke: var(--color-amber); }
-.limit-chart-dot { fill: var(--color-amber); }
-.limit-chart-link { stroke: var(--color-amber); stroke-width: 1.5; stroke-dasharray: 3 4; }
-.limit-chart-card { fill: var(--color-dark); }
-.limit-chart-card-title { fill: var(--color-accent-on-dark); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.limit-chart-card-text { fill: var(--color-on-dark); }
+/* Station hero (/platform/emissions): the night hero's .hero-photo (see /telemetry) with a compressor station
+   photo filling the hero edge to edge, under a navy wash heaviest on the left behind the headline, its top fading
+   into the menu bar's navy (.hero-photo::after). Beside the headline, .hud-panels: home's glass dashboard panels in
+   an SVG of their own (.engine-links and the .engine-* marks of the engine hero, below), not tied to the photo, so
+   any crop works. Adds a line chart (.hud-trace, .hud-limit the dashed limit, .hud-dot its latest point,
+   .hud-value its figure under the dot) and status tiles (.hud-status: a glass box and a check). The panels and
+   tiles stand still; the line, bars and checks play once on load, about 3 s, so they need no pause control
+   (WCAG 2.2.2); reduced motion shows it finished. Phones hide the panel text, as on home. */
+.hero-photo--station img { object-position: 50% 65%; }
+@media (min-width: 64rem) { .hero-photo--station img { transform: none; } }  /* not the /telemetry enlargement */
+.hero-photo--station::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--color-dark) 90%, transparent) 0%, color-mix(in srgb, var(--color-dark) 74%, transparent) 45%, color-mix(in srgb, var(--color-dark) 55%, transparent) 100%); }
+.hero-photo--station::after { z-index: 1; }
+.hud-panels .engine-links { position: static; display: block; width: 100%; height: auto; overflow: visible; }  /* in the flow, not the engine hero's absolute overlay */
+.hud-limit { stroke: var(--color-on-fill); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.75; }
+.hud-trace { fill: none; stroke: var(--color-hud-link); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
+.hud-dot { fill: var(--color-hud-link); filter: drop-shadow(0 0 6px var(--color-hud-glow)); transform-box: fill-box; transform-origin: center; }
+.hud-status-box { fill: var(--color-hud-band); stroke: var(--color-hud-line); stroke-width: 1.5; }
+.hud-value { font-weight: 700; }
 @media (prefers-reduced-motion: no-preference) {
-  .limit-chart-trace { animation: limit-draw 2.2s 0.4s cubic-bezier(0.4, 0, 0.6, 1) both; }
-  .limit-chart-over { animation: limit-draw 0.5s 2.6s linear both; }
-  .limit-chart-dot { animation: limit-pop 0.4s 2.6s var(--ease-spring) both; transform-box: fill-box; transform-origin: center; }
-  .limit-chart-wo { animation: limit-drop 0.6s 2.8s var(--ease-spring) both; }
+  .hud-trace { animation: engine-draw 1.4s 0.7s cubic-bezier(0.4, 0, 0.6, 1) both; }
+  .hud-dot { animation: engine-pop 0.4s 2.1s var(--ease-spring) both; }
+  .hud-value { animation: engine-fade 0.4s 2.3s both; }
+  .hud-panels .engine-panel { animation: none; }  /* the panels and tiles stand still; only their contents move */
 }
-@keyframes limit-draw { from { stroke-dashoffset: 1; } }
-@keyframes limit-pop { from { opacity: 0; transform: scale(0); } }
-@keyframes limit-drop { from { opacity: 0; transform: translateY(-24px); } }
 
 /* Fan-out (/platform/emissions, "One measurement. Six outputs."): one reading on the left, curves to its six
    outputs on the right, each a card with its title (h3) and one or two sentences. From 48rem the outputs share equal rows, so
@@ -570,8 +569,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .arrow-link--accent { color: var(--color-accent-text); }
 
 /* Navy rounded panel with tags */
-.panel--dark { background: radial-gradient(40rem 18rem at 100% 0%, var(--color-brand-glow), transparent 70%), var(--color-band); color: var(--color-on-dark); }
-.panel--dark h3 { color: var(--color-on-fill); }
 .tags--on-dark li { background: var(--color-on-fill-tint); border-color: var(--color-on-fill-line); color: var(--color-on-fill); }
 .tags li.is-regulation { background: var(--color-section-alt); }  /* regulations, set apart from the standards beside them (/assets) */
 .tags li.is-accent-fill { background: var(--color-amber); border-color: var(--color-amber); color: var(--color-text); }
@@ -1300,6 +1297,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-split { display: grid; gap: var(--space-5); align-items: center; }
 @media (min-width: 64rem) {
   .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .hero-split--wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }  /* a wider visual, for a photo with panels drawn over it (/platform/emissions) */
   .hero--poster.hero--product .hero-copy { max-width: none; }
 }
 /* Product shots: a record card (styled like the /assets hero image) with the Trek phone standing over its
