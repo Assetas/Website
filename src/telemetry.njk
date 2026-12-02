@@ -13,14 +13,18 @@ cta:
     button: "Talk to our engineer"
     url: "/contact"
 ---
-{#- Laid out after /compliance, varied: the hero is dark, with a blinking sensor mesh (partials/hero-mesh.njk), where /compliance draws
-    light streams; the film rises into it; the burst becomes an intake (.intake: each feed's signal merging on one asset)
+{#- Laid out after /compliance, varied: the hero is dark, a photo of a pump jack against charts that wipe in from the left
+    (.hero--night), where /compliance draws light streams; the film rises into it; the burst becomes an intake (.intake: each feed's signal merging on one asset)
     and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
     a field photo; then text bento, a proof row, the readings' uses on the gray band, an FAQ, and the closing band.
     Every figure is the primary generator's demo record from telemetry-and-anomaly-detection.mp4 (as on
     /assets/telemetry; keep them in step), except the two proof figures, which are published on /ai. -#}
-<section class="hero hero--mesh hero--film" data-loop>
-  {% include "partials/hero-mesh.njk" %}
+<section class="hero hero--night hero--film">
+  {#- A pump jack against live charts (decorative): source and license to confirm (see Open items). -#}
+  <div class="hero-photo" aria-hidden="true">
+    <img class="hero-photo-base" src="/static/img/telemetry/hero-pumpjack-charts.webp" width="1920" height="1274" alt="" fetchpriority="high">
+    <img class="hero-photo-charts" src="/static/img/telemetry/hero-pumpjack-charts.webp" width="1920" height="1274" alt="">
+  </div>
   <div class="container">
     <div class="hero-copy">
       <h1 class="headline-run">Where instrumentation meets the asset. <span>Every reading lands in a process model, is checked against its expected range, and triggers emissions calculations.</span></h1>
@@ -47,12 +51,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run section-head--center">
-      <h2 class="headline-run">Every feed lands on one asset. <span>Scheduled pulls from your field data systems, imports, and hand entry, each reading stored against the asset and tag it describes.</span></h2>
+      <h2 class="headline-run">Every process instrumentation &amp; sensor tag links to one asset. <span>One view of how each asset is running, and of the readings that bear on process safety.</span></h2>
     </div>
     {#- What every reading carries, as a stat row of words (data-count="off"), then the intake (.intake in main.css): one
         lane per source, each drawing its own kind of signal (a steady wave, a spiky trace, monthly steps, batched rows,
         the odd hand entry) scrolling right into curves that merge on the asset's record card. The signals are drawn,
-        not data; the card's tags and latest reading are the demo record. Keep the lanes to sources the page names. -#}
+        not data; the card's daily tags, their values, and its OEE score and timestamp are sample values (the demo record's tags are monthly). Keep the lanes to sources the page names. -#}
     <ul class="stat-row stat-row--formats" data-count="off">
       <li><p class="stat">Tag</p><p>The asset and sensor tag the reading came from.</p></li>
       <li><p class="stat">Unit</p><p>Its unit of measure, so mcf never reads as hours.</p></li>
@@ -95,13 +99,14 @@ cta:
         <path class="intake-pulse" pathLength="1" style="--d: 2.9s; --o: -0.9s" d="M0 450C55 450 45 250 100 250"/>
       </svg>
       <div class="intake-asset">
-        <p class="intake-asset-name"><span class="intake-dot" aria-hidden="true"></span>Primary generator</p>
+        <img class="intake-mark" src="/static/img/brand/alpha-light.svg" width="28" height="28" alt="">
+        <p class="intake-asset-name">Primary generator</p>
         <p class="intake-asset-sub">Asset record · Mountain Standard Time</p>
         <ul class="intake-tags">
-          <li><b>PGEN.FuelUse.MCF.Monthly</b><span>mcf/month</span></li>
-          <li><b>PGEN.Runtime.Hours.Monthly</b><span>hr/month</span></li>
+          <li><b>PGEN.FuelUse.MCF.Daily</b><span><strong>9.8</strong> mcf/day</span></li>
+          <li><b>PGEN.Runtime.Hours.Daily</b><span><strong>21.6</strong> hr/day</span></li>
         </ul>
-        <p class="intake-last">Latest fuel use <b>308.05 mcf</b> · Oct 1, 2026</p>
+        <p class="intake-last">Overall Equipment Effectiveness <b>78.4%</b> <span>Nov 30, 2026, 6:00 AM MST</span></p>
       </div>
       <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, and production accounting by scheduled pull, from spreadsheets by import, and by hand entry, all landing on one asset record: the primary generator, with its fuel-use and runtime tags.</figcaption>
     </figure>

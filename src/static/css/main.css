@@ -1414,44 +1414,43 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-streams .is-f { --tone: var(--color-brand-muted); }
 .hero-streams .is-g { --tone: color-mix(in srgb, var(--color-hud-link) 45%, var(--color-surface)); }
 @keyframes hero-streams-flow { from { stroke-dashoffset: 0.1; } to { stroke-dashoffset: -1.1; } }
-/* Mesh hero (/telemetry): the dark take on the streams. Navy from the top, so it runs on from the header bar without a
-   seam, deepening toward the bottom, with a brand-blue glow behind the visual. Behind it, a sensor network drawn as a
-   rolling surface in perspective (partials/hero-mesh.njk, an inline SVG): cyan edges receding to a horizon behind the
-   visual, faint nodes, nodes that blink at random (.mh-pulse: a core that flares and a ring that swells and fades, a
-   few in amber), and short signals running along the edges (.mh-signal). Pinned bottom right (xMaxYMax slice), so
-   the near mesh always meets the film. The blinking and signals loop at their own paces, so the hero takes data-loop
-   for a pause button (WCAG 2.2.2); they run only once that button exists (never without JS or with reduced motion)
-   and hold while paused or offscreen. Still, the cores show lit and the rings and signals hide. The headline run reads
+/* Night hero (/telemetry): a dark photo (.hero-photo: a pump jack against market-style charts) filling the whole hero
+   edge to edge under the headline, its top fading into the navy of the menu bar (.hero-photo::after) so header and
+   hero read as one dark surface; enlarged a little from its left edge so the pump jack sits right
+   of center. The photo shows twice: a very dim, gray copy underneath, and a dimmed full-color copy over it
+   (.hero-photo-charts), which wipes in from left to right once on load (3.2 s, so no pause button), so the charts fill
+   in across the hero like a trace being drawn. Without motion the full copy shows at once. The headline run reads
    white, then the muted gray-blue for its explanation. */
-.hero.hero--mesh { padding-block: var(--space-section-lg); background:
-    radial-gradient(40rem 26rem at 76% 62%, color-mix(in srgb, var(--color-brand) 20%, transparent), transparent 70%),
-    radial-gradient(30rem 18rem at 92% 100%, color-mix(in srgb, var(--color-hud-link) 7%, transparent), transparent 70%),
-    linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark-deep) 38%, var(--color-dark-night) 100%); }
-.hero--mesh::before { content: none; }
-.hero--mesh .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; color: var(--color-on-fill); }
-.hero--mesh .headline-run span { color: var(--color-on-dark-muted); }
-.hero-mesh { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: 55%; pointer-events: none; }  /* phones and tablets: under the stacked visual, clear of the headline */
-@media (min-width: 64rem) { .hero-mesh { top: 0; height: 100%; } }
+.hero.hero--night { padding-block: var(--space-section-lg); background: var(--color-dark-night); }
+.hero--night::before { content: none; }
+.hero--night .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; color: var(--color-on-fill); }
+.hero--night .headline-run span { color: var(--color-on-dark-muted); }
+.hero-photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+@media (min-width: 64rem) { .hero-photo img { transform: scale(1.18); transform-origin: 0 40%; } }  /* the pump jack right of center, clear of most of the headline */
+.hero-photo::after { content: ""; position: absolute; inset: 0 0 auto; height: 45%; background: linear-gradient(180deg, var(--color-dark), color-mix(in srgb, var(--color-dark) 55%, transparent) 40%, transparent); }
+.hero-photo-base { filter: brightness(0.22) saturate(0.4); }
+.hero-photo-charts { filter: brightness(0.3) saturate(0.9); }  /* phones and tablets: the headline sits on the busiest part */
+@media (min-width: 64rem) { .hero-photo-charts { filter: brightness(0.42) saturate(0.9); } }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photo-charts { -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; animation: photo-reveal 3.2s 0.4s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
+}
+@keyframes photo-reveal { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+/* The /telemetry mesh (partials/hero-mesh.njk), now only behind its closing band, still: a sensor network drawn as a
+   rolling surface in perspective, cyan edges, faint nodes, and lit nodes (.mh-pulse; their rings and the edge signals
+   are kept for a moving version and stay hidden). */
+.hero-mesh { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .hero-mesh .mh-edges { fill: none; stroke: var(--color-hud-link); stroke-width: 1; stroke-opacity: 0.42; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 .hero-mesh .mh-nodes { fill: var(--color-hud-link); opacity: 0.6; }
 .hero-mesh .mh-pulse { --tone: var(--color-hud-link); }
 .hero-mesh .mh-pulse.is-amber { --tone: var(--color-amber); }
 .hero-mesh .mh-core { fill: var(--tone); }
-.hero-mesh .mh-ring { fill: color-mix(in srgb, var(--tone) 18%, transparent); stroke: var(--tone); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.hero-mesh .mh-signal { display: none; fill: none; stroke: color-mix(in srgb, var(--color-hud-link) 40%, var(--color-on-fill)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.05 1.4; }
-.hero--mesh:has(> .loop-toggle) .mh-core { animation: mesh-blink var(--d) ease-in-out var(--o) infinite; }
-.hero--mesh:has(> .loop-toggle) .mh-ring { animation: mesh-ring var(--d) ease-out var(--o) infinite; }
-.hero--mesh:has(> .loop-toggle) .mh-signal { display: inline; animation: mesh-signal var(--d) linear var(--o) infinite; }
-.hero--mesh:is(.is-paused, .is-offscreen) :is(.mh-core, .mh-ring, .mh-signal) { animation-play-state: paused; }
-.hero--mesh .loop-toggle { top: auto; bottom: calc(var(--space-film-overlap) + var(--space-3)); right: var(--space-3); z-index: 2; }  /* bottom right, just above where the film rises in */
-@keyframes mesh-blink { 0%, 100% { opacity: 0.25; } 6% { opacity: 1; } 22% { opacity: 0.25; } }
-@keyframes mesh-ring { 0% { opacity: 0; scale: 0.5; } 6% { opacity: 0.9; scale: 1; } 30%, 100% { opacity: 0; scale: 3.2; } }
-@keyframes mesh-signal { from { stroke-dashoffset: 0.05; } to { stroke-dashoffset: -1.4; } }
-/* Behind the hero card: an irregular glow, a lopsided blob (uneven radii) well past the card, most of all below and to the left, filled with
-   offset pools of brand blue, cyan, steel and a touch of amber, and softened with a blur, so the card sits on light
-   rather than on the mesh. Still. */
-.hero--mesh .hero-visual { position: relative; isolation: isolate; }
-.hero--mesh .hero-visual::before {
+.hero-mesh :is(.mh-ring, .mh-signal) { display: none; }
+/* Behind a hero card in the night hero (the saved partials/telemetry-tags-card.njk): an irregular glow, a lopsided
+   blob (uneven radii) well past the card, most of all below and to the left, filled with offset pools of brand blue,
+   cyan, steel and a touch of amber, and softened with a blur, so the card sits on light. Still. */
+.hero--night .hero-visual { position: relative; isolation: isolate; }
+.hero--night .hero-visual::before {
   content: ""; position: absolute; z-index: -1; inset: -26% -14% -40% -24%; pointer-events: none;
   border-radius: 62% 38% 55% 45% / 48% 62% 38% 52%;
   background:
@@ -1466,7 +1465,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    flow), full height, in white and the light blues at low strength, so the centered heading and buttons stay clear */
 .cta-band--streams::before { display: none; }
 .cta-band--streams .hero-streams { top: 0; height: 100%; opacity: 0.35; }
-.cta-band--streams .hero-mesh { top: 0; height: 100%; opacity: 0.45; }  /* the /telemetry mesh (cta.streams: mesh), still */
+.cta-band--streams .hero-mesh { opacity: 0.45; }  /* the /telemetry mesh (cta.streams: mesh), still */
 .cta-band--streams .is-a { --tone: var(--color-on-fill); }
 .cta-band--streams .is-b { --tone: var(--color-hud-link); }
 .cta-band--streams .is-c { --tone: var(--color-chart-highlight); }
@@ -2243,13 +2242,13 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .burst.is-live .burst-ends li { position: absolute; transform: translate(-50%, calc(-100% - 0.7em)); }
 .burst .loop-toggle { top: var(--space-2); right: var(--space-2); z-index: 2; }
 .burst-link { margin: var(--space-3) 0 0; text-align: center; }
-/* Intake (/telemetry "Every feed lands on one asset"): a dark scope panel, after the mesh hero. One lane per source,
+/* Intake (/telemetry "Every process instrumentation & sensor tag links to one asset"): a dark scope panel, after the mesh hero. One lane per source,
    its name and how it arrives on the left and its own kind of signal on the right, in its own tone (a steady wave,
    a spiky trace, monthly steps, batched rows of points, the odd hand entry with its tick). From 48rem the lanes'
    ends run into curves that merge on the asset's record card (.intake-merge, stretched to the lanes' height so
    each curve meets its lane's center line), with an amber pulse riding each curve in. Each signal is drawn from -400
    to 400 and repeats every 400, so sliding it right by 400 loops without a seam. The panel takes data-loop: the
-   signals scroll, the pulses run, and the card's dot breathes only once the pause button exists (never without JS
+   signals scroll and the pulses run only once the pause button exists (never without JS
    or with reduced motion), and hold while paused or offscreen. Below 48rem the lanes stack over the card. */
 .intake { position: relative; isolation: isolate; margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-3) var(--space-3); border-radius: var(--radius-lg); color: var(--color-on-fill); overflow: hidden;
   background:
@@ -2274,17 +2273,19 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .intake-merge { display: none; }
 .intake-curve { fill: none; stroke: var(--color-hud-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 .intake-pulse { display: none; fill: none; stroke: var(--color-amber); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.07 1.2; vector-effect: non-scaling-stroke; }
-.intake-asset { align-self: center; padding: var(--space-3); border: 1px solid var(--color-hud-line); border-radius: var(--radius-lg); background: var(--color-hud-fill); box-shadow: 0 0 0 0.4rem var(--color-hud-band), 0 0 3rem var(--color-hud-glow); }
+.intake-asset { position: relative; align-self: center; text-align: left; padding: var(--space-3); border: 1px solid var(--color-hud-line); border-radius: var(--radius-lg); background: color-mix(in srgb, var(--color-dark-night) 94%, transparent); box-shadow: 0 0 0 0.4rem var(--color-hud-band), 0 0 3rem var(--color-hud-glow); }
 .intake-asset p { margin: 0; }
-.intake-asset-name { display: flex; align-items: center; gap: 0.6em; font-size: var(--text-lead); font-weight: 700; }
+.intake-asset-name { padding-right: 2.5rem; font-size: var(--text-lead); font-weight: 700; }  /* clear of the mark */
+.intake-mark { position: absolute; top: var(--space-3); right: var(--space-3); width: 1.75rem; height: auto; }  /* the Assetas alpha mark, upper right */
 .intake-asset .intake-asset-sub { margin-top: 0.2em; font-size: var(--text-small); color: var(--color-on-dark-muted); }
-.intake-dot { flex: none; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--color-hud-link); box-shadow: 0 0 0 0.3em var(--color-hud-band); }
 .intake-tags { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-label); }
-.intake-tags li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2em var(--space-1); padding: 0.45em 0.7em; border: 1px solid var(--color-hud-band); border-radius: var(--radius); }
+.intake-tags li { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.2em var(--space-1); padding: 0.45em 0.7em; border: 1px solid var(--color-hud-band); border-radius: var(--radius); }
 .intake-tags b { font-weight: 700; overflow-wrap: anywhere; }
 .intake-tags span { color: var(--color-hud-link); font-weight: 600; }
+.intake-tags strong { color: var(--color-on-fill); font-weight: 700; }  /* the reading, before its unit */
 .intake-asset .intake-last { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-hud-band); font-size: var(--text-small); color: var(--color-on-dark-muted); }
 .intake-last b { color: var(--color-on-fill); }
+.intake-last span { display: block; margin-top: 0.2em; font-size: var(--text-label); }  /* the timestamp, on its own line */
 .intake .loop-toggle { top: var(--space-2); right: var(--space-2); z-index: 2; }
 @media (min-width: 48rem) {
   .intake { grid-template-columns: minmax(0, 1.35fr) minmax(3rem, 0.45fr) minmax(15rem, 0.9fr); gap: 0; padding: var(--space-5) var(--space-4); }
@@ -2293,11 +2294,9 @@ button.tour-step:hover { background: var(--color-section-alt); }
 }
 .intake:has(> .loop-toggle) .intake-signal { animation: intake-scroll var(--d) linear infinite; }
 .intake:has(> .loop-toggle) .intake-pulse { display: inline; animation: intake-pulse var(--d) linear var(--o) infinite; }
-.intake:has(> .loop-toggle) .intake-dot { animation: intake-breathe 2.4s ease-in-out infinite; }
-.intake:is(.is-paused, .is-offscreen) :is(.intake-signal, .intake-pulse, .intake-dot) { animation-play-state: paused; }
+.intake:is(.is-paused, .is-offscreen) :is(.intake-signal, .intake-pulse) { animation-play-state: paused; }
 @keyframes intake-scroll { from { transform: translateX(0); } to { transform: translateX(400px); } }
 @keyframes intake-pulse { from { stroke-dashoffset: 0.07; } to { stroke-dashoffset: -1.13; } }
-@keyframes intake-breathe { 50% { box-shadow: 0 0 0 0.55em color-mix(in srgb, var(--color-hud-link) 30%, transparent); } }
 
 /* Program grid (/compliance "Compliance work we've done"): a compact grid of white tiles on the gray band, one per
    compliance program, each with its icon (a menu icon as a brand-blue mask), name, and one line. Four across from
