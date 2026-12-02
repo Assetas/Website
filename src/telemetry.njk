@@ -59,8 +59,8 @@ cta:
         not data; the card's daily tags, their values, and its OEE score and timestamp are sample values (the demo record's tags are monthly). Keep the lanes to sources the page names. -#}
     <ul class="stat-row stat-row--formats" data-count="off">
       <li><p class="stat">Tag</p><p>The asset and sensor tag the reading came from.</p></li>
+      <li><p class="stat">Reading</p><p>Stored in a time series with its timestamp, time zone, and the signal code its source sent.</p></li>
       <li><p class="stat">Unit</p><p>Its unit of measure, so mcf never reads as hours.</p></li>
-      <li><p class="stat">Time</p><p>Its timestamp and the time zone it was taken in.</p></li>
       <li><p class="stat">Flag</p><p>Estimated, invalid, or overridden, with the original value kept.</p></li>
     </ul>
     <figure class="intake" data-loop>
@@ -78,7 +78,7 @@ cta:
           <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><path d="M-400 24H-350L-350 14H-300L-300 18H-250L-250 10H-200L-200 16H-150L-150 22H-100L-100 12H-50L-50 17H0L0 24H50L50 14H100L100 18H150L150 10H200L200 16H250L250 22H300L300 12H350L350 17H400"/></g></svg>
         </li>
         <li class="intake-feed is-sheets" style="--d: 9s">
-          <p class="intake-label">Spreadsheets <span>Import</span></p>
+          <p class="intake-label">Digital inspection <span>Trek forms</span></p>
           <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><g class="intake-dots"><circle cx="-360" cy="16.9" r="3.2"/><circle cx="-348" cy="13.1" r="3.2"/><circle cx="-336" cy="16.5" r="3.2"/><circle cx="-324" cy="14.1" r="3.2"/><circle cx="-312" cy="13" r="3.2"/><circle cx="-300" cy="21.6" r="3.2"/><circle cx="-160" cy="16.2" r="3.2"/><circle cx="-148" cy="23.4" r="3.2"/><circle cx="-136" cy="19.9" r="3.2"/><circle cx="-124" cy="22.6" r="3.2"/><circle cx="-112" cy="16.3" r="3.2"/><circle cx="-100" cy="25.3" r="3.2"/><circle cx="40" cy="16.3" r="3.2"/><circle cx="52" cy="18.2" r="3.2"/><circle cx="64" cy="25.5" r="3.2"/><circle cx="76" cy="14.7" r="3.2"/><circle cx="88" cy="19.8" r="3.2"/><circle cx="100" cy="13" r="3.2"/><circle cx="240" cy="25.8" r="3.2"/><circle cx="252" cy="21.9" r="3.2"/><circle cx="264" cy="25.9" r="3.2"/><circle cx="276" cy="13.3" r="3.2"/><circle cx="288" cy="25.6" r="3.2"/><circle cx="300" cy="15.6" r="3.2"/></g></g></svg>
         </li>
         <li class="intake-feed is-hand" style="--d: 13s">
@@ -87,11 +87,18 @@ cta:
         </li>
       </ol>
       <svg class="intake-merge" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="intake-curve" d="M0 50C55 50 45 250 100 250"/>
-        <path class="intake-curve" d="M0 150C55 150 45 250 100 250"/>
-        <path class="intake-curve" d="M0 250C55 250 45 250 100 250"/>
-        <path class="intake-curve" d="M0 350C55 350 45 250 100 250"/>
-        <path class="intake-curve" d="M0 450C55 450 45 250 100 250"/>
+        <defs>
+          <linearGradient id="intake-g1" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop class="intake-stop-1" offset="0"/><stop class="intake-stop-end" offset="0.6"/></linearGradient>
+          <linearGradient id="intake-g2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop class="intake-stop-2" offset="0"/><stop class="intake-stop-end" offset="0.6"/></linearGradient>
+          <linearGradient id="intake-g3" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop class="intake-stop-3" offset="0"/><stop class="intake-stop-end" offset="0.6"/></linearGradient>
+          <linearGradient id="intake-g4" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop class="intake-stop-4" offset="0"/><stop class="intake-stop-end" offset="0.6"/></linearGradient>
+          <linearGradient id="intake-g5" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100" y2="0"><stop class="intake-stop-5" offset="0"/><stop class="intake-stop-end" offset="0.6"/></linearGradient>
+        </defs>
+        <path class="intake-curve" stroke="url(#intake-g1)" d="M0 50C55 50 45 250 100 250"/>
+        <path class="intake-curve" stroke="url(#intake-g2)" d="M0 150C55 150 45 250 100 250"/>
+        <path class="intake-curve" stroke="url(#intake-g3)" d="M0 250C55 250 45 250 100 250"/>
+        <path class="intake-curve" stroke="url(#intake-g4)" d="M0 350C55 350 45 250 100 250"/>
+        <path class="intake-curve" stroke="url(#intake-g5)" d="M0 450C55 450 45 250 100 250"/>
         <path class="intake-pulse" pathLength="1" style="--d: 2.8s; --o: -0.4s" d="M0 50C55 50 45 250 100 250"/>
         <path class="intake-pulse" pathLength="1" style="--d: 3.4s; --o: -1.9s" d="M0 150C55 150 45 250 100 250"/>
         <path class="intake-pulse" pathLength="1" style="--d: 3.1s; --o: -1.1s" d="M0 250C55 250 45 250 100 250"/>
@@ -101,14 +108,14 @@ cta:
       <div class="intake-asset">
         <img class="intake-mark" src="/static/img/brand/alpha-light.svg" width="28" height="28" alt="">
         <p class="intake-asset-name">Primary generator</p>
-        <p class="intake-asset-sub">Asset record · Mountain Standard Time</p>
+        <p class="intake-asset-sub">Asset tag GEN-101 · Mountain Standard Time</p>
         <ul class="intake-tags">
           <li><b>PGEN.FuelUse.MCF.Daily</b><span><strong>9.8</strong> mcf/day</span></li>
           <li><b>PGEN.Runtime.Hours.Daily</b><span><strong>21.6</strong> hr/day</span></li>
         </ul>
         <p class="intake-last">Overall Equipment Effectiveness <b>78.4%</b> <span>Nov 30, 2026, 6:00 AM MST</span></p>
       </div>
-      <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, and production accounting by scheduled pull, from spreadsheets by import, and by hand entry, all landing on one asset record: the primary generator, with its fuel-use and runtime tags.</figcaption>
+      <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, and production accounting by scheduled pull, from digital inspections on Trek forms, and by hand entry, all landing on one asset record: the primary generator, with its fuel-use and runtime tags.</figcaption>
     </figure>
   </div>
 </section>
