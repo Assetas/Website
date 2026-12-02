@@ -10,6 +10,8 @@
                                                                           -180 left, -90 straight up, 0 right
        <p class="burst-source">…</p>                                       the rays start at its center
      </figure>
+   .burst--in (/telemetry) runs it inward: the labels are sources, and the packets travel from the tips down to the
+   source, brightening as they land. The CSS changes the glow.
    data-loop (menu.js) adds the pause button and .is-paused / .is-offscreen: paused, the packets stop (the rays
    still follow the pointer, which only moves when the visitor does). The labels sit at their rays' tips once the
    script runs (.is-live, from 35rem wide); without it, or on phones, they wrap in a row above the source. With
@@ -21,6 +23,7 @@
   var ctx = canvas.getContext("2d");
   var source = fig.querySelector(".burst-source");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var inward = fig.classList.contains("burst--in");
 
   var css = getComputedStyle(document.documentElement);
   function rgb(name) {
@@ -128,8 +131,9 @@
       for (var j = 0; j < packets.length; j++) {
         var p = packets[j], tp = tips[rays.indexOf(p.ray)];
         if (advance) { p.t += p.speed; if (p.t > 1) packet(p); }
-        var x = ox + (tp.x - ox) * p.t, y = oy + (tp.y - oy) * p.t;
-        ctx.fillStyle = rgba(amber, Math.min(1, (1 - p.t) * 1.6));
+        var f = inward ? 1 - p.t : p.t;   // inward: from the tip down to the source, brightening as it lands
+        var x = ox + (tp.x - ox) * f, y = oy + (tp.y - oy) * f;
+        ctx.fillStyle = rgba(amber, Math.min(1, (inward ? p.t : 1 - p.t) * 1.6));
         ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 2 * Math.PI); ctx.fill();
       }
     }

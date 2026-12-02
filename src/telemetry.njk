@@ -1,58 +1,270 @@
 ---
 layout: layouts/base.njk
 title: "Telemetry & Anomaly Detection | Assetas"
-description: "Sensor readings stored against each asset and tag with unit and timestamp, then checked against an expected range so outliers are flagged before a breakdown."
+description: "SCADA, IIoT, and production accounting readings stored on each asset with tag, unit, and timestamp, then checked against an expected range to flag outliers."
 permalink: /telemetry.html
 pageClass: page--spacious
-# Both buttons point to /contact until there's a dedicated target (see Open items in CLAUDE.md).
+burst: true
+# "Talk to our engineer" points to /contact until there's a dedicated target (see Open items in CLAUDE.md).
 cta:
+  streams: traces
   heading: "See how anomaly detection works with your data."
+  text: "Thirty minutes on your tags, your field data systems, and one reading checked against its range."
   second:
     button: "Talk to our engineer"
     url: "/contact"
 ---
-<section class="hero hero--light">
-  <div class="container">
+{#- Laid out after /compliance, varied: the hero draws sensor traces (partials/hero-traces.njk) where /compliance draws
+    streams; the film rises into it; the burst runs inward (.burst--in: feeds converging on one asset, not one record
+    fanning out) and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
+    a field photo; then text bento, a proof row, the readings' uses on the gray band, an FAQ, and the closing band.
+    Every figure is the primary generator's demo record from telemetry-and-anomaly-detection.mp4 (as on
+    /assets/telemetry; keep them in step), except the two proof figures, which are published on /ai. -#}
+<section class="hero hero--light hero--streams hero--film" data-loop>
+  {% include "partials/hero-traces.njk" %}
+  <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Telemetry and anomaly detection: catch equipment problems early. <span>Assetas keeps each asset’s sensor readings in the same place as its work orders, inspections and maintenance history.</span></h1>
+      <h1 class="headline-run">Where the sensor feed meets the maintenance record. <span>Readings from SCADA, IIoT sensors, and production accounting land on the asset they describe, each one checked against its expected range.</span></h1>
+    </div>
+    <div class="hero-visual">
+      <div class="mock" role="img" aria-label="Telemetry tags on the primary generator's record: fuel use in mcf a month and runtime in hours a month, fed from SCADA, IIoT sensors, production accounting, and spreadsheets, in Mountain Standard Time. Both run a univariate anomaly check with window 7 and threshold 3; the last flag was August 2026 at 9.66 mcf.">
+        <div class="mock-bar"><span class="mock-dots"></span>Primary generator · Telemetry tags</div>
+        <div class="mock-body">
+          <ul class="mock-sources"><li>SCADA</li><li>IIoT sensors</li><li>Production accounting</li><li>Spreadsheets</li></ul>
+          <ul class="mock-reports">
+            <li><b>PGEN.FuelUse.MCF.Monthly</b><span>Fuel use</span><span class="mock-chip">mcf/month</span></li>
+            <li><b>PGEN.Runtime.Hours.Monthly</b><span>Runtime</span><span class="mock-chip">hr/month</span></li>
+          </ul>
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Time zone</dt><dd>Mountain Standard Time</dd>
+            <dt>Anomaly check</dt><dd>Univariate · window 7 · threshold 3</dd>
+            <dt>Last flag</dt><dd><span class="mock-chip mock-chip--amber">Aug 2026 · 9.66 mcf</span></dd>
+          </dl>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section--flush-top">
+<section class="film-section" aria-label="Telemetry and anomaly detection">
   <div class="container">
-    <div class="media media--video">
-      <video autoplay muted loop playsinline controls poster="/static/video/telemetry-and-anomaly-detection.jpg" width="1280" height="720">
-        <source src="/static/video/telemetry-and-anomaly-detection.mp4" type="video/mp4">
-      </video>
+    {#- telemetry-and-anomaly-detection.mp4 (101 s): tags fed from SCADA, IIoT sensors, production accounting, and
+        spreadsheets, or by hand; anomaly detection turned on per reading (univariate, window 7, threshold 3); August's
+        9.66 mcf stands out against an expected 304 and a normal range of 280 to 328. -#}
+    <div class="film">
+      <div class="media media--video">
+        <video autoplay muted loop playsinline controls poster="/static/video/telemetry-and-anomaly-detection.jpg" width="1280" height="720">
+          <source src="/static/video/telemetry-and-anomaly-detection.mp4" type="video/mp4">
+        </video>
+      </div>
+      <p class="film-caption">Readings load on their own, and each one is checked against its expected range.</p>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every reading, stored against its asset. <span>Readings such as pressures, temperatures, flow rates and run hours, kept beside the asset’s work orders, inspections and maintenance history.</span></h2>
+    <div class="section-head section-head--run section-head--center">
+      <h2 class="headline-run">Every feed lands on one asset. <span>Scheduled pulls from your field data systems, imports, and hand entry, each reading stored against the asset and tag it describes.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Pulled or imported</h3><p>Readings come in through scheduled pulls from your field data systems or through data imports.</p></li>
-      <li><h3>Stored with its context</h3><p>Each reading is stored against its asset and sensor tag with its unit of measure and timestamp.</p></li>
-      <li><h3>Corrected without losing the original</h3><p>You can mark readings as estimated or invalid, or correct them with an override, without losing the original value.</p></li>
+    {#- What every reading carries, as a stat row of words (data-count="off"), then the burst run inward (.burst--in,
+        static/js/burst.js): the feeds at the rays' tips, packets running down to the asset. Keep the labels to
+        sources the page names. -#}
+    <ul class="stat-row stat-row--formats" data-count="off">
+      <li><p class="stat">Tag</p><p>The asset and sensor tag the reading came from.</p></li>
+      <li><p class="stat">Unit</p><p>Its unit of measure, so mcf never reads as hours.</p></li>
+      <li><p class="stat">Time</p><p>Its timestamp and the time zone it was taken in.</p></li>
+      <li><p class="stat">Flag</p><p>Estimated, invalid, or overridden, with the original value kept.</p></li>
     </ul>
+    <figure class="burst burst--in" data-loop>
+      <canvas class="burst-canvas" aria-hidden="true"></canvas>
+      <ul class="burst-ends" aria-label="Where readings come from">
+        <li data-angle="-158">SCADA</li>
+        <li data-angle="-124">IIoT sensors</li>
+        <li data-angle="-90">Production accounting</li>
+        <li data-angle="-56">Spreadsheets</li>
+        <li data-angle="-22">Hand entry</li>
+      </ul>
+      <p class="burst-source"><span class="burst-source-dot" aria-hidden="true"></span>Primary generator</p>
+      <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, production accounting, spreadsheets, and hand entry, all stored on one asset record: the primary generator.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Anomaly detection, on a schedule. <span>It runs for the assets and readings you pick, so a failing pump or drifting sensor gets noticed before it causes a breakdown.</span></h2>
+      <h2 class="headline-run">One bad month, caught. <span>The primary generator burned about 300 mcf of fuel a month. In August the record said 9.66.</span></h2>
+      <p class="lead">Each new reading is compared with its neighbors to set an expected value and a normal range. August fell far outside it and was flagged on the asset.</p>
     </div>
-    <ul class="feature-runs">
-      <li><h3>An expected range for every reading</h3><p>Each new reading is compared with its recent neighbors to calculate an expected value and an upper and lower limit.</p></li>
-      <li><h3>Outliers flagged</h3><p>Any reading outside those limits is flagged. You can adjust how sensitive each check is.</p></li>
-      <li><h3>From alert to work order</h3><p>The readings, flags and expected ranges are all available in reports, on dashboards and through the REST API, so your team can go from an alert to a work order in one system.</p></li>
+    {#- Chart stage (.registry--chart in main.css): the /compliance registry stage with a drawn chart in place of the
+        field photo. The record card is the flagged reading, as the demo record shows it. The chart is drawn in
+        viewBox units: x from 500 to 1160, mcf from 0 at y 560 to 340 at y 110 (1.3235 units an mcf). -#}
+    <figure class="registry registry--chart" data-play-once>
+      <svg class="registry-photo registry-chart" viewBox="0 0 1200 667" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="Fuel use for the primary generator, June to October 2026, in mcf a month: 299.86, 308.05, then 9.66 in August, then 299.86 and 308.05. August's expected range, 280.09 to 327.82, is drawn around 303.96, and the 9.66 reading falls far below it, flagged in amber.">
+        <g class="rc-grid">
+          <line x1="500" y1="560" x2="1160" y2="560"/>
+          <line x1="500" y1="427.6" x2="1160" y2="427.6"/>
+          <line x1="500" y1="295.3" x2="1160" y2="295.3"/>
+          <line x1="500" y1="162.9" x2="1160" y2="162.9"/>
+        </g>
+        <g class="rc-axis">
+          <text x="500" y="546">0</text>
+          <text x="500" y="413.6">100</text>
+          <text x="500" y="281.3">200</text>
+          <text x="500" y="148.9">300</text>
+          <text x="500" y="92">mcf a month</text>
+        </g>
+        <g class="rc-months" text-anchor="middle">
+          <text x="540" y="598">Jun</text><text x="690" y="598">Jul</text><text class="is-flag" x="840" y="598">Aug</text><text x="990" y="598">Sep</text><text x="1140" y="598">Oct</text>
+        </g>
+        <g class="rc-band">
+          <rect x="802" y="126.1" width="76" height="63.2" rx="4"/>
+          <line x1="794" y1="157.7" x2="886" y2="157.7"/>
+          <text x="840" y="110" text-anchor="middle">Expected 280.09–327.82</text>
+        </g>
+        <polyline class="rc-line" pathLength="1" points="540,163.1 690,152.3 840,547.2 990,163.1 1140,152.3"/>
+        <g class="rc-points">
+          <circle cx="540" cy="163.1" r="6"/><circle cx="690" cy="152.3" r="6"/><circle cx="990" cy="163.1" r="6"/><circle cx="1140" cy="152.3" r="6"/>
+        </g>
+        <g class="rc-flag">
+          <circle class="rc-ring" cx="840" cy="547.2" r="20"/>
+          <circle class="rc-dot" cx="840" cy="547.2" r="9"/>
+          <text x="868" y="553">9.66 mcf, flagged</text>
+        </g>
+      </svg>
+      <div class="registry-card" style="--x: 3%; --y: 7%; --w: 33%">
+        <div class="registry-head">
+          <p class="registry-name">Primary generator</p>
+          <p class="registry-sub">PGEN.FuelUse.MCF.Monthly · Mountain Standard Time</p>
+        </div>
+        <ol class="registry-groups">
+          <li class="registry-group" style="--d: 0.45s">
+            <p class="registry-tag">Fuel use · Aug 1, 2026 <span>Collected Aug 1, analyzed Nov 14</span></p>
+            <ul class="registry-rows">
+              <li><span>Reading</span><span class="registry-bar registry-bar--alert"><span style="--v: 0.03"></span></span><span><b>9.66</b> mcf</span></li>
+              <li><span>Expected</span><span class="registry-bar"><span style="--v: 0.93"></span></span><span><b class="stat" data-count="decimal">303.96</b> mcf</span></li>
+            </ul>
+          </li>
+          <li class="registry-group" style="--d: 0.65s">
+            <p class="registry-tag">Normal range <span>Window 7 · threshold 3</span></p>
+            <ul class="registry-rows registry-rows--chips">
+              <li><span>Lower</span><span><b class="stat" data-count="decimal">280.09</b></span></li>
+              <li><span>Expected</span><span><b class="stat" data-count="decimal">303.96</b></span></li>
+              <li><span>Upper</span><span><b class="stat" data-count="decimal">327.82</b></span></li>
+            </ul>
+          </li>
+          <li class="registry-group" style="--d: 0.85s">
+            <p class="registry-tag">Anomaly check <span>Univariate</span></p>
+            <ul class="registry-rows registry-rows--alert">
+              <li><span>Outside the range</span><b>Yes</b></li>
+            </ul>
+          </li>
+        </ol>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">After the flag. <span>Tune the check, correct the reading, or open the work order, all on the asset record.</span></h2>
+    </div>
+    {#- Bento (.bento--split, text cards): 40/60, then 60/40 (the reverse of /compliance); the wide cards tinted. -#}
+    <ul class="bento bento--split">
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
+        <h3>Checks you pick</h3>
+        <p>Turn anomaly detection on for the assets and readings that matter, over the date range you choose. It runs on a schedule.</p>
+      </li>
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
+        <h3>Sensitivity per check</h3>
+        <p>Set the window and the threshold for each one. A noisy flow meter and a steady run-hour counter don't need the same limits.</p>
+      </li>
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span>
+        <h3>From flag to work order</h3>
+        <p>The flag sits on the asset, not in a separate alarm list, beside its work orders, inspections, and maintenance history. The next step happens in the same system.</p>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+        <h3>Corrected without erasing</h3>
+        <p>Confirm a reading, mark it estimated or invalid, or override it. The original value stays in the history.</p>
+      </li>
     </ul>
-    <p class="chapter-links"><a class="text-action" href="/reporting">See Reporting</a><a class="text-action" href="/workflows">See Workflow Automation</a><a class="text-action" href="/ai">See AI Assistants</a></p>
+    <p class="chapter-links"><a class="text-action" href="/workflows">See Workflow Automation</a><a class="text-action" href="/ai">See AI Assistants</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Anomaly detection in production. <span>Figures from client and benchmark data, as published on our AI page.</span></h2>
+    </div>
+    <ul class="stat-row" data-count="off">
+      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">— Steam Cogen Facility, California</p></li>
+      <li><p class="stat">2.9x</p><p>improvement in precision, recall, and F1 from Assetas-tuned anomaly detection</p><p class="stat-source">— Benchmark Study</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What the readings feed. <span>The same tag serves the emissions inventory, the utilization report, the condition score, and your analysts.</span></h2>
+    </div>
+    {#- Program grid (.program-grid in main.css), one tile per use of a reading. -#}
+    <ul class="program-grid">
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/regulatory-emissions.svg' | url }})" aria-hidden="true"></span>
+        <h3>Emissions inventories</h3>
+        <p>Fuel use and run hours feed the calculation groups behind the GHG and state inventories.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
+        <h3>Runtime beside book value</h3>
+        <p>Run hours on the same record as the depreciation schedule show what you pay for and don't run.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
+        <h3>Condition scores</h3>
+        <p>Condition updates from inspection results, sensor data, and maintenance history.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true"></span>
+        <h3>Reports &amp; the REST API</h3>
+        <p>Readings, flags, and expected ranges in reports, on dashboards, and through the REST API.</p>
+      </li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="/platform/emissions">See emissions reporting</a><a class="text-action" href="/reporting">See Reporting</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What engineers ask about telemetry. <span>The short answers, before the demo.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Which systems can feed it?</summary>
+        <div><p>SCADA, production accounting, IIoT sensors, spreadsheets, or any external system, by scheduled pull or import. Readings can also be entered by hand.</p></div>
+      </details>
+      <details>
+        <summary>What does the anomaly check actually do?</summary>
+        <div><p>It is univariate: each new reading is compared with its recent neighbors to calculate an expected value with an upper and lower limit. Anything outside is flagged. You set the window and the threshold.</p></div>
+      </details>
+      <details>
+        <summary>Does a flagged reading get deleted?</summary>
+        <div><p>No. Mark it estimated or invalid, or override it. The original value stays on the record.</p></div>
+      </details>
+      <details>
+        <summary>Can our analysts pull the data?</summary>
+        <div><p>Yes. Readings, flags, and expected ranges are available in reports, on dashboards, and through the REST API.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
