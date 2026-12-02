@@ -1414,16 +1414,44 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-streams .is-f { --tone: var(--color-brand-muted); }
 .hero-streams .is-g { --tone: color-mix(in srgb, var(--color-hud-link) 45%, var(--color-surface)); }
 @keyframes hero-streams-flow { from { stroke-dashoffset: 0.1; } to { stroke-dashoffset: -1.1; } }
-/* Traces (/telemetry; partials/hero-traces.njk): the streams as sensor traces, on the same rules. Strip-chart lines
-   instead of curves and darts: joins rounded, some lines ending in a dot (the latest reading, .hs-head), and one amber
-   trace (.is-h) that drops hard and comes back, circled (.hs-ring). */
-.hero-traces .hs-line, .hero-traces .hs-flow { stroke-linejoin: round; }
-.hero-streams .is-h { --tone: var(--color-amber); }
-.hero-streams .hs-ring { fill: none; stroke: var(--color-amber); stroke-width: 2.5; }
+/* Mesh hero (/telemetry): the dark take on the streams. Navy from the top, so it runs on from the header bar without a
+   seam, deepening toward the bottom, with a brand-blue glow behind the visual. Behind it, a sensor network drawn as a
+   rolling surface in perspective (partials/hero-mesh.njk, an inline SVG): cyan edges receding to a horizon behind the
+   visual, faint nodes, nodes that blink at random (.mh-pulse: a core that flares and a ring that swells and fades, a
+   few in amber), and short signals running along the edges (.mh-signal). Pinned bottom right (xMaxYMax slice), so
+   the near mesh always meets the film. The blinking and signals loop at their own paces, so the hero takes data-loop
+   for a pause button (WCAG 2.2.2); they run only once that button exists (never without JS or with reduced motion)
+   and hold while paused or offscreen. Still, the cores show lit and the rings and signals hide. The headline run reads
+   white, then the muted gray-blue for its explanation. */
+.hero.hero--mesh { padding-block: var(--space-section-lg); background:
+    radial-gradient(40rem 26rem at 76% 62%, color-mix(in srgb, var(--color-brand) 42%, transparent), transparent 70%),
+    radial-gradient(30rem 18rem at 92% 100%, color-mix(in srgb, var(--color-hud-link) 12%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 12%, var(--color-dark-deep) 100%); }
+.hero--mesh::before { content: none; }
+.hero--mesh .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; color: var(--color-on-fill); }
+.hero--mesh .headline-run span { color: var(--color-on-dark-muted); }
+.hero-mesh { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; width: 100%; height: 55%; pointer-events: none; }  /* phones and tablets: under the stacked visual, clear of the headline */
+@media (min-width: 64rem) { .hero-mesh { top: 0; height: 100%; } }
+.hero-mesh .mh-edges { fill: none; stroke: var(--color-hud-link); stroke-width: 1; stroke-opacity: 0.42; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.hero-mesh .mh-nodes { fill: var(--color-hud-link); opacity: 0.6; }
+.hero-mesh .mh-pulse { --tone: var(--color-hud-link); }
+.hero-mesh .mh-pulse.is-amber { --tone: var(--color-amber); }
+.hero-mesh .mh-core { fill: var(--tone); }
+.hero-mesh .mh-ring { fill: color-mix(in srgb, var(--tone) 18%, transparent); stroke: var(--tone); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hero-mesh .mh-signal { display: none; fill: none; stroke: color-mix(in srgb, var(--color-hud-link) 40%, var(--color-on-fill)); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 0.05 1.4; }
+.hero--mesh:has(> .loop-toggle) .mh-core { animation: mesh-blink var(--d) ease-in-out var(--o) infinite; }
+.hero--mesh:has(> .loop-toggle) .mh-ring { animation: mesh-ring var(--d) ease-out var(--o) infinite; }
+.hero--mesh:has(> .loop-toggle) .mh-signal { display: inline; animation: mesh-signal var(--d) linear var(--o) infinite; }
+.hero--mesh:is(.is-paused, .is-offscreen) :is(.mh-core, .mh-ring, .mh-signal) { animation-play-state: paused; }
+.hero--mesh .loop-toggle { top: auto; bottom: calc(var(--space-film-overlap) + var(--space-3)); right: var(--space-3); z-index: 2; }  /* bottom right, just above where the film rises in */
+@keyframes mesh-blink { 0%, 100% { opacity: 0.25; } 6% { opacity: 1; } 22% { opacity: 0.25; } }
+@keyframes mesh-ring { 0% { opacity: 0; scale: 0.5; } 6% { opacity: 0.9; scale: 1; } 30%, 100% { opacity: 0; scale: 3.2; } }
+@keyframes mesh-signal { from { stroke-dashoffset: 0.05; } to { stroke-dashoffset: -1.4; } }
 /* The same streams behind the closing band (cta.streams, /compliance), in place of the drafting grid: still (no
    flow), full height, in white and the light blues at low strength, so the centered heading and buttons stay clear */
 .cta-band--streams::before { display: none; }
 .cta-band--streams .hero-streams { top: 0; height: 100%; opacity: 0.35; }
+.cta-band--streams .hero-mesh { top: 0; height: 100%; opacity: 0.45; }  /* the /telemetry mesh (cta.streams: mesh), still */
 .cta-band--streams .is-a { --tone: var(--color-on-fill); }
 .cta-band--streams .is-b { --tone: var(--color-hud-link); }
 .cta-band--streams .is-c { --tone: var(--color-chart-highlight); }

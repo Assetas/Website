@@ -7,21 +7,21 @@ pageClass: page--spacious
 burst: true
 # "Talk to our engineer" points to /contact until there's a dedicated target (see Open items in CLAUDE.md).
 cta:
-  streams: traces
+  streams: mesh
   heading: "See how anomaly detection works with your data."
   text: "Thirty minutes on your tags, your field data systems, and one reading checked against its range."
   second:
     button: "Talk to our engineer"
     url: "/contact"
 ---
-{#- Laid out after /compliance, varied: the hero draws sensor traces (partials/hero-traces.njk) where /compliance draws
-    streams; the film rises into it; the burst runs inward (.burst--in: feeds converging on one asset, not one record
+{#- Laid out after /compliance, varied: the hero is dark, with a blinking sensor mesh (partials/hero-mesh.njk), where /compliance draws
+    light streams; the film rises into it; the burst runs inward (.burst--in: feeds converging on one asset, not one record
     fanning out) and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
     a field photo; then text bento, a proof row, the readings' uses on the gray band, an FAQ, and the closing band.
     Every figure is the primary generator's demo record from telemetry-and-anomaly-detection.mp4 (as on
     /assets/telemetry; keep them in step), except the two proof figures, which are published on /ai. -#}
-<section class="hero hero--light hero--streams hero--film" data-loop>
-  {% include "partials/hero-traces.njk" %}
+<section class="hero hero--mesh hero--film" data-loop>
+  {% include "partials/hero-mesh.njk" %}
   <div class="container hero-split">
     <div class="hero-copy">
       <h1 class="headline-run">Where the sensor feed meets the maintenance record. <span>Readings from SCADA, IIoT sensors, and production accounting land on the asset they describe, each one checked against its expected range.</span></h1>
