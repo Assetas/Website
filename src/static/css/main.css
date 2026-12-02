@@ -1447,6 +1447,21 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes mesh-blink { 0%, 100% { opacity: 0.25; } 6% { opacity: 1; } 22% { opacity: 0.25; } }
 @keyframes mesh-ring { 0% { opacity: 0; scale: 0.5; } 6% { opacity: 0.9; scale: 1; } 30%, 100% { opacity: 0; scale: 3.2; } }
 @keyframes mesh-signal { from { stroke-dashoffset: 0.05; } to { stroke-dashoffset: -1.4; } }
+/* Behind the hero card: an irregular glow, a lopsided blob (uneven radii) well past the card, most of all below and to the left, filled with
+   offset pools of brand blue, cyan, steel and a touch of amber, and softened with a blur, so the card sits on light
+   rather than on the mesh. Still. */
+.hero--mesh .hero-visual { position: relative; isolation: isolate; }
+.hero--mesh .hero-visual::before {
+  content: ""; position: absolute; z-index: -1; inset: -26% -14% -40% -24%; pointer-events: none;
+  border-radius: 62% 38% 55% 45% / 48% 62% 38% 52%;
+  background:
+    radial-gradient(38% 46% at 24% 30%, color-mix(in srgb, var(--color-hud-link) 75%, transparent), transparent 70%),
+    radial-gradient(44% 40% at 78% 22%, color-mix(in srgb, var(--color-brand) 90%, transparent), transparent 72%),
+    radial-gradient(36% 38% at 84% 78%, color-mix(in srgb, var(--color-amber) 55%, transparent), transparent 70%),
+    radial-gradient(50% 44% at 30% 84%, color-mix(in srgb, var(--color-brand-muted) 85%, transparent), transparent 72%),
+    radial-gradient(60% 60% at 55% 50%, color-mix(in srgb, var(--color-chart-highlight) 45%, transparent), transparent 75%);
+  filter: blur(28px);
+}
 /* The same streams behind the closing band (cta.streams, /compliance), in place of the drafting grid: still (no
    flow), full height, in white and the light blues at low strength, so the centered heading and buttons stay clear */
 .cta-band--streams::before { display: none; }
