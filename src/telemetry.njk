@@ -4,7 +4,6 @@ title: "Telemetry & Anomaly Detection | Assetas"
 description: "SCADA, IIoT, and production accounting readings stored on each asset with tag, unit, and timestamp, then checked against an expected range to flag outliers."
 permalink: /telemetry.html
 pageClass: page--spacious
-burst: true
 # "Talk to our engineer" points to /contact until there's a dedicated target (see Open items in CLAUDE.md).
 cta:
   streams: mesh
@@ -15,8 +14,8 @@ cta:
     url: "/contact"
 ---
 {#- Laid out after /compliance, varied: the hero is dark, with a blinking sensor mesh (partials/hero-mesh.njk), where /compliance draws
-    light streams; the film rises into it; the burst runs inward (.burst--in: feeds converging on one asset, not one record
-    fanning out) and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
+    light streams; the film rises into it; the burst becomes an intake (.intake: each feed's signal merging on one asset)
+    and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
     a field photo; then text bento, a proof row, the readings' uses on the gray band, an FAQ, and the closing band.
     Every figure is the primary generator's demo record from telemetry-and-anomaly-detection.mp4 (as on
     /assets/telemetry; keep them in step), except the two proof figures, which are published on /ai. -#}
@@ -50,26 +49,61 @@ cta:
     <div class="section-head section-head--run section-head--center">
       <h2 class="headline-run">Every feed lands on one asset. <span>Scheduled pulls from your field data systems, imports, and hand entry, each reading stored against the asset and tag it describes.</span></h2>
     </div>
-    {#- What every reading carries, as a stat row of words (data-count="off"), then the burst run inward (.burst--in,
-        static/js/burst.js): the feeds at the rays' tips, packets running down to the asset. Keep the labels to
-        sources the page names. -#}
+    {#- What every reading carries, as a stat row of words (data-count="off"), then the intake (.intake in main.css): one
+        lane per source, each drawing its own kind of signal (a steady wave, a spiky trace, monthly steps, batched rows,
+        the odd hand entry) scrolling right into curves that merge on the asset's record card. The signals are drawn,
+        not data; the card's tags and latest reading are the demo record. Keep the lanes to sources the page names. -#}
     <ul class="stat-row stat-row--formats" data-count="off">
       <li><p class="stat">Tag</p><p>The asset and sensor tag the reading came from.</p></li>
       <li><p class="stat">Unit</p><p>Its unit of measure, so mcf never reads as hours.</p></li>
       <li><p class="stat">Time</p><p>Its timestamp and the time zone it was taken in.</p></li>
       <li><p class="stat">Flag</p><p>Estimated, invalid, or overridden, with the original value kept.</p></li>
     </ul>
-    <figure class="burst burst--in" data-loop>
-      <canvas class="burst-canvas" aria-hidden="true"></canvas>
-      <ul class="burst-ends" aria-label="Where readings come from">
-        <li data-angle="-158">SCADA</li>
-        <li data-angle="-124">IIoT sensors</li>
-        <li data-angle="-90">Production accounting</li>
-        <li data-angle="-56">Spreadsheets</li>
-        <li data-angle="-22">Hand entry</li>
-      </ul>
-      <p class="burst-source"><span class="burst-source-dot" aria-hidden="true"></span>Primary generator</p>
-      <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, production accounting, spreadsheets, and hand entry, all stored on one asset record: the primary generator.</figcaption>
+    <figure class="intake" data-loop>
+      <ol class="intake-feeds" aria-label="Where readings come from">
+        <li class="intake-feed is-scada" style="--d: 7s">
+          <p class="intake-label">SCADA <span>Scheduled pull</span></p>
+          <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><path d="M-400 20L-396 17.8L-392 15.7L-388 13.8L-384 12.4L-380 11.4L-376 11L-372 11.2L-368 11.9L-364 13.1L-360 14.7L-356 16.7L-352 18.9L-348 21.1L-344 23.3L-340 25.3L-336 26.9L-332 28.1L-328 28.8L-324 29L-320 28.6L-316 27.6L-312 26.2L-308 24.3L-304 22.2L-300 20L-296 17.8L-292 15.7L-288 13.8L-284 12.4L-280 11.4L-276 11L-272 11.2L-268 11.9L-264 13.1L-260 14.7L-256 16.7L-252 18.9L-248 21.1L-244 23.3L-240 25.3L-236 26.9L-232 28.1L-228 28.8L-224 29L-220 28.6L-216 27.6L-212 26.2L-208 24.3L-204 22.2L-200 20L-196 17.8L-192 15.7L-188 13.8L-184 12.4L-180 11.4L-176 11L-172 11.2L-168 11.9L-164 13.1L-160 14.7L-156 16.7L-152 18.9L-148 21.1L-144 23.3L-140 25.3L-136 26.9L-132 28.1L-128 28.8L-124 29L-120 28.6L-116 27.6L-112 26.2L-108 24.3L-104 22.2L-100 20L-96 17.8L-92 15.7L-88 13.8L-84 12.4L-80 11.4L-76 11L-72 11.2L-68 11.9L-64 13.1L-60 14.7L-56 16.7L-52 18.9L-48 21.1L-44 23.3L-40 25.3L-36 26.9L-32 28.1L-28 28.8L-24 29L-20 28.6L-16 27.6L-12 26.2L-8 24.3L-4 22.2L0 20L4 17.8L8 15.7L12 13.8L16 12.4L20 11.4L24 11L28 11.2L32 11.9L36 13.1L40 14.7L44 16.7L48 18.9L52 21.1L56 23.3L60 25.3L64 26.9L68 28.1L72 28.8L76 29L80 28.6L84 27.6L88 26.2L92 24.3L96 22.2L100 20L104 17.8L108 15.7L112 13.8L116 12.4L120 11.4L124 11L128 11.2L132 11.9L136 13.1L140 14.7L144 16.7L148 18.9L152 21.1L156 23.3L160 25.3L164 26.9L168 28.1L172 28.8L176 29L180 28.6L184 27.6L188 26.2L192 24.3L196 22.2L200 20L204 17.8L208 15.7L212 13.8L216 12.4L220 11.4L224 11L228 11.2L232 11.9L236 13.1L240 14.7L244 16.7L248 18.9L252 21.1L256 23.3L260 25.3L264 26.9L268 28.1L272 28.8L276 29L280 28.6L284 27.6L288 26.2L292 24.3L296 22.2L300 20L304 17.8L308 15.7L312 13.8L316 12.4L320 11.4L324 11L328 11.2L332 11.9L336 13.1L340 14.7L344 16.7L348 18.9L352 21.1L356 23.3L360 25.3L364 26.9L368 28.1L372 28.8L376 29L380 28.6L384 27.6L388 26.2L392 24.3L396 22.2L400 20"/></g></svg>
+        </li>
+        <li class="intake-feed is-iiot" style="--d: 5s">
+          <p class="intake-label">IIoT sensors <span>Scheduled pull</span></p>
+          <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><path d="M-400 16L-396 23.4L-392 18.3L-388 17.7L-384 21.8L-380 20.3L-376 18.6L-372 22L-368 22L-364 20.3L-360 21.5L-356 21.1L-352 22.5L-348 17.9L-344 19L-340 21.7L-336 21.6L-332 16.4L-328 21.5L-324 19.7L-320 23.4L-316 22.5L-312 17L-308 20.1L-304 23.4L-300 21.5L-296 21.2L-292 20.6L-288 23.3L-284 23.3L-280 19L-276 18.7L-272 18.4L-268 5.7L-264 12.9L-260 18.4L-256 19.4L-252 18.4L-248 23.5L-244 20.5L-240 21.8L-236 23L-232 16.5L-228 18.2L-224 20.5L-220 20.1L-216 19.4L-212 17.5L-208 23.3L-204 16.4L-200 18.9L-196 18.8L-192 21.3L-188 23.4L-184 20.1L-180 17.3L-176 19.2L-172 18.3L-168 18.9L-164 19.4L-160 18.7L-156 20.3L-152 20.9L-148 17.9L-144 23.3L-140 19.7L-136 22.9L-132 21.1L-128 21.1L-124 20.1L-120 20L-116 21.5L-112 23.5L-108 19.2L-104 21.7L-100 18L-96 20.7L-92 18.8L-88 22.3L-84 30.1L-80 26L-76 23L-72 16.9L-68 22.6L-64 16.6L-60 19.3L-56 17.2L-52 16.6L-48 24L-44 17.8L-40 21.1L-36 17.2L-32 19.7L-28 20.7L-24 17.1L-20 23.4L-16 23.1L-12 23.1L-8 23.1L-4 23.3L0 16L4 23.4L8 18.3L12 17.7L16 21.8L20 20.3L24 18.6L28 22L32 22L36 20.3L40 21.5L44 21.1L48 22.5L52 17.9L56 19L60 21.7L64 21.6L68 16.4L72 21.5L76 19.7L80 23.4L84 22.5L88 17L92 20.1L96 23.4L100 21.5L104 21.2L108 20.6L112 23.3L116 23.3L120 19L124 18.7L128 18.4L132 5.7L136 12.9L140 18.4L144 19.4L148 18.4L152 23.5L156 20.5L160 21.8L164 23L168 16.5L172 18.2L176 20.5L180 20.1L184 19.4L188 17.5L192 23.3L196 16.4L200 18.9L204 18.8L208 21.3L212 23.4L216 20.1L220 17.3L224 19.2L228 18.3L232 18.9L236 19.4L240 18.7L244 20.3L248 20.9L252 17.9L256 23.3L260 19.7L264 22.9L268 21.1L272 21.1L276 20.1L280 20L284 21.5L288 23.5L292 19.2L296 21.7L300 18L304 20.7L308 18.8L312 22.3L316 30.1L320 26L324 23L328 16.9L332 22.6L336 16.6L340 19.3L344 17.2L348 16.6L352 24L356 17.8L360 21.1L364 17.2L368 19.7L372 20.7L376 17.1L380 23.4L384 23.1L388 23.1L392 23.1L396 23.3L400 16"/></g></svg>
+        </li>
+        <li class="intake-feed is-accounting" style="--d: 11s">
+          <p class="intake-label">Production accounting <span>Scheduled pull</span></p>
+          <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><path d="M-400 24H-350L-350 14H-300L-300 18H-250L-250 10H-200L-200 16H-150L-150 22H-100L-100 12H-50L-50 17H0L0 24H50L50 14H100L100 18H150L150 10H200L200 16H250L250 22H300L300 12H350L350 17H400"/></g></svg>
+        </li>
+        <li class="intake-feed is-sheets" style="--d: 9s">
+          <p class="intake-label">Spreadsheets <span>Import</span></p>
+          <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><g class="intake-dots"><circle cx="-360" cy="16.9" r="3.2"/><circle cx="-348" cy="13.1" r="3.2"/><circle cx="-336" cy="16.5" r="3.2"/><circle cx="-324" cy="14.1" r="3.2"/><circle cx="-312" cy="13" r="3.2"/><circle cx="-300" cy="21.6" r="3.2"/><circle cx="-160" cy="16.2" r="3.2"/><circle cx="-148" cy="23.4" r="3.2"/><circle cx="-136" cy="19.9" r="3.2"/><circle cx="-124" cy="22.6" r="3.2"/><circle cx="-112" cy="16.3" r="3.2"/><circle cx="-100" cy="25.3" r="3.2"/><circle cx="40" cy="16.3" r="3.2"/><circle cx="52" cy="18.2" r="3.2"/><circle cx="64" cy="25.5" r="3.2"/><circle cx="76" cy="14.7" r="3.2"/><circle cx="88" cy="19.8" r="3.2"/><circle cx="100" cy="13" r="3.2"/><circle cx="240" cy="25.8" r="3.2"/><circle cx="252" cy="21.9" r="3.2"/><circle cx="264" cy="25.9" r="3.2"/><circle cx="276" cy="13.3" r="3.2"/><circle cx="288" cy="25.6" r="3.2"/><circle cx="300" cy="15.6" r="3.2"/></g></g></svg>
+        </li>
+        <li class="intake-feed is-hand" style="--d: 13s">
+          <p class="intake-label">Hand entry <span>Entered by hand</span></p>
+          <svg class="intake-wave" viewBox="0 0 400 40" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false"><line class="intake-base" x1="0" y1="20" x2="400" y2="20"/><g class="intake-signal"><g class="intake-dots intake-ticks"><line x1="-310" y1="20" x2="-310" y2="12"/><circle cx="-310" cy="12" r="4.4"/><line x1="-100" y1="20" x2="-100" y2="26"/><circle cx="-100" cy="26" r="4.4"/><line x1="90" y1="20" x2="90" y2="12"/><circle cx="90" cy="12" r="4.4"/><line x1="300" y1="20" x2="300" y2="26"/><circle cx="300" cy="26" r="4.4"/></g></g></svg>
+        </li>
+      </ol>
+      <svg class="intake-merge" viewBox="0 0 100 500" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="intake-curve" d="M0 50C55 50 45 250 100 250"/>
+        <path class="intake-curve" d="M0 150C55 150 45 250 100 250"/>
+        <path class="intake-curve" d="M0 250C55 250 45 250 100 250"/>
+        <path class="intake-curve" d="M0 350C55 350 45 250 100 250"/>
+        <path class="intake-curve" d="M0 450C55 450 45 250 100 250"/>
+        <path class="intake-pulse" pathLength="1" style="--d: 2.8s; --o: -0.4s" d="M0 50C55 50 45 250 100 250"/>
+        <path class="intake-pulse" pathLength="1" style="--d: 3.4s; --o: -1.9s" d="M0 150C55 150 45 250 100 250"/>
+        <path class="intake-pulse" pathLength="1" style="--d: 3.1s; --o: -1.1s" d="M0 250C55 250 45 250 100 250"/>
+        <path class="intake-pulse" pathLength="1" style="--d: 3.7s; --o: -2.6s" d="M0 350C55 350 45 250 100 250"/>
+        <path class="intake-pulse" pathLength="1" style="--d: 2.9s; --o: -0.9s" d="M0 450C55 450 45 250 100 250"/>
+      </svg>
+      <div class="intake-asset">
+        <p class="intake-asset-name"><span class="intake-dot" aria-hidden="true"></span>Primary generator</p>
+        <p class="intake-asset-sub">Asset record · Mountain Standard Time</p>
+        <ul class="intake-tags">
+          <li><b>PGEN.FuelUse.MCF.Monthly</b><span>mcf/month</span></li>
+          <li><b>PGEN.Runtime.Hours.Monthly</b><span>hr/month</span></li>
+        </ul>
+        <p class="intake-last">Latest fuel use <b>308.05 mcf</b> · Oct 1, 2026</p>
+      </div>
+      <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, and production accounting by scheduled pull, from spreadsheets by import, and by hand entry, all landing on one asset record: the primary generator, with its fuel-use and runtime tags.</figcaption>
     </figure>
   </div>
 </section>

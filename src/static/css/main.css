@@ -2243,13 +2243,61 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .burst.is-live .burst-ends li { position: absolute; transform: translate(-50%, calc(-100% - 0.7em)); }
 .burst .loop-toggle { top: var(--space-2); right: var(--space-2); z-index: 2; }
 .burst-link { margin: var(--space-3) 0 0; text-align: center; }
-/* --in (/telemetry "Every feed lands on one asset"): the same fan run inward. The feeds sit at the rays' tips and the
-   packets run down to the asset (burst.js reads the class); the core glows in the wireframe cyan instead of amber. */
-.burst--in { background: radial-gradient(ellipse 30% 55% at 50% 100%, var(--color-hud-link), color-mix(in srgb, var(--color-hud-link) 45%, transparent) 45%, transparent 75%),
-                         radial-gradient(ellipse 70% 105% at 50% 100%, color-mix(in srgb, var(--color-brand) 30%, transparent), color-mix(in srgb, var(--color-chart-highlight) 15%, transparent) 60%, transparent 85%),
-                         var(--color-bg); }
-.burst--in .burst-source { box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--color-hud-link) 50%, transparent); }
-.burst--in .burst-source-dot { background: var(--color-hud-link); }
+/* Intake (/telemetry "Every feed lands on one asset"): a dark scope panel, after the mesh hero. One lane per source,
+   its name and how it arrives on the left and its own kind of signal on the right, in its own tone (a steady wave,
+   a spiky trace, monthly steps, batched rows of points, the odd hand entry with its tick). From 48rem the lanes'
+   ends run into curves that merge on the asset's record card (.intake-merge, stretched to the lanes' height so
+   each curve meets its lane's center line), with an amber pulse riding each curve in. Each signal is drawn from -400
+   to 400 and repeats every 400, so sliding it right by 400 loops without a seam. The panel takes data-loop: the
+   signals scroll, the pulses run, and the card's dot breathes only once the pause button exists (never without JS
+   or with reduced motion), and hold while paused or offscreen. Below 48rem the lanes stack over the card. */
+.intake { position: relative; isolation: isolate; margin: var(--space-4) 0 0; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-3) var(--space-3); border-radius: var(--radius-lg); color: var(--color-on-fill); overflow: hidden;
+  background:
+    linear-gradient(var(--color-hud-band) 1px, transparent 1px) 0 0 / 100% var(--space-4),
+    linear-gradient(90deg, var(--color-hud-band) 1px, transparent 1px) 0 0 / var(--space-4) 100%,
+    radial-gradient(46% 70% at 86% 50%, color-mix(in srgb, var(--color-brand) 38%, transparent), transparent 72%),
+    linear-gradient(160deg, var(--color-dark) 0%, var(--color-dark-night) 100%); }
+.intake-feeds { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(5, 1fr); gap: 0; }
+.intake-feed { --tone: var(--color-hud-link); display: grid; align-items: center; gap: var(--space-1); padding-block: var(--space-2); border-bottom: 1px dashed var(--color-hud-band); }  /* phones: the name over its signal */
+.intake-feed:last-child { border-bottom: 0; }
+.intake-feed.is-iiot { --tone: color-mix(in srgb, var(--color-hud-link) 55%, var(--color-on-fill)); }
+.intake-feed.is-accounting { --tone: var(--color-chart-highlight); }
+.intake-feed.is-sheets { --tone: var(--color-on-dark); }
+.intake-feed.is-hand { --tone: var(--color-amber); }
+.intake-label { margin: 0; font-weight: 700; line-height: 1.25; color: var(--color-on-fill); }
+.intake-label span { display: block; margin-top: 0.15em; font-size: var(--text-small); font-weight: 500; color: var(--color-on-dark-muted); }
+.intake-wave { display: block; width: 100%; height: 3rem; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 12%); mask: linear-gradient(90deg, transparent, #000 12%); }
+.intake-base { stroke: var(--color-hud-band); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.intake-signal { fill: none; stroke: var(--tone); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.intake-signal .intake-dots { fill: var(--tone); stroke: none; }
+.intake-signal .intake-ticks line { stroke: var(--tone); stroke-width: 1.5; }
+.intake-merge { display: none; }
+.intake-curve { fill: none; stroke: var(--color-hud-line); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.intake-pulse { display: none; fill: none; stroke: var(--color-amber); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.07 1.2; vector-effect: non-scaling-stroke; }
+.intake-asset { align-self: center; padding: var(--space-3); border: 1px solid var(--color-hud-line); border-radius: var(--radius-lg); background: var(--color-hud-fill); box-shadow: 0 0 0 0.4rem var(--color-hud-band), 0 0 3rem var(--color-hud-glow); }
+.intake-asset p { margin: 0; }
+.intake-asset-name { display: flex; align-items: center; gap: 0.6em; font-size: var(--text-lead); font-weight: 700; }
+.intake-asset .intake-asset-sub { margin-top: 0.2em; font-size: var(--text-small); color: var(--color-on-dark-muted); }
+.intake-dot { flex: none; width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--color-hud-link); box-shadow: 0 0 0 0.3em var(--color-hud-band); }
+.intake-tags { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-label); }
+.intake-tags li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2em var(--space-1); padding: 0.45em 0.7em; border: 1px solid var(--color-hud-band); border-radius: var(--radius); }
+.intake-tags b { font-weight: 700; overflow-wrap: anywhere; }
+.intake-tags span { color: var(--color-hud-link); font-weight: 600; }
+.intake-asset .intake-last { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-hud-band); font-size: var(--text-small); color: var(--color-on-dark-muted); }
+.intake-last b { color: var(--color-on-fill); }
+.intake .loop-toggle { top: var(--space-2); right: var(--space-2); z-index: 2; }
+@media (min-width: 48rem) {
+  .intake { grid-template-columns: minmax(0, 1.35fr) minmax(3rem, 0.45fr) minmax(15rem, 0.9fr); gap: 0; padding: var(--space-5) var(--space-4); }
+  .intake-merge { display: block; width: 100%; height: 100%; contain: size; }  /* sized by the lanes, not by its viewBox */
+  .intake-feed { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-2); min-height: 4.5rem; padding-block: 0; }
+}
+.intake:has(> .loop-toggle) .intake-signal { animation: intake-scroll var(--d) linear infinite; }
+.intake:has(> .loop-toggle) .intake-pulse { display: inline; animation: intake-pulse var(--d) linear var(--o) infinite; }
+.intake:has(> .loop-toggle) .intake-dot { animation: intake-breathe 2.4s ease-in-out infinite; }
+.intake:is(.is-paused, .is-offscreen) :is(.intake-signal, .intake-pulse, .intake-dot) { animation-play-state: paused; }
+@keyframes intake-scroll { from { transform: translateX(0); } to { transform: translateX(400px); } }
+@keyframes intake-pulse { from { stroke-dashoffset: 0.07; } to { stroke-dashoffset: -1.13; } }
+@keyframes intake-breathe { 50% { box-shadow: 0 0 0 0.55em color-mix(in srgb, var(--color-hud-link) 30%, transparent); } }
 
 /* Program grid (/compliance "Compliance work we've done"): a compact grid of white tiles on the gray band, one per
    compliance program, each with its icon (a menu icon as a brand-blue mask), name, and one line. Four across from
