@@ -816,7 +816,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    about two-thirds of the page wide so most of it shows, its bottom fading into the navy, under a navy wash heavy
    enough that the white text keeps its contrast. The screen is decorative (alt=""). */
 .statement--screen { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(6rem, 16vw, 13rem); }
-.statement-screen { position: absolute; z-index: -2; top: var(--space-4); left: 50%; width: min(56rem, 88%); height: auto; transform: translateX(-50%); border-radius: var(--radius-lg);
+.statement-screen { position: absolute; z-index: -2; top: var(--space-4); left: 50%; width: min(56rem, 88%); height: auto; transform: translateX(-50%); border-radius: var(--radius);
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 95%); mask-image: linear-gradient(180deg, #000 55%, transparent 95%); }
 .statement--screen::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--color-dark) 78%, transparent); }
 /* Fan statement, the "sunrise" (/assets; the SVG is partials/sunrise.njk, ready to reuse on any page): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
