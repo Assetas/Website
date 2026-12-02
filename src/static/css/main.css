@@ -2294,7 +2294,6 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .intake-tags strong { color: var(--color-on-fill); font-weight: 700; }  /* the reading, before its unit */
 .intake-asset .intake-last { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-hud-band); font-size: var(--text-small); color: var(--color-on-dark-muted); }
 .intake-last b { color: var(--color-on-fill); }
-.intake-last span { display: block; margin-top: 0.2em; font-size: var(--text-label); }  /* the timestamp, on its own line */
 .intake .loop-toggle { top: var(--space-2); right: var(--space-2); z-index: 2; }
 @media (min-width: 48rem) {
   .intake { grid-template-columns: minmax(0, 1.35fr) minmax(3rem, 0.45fr) minmax(15rem, 0.9fr); gap: 0; padding: var(--space-5) var(--space-4); }

@@ -58,10 +58,10 @@ cta:
         the odd hand entry) scrolling right into curves that merge on the asset's record card. The signals are drawn,
         not data; the card's daily tags, their values, and its OEE score and timestamp are sample values (the demo record's tags are monthly). Keep the lanes to sources the page names. -#}
     <ul class="stat-row stat-row--formats" data-count="off">
-      <li><p class="stat">Tag</p><p>The asset and sensor tag the reading came from.</p></li>
-      <li><p class="stat">Reading</p><p>Stored in a time series with its timestamp, time zone, and the signal code its source sent.</p></li>
-      <li><p class="stat">Unit</p><p>Its unit of measure, so mcf never reads as hours.</p></li>
-      <li><p class="stat">Flag</p><p>Estimated, invalid, or overridden, with the original value kept.</p></li>
+      <li><p class="stat">Tag</p><p>The parent asset and sensor tag.</p></li>
+      <li><p class="stat">Reading</p><p>The time series values and timestamp.</p></li>
+      <li><p class="stat">Unit</p><p>The unit of measure.</p></li>
+      <li><p class="stat">Flag</p><p>The signal codes: estimated, error, overridden.</p></li>
     </ul>
     <figure class="intake" data-loop>
       <ol class="intake-feeds" aria-label="Where readings come from">
@@ -108,12 +108,12 @@ cta:
       <div class="intake-asset">
         <img class="intake-mark" src="/static/img/brand/alpha-light.svg" width="28" height="28" alt="">
         <p class="intake-asset-name">Primary generator</p>
-        <p class="intake-asset-sub">Asset tag GEN-101 · Mountain Standard Time</p>
+        <p class="intake-asset-sub">Asset tag CDRTR-EG-MD-ENG1B</p>
         <ul class="intake-tags">
           <li><b>PGEN.FuelUse.MCF.Daily</b><span><strong>9.8</strong> mcf/day</span></li>
           <li><b>PGEN.Runtime.Hours.Daily</b><span><strong>21.6</strong> hr/day</span></li>
         </ul>
-        <p class="intake-last">Overall Equipment Effectiveness <b>78.4%</b> <span>Nov 30, 2026, 6:00 AM MST</span></p>
+        <p class="intake-last">Overall Equipment Effectiveness <b>78.4%</b></p>
       </div>
       <figcaption class="visually-hidden">Readings from SCADA, IIoT sensors, and production accounting by scheduled pull, from digital inspections on Trek forms, and by hand entry, all landing on one asset record: the primary generator, with its fuel-use and runtime tags.</figcaption>
     </figure>
@@ -220,7 +220,7 @@ cta:
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
         <h3>Corrected without erasing</h3>
-        <p>Confirm a reading, mark it estimated or invalid, or override it. The original value stays in the history.</p>
+        <p>Confirm a reading, mark it as estimated or as an error, or override it. The original value stays in the history.</p>
       </li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/workflows">See Workflow Automation</a><a class="text-action" href="/ai">See AI Assistants</a></p>
@@ -287,7 +287,7 @@ cta:
       </details>
       <details>
         <summary>Does a flagged reading get deleted?</summary>
-        <div><p>No. Mark it estimated or invalid, or override it. The original value stays on the record.</p></div>
+        <div><p>No. Mark it as estimated or as an error, or override it. The original value stays on the record.</p></div>
       </details>
       <details>
         <summary>Can our analysts pull the data?</summary>
