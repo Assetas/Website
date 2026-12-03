@@ -9,35 +9,20 @@ cta:
   text: "Thirty minutes. We build it live from your own records, filters and all, and you decide if it holds up."
   second: { button: "Talk to our engineer", url: "/contact" }
 ---
-{#- Laid out after /forms, varied: a light hero with a drawn report card beside the headline (.report-ask, sample
-    data: a prompt, the pick, and a bar chart that answer it, playing once on load) and the report film rising into
-    it (.hero--film); the query the AI writes, as a spec card (.spec-card, .spec-sheet--code) beside the steps; the
+{#- Laid out after /forms, varied: a blue hero over a slowly moving data mesh (.hero--data, partials/hero-data.njk;
+    its top blends into the menu bar; by request Dec 3, 2026), headline only (the drawn report card beside it was taken out
+    on Dec 3, 2026, by request), and the report film rising into it (.hero--film); the query the AI writes, as a spec card (.spec-card, .spec-sheet--code) beside the steps; the
     eight views on the gray band, each tile led by a drawing of its view (.program-grid--views, .view-art); where a
     saved report goes, as the fan (.fan: one report, four destinations); the closing band. Everything in the film and
     the spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source,
     type, and confidence, the filters (In-Service Date >= YearStartDate -18 is 2008 from 2026), the sort, the preview
     of real rows, "Not quite right?" with a limit on changes, and save, run, print, or export. The poster is its frame
     at 63 s (the finished report, photos included). -#}
-<section class="hero hero--light hero--film">
-  <div class="container hero-split">
+<section class="hero hero--data hero--film" data-loop>
+  {% include "partials/hero-data.njk" %}
+  <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Where field data meets the report you owe. <span>Ask for it in plain English. AI picks the data and writes the filters, and you see real rows before anything is saved.</span></h1>
-    </div>
-    <div class="hero-visual">
-      <div class="mock report-ask" data-play-once role="img" aria-label="A report asked for in plain English: overdue inspections by facility type, this quarter. The AI picks the Inspection data source and a chart, with high confidence. The preview shows 18 overdue: compressor stations 9, tank batteries 5, well pads 3, gas plants 1. Sample data.">
-        <div class="mock-bar"><span class="mock-dots"></span>New report</div>
-        <div class="mock-body">
-          <p class="report-ask-prompt"><span>Ask</span><b>Overdue inspections by facility type, this quarter</b></p>
-          <ul class="mock-sources report-ask-pick"><li>Inspection</li><li>Chart</li><li>Confidence high</li></ul>
-          <ol class="report-ask-bars">
-            <li style="--v: 9; --i: 0"><span>Compressor stations</span><i></i><b>9</b></li>
-            <li style="--v: 5; --i: 1"><span>Tank batteries</span><i></i><b>5</b></li>
-            <li style="--v: 3; --i: 2"><span>Well pads</span><i></i><b>3</b></li>
-            <li style="--v: 1; --i: 3"><span>Gas plants</span><i></i><b>1</b></li>
-          </ol>
-          <p class="report-ask-foot"><span>Preview · 18 overdue</span><span class="mock-chip">Save report</span></p>
-        </div>
-      </div>
+      <h1 class="headline-run">Access your data in one sentence. <span>Ask in plain English. Build a no-code report. Export it, schedule delivery, or copy it to the clipboard.</span></h1>
     </div>
   </div>
 </section>

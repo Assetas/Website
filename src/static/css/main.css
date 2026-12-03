@@ -1574,6 +1574,47 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .cta-band--streams .is-c { --tone: var(--color-chart-highlight); }
 .cta-band--streams .is-d { --tone: var(--color-surface); }
 .cta-band--streams .is-f { --tone: var(--color-on-fill); }
+/* Data hero (/reporting): the brand-blue hero with a data mesh behind it (partials/hero-data.njk) in place of the
+   drafting grid. The background runs from the menu bar's navy at the top, so header and hero read as one surface,
+   down to a deep navy-blue where the film rises in. The mesh: two triangulated meshes in white lines,
+   the back one larger and fainter; nodes in cyan, some lit; packets on highlighted edge chains; a skyline of thin
+   bars; a cyan scan band. Masks fade it out at the top (into the navy) and toward the headline on the left. With
+   data-loop (menu.js adds the pause button) everything moves slowly: the meshes drift at two speeds (40 s and 60 s,
+   back and forth), lit nodes breathe (6 to 11 s), packets travel their chains (16 to 25 s), the bars rise and settle
+   (8 to 15 s), the band crosses in 22 s. Paused offscreen or by the button; still without JS or with reduced motion
+   (no packets then, since they only exist in motion). Headline only. */
+.hero.hero--data { padding-top: var(--space-section-lg); background: linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 75%, var(--color-brand-deep)) 30%, color-mix(in srgb, var(--color-dark) 50%, var(--color-brand-deep)) 65%, color-mix(in srgb, var(--color-dark) 35%, var(--color-brand-deep)) 100%); }  /* darker by request (Dec 3, 2026): navy into a deep blue, never full brand blue */
+.hero--data::before { content: none; }
+.hero-data { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 2%, rgb(0 0 0 / 0.6) 22%, #000 45%); mask-image: linear-gradient(180deg, transparent 2%, rgb(0 0 0 / 0.6) 22%, #000 45%); }
+.hero-data svg { position: absolute; inset: 0; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5) 35%, #000 70%); mask-image: linear-gradient(90deg, rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5) 35%, #000 70%); }
+.hd-mesh { fill: none; stroke: var(--color-on-fill); stroke-width: 1; stroke-opacity: 0.2; stroke-linejoin: round; }
+.hd-mesh--back { stroke-opacity: 0.08; }
+.hd-nodes { fill: var(--color-hud-link); opacity: 0.5; }
+.hd-lit { --tone: var(--color-hud-link); fill: var(--tone); stroke: color-mix(in srgb, var(--tone) 35%, transparent); stroke-width: 6; transform-box: fill-box; transform-origin: center; }
+.hd-lit.is-amber { --tone: var(--color-amber); }
+.hd-trail { fill: none; stroke: var(--color-hud-link); stroke-width: 1.4; stroke-opacity: 0.28; stroke-linejoin: round; }
+.hd-packet { display: none; fill: var(--color-on-fill); stroke: rgb(255 255 255 / 0.3); stroke-width: 5; transform-box: view-box; offset-anchor: 0 0; offset-rotate: 0deg; }
+.hd-packet.is-amber { fill: var(--color-amber); stroke: var(--color-amber-glow); }
+.hd-bars rect { fill: var(--color-on-fill); fill-opacity: 0.1; transform-box: fill-box; transform-origin: 50% 100%; }
+.hd-scan { position: absolute; inset: 0 auto 0 0; width: 28%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-hud-link) 9%, transparent), transparent); transform: translateX(-110%); }
+.hero--data .loop-toggle { top: auto; bottom: calc(var(--space-film-overlap) + var(--space-3)); right: var(--space-3); z-index: 2; }  /* bottom right, just above where the film rises in */
+.hero--data:has(> .loop-toggle) .hd-mesh--back { animation: hd-drift-back 60s ease-in-out infinite alternate; }
+.hero--data:has(> .loop-toggle) .hd-front { animation: hd-drift 40s ease-in-out infinite alternate; }
+.hero--data:has(> .loop-toggle) .hd-lit { animation: hd-breathe var(--d) ease-in-out var(--o) infinite; }
+.hero--data:has(> .loop-toggle) .hd-bars rect { animation: hd-bar var(--d) ease-in-out var(--o) infinite alternate; }
+.hero--data:has(> .loop-toggle) .hd-scan { animation: hd-scan 22s linear infinite; }
+@supports (offset-path: path("M0 0")) {
+  .hero--data:has(> .loop-toggle) .hd-packet { display: inline; animation: hd-packet var(--d) linear var(--o) infinite; }
+}
+.hero--data:is(.is-paused, .is-offscreen) :is(.hd-mesh, .hd-front, .hd-lit, .hd-bars rect, .hd-scan, .hd-packet) { animation-play-state: paused; }
+@keyframes hd-drift-back { from { transform: translate(0, 0); } to { transform: translate(-60px, 18px); } }
+@keyframes hd-drift { from { transform: translate(0, 0); } to { transform: translate(48px, -16px); } }
+@keyframes hd-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
+@keyframes hd-bar { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+@keyframes hd-scan { from { transform: translateX(-110%); } to { transform: translateX(380%); } }
+@keyframes hd-packet { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 /* Hero film (/forms), set like the home .flow film without its scenes: one product video filling a flat gray panel
    (hairline border, large radius), which rises into the bottom of the hero by --space-film-overlap. The hero takes
    .hero--film for the extra bottom padding that room needs; the panel's section follows it directly. */
@@ -2741,31 +2782,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .va-spark { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .va-num { font-family: var(--font-body); font-size: 36px; font-weight: 700; letter-spacing: -0.03em; fill: var(--color-text); }
 
-/* Report card (/reporting hero): a drawn .mock in the hero visual, sample data. A prompt in plain English, the AI's
-   pick under it (.mock-sources chips), then the answer as horizontal bars (label, bar sized by --v out of the largest,
-   9, and the figure), and a foot with the preview count and the save chip. With data-play-once it plays once on load,
-   about 2.8 s: the prompt types in, the pick fades up, the bars grow one after another, the foot follows. Without JS
-   or with reduced motion it shows finished. */
-.report-ask { text-align: left; }
-.report-ask .mock-body { display: grid; gap: var(--space-2); padding: var(--space-3); font-size: var(--text-small); }
-.report-ask-prompt { margin: 0; padding: var(--space-2); border: 1.5px solid var(--color-brand); border-radius: var(--radius); color: var(--color-text); }
-.report-ask-prompt span { display: block; margin-bottom: 0.2rem; font-size: var(--text-mock); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
-.report-ask-prompt b { display: inline-block; font-weight: 600; }
-.report-ask-pick { font-size: var(--text-mock); }
-.report-ask-bars { list-style: none; margin: 0; padding: var(--space-2) 0; display: grid; gap: var(--space-1); border-block: 1px solid var(--color-border); }
-.report-ask-bars li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr) 1.5rem; gap: var(--space-1); align-items: center; color: var(--color-muted); }
-.report-ask-bars i { display: block; width: calc(var(--v) / 9 * 100%); height: 0.75rem; border-radius: 0 0.3rem 0.3rem 0; background: var(--color-chart); transform-origin: left center; }
-.report-ask-bars li:first-child i { background: var(--color-chart-highlight); }
-.report-ask-bars b { text-align: right; font-feature-settings: "tnum"; color: var(--color-text); }
-.report-ask-foot { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); font-weight: 600; color: var(--color-muted); }
-@media (max-width: 30rem) { .report-ask-bars li { grid-template-columns: 7.5rem minmax(0, 1fr) 1.5rem; } }
-.report-ask.is-armed .report-ask-prompt b { clip-path: inset(0 100% 0 0); }
-.report-ask.is-armed :is(.report-ask-pick, .report-ask-foot) { opacity: 0; }
-.report-ask.is-armed .report-ask-bars i { transform: scaleX(0); }
-.report-ask.is-armed.is-in .report-ask-prompt b { clip-path: inset(0 0 0 0); transition: clip-path 1.1s steps(26) 0.3s; }
-.report-ask.is-armed.is-in .report-ask-pick { opacity: 1; transition: opacity 0.4s var(--ease) 1.5s; }
-.report-ask.is-armed.is-in .report-ask-bars i { transform: none; transition: transform 0.6s var(--ease) calc(1.8s + var(--i) * 0.12s); }
-.report-ask.is-armed.is-in .report-ask-foot { opacity: 1; transition: opacity 0.4s var(--ease) 2.4s; }
 
 /* Spec sheet (/security "Controls, layer by layer", /trek "What Trek runs on", /reporting "Read the query
    before you trust it"): a technical sheet for the reviewer who wants the specifics. A <dl> of rows (.spec-row, a div around
