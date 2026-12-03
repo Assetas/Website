@@ -1599,6 +1599,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hd-packet.is-amber { fill: var(--color-amber); stroke: var(--color-amber-glow); }
 .hd-bars rect { fill: var(--color-on-fill); fill-opacity: 0.1; transform-box: fill-box; transform-origin: 50% 100%; }
 .hd-scan { position: absolute; inset: 0 auto 0 0; width: 28%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-hud-link) 9%, transparent), transparent); transform: translateX(-110%); }
+@media (min-width: 48rem) { .hero--data .headline-run { max-width: 75%; } }  /* 75% of the container, by request (Dec 3, 2026); full width on phones */
 .hero--data .loop-toggle { top: auto; bottom: calc(var(--space-film-overlap) + var(--space-3)); right: var(--space-3); z-index: 2; }  /* bottom right, just above where the film rises in */
 .hero--data:has(> .loop-toggle) .hd-mesh--back { animation: hd-drift-back 60s ease-in-out infinite alternate; }
 .hero--data:has(> .loop-toggle) .hd-front { animation: hd-drift 40s ease-in-out infinite alternate; }
@@ -2788,8 +2789,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    each dt and dd), split by hairline rules under one strong rule: the term in navy, with an optional standard or
    note under it (dt span), beside its detail, a sentence or a list of facts on amber ticks. The term takes a left
    column from 48rem. On navy (.section--dark) it reads light. --code (/reporting) sets each fact as a query line on
-   an ice chip, for the filters the report AI writes. .spec-card holds a sheet in a white outlined card under a
-   quoted prompt (.spec-card-prompt). */
+   an ice chip, for the filters the report AI writes. .spec-card-prompt quotes a prompt on an ice strip with a
+   blue rule (/reporting bento). */
 .spec-sheet { margin: 0; border-top: 2px solid var(--color-rule); }
 .spec-row { display: grid; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
 @media (min-width: 48rem) { .spec-row { grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr); } }
@@ -2810,13 +2811,25 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .spec-sheet--code dd ul:not(.tags) > li::before { content: none; }
 .spec-sheet--code code { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.4rem; background: var(--color-surface); font-family: var(--font-body); font-size: var(--text-small); font-feature-settings: "tnum"; color: var(--color-text); }
 .spec-sheet--code mark { padding: 0; background: none; color: var(--color-accent-text); font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em; }  /* the word from the prompt */
-.spec-card { margin: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); }
-@media (min-width: 40rem) { .spec-card { padding: var(--space-4); } }
 .spec-card-prompt { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); font-weight: 500; color: var(--color-text); }
 .spec-card-prompt span { display: block; margin-bottom: 0.25rem; font-size: var(--text-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent-text); }
-.spec-card figcaption { margin-top: var(--space-2); font-size: var(--text-note); color: var(--color-muted); }
-.spec-card .spec-row { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 40rem) { .spec-card .spec-row { grid-template-columns: 7rem minmax(0, 1fr); } }
+/* Query bento (/reporting "Read the query before you trust it"): the .bento with the written-out query in the wide
+   card and one card per step. In the drawing areas: the prompt strip, the sheet with a narrow term column, a preview
+   table (.mock-table: four rows, the figures right-aligned), and the columns a follow-up prompt adds
+   (.mock-sources--added, in blue). The query card's drawing sits at the top rather than centered. */
+.bento--query .mock--panel { gap: var(--space-2); justify-items: stretch; text-align: left; }
+.bento--query .bento-card--wide .mock--panel { align-content: start; font-size: var(--text-small); }  /* the query reads at the size of its code chips */
+.bento--query .spec-card-prompt { margin: 0; }
+.bento--query .spec-sheet { border-top-width: 1px; }
+.bento--query .spec-row { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 40rem) { .bento--query .spec-row { grid-template-columns: 6rem minmax(0, 1fr); } }
+.bento--query :is(.mock-label, p.spec-sheet--code) { margin: 0; }
+.bento--query .mock-fields--filled { font-size: var(--text-small); }  /* the pick and the roll-forward dates, read at a glance */
+.mock-table { width: 100%; border-collapse: collapse; font-size: var(--text-label); font-variant-numeric: tabular-nums; }
+.mock-table th { padding: 0.35rem 0.5rem; text-align: left; font-weight: 700; color: var(--color-muted); background: var(--color-section-alt); }
+.mock-table td { padding: 0.4rem 0.5rem; border-top: 1px solid var(--color-border); color: var(--color-text); background: var(--color-bg); }
+.mock-table :is(th, td):last-child { text-align: right; }
+.mock-sources--added li { border-color: var(--color-chart-highlight); color: var(--color-accent-text); background: var(--color-bg); }
 
 /* Glide (/compliance "From field events to filed report"): static text on the left, and on the right a row of light
    gray cards, two in view, that glides left on its own, slowly and without stopping. Each card holds a drawn card, its

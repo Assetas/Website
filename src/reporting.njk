@@ -11,7 +11,8 @@ cta:
 ---
 {#- Laid out after /forms, varied: a blue hero over a slowly moving data mesh (.hero--data, partials/hero-data.njk;
     its top blends into the menu bar; by request Dec 3, 2026), headline only (the drawn report card beside it was taken out
-    on Dec 3, 2026, by request), and the report film rising into it (.hero--film); the query the AI writes, as a spec card (.spec-card, .spec-sheet--code) beside the steps; the
+    on Dec 3, 2026, by request), and the report film rising into it (.hero--film); the query the AI writes and the steps around it, as bento cards (.bento--query; the query as a
+    .spec-sheet--code); the
     eight views on the gray band, each tile led by a drawing of its view (.program-grid--views, .view-art); where a
     saved report goes, as the fan (.fan: one report, four destinations); the closing band. Everything in the film and
     the spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source,
@@ -45,29 +46,79 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Read the query before you trust it. <span>The prompt becomes a data source, columns, filters, and a sort, each written out where you can check it and change it.</span></h2>
     </div>
-    <div class="split split--top">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Check the pick</h3><p>AI names the data source and report type, with its confidence. Swap either before it builds.</p></li>
-        <li><h3>Preview real rows</h3><p>Rows show before anything is saved. A wrong filter shows up as wrong rows now, not as a wrong total after the report goes out.</p></li>
-        <li><h3>Ask for more</h3><p>"Include the manufacturer, model, and a photo" adds three columns. No query editor.</p></li>
-        <li><h3>Save it once</h3><p>Run, print, or export it on demand. Dates set relative to the year roll forward, so next year's run needs no edits.</p></li>
-      </ul>
-    <figure class="spec-card">
-      <p class="spec-card-prompt"><span>Prompt</span>A list of active Engines in Colorado with a HP of 500 or more that are in service on or after 2008-01-01.</p>
-      <dl class="spec-sheet spec-sheet--code">
-        <div class="spec-row"><dt>Source</dt><dd><code>Asset</code> · <code>Table</code> · confidence high</dd></div>
-        <div class="spec-row"><dt>Filters</dt><dd><ul>
-          <li><code>Asset Status.Name = <mark>Active</mark></code></li>
-          <li><code>Asset Type.Name = <mark>Engine</mark></code></li>
-          <li><code>Address State.Name = <mark>Colorado</mark></code></li>
-          <li><code>Engine Attributes.HP &gt;= 500</code></li>
-          <li><code>Asset.In-Service Date &gt;= {YearStartDate -18}</code></li>
-        </ul></dd></div>
-        <div class="spec-row"><dt>Sort</dt><dd><code>Asset.Name Asc</code></dd></div>
-      </dl>
-      <figcaption>The query the report AI wrote for the prompt above, from the demo account.</figcaption>
-    </figure>
-    </div>
+    {#- Bento (by request Dec 3, 2026): the query card wide, then one card per step, each led by a drawing on the
+        card glow. Everything in them is read from building-a-report-with-ai.mp4 (demo account): the prompt, the
+        query, the pick, the four preview rows (Waukesha engines), the follow-up prompt, and save, run, print, or
+        export. The roll-forward dates are the {YearStartDate -18} filter worked out for 2026 and 2027. -#}
+    <ul class="bento bento--query">
+      <li class="bento-card bento-card--wide">
+        <div class="mock mock--panel">
+          <p class="spec-card-prompt"><span>Prompt</span>A list of active Engines in Colorado with a HP of 500 or more that are in service on or after 2008-01-01.</p>
+          <dl class="spec-sheet spec-sheet--code">
+            <div class="spec-row"><dt>Source</dt><dd><code>Asset</code> · <code>Table</code> · confidence high</dd></div>
+            <div class="spec-row"><dt>Filters</dt><dd><ul>
+              <li><code>Asset Status.Name = <mark>Active</mark></code></li>
+              <li><code>Asset Type.Name = <mark>Engine</mark></code></li>
+              <li><code>Address State.Name = <mark>Colorado</mark></code></li>
+              <li><code>Engine Attributes.HP &gt;= 500</code></li>
+              <li><code>Asset.In-Service Date &gt;= {YearStartDate -18}</code></li>
+            </ul></dd></div>
+            <div class="spec-row"><dt>Sort</dt><dd><code>Asset.Name Asc</code></dd></div>
+          </dl>
+        </div>
+        <h3 class="h4">The query, written out</h3>
+        <p>What the report AI wrote for the prompt above, from the demo account. Every filter is a line you can read and change.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="mock-label">AI pick</p>
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Data source</dt><dd>Asset</dd>
+            <dt>Type</dt><dd>Table</dd>
+            <dt>Confidence</dt><dd><span class="mock-chip">High</span></dd>
+          </dl>
+        </div>
+        <h3 class="h4">Check the pick</h3>
+        <p>AI names the data source and report type, with its confidence. Swap either before it builds.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="mock-label">Preview · before saving</p>
+          <table class="mock-table">
+            <thead><tr><th>Asset</th><th>Type</th><th>HP</th></tr></thead>
+            <tbody>
+              <tr><td>F2895GL</td><td>Engine</td><td>550</td></tr>
+              <tr><td>F3521GL</td><td>Engine</td><td>738</td></tr>
+              <tr><td>F3524GSI</td><td>Engine</td><td>840</td></tr>
+              <tr><td>L5108GL</td><td>Engine</td><td>1,093</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="h4">Preview real rows</h3>
+        <p>Rows show before anything is saved. A wrong filter shows up as wrong rows now, not as a wrong total after the report goes out.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-card-prompt"><span>Not quite right?</span>Include the manufacturer, model, and a photo.</p>
+          <ul class="mock-sources mock-sources--added"><li>+ Manufacturer</li><li>+ Model</li><li>+ Photo</li></ul>
+        </div>
+        <h3 class="h4">Ask for more</h3>
+        <p>One more sentence adds the columns. No query editor.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="mock-label">Filter</p>
+          <p class="spec-sheet--code"><code>Asset.In-Service Date &gt;= {YearStartDate -18}</code></p>
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Run in 2026</dt><dd>2008-01-01</dd>
+            <dt>Run in 2027</dt><dd>2009-01-01</dd>
+          </dl>
+          <ul class="mock-sources"><li>Run</li><li>Print</li><li>Export</li></ul>
+        </div>
+        <h3 class="h4">Save it once</h3>
+        <p>Run, print, or export it on demand. Dates set relative to the year roll forward, so next year's run needs no edits.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
