@@ -1578,12 +1578,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    drafting grid. The background runs from the menu bar's navy at the top, so header and hero read as one surface,
    down to a deep navy-blue where the film rises in. The mesh: two triangulated meshes in white lines,
    the back one larger and fainter; nodes in cyan, some lit; packets on highlighted edge chains; a skyline of thin
-   bars; a cyan scan band. Masks fade it out at the top (into the navy) and toward the headline on the left. With
-   data-loop (menu.js adds the pause button) everything moves slowly: the meshes drift at two speeds (40 s and 60 s,
-   back and forth), lit nodes breathe (6 to 11 s), packets travel their chains (16 to 25 s), the bars rise and settle
-   (8 to 15 s), the band crosses in 22 s. Paused offscreen or by the button; still without JS or with reduced motion
+   bars, a few faint amber; a cyan scan band. Masks fade it out at the top (into the navy) and toward the headline on the left. With
+   data-loop (menu.js adds the pause button, hidden here by request) everything moves slowly, at half the speed set
+   in the partial since Dec 3, 2026: the meshes drift at two speeds (80 s and 120 s, back and forth), lit nodes breathe
+   (12 to 22 s), packets travel their chains (32 to 50 s), the bars draw in one after another from the left (a quarter second apart, each rising in 1.5 s), hold, and fade out in the same order, on a 30 s cycle, the band crosses in
+   44 s. Paused offscreen; still without JS or with reduced motion
    (no packets then, since they only exist in motion). Headline only. */
-.hero.hero--data { padding-top: var(--space-section-lg); background: linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 75%, var(--color-brand-deep)) 30%, color-mix(in srgb, var(--color-dark) 50%, var(--color-brand-deep)) 65%, color-mix(in srgb, var(--color-dark) 35%, var(--color-brand-deep)) 100%); }  /* darker by request (Dec 3, 2026): navy into a deep blue, never full brand blue */
+.hero.hero--data { padding-top: var(--space-section-lg); background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark) 30%, color-mix(in srgb, var(--color-dark) 75%, var(--color-brand-deep)) 70%, color-mix(in srgb, var(--color-dark) 62%, var(--color-brand-deep)) 100%); }  /* darker by request (Dec 3, 2026, twice): navy with only a hint of blue toward the film */
 .hero--data::before { content: none; }
 .hero-data { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none;
   -webkit-mask-image: linear-gradient(180deg, transparent 2%, rgb(0 0 0 / 0.6) 22%, #000 45%); mask-image: linear-gradient(180deg, transparent 2%, rgb(0 0 0 / 0.6) 22%, #000 45%); }
@@ -1598,22 +1599,23 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hd-packet { display: none; fill: var(--color-on-fill); stroke: rgb(255 255 255 / 0.3); stroke-width: 5; transform-box: view-box; offset-anchor: 0 0; offset-rotate: 0deg; }
 .hd-packet.is-amber { fill: var(--color-amber); stroke: var(--color-amber-glow); }
 .hd-bars rect { fill: var(--color-on-fill); fill-opacity: 0.1; transform-box: fill-box; transform-origin: 50% 100%; }
+.hd-bars rect.is-amber { fill: var(--color-amber); fill-opacity: 0.22; }
 .hd-scan { position: absolute; inset: 0 auto 0 0; width: 28%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-hud-link) 9%, transparent), transparent); transform: translateX(-110%); }
 @media (min-width: 48rem) { .hero--data .headline-run { max-width: 75%; } }  /* 75% of the container, by request (Dec 3, 2026); full width on phones */
-.hero--data .loop-toggle { top: auto; bottom: calc(var(--space-film-overlap) + var(--space-3)); right: var(--space-3); z-index: 2; }  /* bottom right, just above where the film rises in */
-.hero--data:has(> .loop-toggle) .hd-mesh--back { animation: hd-drift-back 60s ease-in-out infinite alternate; }
-.hero--data:has(> .loop-toggle) .hd-front { animation: hd-drift 40s ease-in-out infinite alternate; }
-.hero--data:has(> .loop-toggle) .hd-lit { animation: hd-breathe var(--d) ease-in-out var(--o) infinite; }
-.hero--data:has(> .loop-toggle) .hd-bars rect { animation: hd-bar var(--d) ease-in-out var(--o) infinite alternate; }
-.hero--data:has(> .loop-toggle) .hd-scan { animation: hd-scan 22s linear infinite; }
+.hero--data .loop-toggle { display: none; }  /* no pause button, by request (Dec 3, 2026), as on /ai: it stays in the DOM so the motion runs and still stops offscreen and under reduced motion. Motion over 5 s without a pause control falls short of WCAG 2.2.2. */
+.hero--data:has(> .loop-toggle) .hd-mesh--back { animation: hd-drift-back 120s ease-in-out infinite alternate; }
+.hero--data:has(> .loop-toggle) .hd-front { animation: hd-drift 80s ease-in-out infinite alternate; }
+.hero--data:has(> .loop-toggle) .hd-lit { animation: hd-breathe calc(var(--d) * 2) ease-in-out calc(var(--o) * 2) infinite; }
+.hero--data:has(> .loop-toggle) .hd-bars rect { animation: hd-bar 30s var(--ease) calc(var(--i) * 0.25s) infinite both; }
+.hero--data:has(> .loop-toggle) .hd-scan { animation: hd-scan 44s linear infinite; }
 @supports (offset-path: path("M0 0")) {
-  .hero--data:has(> .loop-toggle) .hd-packet { display: inline; animation: hd-packet var(--d) linear var(--o) infinite; }
+  .hero--data:has(> .loop-toggle) .hd-packet { display: inline; animation: hd-packet calc(var(--d) * 2) linear calc(var(--o) * 2) infinite; }
 }
 .hero--data:is(.is-paused, .is-offscreen) :is(.hd-mesh, .hd-front, .hd-lit, .hd-bars rect, .hd-scan, .hd-packet) { animation-play-state: paused; }
 @keyframes hd-drift-back { from { transform: translate(0, 0); } to { transform: translate(-60px, 18px); } }
 @keyframes hd-drift { from { transform: translate(0, 0); } to { transform: translate(48px, -16px); } }
 @keyframes hd-breathe { 0%, 100% { opacity: 0.35; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
-@keyframes hd-bar { from { transform: scaleY(0.45); } to { transform: scaleY(1); } }
+@keyframes hd-bar { 0% { transform: scaleY(0); opacity: 0; } 5% { transform: scaleY(1); opacity: 1; } 62% { transform: scaleY(1); opacity: 1; } 75%, 100% { transform: scaleY(1); opacity: 0; } }
 @keyframes hd-scan { from { transform: translateX(-110%); } to { transform: translateX(380%); } }
 @keyframes hd-packet { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 /* Hero film (/forms), set like the home .flow film without its scenes: one product video filling a flat gray panel
