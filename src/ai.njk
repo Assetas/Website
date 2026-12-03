@@ -3,11 +3,12 @@ layout: layouts/base.njk
 title: "AI Assistants for Asset & Compliance Data | Assetas"
 description: "AI is only as good as the record beneath it. Assetas structures asset, telemetry, and inspection data so models run on governed, traceable history."
 permalink: /ai.html
-pageClass: page--spacious
+pageClass: page--spacious page--no-pause
 cta:
   heading: "See the AI Assistant work with your data."
   text: "Thirty minutes on your sensor tags, permits, and field notes, and what each model reads from them."
   second: { button: "Talk to our engineer", url: "/contact" }
+  ribbon: true
 ---
 {#- Laid out after the finished Platform pages, varied: the light hero is a parade (.hero--parade in main.css), the
     headline over a row of model cards moving right to left over a rising band; its cards are the drawn cards below
@@ -173,12 +174,15 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Caught earlier. Answered faster. <span>Figures from client and benchmark data.</span></h2>
+      <h2 class="headline-run">Your data stays yours. <span>The governance every model works under.</span></h2>
     </div>
-    <ul class="stat-row">
-      <li><p class="stat">37 sec.</p><p>to extract 108 conditions, including emission limits, from a 49-page Title V permit</p><p class="stat-source">Wind River Resources</p></li>
-      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">Steam Cogen Facility, California</p></li>
-      <li><p class="stat">2.9x</p><p>better precision, recall, and F1 with Assetas-tuned anomaly detection</p><p class="stat-source">Benchmark Study</p></li>
+    <ul class="top-cards">
+      <li class="top-card top-card--narrow"><h3>Opt-in only</h3><p>AI features run only where you turn them on. No model reads your records until you do.</p></li>
+      <li class="top-card top-card--narrow"><h3>Advisory, never automatic</h3><p>Every model suggests, flags, or summarizes. A person reviews and approves anything that touches compliance status, money, or safety.</p></li>
+      <li class="top-card top-card--narrow"><h3>Data stays in our boundary</h3><p>Models run inside Assetas’ isolated hosting environment. No client data goes to a model vendor or a public AI endpoint.</p></li>
+      <li class="top-card top-card--narrow"><h3>Never trains shared models</h3><p>Your records never train a shared or base model, and are never combined with another client’s.</p></li>
+      <li class="top-card top-card--narrow"><h3>Vetted models only</h3><p>Established commercial models from U.S.-headquartered providers, each approved before it reaches production.</p></li>
+      <li class="top-card top-card--narrow"><h3>Validated and labeled</h3><p>Each model is validated before release and monitored after. AI output is labeled wherever it isn’t obvious.</p></li>
     </ul>
   </div>
 </section>

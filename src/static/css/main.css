@@ -1499,6 +1499,24 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--parade:has(> .loop-toggle) .hero-parade-track > [aria-hidden="true"] { display: block; }
 .hero--parade:is(.is-paused, .is-offscreen) .hero-parade-track, .hero-parade:is(:hover, :focus-within) .hero-parade-track { animation-play-state: paused; }
 @keyframes hero-parade { to { transform: translateX(-50%); } }
+/* --ribbon (cta-band, /ai): the closing band on white with the parade hero's color band behind it, larger: a taller
+   band whose ribbon rises from low on the left to above the middle on the right, under a narrower head. It drifts
+   only with the pause button (data-loop), like the hero's. */
+.cta-band.cta-band--ribbon { padding-block: var(--space-section-lg) calc(var(--space-section-lg) * 3.5); color: var(--color-body); background: var(--color-bg); }
+.cta-band--ribbon::before { display: none; }
+.cta-band--ribbon::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  clip-path: polygon(0 88%, 100% 50%, 100% 100%, 0 100%);
+  background: linear-gradient(115deg, var(--color-brand) 0%, var(--color-chart-highlight) 22%, var(--color-brand) 42%, var(--color-accent-hover) 55%, var(--color-brand) 68%, var(--color-chart-highlight) 80%, var(--color-surface) 88%, var(--color-amber-light) 94%, var(--color-amber) 100%);
+  background-size: 200% 100%;
+}
+@media (min-width: 64rem) { .cta-band--ribbon::after { clip-path: polygon(0 90%, 100% 42%, 100% 100%, 0 100%); } }
+.cta-band--ribbon:has(> .loop-toggle)::after { animation: desk-ribbon 18s ease-in-out infinite alternate; }
+.cta-band--ribbon:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
+.cta-band--ribbon .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+.cta-band--ribbon h2 { max-width: 30rem; color: var(--color-text); }
+.cta-band--ribbon .lead { max-width: 34rem; }
+.cta-band--ribbon .button--ghost { border-color: var(--color-text); color: var(--color-text); background: var(--color-bg); }
 /* Night hero (/telemetry): a dark photo (.hero-photo: a pump jack against market-style charts) filling the whole hero
    edge to edge under the headline, its top fading into the navy of the menu bar (.hero-photo::after) so header and
    hero read as one dark surface; enlarged a little from its left edge so the pump jack sits right
@@ -3009,3 +3027,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   *, *::before, *::after { transition: none !important; animation: none !important; }
   .button:hover, .card:hover, .plan:hover, .stat-cards li:hover, .footer-social a:is(:hover, :focus-visible) { transform: none; }
 }
+
+/* page--no-pause (/ai, by request Dec 2, 2026): hides the data-loop pause buttons. They stay in the DOM, so the
+   animations that run only beside one (:has(> .loop-toggle)) still play, and still stop offscreen and under reduced
+   motion. Note: motion over 5 s without a pause control falls short of WCAG 2.2.2. */
+.page--no-pause .loop-toggle { display: none; }
