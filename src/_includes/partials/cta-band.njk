@@ -2,10 +2,10 @@
     Override with front matter:  cta: { heading, text, button, url, second: { button, url } }
     `second` adds an outline button beside the main one (home: "See the platform").
     `streams: true` draws the /compliance hero streams behind it, still, in place of the drafting grid;
-    `streams: mesh` draws the /telemetry hero mesh instead.
+    `streams: mesh` draws the /telemetry hero mesh instead; `streams: data` the /reporting hero data mesh.
     `ribbon: true` (/ai) puts the parade hero's drifting color band behind a white band, taller, with a pause button. -#}
 <section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}"{% if cta.ribbon %} data-loop{% endif %}>
-  {%- if cta.streams %}{% set streamsId = "cta-streams" %}{% if cta.streams == "mesh" %}{% include "partials/hero-mesh.njk" %}{% else %}{% include "partials/hero-streams.njk" %}{% endif %}{% endif %}
+  {%- if cta.streams %}{% set streamsId = "cta-streams" %}{% if cta.streams == "data" %}{% include "partials/hero-data.njk" %}{% elif cta.streams == "mesh" %}{% include "partials/hero-mesh.njk" %}{% else %}{% include "partials/hero-streams.njk" %}{% endif %}{% endif %}
   <div class="container">
     <h2>{{ cta.heading or "See where your operations meet your obligations." }}</h2>
     <p class="lead">{{ cta.text or "Thirty minutes. Your industry, your regulatory context, and your questions." }}</p>

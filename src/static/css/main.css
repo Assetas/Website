@@ -1603,7 +1603,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    flow), full height, in white and the light blues at low strength, so the centered heading and buttons stay clear */
 .cta-band--streams::before { display: none; }
 .cta-band--streams .hero-streams { top: 0; height: 100%; opacity: 0.35; }
-.cta-band--streams .hero-mesh { opacity: 0.45; }  /* the /telemetry mesh (cta.streams: mesh), still */
+.cta-band--streams .hero-mesh { opacity: 0.45; }
+.cta-band--streams .hero-data { opacity: 0.8; }  /* the /reporting data mesh (cta.streams: data), still, on the band's own steel blue */  /* the /telemetry mesh (cta.streams: mesh), still */
 .cta-band--streams .is-a { --tone: var(--color-on-fill); }
 .cta-band--streams .is-b { --tone: var(--color-hud-link); }
 .cta-band--streams .is-c { --tone: var(--color-chart-highlight); }
