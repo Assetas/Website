@@ -2755,22 +2755,18 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .program-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 @media (min-width: 40rem) { .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .program-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .program-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six tiles in two even rows (/reporting security) */
 .program-tile { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .program-tile .rail-card-glyph { width: var(--space-4); height: var(--space-4); margin-bottom: var(--space-2); }
 .program-tile h3 { margin: 0 0 var(--space-1); font-size: var(--text-lead); line-height: 1.3; }
 .program-tile p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
-/* --views (/reporting "One definition, eight views"): each tile led by a drawing of its view in place of the icon, an
-   inline SVG on one 160 x 90 grid (a white sheet on an ice ground), sample shapes only. The .va-* classes color its
-   parts from the tokens: rules and cells, gray ink, the highlight blue, brand blue for totals and pins, amber for the
-   one thing due today. Two across on phones. */
-.program-grid--views .program-tile { padding: var(--space-2) var(--space-2) var(--space-3); }
-.program-grid--views .program-tile :is(h3, p) { padding-inline: var(--space-1); }
-@media (max-width: 39.99rem) {  /* two across on phones, so the eight drawings stay a short run */
-  .program-grid--views { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
-  .program-grid--views .program-tile { padding: var(--space-1) var(--space-1) var(--space-2); }
-  .program-grid--views .program-tile h3 { font-size: var(--text-body); }
-  .program-grid--views .view-art { margin-bottom: var(--space-1); }
-}
+/* View rail (/reporting "One definition, eight views"; a .rail of .program-tile cards, so rail.js adds the arrows, arrow
+   keys, and mouse drag): each tile led by a drawing of its view in place of the icon, an inline SVG on one 160 x 90
+   grid (a white sheet on an ice ground), sample shapes only. The .va-* classes color its parts from the tokens: rules
+   and cells, gray ink, the highlight blue, brand blue for totals and pins, amber for the one thing due today. */
+.rail--views .rail-track { list-style: none; margin-block: 0; grid-auto-columns: minmax(15rem, 19rem); gap: var(--space-2); }
+.rail--views .program-tile { padding: var(--space-2) var(--space-2) var(--space-3); }
+.rail--views .program-tile :is(h3, p) { padding-inline: var(--space-1); }
 .view-art { display: block; width: 100%; height: auto; margin-bottom: var(--space-2); border-radius: var(--radius); background: var(--color-surface); }
 .va-paper { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1; }
 .va-rule { fill: var(--color-border); }
@@ -2782,6 +2778,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .va-amber { fill: var(--color-amber); }
 .va-contour path { fill: none; stroke: var(--color-border); stroke-width: 1.5; }
 .va-pin circle { stroke: var(--color-bg); stroke-width: 2; }
+.va-arrow { fill: none; stroke: var(--color-border-input); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .va-spark { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .va-num { font-family: var(--font-body); font-size: 36px; font-weight: 700; letter-spacing: -0.03em; fill: var(--color-text); }
 
@@ -2815,7 +2812,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .spec-sheet--code mark { padding: 0; background: none; color: var(--color-accent-text); font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em; }  /* the word from the prompt */
 .spec-card-prompt { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); font-weight: 500; color: var(--color-text); }
 .spec-card-prompt span { display: block; margin-bottom: 0.25rem; font-size: var(--text-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent-text); }
-/* Query bento (/reporting "Read the query before you trust it"): the .bento with the written-out query in the wide
+/* Query bento (/reporting "Read the query before you trust it", and its API section, "Your data, in your systems."): the .bento with the written-out query in the wide
    card and one card per step. In the drawing areas: the prompt strip, the sheet with a narrow term column, a preview
    table (.mock-table: four rows, the figures right-aligned), and the columns a follow-up prompt adds
    (.mock-sources--added, in blue). The query card's drawing sits at the top rather than centered. */
@@ -2826,6 +2823,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .bento--query .spec-row { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 40rem) { .bento--query .spec-row { grid-template-columns: 6rem minmax(0, 1fr); } }
 .bento--query :is(.mock-label, p.spec-sheet--code) { margin: 0; }
+.bento--query p.spec-sheet--code code { margin: 0 0.25rem 0.35rem 0; overflow-wrap: anywhere; }  /* a row of request lines or parameter names, wrapping */
 .bento--query .mock-fields--filled { font-size: var(--text-small); }  /* the pick and the roll-forward dates, read at a glance */
 .mock-table { width: 100%; border-collapse: collapse; font-size: var(--text-label); font-variant-numeric: tabular-nums; }
 .mock-table th { padding: 0.35rem 0.5rem; text-align: left; font-weight: 700; color: var(--color-muted); background: var(--color-section-alt); }

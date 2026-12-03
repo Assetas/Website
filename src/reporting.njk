@@ -4,6 +4,7 @@ title: "Reports & Dashboards for Asset and Field Data | Assetas"
 description: "Reports from asset, work order, inspection, and telemetry records, built in plain English: tables, pivots, Gantt schedules, maps, and dashboards."
 permalink: /reporting.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "Bring the report you rebuild every month."
   text: "Thirty minutes. We build it live from your own records, filters and all, and you decide if it holds up."
@@ -13,8 +14,12 @@ cta:
     its top blends into the menu bar; by request Dec 3, 2026), headline only (the drawn report card beside it was taken out
     on Dec 3, 2026, by request), and the report film rising into it (.hero--film); the query the AI writes and the steps around it, as bento cards (.bento--query; the query as a
     .spec-sheet--code); the
-    eight views on the gray band, each tile led by a drawing of its view (.program-grid--views, .view-art); where a
-    saved report goes, as the fan (.fan: one report, four destinations); the closing band. Everything in the film and
+    ten views on the gray band (Word and Excel templates and dynamic selection lists added Dec 3, 2026), each tile led by a drawing of its view, in a card rail you
+    scroll, drag, or step with the arrows, which also steps on by itself every 3.5 s and holds under the pointer
+    (.rail--views, data-rail-auto, .view-art; a grid until Dec 3, 2026); where a
+    saved report goes, as the fan (.fan: one report, four destinations); how access to
+    report data is controlled (.program-grid--three, six tiles); the API and inbound
+    webhook, as bento cards (.bento--query again); the closing band. Everything in the film and
     the spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source,
     type, and confidence, the filters (In-Service Date >= YearStartDate -18 is 2008 from 2026), the sort, the preview
     of real rows, "Not quite right?" with a limit on changes, and save, run, print, or export. The poster is its frame
@@ -126,9 +131,18 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One definition, eight views. <span>Pick the view that reads best. Whoever opens it can filter by date range, asset, or contact without changing the definition.</span></h2>
+      <h2 class="headline-run">One definition, ten views. <span>Pick the view that reads best. Whoever opens it can filter by date range, asset, or contact without changing the definition.</span></h2>
     </div>
-    <ul class="program-grid program-grid--views">
+    <div class="rail rail--views" role="group" aria-label="Report views" data-rail-auto="3.5">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll views left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll views right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <ul class="rail-track" tabindex="0">
       <li class="program-tile">
         <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
           <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
@@ -223,7 +237,35 @@ cta:
         <h3>Headline number</h3>
         <p>One figure for the dashboard, like open work orders.</p>
       </li>
-    </ul>
+      <li class="program-tile">
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <path class="va-paper" d="M20 12h34l10 10v54H20z"/>
+          <g class="va-ink"><rect x="26" y="20" width="18" height="4" rx="2"/><rect x="26" y="44" width="30" height="3" rx="1.5"/><rect x="26" y="52" width="26" height="3" rx="1.5"/><rect x="26" y="60" width="30" height="3" rx="1.5"/></g>
+          <g class="va-hi"><rect x="26" y="30" width="22" height="7" rx="2"/><rect x="26" y="67" width="16" height="5" rx="2"/></g>
+          <path class="va-arrow" d="M72 44h12m-4-4 4 4-4 4"/>
+          <rect class="va-paper" x="92" y="16" width="50" height="56" rx="3"/>
+          <rect class="va-rule" x="92" y="16" width="50" height="9" rx="3"/>
+          <g class="va-rule"><rect x="92" y="34" width="50" height="1"/><rect x="92" y="44" width="50" height="1"/><rect x="92" y="54" width="50" height="1"/><rect x="92" y="64" width="50" height="1"/><rect x="108" y="25" width="1" height="47"/><rect x="125" y="25" width="1" height="47"/></g>
+          <g class="va-hi"><rect x="111" y="28" width="11" height="4" rx="2"/><rect x="111" y="38" width="11" height="4" rx="2"/><rect x="111" y="48" width="11" height="4" rx="2"/></g>
+          <g class="va-brand"><rect x="128" y="28" width="11" height="4" rx="2"/><rect x="128" y="38" width="11" height="4" rx="2"/><rect x="128" y="48" width="11" height="4" rx="2"/></g>
+        </svg>
+        <h3>Word &amp; Excel template</h3>
+        <p>Report data mapped into your own Word and Excel templates, formatted the way you file it.</p>
+      </li>
+      <li class="program-tile">
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <g class="va-dark"><rect x="20" y="17" width="40" height="5" rx="2.5"/><rect x="20" y="42" width="34" height="5" rx="2.5"/><rect x="20" y="62" width="44" height="5" rx="2.5"/></g>
+          <g class="va-brand"><rect x="126" y="15" width="16" height="9" rx="4.5"/><rect x="126" y="40" width="16" height="9" rx="4.5"/><rect x="126" y="60" width="16" height="9" rx="4.5"/></g>
+          <g class="va-ink"><rect x="32" y="28" width="46" height="3" rx="1.5"/><rect x="32" y="34" width="38" height="3" rx="1.5"/><rect x="32" y="53" width="52" height="3" rx="1.5"/><rect x="32" y="73" width="40" height="3" rx="1.5"/></g>
+          <g class="va-hi"><circle cx="26" cy="29.5" r="2"/><circle cx="26" cy="35.5" r="2"/><circle cx="26" cy="54.5" r="2"/><circle cx="26" cy="74.5" r="2"/></g>
+          <circle class="va-amber" cx="96" cy="35.5" r="3"/>
+        </svg>
+        <h3>Dynamic selection list</h3>
+        <p>Lists that build themselves from your data, grouping records automatically as they change.</p>
+      </li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -255,6 +297,110 @@ cta:
       </ul>
     </div>
     <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/compliance">See Compliance</a></p>
+  </div>
+</section>
+
+{#- Security (by request Dec 3, 2026): six tiles, each fact carried from /security (sign-in, roles, encryption, audit
+    retention and SIEM export) or from this page (public links behind an IP allow list, the run log). That reports
+    return only the rows and fields a viewer's roles allow is a product claim to confirm (see CLAUDE.md). -#}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Shared widely. Seen only by the right people. <span>Reports follow the same sign-in, roles, and audit trail as every other record in Assetas, so sharing a report never widens who sees the data.</span></h2>
+    </div>
+    <ul class="program-grid program-grid--three">
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }})" aria-hidden="true"></span>
+        <h3>Single sign-on</h3>
+        <p>SAML and Entra ID sign-on with conditional access, and MFA enforced on privileged roles.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
+        <h3>Record- and field-level roles</h3>
+        <p>Roles you manage decide who sees which records and fields, and a report returns only what its viewer is allowed.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/link-assets.svg' | url }})" aria-hidden="true"></span>
+        <h3>Public links, fenced</h3>
+        <p>Only the reports you choose get a link outside the login, and only addresses on your IP allow list can open it.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+        <h3>Every run logged</h3>
+        <p>Who ran which report, when, and which runs failed, so stale or misused reports show up.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+        <h3>Audit trail to your SIEM</h3>
+        <p>Every change logged with user, time, and prior value, kept 365 days by default or up to 7 years, and exportable to your SIEM.</p>
+      </li>
+      <li class="program-tile">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
+        <h3>Encrypted end to end</h3>
+        <p>TLS 1.2+ in transit and AES-256 at rest, with keys in an HSM-backed vault.</p>
+      </li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="/security">See security</a></p>
+  </div>
+</section>
+
+{#- API and webhook (by request Dec 3, 2026): written from the v2 OpenAPI document at
+    https://api.assetas.com/swagger/v2/swagger.json (the reference is https://api.assetas.com/scalar/): keys from
+    account settings in the X-API-Key header, HTTPS only, GET list and by-ID endpoints for ten record types,
+    created/changed-after filters and skip/max paging on every list, /Reports/{id} returning a report's rows (JSON)
+    with contactId, parameters, timeZoneId, and paging, /Telemetry by asset, date, type, and unit, and
+    POST /Webhook/{id}, which runs a scheduled job from a form-encoded or raw body up to 1 MB. Keep in step with it. -#}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Your data, in your systems. <span>A read API and an inbound webhook, over HTTPS only, behind keys you generate in your account settings.</span></h2>
+    </div>
+    <ul class="bento bento--query">
+      <li class="bento-card bento-card--wide">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="mock-label">Request</p>
+          <p class="spec-sheet--code"><code>GET https://api.assetas.com/Reports/{id}</code> <code>X-API-Key: ••••••••</code></p>
+          <p class="mock-label">Options</p>
+          <p class="spec-sheet--code"><code>contactId</code> <code>parameters</code> <code>timeZoneId</code> <code>skipItems</code> <code>maxItems</code></p>
+          <p class="mock-label">Returns</p>
+          <p class="spec-sheet--code"><code>200 · application/json · the report's rows</code></p>
+        </div>
+        <h3 class="h4">Run a saved report over the API</h3>
+        <p>Pull any saved report's rows as JSON. Run it as a given contact, pass its parameters and your time zone, and page through the results.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-sheet--code"><code>POST /Webhook/{id}</code></p>
+          <ul class="mock-sources"><li>Form-encoded or raw body</li><li>Up to 1 MB</li></ul>
+          <p class="mock-label">Runs the scheduled job</p>
+        </div>
+        <h3 class="h4">Inbound webhook</h3>
+        <p>Another system posts to a webhook URL, and the scheduled job behind it runs right away instead of waiting for its time.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <ul class="mock-sources"><li>Assets</li><li>Analyses</li><li>Contacts</li><li>Documents</li><li>Evaluations</li><li>Forms</li><li>Parts</li><li>Reports</li><li>Tasks</li><li>Telemetry</li></ul>
+        </div>
+        <h3 class="h4">Ten record types</h3>
+        <p>List each or fetch one by ID. Document lists skip the file data, so large lists come back fast.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-sheet--code"><code>changedAfterDate</code> <code>createdAfterDate</code> <code>skipItems</code> <code>maxItems</code></p>
+        </div>
+        <h3 class="h4">Sync only what changed</h3>
+        <p>Every list filters by created or changed date and pages through results, so a nightly sync pulls only the changes.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-sheet--code"><code>GET /Telemetry</code></p>
+          <p class="spec-sheet--code"><code>assetIds</code> <code>minActiveDate</code> <code>maxActiveDate</code> <code>telemetryTypeIds</code> <code>unitOfMeasureIds</code></p>
+        </div>
+        <h3 class="h4">Telemetry by asset</h3>
+        <p>Readings for the assets, dates, telemetry types, and units you name, ready for your historian or data warehouse.</p>
+      </li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="https://api.assetas.com/scalar/">Read the API reference ↗</a></p>
   </div>
 </section>
 

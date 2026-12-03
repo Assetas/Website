@@ -2,7 +2,10 @@
    this script (the row still scrolls, and swipes on touch); the script adds the arrow
    buttons, tabs that name each slide ([data-rail-to]), the left and right arrow keys while the row has focus, and dragging the row
    with a mouse (a grab cursor; it snaps to a card on release, and a drag doesn't count
-   as a click on the card's link). */
+   as a click on the card's link). With data-rail-auto="<seconds>" on the .rail (/reporting views), the row also
+   steps one card on by itself every few seconds and goes back to the start after the last; it holds while the
+   pointer is over the rail, while anything in it has focus, while it's offscreen, and during a drag, and never runs
+   with reduced motion. */
 (function () {
   var rails = document.querySelectorAll(".rail");
   Array.prototype.forEach.call(rails, function (rail) {
@@ -98,6 +101,25 @@
     }, true);
     // No native image or link dragging inside the row
     track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+
+    // Auto-advance (data-rail-auto): one card at a time, back to the start after the last
+    var every = parseFloat(rail.getAttribute("data-rail-auto"));
+    if (every > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var hovered = false, focused = false, inView = false;
+      rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
+      rail.addEventListener("pointerleave", function () { hovered = false; });
+      rail.addEventListener("focusin", function () { focused = true; });
+      rail.addEventListener("focusout", function () { focused = rail.contains(document.activeElement); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; }, { threshold: 0.3 }).observe(rail);
+      } else inView = true;
+      setInterval(function () {
+        if (hovered || focused || !inView || dragging || !track.classList.contains("is-draggable")) return;
+        var max = track.scrollWidth - track.clientWidth;
+        if (track.scrollLeft >= max - 1) track.scrollTo({ left: 0, behavior: "smooth" });
+        else go(1);
+      }, every * 1000);
+    }
 
     track.addEventListener("scroll", update, { passive: true });
     window.addEventListener("resize", update);
