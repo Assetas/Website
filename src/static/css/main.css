@@ -338,6 +338,41 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (max-width: 47.99rem) { .fan .loop-toggle { display: none; } }  /* phones show no curves, so nothing moves */
 @keyframes fan-dot { 0% { offset-distance: 0%; opacity: 0; } 8% { opacity: 1; } 92% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 .fan.is-armed.is-in .fan-outputs li { opacity: 1; transform: none; transition: opacity 0.5s var(--ease), transform 0.5s var(--ease); transition-delay: calc(0.8s + var(--i) * 90ms); }
+/* Relay (.fan--relay, /reporting delivery): instead of dots, one delivery at a time. Every 2 s the saved report sends a
+   ripple from its card, an amber comet (a head dot and two fading trail dots, each carried by offset-path like the base dots) runs down one curve, and the
+   output it reaches lights amber and shows a "Sent" stamp; the four take turns on an 8 s cycle. Same gating as the dots: only with the pause button, paused by it or offscreen. */
+.fan-lines .fan-comet { display: none; stroke: var(--color-amber); stroke-width: 9; stroke-linecap: round; transform-box: view-box; offset-anchor: 0 0; offset-rotate: 0deg; }
+.fan-lines .fan-comet--t1 { stroke-width: 6; stroke-opacity: 0.55; }
+.fan-lines .fan-comet--t2 { stroke-width: 4; stroke-opacity: 0.3; }
+@supports (offset-path: path("M0 0")) {
+  .fan--relay:has(> .loop-toggle) .fan-comet { display: inline; animation: fan-comet 8s cubic-bezier(.5,0,.3,1) calc(1.6s + var(--i) * 2s) infinite both; }
+  .fan--relay:has(> .loop-toggle) .fan-comet--t1 { animation-delay: calc(1.65s + var(--i) * 2s); }
+  .fan--relay:has(> .loop-toggle) .fan-comet--t2 { animation-delay: calc(1.7s + var(--i) * 2s); }
+}
+.fan--relay .fan-source { position: relative; }
+.fan--relay:has(> .loop-toggle) .fan-source::after { content: ""; position: absolute; inset: -1.5px; border: 2px solid var(--color-amber); border-radius: inherit; opacity: 0; pointer-events: none; animation: fan-ripple 2s ease-out 1.6s infinite; }
+.fan--relay .fan-out { position: relative; }
+.fan--relay .fan-out::after { content: "Sent"; position: absolute; top: var(--space-2); right: var(--space-3); padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-amber); color: var(--color-dark); font-size: 0.75rem; font-weight: 700; opacity: 0; transform: scale(0.6); }
+.fan--relay:has(> .loop-toggle) .fan-out { animation: fan-hit 8s var(--ease) calc(1.6s + var(--i) * 2s) infinite both; }
+.fan--relay:has(> .loop-toggle) .fan-out::after { animation: fan-stamp 8s var(--ease) calc(1.6s + var(--i) * 2s) infinite both; }
+.fan--relay:is(.is-paused, .is-offscreen) :is(.fan-comet, .fan-lines path, .fan-source::after, .fan-out, .fan-out::after) { animation-play-state: paused; }
+@keyframes fan-comet { 0% { offset-distance: 0%; opacity: 0; } 1% { opacity: 1; } 14% { offset-distance: 100%; opacity: 1; } 15%, 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes fan-ripple { 0% { opacity: 0.9; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.08, 1.25); } }
+/* Relay look (after a lit flowchart on a dark screen): the fan sits on a navy panel, its curves become white elbow
+   lines, the cards are glass outlines with an arrowhead where each line arrives, and the source carries a glowing
+   amber node where the lines leave. */
+.fan--relay { padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: radial-gradient(ellipse at 30% 50%, color-mix(in srgb, var(--color-brand) 35%, var(--color-dark)), var(--color-dark) 70%); }
+.fan--relay .fan-source, .fan--relay .fan-out { background: color-mix(in srgb, #fff 6%, transparent); border: 1.5px solid color-mix(in srgb, #fff 70%, transparent); box-shadow: 0 0 18px color-mix(in srgb, #fff 8%, transparent); color: color-mix(in srgb, #fff 75%, transparent); backdrop-filter: blur(4px); }
+.fan--relay .fan-source p, .fan--relay .fan-out p { color: color-mix(in srgb, #fff 72%, transparent); }
+.fan--relay :is(.fan-title, h3) { color: #fff; }
+.fan--relay .fan-lines path:not(.fan-comet) { stroke: color-mix(in srgb, #fff 75%, transparent); }
+.fan--relay .loop-toggle { left: var(--space-3); bottom: var(--space-2); }
+@media (min-width: 48rem) {
+  .fan--relay .fan-source::before { content: ""; position: absolute; top: 50%; right: -0.7rem; width: 1.4rem; height: 1.4rem; margin-top: -0.7rem; border-radius: 50%; border: 1.5px solid #fff; background: radial-gradient(circle, #fff 0 15%, var(--color-amber) 40%, color-mix(in srgb, var(--color-amber) 30%, transparent) 70%); box-shadow: 0 0 14px 6px color-mix(in srgb, var(--color-amber) 60%, transparent), 0 0 40px 14px color-mix(in srgb, var(--color-amber) 25%, transparent); z-index: 1; }
+  .fan--relay .fan-out::before { content: ""; position: absolute; left: -0.55rem; top: 50%; margin-top: -0.35rem; border: 0.35rem solid transparent; border-left: 0.5rem solid #fff; border-right: 0; }
+}
+@keyframes fan-hit { 0%, 12% { border-color: color-mix(in srgb, #fff 70%, transparent); box-shadow: none; } 15% { border-color: var(--color-amber); box-shadow: 0 0 22px 2px color-mix(in srgb, var(--color-amber) 55%, transparent); } 28%, 100% { border-color: color-mix(in srgb, #fff 70%, transparent); box-shadow: none; } }
+@keyframes fan-stamp { 0%, 13% { opacity: 0; transform: scale(0.6); } 16% { opacity: 1; transform: scale(1.1); } 18%, 26% { opacity: 1; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1); } }
 
 /* Berm check (/spcc, "three problems at once"): the largest tank drains into its containment, the level stops
    below the required line (largest tank plus freeboard), and the result pill appears. data-play-once plays it
@@ -2220,7 +2255,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stepper:not(.is-ready) .stepper-media, .stepper:not(.is-ready) .stepper-item::before { transition: none !important; }  /* none on first paint */
 .stepper.is-live .stepper-media.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s; }
 .stepper-media img { max-width: 34rem; height: auto; }
-/* Report run (/platform/emissions, the last stacking card): three screens stacked on one spot that play in order
+/* Report run (/platform/emissions, the last stacking card; /reporting templates, in a .template-run frame): three screens stacked on one spot that play in order
    once it scrolls into view (data-play-once: data in Assetas, the agency template and year with a press on
    Generate, the generated file), with a row of labels under them lit in step. About 3.5 s and it ends on the last
    screen, so no pause control (WCAG 2.2.2). Held on the first screen until it plays; without JS or with reduced
@@ -2236,6 +2271,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .report-run-steps li:not(:last-child)::after { content: "→"; margin-left: var(--space-2); color: var(--color-border-input); }  /* on the label before it, so a wrapped row never starts with an arrow */
 .report-run-steps li:last-child { color: var(--color-accent-text); }
 @media (max-width: 39.99rem) { .report-run-steps { display: none; } }
+.template-run { margin: 0; aspect-ratio: 16 / 11; box-shadow: var(--shadow-soft); }  /* the same frame outside a stacking card: taller for the label row */
 .is-armed:not(.is-in) .report-run-frames > li:first-child { opacity: 1; }
 .is-armed:not(.is-in) .report-run-frames > li:last-child { opacity: 0; }
 .is-armed:not(.is-in) .report-run-steps li:first-child { color: var(--color-accent-text); }

@@ -18,7 +18,8 @@ cta:
     scroll, drag, or step with the arrows, which also steps on by itself every 3.5 s and holds under the pointer
     (.rail--views, data-rail-auto, .view-art; a grid until Dec 3, 2026); where a
     saved report goes, as the fan (.fan: one report, four destinations); how access to
-    report data is controlled (.program-grid--three, six tiles); the API and inbound
+    report data is controlled (.program-grid--three, six tiles); exporting to templates, with the /platform/emissions
+    report run (.template-run); the API and inbound
     webhook, as bento cards (.bento--query again); the closing band. Everything in the film and
     the spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source,
     type, and confidence, the filters (In-Service Date >= YearStartDate -18 is 2008 from 2026), the sort, the preview
@@ -274,20 +275,28 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Build it once. Send it where it's read. <span>The same saved report feeds the dashboard, the API, the inbox, and a public link. Every run is logged: who uses each report, and which runs failed.</span></h2>
     </div>
-    <div class="fan" data-play-once data-loop>
+    <div class="fan fan--relay" data-play-once data-loop>
       <div class="fan-source">
-        <p class="fan-title">Saved report</p>
-        <p>Active Colorado engines, 500 hp and up</p>
+        <p class="fan-title">Exception report</p>
+        <p>Asset performance variance, by route and location</p>
       </div>
       <svg class="fan-lines" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,200 C55,200 45,50 100,50"/>
-        <path d="M0,200 C55,200 45,150 100,150"/>
-        <path d="M0,200 C55,200 45,250 100,250"/>
-        <path d="M0,200 C55,200 45,350 100,350"/>
-        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,50 100,50')" d="M0,0 h0.01"/>
-        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,150 100,150')" d="M0,0 h0.01"/>
-        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,250 100,250')" d="M0,0 h0.01"/>
-        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,350 100,350')" d="M0,0 h0.01"/>
+        <path d="M0,200 H50 V50 H100"/>
+        <path d="M0,200 H50 V150 H100"/>
+        <path d="M0,200 H50 V250 H100"/>
+        <path d="M0,200 H50 V350 H100"/>
+        <path class="fan-comet" style="--i:0;offset-path:path('M0,200 H50 V50 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t1" style="--i:0;offset-path:path('M0,200 H50 V50 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t2" style="--i:0;offset-path:path('M0,200 H50 V50 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet" style="--i:1;offset-path:path('M0,200 H50 V150 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t1" style="--i:1;offset-path:path('M0,200 H50 V150 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t2" style="--i:1;offset-path:path('M0,200 H50 V150 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet" style="--i:2;offset-path:path('M0,200 H50 V250 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t1" style="--i:2;offset-path:path('M0,200 H50 V250 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t2" style="--i:2;offset-path:path('M0,200 H50 V250 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet" style="--i:3;offset-path:path('M0,200 H50 V350 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t1" style="--i:3;offset-path:path('M0,200 H50 V350 H100')" d="M0,0 h0.01"/>
+        <path class="fan-comet fan-comet--t2" style="--i:3;offset-path:path('M0,200 H50 V350 H100')" d="M0,0 h0.01"/>
       </svg>
       <ul class="fan-outputs" aria-label="Four places the saved report goes">
         <li style="--i:0"><div class="fan-out"><h3>Dashboard</h3><p>Pinned beside your other reports, filtered by date range, asset, contact, or selection list.</p></div></li>
@@ -341,6 +350,39 @@ cta:
       </li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/security">See security</a></p>
+  </div>
+</section>
+
+{#- Templates (by request Dec 3, 2026): the /platform/emissions report run (.report-run: the emission list, the
+    state template with its year and a press on Generate, the generated spreadsheet; demo account screens, the same
+    files) in a framed shot beside the head and three points. Plays once on scroll-in, about 3.5 s. The points
+    (upload your own Word or Excel file, map fields once, pick template and period) are product claims to confirm. -#}
+<section class="section">
+  <div class="container split split--top">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Your data, in the agency's format. <span>Map report fields to your own Word and Excel templates once, and every run fills the file you actually submit.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Bring your own template</h3><p>The Word or Excel file you already file, from a state inventory sheet to a monthly summary.</p></li>
+        <li><h3>Map fields once</h3><p>Point each cell or merge field at report data. The mapping stays with the template.</p></li>
+        <li><h3>Pick the period, generate</h3><p>Choose the template and year, and the file is built from the same record. Shown: a state CO emissions inventory for 2026.</p></li>
+      </ul>
+    </div>
+    <figure class="faq-card-shot faq-card-shot--run template-run" data-play-once>
+      <div class="report-run">
+        <ol class="report-run-frames">
+          <li><img src="/static/img/emissions/step-submit-emissions.webp" width="1200" height="697" loading="lazy" alt="The emission list for engine Orcutt AGC-ENG224: March 2026 actuals for acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC, each with the calculation that produced it."></li>
+          <li><img src="/static/img/emissions/step-submit-template.webp" width="1200" height="648" loading="lazy" alt="Generating a document from the CO emissions inventory state reporting template for upstream sources, with 2026 chosen as the calendar year."><span class="report-run-press" style="left: 3.6%; top: 72.1%; width: 10.9%; height: 6.7%"></span></li>
+          <li><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year."></li>
+        </ol>
+        <ol class="report-run-steps" aria-hidden="true">
+          <li>Data in Assetas</li>
+          <li>Template and year</li>
+          <li>Filled template</li>
+        </ol>
+      </div>
+    </figure>
   </div>
 </section>
 
