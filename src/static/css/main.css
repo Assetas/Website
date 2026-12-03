@@ -2239,6 +2239,51 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   52%, 82% { stroke-dashoffset: 0; opacity: 1; }
   86%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
+/* Click-through (.shot-pan--click, /ai permit card): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
+   link, which takes a click (.shot-pan-click); the second (.shot-pan-b, 1468 wide) loads over it, pans down to one
+   row, and the ring and a note (.shot-pan-note, real text) mark it; then it fades back to the first. 14 s loop.
+   Each image's own pixels set where the link and the row sit (--a-to, --b-to: their center lines), and --a-at and
+   --pan-at where those lines end in the frame. Without JS or with reduced motion it shows the second screen with
+   the ring and the note. */
+.shot-pan--click { --a-to: 1222; --a-at: 60%; --b-to: 1280; }
+.shot-pan--click .shot-pan-a { top: var(--a-at); transform: translateY(calc(var(--a-to) / 1473 * -100cqw)); }
+.shot-pan--click .shot-pan-b { top: var(--pan-at); transform: translateY(calc(var(--b-to) / 1468 * -100cqw)); }
+.shot-pan-click { position: absolute; left: calc(300 / 1473 * 100cqw); top: var(--a-at); width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
+.shot-pan--click .shot-pan-ring { left: calc(30 / 1468 * 100cqw); top: calc(var(--pan-at) - 44 / 1468 * 100cqw); width: calc(810 / 1468 * 100cqw); height: calc(88 / 1468 * 100cqw); }
+.shot-pan-note { position: absolute; left: calc(50 / 1468 * 100cqw); top: calc(var(--pan-at) + 72 / 1468 * 100cqw); max-width: min(30rem, calc(100% - 2 * var(--space-2))); margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); font-size: var(--text-small); line-height: 1.4; box-shadow: var(--shadow-soft); }
+@container (max-width: 30rem) { .shot-pan-note { max-width: calc(100% - var(--space-4)); padding: 0.25rem var(--space-1); font-size: var(--text-mock); line-height: 1.3; } }  /* a phone-sized frame: the note shrinks with the screen, clear of the pause button */
+.shot-pan--click:has(> .loop-toggle) .shot-pan-a { animation: shot-click-a 14s var(--ease-in-out) infinite; }
+.shot-pan--click:has(> .loop-toggle) .shot-pan-b { animation: shot-click-b 14s var(--ease-in-out) infinite; }
+.shot-pan--click:has(> .loop-toggle) .shot-pan-click { animation: shot-click-tap 14s var(--ease) infinite; }
+.shot-pan--click:has(> .loop-toggle) .shot-pan-ring path { animation: shot-click-ring 14s var(--ease) infinite; }
+.shot-pan--click:has(> .loop-toggle) .shot-pan-note { animation: shot-click-note 14s var(--ease) infinite; }
+.shot-pan--click:is(.is-paused, .is-offscreen) :is(.shot-pan-a, .shot-pan-b, .shot-pan-click, .shot-pan-note) { animation-play-state: paused; }
+@keyframes shot-click-a {
+  0%, 6% { top: 0%; transform: translateY(0); }
+  20%, 90% { top: var(--a-at); transform: translateY(calc(var(--a-to) / 1473 * -100cqw)); }
+  91%, 100% { top: 0%; transform: translateY(0); }
+}
+@keyframes shot-click-tap {
+  0%, 22% { opacity: 0; transform: scale(0.4); }
+  24% { opacity: 1; transform: scale(1); }
+  29%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes shot-click-b {
+  0%, 29% { opacity: 0; top: 0%; transform: translateY(0); }
+  33%, 36% { opacity: 1; top: 0%; transform: translateY(0); }
+  52%, 90% { opacity: 1; top: var(--pan-at); transform: translateY(calc(var(--b-to) / 1468 * -100cqw)); }
+  100% { opacity: 0; top: var(--pan-at); transform: translateY(calc(var(--b-to) / 1468 * -100cqw)); }
+}
+@keyframes shot-click-ring {
+  0%, 54% { stroke-dashoffset: 1; opacity: 1; }
+  62%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  90%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes shot-click-note {
+  0%, 60% { opacity: 0; transform: translateY(var(--space-1)); }
+  65%, 86% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: none; }
+}
 .approach-lead .headline-run span { color: var(--color-on-dark); }  /* a run as the panel's head (/ai) */
 @media (max-width: 39.99rem) {  /* phones: the number above the run, so the text, rows, and screen take the card's full width */
   .approach-steps { padding: var(--space-2); gap: var(--space-2); }

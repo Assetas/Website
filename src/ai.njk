@@ -84,7 +84,7 @@ cta:
     <div class="approach approach--tight approach--wide-cards">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ai/lead-regression-chart.webp" width="2000" height="1290" loading="lazy" alt="">
-        <h2 class="headline-run">Five models, five jobs. <span>Each one reads one kind of input and writes its result back to the record.</span></h2>
+        <h2 class="headline-run">Five fine-tuned AI assistants. <span>Each reading a different input and advising users.</span></h2>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
@@ -103,10 +103,16 @@ cta:
           </div>
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Permit retrieval. <span>Retrieval-augmented generation reads your actual permit text and answers against it. The citation comes from your document, not from what permits usually say.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Your permits and regulation text</dd><dt>Returns</dt><dd>The answer, with page and condition cited</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Permit requirement deconstruction. <span>AI reads, extracts, and configures permit conditions with due dates, intervals, PTE limits, and compliance conditions. All conditions are cited.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Your uploaded permits and regulation text</dd><dt>Returns</dt><dd>Compliance calendar with automated checks and notification for exceedance</dd></dl>
           <a class="text-action" href="/compliance">See Compliance</a>
-          <img class="approach-shot" src="/static/img/ai/permit-query.webp" width="455" height="237" loading="lazy" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b).">
+          <div class="approach-shot shot-pan shot-pan--click" data-loop>
+            <img class="shot-pan-a" src="/static/img/ai/permit-compliance-item.webp" width="1473" height="1547" loading="lazy" alt="The Elm Ridge Refinery general permit in Assetas: active, issued July 23, 2025, managed by Fred Logevall, with 80 requirements, starting with I.A.1, condensate tank batteries eligibility.">
+            <span class="shot-pan-click" aria-hidden="true"></span>
+            <img class="shot-pan-b" src="/static/img/ai/permit-requirement-limit.webp" width="1468" height="2758" loading="lazy" alt="Requirement I.A.1, condensate tank batteries eligibility: an operational limit on the rolling 12-month VOC total, 4.20 tons per year or less, on tanks 56 and A2, assigned to the air quality engineer, with Jack Del Verde as reviewer.">
+            <svg class="shot-pan-ring" viewBox="0 0 810 88" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 748 9 C 567 -2, 130 1, 36 29 C -19 52, 113 86, 405 84 C 700 82, 815 65, 800 39 C 789 19, 724 8, 622 6"/></svg>
+            <p class="shot-pan-note">Monitor emission limit and notify associated contacts before and at threshold.</p>
+          </div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>AI Assistant. <span>The same retrieval layer behind a chat. Ask about a regulation, a permit condition, or an asset's status, and get an answer sourced from your records.</span></h3></div>
