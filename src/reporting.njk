@@ -1,24 +1,43 @@
 ---
 layout: layouts/base.njk
 title: "Reports & Dashboards for Asset and Field Data | Assetas"
-description: "Tables, charts, pivots, Gantt schedules, calendars, and maps built from asset, work order, inspection, and telemetry records, on dashboards or by email."
+description: "Reports from asset, work order, inspection, and telemetry records, built in plain English: tables, pivots, Gantt schedules, maps, and dashboards."
 permalink: /reporting.html
 pageClass: page--spacious
 cta:
-  heading: "See how reporting works with your data."
-  text: "Thirty minutes on the report you rebuild every month, built live from your own records."
+  heading: "Bring the report you rebuild every month."
+  text: "Thirty minutes. We build it live from your own records, filters and all, and you decide if it holds up."
   second: { button: "Talk to our engineer", url: "/contact" }
 ---
-{#- Laid out after /forms, varied: a headline-only light hero with the report film rising into it (.hero--film); the
-    query the AI writes, as a spec card (.spec-card, .spec-sheet--code) beside the steps; the eight views on the gray
-    band (.program-grid); where reports go, as a stat row of words; the closing band. Everything in the film and the
-    spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source, type,
-    and confidence, the filters (In-Service Date >= YearStartDate -18 is 2008 from 2026), the sort, the preview of
-    real rows, "Not quite right?" with a limit on changes, and save, run, print, or export. -#}
+{#- Laid out after /forms, varied: a light hero with a drawn report card beside the headline (.report-ask, sample
+    data: a prompt, the pick, and a bar chart that answer it, playing once on load) and the report film rising into
+    it (.hero--film); the query the AI writes, as a spec card (.spec-card, .spec-sheet--code) beside the steps; the
+    eight views on the gray band, each tile led by a drawing of its view (.program-grid--views, .view-art); where a
+    saved report goes, as the fan (.fan: one report, four destinations); the closing band. Everything in the film and
+    the spec card is read from building-a-report-with-ai.mp4 (78 s, the demo account): the prompt, the data source,
+    type, and confidence, the filters (In-Service Date >= YearStartDate -18 is 2008 from 2026), the sort, the preview
+    of real rows, "Not quite right?" with a limit on changes, and save, run, print, or export. The poster is its frame
+    at 63 s (the finished report, photos included). -#}
 <section class="hero hero--light hero--film">
-  <div class="container">
+  <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where field records meet the report. <span>Describe it in plain English. AI picks the data, writes the filters, and shows real rows before anything is saved.</span></h1>
+      <h1 class="headline-run">Where field data meets the report you owe. <span>Ask for it in plain English. AI picks the data and writes the filters, and you see real rows before anything is saved.</span></h1>
+    </div>
+    <div class="hero-visual">
+      <div class="mock report-ask" data-play-once role="img" aria-label="A report asked for in plain English: overdue inspections by facility type, this quarter. The AI picks the Inspection data source and a chart, with high confidence. The preview shows 18 overdue: compressor stations 9, tank batteries 5, well pads 3, gas plants 1. Sample data.">
+        <div class="mock-bar"><span class="mock-dots"></span>New report</div>
+        <div class="mock-body">
+          <p class="report-ask-prompt"><span>Ask</span><b>Overdue inspections by facility type, this quarter</b></p>
+          <ul class="mock-sources report-ask-pick"><li>Inspection</li><li>Chart</li><li>Confidence high</li></ul>
+          <ol class="report-ask-bars">
+            <li style="--v: 9; --i: 0"><span>Compressor stations</span><i></i><b>9</b></li>
+            <li style="--v: 5; --i: 1"><span>Tank batteries</span><i></i><b>5</b></li>
+            <li style="--v: 3; --i: 2"><span>Well pads</span><i></i><b>3</b></li>
+            <li style="--v: 1; --i: 3"><span>Gas plants</span><i></i><b>1</b></li>
+          </ol>
+          <p class="report-ask-foot"><span>Preview · 18 overdue</span><span class="mock-chip">Save report</span></p>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -31,7 +50,7 @@ cta:
           <source src="/static/video/building-a-report-with-ai.mp4" type="video/mp4">
         </video>
       </div>
-      <p class="film-caption">One sentence in, a saved report out: active Colorado engines of 500 hp or more, with photos.</p>
+      <p class="film-caption">Typed as one sentence, saved as a report: active Colorado engines of 500 hp or more, with a photo of each.</p>
     </div>
   </div>
 </section>
@@ -39,14 +58,14 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your words become filters. <span>The prompt is parsed into a data source, columns, filters, and a sort you can read and change.</span></h2>
+      <h2 class="headline-run">Read the query before you trust it. <span>The prompt becomes a data source, columns, filters, and a sort, each written out where you can check it and change it.</span></h2>
     </div>
     <div class="split split--top">
       <ul class="feature-runs feature-runs--stack">
-        <li><h3>Check the pick</h3><p>AI names the data source and report type with a confidence level. Change either before it builds.</p></li>
-        <li><h3>Preview real rows</h3><p>Results show before the report is saved, so a wrong filter shows up as wrong rows.</p></li>
-        <li><h3>Ask for more</h3><p>"Include the manufacturer, model, and a photo" adds the columns. No query editor needed.</p></li>
-        <li><h3>Save it once</h3><p>Run, print, or export it anytime. Dates written relative to the year stay current.</p></li>
+        <li><h3>Check the pick</h3><p>AI names the data source and report type, with its confidence. Swap either before it builds.</p></li>
+        <li><h3>Preview real rows</h3><p>Rows show before anything is saved. A wrong filter shows up as wrong rows now, not as a wrong total after the report goes out.</p></li>
+        <li><h3>Ask for more</h3><p>"Include the manufacturer, model, and a photo" adds three columns. No query editor.</p></li>
+        <li><h3>Save it once</h3><p>Run, print, or export it on demand. Dates set relative to the year roll forward, so next year's run needs no edits.</p></li>
       </ul>
     <figure class="spec-card">
       <p class="spec-card-prompt"><span>Prompt</span>A list of active Engines in Colorado with a HP of 500 or more that are in service on or after 2008-01-01.</p>
@@ -61,57 +80,112 @@ cta:
         </ul></dd></div>
         <div class="spec-row"><dt>Sort</dt><dd><code>Asset.Name Asc</code></dd></div>
       </dl>
-      <figcaption>The query as the report AI wrote it, from the demo account.</figcaption>
+      <figcaption>The query the report AI wrote for the prompt above, from the demo account.</figcaption>
     </figure>
     </div>
   </div>
 </section>
 
+{#- Each tile's drawing is an inline SVG on one 160 x 90 grid, sample shapes only; its classes (.va-*) are in main.css. -#}
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Eight ways to show it. <span>One report definition, shown the way the data reads best, and filtered by whoever's viewing it.</span></h2>
+      <h2 class="headline-run">One definition, eight views. <span>Pick the view that reads best. Whoever opens it can filter by date range, asset, or contact without changing the definition.</span></h2>
     </div>
-    <ul class="program-grid">
+    <ul class="program-grid program-grid--views">
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <rect class="va-rule" x="12" y="10" width="136" height="12" rx="4"/>
+          <g class="va-ink"><rect x="20" y="29" width="30" height="4" rx="2"/><rect x="58" y="29" width="22" height="4" rx="2"/><rect x="88" y="29" width="18" height="4" rx="2"/>
+            <rect x="20" y="45" width="26" height="4" rx="2"/><rect x="58" y="45" width="22" height="4" rx="2"/><rect x="88" y="45" width="14" height="4" rx="2"/>
+            <rect x="20" y="61" width="32" height="4" rx="2"/><rect x="58" y="61" width="22" height="4" rx="2"/><rect x="88" y="61" width="18" height="4" rx="2"/></g>
+          <g class="va-hi"><rect x="122" y="25" width="18" height="12" rx="2"/><rect x="122" y="41" width="18" height="12" rx="2"/><rect x="122" y="57" width="18" height="12" rx="2"/></g>
+          <g class="va-rule"><rect x="12" y="39" width="136" height="1"/><rect x="12" y="55" width="136" height="1"/></g>
+        </svg>
         <h3>Table</h3>
-        <p>Sortable, searchable rows, photos included.</p>
+        <p>Sortable, searchable rows, with photos in the cell.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <g class="va-ink"><rect x="24" y="54" width="10" height="20" rx="2"/><rect x="40" y="46" width="10" height="28" rx="2"/><rect x="56" y="50" width="10" height="24" rx="2"/><rect x="72" y="38" width="10" height="36" rx="2"/><rect x="88" y="44" width="10" height="30" rx="2"/><rect x="104" y="30" width="10" height="44" rx="2"/><rect x="120" y="34" width="10" height="40" rx="2"/></g>
+          <rect class="va-hi" x="136" y="22" width="6" height="52" rx="2"/>
+          <rect class="va-line" x="20" y="74" width="124" height="1"/>
+        </svg>
         <h3>Chart</h3>
-        <p>Trends and comparisons across assets and sites.</p>
+        <p>Trends by month and comparisons across sites.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <rect class="va-rule" x="12" y="10" width="136" height="12" rx="4"/>
+          <g class="va-ink"><rect x="20" y="29" width="26" height="4" rx="2"/><rect x="58" y="29" width="14" height="4" rx="2"/><rect x="82" y="29" width="14" height="4" rx="2"/><rect x="106" y="29" width="14" height="4" rx="2"/>
+            <rect x="20" y="41" width="22" height="4" rx="2"/><rect x="58" y="41" width="14" height="4" rx="2"/><rect x="82" y="41" width="14" height="4" rx="2"/><rect x="106" y="41" width="14" height="4" rx="2"/>
+            <rect x="20" y="53" width="28" height="4" rx="2"/><rect x="58" y="53" width="14" height="4" rx="2"/><rect x="82" y="53" width="14" height="4" rx="2"/><rect x="106" y="53" width="14" height="4" rx="2"/></g>
+          <rect class="va-rule" x="12" y="62" width="136" height="1"/>
+          <g class="va-brand"><rect x="128" y="29" width="14" height="4" rx="2"/><rect x="128" y="41" width="14" height="4" rx="2"/><rect x="128" y="53" width="14" height="4" rx="2"/>
+            <rect x="20" y="69" width="18" height="4" rx="2"/><rect x="58" y="69" width="14" height="4" rx="2"/><rect x="82" y="69" width="14" height="4" rx="2"/><rect x="106" y="69" width="14" height="4" rx="2"/><rect x="128" y="69" width="14" height="4" rx="2"/></g>
+        </svg>
         <h3>Pivot table</h3>
-        <p>Totals by site, type, status, or month.</p>
+        <p>Totals by site, asset type, status, or month.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <g class="va-ink"><rect x="20" y="21" width="20" height="4" rx="2"/><rect x="20" y="36" width="16" height="4" rx="2"/><rect x="20" y="51" width="22" height="4" rx="2"/><rect x="20" y="66" width="18" height="4" rx="2"/></g>
+          <g class="va-hi"><rect x="50" y="18" width="40" height="10" rx="3"/><rect x="74" y="33" width="34" height="10" rx="3"/><rect x="100" y="63" width="38" height="10" rx="3"/></g>
+          <rect class="va-ink" x="62" y="48" width="56" height="10" rx="3"/>
+          <rect class="va-amber" x="96" y="14" width="2" height="62" rx="1"/>
+        </svg>
         <h3>Gantt schedule</h3>
-        <p>Work orders and tasks laid out against time.</p>
+        <p>Work orders and tasks against the calendar, overlaps in plain sight.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/deadlines.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <rect class="va-rule" x="12" y="10" width="136" height="10" rx="4"/>
+          <g class="va-rule">
+            <rect x="20" y="25" width="14" height="11" rx="2"/><rect x="38" y="25" width="14" height="11" rx="2"/><rect x="56" y="25" width="14" height="11" rx="2"/><rect x="74" y="25" width="14" height="11" rx="2"/><rect x="92" y="25" width="14" height="11" rx="2"/><rect x="110" y="25" width="14" height="11" rx="2"/><rect x="128" y="25" width="14" height="11" rx="2"/>
+            <rect x="20" y="39" width="14" height="11" rx="2"/><rect x="38" y="39" width="14" height="11" rx="2"/><rect x="56" y="39" width="14" height="11" rx="2"/><rect x="74" y="39" width="14" height="11" rx="2"/><rect x="92" y="39" width="14" height="11" rx="2"/><rect x="110" y="39" width="14" height="11" rx="2"/><rect x="128" y="39" width="14" height="11" rx="2"/>
+            <rect x="20" y="53" width="14" height="11" rx="2"/><rect x="38" y="53" width="14" height="11" rx="2"/><rect x="56" y="53" width="14" height="11" rx="2"/><rect x="74" y="53" width="14" height="11" rx="2"/><rect x="92" y="53" width="14" height="11" rx="2"/><rect x="110" y="53" width="14" height="11" rx="2"/><rect x="128" y="53" width="14" height="11" rx="2"/>
+            <rect x="20" y="67" width="14" height="9" rx="2"/><rect x="38" y="67" width="14" height="9" rx="2"/><rect x="56" y="67" width="14" height="9" rx="2"/><rect x="74" y="67" width="14" height="9" rx="2"/><rect x="92" y="67" width="14" height="9" rx="2"/><rect x="110" y="67" width="14" height="9" rx="2"/><rect x="128" y="67" width="14" height="9" rx="2"/></g>
+          <g class="va-brand"><circle cx="45" cy="30.5" r="2.5"/><circle cx="99" cy="30.5" r="2.5"/><circle cx="63" cy="44.5" r="2.5"/><circle cx="117" cy="58.5" r="2.5"/><circle cx="45" cy="71.5" r="2.5"/></g>
+          <circle class="va-amber" cx="81" cy="58.5" r="3"/>
+        </svg>
         <h3>Calendar</h3>
         <p>Inspections and due dates by day and week.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <g class="va-contour"><path d="M12,30 C40,22 60,40 92,30 S130,18 148,26"/><path d="M12,48 C34,40 64,58 96,46 S132,36 148,44"/><path d="M12,66 C42,58 70,74 100,64 S134,56 148,62"/></g>
+          <g class="va-pin"><circle class="va-brand" cx="40" cy="38" r="4"/><circle class="va-brand" cx="78" cy="56" r="4"/><circle class="va-brand" cx="122" cy="32" r="4"/><circle class="va-amber" cx="108" cy="62" r="4"/></g>
+        </svg>
         <h3>Map</h3>
-        <p>Assets and findings where they sit.</p>
+        <p>Assets and findings at their coordinates.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <rect class="va-hi" x="20" y="18" width="36" height="36" rx="3"/>
+          <g class="va-ink"><rect x="66" y="20" width="18" height="4" rx="2"/><rect x="66" y="33" width="14" height="4" rx="2"/><rect x="66" y="46" width="20" height="4" rx="2"/><rect x="66" y="59" width="16" height="4" rx="2"/><rect x="20" y="64" width="30" height="4" rx="2"/></g>
+          <g class="va-dark"><rect x="94" y="20" width="44" height="4" rx="2"/><rect x="94" y="33" width="32" height="4" rx="2"/><rect x="94" y="46" width="40" height="4" rx="2"/><rect x="94" y="59" width="26" height="4" rx="2"/></g>
+        </svg>
         <h3>Key-value panel</h3>
-        <p>One record's fields, laid out to read.</p>
+        <p>One record's fields, laid out to read at a glance.</p>
       </li>
       <li class="program-tile">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
+        <svg class="view-art" viewBox="0 0 160 90" aria-hidden="true">
+          <rect class="va-paper" x="12" y="10" width="136" height="70" rx="4"/>
+          <rect class="va-ink" x="22" y="20" width="40" height="4" rx="2"/>
+          <text class="va-num" x="20" y="62">42</text>
+          <rect class="va-ink" x="22" y="68" width="28" height="4" rx="2"/>
+          <polyline class="va-spark" points="92,62 102,56 112,60 122,46 132,50 140,36"/>
+          <circle class="va-amber" cx="140" cy="36" r="3"/>
+        </svg>
         <h3>Headline number</h3>
-        <p>A single figure, such as open work orders.</p>
+        <p>One figure for the dashboard, like open work orders.</p>
       </li>
     </ul>
   </div>
@@ -119,15 +193,31 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run section-head--center">
-      <h2 class="headline-run">Delivered where it's read. <span>No exports to stitch together. Every run is logged: who uses which report, and which runs failed.</span></h2>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Build it once. Send it where it's read. <span>The same saved report feeds the dashboard, the API, the inbox, and a public link. Every run is logged: who uses each report, and which runs failed.</span></h2>
     </div>
-    <ul class="stat-row stat-row--formats" data-count="off">
-      <li><p class="stat">Dashboard</p><p>Pinned reports, filtered by date range, asset, contact, or selection list.</p></li>
-      <li><p class="stat">REST API</p><p>The same report, pulled into your own systems.</p></li>
-      <li><p class="stat">Email</p><p>On a schedule, with CSV or Excel attached.</p></li>
-      <li><p class="stat">Public link</p><p>Chosen reports shared outside the login, behind an IP allow list.</p></li>
-    </ul>
+    <div class="fan" data-play-once data-loop>
+      <div class="fan-source">
+        <p class="fan-title">Saved report</p>
+        <p>Active Colorado engines, 500 hp and up</p>
+      </div>
+      <svg class="fan-lines" viewBox="0 0 100 400" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0,200 C55,200 45,50 100,50"/>
+        <path d="M0,200 C55,200 45,150 100,150"/>
+        <path d="M0,200 C55,200 45,250 100,250"/>
+        <path d="M0,200 C55,200 45,350 100,350"/>
+        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,50 100,50')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,150 100,150')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,250 100,250')" d="M0,0 h0.01"/>
+        <path class="fan-dot" style="offset-path: path('M0,200 C55,200 45,350 100,350')" d="M0,0 h0.01"/>
+      </svg>
+      <ul class="fan-outputs" aria-label="Four places the saved report goes">
+        <li style="--i:0"><div class="fan-out"><h3>Dashboard</h3><p>Pinned beside your other reports, filtered by date range, asset, contact, or selection list.</p></div></li>
+        <li style="--i:1"><div class="fan-out"><h3>REST API</h3><p>The same rows, pulled into your own systems.</p></div></li>
+        <li style="--i:2"><div class="fan-out"><h3>Email</h3><p>Sent on a schedule, with a CSV or Excel file attached.</p></div></li>
+        <li style="--i:3"><div class="fan-out"><h3>Public link</h3><p>Selected reports shared without a login, limited to an IP allow list.</p></div></li>
+      </ul>
+    </div>
     <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/compliance">See Compliance</a></p>
   </div>
 </section>
