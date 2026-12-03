@@ -94,10 +94,13 @@ cta:
           <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/anomaly-expected-value.jpg" width="1280" height="722" aria-label="Natural Gas Withdrawal by State, monthly mcf from 1991: each month's reading in blue against its expected value in gray, a readout of both for a month, and a zoom into the 1994 to 1997 step."><source src="/static/video/anomaly-expected-value.mp4" type="video/mp4"></video>
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Sentiment analysis. <span>A technician's words in the field notes can signal urgency before the checkbox does. The model flags the tone and routes it for review; a person still makes the call.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Sentiment analysis. <span>Field notes and survey responses reveal patterns, urgency, and dissatisfaction before a checkbox does.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes</dd><dt>Returns</dt><dd>Tone and urgency, routed to a supervisor</dd></dl>
           <a class="text-action" href="/forms">See Smart Forms</a>
-          <img class="approach-shot" src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" loading="lazy" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call.">
+          <div class="approach-shot shot-pan" data-loop>
+            <img src="/static/img/ai/sentiment-text-analysis.webp" width="1340" height="1554" loading="lazy" alt="A survey response record in Assetas, scrolled to its text analysis: sentiment positive at 98%, neutral 2%, negative 0%, with the key phrases coordinating and effort, and the entity Skill.">
+            <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
+          </div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Permit retrieval. <span>Retrieval-augmented generation reads your actual permit text and answers against it. The citation comes from your document, not from what permits usually say.</span></h3></div>

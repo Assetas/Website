@@ -320,7 +320,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 .fan:has(li:nth-child(1):hover) path:nth-child(1), .fan:has(li:nth-child(2):hover) path:nth-child(2),
 .fan:has(li:nth-child(3):hover) path:nth-child(3), .fan:has(li:nth-child(4):hover) path:nth-child(4),
-.fan:has(li:nth-child(5):hover) path:nth-child(5), .fan:has(li:nth-child(6):hover) path:nth-child(6) { stroke: var(--color-brand); stroke-width: 3; }
+.fan:has(li:nth-child(5):hover) path:nth-child(5), .fan:has(li:nth-child(6):hover) path:nth-child(6) { stroke: var(--color-amber); stroke-width: 3.5; }
 .fan.is-armed .fan-lines { clip-path: inset(0 100% 0 0); }
 .fan.is-armed .fan-outputs li { opacity: 0; transform: translateX(calc(-1 * var(--space-2))); }
 .fan.is-armed.is-in .fan-lines { clip-path: inset(0 0 0 0); transition: clip-path 1s 0.2s var(--ease); }
@@ -2215,6 +2215,30 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
 .approach-shot { display: block; width: calc(100% - var(--num-col) - var(--num-gap)); max-width: 30rem; height: auto; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); aspect-ratio: 1280 / 722; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); }  /* a screen recording (white on the white card) gets the frame the drawn cards carry in their art, sized from its own ratio so the frame hugs it when the card squeezes its height (/ai) */
+/* A screen that scrolls and circles (/ai sentiment): a tall product screen in a frame that pans from its top down
+   to one field, draws a hand-drawn amber ring around it, holds, then pans back up (data-loop: 10 s, with a pause
+   button). Positions are in the image's own pixels (1340 wide) through cqw, so they track the image at any width:
+   at the end the field's center line (--pan-to) sits at --pan-at of the frame's height, whatever that height is,
+   and the ring is placed from the same line. Without JS or with reduced motion it shows the end with the ring
+   drawn. */
+.shot-pan { --pan-to: 1214; --pan-at: 35%; position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
+.shot-pan img { position: absolute; left: 0; top: var(--pan-at); width: 100%; height: auto; max-width: none; transform: translateY(calc(var(--pan-to) / 1340 * -100cqw)); }
+.shot-pan-ring { position: absolute; left: calc(300 / 1340 * 100cqw); top: calc(var(--pan-at) - 48 / 1340 * 100cqw); width: calc(500 / 1340 * 100cqw); height: calc(95 / 1340 * 100cqw); overflow: visible; }
+.shot-pan-ring path { fill: none; stroke: var(--color-amber); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.shot-pan:has(> .loop-toggle) img { animation: shot-pan-scroll 10s var(--ease-in-out) infinite; }
+.shot-pan:has(> .loop-toggle) .shot-pan-ring path { animation: shot-pan-ring 10s var(--ease) infinite; }
+.shot-pan:is(.is-paused, .is-offscreen) :is(img, .shot-pan-ring path) { animation-play-state: paused; }
+.shot-pan .loop-toggle { top: auto; bottom: var(--space-2); z-index: 1; }
+@keyframes shot-pan-scroll {
+  0%, 10% { top: 0%; transform: translateY(0); }
+  38%, 86% { top: var(--pan-at); transform: translateY(calc(var(--pan-to) / 1340 * -100cqw)); }
+  100% { top: 0%; transform: translateY(0); }
+}
+@keyframes shot-pan-ring {
+  0%, 40% { stroke-dashoffset: 1; opacity: 1; }
+  52%, 82% { stroke-dashoffset: 0; opacity: 1; }
+  86%, 100% { stroke-dashoffset: 0; opacity: 0; }
+}
 .approach-lead .headline-run span { color: var(--color-on-dark); }  /* a run as the panel's head (/ai) */
 @media (max-width: 39.99rem) {  /* phones: the number above the run, so the text, rows, and screen take the card's full width */
   .approach-steps { padding: var(--space-2); gap: var(--space-2); }
@@ -2222,16 +2246,24 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach-step-head { flex-direction: column; gap: var(--space-1); }
   .approach-num { width: auto; }
 }
-/* Wide cards (/ai): the panel 40%, the cards 60%, and each card's screen or recording runs from the run's left edge
-   to the card's right edge. The cards grow to 48rem for it, but never past the bottom of the
-   screen where they stick, so a stacked card always ends at the same line and none shows beneath another; on a
-   short screen a drawn card scales down to the room left (contain, top left). */
+/* Wide cards (/ai): the panel is a band across the top and the cards run full width under it, so each card's screen
+   or recording runs from the run's left edge to the card's right edge, as large as the card allows. The cards grow
+   to 48rem, but never past the bottom of the screen where they stick, so a stacked card always ends at the same
+   line and none shows beneath another. A stacked card shows only its top edge (--step-strip: a deck, not a list of
+   titles), so every card keeps almost the full height for its screen; each screen scales to the room left under
+   the run (contain, top left). */
+.approach.approach--wide-cards { --step-strip: var(--space-2); }  /* over .approach--tight */
 .approach--wide-cards .approach-shot { width: calc(100% - var(--num-col) - var(--num-gap)); max-width: none; }
-.approach--wide-cards video.approach-shot { flex: none; height: auto; aspect-ratio: auto; padding-bottom: 1.6%; background: var(--color-bg); }  /* a white band under the recording (padding in % of the width, so it scales), as deep as the gap above its title, so the axis dates clear the frame */
+.approach--wide-cards video.approach-shot { aspect-ratio: 1280 / 742; padding-bottom: 1.6%; background: var(--color-bg); }  /* a white band under the recording (in % of the width, so it scales), as deep as the gap above its title, so the axis dates clear the frame; the ratio counts the band, so the frame still hugs it */
 @media (min-width: 64rem) {
-  .approach.approach--wide-cards { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .approach.approach--wide-cards { grid-template-columns: minmax(0, 1fr); }
+  .approach--wide-cards .approach-lead { position: relative; top: auto; min-height: 22rem; margin: var(--space-3) var(--space-3) 0; padding: var(--space-5); }
+  .approach--wide-cards .approach-lead h2 { max-width: 40rem; }
+  .approach--wide-cards .approach-photo { left: -35%; width: 135%; max-width: none; object-position: 60% 45%; }  /* wider than the band and set right, so the chart's axis labels fall off its left edge */
   .approach--wide-cards .approach-step { height: min(48rem, calc(100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip))); overflow: clip; }
   .approach--wide-cards .approach-step:last-child { height: calc(48rem + var(--space-4) * 2); }
+  .approach--wide-cards .shot-pan { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
+  .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
 .approach--tight .approach-num { margin-top: -0.5rem; }  /* raised to the title's cap height, so the digit ends inside the strip */
