@@ -2359,6 +2359,56 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   77%, 95% { opacity: 1; }
   100% { opacity: 0; }
 }
+/* Detection photo (.shot-detect, /ai object recognition card): a photo "loads" (fades in from a blur), then the model's
+   boxes and their labels appear one tank at a time and hold, on a 10 s loop with a pause button (.shot-seq's frame
+   and pause). Boxes and labels are placed in % of the photo, read from the model's output on this photo (border and
+   label sizes in 600-wide units, as it drew them), so they scale with it. Without JS or with reduced
+   motion it shows the photo with its boxes. */
+.shot-seq.shot-detect { aspect-ratio: 768 / 514; }
+.shot-detect-box { box-sizing: border-box; border: calc(3 / 600 * 100cqw) solid var(--color-detect); }
+.shot-detect-box:nth-of-type(1) { left: 24.17%; top: 22.94%; width: 21.33%; height: 51.37%; }
+.shot-detect-box:nth-of-type(2) { left: 44.67%; top: 29.43%; width: 16.5%; height: 42.64%; }
+.shot-detect { --detect-text: max(0.6rem, calc(13 / 600 * 100cqw)); }  /* one type size for every label and the stamp on the photo */
+.shot-detect-label { padding: 0.2em 0.4em; background: var(--color-detect-label); color: var(--color-on-fill); font-size: var(--detect-text); line-height: 1.2; white-space: nowrap; }  /* sits on its box's top edge, sized by its text */
+.shot-detect-label:nth-of-type(3) { left: 24.17%; bottom: 77.06%; }
+.shot-detect-label:nth-of-type(4) { left: 44.67%; bottom: 70.57%; }
+.shot-detect-stamp { left: var(--space-1); bottom: var(--space-1); padding: 0.15em 0.5em; border-radius: 0.25rem; background: var(--color-detect-stamp); color: var(--color-on-fill); font-size: var(--detect-text); font-variant-numeric: tabular-nums; line-height: 1.3; white-space: nowrap; }  /* the photo's GPS position and time, as the capture stamps it; appears with the first box */
+.shot-detect:has(> .loop-toggle) .shot-detect-stamp { animation: detect-stamp 10s var(--ease) infinite; }
+@keyframes detect-stamp {
+  0%, 16% { opacity: 0; }
+  20%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.shot-detect:has(> .loop-toggle) .shot-seq-screen img { animation: detect-photo 10s var(--ease) infinite; }
+.shot-detect:has(> .loop-toggle) .shot-detect-box:nth-of-type(1) { animation: detect-box-1 10s var(--ease) infinite; }
+.shot-detect:has(> .loop-toggle) .shot-detect-box:nth-of-type(2) { animation: detect-box-2 10s var(--ease) infinite; }
+.shot-detect:has(> .loop-toggle) .shot-detect-label:nth-of-type(3) { animation: detect-label-1 10s var(--ease) infinite; }
+.shot-detect:has(> .loop-toggle) .shot-detect-label:nth-of-type(4) { animation: detect-label-2 10s var(--ease) infinite; }
+@keyframes detect-photo {
+  0% { opacity: 0; filter: blur(12px); transform: scale(1.04); }
+  12%, 92% { opacity: 1; filter: none; transform: none; }
+  100% { opacity: 0; filter: none; transform: none; }
+}
+@keyframes detect-box-1 {
+  0%, 16% { opacity: 0; transform: scale(1.08); }
+  20%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes detect-label-1 {
+  0%, 21% { opacity: 0; transform: translateY(25%); }
+  24%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes detect-box-2 {
+  0%, 27% { opacity: 0; transform: scale(1.08); }
+  31%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
+@keyframes detect-label-2 {
+  0%, 32% { opacity: 0; transform: translateY(25%); }
+  35%, 92% { opacity: 1; transform: none; }
+  100% { opacity: 0; transform: none; }
+}
 .approach-lead .headline-run span { color: var(--color-on-dark); }  /* a run as the panel's head (/ai) */
 @media (max-width: 39.99rem) {  /* phones: the number above the run, so the text, rows, and screen take the card's full width */
   .approach-steps { padding: var(--space-2); gap: var(--space-2); }
@@ -2381,7 +2431,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--wide-cards .approach-lead h2 { max-width: 40rem; }
   .approach--wide-cards .approach-photo { left: -35%; width: 135%; max-width: none; object-position: 60% 45%; }  /* wider than the band and set right, so the chart's axis labels fall off its left edge */
   .approach--wide-cards .approach-step { height: min(48rem, calc(100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip))); overflow: clip; }
-  .approach--wide-cards .approach-step:last-child { height: calc(48rem + var(--space-4) * 2); }
+  .approach--wide-cards .approach-step:last-child { height: calc(min(48rem, 100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip)) + var(--space-4) * 2); }  /* taller by the strip that covers the cards behind when the stack unpins... */
+  .approach--wide-cards .approach-step:last-child > .approach-shot { margin-bottom: calc(var(--space-4) * 2); }  /* ...and its screen ends above that strip, at the same line as the others, so it stays whole on screen while pinned */
+  .approach--wide-cards .shot-seq.shot-detect { align-self: start; width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); aspect-ratio: 768 / 514; }  /* its height from the room left, its width from the photo's ratio, so the frame hugs it */
   .approach--wide-cards :is(.shot-pan, .shot-seq) { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
   .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }

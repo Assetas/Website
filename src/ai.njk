@@ -137,10 +137,19 @@ cta:
           </div>
         </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>Object recognition. <span>Point a camera at the equipment. From the photo, the model identifies its class, reads the stencil ID, serial number, make, and model, and matches them to the registry.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Photos of nameplates and markings</dd><dt>Returns</dt><dd>A match to the existing asset record</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Reality capture with photos. <span>From field photos, the model identifies equipment types, reads the stencil ID, serial number, make &amp; model, GPS, and reconciles to the asset list.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Texts, equipment type, counts, and location</dd><dt>Returns</dt><dd>A match to existing asset record or discrepancy for user review</dd></dl>
           <a class="text-action" href="/assets">See the asset registry</a>
-          <img class="approach-shot" src="/static/img/ai/reality-capture.webp" width="455" height="313" loading="lazy" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry.">
+          <div class="approach-shot shot-seq shot-detect" data-loop>
+            <div class="shot-seq-screen">
+              <img src="/static/img/ai/object-detection-tanks.webp" width="768" height="514" loading="lazy" alt="A tank battery on a gravel pad: the model draws a box around each of the two storage tanks and labels both Tank, at 0.99 confidence. The photo is stamped with its GPS position, 39.5038, -108.01939, and the time it was taken.">
+              <span class="shot-detect-box" aria-hidden="true"></span>
+              <span class="shot-detect-box" aria-hidden="true"></span>
+              <span class="shot-detect-label" aria-hidden="true">Tank: 0.99</span>
+              <span class="shot-detect-label" aria-hidden="true">Tank: 0.99</span>
+              <span class="shot-detect-stamp" aria-hidden="true">39.5038, -108.01939 · 2026-07-18 18:42</span>
+            </div>
+          </div>
         </li>
       </ol>
     </div>

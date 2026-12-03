@@ -75,6 +75,12 @@
   --color-scrim-edge: rgb(2 27 78 / 0.55);
   --color-poster-glow: rgb(0 109 255 / 0.72);
 
+  /* Object detection boxes (/ai .shot-detect): the red the model draws on a photo. White label text on
+     --color-detect-label is 5.3:1. */
+  --color-detect: #ff1a1a;
+  --color-detect-label: rgb(200 20 40 / 0.9);
+  --color-detect-stamp: rgb(2 27 78 / 0.6);  /* navy wash under the GPS and time stamp */
+
   /* Survey map (/ldar, static/js/survey.js): one facility record branching to pads, equipment and
      components, on a gray glow centered on the record. Brand blue only on the record and the pulses.
      Decorative only. Line, ink, pulse, leak and ring are hex: the script reads them as #rrggbb. */
