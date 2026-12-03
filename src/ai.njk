@@ -118,7 +118,23 @@ cta:
           <div class="approach-step-head"><span class="approach-num">4</span><h3>AI Assistant. <span>The same retrieval layer behind a chat. Ask about a regulation, a permit condition, or an asset's status, and get an answer sourced from your records.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Permits, the requirement register, and asset records</dd><dt>Returns</dt><dd>A plain-language answer with its sources</dd></dl>
           <a class="text-action" href="/reporting">See Reporting</a>
-          <img class="approach-shot" src="/static/img/ai/ai-assistant.webp" width="455" height="291" loading="lazy" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register.">
+          <div class="approach-shot shot-seq" data-loop>
+            <div class="shot-seq-screen shot-seq-1">
+              <img src="/static/img/ai/assistant-step-1.webp" width="1487" height="1342" loading="lazy" alt="The Assetas Assistant, fine-tuned for oil and gas regulations, with suggested prompts and a question typed in: What is the stack testing requirement for Orcutt ENG224 under NSPS JJJJ?">
+              <span class="shot-seq-mask" aria-hidden="true"></span>
+              <span class="shot-pan-click" aria-hidden="true"></span>
+            </div>
+            <div class="shot-seq-screen shot-seq-2">
+              <img src="/static/img/ai/assistant-step-2.webp" width="1475" height="1571" loading="lazy" alt="The Assistant's answer: Orcutt AGC-ENG224 is recorded as a stationary, 4-stroke, natural-gas Caterpillar 3508 engine, rated at 690 hp and equipped with SCR. It explains what NSPS JJJJ testing depends on, and that the record lacks the construction date, JJJJ applicability, certified status, and permit conditions needed to decide.">
+              <span class="shot-seq-mark" aria-hidden="true"></span>
+              <span class="shot-seq-mark" aria-hidden="true"></span>
+              <span class="shot-seq-mask" aria-hidden="true"><span class="shot-seq-type">What data is need to make this determination?</span></span>
+              <span class="shot-pan-click" aria-hidden="true"></span>
+            </div>
+            <div class="shot-seq-screen shot-seq-3">
+              <img src="/static/img/ai/assistant-step-3.webp" width="1450" height="1769" loading="lazy" alt="The Assistant's follow-up answer lists the data needed for the NSPS JJJJ determination on Orcutt AGC-ENG224: regulatory dates, engine classification, compliance pathway, permits and agency requirements, and testing and operating records, noting what the asset record already shows.">
+            </div>
+          </div>
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Object recognition. <span>Point a camera at the equipment. From the photo, the model identifies its class, reads the stencil ID, serial number, make, and model, and matches them to the registry.</span></h3></div>

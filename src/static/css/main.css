@@ -2221,14 +2221,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    at the end the field's center line (--pan-to) sits at --pan-at of the frame's height, whatever that height is,
    and the ring is placed from the same line. Without JS or with reduced motion it shows the end with the ring
    drawn. */
-.shot-pan { --pan-to: 1214; --pan-at: 35%; position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
+.shot-pan, .shot-seq { --pan-to: 1214; --pan-at: 35%; position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
 .shot-pan img { position: absolute; left: 0; top: var(--pan-at); width: 100%; height: auto; max-width: none; transform: translateY(calc(var(--pan-to) / 1340 * -100cqw)); }
 .shot-pan-ring { position: absolute; left: calc(300 / 1340 * 100cqw); top: calc(var(--pan-at) - 48 / 1340 * 100cqw); width: calc(500 / 1340 * 100cqw); height: calc(95 / 1340 * 100cqw); overflow: visible; }
 .shot-pan-ring path { fill: none; stroke: var(--color-amber); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .shot-pan:has(> .loop-toggle) img { animation: shot-pan-scroll 10s var(--ease-in-out) infinite; }
 .shot-pan:has(> .loop-toggle) .shot-pan-ring path { animation: shot-pan-ring 10s var(--ease) infinite; }
 .shot-pan:is(.is-paused, .is-offscreen) :is(img, .shot-pan-ring path) { animation-play-state: paused; }
-.shot-pan .loop-toggle { top: auto; bottom: var(--space-2); z-index: 1; }
+.shot-pan .loop-toggle, .shot-seq .loop-toggle { top: auto; bottom: var(--space-2); z-index: 1; }
 @keyframes shot-pan-scroll {
   0%, 10% { top: 0%; transform: translateY(0); }
   38%, 86% { top: var(--pan-at); transform: translateY(calc(var(--pan-to) / 1340 * -100cqw)); }
@@ -2284,6 +2284,81 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   65%, 86% { opacity: 1; transform: none; }
   90%, 100% { opacity: 0; transform: none; }
 }
+/* Screen sequence (.shot-seq, /ai AI Assistant card): the frame of .shot-pan holding screens (.shot-seq-screen, each
+   an image with its overlays) stacked in one frame and played in order on a 20 s loop with a pause button: the
+   question types into the first screen's prompt (a white mask, .shot-seq-mask, wiped off the screenshot's own text
+   in steps), the send button takes a tap (.shot-pan-click), the answer screen fades in and its first sentence is
+   marked (.shot-seq-mark), it scrolls to its prompt, where a follow-up types in (.shot-seq-type, real text in the
+   app's size), takes a tap, and the last screen fades in. Overlays are placed in % of their screen, read from the
+   screenshot's pixels. Without JS or with reduced motion it shows the last screen. */
+.shot-seq-screen { position: absolute; left: 0; top: 0; width: 100%; }
+.shot-seq-screen img { display: block; width: 100%; height: auto; }
+.shot-seq-screen > * { pointer-events: none; }
+.shot-seq-screen > :not(img) { position: absolute; }
+.shot-seq-1 { top: 100%; transform: translateY(-100%); }
+.shot-seq-2 { transform: translateY(-21%); }
+.shot-seq-3 { transform: translateY(-18.6%); }
+.shot-seq-mask { background: var(--color-bg); clip-path: inset(0 0 0 100%); }
+.shot-seq-1 .shot-seq-mask { left: 12.1%; top: 91.06%; width: 71.28%; height: 4.47%; }
+.shot-seq-1 .shot-pan-click { left: 85.88%; top: 93.22%; }
+.shot-seq-2 .shot-seq-mask { left: 12.2%; top: 92.81%; width: 71.86%; height: 3.18%; display: flex; align-items: center; padding-left: 0.4%; clip-path: none; opacity: 0; }
+.shot-seq-2 .shot-pan-click { left: 86.44%; top: 94.27%; }
+.shot-seq-type { position: static; white-space: nowrap; font-size: calc(25 / 1475 * 100cqw); color: var(--color-text); clip-path: inset(0 100% 0 0); }
+.shot-seq-mark { left: 16.81%; height: 2.29%; background: var(--color-amber); opacity: 0.35; mix-blend-mode: multiply; transform-origin: left center; }
+.shot-seq-mark:nth-of-type(1) { top: 35.39%; width: 68.47%; }
+.shot-seq-mark:nth-of-type(2) { top: 38.13%; width: 38.24%; }
+.shot-seq:has(> .loop-toggle) .shot-seq-1 .shot-seq-mask { animation: seq-type-a 20s linear infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-1 .shot-pan-click { animation: seq-tap-a 20s var(--ease) infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-2 { animation: seq-screen-2 20s var(--ease-in-out) infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-mark:nth-of-type(1) { animation: seq-mark-1 20s var(--ease) infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-mark:nth-of-type(2) { animation: seq-mark-2 20s var(--ease) infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-2 .shot-seq-mask { animation: seq-mask-b 20s linear infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-type { animation: seq-type-b 20s linear infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-2 .shot-pan-click { animation: seq-tap-b 20s var(--ease) infinite; }
+.shot-seq:has(> .loop-toggle) .shot-seq-3 { animation: seq-screen-3 20s var(--ease) infinite; }
+.shot-seq:is(.is-paused, .is-offscreen) * { animation-play-state: paused !important; }
+@keyframes seq-type-a {
+  0%, 4% { clip-path: inset(0 0 0 0); animation-timing-function: steps(46, end); }
+  20%, 90% { clip-path: inset(0 0 0 100%); }
+  91%, 100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes seq-tap-a {
+  0%, 22% { opacity: 0; transform: scale(0.4); }
+  23.5% { opacity: 1; transform: scale(1); }
+  27%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes seq-screen-2 {
+  0%, 26% { opacity: 0; top: 0%; transform: translateY(-21%); }
+  29%, 50% { opacity: 1; top: 0%; transform: translateY(-21%); }
+  56%, 76% { opacity: 1; top: 100%; transform: translateY(-100%); }
+  78%, 100% { opacity: 0; top: 0%; transform: translateY(-21%); }
+}
+@keyframes seq-mark-1 {
+  0%, 31% { transform: scaleX(0); }
+  35%, 100% { transform: scaleX(1); }
+}
+@keyframes seq-mark-2 {
+  0%, 35% { transform: scaleX(0); }
+  38%, 100% { transform: scaleX(1); }
+}
+@keyframes seq-mask-b {
+  0%, 56% { opacity: 0; }
+  57%, 100% { opacity: 1; }
+}
+@keyframes seq-type-b {
+  0%, 58% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(45, end); }
+  70%, 100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes seq-tap-b {
+  0%, 72% { opacity: 0; transform: scale(0.4); }
+  73.5% { opacity: 1; transform: scale(1); }
+  77%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes seq-screen-3 {
+  0%, 74% { opacity: 0; }
+  77%, 95% { opacity: 1; }
+  100% { opacity: 0; }
+}
 .approach-lead .headline-run span { color: var(--color-on-dark); }  /* a run as the panel's head (/ai) */
 @media (max-width: 39.99rem) {  /* phones: the number above the run, so the text, rows, and screen take the card's full width */
   .approach-steps { padding: var(--space-2); gap: var(--space-2); }
@@ -2307,7 +2382,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--wide-cards .approach-photo { left: -35%; width: 135%; max-width: none; object-position: 60% 45%; }  /* wider than the band and set right, so the chart's axis labels fall off its left edge */
   .approach--wide-cards .approach-step { height: min(48rem, calc(100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip))); overflow: clip; }
   .approach--wide-cards .approach-step:last-child { height: calc(48rem + var(--space-4) * 2); }
-  .approach--wide-cards .shot-pan { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
+  .approach--wide-cards :is(.shot-pan, .shot-seq) { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
   .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
