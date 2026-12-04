@@ -53,7 +53,6 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpe
 | `hstack.js` | `hstack: true` | `/forms` | Horizontal stack: arrows, slivers and arrow keys bring a panel forward |
 | `compare.js` | `compare: true` | `/pricing` | Compare-table marks and row highlight |
 | `burst.js` | `burst: true` | `/compliance` | Ray fan from the source asset to its destinations: labels at ray tips, packets, rays lean toward the pointer |
-| `stepper.js` | `stepper: true` | none since Dec 2, 2026 | Step switcher: each step's title opens it and shows its card on one stage |
 
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` on scroll-in; the component's CSS defines both.
@@ -150,11 +149,8 @@ Live since Dec 4, 2026. Every push to `main` builds with `SITE_ENV: production` 
 
 **Backlog:**
 - Sunrise animation (`partials/sunrise.njk` + `.statement--fan`, the ray fan behind a centered statement): on `/assets`, saved to reuse elsewhere; taken off `/platform` on Nov 30, 2026.
-- Unused since the Platform rebuild (Dec 2, 2026): `img/security/identity-access.webp`, `encryption-keys.webp`, `incident-response.webp`, `secure-sdlc.webp`, `continuity-recovery.webp`, `audit-trail.webp` (their facts are in the `/security` spec sheet), `img/workflows/this-week-summary.webp` and (since Dec 3, 2026) `hero-escalation-chain.webp`, `img/emissions/rolling-limit.webp` and `emissions-fan.webp`; since the regime cards were folded into the fan (Dec 2, 2026), `img/emissions/ghg.webp`, `state-inventories.webp`, `criteria-pollutants.webp`, `haps.webp`, `permit-limits.webp` and `esg.webp` (drawn at about 1,150 px, illegible at card size; `permit-limits`'s alt said "detection, not discovery", fix if reused); since the chain got product screens (Dec 2, 2026), `img/emissions/lineage.webp` (sample data: R. Alvarez, facility 07, DEHY-04, where the fan now starts from a compressor blowdown). Reuse or delete.
-- Unused since the `/platform` restructure: `img/platform/integrations-panel.webp`, `mobile-capture-phone.webp`, `compliance-record-panel.webp` (names an invented operator, Northridge Energy); since the `/compliance` rebuild (Dec 1, 2026), `img/compliance/emissions-vs-limits.webp` (its SO₂ bar at 89% runs past the limit mark), `compliance-register.webp`, and `electronic-submissions.webp`; since the `/forms` horizontal stack (Dec 1, 2026), `img/forms/sync-status.webp`. Reuse or delete.
 - Spacing: `page--spacious` is on every page-system page. Move its values into the base `.section`, `.section--dark`, `.cta-band`, hero and `.section-head` rules, then drop the class. `/about`, the legal pages, `/trek-app-downloads` and `/ldar-rule-map` still use the base rhythm.
 - Closing bands: `/ldar` hand-writes its band (with `cta-band--accent`, which has no CSS); `/about`, the legal pages and `/trek-app-downloads` have none. The partial's lead always prints, so pages that set only `cta.heading` show the default line; give each a `cta.text`. Confirm `/contact`'s band. `/platform` has no closing band by request (Nov 30, 2026): it ends on the client-stats band.
-- Dead CSS and JS: `.stepper` and `stepper.js` (no page since `/ai` moved to stacking cards, Dec 2, 2026; reuse or delete), `.tile*`, `.testimonial*`, `.steps`, `.chip-band`, old `.card` grids, `.split-card` outside `/spcc`. Audit and remove.
 - Tokens: replace the raw spacing values and font sizes in `main.css`.
 - Performance: 2x captures of the three `/platform` desk hero screens (the files are 314, 1246 and 799 px wide, about what they display at, so small text stays soft; import with `--quality 95`, no sharpening); `srcset` (`@11ty/eleventy-img`), self-hosted and preloaded Inter, no layout shift, `fetchpriority="high"` on hero images, re-encode the videos on `/compliance`, `/reporting`. Target 95+ in every Lighthouse category (accessibility was 100 before the Blueprint redesign).
 - Accessibility: captions or transcripts for any narrated video.
