@@ -13,7 +13,6 @@ sitemap: false
 (() => {
   const prefix = "{{ '/' | url }}";                         // "/Website/" on the preview, "/" live
   const pages = {{ collections.all | pageIndex(nav) | safe }};
-  const redirects = {{ redirects | dump | safe }};
 
   const here = location.pathname;
   let asked = here.toLowerCase().startsWith(prefix.toLowerCase()) ? here.slice(prefix.length) : here.replace(/^\/+/, "");
@@ -24,9 +23,8 @@ sitemap: false
   const key = (s) => s.toLowerCase().replace(/(\/index)?(\.html?)?\/*$/, "").replace(/^\/+/, "");
   const squash = (s) => key(s).replace(/[^a-z0-9/]/g, "");
   const want = key(asked);
-  const targets = pages.map((p) => ({ from: p.url, to: p.url })).concat(redirects);
-  const hit = want && (targets.find((t) => key(t.from) === want) || targets.find((t) => squash(t.from) === squash(want)));
-  const dest = hit && prefix + hit.to.replace(/^\//, "");
+  const hit = want && (pages.find((p) => key(p.url) === want) || pages.find((p) => squash(p.url) === squash(want)));
+  const dest = hit && prefix + hit.url.replace(/^\//, "");
   if (dest && dest !== here) {
     location.replace(dest + location.search + location.hash);
     return;

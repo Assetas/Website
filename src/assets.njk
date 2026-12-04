@@ -2,14 +2,7 @@
 layout: layouts/base.njk
 title: "Asset Registry Software: One Record Per Asset | Assetas"
 description: "Every asset in one searchable registry — nameplate data, maintenance history, telemetry, and inspections, each mapped to the requirements it must satisfy."
-# Built twice: /assets.html and /assets/index.html. The assets/ folder holds redirect pages for the
-# removed child pages (telemetry, compliance, operations), so whichever way GitHub Pages resolves /assets, the page is there.
-pagination:
-  data: outputs
-  size: 1
-  alias: output
-outputs: ["/assets.html", "/assets/index.html"]
-permalink: "{{ output }}"
+permalink: /assets.html
 rail: true
 canonicalPath: /assets
 pageClass: page--spacious

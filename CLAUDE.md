@@ -34,7 +34,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpe
 
 - **Environments:** `SITE_ENV` drives `src/_data/site.js` (`url`, `pathPrefix`, `noindex`, `gaId`). It also holds `formAction` and `formAccessKey` (Web3Forms; public by design) and `trekRelease`.
 - **Links:** root-relative (`/contact`, `/static/...`). `HtmlBasePlugin` adds `/Website/` to HTML attributes but not inside `<script>`; there, use the `url` filter.
-- **Pages:** one `src/*.njk` (or `src/platform/`, `src/assets/`) each, with `permalink: /slug.html`; Pages serves it extensionless. Keep URLs stable; add a redirect if one moves. `/platform` and `/assets` build twice (`x.html` and `x/index.html`) because their folders hold child or redirect pages; the duplicates stay out of the sitemap and the 404 index. `cleanUrl` strips `.html` for canonicals and the sitemap.
+- **Pages:** one `src/*.njk` each, with `permalink: /slug.html`; Pages serves it extensionless. No folders under a page's slug: a `/platform/` folder would shadow `/platform.html`. `cleanUrl` strips `.html` for canonicals and the sitemap.
 - **Front matter:** `layout: layouts/base.njk`, `title`, `description`, `permalink`. Optional: `canonicalPath`, `ogImage`, `sitemap: false`, `pageClass`, `cta: { heading, text, button, url, second: { button, url }, streams }` (`streams: true` puts the still hero streams behind the closing band; `/compliance`), `softwareApp: true` (SoftwareApplication JSON-LD), and the script flags below.
 - **Shell:** `layouts/base.njk` (meta, OG, Organization and WebSite JSON-LD on home, SoftwareApplication where `softwareApp` is set, GA) + `_includes/partials/`. Menus, footer, social and legal links: `src/_data/nav.json` (`intro` per menu; `blurb` plus `icon` or `image` per child). From 64rem the header menus open as CSS-only panels; below, a drawer.
 - **Static files:** `src/static/` publishes to `/static/` (`/assets` is a page).
@@ -64,8 +64,8 @@ Shared behaviors in `menu.js`:
 ### Features
 
 - **Contact form:** posts to Web3Forms, which emails the access key's inbox and redirects to `/contact-thanks` (free plan: same-domain only). Each field's `name` is its label in the email; `email` is required and becomes the reply-to. Spam control: the `botcheck` honeypot. `formAction: ""` disables the form.
-- **Redirects:** no server redirects. Add `{ from, to, note }` to `src/_data/redirects.json`; `src/redirects.njk` builds meta-refresh + JS forwarding pages.
-- **404 page:** `src/404.njk`. Its inline script uses the `pageIndex` filter and `redirects.json` to forward near misses (case, trailing slash, `.htm`, dashes/underscores), else suggests the three closest pages. Works without JS.
+- **No redirects** (removed Dec 4, 2026, before go-live): a moved or removed URL 404s, and the 404 page suggests the closest pages. The old meta-refresh setup (`src/_data/redirects.json`, `src/redirects.njk`) is in git history if one is needed.
+- **404 page:** `src/404.njk`. Its inline script uses the `pageIndex` filter to forward near misses (case, trailing slash, `.htm`, dashes/underscores), else suggests the three closest pages. Works without JS.
 - **Trek downloads:** zips live on the GitHub Release `trek-v4.0.2.0` (over git's 100 MB limit). New version: publish a release, update `site.trekRelease`.
 - **Hidden pages** (not in nav or sitemap): `/design-system` (the visual reference), `/ldar-rule-map` (static as of Nov 19, 2026, linked from the `/ldar` stat row; recheck every status when you change its date).
 - **Kept in step by hand:** the home pricing teaser, the SoftwareApplication offers in `base.njk` and `/pricing` (every figure and line).
@@ -195,7 +195,7 @@ Nothing changes in DNS until we decide to go live. Then:
 - Performance: 2x captures of the three `/platform` desk hero screens (the files are 314, 1246 and 799 px wide, about what they display at, so small text stays soft; import with `--quality 95`, no sharpening); `srcset` (`@11ty/eleventy-img`), self-hosted and preloaded Inter, no layout shift, `fetchpriority="high"` on hero images, `hero-engine.webp` under 200 KB, re-encode the videos on `/compliance`, `/reporting`. Target 95+ in every Lighthouse category (accessibility was 100 before the Blueprint redesign).
 - Accessibility: captions or transcripts for any narrated video.
 - SEO (from `review-seo`, Nov 29, 2026; rerun before going live): VideoObject and BreadcrumbList JSON-LD (SoftwareApplication is on `/platform`); more depth on `/trek`, `/reporting`, `/programs`; decide whether "See Compliance & Emissions" links to `/compliance` should read "See Compliance"; per-page og images; sitemap or `noindex` for the hidden pages once confirmed; per-page `noindex` for `/design-system` and `/contact-thanks`; "OOOOB/C" → "OOOOb/c" in a `/programs` tag.
-- Recreate the asset operations page (book value, depreciation, runtime, condition; removed from `/assets/operations` Dec 4, 2026, recover it from git history) under the root; then point its redirect in `redirects.json` and the `/assets` "Asset association" card at it. Confirm runtime-vs-book-value reporting and depreciation methods besides declining balance.
+- Recreate the asset operations page (book value, depreciation, runtime, condition; removed from `/assets/operations` Dec 4, 2026, recover it from git history) under the root; then point the `/assets` "Asset association" card at it. Confirm runtime-vs-book-value reporting and depreciation methods besides declining balance.
 - Contextual links to `/pricing` beyond the header, footer and home teaser.
 
 **Decided, don't reopen without asking:** Industry, Programs and Platform stay the menu groups; `/oilandgas`, `/ldar` and `/spcc` stay separate pages; Pricing has no FAQ; Security stays under Platform.

@@ -2,14 +2,7 @@
 layout: layouts/base.njk
 title: "Operations & Compliance Platform: One Data Model | Assetas"
 description: "One data model joining assets, telemetry, inspections, and compliance. Telemetry ingestion, offline field capture, and a complete audit trail."
-# Built twice: /platform.html and /platform/index.html. The platform/ folder also holds
-# the about.html and emissions.html redirect pages, so whichever way GitHub Pages resolves /platform, the page is there.
-pagination:
-  data: outputs
-  size: 1
-  alias: output
-outputs: ["/platform.html", "/platform/index.html"]
-permalink: "{{ output }}"
+permalink: /platform.html
 canonicalPath: /platform
 pageClass: page--spacious
 rail: true
