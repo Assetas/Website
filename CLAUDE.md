@@ -4,7 +4,7 @@ The www.assetas.com marketing site: Eleventy v3 + Nunjucks, deployed to GitHub P
 
 - **Open items are tracked outside this repo.** Tell the user what you leave unresolved; don't record to-dos here.
 - **Component details live in code comments**: the template, the script's header comment, or the `main.css` rule. Read them before you change a component, and update them when you do. This file only names components.
-- **Git history is the change log.** Keep dates and "by request" notes out of this file, except under Decided.
+- **Git history is the change log.** Keep dates and "by request" notes out of this file.
 
 ## Repo rules
 
@@ -202,14 +202,3 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 - `www` is a CNAME to `assetas.github.io`.
 - The apex `@` has the four GitHub Pages A records (185.199.108–111.153) and four AAAA records (2606:50c0:8000–8003::153).
 - **Email is Microsoft 365. Leave MX, SPF, DKIM, autodiscover and the other TXT records alone**, including `google-site-verification` (Search Console).
-
-## Decided
-
-Don't reopen these without asking.
-- Industry, Programs and Platform stay the menu groups. `/oilandgas`, `/ldar` and `/spcc` stay separate pages. Pricing has no FAQ. Security stays under Platform.
-- Every claim, figure, client credit, piece of demo data and regulatory statement on the site as of Dec 4, 2026 is confirmed.
-- The images supplied for the site were created by Assetas; the `/forms` pump jack photo is a licensed iStock image. Don't flag their source or license.
-- By request:
-  - No pause buttons on `/ai` (`page--no-pause`) or the `/reporting` hero. This falls short of WCAG 2.2.2; the comments in `main.css` say so.
-  - No closing band on `/platform`: it ends on the client-stats band, and its `cta` front matter is unused.
-  - Dark heroes on `/telemetry`, `/emissions` and `/trek`.
