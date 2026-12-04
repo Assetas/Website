@@ -2983,9 +2983,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (max-width: 47.99rem) { .quote-tabs a { font-size: var(--text-small); } }
 .story .text-action { margin-top: var(--space-2); }
 
-/* Asset child pages (/assets/telemetry, /assets/operations): a breadcrumb eyebrow, a record
-   panel beside the light hero, a reading checked against its range
-   (.range-chart) and the depreciation bars (.mock-bars--book). Values in them come from the demo records in the
+/* Asset child pages (/assets/operations): a breadcrumb eyebrow, a record
+   panel beside the light hero and the depreciation bars (.mock-bars--book). Values in them come from the demo records in the
    product videos. */
 .hero--light .eyebrow { color: var(--color-accent-text); }
 .hero--light .eyebrow::before { content: ""; }
@@ -3007,19 +3006,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .mock-skeleton-head span { min-width: 0; }
 .mock-skeleton-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: var(--space-1); padding: 0 var(--space-1) 0.4rem; font-size: var(--text-mock); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--color-muted); }
 
-.range-chart { margin: 0; }
-.range-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
-.range-chart .range-line { fill: none; stroke: var(--color-chart-highlight); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.range-chart .range-band { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.range-chart .range-expected { stroke: var(--color-accent); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.range-chart .range-base { stroke: var(--color-border-input); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.range-chart .range-point { fill: var(--color-bg); stroke: var(--color-chart-highlight); stroke-width: 2; vector-effect: non-scaling-stroke; }
-.range-chart .range-flag { fill: var(--color-amber); stroke: var(--color-text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
-.range-chart .range-note { fill: var(--color-accent-text); font-family: var(--font-body); font-size: 9px; font-weight: 700; }
-.range-chart .range-note--flag { fill: var(--color-text); }
-.range-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-2); margin-top: var(--space-1); font-size: var(--text-label); color: var(--color-muted); }
-.range-chart figcaption b { color: var(--color-text); }
-.range-months { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; font-size: var(--text-mock); font-weight: 600; color: var(--color-muted); }
 .bento-card .text-action { margin-top: auto; padding-top: var(--space-2); }
 
 .hero-industries { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }

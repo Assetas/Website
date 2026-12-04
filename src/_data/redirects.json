@@ -2,5 +2,6 @@
   { "from": "/platform/about", "to": "/about", "note": "About page moved out of Platform" },
   { "from": "/inquiry-services-page", "to": "/contact", "note": "Retired booking page" },
   { "from": "/platform/emissions", "to": "/emissions", "note": "Emissions moved out of Platform" },
-  { "from": "/assets/compliance", "to": "/compliance", "note": "Duplicate of /compliance, removed" }
+  { "from": "/assets/compliance", "to": "/compliance", "note": "Duplicate of /compliance, removed" },
+  { "from": "/assets/telemetry", "to": "/telemetry", "note": "Duplicate of /telemetry, removed" }
 ]
