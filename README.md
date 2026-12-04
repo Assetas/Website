@@ -26,7 +26,7 @@ The output goes to `_site/`. A push to `main` builds and deploys automatically t
 
 | Path | What |
 |---|---|
-| `src/*.njk`, `src/platform/*.njk` | One file per page. Each file's `permalink` sets its URL. |
+| `src/*.njk` | One file per page. Each file's `permalink` sets its URL. |
 | `src/_includes/layouts/base.njk` | The page shell: `<head>`, header, footer |
 | `src/_includes/partials/` | Header, footer, and reusable sections |
 | `src/_data/site.js` | Site URL, path prefix, noindex flag, GA4 ID |
