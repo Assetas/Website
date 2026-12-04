@@ -26,7 +26,7 @@ node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpe
 
 - **`check`** (no unit tests; this is the gate): broken internal links and assets, pages wider than 390px, and the 404 page (loads `/spc`, expects a 404 and a suggestion). CI runs it on every push and PR to `main`; a failure blocks the deploy.
 - **Port:** `check` and `audit` default to `localhost:8080`. The `site` server in `.claude/launch.json` is on 8090: `npm run check -- --base http://localhost:8090/Website/`.
-- Both crawl `sitemap.xml`, so `sitemap: false` pages (`/ldar-rule-map`) need a manual check.
+- Both crawl `sitemap.xml`, so `sitemap: false` pages (`/design-system`, `/contact-thanks`) need a manual check.
 - **`import-media`** writes to `src/static/<dest>`: images → WebP (`--sharpen` for UI screenshots: light unsharp mask, quality 95); videos → H.264 mp4 (≤1280 wide, muted unless `--audio`) + jpg poster. Needs `ffmpeg` on PATH.
 - **Skills:** `github-pages-usage` (site and repo size against Pages limits), `review-seo` (crawls a production build and ranks SEO fixes; reports only, nothing saved to the repo).
 
@@ -67,7 +67,7 @@ Shared behaviors in `menu.js`:
 - **No redirects** (removed Dec 4, 2026, before go-live): a moved or removed URL 404s, and the 404 page suggests the closest pages. The old meta-refresh setup (`src/_data/redirects.json`, `src/redirects.njk`) is in git history if one is needed.
 - **404 page:** `src/404.njk`. Its inline script uses the `pageIndex` filter to forward near misses (case, trailing slash, `.htm`, dashes/underscores), else suggests the three closest pages. Works without JS.
 - **Trek downloads:** zips live on the GitHub Release `trek-v4.0.2.0` (over git's 100 MB limit). New version: publish a release, update `site.trekRelease`.
-- **Hidden pages** (not in nav or sitemap): `/design-system` (the visual reference), `/ldar-rule-map` (static as of Nov 19, 2026, linked from the `/ldar` stat row; recheck every status when you change its date).
+- **Hidden pages** (not in nav): `/design-system` (the visual reference; not in the sitemap, `noindex`), `/ldar-rule-map` (in the sitemap since Dec 4, 2026; static as of Nov 19, 2026, linked from the `/ldar` stat row; recheck every status when you change its date).
 - **Kept in step by hand:** the home pricing teaser, the SoftwareApplication offers in `base.njk` and `/pricing` (every figure and line).
 
 ## Design rules
@@ -187,7 +187,7 @@ Live since Dec 4, 2026. Every push to `main` builds with `SITE_ENV: production` 
 - Tokens: replace the raw spacing values and font sizes in `main.css`.
 - Performance: 2x captures of the three `/platform` desk hero screens (the files are 314, 1246 and 799 px wide, about what they display at, so small text stays soft; import with `--quality 95`, no sharpening); `srcset` (`@11ty/eleventy-img`), self-hosted and preloaded Inter, no layout shift, `fetchpriority="high"` on hero images, re-encode the videos on `/compliance`, `/reporting`. Target 95+ in every Lighthouse category (accessibility was 100 before the Blueprint redesign).
 - Accessibility: captions or transcripts for any narrated video.
-- SEO (from `review-seo`, Nov 29, 2026; rerun before going live): VideoObject and BreadcrumbList JSON-LD (SoftwareApplication is on `/platform`); more depth on `/trek`, `/reporting`, `/programs`; decide whether "See Compliance & Emissions" links to `/compliance` should read "See Compliance"; per-page og images; decide whether `/ldar-rule-map` (indexable, not in the sitemap) goes in the sitemap or gets `noindex`; "OOOOB/C" → "OOOOb/c" in a `/programs` tag.
+- SEO (from `review-seo`, Nov 29, 2026; rerun before going live): VideoObject and BreadcrumbList JSON-LD (SoftwareApplication is on `/platform`); more depth on `/trek`, `/reporting`, `/programs`; decide whether "See Compliance & Emissions" links to `/compliance` should read "See Compliance"; per-page og images; "OOOOB/C" → "OOOOb/c" in a `/programs` tag.
 - Recreate the asset operations page (book value, depreciation, runtime, condition; removed from `/assets/operations` Dec 4, 2026, recover it from git history) under the root; then point the `/assets` "Asset association" card at it. Confirm runtime-vs-book-value reporting and depreciation methods besides declining balance.
 - Contextual links to `/pricing` beyond the header, footer and home teaser.
 

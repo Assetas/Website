@@ -976,7 +976,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Rule table (/ldar-rule-map): one row per rule, a dot per segment it reaches, a status pill and sources.
    Scrolls sideways inside its frame on narrow screens. */
-.rule-table { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+/* position: relative keeps the cells' absolutely positioned .visually-hidden labels inside the scroller, so they can't widen the page on phones. */
+.rule-table { position: relative; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .rule-table table { width: 100%; min-width: 60rem; border-collapse: collapse; font-size: var(--text-small); line-height: 1.5; }
 .rule-table th, .rule-table td { text-align: left; vertical-align: top; padding: var(--space-2); border-bottom: 1px solid var(--color-border); }
 .rule-table tbody tr:last-child td { border-bottom: 0; }
