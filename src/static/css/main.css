@@ -2983,8 +2983,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (max-width: 47.99rem) { .quote-tabs a { font-size: var(--text-small); } }
 .story .text-action { margin-top: var(--space-2); }
 
-/* Asset child pages (/assets/telemetry, /assets/compliance, /assets/operations): a breadcrumb eyebrow, a record
-   panel beside the light hero, the attribute-to-obligation .chain, a reading checked against its range
+/* Asset child pages (/assets/telemetry, /assets/operations): a breadcrumb eyebrow, a record
+   panel beside the light hero, a reading checked against its range
    (.range-chart) and the depreciation bars (.mock-bars--book). Values in them come from the demo records in the
    product videos. */
 .hero--light .eyebrow { color: var(--color-accent-text); }
@@ -3020,16 +3020,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .range-chart figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-1) var(--space-2); margin-top: var(--space-1); font-size: var(--text-label); color: var(--color-muted); }
 .range-chart figcaption b { color: var(--color-text); }
 .range-months { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); text-align: center; font-size: var(--text-mock); font-weight: 600; color: var(--color-muted); }
-
-.chain { list-style: none; margin: var(--space-2) 0 var(--space-3); padding: 0; display: grid; gap: var(--space-2); }
-.chain li { position: relative; min-width: 0; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-size: var(--text-small); color: var(--color-text); line-height: 1.45; }
-.chain li:first-child { border-color: var(--color-accent); background: var(--color-surface); }
-.chain li:not(:last-child)::after { content: ""; position: absolute; left: var(--space-3); bottom: calc(-1 * var(--space-2) - 1px); width: 2px; height: var(--space-2); background: var(--color-border-input); }
-.chain-step { display: block; margin-bottom: 0.3rem; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
-@media (min-width: 56rem) {
-  .chain { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); }
-  .chain li:not(:last-child)::after { left: auto; right: calc(-1 * var(--space-3) - 1px); top: 50%; bottom: auto; width: var(--space-3); height: 2px; }
-}
 .bento-card .text-action { margin-top: auto; padding-top: var(--space-2); }
 
 .hero-industries { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
