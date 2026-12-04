@@ -21,6 +21,10 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # www.assetas.com: no path prefix, indexable, GA4. Set on the job, not one step: the check step's
+    # server rebuilds _site, and that rebuild is what gets uploaded.
+    env:
+      SITE_ENV: production
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -28,8 +32,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      # Preview build (pathPrefix /Website/, noindex). To go live on www.assetas.com, set SITE_ENV: production in
-      # this job's env, not just on this step: the check step's server rebuilds _site, and that's what gets uploaded.
       - run: npm run build
       # Chromium for the check. The browser download is cached per Playwright version; the system libraries
       # come from apt on every run. Separate steps so the run log times each part.
@@ -46,14 +48,13 @@ jobs:
       - name: Install Chromium system libraries
         run: npx playwright install-deps chromium-headless-shell
       # Block the deploy on broken internal links/assets or sideways scrolling on phones.
-      # The dev server serves _site with the same extensionless URLs as Pages.
-      # On www.assetas.com the path prefix goes away: change both localhost URLs below to http://localhost:8080/.
+      # The dev server serves _site with the same extensionless URLs as Pages, at the root like www.assetas.com.
       - name: Check links and mobile layout
         run: |
           npx @11ty/eleventy --serve --port 8080 > serve.log 2>&1 &
           server=$!
-          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:8080/Website/ && break; sleep 1; done
-          npm run check -- --base http://localhost:8080/Website/ || { cat serve.log; exit 1; }
+          for i in $(seq 60); do curl -sf -o /dev/null http://localhost:8080/ && break; sleep 1; done
+          npm run check -- --base http://localhost:8080/ || { cat serve.log; exit 1; }
           kill $server
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5

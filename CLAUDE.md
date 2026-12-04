@@ -129,7 +129,7 @@ The free plan needs a public repo. On Nov 29, 2026 the built site was about 46 M
 
 Nothing changes in DNS until we decide to go live. Then:
 1. Verify `assetas.com` in the GitHub org settings (Pages → verified domains).
-2. Set the repo's custom domain to `www.assetas.com` (commits `CNAME`). In `deploy.yml`, set `SITE_ENV: production` in the `build` job's `env` (the check step's `eleventy --serve` rebuilds `_site`, and that rebuild is uploaded), and change both `localhost:8080/Website/` URLs in the check step to `localhost:8080/`.
+2. Set the repo's custom domain to `www.assetas.com` (Settings → Pages; an Actions deploy needs no `CNAME` file). From then on `assetas.github.io/Website/` forwards to www.assetas.com. Then push the go-live commit: `deploy.yml` sets `SITE_ENV: production` on the `build` job (the check step's `eleventy --serve` rebuilds `_site`, and that rebuild is uploaded) and checks at `localhost:8080/`.
 3. DNS at GoDaddy: `www` CNAME → `assetas.github.io`; apex A/AAAA → GitHub Pages IPs. Lower TTLs a day ahead. **Email is Microsoft 365: leave MX, SPF, DKIM, autodiscover and other TXT records alone.**
 4. Enforce HTTPS once the certificate is issued (up to an hour).
 5. Submit the sitemap in Google Search Console; watch 404s for two weeks.
