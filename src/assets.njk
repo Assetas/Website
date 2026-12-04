@@ -2,8 +2,8 @@
 layout: layouts/base.njk
 title: "Asset Registry Software: One Record Per Asset | Assetas"
 description: "Every asset in one searchable registry — nameplate data, maintenance history, telemetry, and inspections, each mapped to the requirements it must satisfy."
-# Built twice: /assets.html and /assets/index.html. The assets/ folder holds the hidden child pages
-# (telemetry, compliance, operations), so whichever way GitHub Pages resolves /assets, the page is there.
+# Built twice: /assets.html and /assets/index.html. The assets/ folder holds redirect pages for the
+# removed child pages (telemetry, compliance, operations), so whichever way GitHub Pages resolves /assets, the page is there.
 pagination:
   data: outputs
   size: 1
@@ -139,8 +139,8 @@ tour: true
     <div class="section-head section-head--run">
       <h2 class="headline-run">Follow the record deeper. <span>The same asset record carries your sensor data, your environmental obligations, and your engineering information.</span></h2>
     </div>
-    {#- Routes to the hidden child pages (/assets/operations from the
-        association card) or to the Platform page that covers each topic. The art variants are styles, not topics: work
+    {#- Routes to the Platform page that covers each topic; the association card has no link until the
+        operations page is recreated under the root. The art variants are styles, not topics: work
         uses --depreciation, evaluation --attributes, emissions --anomaly. The dropped "One record, three uses" bento's
         drawings (img/assets/condition.webp, registry.webp, criticality.webp) stay in the repo. -#}
     <div class="rail rail--story" role="group" aria-label="What the asset record holds">
@@ -199,7 +199,6 @@ tour: true
             <h3 class="rail-card-title">Asset association</h3>
           </div>
           <p>Parent, child, and associated assets in one hierarchy.</p>
-          <a class="text-action" href="/assets/operations">See asset relationships</a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--documentation">

@@ -3,5 +3,6 @@
   { "from": "/inquiry-services-page", "to": "/contact", "note": "Retired booking page" },
   { "from": "/platform/emissions", "to": "/emissions", "note": "Emissions moved out of Platform" },
   { "from": "/assets/compliance", "to": "/compliance", "note": "Duplicate of /compliance, removed" },
-  { "from": "/assets/telemetry", "to": "/telemetry", "note": "Duplicate of /telemetry, removed" }
+  { "from": "/assets/telemetry", "to": "/telemetry", "note": "Duplicate of /telemetry, removed" },
+  { "from": "/assets/operations", "to": "/assets", "note": "Removed; to be recreated under the root" }
 ]
