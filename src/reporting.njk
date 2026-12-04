@@ -10,6 +10,7 @@ cta:
   heading: "Bring the report you rebuild every month."
   text: "Thirty minutes. We build it live from your own records, filters and all, and you decide if it holds up."
   second: { button: "Talk to our engineer", url: "/contact" }
+videos: ["building-a-report-with-ai"]
 ---
 {#- Laid out after /forms, varied: a blue hero over a slowly moving data mesh (.hero--data, partials/hero-data.njk;
     its top blends into the menu bar; by request Dec 3, 2026), headline only (the drawn report card beside it was taken out
@@ -444,6 +445,41 @@ cta:
       </li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="https://api.assetas.com/scalar/">Read the API reference ↗</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- FAQ (Dec 4, 2026, for search depth): every answer restates what this page already says. -#}
+    <div class="section-head section-head--run">
+      <h2>What report owners ask.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do I need SQL to build a report?</summary>
+        <div><p>No. Type the report as a sentence. The report AI writes the data source, columns, filters, and sort, each written out where you can check it and change it.</p></div>
+      </details>
+      <details>
+        <summary>How do I know the AI built the right query?</summary>
+        <div><p>Rows show before anything is saved, and every filter is a line you can read. A wrong filter shows up as wrong rows now, not as a wrong total after the report goes out.</p></div>
+      </details>
+      <details>
+        <summary>Can a report run on a schedule?</summary>
+        <div><p>Yes. Send it on a schedule with a CSV or Excel file attached, pin it to a dashboard, or pull its rows over the API.</p></div>
+      </details>
+      <details>
+        <summary>Can we file in the agency's own format?</summary>
+        <div><p>Yes. Map report fields to your own Word or Excel template once, and every run fills the file you actually submit.</p></div>
+      </details>
+      <details>
+        <summary>Does sharing a report widen who sees the data?</summary>
+        <div><p>No. Reports follow the same sign-in, roles, and audit trail as every other record, and a report returns only what its viewer is allowed. A link outside the login opens only from your IP allow list.</p></div>
+      </details>
+      <details>
+        <summary>Can we pull report data into our data warehouse?</summary>
+        <div><p>Yes. The read API returns any saved report's rows as JSON, and every list filters by created or changed date, so a nightly sync pulls only the changes.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 

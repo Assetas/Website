@@ -1,5 +1,6 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import site from "./src/_data/site.js";
 
 // "/contact.html" -> "/contact". GitHub Pages serves extensionless URLs from .html files.
@@ -35,6 +36,24 @@ export default function (eleventyConfig) {
   );
 
   eleventyConfig.addFilter("cleanUrl", cleanUrl);
+
+  // The page's share card from tools/og-images.mjs (static/img/og/<slug>.jpg; home is index), or "" if none.
+  eleventyConfig.addFilter("ogImageFor", (url) => {
+    const slug = cleanUrl(url).replace(/^\//, "") || "index";
+    return existsSync(`src/static/img/og/${slug}.jpg`) ? `/static/img/og/${slug}.jpg` : "";
+  });
+
+  // BreadcrumbList trail for a page, from the header menus in nav.json: [menu] for a menu's own page,
+  // [menu, child] for a page in its menu. Pages outside the header menus get [] (no breadcrumb data).
+  eleventyConfig.addFilter("breadcrumbs", (url, nav) => {
+    const path = cleanUrl(url);
+    for (const menu of nav.header) {
+      if (menu.url === path) return [menu];
+      const child = (menu.children || []).find((c) => c.url === path);
+      if (child) return [menu, child];
+    }
+    return [];
+  });
 
   // The pages in the sitemap as JSON, [{ url, label, title, text }], for the 404 page's script: it forwards
   // near-miss URLs and suggests the closest pages. The label is the page's name in nav.json when it

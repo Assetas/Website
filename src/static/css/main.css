@@ -71,7 +71,7 @@ a { color: inherit; }
 .header-inner > :is(.logo, .menu-toggle):focus-visible { outline-color: var(--color-focus-on-dark); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 4.5rem; }
 .logo { display: flex; align-items: center; flex: none; }
-.logo img { width: 140px; height: auto; }
+.logo img { width: 150px; height: auto; }
 .site-nav a { text-decoration: none; }
 .nav-list, .panel-grid { list-style: none; margin: 0; padding: 0; }
 .link-signin { color: var(--color-on-fill); font-weight: 500; white-space: nowrap; }
@@ -134,11 +134,13 @@ a { color: inherit; }
 /* Desktop: mega panel */
 @media (min-width: 64rem) {
   .header-inner { min-height: 5rem; align-items: stretch; }
-  /* One baseline across the header, two thirds of the way down (53px of 80): the logo's wordmark sits on the
-     same line as the menu, Sign in and button text. The logo is pinned to the bottom with padding (its
-     wordmark baseline is 1.4px above the SVG's bottom edge), and the nav is pushed down to meet it. */
-  .logo { align-items: flex-end; padding-bottom: calc(5rem / 3 - 1.4px); }
-  .logo img { width: 160px; }
+  /* One baseline across the header, 53px down of 80: the logo's wordmark sits on the same line as the
+     menu, Sign in and button text. The logo is pinned to the bottom with padding (at 180px wide its
+     wordmark baseline is 1.575px above the SVG's bottom edge), and the nav is pushed down to meet it.
+     The baseline is a whole pixel, so the letters' bottom edges stay crisp; 180px keeps the thin serif
+     strokes above one device pixel. */
+  .logo { align-items: flex-end; padding-bottom: calc(27px - 1.575px); }
+  .logo img { width: 180px; }
   .menu-toggle, .drawer-head, .nav-acc { display: none; }
   .site-nav { display: flex; flex: 1; justify-content: space-between; align-items: stretch; gap: var(--space-4); padding-left: 5%; padding-top: 0.87rem; }
   .nav-list, .nav-item { display: flex; }
@@ -181,7 +183,8 @@ a { color: inherit; }
   .panel-grid--photos a:hover .panel-photo img { transform: scale(1.06); }
 }
 @media (min-width: 64rem) and (max-width: 79.99rem) {
-  .logo img { width: 140px; }
+  .logo { padding-bottom: calc(27px - 1.4px); }
+  .logo img { width: 160px; }
   .site-nav { gap: var(--space-3); padding-left: 2%; }
   .nav-list { gap: 0; }
   .nav-top { padding: 0 0.75rem; }

@@ -1,0 +1,45 @@
+{
+  "_comment": "VideoObject data for search (_data/videoData.json; base.njk prints one per name in a page's `videos` front matter). The file is static/video/<key>.mp4, its poster <key>.jpg. name and description follow each video's caption on the page; uploadDate is when it was first published on this site; duration is ISO 8601. Update duration when a video is re-cut.",
+  "managing-assets": {
+    "name": "The asset record in Assetas",
+    "description": "The asset record in 90 seconds: ten stops, from nameplate details to emissions and book value.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M30S"
+  },
+  "importing-compliance-regulations": {
+    "name": "Importing permits and regulations with AI",
+    "description": "Upload a permit or rule, and AI extracts each requirement with its type, interval, and start date.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M26S"
+  },
+  "creating-a-new-form": {
+    "name": "Creating a Smart Form from a PDF",
+    "description": "From your PDF to a field-ready form in under a minute.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M"
+  },
+  "oil-and-gas-explainer": {
+    "name": "Assetas for oil & gas",
+    "description": "Full-lifecycle asset management for wells, tanks, and pipelines, with EPA, PHMSA, and state commission requirements tracked in the same system that runs your operations.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M30S"
+  },
+  "building-a-report-with-ai": {
+    "name": "Building a report with AI",
+    "description": "Typed as one sentence, saved as a report: active Colorado engines of 500 hp or more, with a photo of each.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M18S"
+  },
+  "telemetry-and-anomaly-detection": {
+    "name": "Telemetry and anomaly detection",
+    "description": "Readings load on their own, and each one is checked against its expected range.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M41S"
+  },
+  "trek-overview": {
+    "name": "A field shift in Trek",
+    "description": "A tour of Trek, the Assetas field app: tasks, evaluations, forms, documents, and the outbox that syncs work done offline.",
+    "uploadDate": "2026-11-17",
+    "duration": "PT1M44S"
+  }
+}
