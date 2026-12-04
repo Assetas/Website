@@ -10,6 +10,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   eleventyConfig.addPassthroughCopy({ "src/static": "static" });
+  // Browsers and crawlers request /favicon.ico whatever the <link rel="icon"> says.
+  eleventyConfig.addPassthroughCopy({ "src/static/img/brand/favicon.ico": "favicon.ico" });
 
   // Absolute URL for canonical tags and the sitemap.
   eleventyConfig.addFilter("absoluteUrl", (path) =>

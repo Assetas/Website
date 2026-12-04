@@ -7,8 +7,8 @@
   {%- if description %}
   <meta name="description" content="{{ description }}">
   {%- endif %}
-  {%- if site.noindex %}
-  <meta name="robots" content="noindex, nofollow">
+  {%- if site.noindex or noindex %}
+  <meta name="robots" content="noindex{% if site.noindex %}, nofollow{% endif %}">
   {%- endif %}
   {%- set canonical = (canonicalPath or (page.url | cleanUrl)) | absoluteUrl %}
   <link rel="canonical" href="{{ canonical }}">
