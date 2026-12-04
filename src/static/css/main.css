@@ -270,7 +270,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-visual img { margin-inline: auto; background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
 .hero-visual .mock { max-width: 36rem; margin-inline: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }  /* a drawn card in place of an image (/telemetry) */
 
-/* Station hero (/platform/emissions): the night hero's .hero-photo (see /telemetry) with a compressor station
+/* Station hero (/emissions): the night hero's .hero-photo (see /telemetry) with a compressor station
    photo filling the hero edge to edge, under a navy wash heaviest on the left behind the headline, its top fading
    into the menu bar's navy (.hero-photo::after). Beside the headline, .hud-panels: home's glass dashboard panels in
    an SVG of their own (.engine-links and the .engine-* marks of the engine hero, below), not tied to the photo, so
@@ -296,7 +296,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hud-panels .engine-panel { animation: none; }  /* the panels and tiles stand still; only their contents move */
 }
 
-/* Fan-out (/platform/emissions, "One event. Six outputs."; /reporting, one saved report to its four destinations on a
+/* Fan-out (/emissions, "One event. Six outputs."; /reporting, one saved report to its four destinations on a
    0 0 100 400 viewBox): one event on the left, curves to its outputs on the right, each a card with its title (h3) and one or two sentences. From 48rem the outputs share equal rows, so
    each curve's end (the SVG's 50, 150 … 550 of 600) meets the middle of its card. Pointing at an output lights its
    curve. With data-play-once (menu.js) the curves sweep out and the outputs follow, once; without JS or with reduced
@@ -589,7 +589,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .faq summary::after { content: "+"; color: var(--color-body); }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details > div { padding: 0 var(--space-3) var(--space-2); font-size: var(--text-small); }
-/* Stacking cards (/telemetry FAQ, every answer open; /platform/emissions chain): the section head beside a numbered pile of cards. Each card sticks a
+/* Stacking cards (/telemetry FAQ, every answer open; /emissions chain): the section head beside a numbered pile of cards. Each card sticks a
    little lower than the one before (--i) and takes a little more of the ice tint, so as the page scrolls the cards
    slide up over each other and leave their tops showing, like a stack of index cards. From 64rem the head sits in
    the left column and sticks with them. Sticky only, no script; with reduced motion it behaves the same, since the
@@ -603,7 +603,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .faq-card::before { content: counter(faq, decimal-leading-zero); display: block; margin-bottom: var(--space-3); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent-text); }  /* shows in the strip above the next card */
 .faq-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; color: var(--color-text); }
 .faq-card p { margin: 0; max-width: 40rem; color: var(--color-body); }
-/* A card with a product screen (/platform/emissions, the calculation chain): the screen fills a frame under the text,
+/* A card with a product screen (/emissions, the calculation chain): the screen fills a frame under the text,
    cropped from its top unless the figure sets --focus (an object-position). Phones keep the cards in a plain column,
    since cards of different heights would show the taller ones under the shorter. From 64rem every card is one height,
    the frame taking what the text leaves, so a card stacked over another always covers it. */
@@ -852,7 +852,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement--lines { position: relative; isolation: isolate; overflow: hidden; }
 .statement-lines { position: absolute; z-index: -1; top: 50%; right: 0; width: min(44rem, 85%); max-width: none; height: auto; transform: translateY(-50%); opacity: 0.3; filter: invert(1); mix-blend-mode: screen; }
 .statement--lines .text-action { margin-top: var(--space-3); color: var(--color-on-fill); }
-/* Screen statement (/platform/emissions): a taller band with a product screen behind the text, pinned top center at
+/* Screen statement (/emissions): a taller band with a product screen behind the text, pinned top center at
    about two-thirds of the page wide so most of it shows, its bottom fading into the navy, under a navy wash heavy
    enough that the white text keeps its contrast. The screen is decorative (alt=""). */
 .statement--screen { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(6rem, 16vw, 13rem); }
@@ -1367,7 +1367,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-split { display: grid; gap: var(--space-5); align-items: center; }
 @media (min-width: 64rem) {
   .hero-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .hero-split--wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }  /* a wider visual, for a photo with panels drawn over it (/platform/emissions) */
+  .hero-split--wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }  /* a wider visual, for a photo with panels drawn over it (/emissions) */
   .hero--poster.hero--product .hero-copy { max-width: none; }
 }
 /* Product shots: a record card (styled like the /assets hero image) with the Trek phone standing over its
@@ -2282,7 +2282,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stepper:not(.is-ready) .stepper-media, .stepper:not(.is-ready) .stepper-item::before { transition: none !important; }  /* none on first paint */
 .stepper.is-live .stepper-media.is-active { opacity: 1; visibility: visible; transform: none; transition: opacity 0.4s var(--ease), transform 0.6s var(--ease), visibility 0s; }
 .stepper-media img { max-width: 34rem; height: auto; }
-/* Report run (/platform/emissions, the last stacking card; /reporting templates, in a .template-run frame): three screens stacked on one spot that play in order
+/* Report run (/emissions, the last stacking card; /reporting templates, in a .template-run frame): three screens stacked on one spot that play in order
    once it scrolls into view (data-play-once: data in Assetas, the agency template and year with a press on
    Generate, the generated file), with a row of labels under them lit in step. About 3.5 s and it ends on the last
    screen, so no pause control (WCAG 2.2.2). Held on the first screen until it plays; without JS or with reduced

@@ -44,7 +44,7 @@
         { "label": "Smart Forms", "url": "/forms", "icon": "forms.svg", "blurb": "Offline forms with photos, GPS, and signatures" },
         { "label": "Compliance", "url": "/compliance", "icon": "compliance.svg", "blurb": "Permits and findings tracked against the rules" },
         { "label": "Telemetry", "url": "/telemetry", "icon": "sensor-feeds.svg", "blurb": "Sensor feeds with anomaly detection" },
-        { "label": "Emissions", "url": "/platform/emissions", "icon": "regulatory-emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
+        { "label": "Emissions", "url": "/emissions", "icon": "regulatory-emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
         { "label": "AI", "url": "/ai", "icon": "ai-node.svg", "blurb": "Models that run on governed, traceable history" },
         { "label": "Reporting", "url": "/reporting", "icon": "aggregate.svg", "blurb": "Audit-ready reports from asset and field data" },
         { "label": "Workflows", "url": "/workflows", "icon": "workflows.svg", "blurb": "Route work orders and escalate overdue items" },

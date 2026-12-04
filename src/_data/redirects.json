@@ -1,4 +1,5 @@
 [
   { "from": "/platform/about", "to": "/about", "note": "About page moved out of Platform" },
-  { "from": "/inquiry-services-page", "to": "/contact", "note": "Retired booking page" }
+  { "from": "/inquiry-services-page", "to": "/contact", "note": "Retired booking page" },
+  { "from": "/platform/emissions", "to": "/emissions", "note": "Emissions moved out of Platform" }
 ]

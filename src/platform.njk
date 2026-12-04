@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: "Operations & Compliance Platform: One Data Model | Assetas"
 description: "One data model joining assets, telemetry, inspections, and compliance. Telemetry ingestion, offline field capture, and a complete audit trail."
 # Built twice: /platform.html and /platform/index.html. The platform/ folder also holds
-# about.html and emissions.html, so whichever way GitHub Pages resolves /platform, the page is there.
+# the about.html and emissions.html redirect pages, so whichever way GitHub Pages resolves /platform, the page is there.
 pagination:
   data: outputs
   size: 1
@@ -256,7 +256,7 @@ cta:
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/regulatory-emissions.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Emissions</h3>
           <p>GHG inventory and permit limits calculated from the field records.</p>
-          <a class="rail-card-go" href="/platform/emissions"><span class="visually-hidden">See emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="rail-card-go" href="/emissions"><span class="visually-hidden">See emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/workflows.svg' | url }})" aria-hidden="true"></span>
