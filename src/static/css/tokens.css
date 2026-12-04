@@ -8,6 +8,37 @@
    deep navy carries the dark bands and the footer. Safety amber marks the main action on blue.
    Inter throughout. */
 
+/* Inter, self-hosted (Dec 4, 2026; SIL Open Font License): the variable Latin files from Google Fonts v20, weights
+   300-800 (italic 400-800) with the optical-size axis. The site's text needs no other subset; arrows, subscripts and
+   the other symbols outside this range come from the system font, as they did from Google. The upright file is
+   preloaded in base.njk. "Inter fallback" is Arial scaled to Inter's metrics, so the swap doesn't shift the layout; it covers the same range,
+   so symbols outside it still come from the system font. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: italic;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/inter-latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter fallback";
+  src: local("Arial");
+  size-adjust: 107.06%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   /* Ink and neutrals */
   --color-text: #021b4e;          /* Deep field navy: headings, primary text. 16.5:1 on white */
@@ -134,9 +165,9 @@
   --shadow-cutout-light: drop-shadow(0 24px 28px rgb(110 120 135 / 0.28)) drop-shadow(0 4px 8px rgb(110 120 135 / 0.18)); /* ...in light gray, for devices on the white desk hero */
 
   /* Fonts: Inter for everything (variable, with optical sizes) */
-  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-heading: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;   /* quotes and stat numbers */
+  --font-body: "Inter", "Inter fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: "Inter", "Inter fallback", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Inter", "Inter fallback", system-ui, -apple-system, "Segoe UI", sans-serif;   /* quotes and stat numbers */
 
   /* Type scale (fluid between ~390px and ~1440px wide) */
   --text-h1: clamp(2rem, 4.5vw + 0.75rem, 4.25rem);
