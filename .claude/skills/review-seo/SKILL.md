@@ -66,7 +66,7 @@ Answer in chat, in this shape:
 **Details**: one numbered entry per row, in the same order:
 - **Why:** one or two sentences on what it costs in search, specific to the page.
 - **Fix:** concrete, naming the file and the change. Write proposed titles, descriptions and headings in full, in the house voice, with their character counts.
-- **Note**, only when it applies: whether it needs a decision, waits on facts (and who must supply them), conflicts with a rule in `CLAUDE.md`, or is already in Open items ("in Open items").
+- **Note**, only when it applies: whether it needs a decision, waits on facts (and who must supply them), or conflicts with a rule in `CLAUDE.md`.
 
 **Page targets**: a table of every public page with its target query and either "ok" or the numbers of the suggestions that touch it. This shows nothing was skipped.
 
@@ -76,7 +76,7 @@ If the team will read it, offer once to publish the report as a page.
 
 ## Rules that shape the suggestions
 
-These come from `CLAUDE.md`. Re-read its Design rules, Voice and tone, and Open items before writing suggestions, because they change.
+These come from `CLAUDE.md`. Re-read its Design rules, Voice and tone, and Decided sections before writing suggestions, because they change.
 
 - **Production only.** The preview's `noindex`, `/Website/` prefix and `Disallow: /` are intentional. Never flag them.
 - **House voice for every proposed line.** Titles follow "<What it is> | Assetas" in under 60 characters. Descriptions run 120–160 characters, name the record types or regulations, and carry no call to action. American English, sentence case, no hype words.
@@ -90,4 +90,4 @@ These come from `CLAUDE.md`. Re-read its Design rules, Voice and tone, and Open 
 
 ## After the review
 
-When the user picks suggestions, make the changes in the templates and front matter, then run `npm run check` (with `--base` for the 8090 server, see `CLAUDE.md`). Copy rewrites are separate tasks under `CLAUDE.md`, so rewrite page text only for the items the user chose. Add any picked item that waits on facts or a decision to Open items. If the review shows a check here is wrong or missing, fix this skill too.
+When the user picks suggestions, make the changes in the templates and front matter, then run `npm run check` (with `--base` for the 8090 server, see `CLAUDE.md`). Copy rewrites are separate tasks under `CLAUDE.md`, so rewrite page text only for the items the user chose. Tell the user which picked items wait on facts or a decision, so they can track them. If the review shows a check here is wrong or missing, fix this skill too.

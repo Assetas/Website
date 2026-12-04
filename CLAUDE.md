@@ -2,9 +2,9 @@
 
 The www.assetas.com marketing site: Eleventy v3 + Nunjucks, deployed to GitHub Pages from the public repo `Assetas/Website`. Live since Dec 4, 2026; `assetas.github.io/Website/` forwards there.
 
-- **Open items** (end of file): read before starting. Remove what you finish and add what you leave unresolved.
+- **Open items are tracked outside this repo.** Tell the user what you leave unresolved; don't record to-dos here.
 - **Component details live in code comments**: the template, the script's header comment, or the `main.css` rule. Read them before you change a component, and update them when you do. This file only names components.
-- **Git history is the change log.** Keep dates and "by request" notes out of this file, except under Open items and Decided.
+- **Git history is the change log.** Keep dates and "by request" notes out of this file, except under Decided.
 
 ## Repo rules
 
@@ -181,7 +181,7 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 - Write regulations and agencies the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb), and don't expand acronyms the sector uses daily.
 - Capitalize product and module names: Assetas, Trek, Unified Asset Intelligence, Smart Forms & Tasks, Workflow Automation, Compliance & Emissions.
 
-**Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and add it to Open items.
+**Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and tell the user.
 
 **Copy changes are their own task.** Don't reword existing copy while you're doing something else.
 
@@ -203,48 +203,9 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 - The apex `@` has the four GitHub Pages A records (185.199.108–111.153) and four AAAA records (2606:50c0:8000–8003::153).
 - **Email is Microsoft 365. Leave MX, SPF, DKIM, autodiscover and the other TXT records alone**, including `google-site-verification` (Search Console).
 
-## Open items
+## Decided
 
-**Waiting on assets or input:**
-- `/ldar`: real screenshots for the five bento mocks (follow-up chain, Delay of Repair, hierarchy roll-up, emissions, export) and the hero record card (`hero-leak-record.webp`, sample data). Nothing on the page marks them as placeholders.
-- `/ai`:
-  - Real product screens for the six hero parade cards, which now show drawn cards with sample data. Start with frames of the anomaly recording (`video/anomaly-expected-value.mp4`) and the sentiment screen (`img/ai/sentiment-text-analysis.webp`).
-  - Object recognition card: the photo stamp's date and time (2026-07-18 18:42) is a placeholder. Replace it with the photo's real capture time; the GPS position is real.
-  - Sentiment card: its Reads line says inspection and work order notes, but the screen shows a survey response. Align one with the other.
-  - AI Assistant card: the follow-up question has the app's typo ("What data is need…"), and the animation types it the same way. Decide whether to re-capture.
-- `/workflows`: real screens for the three `.rail--cases` cards (`img/workflows/case-*.webp`, now drawn with sample data).
-- `/telemetry`: the hero has no visual. The drawn tag card is saved in `partials/telemetry-tags-card.njk`; a real tag or anomaly screen could go there instead.
-- `/compliance`: real screens for an `.hstack` after the authorities section (register, a permit and its conditions, requirements on an asset record, evidence, a submission). Also a compliance client story with sourced figures and a photo, for a `.proof-story` before the module rail.
-- Destinations that point to `/contact` for now:
-  - Documents for "Download brief" (`/defense`) and "Read the full story" (`/oilandgas`).
-  - A target for "Talk to our engineer" (`/ai`, `/reporting`, `/spcc`, `/telemetry`).
-- `/assets` build spec items waiting on product facts: an asset-class coverage table, the offline spec, an architecture, integrations and security page, import limits and a template, a reference data library, and a position on each standard.
-- Client quotes for home's Act and Report chapters.
-- `/privacy`:
-  - Needs legal review. It is dated July 24, 2017; keep its wording until the review. The review should also cover GA4, which runs with no consent banner.
-  - Its "Manage your GDPR Data Subject Rights" link returns 404 and needs the current form URL.
-- After go-live:
-  - Until Dec 18, 2026, watch Search Console → Indexing → Pages for 404s. `/platform/about`, `/inquiry-services-page` and old `/_files/…` links are expected.
-  - Keep the old host until about Jan 3, 2027, and confirm nothing depends on it before cancelling.
-  - Raise the GoDaddy TTLs (30 minutes now).
-- Preview analytics: create a separate GA4 property if preview data is wanted.
-
-**Backlog:**
-- **Spacing:** move the `page--spacious` values into the base `.section`, `.section--dark`, `.cta-band`, hero and `.section-head` rules, then drop the class. `/about`, the legal pages, `/trek-app-downloads` and `/ldar-rule-map` still use the base rhythm.
-- **Tokens:** replace the raw spacing values and font sizes left in `main.css`.
-- **Performance** (target 95+ in every Lighthouse category):
-  - 2x captures of the three `/platform` desk hero screens. Import them with `--quality 95` and no sharpening.
-  - `srcset` (`@11ty/eleventy-img`), with a real `sizes` per component.
-  - The closed menu panels still load their images (about 95 KB): `visibility` hides them, and `loading="lazy"` ignores that.
-  - Home's film loads its 13 screens (about 900 KB) up front.
-- **Accessibility:** captions or transcripts for any narrated video.
-- **Closing bands:** confirm `/contact`'s band.
-- **Sunrise:** `partials/sunrise.njk` with `.statement--fan` is on `/assets`, saved to reuse elsewhere.
-- **SEO:** rerun `review-seo` against the live site. "See Compliance & Emissions" links to `/compliance` keep the module name.
-- **Asset operations page:** recreate it under the root (book value, depreciation, runtime, condition). It was removed from `/assets/operations` on Dec 4, 2026; recover it from git history. Then point the `/assets` "Asset association" card at it, and confirm runtime-vs-book-value reporting and any depreciation methods besides declining balance.
-- **Pricing links:** add contextual links to `/pricing` beyond the header, footer and home teaser.
-
-**Decided (don't reopen without asking):**
+Don't reopen these without asking.
 - Industry, Programs and Platform stay the menu groups. `/oilandgas`, `/ldar` and `/spcc` stay separate pages. Pricing has no FAQ. Security stays under Platform.
 - Every claim, figure, client credit, piece of demo data and regulatory statement on the site as of Dec 4, 2026 is confirmed.
 - The images supplied for the site were created by Assetas; the `/forms` pump jack photo is a licensed iStock image. Don't flag their source or license.
