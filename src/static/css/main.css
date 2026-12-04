@@ -847,6 +847,11 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement p + p { color: var(--color-on-dark-muted); }
 @media (min-width: 48rem) { .statement:not(.statement--fan) p { max-width: 66.667vw; margin-inline: auto; } }  /* two-thirds of the page wide, so the line breaks shorter */
 .statement em { font-style: normal; color: var(--color-amber); }
+/* Lines statement (/workflows): the navy band over a gray-on-white line drawing, inverted to light lines with its
+   white ground dropped by screen, set to the right; a link under the line. Decorative (alt=""). */
+.statement--lines { position: relative; isolation: isolate; overflow: hidden; }
+.statement-lines { position: absolute; z-index: -1; top: 50%; right: 0; width: min(44rem, 85%); max-width: none; height: auto; transform: translateY(-50%); opacity: 0.3; filter: invert(1); mix-blend-mode: screen; }
+.statement--lines .text-action { margin-top: var(--space-3); color: var(--color-on-fill); }
 /* Screen statement (/platform/emissions): a taller band with a product screen behind the text, pinned top center at
    about two-thirds of the page wide so most of it shows, its bottom fading into the navy, under a navy wash heavy
    enough that the white text keeps its contrast. The screen is decorative (alt=""). */
@@ -2309,7 +2314,8 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-steps { list-style: none; margin: 0; padding: var(--space-3); display: grid; gap: var(--space-3); }
 .approach-step { --num-col: 2.25rem; --num-gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }  /* the number keeps its own column; the run and the screen share one left edge after it */
 .approach-step-head { display: flex; align-items: flex-start; gap: var(--num-gap); }
-.approach-num { flex: none; width: var(--num-col); font-size: var(--text-h2); font-style: italic; font-weight: 300; line-height: 1; color: var(--color-border-input); }  /* muted: 3.5:1, for large text */
+.approach-num { flex: none; width: var(--num-col); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--color-amber-dark); }  /* set like the rule-anatomy words (.stat-row--formats .stat), in dark amber (4.87:1 on white), with a period (Dec 3, 2026) */
+.approach-num::after { content: "."; }
 .approach-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; color: var(--color-dark); }  /* a headline run: the title, then its line in the softer voice */
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
 .approach-shot { display: block; width: calc(100% - var(--num-col) - var(--num-gap)); max-width: 30rem; height: auto; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
@@ -2545,6 +2551,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .approach-step > .text-action { align-self: start; margin: var(--space-1) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
+  .approach--solo { grid-template-columns: minmax(0, 1fr); }  /* steps only, no lead panel (/workflows) */
   .approach-lead { position: sticky; top: calc(var(--sticky-top) + var(--space-3)); align-self: start; min-height: calc(100vh - var(--sticky-top) - 2 * var(--space-3)); margin: var(--space-3) 0 var(--space-3) var(--space-3); border-radius: var(--radius); padding: var(--space-5); }
   .approach-steps { padding: var(--space-4); gap: var(--space-4); }
   /* One height for every card, so a card stacked over a taller one never lets the taller one show beneath it;
@@ -2706,6 +2713,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row--formats li { padding: 0 var(--space-2); border-left: 0; }
 .stat-row--formats .stat { margin-bottom: var(--space-1); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; color: var(--color-text); }
 .stat-row.stat-row--formats p:not(.stat):not(.stat-source) { margin-inline: auto; max-width: 16rem; font-size: var(--text-small); line-height: 1.45; color: var(--color-muted); }
+.stat-row--formats.stat-row--start { text-align: start; }
+.stat-row--formats.stat-row--start li { padding-inline: 0 var(--space-3); }
+.stat-row.stat-row--formats.stat-row--start p:not(.stat):not(.stat-source) { margin-inline: 0; }  /* left-aligned words row (/workflows, Dec 3, 2026) */
 .burst { position: relative; margin: var(--space-4) 0 0; height: clamp(24rem, 18rem + 18vw, 36rem); overflow: hidden; border-radius: var(--radius-lg);
   background: radial-gradient(ellipse 30% 55% at 50% 100%, var(--color-amber-light), color-mix(in srgb, var(--color-amber-light) 55%, transparent) 45%, transparent 75%),
               radial-gradient(ellipse 70% 105% at 50% 100%, color-mix(in srgb, var(--color-chart-highlight) 55%, transparent), color-mix(in srgb, var(--color-chart-highlight) 20%, transparent) 60%, transparent 85%),
@@ -3149,3 +3159,53 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    animations that run only beside one (:has(> .loop-toggle)) still play, and still stop offscreen and under reduced
    motion. Note: motion over 5 s without a pause control falls short of WCAG 2.2.2. */
 .page--no-pause .loop-toggle { display: none; }
+
+/* Network hero (/workflows): the light hero over a drawing of linked nodes (img/workflows/hero-network.png), behind
+   the centered headline, cleared under it; colored rings pulse out of its hubs at uneven intervals (each span sets
+   --x, --y, --c, --r, --d, --t in the markup). data-loop gives the pause button; still with reduced motion. */
+.hero.hero--network { display: grid; align-items: center; min-height: min(44rem, 80vh); padding-block: var(--space-section-lg); text-align: center; }  /* taller, headline centered over the drawing (Dec 3, 2026) */
+.hero--network .hero-copy { max-width: 52rem; margin-inline: auto; }
+.hero--network .headline-run { margin-inline: auto; }
+.hero--network .hero-network { position: absolute; z-index: -1; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.hero--network .hero-network::after { content: ""; position: absolute; inset: 0; z-index: 2; background: radial-gradient(ellipse 50% 42% at 50% 50%, color-mix(in srgb, var(--color-bg) 96%, transparent) 0%, color-mix(in srgb, var(--color-bg) 85%, transparent) 55%, transparent 100%); }  /* a soft white clearing under the headline */
+.hero-network-art { position: relative; width: max(100%, 64rem); aspect-ratio: 842 / 440; flex: none; }
+.hero-network-art > img { display: block; width: 100%; height: auto; opacity: 0.75; }
+.hero-network-pulses { position: absolute; inset: 0; z-index: 1; }
+.hero-network-pulses span { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 0.42rem); aspect-ratio: 1; margin: calc(var(--r) * -0.21rem) 0 0 calc(var(--r) * -0.21rem); border-radius: 50%; background: var(--c); opacity: 0; animation: network-pulse var(--t) ease-out var(--d) infinite; }
+.hero-network-pulses span::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--c); animation: network-ring var(--t) ease-out var(--d) infinite; }
+@keyframes network-pulse { 0%, 100% { opacity: 0; transform: scale(0.6); } 6% { opacity: 0.9; transform: scale(1.15); } 18% { opacity: 0; transform: scale(1); } }
+@keyframes network-ring { 0% { opacity: 0.8; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(3.2); } }
+.hero--network:is(.is-paused, .is-offscreen) .hero-network-pulses span, .hero--network:is(.is-paused, .is-offscreen) .hero-network-pulses span::after { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .hero-network-pulses { display: none; } }
+
+/* Case rail (/workflows "Any record can start a workflow", after stripe.com/startups): the head with its arrows on
+   the right, tabs that name each card over a progress bar (filled up to the card in view; rail.js marks it
+   .is-current), then wide cards in a track that runs to both edges of the page, so the next card is cut by the
+   right edge. Each card: copy on top, art on a gray panel below. */
+.rail-cases-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--space-3); }
+.rail-cases-head .section-head { flex: 0 0 min(60%, 100%); max-width: none; }
+.rail-cases-head .headline-run { max-width: none; }  /* the head spans 60% of the container (Dec 3, 2026) */
+.rail-cases-head .rail-controls { margin: 0; }
+.case-tabs { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: var(--space-4) 0 var(--space-3); padding: 0; }
+.case-tabs a { display: grid; gap: 0.2rem; padding-top: var(--space-2); border-top: 3px solid var(--color-border); text-align: center; text-decoration: none; color: var(--color-text); transition: border-color 0.3s var(--ease); }
+.case-tabs b { font-weight: 600; }
+.case-tabs span { font-size: var(--text-small); color: var(--color-muted); }
+.case-tabs li:has(~ li .is-current) a, .case-tabs a.is-current { border-top-color: var(--color-brand); }
+.case-tabs a:hover b { color: var(--color-link); }
+.rail--cases { --bleed: calc(max(0px, (100vw - var(--container)) / 2) + var(--space-3)); }  /* from the page edge to the container's text edge */
+.rail--cases .rail-track { list-style: none; margin-block: 0; margin-inline: calc(var(--bleed) * -1); padding-inline: var(--bleed) max(var(--bleed), calc(100vw - var(--bleed) - min(36rem, 82vw))); scroll-padding-inline: var(--bleed);  /* room after the last card, so it can come to the start and its tab light up */ grid-auto-columns: min(36rem, 82vw); gap: var(--space-3); }
+.rail--cases .rail-track { grid-template-rows: auto 1fr; }  /* copy row, art row: shared by every card through subgrid, so the copy blocks match in height and the art starts on one line */
+.case-slide { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); overflow: hidden; }
+.case-copy { padding: var(--space-4) var(--space-4) var(--space-3); }
+.case-copy h3 { margin: 0 0 var(--space-1); }
+.case-copy p { margin: 0; color: var(--color-muted); }
+.case-art { display: grid; place-items: start center; min-height: 18rem; padding: var(--space-4); background: var(--color-section-alt); }
+.case-art img { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
+
+/* Section head width (Dec 3, 2026, by request): every section head spans 60% of its container from 48rem up,
+   unless it sits beside an image or the sticky FAQ cards (.split, .capability, .faq-split columns, where it fills its column). */
+@media (min-width: 48rem) {
+  .section-head, .section-head--run { max-width: 60%; }
+  .section-head .headline-run { max-width: none; }
+  :is(.split, .capability, .faq-split) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
+}

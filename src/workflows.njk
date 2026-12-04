@@ -1,76 +1,155 @@
 ---
 layout: layouts/base.njk
 title: "Workflow Automation: Work Orders & Escalation | Assetas"
-description: "Turn findings into action automatically. Route work orders, trigger corrective actions, escalate overdue items, and notify the right crew — no re-keying."
+description: "Connect assets, field data, and crews with rules that route work orders, escalate overdue items, and log every step, with no re-keying."
 permalink: /workflows.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See how automation becomes owned work."
   text: "Thirty minutes on one finding from your field: its rule, its owner, and its escalation path."
   second: { button: "See the platform", url: "/platform" }
 ---
-{#- Laid out after the finished Platform pages, varied: the light hero keeps its escalation card; the anatomy of a
-    rule as a stat row of words (centered); one failed berm check followed through the four stages in home's sticky
-    approach cards (.approach), each with its drawn card; where workflows run, on the gray band; the closing band.
-    Every drawn card is sample data (TSK-3391, berm B-12, M. Ortega). -#}
-<section class="hero hero--light">
-  <div class="container hero-split">
-    <div class="hero-copy">
-      <h1 class="headline-run">Where every alert meets its owner. <span>A failed inspection, an overdue work order, an out-of-range reading: each one assigned, escalated, and logged by rules you set.</span></h1>
+{#- Theme (Dec 3, 2026): assets, data, and people joined by rules. The light network hero, headline centered, no visual; the anatomy of a
+    rule as a stat row of words (centered); one LDAR inspection (Elm Ridge Gas Plant, four findings) followed through the four parts of the rule (Trigger, Condition, Action, Escalation, Dec 3, 2026) in home's sticky
+    approach cards (.approach), each with its drawn card; the old navy lead panel as a navy statement under the steps, over the arc drawing; the escalation card (the old hero visual) in a split row; where workflows run, on the gray band; the closing band.
+    Every drawn card is sample data (Elm Ridge Gas Plant, tags LDR-1042 to LDR-1078, WO-33915, M. Ortega, Nov 17 to 18). -#}
+<section class="hero hero--light hero--network" data-loop>
+  {#- The network drawing (supplied Dec 3, 2026) behind the hero; each span pulses one colored hub, its color, place
+      (percent of the 842 x 440 drawing), size, delay and period set here so the pulses fall out of step. -#}
+  <div class="hero-network" aria-hidden="true">
+   <div class="hero-network-art">
+    <img src="/static/img/workflows/hero-network.png" width="842" height="440" alt="">
+    <div class="hero-network-pulses">
+      <span style="--x:4.8%; --y:52.7%; --c:#f5a01a; --r:9; --d:0s; --t:5.5s"></span>
+      <span style="--x:8.1%; --y:44.5%; --c:#f5a01a; --r:5; --d:3.1s; --t:6.9s"></span>
+      <span style="--x:12.2%; --y:71.1%; --c:#f5a01a; --r:5; --d:6.4s; --t:8.2s"></span>
+      <span style="--x:20.8%; --y:33.0%; --c:#d9df1f; --r:9; --d:1.7s; --t:6.1s"></span>
+      <span style="--x:36.6%; --y:44.3%; --c:#00a86b; --r:9; --d:4.6s; --t:7.5s"></span>
+      <span style="--x:38.6%; --y:35.9%; --c:#00a86b; --r:5; --d:8.2s; --t:8.9s"></span>
+      <span style="--x:26.1%; --y:76.6%; --c:#79c143; --r:9; --d:2.6s; --t:6.7s"></span>
+      <span style="--x:57.4%; --y:34.1%; --c:#00aeef; --r:9; --d:5.3s; --t:8.1s"></span>
+      <span style="--x:55.5%; --y:73.2%; --c:#00a9b5; --r:9; --d:0.9s; --t:6.0s"></span>
+      <span style="--x:52.3%; --y:62.0%; --c:#00a9b5; --r:5; --d:7.1s; --t:7.3s"></span>
+      <span style="--x:71.6%; --y:17.7%; --c:#ee3a96; --r:9; --d:3.8s; --t:8.7s"></span>
+      <span style="--x:73.9%; --y:52.3%; --c:#8b2a90; --r:9; --d:6.9s; --t:6.6s"></span>
+      <span style="--x:74.6%; --y:36.4%; --c:#8b2a90; --r:5; --d:1.2s; --t:7.9s"></span>
+      <span style="--x:93.2%; --y:57.5%; --c:#c0198f; --r:9; --d:4.2s; --t:5.8s"></span>
+      <span style="--x:86.1%; --y:37.0%; --c:#c0198f; --r:5; --d:7.8s; --t:7.2s"></span>
     </div>
-    <div class="hero-visual">
-      <img src="/static/img/workflows/hero-escalation-chain.webp" width="569" height="350" fetchpriority="high" alt="Escalation chain for a failed BMP inspection on berm B-12, triggered at 7:14 AM: found and logged with a photo and reading attached (done), auto-assigned to the field supervisor by location and role (done), and escalating because the SLA is at risk with 2 hours to breach (in progress).">
+   </div>
+  </div>
+  <div class="container">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where assets, data, and people meet. <span>Workflow Automation joins the asset record, the readings and forms on it, and the crew who own it, so every event reaches the right person with its data attached.</span></h1>
     </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run section-head--center">
-      <h2 class="headline-run">Every rule, four parts. <span>Configured without code, applied every time the event happens, logged every time it runs.</span></h2>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Clear handoffs, owned work, fewer steps. <span>From a one-person fix to a corrective and preventive action that runs across operations, EHS, and a contractor, the same rules carry it through.</span></h2>
     </div>
-    <ul class="stat-row stat-row--formats" data-count="off">
-      <li><p class="stat">Trigger</p><p>A failed inspection, a form answer, a limit threshold, or an overdue task.</p></li>
-      <li><p class="stat">Condition</p><p>Asset criticality, location, role, or requirement type.</p></li>
-      <li><p class="stat">Action</p><p>Create a task, assign it, notify, or start another path.</p></li>
-      <li><p class="stat">Escalation</p><p>Supervisor, then manager, when the deadline passes with no action.</p></li>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Communication that reaches the crew</h3><p>Each notice goes to the person the rule names, with the asset, the reading, and the photo attached. No forwarded emails, no lost threads.</p></li>
+      <li><h3>Accountability on the record</h3><p>Every work order and task has one owner, a due date, and an escalation path. Who knew, who acted, and when is logged as it happens.</p></li>
+      <li><h3>Fewer steps from finding to fix</h3><p>Rules replace the re-keying, the chasing, and the status calls, so the repair starts when the inspection is submitted.</p></li>
     </ul>
-    <div class="approach">
-      <div class="approach-lead">
-        <img class="approach-photo" src="/static/img/forms/proof-pumpjack-tablet.webp" width="1600" height="900" loading="lazy" alt="">
-        <h2>Follow one failed berm check from the rule that caught it to the log that proves it.</h2>
-        <a class="text-action" href="/spcc">See SPCC programs</a>
-      </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every rule, four parts. <span>Each one ties an event on an asset to the data that qualifies it and the person who acts. Configured without code, logged every time it runs.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--formats stat-row--start" data-count="off">
+      <li><p class="stat">Trigger</p><p>An inspection finding, a form answer, a limit threshold, or an overdue work order.</p></li>
+      <li><p class="stat">Condition</p><p>Tag, location, role, criticality, or requirement type.</p></li>
+      <li><p class="stat">Action</p><p>Open a work order or task, assign it, notify, or start another path.</p></li>
+      <li><p class="stat">Escalation</p><p>Up the chain or across to a specialist, when a deadline nears or a priority calls for it.</p></li>
+    </ul>
+    <div class="approach approach--solo">
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>The rule fires. <span>Inspection result is Fail and the asset is high criticality, so a task opens and the supervisor is notified.</span></h3></div>
-          <img class="approach-shot" src="/static/img/workflows/rules-triggers.webp" width="512" height="277" loading="lazy" alt="Rule for a failed containment check, active on containment inspections: BMP failure escalates. Trigger: inspection result is Fail. Condition: asset criticality is High. Action: create a task and notify the supervisor.">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Trigger: the inspection logs a finding. <span>An LDAR inspection at Elm Ridge Gas Plant logs four findings, and the rule for LDAR findings picks up each tagged component.</span></h3></div>
+          <img class="approach-shot" src="/static/img/workflows/rules-triggers.webp" width="622" height="482" loading="lazy" alt="Rule for the LDAR inspection at Elm Ridge Gas Plant, marked Finding, applies to an LDAR inspection with 4 findings: LDAR finding to repair. Trigger: inspection result is Finding. Condition: tags LDR-1042, LDR-1057, LDR-1063, and LDR-1078. Action: create a work order and notify the supervisor. Due date: Nov 24 (7 days).">
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Routed by location and role. <span>The repair goes to the Dry Creek Pad field supervisor, due within 24 hours, not to a shared inbox.</span></h3></div>
-          <img class="approach-shot" src="/static/img/workflows/assignment-routing.webp" width="512" height="278" loading="lazy" alt="Task TSK-3391 assigned: repair containment berm B-12, auto-routed by location and role to M. Ortega, field supervisor, matched to Dry Creek Pad, due within 24 hours.">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Condition: the right tags, place, and role. <span>All four tagged components sit at Elm Ridge Gas Plant, so the rule routes the repair to the field technician who covers that plant.</span></h3></div>
+          <img class="approach-shot" src="/static/img/workflows/assignment-routing.webp" width="622" height="540" loading="lazy" alt="LDAR inspection with finding, work order WO-33915: repair four leaks at Elm Ridge Gas Plant (tags LDR-1042, LDR-1057, LDR-1063, LDR-1078), auto-routed by location and role to M. Ortega, field technician, matched to Elm Ridge Gas Plant, assigned Nov 17 at 7:15 AM, due Nov 24 (7 days).">
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Escalated on the clock. <span>No action in 24 hours, so it goes to the ops manager and waits for acknowledgment.</span></h3></div>
-          <img class="approach-shot" src="/static/img/workflows/escalation-paths.webp" width="512" height="314" loading="lazy" alt="Escalation for TSK-3391: assigned to M. Ortega at 7:15 AM, due in 24 hours with no action taken, SLA breached and escalated to the ops manager, manager notified and awaiting acknowledgment.">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Action: a work order, assigned and announced. <span>WO-33915 opens for M. Ortega with all four tags, due in 7 days, and the supervisor is notified. Each step is written to the log with its time.</span></h3></div>
+          <img class="approach-shot" src="/static/img/workflows/audit-trail.webp" width="622" height="401" loading="lazy" alt="LDAR inspection with finding, work order WO-33915, audit log: work order created automatically Nov 17 at 7:14 AM, assigned to M. Ortega at 7:15 AM, supervisor notified at 7:15 AM, due Nov 24 (7 days). Every entry logged automatically.">
         </li>
         <li class="approach-step" style="--i: 3">
-          <div class="approach-step-head"><span class="approach-num">4</span><h3>Logged as it happened. <span>Created, assigned, escalated, notified, each with its time. When the auditor asks who knew what and when, it's written down.</span></h3></div>
-          <img class="approach-shot" src="/static/img/workflows/audit-trail.webp" width="531" height="313" loading="lazy" alt="Audit log for TSK-3391: task created automatically at 7:14 AM, assigned to M. Ortega at 7:15 AM, escalated to the ops manager at 9:02 AM, manager notified at 9:04 AM. Every entry logged automatically.">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Escalation: by priority. <span>Two of four repairs done by Nov 20 on a PSM-covered unit, so the rule escalates to the ops manager and brings in the air quality engineer. When the auditor asks who knew what and when, it's written down.</span></h3></div>
+          <img class="approach-shot" src="/static/img/workflows/escalation-paths.webp" width="622" height="420" loading="lazy" alt="LDAR inspection with finding, work order WO-33915: assigned to M. Ortega Nov 17 at 7:15 AM, repairs partially completed Nov 20 at 9:33 AM (2 of 4 tags), PSM priority, escalated to the ops manager at 9:37 AM, air quality engineer notified at 9:37 AM for a delay of repair review.">
         </li>
       </ol>
     </div>
   </div>
 </section>
 
+<section class="section">
+  {#- Stripe-style case rail (after stripe.com/startups "Turn demand into revenue"): head and arrows, tabs over a
+      progress bar, then cards that run past the right edge of the page (rail.js, data-rail-to). -#}
+  <div class="container">
+    <div class="rail rail--cases" role="group" aria-label="Where workflows run">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Any record can start a workflow. <span>Platform data, digital forms, and maintenance signals run on the same rules.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ol class="case-tabs">
+        <li><a href="#wf-platform" data-rail-to="0"><b>Platform data</b> <span>Transform, process, check</span></a></li>
+        <li><a href="#wf-forms" data-rail-to="1"><b>Digital forms</b> <span>Finding, fix, close-out</span></a></li>
+        <li><a href="#wf-maintenance" data-rail-to="2"><b>Maintenance</b> <span>Runtime, sensors, alarms</span></a></li>
+      </ol>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide" id="wf-platform">
+          <div class="case-copy"><h3>Platform data</h3><p>Imported and calculated data is transformed, processed, and checked as it lands. A value that fails a quality check goes to its owner before it reaches a report.</p></div>
+          <div class="case-art"><img src="/static/img/workflows/case-data-check.webp" width="622" height="432" loading="lazy" alt="Data check workflow for daily gas volumes at Elm Ridge Gas Plant, 1,284 readings: transformed, units converted to mcf/day (done); processed, rolled up by meter and day (done); 3 values out of range, routed to the data owner (review)."></div>
+        </li>
+        <li class="case-slide" id="wf-forms">
+          <div class="case-copy"><h3>Digital forms</h3><p>A failed inspection or a field observation hands environmental's finding to operations for the fix, then back to environmental to verify and close it, on one record.</p></div>
+          <div class="case-art"><img src="/static/img/workflows/case-ldar-finding.webp" width="622" height="432" loading="lazy" alt="LDAR finding workflow for tag LDR-1042 at Elm Ridge Gas Plant, a leak with photo and OGI reading: environmental logs the finding (done), operations repairs it on work order WO-33915 (done), environmental verifies by re-monitoring, then closes it (pending)."></div>
+        </li>
+        <li class="case-slide" id="wf-maintenance">
+          <div class="case-copy"><h3>Preventive &amp; condition-based maintenance</h3><p>Runtime hours open preventive work at their interval; sensor codes and alarms open condition-based work when the reading calls for it.</p></div>
+          <div class="case-art"><img src="/static/img/workflows/case-maintenance.webp" width="622" height="432" loading="lazy" alt="Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant, 2 open: runtime at 2,000 hours opened a preventive work order (done), a vibration alarm opened a condition-based work order (open), next interval at 4,000 hours (scheduled)."></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="statement statement--lines">
+  <img class="statement-lines" src="/static/img/workflows/lead-arcs.webp" width="1200" height="1542" loading="lazy" alt="">
+  <div class="container">
+    <p>Every finding, from the rule that caught it to the log that proves it.</p>
+    <a class="text-action" href="/ldar">See workflow automation with LDAR program</a>
+  </div>
+</section>
+
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every module can start a workflow. <span>Wherever something needs to happen next.</span></h2>
+      <h2 class="headline-run">Wherever the work starts. <span>Inspections, work orders, deadlines, forms, transfers, and close-out run on the same rules.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Failed inspections</h3><p>A failed check becomes an assigned repair task the moment it's submitted.</p></li>
-      <li><h3>Overdue work orders</h3><p>The assignee is notified as the due date nears; the task escalates if it slips.</p></li>
+      <li><h3>Inspection findings</h3><p>A finding becomes an assigned repair work order the moment the inspection is submitted.</p></li>
+      <li><h3>Overdue work orders</h3><p>The assignee is notified as the due date nears; the work order escalates if it slips.</p></li>
       <li><h3>Regulatory deadlines</h3><p>Submissions route for review and sign-off as their due dates approach.</p></li>
       <li><h3>Form submissions</h3><p>A submitted form sends its notifications, files its documentation, and resets the next due date.</p></li>
       <li><h3>Asset transfers</h3><p>A transfer request starts dispatch, permitting, and sign-off from the same event.</p></li>
