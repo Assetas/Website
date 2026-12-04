@@ -2563,10 +2563,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--wide-cards :is(.shot-pan, .shot-seq) { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
   .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }
-/* A phone screen (/trek): set in a phone frame (a navy bezel with rounded corners) at a fixed width. Side by side
+/* A phone screen (/trek): set in a phone frame (a thin silver bezel with rounded corners, padded inside so the rounded corners never clip the screen) at a fixed width. Side by side
    (64rem and up), where the card's height is fixed, the phone runs past the card's bottom edge and is cut off there,
    so the screen stays wide; below that the whole phone shows. */
-.approach-step > .approach-shot--phone { flex: none; align-self: start; width: min(19rem, calc(100% - var(--num-col) - var(--num-gap))); max-width: none; height: auto; object-fit: initial; border: 0.65rem solid var(--color-dark-night); border-radius: 2.4rem; background: var(--color-dark-night); box-shadow: var(--shadow-soft); }
+.approach-step > .approach-shot--phone { flex: none; align-self: start; width: min(19rem, calc(100% - var(--num-col) - var(--num-gap))); max-width: none; height: auto; object-fit: initial; padding: 0.5rem 0.5rem 0; border: 0.3rem solid var(--color-device-silver); border-radius: 2rem; background: var(--color-device-silver); box-shadow: var(--shadow-soft); }
 @media (min-width: 64rem) {
   .approach-step:has(> .approach-shot--phone) { overflow: clip; padding-bottom: 0; }
   .approach-step:has(> .approach-shot--phone):last-child { padding-bottom: calc(var(--space-4) * 2); }
