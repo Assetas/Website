@@ -171,7 +171,7 @@ Live since Dec 4, 2026. Every push to `main` builds with `SITE_ENV: production` 
 - Real documents for "Download brief" (`/defense`) and "Read the full story" (`/oilandgas`); a destination for "Talk to our engineer" (`/ai`, `/reporting`, `/spcc`, `/telemetry`); both go to `/contact` for now.
 - `/assets` build spec items waiting on product facts: asset-class coverage table, offline spec, architecture/integrations/security page, import limits and template, reference data library, position on each standard.
 - Client quotes for home's Act and Report chapters.
-- Legal review of `/privacy` (dated July 24, 2017; keep its wording until then). Its "Manage your GDPR Data Subject Rights" link (an app.assetas.com Form/CreateType form) returns 404 and needs the current form URL; its "contact us" link points to `https://assetas.com/contact/`, which 404s (should be `/contact`). The review should also cover GA4, which runs with no consent banner.
+- Legal review of `/privacy` (dated July 24, 2017; keep its wording until then). Its "Manage your GDPR Data Subject Rights" link (an app.assetas.com Form/CreateType form) returns 404 and needs the current form URL. The review should also cover GA4, which runs with no consent banner.
 - After go-live (Dec 4, 2026; sitemap submitted and contact form tested the same day): watch Search Console's Indexing → Pages for 404s until Dec 18, 2026 (`/platform/about`, `/inquiry-services-page` and old `/_files/…` links are expected); keep the old host until about Jan 3, 2027 and confirm nothing depends on it before cancelling; raise the GoDaddy TTLs.
 - Preview analytics: create a separate GA4 property if preview data is wanted.
 
