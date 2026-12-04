@@ -10,7 +10,7 @@ cta:
   text: "Thirty minutes on your crews' rounds, tasks, and forms, run on a phone with no signal."
   second: { button: "See the platform", url: "/platform" }
 ---
-{#- Laid out after /assets, varied: the light hero keeps the phone; the overview video becomes a tour (.tour, tour.js)
+{#- Laid out after /assets, varied: the light hero keeps the phone; a field round as stacking cards (.approach, Dec 3, 2026); the overview video becomes a tour (.tour, tour.js)
     with its chapters beside it; the field spec as a spec sheet (.spec-sheet) on the gray band; the download codes;
     the closing band. Chapter times (data-t, data-tour-end) were read from the cuts in trek-overview.mp4 (104 s);
     re-time them if the video changes. The spec rows come from the video (tasks, evaluations, data types, documents)
@@ -22,6 +22,40 @@ cta:
     </div>
     <div class="trek-visual">
       <img src="/static/img/trek/trek-app.webp" width="302" height="623" fetchpriority="high" alt="Trek home screen, synchronized: 4 tasks, 1 evaluation, 4 draft forms and 5 documents, with shortcuts for a new form, lookup and the outbox.">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {#- Home's sticky step cards (.approach, as on /ai) with a phone screen per step (.approach-shot--phone). The
+      screens are frames cropped from trek-overview.mp4 (demo account, 1x); replace them with device captures. -#}
+  <div class="container">
+    <div class="approach approach--tight">
+      <div class="approach-lead">
+        <h2 class="headline-run">One round, start to finish. <span>The task list, the close-out, the asset review, and the form, in one app on the device your crew already carries.</span></h2>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Start with what's due. <span>Overdue and upcoming tasks in one list: a critical corrective action on a leaking diesel tank first, then a flare inspection, an inventory, and a pump PM.</span></h3></div>
+          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-my-tasks.webp" width="408" height="681" loading="lazy" alt="Trek, My Tasks: one overdue task, Leaking tank at Birch Valley Yard, critical corrective action due Oct 19; upcoming, a visual inspection at Gleick Plant process flare FLR-3694, Inventory Grand Valley CS, and winterization maintenance for transfer pump PMP-3984B.">
+        </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Close it out where you stand. <span>The task carries its due date, priority, assignee, asset, and photos. Attach the photo and close it out at the tank.</span></h3></div>
+          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-task-closeout.webp" width="332" height="696" loading="lazy" alt="Trek task, Leaking tank at Birch Valley Yard: due 10/19/2026, in progress, critical corrective action, assigned to Doe, John, on asset Diesel Tank at North Yard 2, with a photo attached and a Close out task button.">
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Check the record against the asset. <span>An evaluation walks the asset's record field by field: correct, not correct, or not evaluated, with the corrected value.</span></h3></div>
+          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-asset-review.webp" width="457" height="625" loading="lazy" alt="Trek asset review of Diesel Tank: the name marked correct; the alternate name, North Yard 2, marked not correct, with a field for the corrected value and a Save button.">
+        </li>
+        <li class="approach-step" style="--i: 3">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Open any form, any time. <span>Pick from your form library on demand, or fill the one the schedule assigns.</span></h3></div>
+          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-form-library.webp" width="378" height="688" loading="lazy" alt="Trek, Select Form Type: the Health &amp; Safety suite, with monthly hours worked, monthly miles driven, injury report for OSHA Forms 300, 300A and 301, property damage, safety observation, and vehicle incident.">
+        </li>
+        <li class="approach-step" style="--i: 4">
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>File it, signal or not. <span>The form carries its rule, here the OSHA 301 deadline. Submit with no coverage and the outbox syncs it to the record when the signal returns.</span></h3></div>
+          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-smart-form.webp" width="415" height="620" loading="lazy" alt="Trek injury report: instructions citing 29 CFR 1904.12 and OSHA Form 301, due within 7 days of each recorded injury, then the injured employee and date of injury, 10/25/2026, with Submit, Save as draft, and Delete draft.">
+        </li>
+      </ol>
     </div>
   </div>
 </section>
@@ -88,6 +122,7 @@ cta:
     <div class="split">
       <div class="section-head section-head--run section-head--flush">
         <h2 class="headline-run">Get Trek. <span>Scan a code to download it from the App Store, Google Play, or the Microsoft Store.</span></h2>
+        <p class="chapter-links"><a class="text-action" href="/trek-app-downloads">Download the app packages</a></p>
       </div>
       <img class="qr-codes" src="/static/img/trek/trek-qr-codes.webp" width="563" height="221" alt="QR codes to download Trek from the App Store, Google Play and the Microsoft Store" loading="lazy">
     </div>
