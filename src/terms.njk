@@ -3,6 +3,11 @@ layout: layouts/base.njk
 title: "Terms & Conditions | Assetas"
 description: "Assetas' terms of use govern access to our website and platform, including account use, acceptable use, and limitations of liability."
 permalink: /terms.html
+cta:
+  heading: "Questions about these terms."
+  text: "Ask us about account use, acceptable use, or anything else in them. We answer in plain language."
+  button: "Contact us"
+  second: { button: "See security", url: "/security" }
 ---
 {#- Text pulled from the live page with tools/extract-richtext.mjs. Headings were restructured
     (the live page marks most lines as headings); the wording is unchanged. -#}
@@ -297,3 +302,5 @@ Prior Versions: Your continued use of our Service automatically constitutes your
 
   </div>
 </section>
+
+{% include "partials/cta-band.njk" %}

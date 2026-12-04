@@ -7,6 +7,10 @@ rail: true
 canonicalPath: /assets
 pageClass: page--spacious
 tour: true
+cta:
+  heading: "See your assets, structured."
+  text: "Thirty minutes on the asset list you keep today, and the inspections, work orders, and permits it carries in one registry."
+  second: { button: "See the platform", url: "/platform" }
 ---
 <section class="hero hero--light">
   <div class="container hero-split">
@@ -234,12 +238,4 @@ tour: true
   </div>
 </section>
 
-<section class="cta-band">
-  <div class="container">
-    <h2>See your assets, structured.</h2>
-    <div class="button-row">
-      <a class="button" href="/contact">Book a demo</a>
-      <a class="button button--ghost" href="/platform">See the platform</a>
-    </div>
-  </div>
-</section>
+{% include "partials/cta-band.njk" %}

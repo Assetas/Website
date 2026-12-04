@@ -3,6 +3,11 @@ layout: layouts/base.njk
 title: "Privacy Policy | Assetas"
 description: "Assetas' privacy policy explains what data we collect, how it's used, and how customers and site visitors can exercise their privacy rights."
 permalink: /privacy.html
+cta:
+  heading: "Questions about how we handle your data."
+  text: "Ask us directly. For how client records are protected in the platform, see our security practices."
+  button: "Contact us"
+  second: { button: "See security", url: "/security" }
 ---
 {#- Text pulled from the live page with tools/extract-richtext.mjs. Headings were restructured
     (the live page marks most lines as headings); the wording is unchanged. -#}
@@ -59,3 +64,5 @@ permalink: /privacy.html
 <p>If you have any questions about this Privacy Policy, please <a href="/contact">contact us</a>.</p>
   </div>
 </section>
+
+{% include "partials/cta-band.njk" %}
