@@ -8,6 +8,10 @@ eleventyExcludeFromCollections: true
 {%- if item.data.sitemap !== false %}
   <url>
     <loc>{{ (item.data.canonicalPath or (item.url | cleanUrl)) | absoluteUrl }}</loc>
+    {%- set lastmod = item.inputPath | lastmod %}
+    {%- if lastmod %}
+    <lastmod>{{ lastmod }}</lastmod>
+    {%- endif %}
   </url>
 {%- endif %}
 {%- endfor %}

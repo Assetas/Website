@@ -1,4 +1,5 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
+import { execFileSync } from "node:child_process";
 import site from "./src/_data/site.js";
 
 // "/contact.html" -> "/contact". GitHub Pages serves extensionless URLs from .html files.
@@ -12,6 +13,21 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/static": "static" });
   // Browsers and crawlers request /favicon.ico whatever the <link rel="icon"> says.
   eleventyConfig.addPassthroughCopy({ "src/static/img/brand/favicon.ico": "favicon.ico" });
+
+  // Sitemap <lastmod>: the date of the last commit that touched the page's template (YYYY-MM-DD), or ""
+  // for a file not yet committed. Needs full history: deploy.yml checks out with fetch-depth: 0, else
+  // every page would get the latest commit's date. Shared partials, CSS and images don't count.
+  const lastmodCache = new Map();
+  eleventyConfig.addFilter("lastmod", (inputPath) => {
+    if (!lastmodCache.has(inputPath)) {
+      let date = "";
+      try {
+        date = execFileSync("git", ["log", "-1", "--format=%cI", "--", inputPath], { encoding: "utf8" }).trim().slice(0, 10);
+      } catch {}
+      lastmodCache.set(inputPath, date);
+    }
+    return lastmodCache.get(inputPath);
+  });
 
   // Absolute URL for canonical tags and the sitemap.
   eleventyConfig.addFilter("absoluteUrl", (path) =>
