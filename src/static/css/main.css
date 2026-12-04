@@ -1579,6 +1579,27 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hero-photo-charts { -webkit-mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; mask: linear-gradient(90deg, #000 45%, transparent 55%) 0 0 / 220% 100% no-repeat; animation: photo-reveal 3.2s 0.4s cubic-bezier(0.3, 0.6, 0.3, 1) both; }
 }
 @keyframes photo-reveal { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0% 0; mask-position: 0% 0; } }
+/* Topo hero (/trek, over .hero--night): navy fading from the menu bar to a hint of brand blue at the foot; the
+   contour drawing as a mask (.topo-lines) over a cyan-to-blue gradient, in one box with the route (.topo-map, the
+   drawing's ratio, full hero height, anchored right so the map sits beside the headline). Waypoint beacons pulse in
+   turn up the route on a 6 s cycle, the summit amber; data-loop gives the pause button. Still with reduced motion. */
+.hero.hero--topo { min-height: 34rem; display: flex; align-items: center; background: linear-gradient(180deg, var(--color-dark) 0%, var(--color-dark-deep) 45%, color-mix(in srgb, var(--color-brand) 22%, var(--color-dark-night)) 100%); }
+.topo-map { position: absolute; z-index: -1; top: 0; right: 0; height: 100%; aspect-ratio: 1996 / 894; pointer-events: none; }
+@media (max-width: 63.99rem) { .topo-map { right: -30%; opacity: 0.55; } }  /* tablets and phones: the summit stays in view, the lines under the headline quieter */
+.topo-lines { position: absolute; inset: 0; background: linear-gradient(200deg, var(--color-hud-link) 15%, var(--color-brand) 70%); opacity: 0.9; -webkit-mask: url("../img/trek/hero-topo.webp") center / 100% 100% no-repeat; mask: url("../img/trek/hero-topo.webp") center / 100% 100% no-repeat; }
+.topo-map::after { content: ""; position: absolute; inset: 0 0 auto; height: 22%; background: linear-gradient(180deg, var(--color-dark), transparent); }  /* the map's top fades into the menu bar */
+.topo-route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.topo-path { fill: none; stroke: var(--color-on-fill); stroke-width: 3; stroke-dasharray: 2 12; stroke-linecap: round; opacity: 0.85; }
+.topo-beacon { --tone: var(--color-hud-link); }
+.topo-beacon--summit { --tone: var(--color-amber); }
+.topo-dot { fill: var(--tone); stroke: var(--color-dark-night); stroke-width: 3; }
+.topo-ring { fill: none; stroke: var(--tone); stroke-width: 3; opacity: 0; transform-box: fill-box; transform-origin: center; }
+@media (prefers-reduced-motion: no-preference) {
+  .topo-ring { animation: topo-beacon 6s calc(var(--i) * 0.5s) ease-out infinite; }
+  .hero--topo:is(.is-paused, .is-offscreen) .topo-ring { animation-play-state: paused; }
+}
+@keyframes topo-beacon { 0% { opacity: 0.9; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(4.5); } }
+.hero--topo .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
 /* The /telemetry mesh (partials/hero-mesh.njk), now only behind its closing band, still: a sensor network drawn as a
    rolling surface in perspective, cyan edges, faint nodes, and lit nodes (.mh-pulse; their rings and the edge signals
    are kept for a moving version and stay hidden). */

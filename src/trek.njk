@@ -15,13 +15,27 @@ cta:
     the closing band. Chapter times (data-t, data-tour-end) were read from the cuts in trek-overview.mp4 (104 s);
     re-time them if the video changes. The spec rows come from the video (tasks, evaluations, data types, documents)
     and from /forms (offline sync, versions, field-level security); keep them in step. -#}
-<section class="hero hero--light">
-  <div class="container hero-split">
+<section class="hero hero--night hero--topo" data-loop>
+  {#- Topo hero (Dec 3, 2026, by request): a contour map (img/trek/hero-topo.webp, white lines on transparent, from the
+      supplied drawing) used as a mask over a cyan-to-blue gradient, on navy that fades into the menu bar; a dashed
+      route climbs from the trailhead to the summit through waypoints whose beacons pulse in turn (the summit amber).
+      The map and route share one box (.topo-map, the drawing's 1996 x 894 ratio), so the waypoints stay on their
+      contours at every width. -#}
+  <div class="topo-map" aria-hidden="true">
+    <div class="topo-lines"></div>
+    <svg class="topo-route" viewBox="0 0 1996 894">
+      <path class="topo-path" d="M1124 716 C1180 718 1232 690 1282 700 S1352 648 1388 604 S1438 524 1468 474 S1520 402 1544 372 L1560 342"/>
+      <g class="topo-beacon" style="--i: 0"><circle class="topo-ring" cx="1124" cy="716" r="10"/><circle class="topo-dot" cx="1124" cy="716" r="7"/></g>
+      <g class="topo-beacon" style="--i: 1"><circle class="topo-ring" cx="1282" cy="700" r="10"/><circle class="topo-dot" cx="1282" cy="700" r="7"/></g>
+      <g class="topo-beacon" style="--i: 2"><circle class="topo-ring" cx="1388" cy="604" r="10"/><circle class="topo-dot" cx="1388" cy="604" r="7"/></g>
+      <g class="topo-beacon" style="--i: 3"><circle class="topo-ring" cx="1468" cy="474" r="10"/><circle class="topo-dot" cx="1468" cy="474" r="7"/></g>
+      <g class="topo-beacon" style="--i: 4"><circle class="topo-ring" cx="1544" cy="372" r="10"/><circle class="topo-dot" cx="1544" cy="372" r="7"/></g>
+      <g class="topo-beacon topo-beacon--summit" style="--i: 5"><circle class="topo-ring" cx="1560" cy="342" r="12"/><circle class="topo-dot" cx="1560" cy="342" r="9"/></g>
+    </svg>
+  </div>
+  <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Your work, in your pocket. <span>Trek is the Assetas field app for iOS, Android, and Windows: tasks, asset reviews, forms, and documents, offline, filed on the asset record.</span></h1>
-    </div>
-    <div class="trek-visual">
-      <img src="/static/img/trek/trek-app.webp" width="302" height="623" fetchpriority="high" alt="Trek home screen, synchronized: 4 tasks, 1 evaluation, 4 draft forms and 5 documents, with shortcuts for a new form, lookup and the outbox.">
+      <h1 class="headline-run">Enterprise mobility for the crew that never sits at a desk. <span>Trek is the native Assetas app for iOS, Android, and Windows: tasks, asset reviews, forms, and documents, worked offline at the wellsite or the far end of the line, synced to the asset record when the signal returns.</span></h1>
     </div>
   </div>
 </section>
