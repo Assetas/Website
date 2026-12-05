@@ -96,50 +96,58 @@ videos: ["managing-assets"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">One registry, kept current by the work. <span>Three checks every asset record has to pass.</span></h2>
     </div>
-    <div class="split split--top">
-      <div>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>The whole company keeps it current</h3><p>Every crew, planner, and permit holder writes to it: each inspection, work order, and environmental permit writes back to the asset record.</p></li>
-          <li><h3>The record matches the field</h3><p>Type, current location, parent/child/flow associations, and spec data, with user-defined attributes for each equipment type.</p></li>
-          <li><h3>The record holds up to an audit</h3><p>An immutable change log shows who changed what, and when. Emission sources are assets too, so environmental permits and inspections improve the same record.</p></li>
-        </ul>
-      </div>
-      <div>
-        {#- Drawn record card (.posture, as /security): the hero's demo asset with three change-log entries, so the
-            audit check is visible. The entries are illustrative, not from a client's record. -#}
-        <div class="mock" role="img" aria-label="Change log for asset Orcutt AGC-ENG224, a CAT-3508 engine at Orcutt Hill Compressor Station, status active: an inspection form logged and passed, a work order closed, and an air permit filed, each with who made the change and when.">
-          <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Asset record · Change log</p>
-          <div class="posture" data-play-once aria-hidden="true">
-            <div class="posture-head">
-              <div><p class="posture-title">Orcutt AGC-ENG224</p><p class="posture-sub">CAT-3508 · Orcutt Hill Compressor Station</p></div>
-              <span class="posture-pill">Active</span>
+    {#- Bento (.bento, as /security): the audit check gets the wide card with the drawn change log (.posture) on
+        its glow (the hero's demo asset; the entries are illustrative, not from a client's record); the other two checks
+        are text cards; the standards fill the last wide card. -#}
+    <ul class="bento">
+      <li class="bento-card bento-card--wide">
+        <div class="mock mock--panel">
+          <div class="mock" role="img" aria-label="Change log for asset Orcutt AGC-ENG224, a CAT-3508 engine at Orcutt Hill Compressor Station, status active: an inspection form logged and passed, a work order closed, and an air permit filed, each with who made the change and when.">
+            <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Asset record · Change log</p>
+            <div class="posture" data-play-once aria-hidden="true">
+              <div class="posture-head">
+                <div><p class="posture-title">Orcutt AGC-ENG224</p><p class="posture-sub">CAT-3508 · Orcutt Hill Compressor Station</p></div>
+                <span class="posture-pill">Active</span>
+              </div>
+              <ul class="posture-checks">
+                <li style="--i: 0"><div><b>Inspection form logged</b><span>Field crew · Trek · timestamped, geotagged</span></div><span class="posture-pill">Pass</span></li>
+                <li style="--i: 1"><div><b>Work order closed</b><span>Maintenance planner · prior values kept</span></div><span class="posture-pill">Closed</span></li>
+                <li style="--i: 2"><div><b>Air permit attached</b><span>EHS lead · AIRS ID 123/9187/009</span></div><span class="posture-pill">Filed</span></li>
+              </ul>
             </div>
-            <ul class="posture-checks">
-              <li style="--i: 0"><div><b>Inspection form logged</b><span>Field crew · Trek · timestamped, geotagged</span></div><span class="posture-pill">Pass</span></li>
-              <li style="--i: 1"><div><b>Work order closed</b><span>Maintenance planner · prior values kept</span></div><span class="posture-pill">Closed</span></li>
-              <li style="--i: 2"><div><b>Air permit attached</b><span>EHS lead · AIRS ID 123/9187/009</span></div><span class="posture-pill">Filed</span></li>
-            </ul>
           </div>
         </div>
-        <div class="top-card">
-          <div class="top-card-panel">
-            <ul class="tags tags--white">
-              <li>ISO 55000 • Asset Management</li>
-              <li>ISO 14224 • Maintenance and Reliability</li>
-              <li>API 653 • Storage Tanks</li>
-              <li>ISO 50001 • Energy Management</li>
-              <li class="is-regulation">PHMSA 49 CFR 192/195 • Pipelines</li>
-              <li class="is-regulation">EPA 40 CFR 60 • NSPS</li>
-              <li class="is-regulation">EPA 40 CFR 80 • Fuels &amp; Fuel Additives</li>
-              <li class="is-regulation">EPA 40 CFR 98 • GHG Reporting</li>
-              <li class="is-regulation">EPA 40 CFR 112 • SPCC</li>
-              <li class="is-regulation">EU 2024/1787 • Methane Regulation</li>
-            </ul>
-          </div>
-          <p>Configure to global standards; adaptable to your needs.</p>
+        <h3>The record holds up to an audit</h3>
+        <p>An immutable change log shows who changed what, and when. Emission sources are assets too, so environmental permits and inspections improve the same record.</p>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
+        <h3>The whole company keeps it current</h3>
+        <p>Every crew, planner, and permit holder writes to it: each inspection, work order, and environmental permit writes back to the asset record.</p>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
+        <h3>The record matches the field</h3>
+        <p>Type, current location, parent/child/flow associations, and spec data, with user-defined attributes for each equipment type.</p>
+      </li>
+      <li class="bento-card bento-card--wide">
+        <div class="mock mock--panel">
+          <ul class="tags tags--white">
+            <li>ISO 55000 • Asset Management</li>
+            <li>ISO 14224 • Maintenance and Reliability</li>
+            <li>API 653 • Storage Tanks</li>
+            <li>ISO 50001 • Energy Management</li>
+            <li class="is-regulation">PHMSA 49 CFR 192/195 • Pipelines</li>
+            <li class="is-regulation">EPA 40 CFR 60 • NSPS</li>
+            <li class="is-regulation">EPA 40 CFR 80 • Fuels &amp; Fuel Additives</li>
+            <li class="is-regulation">EPA 40 CFR 98 • GHG Reporting</li>
+            <li class="is-regulation">EPA 40 CFR 112 • SPCC</li>
+            <li class="is-regulation">EU 2024/1787 • Methane Regulation</li>
+          </ul>
         </div>
-      </div>
-    </div>
+        <p>Configure to global standards; adaptable to your needs.</p>
+      </li>
+    </ul>
   </div>
 </section>
 
