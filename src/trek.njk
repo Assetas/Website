@@ -1,17 +1,17 @@
 ---
 layout: layouts/base.njk
-title: "Trek: Offline Field Inspection & Work Order App | Assetas"
-description: "Trek, the Assetas mobile app for iOS, Android, and Windows: inspections, maintenance checks, and work orders completed offline, then synced to the record."
+title: "Trek: Offline Mobile App for Field Crews | Assetas"
+description: "Trek, the Assetas field app for iOS, Android, and Windows: inspections, tasks, and work orders done offline, with corrective action and escalation built in."
 permalink: /trek.html
 pageClass: page--spacious
 tour: true
 cta:
-  heading: "See Assetas in the office and the field."
-  text: "Thirty minutes on your crews' rounds, tasks, and forms, run on a phone with no signal."
+  heading: "See Trek in your crew's hands."
+  text: "Thirty minutes on one field round: the task, the form, and the corrective action it starts, run on a phone with no signal."
   second: { button: "See the platform", url: "/platform" }
 videos: ["trek-overview"]
 ---
-{#- Laid out after /assets, varied: the light hero keeps the phone; a field round as stacking cards (.approach, Dec 3, 2026); the overview video becomes a tour (.tour, tour.js)
+{#- Laid out after /assets, varied: the dark topo hero (headline only); why Trek (three runs); a field round as stacking cards (.approach, Dec 3, 2026); the overview video becomes a tour (.tour, tour.js)
     with its chapters beside it; the field spec as a spec sheet (.spec-sheet) on the gray band; the download codes;
     the closing band. Chapter times (data-t, data-tour-end) were read from the cuts in trek-overview.mp4 (104 s);
     re-time them if the video changes. The spec rows come from the video (tasks, evaluations, data types, documents)
@@ -42,28 +42,29 @@ videos: ["trek-overview"]
 </section>
 
 <section class="section">
-  {#- Why mobility and offline matter (Dec 4, 2026, by request): three runs, no figures; each line is drawn from the
-      tour and the spec sheet below (offline outbox, photos, signatures, location, three platforms). -#}
+  {#- Why Trek (Dec 4, 2026, by request; aligned to the hero Dec 4, 2026): the deskless crew, digital capture, offline
+      work, and the corrective action and escalation Workflow Automation runs on what crews file (as on /workflows). -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The work happens where the signal doesn't. <span>Wellsites, pipeline right-of-way, remote pump stations, and hangars. If the app needs a connection, the inspection goes on paper and gets typed in later, or not at all.</span></h2>
+      <h2 class="headline-run">Built for the crew that's never at a desk. <span>Wellsites, pipeline right-of-way, remote pump stations, and hangars. Trek puts the task, the form, and the next step in the crew's hand, signal or not.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Captured once, at the asset</h3><p>Readings, photos, and signatures go in where they're taken, timestamped and geotagged. No clipboard, and no second entry back at the office.</p></li>
-      <li><h3>No dead zones in the record</h3><p>Trek works the full round with no signal and syncs from the outbox when coverage returns. The record doesn't wait on a cell tower.</p></li>
-      <li><h3>Native on the devices crews carry</h3><p>One app for iOS, Android, and Windows, using the device's own camera, GPS, and storage. The same forms on every phone, tablet, and laptop.</p></li>
+      <li><h3>Digital from the first reading</h3><p>Readings, photos, and signatures go in at the asset, timestamped and geotagged. Nothing to re-key at the office.</p></li>
+      <li><h3>Offline by design</h3><p>Crews work the full round with no signal. The outbox syncs every record when coverage returns.</p></li>
+      <li><h3>Corrective action on the spot</h3><p>A failed answer starts its corrective action through Workflow Automation: assigned to an owner, due on a date, and escalated if it slips.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="section">
-  {#- Home's sticky step cards (.approach, as on /ai) with a phone screen per step (.approach-shot--phone). The
-      screens are frames cropped from trek-overview.mp4 (demo account, 1x); replace them with device captures. -#}
+  {#- Home's sticky step cards (.approach, as on /ai) with a phone screen per step (.approach-shot--phone): device
+      captures for steps 1 to 4 (demo account; steps 3 and 4 animate, .phone-seq); step 5 is still a frame from
+      trek-overview.mp4 (1x, soft); replace it with a device capture. -#}
   <div class="container">
     <div class="approach approach--tight">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/trek/lead-paper-stacks.webp" width="1000" height="541" alt="" loading="lazy">
-        <h2 class="headline-run">The clipboard, made smart and digital. <span>How Trek works, in five steps: from the task list to the filed form.</span></h2>
+        <h2 class="headline-run">The clipboard, made smart and digital. <span>How Trek works, in five steps: from the assignment to the corrective action.</span></h2>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
@@ -100,7 +101,7 @@ videos: ["trek-overview"]
           </div>
         </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>File it, signal or not. <span>The form carries its rule, here the OSHA 301 deadline. Submit with no coverage and the outbox syncs it to the record when the signal returns.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>File it, signal or not. <span>Submit with no coverage and the outbox syncs it when the signal returns. A failed answer starts its corrective action, owner, and escalation path.</span></h3></div>
           <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-smart-form.webp" width="346" height="640" loading="lazy" alt="Trek injury report: instructions citing 29 CFR 1904.12 and OSHA Form 301, due within 7 days of each recorded injury, then the injured employee and date of injury, 10/25/2026, with Submit, Save as draft, and Delete draft.">
         </li>
       </ol>
@@ -141,7 +142,7 @@ videos: ["trek-overview"]
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What Trek does in the field. <span>The specifics, for whoever has to roll it out.</span></h2>
+      <h2 class="headline-run">What Trek does in the field. <span>The specifics, for whoever rolls it out to the crew.</span></h2>
     </div>
     <dl class="spec-sheet">
       <div class="spec-row"><dt>Platforms <span>App Store, Google Play, Microsoft Store</span></dt><dd>iOS, Android, and Windows, one app on every crew device.</dd></div>
@@ -153,6 +154,7 @@ videos: ["trek-overview"]
         <li>Overdue and upcoming in one list.</li>
         <li>Each task carries its due date, status, priority, type, assigned contact, linked assets, and photos, and closes out in the field.</li>
       </ul></dd></div>
+      <div class="spec-row"><dt>Corrective action</dt><dd>A failed answer or field finding opens a corrective action task through Workflow Automation, with an owner, a due date, and an escalation path if it slips.</dd></div>
       <div class="spec-row"><dt>Asset evaluations</dt><dd>Walk an asset's record field by field and mark each one correct, not correct, or not evaluated, with the corrected value.</dd></div>
       <div class="spec-row"><dt>Forms</dt><dd><ul>
         <li>Any form type on demand, or on a schedule. Fields pre-fill from the registry and follow-up questions appear as you answer.</li>
@@ -195,6 +197,10 @@ videos: ["trek-overview"]
       <details>
         <summary>Are readings timestamped and geotagged?</summary>
         <div><p>Yes. Readings, photos, and signatures are timestamped and geotagged where they're taken, and keep both when they sync.</p></div>
+      </details>
+      <details>
+        <summary>What happens when an inspection fails in the field?</summary>
+        <div><p>The failed answer starts its corrective action through <a class="text-link" href="/workflows">Workflow Automation</a>: a task or work order with an owner and a due date, escalated if it slips. Filed offline, it starts when the outbox syncs.</p></div>
       </details>
       <details>
         <summary>What happens when we change a form?</summary>
