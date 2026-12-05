@@ -101,8 +101,9 @@ videos: ["managing-assets"]
 
 <section class="section">
   <div class="container">
-    {#- Story carousel (.rail--stories): one client per slide, each a quote beside that client's figures (rail.js). -#}
-    <div class="rail rail--stories" role="group" aria-label="Client stories">
+    {#- Story carousel (.rail--stories): one client per slide, each a quote beside that client's figures (rail.js). It steps on
+        every 4 s and holds on hover or focus; arrows only, no mouse drag. -#}
+    <div class="rail rail--stories" role="group" aria-label="Client stories" data-rail-auto="4" data-rail-drag="off">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>

@@ -961,6 +961,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rail-track > * { scroll-snap-align: start; height: 100%; }
 /* rail.js lets a mouse drag the row: a grab cursor, and no snapping or text selection while it moves */
 .rail-track.is-draggable { cursor: grab; }
+.rail[data-rail-drag="off"] .rail-track.is-draggable { cursor: auto; }  /* no mouse drag (rail.js) */
 .rail-track.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
 .rail-track.is-dragging a { pointer-events: none; }
 .rail-controls { display: flex; justify-content: flex-end; gap: var(--space-1); margin-bottom: var(--space-2); }

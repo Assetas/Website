@@ -5,7 +5,8 @@
    as a click on the card's link). With data-rail-auto="<seconds>" on the .rail (/reporting views), the row also
    steps one card on by itself every few seconds and goes back to the start after the last; it holds while the
    pointer is over the rail, while anything in it has focus, while it's offscreen, and during a drag, and never runs
-   with reduced motion. */
+   with reduced motion. data-rail-drag="off" on the .rail (/assets client stories) turns mouse dragging off and keeps
+   the arrow cursor; arrows, keys, and touch swiping still work. */
 (function () {
   var rails = document.querySelectorAll(".rail");
   Array.prototype.forEach.call(rails, function (rail) {
@@ -66,7 +67,7 @@
     // release, so it settles on the nearest card. Touch and pens keep native swiping.
     var startX = 0, startLeft = 0, dragging = false, moved = false;
     track.addEventListener("pointerdown", function (e) {
-      if (e.pointerType !== "mouse" || e.button !== 0 || !track.classList.contains("is-draggable")) return;
+      if (e.pointerType !== "mouse" || e.button !== 0 || !track.classList.contains("is-draggable") || rail.getAttribute("data-rail-drag") === "off") return;
       dragging = true; moved = false;
       startX = e.clientX; startLeft = track.scrollLeft;
     });
