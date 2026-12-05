@@ -1049,6 +1049,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rail-card-body p { margin: 0; min-height: calc(2 * 1.45em); font-size: var(--text-small); line-height: 1.45; color: var(--color-on-fill); }  /* two lines' room, so the names start level */
 .rail-card-body .text-action { justify-self: start; padding-top: var(--space-1); font-size: var(--text-small); font-weight: 600; color: var(--color-on-fill); }
 .rail-card-media:has(.rail-card-body) .rail-card-icon { margin-bottom: 45%; }
+.rail-card-media:has(.rail-card-body) .rail-card-icon { transition: transform 0.35s var(--ease-spring); }
+.rail-card-media:has(.rail-card-body):is(:hover, :focus-within) .rail-card-icon { transform: rotate(-8deg) scale(1.08); }  /* the menu icons' hover tilt */
 .rail-card-media:has(.rail-card-body) .text-action:focus-visible { outline-color: var(--color-focus-on-dark); }
 
 /* Attributes: stacked blooms, amber over blue, on navy. */
