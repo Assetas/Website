@@ -14,12 +14,12 @@ cta:
 videos: ["managing-assets"]
 ---
 <section class="hero hero--light hero--stripes">
-  <div class="container hero-split">
+  <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
       <h1 class="headline-run">Where all your records meet their asset. <span>One record, kept current by every inspection, work order, and environmental permit.</span></h1>
     </div>
     {#- Panel stack (.hero-screen--stack): the record screen with six smaller panels from the same asset record
-        fading in and out, one every 4 s, at one fixed spot over its lower left corner. Panels come from the same demo asset; re-export them with the screen. -#}
+        fading in and out slowly, one every 6 s, at one fixed spot over its lower left corner. Panels come from the same demo asset; re-export them with the screen. -#}
     <div class="hero-screen hero-screen--stack" data-loop>
       <img fetchpriority="high" src="/static/img/assets/hero-asset-record-screen.webp" width="1600" height="1106" alt="Assetas asset record for Orcutt AGC-ENG224, an active Caterpillar CAT-3508 engine at Orcutt Hill Compressor Station: AIRS ID 123/9187/009, serial number 23701131, in service since 2006-01-15, with a photo of the engine and its QR code.">
       <img class="hero-panel" style="--i: 0" src="/static/img/assets/hero-panel-attributes.webp" width="1400" height="1062" loading="lazy" alt="General attributes for the engine: equipment number, functional location REX Pipeline, system status Operating, installed 2016-02-13, manufactured 2005-01-01, condition Good.">
