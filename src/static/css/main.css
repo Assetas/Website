@@ -692,7 +692,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement-screen { position: absolute; z-index: -2; top: var(--space-4); left: 50%; width: min(56rem, 88%); height: auto; transform: translateX(-50%); border-radius: var(--radius);
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 95%); mask-image: linear-gradient(180deg, #000 55%, transparent 95%); }
 .statement--screen::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--color-dark) 78%, transparent); }
-/* Fan statement, the "sunrise" (/assets; the SVG is partials/sunrise.njk, ready to reuse on any page): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
+/* Photo statement (/assets): the navy band over a full-bleed black-and-white field photo, cropped to cover, under a
+   navy wash heavy enough that the white text keeps its contrast. Decorative (alt=""). */
+.statement--photo { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(6rem, 14vw, 12rem); }
+.statement-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.statement--photo::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--color-dark) 80%, transparent); }
+.statement--photo p + p { color: var(--color-on-fill); font-weight: 500; max-width: 46rem; margin-inline: auto; margin-top: var(--space-2); }
+/* Fan statement, the "sunrise" (no page uses it now; the SVG is partials/sunrise.njk, ready to reuse on any page): a light band filled by 160 lines, brand blue at the hub fading through light gray, fanning out of a hub just below its bottom
    edge and running past the frame (.statement-rays, inline SVG, sliced to fill), over a faint amber glow. With
    data-play-once the lines sweep out once from the vertical to the sides and the text rises in. Then, with
    data-loop, a 10 s cycle repeats: an amber wave leaves the hub, sparks run out to 39 dots that flash amber and
