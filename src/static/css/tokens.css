@@ -134,6 +134,8 @@
   --color-sketch-guide: rgb(255 255 255 / 0.1);       /* construction lines at rest */
   --color-sketch-guide-live: rgb(255 255 255 / 0.35); /* construction lines while they draw */
   --color-amber-glow: rgb(255 194 26 / 0.55);         /* glow around the telemetry trace */
+  --color-ok: #1b7348;            /* status green, text and dots on white: 5.9:1, 5.3:1 on its tint (/security cards) */
+  --color-ok-tint: #e5f2eb;       /* status pill behind --color-ok */
   --color-scrim: rgb(0 0 0 / 0.55);              /* behind captions on photos */
   --color-overlay: rgb(2 27 78 / 0.45);          /* dims the page behind the open menu */
 

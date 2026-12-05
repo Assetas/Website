@@ -49,7 +49,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 |---|---|
 | `layout`, `title`, `description`, `permalink` | Required. `layout: layouts/base.njk` |
 | `pageClass` | `page--spacious` on every page-system page. `page--no-pause` hides the pause buttons (`/ai`) |
-| `cta` | Closing band text: `{ heading, text, button, url, second: { button, url } }`. Background: `streams: true` (the `/compliance` hero streams), `mesh` (`/telemetry`), `data` (`/reporting`); `ribbon: true` (`/ai`, with a pause button). Details are in `partials/cta-band.njk` |
+| `cta` | Closing band text: `{ heading, text, button, url, second: { button, url } }`. Background: `streams: true` (the `/compliance` hero streams), `mesh` (`/telemetry`), `data` (`/reporting`); `ribbon: true` (`/ai`, with a pause button) or `ribbon: wave` (`/security`, needs `wave: true`). Details are in `partials/cta-band.njk` |
 | `canonicalPath`, `ogImage` | Override the canonical URL or the share card |
 | `sitemap: false` | Keeps the page out of the sitemap and the 404 index |
 | `noindex: true` | Adds `robots` noindex in production (`/design-system`, `/contact-thanks`, the 404 page) |
@@ -64,13 +64,14 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | Script | Flag | Pages | Does |
 |---|---|---|---|
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
-| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`) |
+| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`) |
 | `flow.js` | `flow` | home | The product film; all its timing is in the markup |
 | `tour.js` | `tour` | `/assets`, `/trek` | Chapter list that jumps the tour video |
 | `survey.js` | `survey` | `/ldar` | Canvas survey diagram with a pause button |
 | `hstack.js` | `hstack` | `/forms` | Horizontal stack; arrows, slivers and arrow keys bring a panel forward |
 | `compare.js` | `compare` | `/pricing` | Compare-table marks and row highlight |
 | `burst.js` | `burst` | `/compliance` | Ray fan from the source asset to its destinations |
+| `wave.js` | `wave` | `/security` | Twisting line-ribbon wave with pulsing dots, in the hero and the closing band |
 
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` when the element scrolls into view. The component's CSS defines both states.
@@ -110,7 +111,8 @@ Platform hero variants. Each class's `main.css` comment describes it.
 | Page | Hero | Notes |
 |---|---|---|
 | `/platform` | `.hero--light.hero--desk` | Real device screens over an animated brand ribbon |
-| `/assets`, `/security` | `.hero--light` | `.hero-screen` on `/assets`, `.hero-visual` on `/security` |
+| `/assets` | `.hero--light` | `.hero-screen` |
+| `/security` | `.hero--light.hero--wave` | `.hero-visual` over a line-ribbon wave (`wave.js`); the closing band mirrors it (`ribbon: wave`) |
 | `/forms` | `.hero--light.hero--brush.hero--film` | |
 | `/compliance` | `.hero--light.hero--streams.hero--film` | |
 | `/ai` | `.hero--light.hero--parade` | Pause buttons hidden (`page--no-pause`) |

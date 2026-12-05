@@ -3,9 +3,11 @@
     `second` adds an outline button beside the main one (home: "See the platform").
     `streams: true` draws the /compliance hero streams behind it, still, in place of the drafting grid;
     `streams: mesh` draws the /telemetry hero mesh instead; `streams: data` the /reporting hero data mesh; `streams: topo` the /trek hero contour map, without its route.
-    `ribbon: true` (/ai) puts the parade hero's drifting color band behind a white band, taller, with a pause button. -#}
-<section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}"{% if cta.ribbon %} data-loop{% endif %}>
+    `ribbon: true` (/ai) puts the parade hero's drifting color band behind a white band, taller, with a pause button;
+    `ribbon: wave` (/security) draws the wave hero's line ribbon there instead, mirrored (needs `wave: true`). -#}
+<section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}{% if cta.ribbon == "wave" %} cta-band--wave{% endif %}"{% if cta.ribbon %} data-loop{% endif %}>
   {%- if cta.streams %}{% set streamsId = "cta-streams" %}{% if cta.streams == "topo" %}<div class="topo-map" aria-hidden="true"><div class="topo-lines"></div></div>{% elif cta.streams == "data" %}{% include "partials/hero-data.njk" %}{% elif cta.streams == "mesh" %}{% include "partials/hero-mesh.njk" %}{% else %}{% include "partials/hero-streams.njk" %}{% endif %}{% endif %}
+  {%- if cta.ribbon == "wave" %}<canvas class="wave-canvas" data-wave="mirror" aria-hidden="true"></canvas>{% endif %}
   <div class="container">
     <h2>{{ cta.heading or "See where your operations meet your obligations." }}</h2>
     <p class="lead">{{ cta.text or "Thirty minutes. Your industry, your regulatory context, and your questions." }}</p>

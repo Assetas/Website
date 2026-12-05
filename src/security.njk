@@ -4,30 +4,54 @@ title: "Platform Security: Zero-Trust on Microsoft Azure | Assetas"
 description: "Assetas runs on Zero-Trust architecture over Microsoft Azure — AES-256 encryption, SSO with MFA, immutable audit logs, and controls mapped to NIST 800-171."
 permalink: /security.html
 pageClass: page--spacious
+rail: true
+wave: true
 cta:
   heading: "Bring your security team to the demo."
   text: "Thirty minutes on identity, encryption, logging, and recovery, with the documentation your reviewers will ask for."
   second: { button: "Request security documentation", url: "/contact" }
+  ribbon: wave
 ---
-{#- Laid out after the finished Platform pages, varied: the light hero keeps its posture card; the posture figures
-    straight under it; Zero-Trust beside the defense-in-depth card; every control layer by layer as a spec sheet on
-    the navy band (.spec-sheet, the six layers that were capability rows, plus the network layer from the Zero-Trust
-    text); the frameworks; data residency and shared responsibility; the closing band. The framework tags and every
-    figure are unchanged from the earlier page. -#}
-<section class="hero hero--light">
+{#- Laid out after the finished Platform pages, varied: the light wave hero (.hero--wave, wave.js) with a drawn posture card (.posture) whose
+    controls check in; the posture figures in gradient numerals (.stat-row--spectrum); Zero-Trust beside a drawn defense-in-depth card (.layers) whose layers drop
+    in; field devices as stacking cards (.faq-stack, as /telemetry); every control layer by layer as a spec sheet on
+    the navy band; data residency and shared responsibility as a bento (.bento--split, as /compliance); who reviews
+    what as the case rail (.rail--uses, as /trek); the FAQ; the closing band with the wave mirrored (cta.ribbon: wave).
+    Assetas holds no audit report or certificate of its own: ISO 27001 and SOC 2 are Azure's, and the Frameworks row
+    and the FAQ say so. Device encryption and remote wipe confirmed for Trek. -#}
+<section class="hero hero--light hero--wave" data-loop>
+  <canvas class="wave-canvas" aria-hidden="true"></canvas>
   <div class="container hero-split">
     <div class="hero-copy">
       <h1 class="headline-run">Where your record meets its defenses. <span>Zero-Trust on Microsoft Azure: encrypted end to end, monitored around the clock, replicated across regions.</span></h1>
     </div>
     <div class="hero-visual">
-      <img src="/static/img/security/hero-security-posture.webp" width="611" height="688" fetchpriority="high" alt="Security posture, live: Zero-Trust architecture on a Microsoft Azure foundation with all controls active. 24x7 SOC monitoring, a 15-minute recovery point objective, 2 paired regions. Encryption in transit and at rest (TLS 1.2+, AES-256) active, SSO and MFA through Entra ID conditional access enforced, active-active replication across paired regions with daily backups healthy.">
+      <div class="mock" role="img" aria-label="Security posture, live: Zero-Trust architecture on a Microsoft Azure foundation with all controls active. 24x7 SOC monitoring, a 15-minute recovery point objective, 2 paired regions. Encryption in transit and at rest (TLS 1.2+, AES-256) active, SSO and MFA through Entra ID conditional access enforced, active-active replication across paired regions with daily backups healthy.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Security posture · Live</p>
+        <div class="posture" data-play-once aria-hidden="true">
+          <div class="posture-head">
+            <div><p class="posture-title">Zero-Trust architecture</p><p class="posture-sub">Microsoft Azure foundation</p></div>
+            <span class="posture-pill">All controls active</span>
+          </div>
+          <dl class="posture-figures">
+            <div><dt>SOC monitoring</dt><dd>24×7</dd></div>
+            <div><dt>Recovery point objective</dt><dd>≤15 min</dd></div>
+            <div><dt>Paired regions</dt><dd>2</dd></div>
+          </dl>
+          <ul class="posture-checks">
+            <li style="--i: 0"><div><b>Encryption, in transit &amp; at rest</b><span>TLS 1.2+ · AES-256</span></div><span class="posture-pill">Active</span></li>
+            <li style="--i: 1"><div><b>Identity, SSO + MFA</b><span>Entra ID · conditional access</span></div><span class="posture-pill">Enforced</span></li>
+            <li style="--i: 2"><div><b>Replication, paired regions</b><span>Active-active · daily backups</span></div><span class="posture-pill">Healthy</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="section section--flush-top">
   <div class="container">
-    <ul class="stat-row">
+    <ul class="stat-row stat-row--spectrum">
       <li><p class="stat">24/7</p><p>SOC monitoring and automated containment</p></li>
       <li><p class="stat">≤15 min</p><p>recovery point objective</p></li>
       <li><p class="stat">≤4 hrs</p><p>recovery time objective</p></li>
@@ -45,8 +69,46 @@ cta:
       <p>Nothing is trusted by default: not a network location, not a session, not an admin account. Assetas inherits Azure's defense-in-depth foundation and layers its own controls on top, under a shared-responsibility model.</p>
     </div>
     <div class="capability-media">
-      <img src="/static/img/security/defense-in-depth.webp" width="578" height="434" alt="Defense in depth, six layers: physical and environmental (biometric, 24x7), network isolation (deny-by-default), identity and access (SSO, MFA, JIT), secrets and keys (HSM-backed), threat protection (continuous), and monitoring and logging (centralized SIEM)." loading="lazy">
+      <div class="mock" role="img" aria-label="Defense in depth, six layers: physical and environmental (biometric, 24x7), network isolation (deny-by-default), identity and access (SSO, MFA, JIT), secrets and keys (HSM-backed), threat protection (continuous), and monitoring and logging (centralized SIEM).">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Defense in depth</p>
+        <ol class="layers" data-play-once aria-hidden="true">
+          <li style="--i: 0"><b>Physical &amp; environmental</b><span>Biometric, 24×7</span></li>
+          <li style="--i: 1"><b>Network isolation</b><span>Deny-by-default</span></li>
+          <li style="--i: 2"><b>Identity &amp; access</b><span>SSO · MFA · JIT</span></li>
+          <li style="--i: 3"><b>Secrets &amp; keys</b><span>HSM-backed</span></li>
+          <li style="--i: 4"><b>Threat protection</b><span>Continuous</span></li>
+          <li style="--i: 5"><b>Monitoring &amp; logging</b><span>Centralized SIEM</span></li>
+        </ol>
+      </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Secure in the field, not just in the data center. <span>A reading's path from a crew device with no signal to the audit log, and what protects it at each step.</span></h2>
+      <p class="chapter-links"><a class="text-action" href="/trek">See Trek</a></p>
+    </div>
+    {#- Stacking cards (.faq-stack, as /telemetry): the field device path, one card per step. -#}
+    <ol class="faq-stack">
+      <li class="faq-card" style="--i: 0">
+        <h3>Captured offline, encrypted on the device</h3>
+        <p>Readings, photos, GPS, and signatures wait in Trek's outbox with no signal, encrypted at rest on the phone or tablet.</p>
+      </li>
+      <li class="faq-card" style="--i: 1">
+        <h3>Managed like any other app</h3>
+        <p>IT deploys Trek through Microsoft Intune or another endpoint management solution. A lost device can be wiped remotely.</p>
+      </li>
+      <li class="faq-card" style="--i: 2">
+        <h3>Synced over TLS when coverage returns</h3>
+        <p>The outbox syncs over TLS 1.2+. Each reading keeps the timestamp and geotag from where it was taken, not where it was uploaded.</p>
+      </li>
+      <li class="faq-card" style="--i: 3">
+        <h3>Logged on arrival</h3>
+        <p>Every create, edit, sync, and sign-off is logged with the user, timestamp, and prior value, and access is set down to the field.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -70,6 +132,10 @@ cta:
         <li>Segmented virtual networks with deny-by-default outbound policy.</li>
         <li>ISO 27001-certified Azure facilities.</li>
       </ul></dd></div>
+      <div class="spec-row"><dt>Field devices <span>Trek</span></dt><dd><ul>
+        <li>Offline records encrypted at rest on the device.</li>
+        <li>Deployed through Microsoft Intune or another endpoint management solution; remote wipe for a lost device.</li>
+      </ul></dd></div>
       <div class="spec-row"><dt>Detection &amp; response <span>NIST SP 800-61</span></dt><dd><ul>
         <li>Continuous threat detection with automated containment, backed by a 24/7 SOC.</li>
         <li>SEV-1 client notification within 1 hour; post-incident review within 5 business days.</li>
@@ -89,31 +155,140 @@ cta:
         <li>365 days' retention by default, configurable to 7 years; export through Event Hub and Log Analytics.</li>
         <li>Third-party penetration tests; redacted reports available under NDA.</li>
       </ul></dd></div>
-      <div class="spec-row"><dt>Frameworks <span>Control frameworks and standards the platform is aligned to</span></dt><dd>
+      <div class="spec-row"><dt>Controls mapped to <span>Frameworks Assetas's own controls follow</span></dt><dd>
         <ul class="tags tags--on-dark">
-          <li>NIST • SP 800-171</li><li>ISO/IEC 27001</li><li>SOC 2 Type II</li><li>NIST • SP 800-53</li><li>NIST • SP 800-61 (incident response)</li><li>CIS Benchmarks</li><li>OWASP • Top 10</li><li>GDPR • CCPA • PIPEDA</li><li>Azure Government</li><li>OSHA • HIPAA</li>
+          <li>NIST • SP 800-171</li><li>NIST • SP 800-53</li><li>NIST • SP 800-61</li><li>CIS Benchmarks</li><li>OWASP • Top 10</li>
+        </ul>
+      </dd></div>
+      <div class="spec-row"><dt>Inherited from Azure <span>Microsoft's attestations for the infrastructure under Assetas</span></dt><dd>
+        <ul class="tags tags--on-dark">
+          <li>ISO/IEC 27001</li><li>SOC 2 Type II</li>
+        </ul>
+      </dd></div>
+      <div class="spec-row"><dt>Privacy <span>Supported in the data-processing addendum</span></dt><dd>
+        <ul class="tags tags--on-dark">
+          <li>GDPR</li><li>CCPA</li><li>PIPEDA</li>
         </ul>
       </dd></div>
     </dl>
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="section">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Your data, your jurisdiction, your control. <span>Where it lives, who owns it, and who answers for what.</span></h2>
     </div>
-    <div class="split split--top">
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Local &amp; regional residency</h3><p>Production data is stored in local and regional Azure centers, with defined continuity rollover.</p></li>
-        <li><h3>You remain the controller</h3><p>Clients own their data. Assetas acts as processor under a data-processing addendum.</p></li>
-        <li><h3>Classification &amp; discovery</h3><p>Sensitive data is discovered automatically, with policy enforced across the environment.</p></li>
-        <li><h3>Privacy frameworks</h3><p>DPA support for GDPR, CCPA, and PIPEDA, with HIPAA-aligned handling where applicable.</p></li>
-      </ul>
-      <div class="top-card top-card--fill">
+    {#- Bento (.bento--split, text cards, as /compliance): 60/40, then 40/60; the wide cards tinted. -#}
+    <ul class="bento bento--split">
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <h3>Local &amp; regional residency</h3>
+        <p>Production data is stored in local and regional Azure centers, with defined continuity rollover.</p>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }})" aria-hidden="true"></span>
+        <h3>You remain the controller</h3>
+        <p>Clients own their data. Assetas acts as processor under a data-processing addendum, with support for GDPR, CCPA, and PIPEDA.</p>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+        <h3>Classification &amp; discovery</h3>
+        <p>Sensitive data is discovered automatically, with policy enforced across the environment.</p>
+      </li>
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
         <h3>Shared responsibility, stated plainly</h3>
         <p>Assetas secures the application and the cloud stack under it. You secure end-user devices and local networks, assign and review user roles, and set data retention to your policy. Better said now than found in an audit.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  {#- Who reviews what: the case rail (.rail--uses, as /trek), one card per reviewer, each naming what this page
+      already documents for them (rail.js). -#}
+  <div class="container">
+    <div class="rail rail--cases rail--uses" role="group" aria-label="What each reviewer gets">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One review, every reviewer. <span>What each team on your side checks, and what we hand them.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg><h3>Security architecture</h3><p>The control map layer by layer, and redacted third-party penetration test reports under NDA.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><h3>Identity</h3><p>SAML and Entra ID single sign-on with conditional access, MFA on privileged roles, and roles down to the field.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 5-5"/></svg><h3>Security operations</h3><p>Audit events exported to your SIEM through Event Hub and Log Analytics, and SEV-1 notice within 1 hour.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg><h3>Endpoint &amp; mobile</h3><p>Trek deployed through Intune or your endpoint management, encrypted on the device, wiped remotely if lost.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><h3>Privacy &amp; legal</h3><p>A data-processing addendum with Assetas as processor and you as controller, covering GDPR, CCPA, and PIPEDA.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><h3>Audit &amp; compliance</h3><p>Every create, edit, sync, and sign-off with its user, timestamp, and prior value, kept up to 7 years.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg><h3>Continuity &amp; risk</h3><p>RPO 15 minutes or less and RTO 4 hours or less, active-active across paired Azure regions.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- FAQ: every answer restates what this page already says. -#}
+    <div class="section-head section-head--run">
+      <h2>What security reviewers ask.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is Assetas SOC 2 or ISO 27001 certified?</summary>
+        <div><p>Assetas runs on Microsoft Azure, which holds ISO/IEC 27001 certification and SOC 2 Type II reports for the infrastructure under the platform. Assetas's own controls are mapped to NIST SP 800-171 and 800-53, CIS Benchmarks, and the OWASP Top 10.</p></div>
+      </details>
+      <details>
+        <summary>Can we sign in with our own identity provider?</summary>
+        <div><p>Yes. SAML and Entra ID single sign-on with your conditional access policies. MFA is enforced on privileged roles, and admin rights are granted just in time.</p></div>
+      </details>
+      <details>
+        <summary>Can we manage our own encryption keys?</summary>
+        <div><p>Yes, on request. By default, keys live in an HSM-backed vault with automated rotation, and data is encrypted with AES-256 at rest and TLS 1.2+ in transit.</p></div>
+      </details>
+      <details>
+        <summary>Where is our data stored, and who owns it?</summary>
+        <div><p>In local and regional Azure centers, replicated across paired regions. You own your data; Assetas acts as processor under a data-processing addendum.</p></div>
+      </details>
+      <details>
+        <summary>What happens if a crew device is lost?</summary>
+        <div><p>Records waiting offline are encrypted on the device, and the device can be wiped remotely. Trek works with Microsoft Intune and other endpoint management solutions.</p></div>
+      </details>
+      <details>
+        <summary>How fast are we told about an incident?</summary>
+        <div><p>Within 1 hour for a SEV-1, with a post-incident review within 5 business days. Response follows NIST SP 800-61.</p></div>
+      </details>
+      <details>
+        <summary>Can we send audit logs to our SIEM?</summary>
+        <div><p>Yes, through Event Hub and Log Analytics. Logs are kept 365 days by default, configurable to 7 years.</p></div>
+      </details>
+      <details>
+        <summary>Can we see a penetration test?</summary>
+        <div><p>Yes. The platform is tested by third parties, and redacted reports are available under NDA.</p></div>
+      </details>
     </div>
   </div>
 </section>
