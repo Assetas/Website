@@ -976,7 +976,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Story rail (/assets "Follow the record deeper"): Stripe-style tall art cards, arrows above. Each tile is drawn in
    CSS: a deep field in the brand colors, a pattern layer (::before) that hints at the topic, film grain (::after),
-   and the Platform menu icon in white with a soft glow; the name sits in the lower left. Then a short line and a link,
+   and the Platform menu icon in plain white; the name sits in the lower left. Then a short line and a link,
    under the tile or inside it (.rail-card-body). */
 .rail--story .rail-track { grid-auto-columns: clamp(15rem, 27%, 22rem); }
 .rail-card { display: grid; grid-template-rows: auto auto 1fr; align-content: start; gap: var(--space-1); }
@@ -1035,7 +1035,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rail-card-icon {
   /* one height for every icon (in tile widths), so wide and tall icons read the same size */
   position: relative; z-index: 2; width: auto; height: 34cqw; margin-bottom: 12%;
-  filter: brightness(0) invert(1) drop-shadow(0 0 0.6rem var(--glow)) drop-shadow(0 0 2.4rem var(--glow));
+  filter: brightness(0) invert(1);
 }
 .rail-card-title {
   position: absolute; z-index: 2; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); margin: 0;
