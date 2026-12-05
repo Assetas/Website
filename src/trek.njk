@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: "Trek: Offline Mobile App for Field Crews | Assetas"
 description: "Trek, the Assetas field app for iOS, Android, and Windows: inspections, tasks, and work orders done offline, with corrective action and escalation built in."
 permalink: /trek.html
-pageClass: page--spacious
+pageClass: page--spacious page--no-pause
 tour: true
 cta:
   heading: "See Trek in your crew's hands."
@@ -69,11 +69,25 @@ videos: ["trek-overview"]
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Start from home. <span>Tasks, evaluations, draft forms, and documents on one screen, with the sync status on top and the outbox one tap away.</span></h3></div>
-          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-home.webp" width="760" height="961" loading="lazy" alt="Trek home screen, synchronized: 10 tasks, 1 evaluation, 2 draft forms and 0 documents, with shortcuts for a new form, lookup and the outbox.">
+          <div class="approach-shot approach-shot--phone"><img src="/static/img/trek/shift-home.webp" width="760" height="961" loading="lazy" alt="Trek home screen, synchronized: 10 tasks, 1 evaluation, 2 draft forms and 0 documents, with shortcuts for a new form, lookup and the outbox."></div>
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Open what's assigned. <span>Monthly wet bacterial monitoring at Valencia WRP Outfall 100: due date, priority, assignees, distance to the site, and the form it calls for.</span></h3></div>
-          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-task.webp" width="760" height="1245" loading="lazy" alt="Trek task: conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, due 11/25/2026, normal priority, in progress, an inspection 830 miles away, assigned to Duong, Tom and Roberts, Jane, with its Stormwater Construction Inspection form to fill out, a photo button and a Close out task button.">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Open what's assigned. <span>Each task with its due date, work location, priority, and the form that completes it. Add photos, GPS, and a timestamp.</span></h3></div>
+          <div class="approach-shot approach-shot--phone phone-seq phone-seq--camera phone-seq--task" data-loop>
+            <div class="phone-seq-screen">
+              <div class="phone-seq-page">
+                <img src="/static/img/trek/shift-task.webp" width="760" height="1417" loading="lazy" alt="Trek task: conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, due 12/3/2026, normal priority, in progress, an inspection 830 miles away, with the Manager, Environmental Services as reviewer and Roberts, Jane as primary assignee, its Stormwater Construction Inspection form to fill out, a photo button, and a Close out task button.">
+                <img class="phone-seq-thumb" src="/static/img/trek/shift-outfall-photo.webp" width="760" height="570" loading="lazy" alt="">
+                <span class="phone-seq-tap" style="--tap-x: 7.6%; --tap-y: 86.7%" aria-hidden="true"></span>
+                <span class="phone-seq-tap phone-seq-tap--2" style="--tap-x: 50.6%; --tap-y: 96%" aria-hidden="true"></span>
+              </div>
+              <div class="phone-seq-cam">
+                <img src="/static/img/trek/shift-outfall-photo.webp" width="760" height="570" loading="lazy" alt="The photo added to the task: water discharging from a concrete stormwater outfall into a stream, below a chain-link fence.">
+                <span class="phone-seq-shutter" aria-hidden="true"></span>
+              </div>
+              <span class="phone-seq-flash" aria-hidden="true"></span>
+            </div>
+          </div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Fill the form it calls for. <span>The Stormwater Construction Inspection opens on its required fields. The facility comes from a list of your sites, not free text.</span></h3></div>
@@ -102,7 +116,7 @@ videos: ["trek-overview"]
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>File it, signal or not. <span>Submit with no coverage and the outbox syncs it when the signal returns. A failed answer starts its corrective action, owner, and escalation path.</span></h3></div>
-          <img class="approach-shot approach-shot--phone" src="/static/img/trek/shift-smart-form.webp" width="346" height="640" loading="lazy" alt="Trek injury report: instructions citing 29 CFR 1904.12 and OSHA Form 301, due within 7 days of each recorded injury, then the injured employee and date of injury, 10/25/2026, with Submit, Save as draft, and Delete draft.">
+          <div class="approach-shot approach-shot--phone"><img src="/static/img/trek/shift-smart-form.webp" width="346" height="640" loading="lazy" alt="Trek injury report: instructions citing 29 CFR 1904.12 and OSHA Form 301, due within 7 days of each recorded injury, then the injured employee and date of injury, 10/25/2026, with Submit, Save as draft, and Delete draft."></div>
         </li>
       </ol>
     </div>
