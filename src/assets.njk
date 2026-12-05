@@ -1,6 +1,6 @@
 ---
 layout: layouts/base.njk
-title: "Asset Registry Software: One Record Per Asset | Assetas"
+title: "Asset Registry: Every Record on Its Asset | Assetas"
 description: "Every asset in one searchable registry — nameplate data, maintenance history, telemetry, and inspections, each mapped to the requirements it must satisfy."
 permalink: /assets.html
 rail: true
@@ -86,7 +86,7 @@ videos: ["managing-assets"]
     <ul class="feature-runs">
       <li><h3>Import what you have</h3><p>Bulk-import the spreadsheets and system exports you keep today, into ready-made attributes for each equipment type.</p></li>
       <li><h3>Confirm it in the field</h3><p>Crews walk each site in Trek, offline, and check every asset against its record, with photos and GPS on each inventory.</p></li>
-      <li><h3>Keep it current</h3><p>From then on, every inspection, work order, and environmental permit writes back, so the registry doesn't drift again.</p></li>
+      <li><h3>Keep it current</h3><p>From then on, the work writes back to the record, so the registry doesn't drift again.</p></li>
     </ul>
   </div>
 </section>
@@ -94,7 +94,7 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One registry, kept current by the work. <span>Three checks every asset record has to pass.</span></h2>
+      <h2 class="headline-run">A record that holds up. <span>Three checks every asset record has to pass.</span></h2>
     </div>
     {#- Bento (.bento, as /security): the audit check gets the wide card with the drawn change log (.posture) on
         its glow (the hero's demo asset; the entries are illustrative, not from a client's record); the other two checks
@@ -118,12 +118,12 @@ videos: ["managing-assets"]
           </div>
         </div>
         <h3>The record holds up to an audit</h3>
-        <p>An immutable change log shows who changed what, and when. Emission sources are assets too, so environmental permits and inspections improve the same record.</p>
+        <p>An immutable change log shows who changed what, and when.</p>
       </li>
       <li class="bento-card bento-card--text bento-card--tint">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
         <h3>The whole company keeps it current</h3>
-        <p>Every crew, planner, and permit holder writes to it: each inspection, work order, and environmental permit writes back to the asset record.</p>
+        <p>Crews, planners, and permit holders all write to the same record, each from the work they already do.</p>
       </li>
       <li class="bento-card bento-card--text bento-card--tint">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
@@ -134,7 +134,7 @@ videos: ["managing-assets"]
         <div class="mock mock--panel">
           <ul class="tags tags--white">
             <li>ISO 55000 • Asset Management</li>
-            <li>ISO 14224 • Maintenance and Reliability</li>
+            <li>ISO 14224 • Reliability &amp; Maintenance Data</li>
             <li>API 653 • Storage Tanks</li>
             <li>ISO 50001 • Energy Management</li>
             <li class="is-regulation">PHMSA 49 CFR 192/195 • Pipelines</li>
@@ -145,7 +145,7 @@ videos: ["managing-assets"]
             <li class="is-regulation">EU 2024/1787 • Methane Regulation</li>
           </ul>
         </div>
-        <p>Configure to global standards; adaptable to your needs.</p>
+        <p>Map each asset to the standards and rules it answers to.</p>
       </li>
     </ul>
   </div>
@@ -210,7 +210,7 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Compliance</h3>
               <p>Permits and findings tracked against the rules.</p>
-              <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
+              <a class="text-action" href="/compliance">See Compliance</a>
             </div>
           </div>
         </article>
@@ -230,7 +230,7 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Telemetry</h3>
               <p>Sensor feeds with anomaly detection.</p>
-              <a class="text-action" href="/telemetry">See asset telemetry</a>
+              <a class="text-action" href="/telemetry">See Telemetry</a>
             </div>
           </div>
         </article>
@@ -270,7 +270,7 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">AI</h3>
               <p>Models that run on governed, traceable history.</p>
-              <a class="text-action" href="/ai">See AI features</a>
+              <a class="text-action" href="/ai">See AI</a>
             </div>
           </div>
         </article>
@@ -286,33 +286,6 @@ videos: ["managing-assets"]
         </article>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container faq-split">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Questions about the registry. <span>What teams ask before they move their asset list off spreadsheets.</span></h2>
-    </div>
-    {#- Stacking cards (.faq-stack, as /security): each answer restates what this page or /security already says. -#}
-    <ol class="faq-stack">
-      <li class="faq-card" style="--i: 0">
-        <h3>Can we bring our existing asset list?</h3>
-        <p>Yes. Bulk-import the spreadsheets and system exports you keep today into ready-made attributes for each equipment type.</p>
-      </li>
-      <li class="faq-card" style="--i: 1">
-        <h3>What if our equipment needs its own fields?</h3>
-        <p>Add user-defined attributes to any equipment type, alongside type, location, and spec data.</p>
-      </li>
-      <li class="faq-card" style="--i: 2">
-        <h3>How are facilities and their equipment modeled?</h3>
-        <p>As parent, child, and flow associations, so a compressor station, its engines, and their emission sources sit in one hierarchy.</p>
-      </li>
-      <li class="faq-card" style="--i: 3">
-        <h3>Who changed a record, and when?</h3>
-        <p>An immutable change log keeps every edit with the user, the time, and the prior value.</p>
-      </li>
-    </ol>
   </div>
 </section>
 
