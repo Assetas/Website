@@ -5,10 +5,12 @@ description: "Trek, the Assetas field app for iOS, Android, and Windows: inspect
 permalink: /trek.html
 pageClass: page--spacious page--no-pause
 tour: true
+rail: true
 cta:
   heading: "See Trek in your crew's hands."
   text: "Thirty minutes on one field round: the task, the form, and the corrective action it starts, run on a phone with no signal."
   second: { button: "See the platform", url: "/platform" }
+  streams: topo
 videos: ["trek-overview"]
 ---
 {#- Laid out after /assets, varied: the dark topo hero (headline only); why Trek (three runs); a field round as stacking cards (.approach, Dec 3, 2026); the overview video becomes a tour (.tour, tour.js)
@@ -123,6 +125,54 @@ videos: ["trek-overview"]
           <div class="approach-shot approach-shot--phone"><img src="/static/img/trek/shift-submitted.webp" width="760" height="1120" loading="lazy" alt="The Valencia WRP Outfall 100 task in Trek with a Form Submitted message: your form was submitted."></div>
         </li>
       </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  {#- Use cases: the case rail (.rail--cases, as on /workflows) without tabs or art, in narrower cards
+      (.rail--uses), each with a small line icon over left-aligned copy (rail.js). -#}
+  <div class="container">
+    <div class="rail rail--cases rail--uses" role="group" aria-label="Trek use cases">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One app for every field program. <span>The same Trek, set up for each team that works away from a desk.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-4 5-6 8.5-6 11a6 6 0 0 0 12 0c0-2.5-2-6-6-11Z"/></svg><h3>Environmental</h3><p>Stormwater, outfall, and SPCC inspections with the photo, GPS, and timestamp each permit asks for.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.5 7 10 4-1.5 7-5.5 7-10V6l-7-3Z"/><path d="M12 9v6M9 12h6"/></svg><h3>Health &amp; safety</h3><p>Incident reports, safety observations, and job hazard analyses filed from the site, signal or not.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11l2 2 4-4M9 17h6"/></svg><h3>Inspection</h3><p>Routine and regulatory inspections on a schedule, each answer filed against the asset it describes.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 0 0 5.3-5.3l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/></svg><h3>Maintenance</h3><p>Preventive and corrective work with the asset's history and checklist in hand, closed out on one record.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M7.5 15h9"/></svg><h3>Testing</h3><p>Sampling, calibration, and equipment tests. Readings are captured once and kept with the asset.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="m9 13.5-1.5 7.5 4.5-2.5 4.5 2.5-1.5-7.5"/></svg><h3>Quality</h3><p>Quality checks and audits with pass or fail answers. A failed check opens its corrective action.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12l-3-3M20 17H8l3 3"/></svg><h3>Management of change</h3><p>MOC reviews and sign-offs at the site, with each signature, date, and approval kept on the record.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h4M8 17h7"/></svg><h3>Work orders</h3><p>Dispatched with instructions and history filled in. The crew completes the work and closes it out on the device.</p></div>
+        </li>
+      </ul>
     </div>
   </div>
 </section>

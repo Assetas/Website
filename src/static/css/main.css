@@ -1409,6 +1409,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .cta-band--streams .hero-streams { top: 0; height: 100%; opacity: 0.35; }
 .cta-band--streams .hero-mesh { opacity: 0.45; }
 .cta-band--streams .hero-data { opacity: 0.8; }  /* the /reporting data mesh (cta.streams: data), still, on the band's own steel blue */  /* the /telemetry mesh (cta.streams: mesh), still */
+.cta-band--streams .topo-map { inset: 0; width: 100%; height: 100%; aspect-ratio: auto; opacity: 1; }  /* the /trek contour map (cta.streams: topo), still and without its route, across the whole band */
+.cta-band--streams .topo-map::after { display: none; }
+.cta-band--streams .topo-lines { background: linear-gradient(200deg, var(--color-on-fill) 10%, var(--color-hud-link) 70%); opacity: 0.4; -webkit-mask-size: cover; mask-size: cover; }
 .cta-band--streams .is-a { --tone: var(--color-on-fill); }
 .cta-band--streams .is-b { --tone: var(--color-hud-link); }
 .cta-band--streams .is-c { --tone: var(--color-chart-highlight); }
@@ -2996,6 +2999,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-art { display: grid; place-items: start center; min-height: 18rem; padding: var(--space-4); background: var(--color-section-alt); }
 .case-art img { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
 
+/* Use case rail (.rail--uses, /trek): the case rail with no tabs or art, in narrower cards of copy alone, each led by
+   a small line icon at its top left. Copy is left-aligned. */
+.rail--uses .rail-track { grid-template-rows: auto; grid-auto-columns: min(22rem, 78vw); padding-inline-end: max(var(--bleed), calc(100vw - var(--bleed) - min(22rem, 78vw))); margin-top: var(--space-4); }
+.rail--uses .case-slide { display: block; grid-row: auto; }
+.rail--uses .case-copy { text-align: left; }
+.case-icon { display: block; width: 1.75rem; height: 1.75rem; margin-bottom: var(--space-3); fill: none; stroke: var(--color-accent-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 /* Section head width (Dec 3, 2026, by request): every section head spans 60% of its container from 48rem up,
    unless it sits beside an image or the sticky FAQ cards (.split, .capability, .faq-split columns, where it fills its column). */
 @media (min-width: 48rem) {
