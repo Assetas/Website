@@ -1884,6 +1884,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .story-quote blockquote em { font-style: normal; font-weight: 700; color: var(--color-amber); }
 .story-quote figcaption { font-size: var(--text-small); color: var(--color-on-dark); }
 .story-quote figcaption::before { content: "\2014\00a0"; }
+/* --plain (/assets): no card. No navy field, glows, alpha marks or glass; the quote sits on the white page in navy,
+   its <em> phrase and quote mark in brand blue (amber is never text on white). */
+.story-quote--plain { padding: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
+.story-quote--plain::before, .story-quote--plain::after, .story-quote--plain .story-glass::after { content: none; }
+.story-quote--plain .story-glass { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.story-quote--plain blockquote { color: var(--color-text); }
+.story-quote--plain blockquote::before { background: var(--color-brand); }
+.story-quote--plain blockquote em { color: var(--color-accent); }
+.story-quote--plain figcaption { color: var(--color-muted); }
 
 /* Survey map (static/js/survey.js): a stat row above a diagram of one facility record branching
    to pads, equipment and components. Pulses run out to components; amber dots are leak findings.
@@ -3097,7 +3106,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .cta-band.cta-band--wave { padding-block: calc(var(--space-section-lg) * 3.5) var(--space-section-lg); }  /* the band for the wave above the head, not under the buttons */
 .cta-band--wave .wave-canvas { inset: 0 0 auto; height: calc(var(--space-section-lg) * 3); }  /* stops half a section above the heading */
 
-/* Spectrum stat row (.stat-row--spectrum, /security): lighter, tighter figures, each filled with its own gradient
+/* Spectrum stat row (.stat-row--spectrum, /security, and stacked beside the /assets quote): lighter, tighter figures, each filled with its own gradient
    along the brand range, amber-dark through brand blue to navy, after Stripe's scale figures. Every stop keeps 3:1 or
    more on white (large text). */
 .stat-row--spectrum .stat { font-weight: 400; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, linear-gradient(90deg, var(--color-amber-dark), var(--color-brand))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
