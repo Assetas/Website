@@ -3069,8 +3069,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   :is(.split, .capability, .faq-split) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
 }
 
-/* Posture card (.posture inside a .mock): the /security hero's drawn card, and the /assets bento's record card with its
-   change log. A
+/* Security posture card (/security hero, .posture inside a .mock): the drawn card that replaced its screenshot. A
    headline row with an overall status pill, three figures, then one row per control, each a dot, a name and its detail,
    and a status pill. With data-play-once the rows check in one after another (the dot fills, the pill appears), then
    the overall pill; about 2.5 s, so no pause button. Without JS or with reduced motion it shows finished. */
