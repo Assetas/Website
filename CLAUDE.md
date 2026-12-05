@@ -49,7 +49,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 |---|---|
 | `layout`, `title`, `description`, `permalink` | Required. `layout: layouts/base.njk` |
 | `pageClass` | `page--spacious` on every page-system page. `page--no-pause` hides the pause buttons (`/ai`) |
-| `cta` | Closing band text: `{ heading, text, button, url, second: { button, url } }`. Background: `streams: true` (the `/compliance` hero streams), `mesh` (`/telemetry`), `data` (`/reporting`); `ribbon: true` (`/ai`, with a pause button) or `ribbon: wave` (`/security`, needs `wave: true`). Details are in `partials/cta-band.njk` |
+| `cta` | Closing band text: `{ heading, text, button, url, second: { button, url } }`. Background: `streams: true` (the `/compliance` hero streams), `mesh` (`/telemetry`), `data` (`/reporting`); `ribbon: true` (`/ai`, with a pause button) or `ribbon: wave` (`/security`, needs `wave: true`); `stripes: true` (`/assets`, the stripes hero mirrored on white). Details are in `partials/cta-band.njk` |
 | `canonicalPath`, `ogImage` | Override the canonical URL or the share card |
 | `sitemap: false` | Keeps the page out of the sitemap and the 404 index |
 | `noindex: true` | Adds `robots` noindex in production (`/design-system`, `/contact-thanks`, the 404 page) |

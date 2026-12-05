@@ -1366,6 +1366,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* --ribbon (cta-band, /ai): the closing band on white with the parade hero's color band behind it, larger: a taller
    band whose ribbon rises from low on the left to above the middle on the right, under a narrower head. It drifts
    only with the pause button (data-loop), like the hero's. */
+/* Stripes band (cta.stripes, /assets): white like the stripes hero, with its static band of brand-color stripes
+   mirrored (rising to the left) and reordered, low enough to clear the text; dark text and an outlined second button. */
+.cta-band.cta-band--stripes { padding-block: var(--space-section-lg) calc(var(--space-section-lg) * 2.6); color: var(--color-body); background: var(--color-bg); }
+.cta-band.cta-band--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(186deg, transparent 73%, var(--color-surface) 73% 77%, transparent 77% 77.8%, var(--color-brand-muted) 77.8% 80.5%, var(--color-amber) 80.5% 81.1%, var(--color-brand) 81.1% 86%, transparent 86% 87%, var(--color-dark) 87% 87.9%, var(--color-accent-hover) 87.9% 90.2%, transparent 90.2% 91.3%, var(--color-surface) 91.3% 99%, transparent 99%); -webkit-mask: none; mask: none; }
+.cta-band--stripes h2 { color: var(--color-text); }
+.cta-band--stripes .button--ghost { border-color: var(--color-text); color: var(--color-text); background: var(--color-bg); }
+.cta-band--stripes .button--ghost:hover { background: var(--color-text); color: var(--color-on-fill); }
 .cta-band.cta-band--ribbon { padding-block: var(--space-section-lg) calc(var(--space-section-lg) * 3.5); color: var(--color-body); background: var(--color-bg); }
 .cta-band--ribbon::before { display: none; }
 .cta-band--ribbon::after {
