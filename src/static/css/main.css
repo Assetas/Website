@@ -1173,9 +1173,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    screenshot (50/50 from 64rem, stacked below) that fades into the page over its last fifth, right and bottom. */
 .hero.hero--light { background: var(--color-bg); color: var(--color-text); }
 .hero.hero--light::before { content: none; }
-/* Stripes (.hero--stripes, /assets): a static diagonal band of brand-color stripes, bottom left to top right, that runs
-   behind the screen and clears the headline. Hard stops, no motion; the colors vary stripe by stripe. */
-.hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, transparent 58%, var(--color-dark) 58% 61.5%, var(--color-brand) 61.5% 66%, var(--color-amber) 66% 67.2%, var(--color-brand-muted) 67.2% 70.5%, var(--color-accent-hover) 70.5% 72%, var(--color-surface) 72% 77%, transparent 77%); }
+/* Stripes (.hero--stripes, /assets): a static band of brand-color stripes of uneven widths, with gaps and two hairlines,
+   at a shallow angle so it runs across the whole section, low on the left and rising under the screen on the right.
+   Hard stops, no motion. */
+.hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(162deg, transparent 63%, var(--color-surface) 63% 66.5%, transparent 66.5% 67.3%, var(--color-dark) 67.3% 68.1%, var(--color-brand) 68.1% 73.6%, var(--color-amber) 73.6% 74.1%, transparent 74.1% 75%, var(--color-brand-muted) 75% 77%, var(--color-accent-hover) 77% 77.4%, transparent 77.4% 78.6%, var(--color-surface) 78.6% 86%, transparent 86%); }
 .hero--light h1, .hero--light .headline-run { color: var(--color-text); }
 .hero--light .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; }  /* the section-head run size: statement in navy, the rest in muted */
 .hero--light .headline-run span { color: var(--color-muted); }
@@ -1193,25 +1194,27 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   mask-composite: intersect;
 }
 
-/* Panel stack (.hero-screen--stack, /assets): smaller panels from the same record overlap the screen's lower left
-   and right edges, one at a time: each rises in, holds about 4 s and fades as the next arrives (6 panels, 24 s).
-   It loops, so data-loop adds the pause button; it runs only once that button exists. Without JS or with
-   reduced motion the first panel shows, still. Below 48rem the panels stay hidden and only the screen shows. */
+/* Panel stack (.hero-screen--stack, /assets): smaller panels from the same record sit at one fixed spot, top-left
+   aligned over the screen's lower left corner, and take turns: each fades in, holds about 3.5 s and fades out just
+   before the next fades in, so two never blend (6 panels, 24 s). They don't move. Panel width (80% of the screen) keeps their text the size of the
+   screen's, since both were captured at the same zoom. The screen has no edge fades here. It loops, so data-loop adds
+   the pause button; it runs only once that button exists. Without JS or with reduced motion the first panel shows,
+   still. Below 48rem the panels stay hidden and only the screen shows. */
 .hero-screen--stack { position: relative; }
-.hero-screen .hero-panel { position: absolute; z-index: 1; width: 40%; -webkit-mask-image: none; mask-image: none; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); opacity: 0; pointer-events: none; }
-.hero-screen .hero-panel:nth-of-type(odd) { left: -12%; bottom: -6%; }
-.hero-screen .hero-panel:nth-of-type(even) { right: -6%; bottom: 4%; }
+.hero-screen--stack > img:first-child { -webkit-mask-image: none; mask-image: none; border-radius: var(--radius); box-shadow: var(--shadow-float); }
+.hero-screen .hero-panel { position: absolute; z-index: 1; left: -7%; top: 52%; width: 80%; height: auto; -webkit-mask-image: none; mask-image: none; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); opacity: 0; pointer-events: none; }
 .hero-screen .hero-panel[style*="--i: 0"] { opacity: 1; }
-.hero-screen--stack .loop-toggle { top: auto; bottom: -3.5rem; right: 0; left: auto; z-index: 2; }  /* under the screen, clear of the panels */
+.hero-screen--stack .loop-toggle { top: auto; bottom: -3.5rem; right: 0; left: auto; z-index: 2; }  /* under the screen, right of the panels */
 @media (min-width: 48rem) {
-  .hero-screen--stack:has(> .loop-toggle) .hero-panel { opacity: 0; animation: hero-panel 24s var(--ease) calc(var(--i) * 4s) infinite both; }
+  .hero--stripes:has(.hero-screen--stack) { padding-bottom: calc(var(--space-5) * 3); }  /* room for the tallest panel */
+  .hero-screen--stack:has(> .loop-toggle) .hero-panel { opacity: 0; animation: hero-panel 24s ease-in-out calc(var(--i) * 4s) infinite both; }
   .hero-screen--stack.is-paused .hero-panel, .hero-screen--stack.is-offscreen .hero-panel { animation-play-state: paused; }
 }
 @media (max-width: 47.99rem) { .hero-panel, .hero-screen--stack .loop-toggle { display: none; } }
 @keyframes hero-panel {
-  0% { opacity: 0; transform: translateY(1.5rem) scale(0.96); }
-  4%, 17% { opacity: 1; transform: none; }
-  21%, 100% { opacity: 0; transform: translateY(-0.5rem); }
+  0% { opacity: 0; }
+  2%, 15% { opacity: 1; }
+  16.6%, 100% { opacity: 0; }
 }
 
 /* Desk hero (/platform): real product screens (laptop, tablet, phone as cut-out PNGs) grouped as one desk layout
