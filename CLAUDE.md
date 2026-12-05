@@ -111,7 +111,7 @@ Platform hero variants. Each class's `main.css` comment describes it.
 | Page | Hero | Notes |
 |---|---|---|
 | `/platform` | `.hero--light.hero--desk` | Real device screens over an animated brand ribbon |
-| `/assets` | `.hero--light` | `.hero-screen` |
+| `/assets` | `.hero--light.hero--stripes` | `.hero-screen` over a static band of brand-color stripes |
 | `/security` | `.hero--light.hero--wave` | `.hero-visual` over a line-ribbon wave (`wave.js`); the closing band mirrors it (`ribbon: wave`) |
 | `/forms` | `.hero--light.hero--brush.hero--film` | |
 | `/compliance` | `.hero--light.hero--streams.hero--film` | |

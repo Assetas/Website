@@ -1173,6 +1173,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    screenshot (50/50 from 64rem, stacked below) that fades into the page over its last fifth, right and bottom. */
 .hero.hero--light { background: var(--color-bg); color: var(--color-text); }
 .hero.hero--light::before { content: none; }
+/* Stripes (.hero--stripes, /assets): a static diagonal band of brand-color stripes, bottom left to top right, that runs
+   behind the screen and clears the headline. Hard stops, no motion; the colors vary stripe by stripe. */
+.hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(135deg, transparent 58%, var(--color-dark) 58% 61.5%, var(--color-brand) 61.5% 66%, var(--color-amber) 66% 67.2%, var(--color-brand-muted) 67.2% 70.5%, var(--color-accent-hover) 70.5% 72%, var(--color-surface) 72% 77%, transparent 77%); }
 .hero--light h1, .hero--light .headline-run { color: var(--color-text); }
 .hero--light .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; }  /* the section-head run size: statement in navy, the rest in muted */
 .hero--light .headline-run span { color: var(--color-muted); }
