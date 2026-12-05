@@ -2360,6 +2360,21 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes task-flash { 0%, 46% { opacity: 0; } 47% { opacity: 0.9; } 52%, 100% { opacity: 0; } }
 @keyframes task-thumb { 0%, 59% { opacity: 0; transform: scale(0.6); } 63%, 92% { opacity: 1; transform: scale(1); } 96%, 100% { opacity: 0; transform: scale(1); } }
 @keyframes task-tap-2 { 0%, 66% { opacity: 0; transform: scale(1.6); } 70% { opacity: 1; transform: scale(1); } 76%, 100% { opacity: 0; transform: scale(0.8); } }
+/* Phone sequence, fill variant (.phone-seq--fill, /trek step 3): the task from step 2 in the same square window
+   scrolls to its Fill out button, a tap, then the form (.phone-seq-form) slides in from the right, scrolls to its
+   signature and Submit, holds, and slides away as the task scrolls back, on a 12 s loop. Without JS or with reduced
+   motion the task's top shows still. */
+.phone-seq--fill .phone-seq-screen { aspect-ratio: 1; }
+.phone-seq-form { position: absolute; inset: 0; overflow: hidden; background: var(--color-on-fill); transform: translateX(100%); }
+.phone-seq--fill:has(> .loop-toggle) .phone-seq-page { animation: fill-scroll 12s var(--ease-in-out) infinite; }
+.phone-seq--fill:has(> .loop-toggle) .phone-seq-tap { animation: fill-tap 12s var(--ease) infinite; }
+.phone-seq--fill:has(> .loop-toggle) .phone-seq-form { animation: fill-form 12s var(--ease-in-out) infinite; }
+.phone-seq--fill:has(> .loop-toggle) .phone-seq-form img { animation: fill-form-scroll 12s var(--ease-in-out) infinite; }
+.phone-seq--fill:is(.is-paused, .is-offscreen) :is(.phone-seq-page, .phone-seq-tap, .phone-seq-form, .phone-seq-form img) { animation-play-state: paused; }
+@keyframes fill-scroll { 0%, 8% { transform: translateY(0); } 22%, 90% { transform: translateY(-46.3%); } 98%, 100% { transform: translateY(0); } }
+@keyframes fill-tap { 0%, 24% { opacity: 0; transform: scale(1.6); } 28% { opacity: 1; transform: scale(1); } 33%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes fill-form { 0%, 32% { transform: translateX(100%); } 40%, 84% { transform: translateX(0); } 91%, 100% { transform: translateX(100%); } }
+@keyframes fill-form-scroll { 0%, 50% { transform: translateY(0); } 64%, 100% { transform: translateY(-46.4%); } }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
 .approach--tight .approach-num { margin-top: -0.5rem; }  /* raised to the title's cap height, so the digit ends inside the strip */
 /* Optional, between the run and the screen (/ai): what the step reads and returns, then a link to its module */
