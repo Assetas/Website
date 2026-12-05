@@ -178,52 +178,94 @@ videos: ["managing-assets"]
 </section>
 
 <section class="section" id="record-deeper">
-  {#- Case rail (.rail--cases.rail--uses, as /trek and /security): one card per thing the record holds, each led by its
-      icon (a brand-blue mask) and linked to the page that covers it (rail.js). -#}
   <div class="container">
-    <div class="rail rail--cases rail--uses" role="group" aria-label="What the asset record holds">
-      <div class="rail-cases-head">
-        <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Follow the record deeper. <span>The same asset record carries your sensor data, your environmental obligations, and your engineering information.</span></h2>
-        </div>
-        <div class="rail-controls">
-          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="next" aria-label="Next">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Follow the record deeper. <span>The same asset record carries your sensor data, your environmental obligations, and your engineering information.</span></h2>
+    </div>
+    {#- Routes to the Platform page that covers each topic; the association and documentation cards have no
+        link until a page covers them. The art variants are styles, not topics: work
+        uses --depreciation, evaluation --attributes, emissions --anomaly. -#}
+    <div class="rail rail--story" role="group" aria-label="What the asset record holds">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
       </div>
-      <ul class="rail-track" tabindex="0">
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span><h3>Telemetry</h3><p>SCADA, IIoT, and production readings, stored on the asset.</p><a class="text-action" href="/telemetry">See asset telemetry</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span><h3>Compliance</h3><p>The record decides which air, water, and waste rules apply.</p><a class="text-action" href="/compliance">See Compliance &amp; Emissions</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span><h3>Work</h3><p>Preventative maintenance and spare parts, tracked on the asset.</p><a class="text-action" href="/workflows">See Workflow Automation</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/readiness.svg' | url }})" aria-hidden="true"></span><h3>Evaluation</h3><p>Asset inventories and audits that keep the registry evergreen.</p><a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span><h3>Location</h3><p>Where the asset is now and everywhere it has been.</p><a class="text-action" href="/trek">See Trek field capture</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/workflows.svg' | url }})" aria-hidden="true"></span><h3>Asset association</h3><p>Parent, child, and associated assets in one hierarchy.</p><a class="text-action" href="/platform">See the platform</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Documentation</h3><p>Manuals, drawings, permits, and photos, filed on the asset.</p><a class="text-action" href="/reporting">See Reporting</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span><h3>Forms</h3><p>Inspections, audits, and checklists, kept on the record.</p><a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a></div>
-        </li>
-        <li class="case-slide">
-          <div class="case-copy"><span class="rail-card-glyph case-glyph" style="--icon: url({{ '/static/img/icons/regulatory-emissions.svg' | url }})" aria-hidden="true"></span><h3>Emissions</h3><p>Emissions calculated on each asset as its readings arrive.</p><a class="text-action" href="/emissions">See Emissions</a></div>
-        </li>
-      </ul>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--telemetry">
+            <img class="rail-card-icon" src="/static/img/icons/sensor-feeds.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Telemetry</h3>
+          </div>
+          <p>SCADA, IIoT, and production readings, stored on the asset.</p>
+          <a class="text-action" href="/telemetry">See asset telemetry</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--compliance">
+            <img class="rail-card-icon" src="/static/img/icons/compliance.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Compliance</h3>
+          </div>
+          <p>The record decides which air, water, and waste rules apply.</p>
+          <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--depreciation">
+            <img class="rail-card-icon" src="/static/img/icons/work-orders.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Work</h3>
+          </div>
+          <p>Preventative maintenance and spare parts, tracked on the asset.</p>
+          <a class="text-action" href="/workflows">See Workflow Automation</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--attributes">
+            <img class="rail-card-icon" src="/static/img/icons/readiness.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Evaluation</h3>
+          </div>
+          <p>Asset inventories and audits that keep the registry evergreen.</p>
+          <a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--location">
+            <img class="rail-card-icon" src="/static/img/icons/location.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Location</h3>
+          </div>
+          <p>Where the asset is now and everywhere it has been.</p>
+          <a class="text-action" href="/trek">See Trek field capture</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--association">
+            <img class="rail-card-icon" src="/static/img/icons/workflows.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Asset association</h3>
+          </div>
+          <p>Parent, child, and associated assets in one hierarchy.</p>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--documentation">
+            <img class="rail-card-icon" src="/static/img/icons/field-documentation.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Documentation</h3>
+          </div>
+          <p>Manuals, drawings, permits, and photos, filed on the asset.</p>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--forms">
+            <img class="rail-card-icon" src="/static/img/icons/forms.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Forms</h3>
+          </div>
+          <p>Inspections, audits, and checklists, kept on the record.</p>
+          <a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--anomaly">
+            <img class="rail-card-icon" src="/static/img/icons/regulatory-emissions.svg" width="64" height="64" alt="">
+            <h3 class="rail-card-title">Emissions</h3>
+          </div>
+          <p>Emissions calculated on each asset as its readings arrive.</p>
+          <a class="text-action" href="/emissions">See Emissions</a>
+        </article>
+      </div>
     </div>
   </div>
 </section>

@@ -3047,9 +3047,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .rail--uses .rail-track { grid-template-rows: auto; grid-auto-columns: min(22rem, 78vw); padding-inline-end: max(var(--bleed), calc(100vw - var(--bleed) - min(22rem, 78vw))); margin-top: var(--space-4); }
 .rail--uses .case-slide { display: block; grid-row: auto; }
 .rail--uses .case-copy { text-align: left; }
-.case-glyph { width: 2.25rem; height: 2.25rem; margin-bottom: var(--space-3); }  /* an icon file in place of an inline .case-icon (/assets) */
-.rail--uses .case-slide:has(.text-action) .case-copy { display: flex; flex-direction: column; height: 100%; }
-.case-copy .text-action { margin-top: auto; padding-top: var(--space-2); font-size: var(--text-small); }  /* a small link at the card's foot (/assets) */
 .case-icon { display: block; width: 1.75rem; height: 1.75rem; margin-bottom: var(--space-3); fill: none; stroke: var(--color-accent-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 /* Section head width (Dec 3, 2026, by request): every section head spans 60% of its container from 48rem up,
    unless it sits beside an image or the sticky FAQ cards (.split, .capability, .faq-split columns, where it fills its column). */
