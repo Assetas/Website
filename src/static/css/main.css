@@ -3062,9 +3062,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hero.hero--wave { padding-block: var(--space-section-lg) calc(var(--space-section-lg) + 9rem); }  /* the ribbon runs in the band under the content, as on Stripe's scale section */
 @media (min-width: 64rem) { .hero.hero--wave { padding-bottom: calc(var(--space-section-lg) + 13rem); } }
 .wave-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-.hero--wave .loop-toggle, .cta-band--wave .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+.hero--wave .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+.cta-band--wave .loop-toggle { top: var(--space-3); bottom: auto; right: var(--space-3); z-index: 2; }
 .cta-band--wave::after { display: none; }  /* the wave replaces the ribbon's color band */
-.cta-band--wave .wave-canvas { inset: auto 0 0; height: calc(var(--space-section-lg) * 3.5); }  /* only the band under the buttons */
+.cta-band.cta-band--wave { padding-block: calc(var(--space-section-lg) * 3.5) var(--space-section-lg); }  /* the band for the wave above the head, not under the buttons */
+.cta-band--wave .wave-canvas { inset: 0 0 auto; height: calc(var(--space-section-lg) * 3); }  /* stops half a section above the heading */
 
 /* Spectrum stat row (.stat-row--spectrum, /security): lighter, tighter figures, each filled with its own gradient
    along the brand range, amber-dark through brand blue to navy, after Stripe's scale figures. Every stop keeps 3:1 or

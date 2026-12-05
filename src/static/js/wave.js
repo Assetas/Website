@@ -6,7 +6,8 @@
    width grows to the right, so the ribbon fans out. A second, fainter ribbon a little out of phase gives the mesh
    depth. The gradient runs amber to brand blue along the ribbon (data-wave="mirror" flips the ribbon left to right
    and starts it blue, for the closing band). Placement is in fractions of the canvas: the ribbon runs in the band
-   that the element's bottom padding leaves under its content (.hero--wave, .cta-band--wave), narrower below 64rem.
+   the element's padding leaves for it: under the hero's content (.hero--wave), above the closing band's heading
+   (.cta-band--wave); narrower below 64rem.
    Colors come from the brand tokens.
    The phase drifts slowly (a full turn about every 40 s), so the element takes data-loop for a pause button
    (WCAG 2.2.2). It holds while paused, offscreen or in a background tab, and draws one still frame when the visitor
