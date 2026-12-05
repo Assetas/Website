@@ -1193,6 +1193,27 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   mask-composite: intersect;
 }
 
+/* Panel stack (.hero-screen--stack, /assets): smaller panels from the same record overlap the screen's lower left
+   and right edges, one at a time: each rises in, holds about 4 s and fades as the next arrives (6 panels, 24 s).
+   It loops, so data-loop adds the pause button; it runs only once that button exists. Without JS or with
+   reduced motion the first panel shows, still. Below 48rem the panels stay hidden and only the screen shows. */
+.hero-screen--stack { position: relative; }
+.hero-screen .hero-panel { position: absolute; z-index: 1; width: 40%; -webkit-mask-image: none; mask-image: none; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); opacity: 0; pointer-events: none; }
+.hero-screen .hero-panel:nth-of-type(odd) { left: -12%; bottom: -6%; }
+.hero-screen .hero-panel:nth-of-type(even) { right: -6%; bottom: 4%; }
+.hero-screen .hero-panel[style*="--i: 0"] { opacity: 1; }
+.hero-screen--stack .loop-toggle { top: auto; bottom: -3.5rem; right: 0; left: auto; z-index: 2; }  /* under the screen, clear of the panels */
+@media (min-width: 48rem) {
+  .hero-screen--stack:has(> .loop-toggle) .hero-panel { opacity: 0; animation: hero-panel 24s var(--ease) calc(var(--i) * 4s) infinite both; }
+  .hero-screen--stack.is-paused .hero-panel, .hero-screen--stack.is-offscreen .hero-panel { animation-play-state: paused; }
+}
+@media (max-width: 47.99rem) { .hero-panel, .hero-screen--stack .loop-toggle { display: none; } }
+@keyframes hero-panel {
+  0% { opacity: 0; transform: translateY(1.5rem) scale(0.96); }
+  4%, 17% { opacity: 1; transform: none; }
+  21%, 100% { opacity: 0; transform: translateY(-0.5rem); }
+}
+
 /* Desk hero (/platform): real product screens (laptop, tablet, phone as cut-out PNGs) grouped as one desk layout
    (phone and laptop side by side on top, tablet under the phone, edges lined up), upright (--desk-turn: 0deg)
    and cropped by the hero's edges, over a flat drafting grid. The headline keeps the clear space on the left;
