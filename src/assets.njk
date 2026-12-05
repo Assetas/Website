@@ -101,20 +101,49 @@ videos: ["managing-assets"]
 
 <section class="section">
   <div class="container">
-    <div class="story">
-      <figure class="story-quote story-quote--plain">
-        <div class="story-glass">
-          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
-          <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
+    {#- Story carousel (.rail--stories): one client per slide, each a quote beside that client's figures (rail.js). -#}
+    <div class="rail rail--stories" role="group" aria-label="Client stories">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Next story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <div class="story story-slide">
+          <figure class="story-quote story-quote--plain">
+            <div class="story-glass">
+              <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
+              <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
+            </div>
+          </figure>
+          <div>
+            <p class="story-stats-label">Water Mission on Assetas</p>
+            <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+              <li><p class="stat">2,700</p><p>projects</p></li>
+              <li><p class="stat">57</p><p>countries</p></li>
+              <li><p class="stat">34,632</p><p>maintainable assets</p></li>
+            </ul>
+          </div>
         </div>
-      </figure>
-      <div>
-        <p class="story-stats-label">Water Mission on Assetas</p>
-        <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
-          <li><p class="stat">2,700</p><p>projects</p></li>
-          <li><p class="stat">57</p><p>countries</p></li>
-          <li><p class="stat">34,632</p><p>maintainable assets</p></li>
-        </ul>
+        <div class="story story-slide">
+          <figure class="story-quote story-quote--plain">
+            <div class="story-glass">
+              <blockquote>“Over my 25 years in the oil and gas industry, I’ve used numerous systems to manage data, generate reports, deploy field inspections, and track tasks. Assetas is by far the <em>most comprehensive and user-friendly</em> tool I’ve encountered.”</blockquote>
+              <figcaption>Director of Environment and Air Quality, Mid-Con E&amp;P company</figcaption>
+            </div>
+          </figure>
+          <div>
+            <p class="story-stats-label">A Mid-Con E&amp;P company on Assetas</p>
+            <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+              <li><p class="stat">$12B</p><p>in assets</p></li>
+              <li><p class="stat">1,114</p><p>gas compressors</p></li>
+              <li><p class="stat">4,334</p><p>storage tanks</p></li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </div>

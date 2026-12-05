@@ -2839,6 +2839,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    tabs on a hairline: rail.js marks the current one (dark, with a line above it) and slides to a name on click.
    Without JS the names are plain links to each slide. */
 .rail--quotes .rail-track { grid-auto-columns: 100%; }
+/* Story carousel (/assets): the same full-width slides, each a .story (quote beside the client's figures). */
+.rail--stories .rail-track { grid-auto-columns: 100%; }
+.story-slide { min-width: 0; }
 .quote-slide { margin: 0; display: grid; justify-items: center; align-content: start; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-4); text-align: center; }
 .quote-slide blockquote { margin: 0; max-width: 46rem; font-size: var(--text-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-muted); }
 .quote-slide blockquote em { font-style: normal; color: var(--color-dark); }
