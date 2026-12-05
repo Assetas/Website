@@ -2301,6 +2301,40 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach-step:has(> .approach-shot--phone):last-child { padding-bottom: calc(var(--space-4) * 2); }
   .approach-step > .approach-shot--phone { width: min(21rem, calc(100% - var(--num-col) - var(--num-gap))); }
 }
+/* Phone sequence (.phone-seq, /trek step 3): the phone frame above holding two screens of one form: the form, a tap on
+   its first dropdown (.phone-seq-tap, an amber ring), then the dropdown's list fading in over it (.phone-seq-over,
+   the same width, cut at the list's foot), held, then back, on an 8 s loop with a pause button (data-loop) at the
+   frame's top right, since the card cuts off its foot. Without JS or with reduced motion the form shows still. */
+.phone-seq { position: relative; }
+.phone-seq-screen { position: relative; overflow: hidden; }
+.phone-seq-screen img { display: block; width: 100%; height: auto; }
+.phone-seq-over { position: absolute; left: 0; top: 0; opacity: 0; }
+.phone-seq-tap { position: absolute; left: var(--tap-x, 50%); top: var(--tap-y, 35.5%); width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
+.phone-seq .loop-toggle { top: var(--space-2); bottom: auto; right: var(--space-2); z-index: 1; }
+.phone-seq:has(> .loop-toggle) .phone-seq-tap { animation: phone-seq-tap 8s var(--ease) infinite; }
+.phone-seq:has(> .loop-toggle) .phone-seq-over { animation: phone-seq-over 8s var(--ease) infinite; }
+.phone-seq:is(.is-paused, .is-offscreen) :is(.phone-seq-tap, .phone-seq-over) { animation-play-state: paused; }
+@keyframes phone-seq-tap { 0%, 20% { opacity: 0; transform: scale(1.6); } 26% { opacity: 1; transform: scale(1); } 34%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes phone-seq-over { 0%, 32% { opacity: 0; } 38%, 86% { opacity: 1; } 92%, 100% { opacity: 0; } }
+/* Camera run (.phone-seq--camera, /trek step 4), on a 10 s loop: the form, a tap on its camera button, the camera
+   (.phone-seq-cam: the photo in a dark viewfinder with a shutter) slides up, the shutter presses, a white flash, the
+   camera slides away and the photo's thumbnail (.phone-seq-thumb) sits beside the camera button, then clears. */
+.phone-seq-cam { position: absolute; inset: 0; display: grid; align-content: center; background: var(--color-dark-night); opacity: 0; transform: translateY(100%); }
+.phone-seq-cam img { width: 100%; height: auto; }
+.phone-seq-shutter { position: absolute; left: 50%; bottom: 7%; width: 3rem; height: 3rem; margin-left: -1.5rem; border: 4px solid var(--color-on-fill); border-radius: 50%; box-shadow: inset 0 0 0 3px var(--color-dark-night); background: var(--color-on-fill); }
+.phone-seq-flash { position: absolute; inset: 0; background: var(--color-on-fill); opacity: 0; pointer-events: none; }
+.phone-seq-screen .phone-seq-thumb { position: absolute; left: 13.3%; top: 42.6%; width: 9.1%; height: 9.9%; object-fit: cover; border-radius: 0.4rem; opacity: 0; }
+.phone-seq--camera:has(> .loop-toggle) .phone-seq-tap { animation: cam-tap 10s var(--ease) infinite; }
+.phone-seq--camera:has(> .loop-toggle) .phone-seq-cam { animation: cam-view 10s var(--ease) infinite; }
+.phone-seq--camera:has(> .loop-toggle) .phone-seq-shutter { animation: cam-shutter 10s var(--ease) infinite; }
+.phone-seq--camera:has(> .loop-toggle) .phone-seq-flash { animation: cam-flash 10s linear infinite; }
+.phone-seq--camera:has(> .loop-toggle) .phone-seq-thumb { animation: cam-thumb 10s var(--ease) infinite; }
+.phone-seq:is(.is-paused, .is-offscreen) :is(.phone-seq-cam, .phone-seq-shutter, .phone-seq-flash, .phone-seq-thumb) { animation-play-state: paused; }
+@keyframes cam-tap { 0%, 12% { opacity: 0; transform: scale(1.6); } 17% { opacity: 1; transform: scale(1); } 24%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes cam-view { 0%, 22% { opacity: 0; transform: translateY(100%); } 23% { opacity: 1; } 30%, 60% { opacity: 1; transform: translateY(0); } 68%, 100% { opacity: 1; transform: translateY(100%); } }
+@keyframes cam-shutter { 0%, 46% { transform: scale(1); } 49% { transform: scale(0.82); } 53%, 100% { transform: scale(1); } }
+@keyframes cam-flash { 0%, 49% { opacity: 0; } 50% { opacity: 0.9; } 56%, 100% { opacity: 0; } }
+@keyframes cam-thumb { 0%, 66% { opacity: 0; transform: scale(0.6); } 71%, 92% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; transform: scale(1); } }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
 .approach--tight .approach-num { margin-top: -0.5rem; }  /* raised to the title's cap height, so the digit ends inside the strip */
 /* Optional, between the run and the screen (/ai): what the step reads and returns, then a link to its module */
