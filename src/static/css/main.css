@@ -1911,6 +1911,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .story-quote figcaption::before { content: "\2014\00a0"; }
 /* --plain (/assets): no card. No navy field, glows, alpha marks or glass; the quote sits on the white page in navy,
    its <em> phrase and quote mark in brand blue (amber is never text on white). */
+.story-stats-label { margin: 0 0 var(--space-3); font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); }  /* whose figures the stat stack shows, when they are the quoted client's (/assets) */
 .story-quote--plain { padding: 0; border-radius: 0; box-shadow: none; background: none; overflow: visible; }
 .story-quote--plain::before, .story-quote--plain::after, .story-quote--plain .story-glass::after { content: none; }
 .story-quote--plain .story-glass { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
