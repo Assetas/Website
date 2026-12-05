@@ -73,17 +73,46 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A single asset registry that stays current and benefits all. <span>Operational excellence starts with three checks.</span></h2>
+      <h2 class="headline-run">Start from the records you have. <span>Import them, confirm them in the field, then let the work keep them current.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Import what you have</h3><p>Bulk-import the spreadsheets and system exports you keep today, into ready-made attributes for each equipment type.</p></li>
+      <li><h3>Confirm it in the field</h3><p>Crews walk each site in Trek, offline, and check every asset against its record, with photos and GPS on each inventory.</p></li>
+      <li><h3>Keep it current</h3><p>From then on, every inspection, work order, and environmental permit writes back, so the registry doesn't drift again.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One registry, kept current by the work. <span>Three checks every asset record has to pass.</span></h2>
     </div>
     <div class="split split--top">
       <div>
         <ul class="feature-runs feature-runs--stack">
-          <li><h3>The whole company keeps it current</h3><p>Crowdsourced from every crew, planner, and permit holder: each inspection, work order, and environmental permit writes back to the asset record.</p></li>
+          <li><h3>The whole company keeps it current</h3><p>Every crew, planner, and permit holder writes to it: each inspection, work order, and environmental permit writes back to the asset record.</p></li>
           <li><h3>The record matches the field</h3><p>Type, current location, parent/child/flow associations, and spec data, with user-defined attributes for each equipment type.</p></li>
           <li><h3>The record holds up to an audit</h3><p>An immutable change log shows who changed what, and when. Emission sources are assets too, so environmental permits and inspections improve the same record.</p></li>
         </ul>
       </div>
       <div>
+        {#- Drawn record card (.posture, as /security): the hero's demo asset with three change-log entries, so the
+            audit check is visible. The entries are illustrative, not from a client's record. -#}
+        <div class="mock" role="img" aria-label="Change log for asset Orcutt AGC-ENG224, a CAT-3508 engine at Orcutt Hill Compressor Station, status active: an inspection form logged and passed, a work order closed, and an air permit filed, each with who made the change and when.">
+          <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Asset record · Change log</p>
+          <div class="posture" data-play-once aria-hidden="true">
+            <div class="posture-head">
+              <div><p class="posture-title">Orcutt AGC-ENG224</p><p class="posture-sub">CAT-3508 · Orcutt Hill Compressor Station</p></div>
+              <span class="posture-pill">Active</span>
+            </div>
+            <ul class="posture-checks">
+              <li style="--i: 0"><div><b>Inspection form logged</b><span>Field crew · Trek · timestamped, geotagged</span></div><span class="posture-pill">Pass</span></li>
+              <li style="--i: 1"><div><b>Work order closed</b><span>Maintenance planner · prior values kept</span></div><span class="posture-pill">Closed</span></li>
+              <li style="--i: 2"><div><b>Air permit attached</b><span>EHS lead · AIRS ID 123/9187/009</span></div><span class="posture-pill">Filed</span></li>
+            </ul>
+          </div>
+        </div>
         <div class="top-card">
           <div class="top-card-panel">
             <ul class="tags tags--white">
@@ -110,7 +139,7 @@ videos: ["managing-assets"]
   {% include "partials/sunrise.njk" %}
   <div class="container">
     <p>No asset without a <em>record</em>.</p>
-    <p>No Operational Excellence without an asset.</p>
+    <p>No inspection without an asset.</p>
   </div>
 </section>
 
@@ -137,8 +166,8 @@ videos: ["managing-assets"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Follow the record deeper. <span>The same asset record carries your sensor data, your environmental obligations, and your engineering information.</span></h2>
     </div>
-    {#- Routes to the Platform page that covers each topic; the association card has no link until the
-        operations page is recreated under the root. The art variants are styles, not topics: work
+    {#- Routes to the Platform page that covers each topic; the association and documentation cards have no
+        link until a page covers them. The art variants are styles, not topics: work
         uses --depreciation, evaluation --attributes, emissions --anomaly. -#}
     <div class="rail rail--story" role="group" aria-label="What the asset record holds">
       <div class="rail-controls">
@@ -180,7 +209,7 @@ videos: ["managing-assets"]
             <h3 class="rail-card-title">Evaluation</h3>
           </div>
           <p>Asset inventories and audits that keep the registry evergreen.</p>
-          <a class="text-action" href="/forms">See Smart Forms</a>
+          <a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--location">
@@ -203,7 +232,6 @@ videos: ["managing-assets"]
             <h3 class="rail-card-title">Documentation</h3>
           </div>
           <p>Manuals, drawings, permits, and photos, filed on the asset.</p>
-          <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--forms">
@@ -211,14 +239,14 @@ videos: ["managing-assets"]
             <h3 class="rail-card-title">Forms</h3>
           </div>
           <p>Inspections, audits, and checklists, kept on the record.</p>
-          <a class="text-action" href="/forms">See Smart Forms</a>
+          <a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--anomaly">
             <img class="rail-card-icon" src="/static/img/icons/regulatory-emissions.svg" width="64" height="64" alt="">
             <h3 class="rail-card-title">Emissions</h3>
           </div>
-          <p>Real-time emissions tracking on each asset, for internal use.</p>
+          <p>Emissions calculated on each asset as its readings arrive.</p>
           <a class="text-action" href="/emissions">See Emissions</a>
         </article>
       </div>
@@ -227,15 +255,29 @@ videos: ["managing-assets"]
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Start from the records you have. <span>Import them, confirm them in the field, then let the work keep them current.</span></h2>
+      <h2 class="headline-run">Questions about the registry. <span>What teams ask before they move their asset list off spreadsheets.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Import what you have</h3><p>Bulk-import the spreadsheets and system exports you keep today, into ready-made attributes for each equipment type.</p></li>
-      <li><h3>Confirm it in the field</h3><p>Crews walk each site in Trek, offline, and check every asset against its record, with photos and GPS on each inventory.</p></li>
-      <li><h3>Keep it current</h3><p>From then on, every inspection, work order, and environmental permit writes back, so the registry doesn't drift again.</p></li>
-    </ul>
+    {#- Stacking cards (.faq-stack, as /security): each answer restates what this page or /security already says. -#}
+    <ol class="faq-stack">
+      <li class="faq-card" style="--i: 0">
+        <h3>Can we bring our existing asset list?</h3>
+        <p>Yes. Bulk-import the spreadsheets and system exports you keep today into ready-made attributes for each equipment type.</p>
+      </li>
+      <li class="faq-card" style="--i: 1">
+        <h3>What if our equipment needs its own fields?</h3>
+        <p>Add user-defined attributes to any equipment type, alongside type, location, and spec data.</p>
+      </li>
+      <li class="faq-card" style="--i: 2">
+        <h3>How are facilities and their equipment modeled?</h3>
+        <p>As parent, child, and flow associations, so a compressor station, its engines, and their emission sources sit in one hierarchy.</p>
+      </li>
+      <li class="faq-card" style="--i: 3">
+        <h3>Who changed a record, and when?</h3>
+        <p>An immutable change log keeps every edit with the user, the time, and the prior value.</p>
+      </li>
+    </ol>
   </div>
 </section>
 

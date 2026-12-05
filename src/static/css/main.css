@@ -3013,10 +3013,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   :is(.split, .capability, .faq-split) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
 }
 
-/* Security posture card (/security hero, .posture inside a .mock): the drawn card that replaced its screenshot. A
+/* Posture card (.posture inside a .mock): the /security hero's drawn card, and the /assets record card with its
+   change log. A
    headline row with an overall status pill, three figures, then one row per control, each a dot, a name and its detail,
    and a status pill. With data-play-once the rows check in one after another (the dot fills, the pill appears), then
    the overall pill; about 2.5 s, so no pause button. Without JS or with reduced motion it shows finished. */
+.mock + .top-card { margin-top: var(--space-3); }  /* /assets: the standards card under the record card */
 .posture { display: grid; gap: var(--space-3); padding: var(--space-3); font-size: var(--text-small); text-align: left; }
 .posture-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-1) var(--space-2); }
 .posture-title { margin: 0; font-weight: 700; font-size: var(--text-h4); line-height: 1.25; color: var(--color-text); }
