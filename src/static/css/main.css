@@ -1016,6 +1016,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
 .rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--color-brand); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
+/* In the case rail (.rail--cases, home): the glyph at the /assets case-rail icon size (7rem), with the menu icons' hover tilt. */
+.rail--cases .rail-card--plain .rail-card-glyph { width: 7rem; height: 7rem; transition: transform 0.35s var(--ease-spring); }
+.rail--cases .rail-card--plain:is(:hover, :focus-within) .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
 .rail-card-name { margin: auto 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
 .rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
 .rail-card--plain p { margin: 0; max-width: 17rem; min-height: calc(3 * 1.5em); line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow; three lines' room in every card, so the names align */
