@@ -1222,7 +1222,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-screen--stack { position: relative; }
 @media (min-width: 64rem) { .hero-screen--stack { margin-right: calc(var(--space-5) * -1); } }
 .hero-screen--stack > img:first-child { -webkit-mask-image: none; mask-image: none; border-radius: var(--radius); box-shadow: var(--shadow-float); }
-.hero-screen .hero-panel { position: absolute; z-index: 1; left: -5%; top: 50%; width: 85%; height: auto; -webkit-mask-image: none; mask-image: none; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); opacity: 0; pointer-events: none; }
+.hero-screen .hero-panel { position: absolute; z-index: 1; left: -5%; top: 50%; width: 85%; height: auto; -webkit-mask-image: none; mask-image: none; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: 1.25rem -1.25rem 2.5rem -0.75rem color-mix(in srgb, var(--color-muted) 35%, transparent);  /* gray, cast up and to the right */ opacity: 0; pointer-events: none; }
 .hero-screen .hero-panel[style*="--i: 0"] { opacity: 1; }
 .hero-screen--stack .loop-toggle { top: auto; bottom: -3.5rem; right: 0; left: auto; z-index: 2; }  /* under the screen, right of the panels */
 @media (min-width: 48rem) {
