@@ -270,12 +270,12 @@ cta:
 
 <section class="section" id="the-platform">
   <div class="container">
-    {#- The key features as nine light .rail-card--plain cards, in order of importance to a buyer: the module's Platform
-        menu icon in brand blue (a CSS mask through --icon, set with the url filter, since the icon files are orange),
-        the name and two short sentences in home's own wording, and a round arrow link in a notch cut from the corner. Laid out as the case rail (.rail--cases.rail--uses:
-        head beside the arrows, cards running to the page edge), outlined white (.rail--outlined).
-        Security is on /security. The product screens that sat here were deleted Dec 4, 2026 (in git history). -#}
-    <div class="rail rail--cases rail--uses rail--plain rail--outlined" role="group" aria-label="Key features of Assetas">
+    {#- The key features as nine art cards, in order of importance to a buyer, the same tiles as the /assets story rail:
+        the module's Platform menu icon in white over a drawn background (the art variants are styles, not topics), the
+        name and two short sentences in home's own wording inside the tile, and a round arrow link in a notch cut from
+        the corner. Laid out as the case rail (.rail--cases.rail--uses: head beside the arrows, cards running to the
+        page edge). Security is on /security. -#}
+    <div class="rail rail--cases rail--uses" role="group" aria-label="Key features of Assetas">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
           <h2 class="headline-run">Capture in the field, act on the findings, report from the same record. <span>Asset management and compliance software, built on one data model.</span></h2>
@@ -290,58 +290,94 @@ cta:
         </div>
       </div>
       <div class="rail-track" tabindex="0">
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Asset registry</h3>
-          <p>Every asset in one registry. Searchable, with its full history.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--depreciation">
+            <img class="rail-card-icon" src="/static/img/icons/assets.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Asset registry</h3>
+              <p>Every asset in one registry. Searchable, with its full history.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/assets"><span class="visually-hidden">See Unified Asset Intelligence</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Compliance</h3>
-          <p>A calendar for every rule. Workflows carry each requirement to done.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--compliance">
+            <img class="rail-card-icon" src="/static/img/icons/compliance.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Compliance</h3>
+              <p>A calendar for every rule. Workflows carry each requirement to done.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Smart Forms &amp; Tasks</h3>
-          <p>Forms that work offline. Photos, GPS, and signatures on every record.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--forms">
+            <img class="rail-card-icon" src="/static/img/icons/forms.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Smart Forms &amp; Tasks</h3>
+              <p>Forms that work offline. Photos, GPS, and signatures on every record.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms &amp; Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/workflows.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Workflow Automation</h3>
-          <p>Work orders routed to the right crew. Overdue items escalate.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--association">
+            <img class="rail-card-icon" src="/static/img/icons/workflows.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Workflow Automation</h3>
+              <p>Work orders routed to the right crew. Overdue items escalate.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/capture.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Trek mobile app</h3>
-          <p>Assetas in your crew's pocket. Capture works without signal.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--location">
+            <img class="rail-card-icon" src="/static/img/icons/capture.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Trek mobile app</h3>
+              <p>Assetas in your crew's pocket. Capture works without signal.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/regulatory-emissions.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Emissions</h3>
-          <p>Permitted, GHG, and inventory emissions. Calculated as data arrives.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--anomaly">
+            <img class="rail-card-icon" src="/static/img/icons/regulatory-emissions.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Emissions</h3>
+              <p>Permitted, GHG, and inventory emissions. Calculated as data arrives.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/emissions"><span class="visually-hidden">See Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Reporting</h3>
-          <p>Reports and dashboards from one record. Electronic deliveries, ready to file.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--documentation">
+            <img class="rail-card-icon" src="/static/img/icons/aggregate.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Reporting</h3>
+              <p>Reports and dashboards from one record. Electronic deliveries, ready to file.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Telemetry</h3>
-          <p>Sensor feeds on the asset. Anomalies flagged as they happen.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--telemetry">
+            <img class="rail-card-icon" src="/static/img/icons/sensor-feeds.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Telemetry</h3>
+              <p>Sensor feeds on the asset. Anomalies flagged as they happen.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/telemetry"><span class="visually-hidden">See Telemetry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">AI Assistants</h3>
-          <p>Models that flag anomalies and read permits. Each shows the data it used.</p>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--attributes">
+            <img class="rail-card-icon" src="/static/img/icons/ai-node.svg" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">AI Assistants</h3>
+              <p>Models that flag anomalies and read permits. Each shows the data it used.</p>
+            </div>
+          </div>
           <a class="rail-card-go" href="/ai"><span class="visually-hidden">See AI Assistants</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
