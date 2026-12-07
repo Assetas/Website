@@ -1046,16 +1046,24 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   font-size: var(--text-lead); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; color: inherit;
 }
 
-/* Body inside the tile (/assets): the name, a short line, and a small link, all in white at the tile's foot; the icon
-   rides higher to clear them. */
+/* Body inside the tile (/assets): the name and a short line in white at the tile's foot, clear of a round arrow link
+   (.rail-card-go, after the tile) that sits in a notch cut from the tile's bottom-right corner, the same notch as the
+   plain cards; the icon rides higher to clear them. */
 .rail-card-body { position: absolute; z-index: 2; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); display: grid; gap: var(--space-1); }
 .rail-card-body .rail-card-title { position: static; }
 .rail-card-body p { margin: 0; min-height: calc(2 * 1.45em); font-size: var(--text-small); line-height: 1.45; color: var(--color-on-fill); }  /* two lines' room, so the names start level */
-.rail-card-body .text-action { justify-self: start; padding-top: var(--space-1); font-size: var(--text-small); font-weight: 600; color: var(--color-on-fill); }
+.rail-card:has(> .rail-card-go) { position: relative; display: block; align-self: start; }  /* the card ends with the tile, so the button sits in its corner */
+.rail-card:has(> .rail-card-go) .rail-card-media {
+  margin-bottom: 0;
+  --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+}
+.rail-card:has(> .rail-card-go) .rail-card-body { right: 5.75rem; }
+.rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(3 * 1.45em); }  /* three lines' room beside the notch */
 .rail-card-media:has(.rail-card-body) .rail-card-icon { margin-bottom: 45%; }
 .rail-card-media:has(.rail-card-body) .rail-card-icon { transition: transform 0.35s var(--ease-spring); }
-.rail-card-media:has(.rail-card-body):is(:hover, :focus-within) .rail-card-icon { transform: rotate(-8deg) scale(1.08); }  /* the menu icons' hover tilt */
-.rail-card-media:has(.rail-card-body) .text-action:focus-visible { outline-color: var(--color-focus-on-dark); }
+.rail-card:has(.rail-card-body):is(:hover, :focus-within) .rail-card-icon { transform: rotate(-8deg) scale(1.08); }  /* the menu icons' hover tilt */
 
 /* Attributes: stacked blooms, amber over blue, on navy. */
 .rail-card-media--attributes {

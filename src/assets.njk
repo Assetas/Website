@@ -171,8 +171,8 @@ videos: ["managing-assets"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Follow the record deeper. <span>The same asset record carries your sensor data, your environmental obligations, and your engineering information.</span></h2>
     </div>
-    {#- One card per Platform page, with its menu icon and its nav.json blurb; the name, line, and link sit inside
-        the tile (.rail-card-body). The art variants are styles, not topics. -#}
+    {#- One card per Platform page, with its menu icon and its nav.json blurb; the name and line sit inside
+        the tile (.rail-card-body); the round arrow link sits in a notch cut from its corner. The art variants are styles, not topics. -#}
     <div class="rail rail--story" role="group" aria-label="What the asset record holds">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
@@ -189,9 +189,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Smart Forms &amp; Tasks</h3>
               <p>Offline forms with photos, GPS, and signatures.</p>
-              <a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms &amp; Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--compliance">
@@ -199,9 +199,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Compliance</h3>
               <p>Permits and findings tracked against the rules.</p>
-              <a class="text-action" href="/compliance">See Compliance</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--anomaly">
@@ -209,9 +209,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Emissions</h3>
               <p>GHG inventory and permit limits from field records.</p>
-              <a class="text-action" href="/emissions">See Emissions</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/emissions"><span class="visually-hidden">See Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--telemetry">
@@ -219,9 +219,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Telemetry</h3>
               <p>Sensor feeds with anomaly detection.</p>
-              <a class="text-action" href="/telemetry">See Telemetry</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/telemetry"><span class="visually-hidden">See Telemetry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--documentation">
@@ -229,9 +229,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Reporting</h3>
               <p>Audit-ready reports from asset and field data.</p>
-              <a class="text-action" href="/reporting">See Reporting</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--depreciation">
@@ -239,9 +239,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Security</h3>
               <p>Zero-Trust on Azure, mapped to NIST 800-171.</p>
-              <a class="text-action" href="/security">See Security</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--location">
@@ -249,9 +249,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Trek</h3>
               <p>Assetas in your pocket for field crews.</p>
-              <a class="text-action" href="/trek">See Trek</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--attributes">
@@ -259,9 +259,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">AI</h3>
               <p>Models that run on governed, traceable history.</p>
-              <a class="text-action" href="/ai">See AI</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/ai"><span class="visually-hidden">See AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--association">
@@ -269,9 +269,9 @@ videos: ["managing-assets"]
             <div class="rail-card-body">
               <h3 class="rail-card-title">Workflow Automation</h3>
               <p>Route work orders and escalate overdue items.</p>
-              <a class="text-action" href="/workflows">See Workflow Automation</a>
             </div>
           </div>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
