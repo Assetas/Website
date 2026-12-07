@@ -270,21 +270,24 @@ cta:
 
 <section class="section" id="the-platform">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Capture in the field, act on the findings, report from the same record. <span>Asset management and compliance software, built on one data model.</span></h2>
-    </div>
     {#- The key features as nine light .rail-card--plain cards, in order of importance to a buyer: the module's Platform
         menu icon in brand blue (a CSS mask through --icon, set with the url filter, since the icon files are orange),
-        the name and two short sentences in home's own wording, and a round arrow link in a notch cut from the corner.
+        the name and two short sentences in home's own wording, and a round arrow link in a notch cut from the corner. Laid out as the case rail (.rail--cases.rail--uses:
+        head beside the arrows, cards running to the page edge), outlined white (.rail--outlined).
         Security is on /security. The product screens that sat here were deleted Dec 4, 2026 (in git history). -#}
-    <div class="rail rail--plain" role="group" aria-label="Key features of Assetas">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    <div class="rail rail--cases rail--uses rail--plain rail--outlined" role="group" aria-label="Key features of Assetas">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Capture in the field, act on the findings, report from the same record. <span>Asset management and compliance software, built on one data model.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
