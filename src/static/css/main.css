@@ -2206,8 +2206,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero .event-card .event-card-title { color: var(--color-text); }
 @media (min-width: 64rem) {
   .event-hero { padding-bottom: 14rem; }  /* the card drops lower, clear of most of the wide screen's formula */
-  .event-hero-shot { width: 130%; margin-left: 4%; }
-  .event-card { left: -12%; }
+  .event-hero-shot { width: 165%; margin-left: 4%; }
+  .event-card { left: -12%; width: 25rem; }
 }
 @media (max-width: 40rem) {
   .event-hero { padding-bottom: 0; }
