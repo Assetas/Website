@@ -1,204 +1,123 @@
 ---
 layout: layouts/base.njk
-title: "Industries: Oil & Gas, Utilities, Defense | Assetas"
-description: "Asset and compliance management built for the regulations you answer to — oil & gas, municipalities and utilities, defense, and infrastructure."
+title: "Asset & Compliance Software by Industry | Assetas"
+description: "Asset and compliance software for oil & gas, municipalities, defense, and infrastructure, built around PHMSA, OOOOb, NPDES, SDWA, DoDI 4151.22, and FHWA."
 permalink: /industry.html
 pageClass: page--spacious
-rail: true
 cta:
-  heading: "Schedule a product briefing with our team."
-  text: "We walk through all four pillars in a single 30-minute session — tailored to your industry segment and the outcomes that matter most to you."
+  heading: "See Assetas on assets like yours."
+  text: "A 30-minute briefing built around your sector, the rules you report to, and the records you file today."
 ---
-<section class="hero hero--navy">
+<section class="hero hero--navy hero--gears" data-loop>
+  {% include "partials/hero-gears.njk" %}
   <div class="container">
-    <h1 class="hero-statement">Where operational data meets <em>the compliance record.</em></h1>
-    <p class="lead">One data model for assets, inspections, workflows, and requirements. No re-keying between field and office.</p>
+    <h1 class="headline-run">Where every asset meets its data. <span>Inspections, readings, work orders, and permits on one record, from the field to the filing, across oil &amp; gas, municipalities, defense, and infrastructure.</span></h1>
   </div>
+  <div class="container hero-credit"><p>Source: Assetas at Travis AFB</p></div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Built for the regulations you answer to. <span>Oil and gas, municipalities and utilities, defense, and infrastructure, each on the same data model.</span></h2>
+      <h2 class="headline-run">Built for the rules you answer to. <span>Each sector keeps its own regulations, clocks, and paperwork. Pick yours to see the records behind it.</span></h2>
     </div>
-    {#- The four industry pages. Each line is that page's blurb in the Industry menu (nav.json); keep them in step. -#}
-    <div class="rail rail--plain" role="group" aria-label="Industries">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Oil &amp; Gas</h3>
-          <p>Wells, tanks, and pipelines, tracked to PHMSA and EPA rules.</p>
-          <a class="rail-card-go" href="/oilandgas"><span class="visually-hidden">Explore oil &amp; gas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Municipalities</h3>
-          <p>Infrastructure and capital projects in one source of truth.</p>
-          <a class="rail-card-go" href="/municipality"><span class="visually-hidden">Explore municipalities</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Defense</h3>
-          <p>Custody, condition, and location on every asset.</p>
-          <a class="rail-card-go" href="/defense"><span class="visually-hidden">Explore defense</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Infrastructure</h3>
-          <p>One asset model across sites, fleets, and networks.</p>
-          <a class="rail-card-go" href="/infrastructure"><span class="visually-hidden">Explore infrastructure</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">A complete operating system for critical operations. <span>One verified platform instead of siloed systems — with measurable gains in productivity and accuracy.</span></h2>
-    </div>
-    <div class="rail rail--plain" role="group" aria-label="Platform pillars">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Asset Intelligence</h3>
-          <p>Lifecycle visibility across every asset class — facility, segment, yard, and shelf.</p>
-          <a class="rail-card-go" href="/assets"><span class="visually-hidden">See Unified Asset Intelligence</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Field Execution</h3>
-          <p>Dispatch work orders and inspections from the office. Complete them offline in the field.</p>
-          <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms &amp; Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Compliance &amp; Emissions</h3>
-          <p>Regulatory calendar, automated filings, emissions tracking, and audit-ready records.</p>
-          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance &amp; Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Know every asset. <span>At every moment.</span></h2>
-    </div>
-    <div class="pillar">
-      <div class="pillar-text">
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>Real-time asset registry</h3><p>Asset tags with condition scoring and operational status across all asset classes — mechanical, electrical, civil, and control.</p></li>
-          <li><h3>Condition assessments</h3><p>Digital templates generate condition scores automatically. No spreadsheets, no lost data.</p></li>
-          <li><h3>Lifecycle planning</h3><p>Model replacement schedules, total cost of ownership, and budget scenarios — grounded in real asset condition data.</p></li>
-          <li><h3>SCADA, ERP &amp; GIS syncs</h3><p>Two-way integrations with enterprise systems and workflows. No rip-and-replace.</p></li>
-        </ul>
-        <p class="chapter-links"><a class="text-action" href="/assets">See Unified Asset Intelligence</a></p>
-      </div>
-      <div>
-        <img src="/static/img/industry/asset-registry-dashboard.webp" width="596" height="449" alt="Asset registry dashboard: 4,271 total assets registered, 94% health against target, 63 at-risk assets needing action. Seven-day asset availability, alerts by type (predictive 50%, compliance 28%, safety 22%), and a critical asset register listing pump station 07, compressor B-12, valve cluster 3A and heat exchanger F4 with health and status." loading="lazy">
-        <ul class="tags"><li>ISO 55000</li><li>Reference Data Libraries</li><li>GIS mapping</li><li>Workflow automation</li><li>Regulatory attributes</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">The platform in every technician's hands. <span>Field execution, offline first.</span></h2>
-    </div>
-    <div class="pillar pillar--flip">
-      <div class="pillar-text">
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>Offline-first mobility</h3><p>Full task execution with zero connectivity. Data caches locally and syncs on reconnect. No data loss. No manual reconciliation.</p></li>
-          <li><h3>Intelligent alert routing</h3><p>Automatically generate and route work orders to the qualified technician — with asset history pre-loaded.</p></li>
-          <li><h3>Digital forms and e-sign</h3><p>Replace all inspection forms, data transcription, and informal communication with smart, digital forms.</p></li>
-          <li><h3>Compliance assurance</h3><p>Integrate field work with Operations. A permit equipment inventory also supports asset registry verification.</p></li>
-        </ul>
-        <p class="chapter-links"><a class="text-action" href="/forms">See Smart Forms &amp; Tasks</a></p>
-      </div>
-      <div>
-        <img src="/static/img/industry/field-execution-mobile.webp" width="597" height="448" alt="Two phone screens: a technician's home view with 9 tasks, 6 of 8 inspections, 147 zone assets and priority alerts, and a work order list working offline with cached data. Side cards show 18 offline tasks synced and 97% of work orders on time this month." loading="lazy">
-        <ul class="tags"><li>iOS and Android</li><li>Offline-first</li><li>MDM compatible</li><li>AI Analysis</li><li>Date &amp; location tag</li><li>Photo capture</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Manage facilities and assets with precision. <span>Facility engineering, from drawings to benchmarks.</span></h2>
-    </div>
-    <div class="pillar">
-      <div class="pillar-text">
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>Operational monitoring</h3><p>Visibility from every system — performance, throughput, and health — on configurable dashboards.</p></li>
-          <li><h3>Engineering drawings</h3><p>Attach or link P&amp;IDs, electrical single-lines, structural, and as-built records directly to asset and facility records.</p></li>
-          <li><h3>Performance benchmarking</h3><p>Track OEE and energy intensity across facilities. Benchmark against design specs and like-kind assets.</p></li>
-          <li><h3>Maintenance optimization</h3><p>Optimize maintenance strategy — time-based, condition-based, or predictive — for each asset class, reducing total cost.</p></li>
-        </ul>
-        <ul class="tags"><li>P&amp;ID management</li><li>OEE tracking</li><li>Performance benchmarking</li><li>Carbon intensity</li><li>As-built records</li></ul>
-      </div>
-      <div>
-        <img src="/static/img/industry/facility-engineering-dashboard.webp" width="550" height="421" alt="Facility engineering dashboard: 28 facilities actively monitored, 91.4% OEE average, 4 energy alerts, 15% reactive maintenance. System performance by HVAC, electrical, process and structural health, the maintenance split between predictive, condition-based and reactive, recent activity, and active capital projects." loading="lazy">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Always audit-ready. <span>Never behind on regulatory and emissions filings.</span></h2>
-    </div>
-    <div class="pillar pillar--flip">
-      <div class="pillar-text">
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>Automate regulatory filings</h3><p>Auto-draft federal, state, permit, and CSR reports from operational data and in agency electronic format.</p></li>
-          <li><h3>Emissions monitoring</h3><p>Real-time tracking of CO₂, NOₓ, SO₂, VOC, and PM 2.5 against permitted and intensity limits.</p></li>
-          <li><h3>Audit trail &amp; documentation</h3><p>Every transfer, inspection, work order, and field event timestamped and immutable. Auditors get a complete record, instantly.</p></li>
-          <li><h3>Permit conditions</h3><p>Centralized permit register with individual requirements for reporting, renewal, and condition. Nothing falls through the cracks.</p></li>
-        </ul>
-        <p class="chapter-links"><a class="text-action" href="/compliance">See Compliance &amp; Emissions</a></p>
-      </div>
-      <div>
-        <img src="/static/img/industry/compliance-emissions-dashboard.webp" width="575" height="537" alt="Compliance and emissions dashboard: 3 reports due, 47 of 98 filed year to date, 5 of 5 pollutants within permit limits. A compliance register of upcoming and overdue filings, and emissions against permitted limits for CO2, NOx, SO2, VOC and PM 2.5." loading="lazy">
-        <ul class="tags"><li>EPA · OSHA · FERC · DOT</li><li>Emission management</li><li>Audit trail</li><li>Permit management</li><li>Electronic reporting</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section section--surface">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">How an independent operator cut field costs and strengthened compliance. <span>By consolidating their fragmented tracking systems into a unified Assetas platform, we delivered real-time visibility and automated compliance guardrails across their entire supply chain.</span></h2>
-    </div>
-    <ul class="stat-row">
-      <li><p class="stat">33%</p><p>less field inspection time</p></li>
+    {#- The four industry pages as a bento (.bento-card--sector): 60-40 then 40-60 (.bento--sectors), each with
+        its name and blurb as one headline run at the top, the rules that sector reports to as tags (each named on its page), a round arrow link in the top corner, and a photo
+        below, every photo toned alike (.sector-photo). Each blurb is that
+        page's blurb in the Industry menu (nav.json); keep them in step. -#}
+    <ul class="bento bento--sectors" role="list">
+      <li class="bento-card bento-card--sector bento-card--wide">
+        <h3 class="headline-run">Oil &amp; Gas. <span>Wells, tanks, and pipelines, tracked to PHMSA and EPA rules.</span></h3>
+        <ul class="tags" aria-label="Regulations"><li>PHMSA</li><li>NSPS OOOOb</li><li>40 CFR 98</li><li>SPCC</li></ul>
+        <a class="rail-card-go" href="/oilandgas"><span class="visually-hidden">Explore oil &amp; gas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="sector-photo"><img src="/static/img/industry/sector-oil-gas.webp" width="1200" height="800" alt="Above-ground natural gas line on a concrete pipe support at a metering station" loading="lazy" decoding="async"></div>
+      </li>
+      <li class="bento-card bento-card--sector">
+        <h3 class="headline-run">Municipalities. <span>Water systems and capital projects.</span></h3>
+        <ul class="tags" aria-label="Regulations"><li>SDWA</li><li>NPDES</li><li>GASB 34</li></ul>
+        <a class="rail-card-go" href="/municipality"><span class="visually-hidden">Explore municipalities</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="sector-photo"><img src="/static/img/industry/sector-municipalities.webp" width="1170" height="876" alt="Raw water piping, valves, and flow meters in a municipal water treatment plant" loading="lazy" decoding="async"></div>
+      </li>
+      <li class="bento-card bento-card--sector">
+        <h3 class="headline-run">Defense. <span>Custody, condition, and location on every asset.</span></h3>
+        <ul class="tags" aria-label="Regulations"><li>DoDI 4151.22</li><li>Azure Government</li><li>ITAR</li></ul>
+        <a class="rail-card-go" href="/defense"><span class="visually-hidden">Explore defense</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="sector-photo"><img src="/static/img/industry/sector-defense.webp" width="1200" height="896" alt="Diesel ground power cart for aircraft, with its cable stowed in the side tray" loading="lazy" decoding="async"></div>
+      </li>
+      <li class="bento-card bento-card--sector bento-card--wide">
+        <h3 class="headline-run">Infrastructure. <span>One asset model across sites, fleets, and networks.</span></h3>
+        <ul class="tags" aria-label="Regulations"><li>FHWA</li><li>NBI bridges</li><li>NERC CIP</li><li>PFAS MCL</li></ul>
+        <a class="rail-card-go" href="/infrastructure"><span class="visually-hidden">Explore infrastructure</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="sector-photo"><img src="/static/img/industry/sector-infrastructure.webp" width="1200" height="857" alt="Power transformer and high-voltage switchgear in a fenced electrical substation" loading="lazy" decoding="async"></div>
+      </li>
     </ul>
-    <p class="chapter-links"><a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a></p>
+  </div>
+</section>
+
+{% include "partials/proof-band.njk" %}
+
+<section class="section">
+  <div class="container">
+    {#- Laid out as a stage: the statement on the left and its explanation on the right (.stage-head), then the
+        dashboard on a brand-color panel with three callout cards over its edges (.stage), then the three points in a
+        row, each under an icon box (.feature-runs--icons). -#}
+    <div class="stage-head">
+      <h2>Your operating data is a competitive advantage.</h2>
+      <p>Every inspection, reading, and work order adds to a record no competitor has. Assetas turns it into the insight behind your next decision.</p>
+    </div>
+    <div class="stage">
+      <img src="/static/img/platform/hero-laptop-dashboard.webp" width="1246" height="738" alt="The Foreman dashboard in Assetas on a laptop: a task calendar with backflow, outfall monitoring, and LDAR work, engine maintenance in progress, an alarms and faults log, and monthly natural gas withdrawal and produced water recycling charts." loading="lazy">
+      <div class="stage-callout stage-callout--tr"><h3>One source of truth</h3><p>Field, sensor, and compliance data on the same asset record.</p><span>Data foundation</span></div>
+      <div class="stage-callout stage-callout--ml"><h3>Trends you can act on</h3><p>Production, emissions, and maintenance charted by site and month.</p><span>Benchmarking · Trend analysis</span></div>
+      <div class="stage-callout stage-callout--br"><h3>Decisions on facts</h3><p>Compare sites and asset classes to see where capital and crews earn the most.</p><span>Competitive intelligence</span></div>
+    </div>
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span><h3>Capture once, use everywhere</h3><p>Data entered in the field feeds maintenance, compliance, and reporting without re-keying.</p></li>
+      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span><h3>Benchmark every site</h3><p>Compare OEE, energy intensity, and reliability across facilities and like-kind assets.</p></li>
+      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span><h3>Insight from the record</h3><p>Anomaly Detection and trend analysis read the same data, so every finding points to the asset and its history.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What every module shares. <span>One data model, field capture that works offline, an audit trail by default, Zero-Trust security, and AI that reads the record.</span></h2>
+    </div>
+    {#- The platform's values as a bento, each line drawn from its feature page: the wide card with the compliance
+        dashboard (cropped from the top, .bento-card-media--crop), then four text cards with the module icon. -#}
+    <ul class="bento" role="list">
+      <li class="bento-card bento-card--wide">
+        <img class="bento-card-media bento-card-media--crop" src="/static/img/industry/compliance-emissions-dashboard.webp" width="575" height="537" alt="Compliance and emissions dashboard: 3 reports due, 47 of 98 filed year to date, 5 of 5 pollutants within permit limits, and a compliance register of upcoming and overdue filings." loading="lazy">
+        <h3>One data model</h3>
+        <p>Assets, inspections, work orders, permits, and readings on the same record. Capture once, report from the same record.</p>
+        <a class="text-action" href="/platform">See the platform</a>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
+        <h3>Offline field capture</h3>
+        <p>Trek works with no signal. Every answer is timestamped, geotagged, and synced to the asset record.</p>
+        <a class="text-action" href="/trek">See Trek</a>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+        <h3>Audit-ready by default</h3>
+        <p>Every permit, standard, and agency obligation mapped to the assets it governs. Not rebuilt when the auditor calls.</p>
+        <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+        <h3>Zero-Trust security</h3>
+        <p>Encrypted end to end on Microsoft Azure, monitored around the clock, with immutable audit logs.</p>
+        <a class="text-action" href="/security">See platform security</a>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
+        <h3>AI on the record</h3>
+        <p>Anomaly Detection checks every reading against the asset's process model and flags the one that's off.</p>
+        <a class="text-action" href="/ai">See AI in Assetas</a>
+      </li>
+    </ul>
   </div>
 </section>
 

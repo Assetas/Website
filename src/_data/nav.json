@@ -11,7 +11,7 @@
       },
       "children": [
         { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, tanks, and pipelines, tracked to PHMSA and EPA rules" },
-        { "label": "Municipality", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Infrastructure and capital projects in one source of truth" },
+        { "label": "Municipality", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Water systems and capital projects" },
         { "label": "Defense", "url": "/defense", "image": "/static/img/menu/defense.webp", "blurb": "Custody, condition, and location on every asset" },
         { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "One asset model across sites, fleets, and networks" }
       ]
