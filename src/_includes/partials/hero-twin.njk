@@ -21,13 +21,13 @@
   <rect x="0" y="0" width="1400" height="720" fill="url(#tw-fade-x)"/>
   <rect x="0" y="0" width="1400" height="720" fill="url(#tw-fade-y)"/>
 
-  {#- Asset performance gauges, low on the left of the Comp C-2 callout -#}
+  {#- Asset performance gauges, below and left of the Comp C-2 callout; the low one (64) in amber -#}
   <g class="tw-gauges">
-    <circle cx="822" cy="512" r="15" class="tw-ring-track"/><circle cx="822" cy="512" r="15" pathLength="1" class="tw-ring" style="--v:0.97"/>
-    <circle cx="860" cy="512" r="15" class="tw-ring-track"/><circle cx="860" cy="512" r="15" pathLength="1" class="tw-ring" style="--v:0.82"/>
-    <circle cx="898" cy="512" r="15" class="tw-ring-track"/><circle cx="898" cy="512" r="15" pathLength="1" class="tw-ring" style="--v:0.64"/>
-    <text x="822" y="516" class="tw-ring-num">97</text><text x="860" y="516" class="tw-ring-num">82</text><text x="898" y="516" class="tw-ring-num">64</text>
-    <text x="807" y="546" class="tw-note">Asset performance</text>
+    <circle cx="822" cy="561" r="15" class="tw-ring-track"/><circle cx="822" cy="561" r="15" pathLength="1" class="tw-ring" style="--v:0.97;--i:0"/>
+    <circle cx="860" cy="561" r="15" class="tw-ring-track"/><circle cx="860" cy="561" r="15" pathLength="1" class="tw-ring" style="--v:0.82;--i:1"/>
+    <circle cx="898" cy="561" r="15" class="tw-ring-track"/><circle cx="898" cy="561" r="15" pathLength="1" class="tw-ring tw-ring--alert" style="--v:0.64;--i:2"/>
+    <text x="822" y="565" class="tw-ring-num">97</text><text x="860" y="565" class="tw-ring-num">82</text><text x="898" y="565" class="tw-ring-num tw-ring-num--alert">64</text>
+    <text x="807" y="595" class="tw-note">Asset performance</text>
   </g>
 
   {#- Callouts pinned to the station: the flare stack, the middle compressor, the second scrubber -#}

@@ -1663,8 +1663,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--gears .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
 /* Digital-twin hero (/oilandgas, with .hero--gears for the gradient, headline run and pause button): the
    scene is the station image and HUD in partials/hero-twin.njk, which documents its parts. The card frames, gauges,
-   trend panel and callouts stay up; their data loops on one 24 s cycle (--tw-cycle) with no blank frame: the gauges
-   and trend line redraw (0–18%), the brief types its four lines (3–17%), the lines collapse as the bars rise
+   trend panel and callouts stay up; their data loops on one 24 s cycle (--tw-cycle) with no blank frame: the trend line
+   redraws (0–18%; the gauges sweep on their own 8 s loop), the brief types its four lines (3–17%), the lines collapse as the bars rise
    (24–38%), the card turns into the data story (60–96%) and hands back to the brief. Staggers use positive delays
    (--i) with backwards fill. The resting styles are the story frame, which is what shows with reduced motion.
    data-loop gives the pause button. */
@@ -1684,6 +1684,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-twin .tw-ring { fill: none; stroke: var(--color-hud-link); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--v)); transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
 .hero-twin text { font-family: inherit; }
 .hero-twin .tw-ring-num { fill: var(--color-on-fill); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.hero-twin .tw-ring--alert { stroke: var(--color-amber); }
+.hero-twin .tw-ring-num--alert { fill: var(--color-amber); }
 .hero-twin .tw-card { fill: var(--color-hud-fill); stroke: var(--color-hud-line); stroke-width: 1; }
 .hero-twin .tw-chip { fill: var(--color-hud-fill); stroke: var(--color-hud-line); stroke-width: 1; }
 .hero-twin .tw-chip-text { fill: var(--color-on-fill); font-size: 9.5px; font-weight: 600; }
@@ -1710,7 +1712,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (prefers-reduced-motion: no-preference) {
   .hero-twin :is(.tw-brief, .tw-brief-line, .tw-bars, .tw-bar, .tw-pill, .tw-line, .tw-area, .tw-end, .tw-story, .tw-finding, .tw-ring) { animation-duration: var(--tw-cycle); animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: backwards; }
   .hero-twin .tw-station { animation: tw-drift 40s ease-in-out infinite alternate; }
-  .hero-twin .tw-ring { animation-name: tw-ring; }
+  .hero-twin .tw-ring { animation: tw-ring 8s ease-in-out infinite backwards; animation-delay: calc(var(--i) * 0.4s); }  /* the gauges sweep on their own 8 s loop */
   .hero-twin .tw-brief { animation-name: tw-brief; }
   .hero-twin .tw-brief-line { animation-name: tw-type; animation-delay: calc(var(--i) * 0.6s); }
   .hero-twin .tw-bars { animation-name: tw-bars; }
@@ -1734,7 +1736,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   }
 }
 @keyframes tw-tilt { from { transform: perspective(1400px) rotateY(0deg); } to { transform: perspective(1400px) rotateY(-42deg) scale(1.12); } }
-@keyframes tw-ring { 0% { stroke-dashoffset: calc(1 - var(--v)); } 3% { stroke-dashoffset: 1; } 14%, 100% { stroke-dashoffset: calc(1 - var(--v)); } }
+@keyframes tw-ring { 0% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: calc(1 - var(--v)); } 100% { stroke-dashoffset: 1; } }
 @keyframes tw-brief { 0% { opacity: 0; } 3%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }  /* its heading stays over the bars */
 @keyframes tw-type { 0%, 3% { opacity: 0; transform: translateX(-8px); } 6%, 20% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateX(8px); } }
 @keyframes tw-bars { 0%, 18% { opacity: 0; } 22%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }
