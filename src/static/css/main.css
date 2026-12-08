@@ -1961,13 +1961,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .stage-callout--ml { top: 42%; left: var(--space-4); }
   .stage-callout--br { bottom: var(--space-4); right: var(--space-5); }
 }
-/* Linked stage (/oilandgas): label cards (title and tag strip only) sit in a row along the panel's foot, each over
+/* Linked stage (/oilandgas): a larger screen running off the panel foot, label cards (title and tag strip only) in a row over its lower edge, each over
    its column of the .feature-runs--linked row below, and a vertical line runs from each card down to its icon.
    Cards and runs share the same inset and the runs' column gap (3rem), set --k (0, 1, 2) on each card for its
    column. The line sits 1.5rem in, the icon box's center and the card's text edge. Below 64rem the cards stack
    and the lines go. */
 @media (min-width: 64rem) {
-  .stage--linked { --inset: var(--space-4); --col-gap: calc(var(--space-3) * 2); padding-bottom: calc(var(--space-4) + 5.5rem); }
+  .stage--linked { --inset: var(--space-4); --col-gap: calc(var(--space-3) * 2); }
+  .stage--linked > img { width: min(100% - 2 * var(--inset), 60rem); }  /* larger than the plain stage, still running off the panel foot; the cards sit over its lower edge */
   .stage--linked .stage-callout { top: auto; right: auto; bottom: var(--space-4); left: calc(var(--inset) + (100% - 2 * var(--inset) + var(--col-gap)) / 3 * var(--k)); width: min(16rem, (100% - 2 * var(--inset) - 2 * var(--col-gap)) / 3); overflow: visible; }
   .stage--linked .stage-callout span { border-radius: 0 0 var(--radius) var(--radius); }  /* the card no longer clips, so its strip rounds its own corners */
   .stage--linked .stage-callout::after { content: ""; position: absolute; top: 100%; left: calc(var(--space-3) - 1px); width: 2px; height: var(--space-4); background: var(--color-on-fill); opacity: 0.7; }
