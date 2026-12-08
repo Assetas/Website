@@ -1669,6 +1669,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    (--i) with backwards fill. The resting styles are the story frame, which is what shows with reduced motion.
    data-loop gives the pause button. */
 .hero.hero--oilgas { background: var(--color-dark); }
+.hero.hero--oilgas { min-height: 44rem; }  /* taller than the /industry hero, for the station and the panels */
+.hero--oilgas::before { content: ""; display: block; position: absolute; z-index: 0; inset: 0 0 auto; height: 35%; pointer-events: none; background: linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 80%, transparent) 30%, transparent 100%); }  /* over the scene, so the top runs straight into the menu bar's navy */
+.hero--oilgas > .container { position: relative; z-index: 1; }
 .hero-twin { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; --tw-cycle: 24s; }
 @media (max-width: 63.99rem) { .hero-twin { opacity: 0.45; } }  /* tablets and phones: the scene runs under the headline */
 .hero-twin .tw-leader { fill: none; stroke: var(--color-on-fill); stroke-opacity: 0.45; stroke-width: 1; }
@@ -1727,10 +1730,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    allowed; elsewhere the scene stays flat. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero-twin--scene { transform-origin: 35% 50%; animation: tw-tilt linear both; animation-timeline: scroll(root); animation-range: 0 28rem; }  /* the page's scroll, not view(): the hero clips (overflow: hidden), so a view() timeline would track the hero itself; full turn by 28rem, as the hero leaves */
+    .hero-twin--scene { transform-origin: 35% 50%; animation: tw-tilt linear both; animation-timeline: scroll(root); animation-range: 0 36rem; }  /* the page's scroll, not view(): the hero clips (overflow: hidden), so a view() timeline would track the hero itself; full turn by 36rem, as the hero leaves */
   }
 }
-@keyframes tw-tilt { from { transform: perspective(1400px) rotateY(0deg); } to { transform: perspective(1400px) rotateY(-24deg) scale(1.06); } }
+@keyframes tw-tilt { from { transform: perspective(1400px) rotateY(0deg); } to { transform: perspective(1400px) rotateY(-42deg) scale(1.12); } }
 @keyframes tw-ring { 0% { stroke-dashoffset: calc(1 - var(--v)); } 3% { stroke-dashoffset: 1; } 14%, 100% { stroke-dashoffset: calc(1 - var(--v)); } }
 @keyframes tw-brief { 0% { opacity: 0; } 3%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }  /* its heading stays over the bars */
 @keyframes tw-type { 0%, 3% { opacity: 0; transform: translateX(-8px); } 6%, 20% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateX(8px); } }
