@@ -1,0 +1,410 @@
+---
+layout: layouts/base.njk
+title: "GHG Reporting Software for Subpart W & AP-42 | Assetas"
+description: "Subpart W, subpart C, and AP-42 emissions calculated as field events happen: liquids unloading, blowdowns, completions, and flares, traced to each input."
+permalink: /ghg.html
+pageClass: page--spacious
+sitemap: false
+noindex: true
+cta:
+  heading: "See your inventory calculated before the deadline asks."
+  text: "Thirty minutes on your sources, methods, and field events. Bring one blowdown or unloading and we will work it through on the record."
+  second:
+    button: "Talk to our engineer"
+    url: /contact
+---
+{#- The GHG reporting program page (Program system), for environmental leads, engineers, and executives. Order: the
+    poster hero with one blowdown's calculation card over the dashboard; the methods strip; the problem (regulatory
+    figures over the workload curve); calculated monthly (bento); the hard field events as engineering drawings; one
+    blowdown worked through (calc sheet); every source with its rule and method (spec sheet); the onboarding steps
+    (approach); proof; FAQ; the closing band.
+    Regulatory facts were checked against the eCFR text of 40 CFR 98 as of Dec 4, 2026, and the Federal Register
+    through Dec 7, 2026; recheck the deadline FAQ whenever EPA acts on the September 2025 reconsideration proposal.
+    The blowdown figures (BD-1187) are illustrative but computed exactly: W-14A, then W-35 and W-36, with
+    Table A-1 GWPs. If any input changes, recompute every figure in the hero card and the calc sheet.
+    Every .shot-slot waits for a real screen; the story section waits for a sourced client quote and figures. Until
+    both are in, the page stays hidden: sitemap: false, noindex, and no link from the Programs menu or /programs. -#}
+<section class="hero hero--poster hero--product">
+  <div class="hero-bg" aria-hidden="true">
+    <img fetchpriority="high" src="/static/img/emissions/hero-compressor-station.webp" width="1280" height="720" alt="">
+  </div>
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Calculate every event as it happens. <em>Report without the deadline rush.</em></h1>
+      <p class="lead">Subpart W, subpart C, and AP-42 calculations run on the same record as your wells, compressors, and tanks, from onboarding to the e-GGRT submission.</p>
+    </div>
+    <div class="event-hero">
+      <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>GHG dashboard: reporting year to date in tCO₂e by subpart W source type, with this month's field events listed.</p></figure>
+      <div class="mock event-card">
+        <p class="mock-label">Blowdown · BD-1187</p>
+        <p class="event-card-title">Compressor station 7, unit 2</p>
+        <dl class="mock-fields mock-fields--filled">
+          <dt>Unique physical volume</dt><dd>412 ft³</dd>
+          <dt>Pressure at isolation</dt><dd>875 psig · 68 °F</dd>
+          <dt>Methane</dt><dd>84.1 mol%</dd>
+        </dl>
+        <p class="event-card-rule"><span>40 CFR 98.233(i)</span><b>Eq. W-14A</b></p>
+        <p class="event-card-result"><b>12.3 tCO₂e</b><span>Calculated when the event was logged</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container strip">
+    <h2>Calculated by the methods EPA wrote</h2>
+    <ul class="tile-tags">
+      <li>EPA ● 40 CFR 98</li><li>Subpart W</li><li>Subpart C tiers</li><li>AP-42 factors</li><li>Table A-1 GWPs</li><li>e-GGRT</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The deadline isn't the hard part. The inputs are. <span>A year of blowdowns, unloadings, and run hours, pulled from SCADA and field tickets in the weeks before it is due.</span></h2>
+    </div>
+    <div class="survey-panel">
+      <ul class="stat-row stat-row--spectrum" data-count="off">
+        <li><p class="stat">25,000</p><p>metric tons CO₂e a year puts a facility in the program, and subpart W applies the test segment by segment.</p><p class="stat-source">— 40 CFR 98.2(a)(2), 98.231(a)</p></li>
+        <li><p class="stat">28</p><p>is methane's GWP from reporting year 2025, up from 25. Every vented tonne reports as 28.</p><p class="stat-source">— 40 CFR 98, Table A-1</p></li>
+        <li><p class="stat">100 kg/hr</p><p>of methane at any point makes a release an other large release event, reported for its whole duration.</p><p class="stat-source">— 40 CFR 98.233(y), from reporting year 2025</p></li>
+      </ul>
+      {#- Drawn, not measured: where the team's hours go across the reporting year and the filing season after it. -#}
+      <figure class="workload" data-play-once>
+        <svg viewBox="0 0 640 210" role="img" aria-labelledby="workload-title">
+          <title id="workload-title">Team hours on the GHG inventory from January through the next March. Assembled at year-end, the work stays flat all year, then spikes through the filing season before the deadline. Calculated as events happen, it holds an even monthly load with a small review bump in the filing season.</title>
+          <rect class="workload-season" x="516" y="10" width="124" height="160" rx="6"/>
+          <text class="workload-label workload-label--on" x="578" y="28" text-anchor="middle">Filing season</text>
+          <line class="workload-axis" x1="30" y1="170" x2="630" y2="170"/>
+          <path class="workload-old" pathLength="1" d="M40 160 L496 160 C522 158 532 122 556 92 S604 40 620 34"/>
+          <path class="workload-new" pathLength="1" d="M40 142 Q60.7 137 81.4 142 Q102.2 137 122.9 142 Q143.6 137 164.3 142 Q185 137 205.7 142 Q226.4 137 247.1 142 Q267.9 137 288.6 142 Q309.3 137 330 142 Q350.7 137 371.4 142 Q392.1 137 412.9 142 Q433.6 137 454.3 142 Q475 137 495.7 142 Q516.4 123 537.1 128 Q557.9 123 578.6 128 Q599.3 123 620 128"/>
+          <text class="workload-label" x="40" y="190" text-anchor="middle">J</text><text class="workload-label" x="81.4" y="190" text-anchor="middle">F</text><text class="workload-label" x="122.9" y="190" text-anchor="middle">M</text><text class="workload-label" x="164.3" y="190" text-anchor="middle">A</text><text class="workload-label" x="205.7" y="190" text-anchor="middle">M</text><text class="workload-label" x="247.1" y="190" text-anchor="middle">J</text><text class="workload-label" x="288.6" y="190" text-anchor="middle">J</text><text class="workload-label" x="330" y="190" text-anchor="middle">A</text><text class="workload-label" x="371.4" y="190" text-anchor="middle">S</text><text class="workload-label" x="412.9" y="190" text-anchor="middle">O</text><text class="workload-label" x="454.3" y="190" text-anchor="middle">N</text><text class="workload-label" x="495.7" y="190" text-anchor="middle">D</text><text class="workload-label" x="537.1" y="190" text-anchor="middle">J</text><text class="workload-label" x="578.6" y="190" text-anchor="middle">F</text><text class="workload-label" x="620" y="190" text-anchor="middle">M</text>
+          <text class="workload-label" x="268" y="206" text-anchor="middle">Reporting year</text>
+          <text class="workload-label" x="40" y="22">Team hours</text>
+        </svg>
+        <figcaption>
+          <span class="workload-key workload-key--old">Assembled at year-end</span>
+          <span class="workload-key">Calculated as events happen</span>
+          <span class="workload-note">Illustrative</span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Calculated the month it happens. <span>Each event writes its emissions when it's recorded, so the year closes as it goes and the filing season is review and submit.</span></h2>
+    </div>
+    <ul class="bento">
+      <li class="bento-card bento-card--full bento-card--split">
+        <div class="bento-card-text">
+          <h3 class="h4">Year to date, by source</h3>
+          <p>Every subpart W source type and every combustion unit, month by month, rolled up to the facility you report.</p>
+        </div>
+        <div class="bento-card-shot">
+          <figure class="shot-slot" style="--ratio: 672 / 443"><b>Screenshot</b><p>Reporting year to date: tCO₂e by source type, month by month, for one onshore production facility.</p></figure>
+        </div>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="mock-label">Flagged this month</p>
+          <ul class="mock-rules">
+            <li>Run hours missing <b>Compressor C-12</b></li>
+            <li class="is-match">Volume not on record <b>BD-1192</b></li>
+            <li>Methane outside site range <b>Pad 7</b></li>
+          </ul>
+        </div>
+        <h3 class="h4">Checked every month</h3>
+        <p>Missing inputs and outliers surface the month they happen, while the person who knows the answer still remembers it.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <div class="mock-stack">
+            <p class="mock-label">Basin facility · RY2026 to date</p>
+            <span class="mock-chip">18,400 of 25,000 tCO₂e</span>
+            <span class="mock-track"><span style="--w:74%"></span></span>
+          </div>
+        </div>
+        <h3 class="h4">Threshold in view</h3>
+        <p>Each facility's running total against 25,000 metric tons CO₂e, long before year-end decides it for you.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <ol class="mock-timeline mock-timeline--due"><li class="is-done">Jan–Dec <span>Calculated monthly</span></li><li class="is-now">Review <span class="mock-chip mock-chip--amber">In progress</span></li><li>Certify <span>Designated representative</span></li><li>Submit <span>e-GGRT</span></li></ol>
+        </div>
+        <h3 class="h4">Filing season is review</h3>
+        <p>December closes like every other month. What's left is review, certification, and submission.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="field-events">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The hard events are where inventories break. <span>We calculate them from the rule and the physics, with the equation and every input on the record.</span></h2>
+    </div>
+    <ul class="bento">
+      <li class="bento-card">
+        <div class="mock mock--panel">
+          <svg class="eng" viewBox="0 0 300 236" role="img" aria-labelledby="eng-unload-title" data-play-once>
+            <title id="eng-unload-title">A gas well loaded with liquid, drawn in section: casing and tubing run down to a liquid column at the perforations, a plunger in the tubing, and a vent line from the wellhead releasing gas to atmosphere. Dimensions mark the vertical well depth and the casing diameter; a gauge reads shut-in pressure.</title>
+            <defs><marker id="eng-a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="eng-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+            <rect class="eng-ground" x="0" y="72" width="300" height="164"/>
+            <line class="eng-ground-line" x1="0" y1="72" x2="300" y2="72"/>
+            <rect class="eng-body" x="142" y="34" width="16" height="38" rx="2"/>
+            <line class="eng-line" x1="136" y1="44" x2="164" y2="44"/>
+            <line class="eng-line" x1="136" y1="58" x2="164" y2="58"/>
+            <line class="eng-line" x1="133" y1="44" x2="122" y2="36"/><circle class="eng-body" cx="117" cy="32" r="7"/><line class="eng-line" x1="117" y1="32" x2="120" y2="28"/>
+            <path class="eng-line" d="M158 40 H236 V16"/>
+            <circle class="eng-puff" style="--p: 0" cx="236" cy="9" r="6"/><circle class="eng-puff" style="--p: 1" cx="245" cy="0" r="7"/><circle class="eng-puff" style="--p: 2" cx="232" cy="-8" r="8"/>
+            <rect class="eng-gas eng-gas--fill" x="137" y="72" width="26" height="110"/>
+            <rect class="eng-liquid" x="137" y="182" width="26" height="36"/>
+            <line class="eng-line" x1="136" y1="72" x2="136" y2="220"/><line class="eng-line" x1="164" y1="72" x2="164" y2="220"/><line class="eng-line" x1="136" y1="220" x2="164" y2="220"/>
+            <line class="eng-line" x1="146" y1="72" x2="146" y2="210"/><line class="eng-line" x1="154" y1="72" x2="154" y2="210"/>
+            <rect class="eng-tint" x="146.5" y="118" width="7" height="14" rx="1.5"/>
+            <path class="eng-line" d="M130 196 H136 M130 204 H136 M130 212 H136 M164 196 H170 M164 204 H170 M164 212 H170"/>
+            <line class="eng-dim" x1="108" y1="74" x2="108" y2="218" marker-start="url(#eng-a1)" marker-end="url(#eng-a1)"/>
+            <text class="eng-label eng-label--on" transform="translate(101 146) rotate(-90)" text-anchor="middle">Vertical well depth</text>
+            <line class="eng-dim" x1="137" y1="230" x2="163" y2="230" marker-start="url(#eng-a1)" marker-end="url(#eng-a1)"/>
+            <text class="eng-label" x="170" y="233">Casing or tubing ID</text>
+            <text class="eng-label eng-label--on" x="20" y="22">Shut-in pressure</text>
+            <text class="eng-label eng-label--on" x="176" y="58">Hours vented</text>
+            <text class="eng-label" x="176" y="128">Plunger lift</text><line class="eng-dim" x1="155" y1="125" x2="172" y2="125"/>
+            <text class="eng-label" x="176" y="203">Liquid load</text>
+          </svg>
+        </div>
+        <p class="event-cite">98.233(f)</p>
+        <h3 class="h4">Liquids unloading</h3>
+        <p>Measured on representative wells (W-7A), or engineered per well: W-8 without a plunger lift, W-9 with one. Flared unloadings move to the flare calculation.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel">
+          <svg class="eng" viewBox="0 0 300 236" role="img" aria-labelledby="eng-blow-title" data-play-once>
+            <title id="eng-blow-title">A pipe segment isolated between two closed valves and vented through a blowdown valve and stack. The gas between the valves is the unique physical volume; a gauge reads pressure and temperature at isolation, and the stack is counted once per blowdown.</title>
+            <defs><marker id="eng-a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="eng-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+            <rect class="eng-ground" x="0" y="196" width="300" height="40"/>
+            <line class="eng-ground-line" x1="0" y1="196" x2="300" y2="196"/>
+            <rect class="eng-body" x="8" y="128" width="284" height="22"/>
+            <rect class="eng-gas eng-gas--fill" x="72" y="129" width="156" height="20"/>
+            <path class="eng-body" d="M52 124 L66 139 L52 154 Z M80 124 L66 139 L80 154 Z"/><line class="eng-line" x1="66" y1="124" x2="66" y2="112"/><line class="eng-line" x1="58" y1="112" x2="74" y2="112"/>
+            <path class="eng-body" d="M220 124 L234 139 L220 154 Z M248 124 L234 139 L248 154 Z"/><line class="eng-line" x1="234" y1="124" x2="234" y2="112"/><line class="eng-line" x1="226" y1="112" x2="242" y2="112"/>
+            <rect class="eng-body" x="146" y="40" width="8" height="88"/>
+            <path class="eng-body" d="M136 74 L150 88 L164 74 Z M136 102 L150 88 L164 102 Z"/>
+            <circle class="eng-puff" style="--p: 0" cx="150" cy="31" r="6"/><circle class="eng-puff" style="--p: 1" cx="159" cy="21" r="7"/><circle class="eng-puff" style="--p: 2" cx="146" cy="12" r="8"/>
+            <line class="eng-line" x1="196" y1="128" x2="196" y2="110"/><circle class="eng-body" cx="196" cy="103" r="7"/><line class="eng-line" x1="196" y1="103" x2="200" y2="99"/>
+            <line class="eng-dim" x1="72" y1="168" x2="228" y2="168" marker-start="url(#eng-a2)" marker-end="url(#eng-a2)"/>
+            <text class="eng-label eng-label--on" x="150" y="186" text-anchor="middle">Unique physical volume</text>
+            <text class="eng-label eng-label--on" x="208" y="100">P, T at isolation</text>
+            <text class="eng-label" x="168" y="56">× N blowdowns</text>
+            <text class="eng-label" x="8" y="104">Isolation valves</text>
+            <text class="eng-label" x="132" y="78" text-anchor="end">Blowdown valve</text>
+          </svg>
+        </div>
+        <p class="event-cite">98.233(i)</p>
+        <h3 class="h4">Blowdown vent stacks</h3>
+        <p>Each unique physical volume from 50 ft³, by volume and count (W-14A) or event by event (W-14B), with purge and compressibility on the record.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel">
+          <svg class="eng" viewBox="0 0 300 236" role="img" aria-labelledby="eng-flow-title" data-play-once>
+            <title id="eng-flow-title">Flowback after a hydraulically fractured completion: the wellhead flows through a choke to a separator, gas from the separator goes to a flare stack, and liquids drop out. The initial flowback period runs before the separator can work, the separation period after.</title>
+            <defs><marker id="eng-a3" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="eng-arrow" d="M0 0 L8 4 L0 8 z"/></marker></defs>
+            <rect class="eng-ground" x="0" y="176" width="300" height="60"/>
+            <line class="eng-ground-line" x1="0" y1="176" x2="300" y2="176"/>
+            <rect class="eng-body" x="26" y="112" width="16" height="64" rx="2"/>
+            <line class="eng-line" x1="20" y1="124" x2="48" y2="124"/><line class="eng-line" x1="20" y1="140" x2="48" y2="140"/>
+            <path class="eng-flow" d="M42 118 H122" marker-end="url(#eng-a3)"/>
+            <path class="eng-body" d="M70 110 L82 118 L70 126 Z"/>
+            <rect class="eng-tint" x="124" y="100" width="84" height="38" rx="19"/>
+            <rect class="eng-liquid" x="134" y="124" width="64" height="10" rx="3"/>
+            <line class="eng-line" x1="140" y1="138" x2="140" y2="176"/><line class="eng-line" x1="192" y1="138" x2="192" y2="176"/>
+            <path class="eng-flow" d="M196 100 V84 H234 V160 H246" marker-end="url(#eng-a3)"/>
+            <rect class="eng-body" x="250" y="56" width="8" height="120"/>
+            <circle class="eng-puff" style="--p: 0" cx="254" cy="47" r="6"/><circle class="eng-puff" style="--p: 1" cx="262" cy="37" r="7"/>
+            <text class="eng-label eng-label--on" x="20" y="98">Initial flowback</text>
+            <text class="eng-label" x="62" y="146">Choke</text>
+            <text class="eng-label eng-label--on" x="118" y="74">Separation flowback</text>
+            
+            <text class="eng-label" x="244" y="196" text-anchor="middle">Flared · 98.233(n)</text>
+          </svg>
+        </div>
+        <p class="event-cite">98.233(g)</p>
+        <h3 class="h4">Completions &amp; workovers</h3>
+        <p>Flowback by period and well-type combination: metered, or calculated from the choke (W-11A subsonic, W-11B sonic), then W-10A or W-10B.</p>
+      </li>
+    </ul>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Other large release events</h3><p>Methane at 100 kg/hr or more, from a blowout, a pressure relief, or a super-emitter notice, dated from the last clean survey or 91 days back, whichever is later.</p></li>
+      <li><h3>Routed to a flare</h3><p>A flared unloading or blowdown leaves its own paragraph and is calculated under 98.233(n), with CH₄, CO₂, and N₂O.</p></li>
+      <li><h3>Composition per event</h3><p>Mole fractions come from the gas analysis that applies to that sub-basin or facility, as 98.233(u) sets out.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="show-your-work">
+  <div class="container split split--top">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Every tonne shows its work. <span>One blowdown, worked through the way your engineer or verifier would check it.</span></h2>
+      </div>
+      <p>The event is logged once. The volume comes from the compressor's record, the pressure and temperature from the historian at the moment of isolation, and the mole fractions from the gas analysis on file.</p>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Equation on the record</h3><p>The paragraph, the equation, and the method choice sit beside the result.</p></li>
+        <li><h3>Inputs with their source</h3><p>Each variable links to the reading, document, or analysis it came from.</p></li>
+        <li><h3>Versions held</h3><p>GWPs and factors are stored with the result, so a Table A-1 change never rewrites last year.</p></li>
+      </ul>
+    </div>
+    <div class="calc-stage" data-play-once>
+      <div class="calc-sheet">
+        <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
+        <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
+        <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
+        <table class="calc-inputs">
+          <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
+          <tbody>
+            <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
+            <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
+            <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
+            <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
+            <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
+            <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Facility gas analysis</td></tr>
+          </tbody>
+        </table>
+        <ol class="calc-steps">
+          <li>Natural gas <b>27,181 scf</b></li>
+          <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
+          <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
+          <li>0.439 t × GWP 28 + 0.017 t</li>
+        </ol>
+        <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface" id="methods">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every source, its rule, its method. <span>Subpart W and subpart C for the GHG report, AP-42 for the permits and state inventories that read the same equipment.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>Pneumatic devices &amp; pumps<span>98.233(a), (c)</span></dt><dd>Continuous metering, direct vent measurement, intermittent-bleed monitoring, or population factors (W-1A to W-1C, W-2B).</dd></div>
+      <div class="spec-row"><dt>Dehydrators<span>98.233(e)</span></dt><dd>Simulation such as GRI-GLYCalc at 0.4 MMscf/d or more; Equation W-5 below that; W-6 for desiccant units.</dd></div>
+      <div class="spec-row"><dt>Liquids unloading<span>98.233(f)</span></dt><dd>Representative-well measurement (W-7A, W-7B), or per-well engineering with W-8 (no plunger lift) and W-9 (plunger lift).</dd></div>
+      <div class="spec-row"><dt>Completions &amp; workovers<span>98.233(g), (h)</span></dt><dd>Flowback ratios (W-10A) or measured volumes (W-10B), with choke-based flow under W-11A and W-11B. W-13A for workovers without fracturing.</dd></div>
+      <div class="spec-row"><dt>Blowdown vent stacks<span>98.233(i)</span></dt><dd>Unique physical volumes by engineering estimate, then W-14A or W-14B, or a flow meter, by equipment or event type.</dd></div>
+      <div class="spec-row"><dt>Atmospheric storage tanks<span>98.233(j)</span></dt><dd>Peng-Robinson simulation, sampled-composition flash, or population factors (W-15A) under 10 bbl/day.</dd></div>
+      <div class="spec-row"><dt>Flare stacks<span>98.233(n)</span></dt><dd>Measured or engineered flow and composition, W-19 and W-20, with N₂O by W-40.</dd></div>
+      <div class="spec-row"><dt>Compressors<span>98.233(o), (p)</span></dt><dd>As-found measurements on centrifugal and reciprocating compressors, by mode and vent source.</dd></div>
+      <div class="spec-row"><dt>Equipment leaks<span>98.233(q), (r)</span></dt><dd>Leak surveys (W-30) from your <a class="text-link" href="/ldar">LDAR program</a>, or population counts (W-31, W-32A, W-32B).</dd></div>
+      <div class="spec-row"><dt>Large releases, mud degassing, crankcase venting<span>98.233(y), (dd), (ee)</span></dt><dd>The source types added in 2024, reported from reporting year 2025.</dd></div>
+      <div class="spec-row"><dt>Combustion<span>98.233(z), subpart C</span></dt><dd>Tiers 1 to 4 (C-1 to C-7) by fuel and unit, CH₄ and N₂O by C-8 to C-10.</dd></div>
+      <div class="spec-row"><dt>Mass &amp; CO₂e<span>98.233(u), (v), Table A-1</span></dt><dd>W-35 by mole fraction, W-36 to metric tons, and GWPs of 28 for CH₄ and 265 for N₂O.</dd></div>
+      <div class="spec-row"><dt>Criteria pollutants &amp; HAPs<span>EPA AP-42</span></dt><dd>
+        <ul>
+          <li>1.4 Natural gas combustion · 3.1 Stationary gas turbines · 3.2 Natural gas-fired reciprocating engines</li>
+          <li>5.2 Transportation and marketing of petroleum liquids · 7.1 Organic liquid storage tanks · 13.5 Industrial flares</li>
+          <li>Source tests and manufacturer data take precedence where you have them. EPA calls AP-42 factors averages, not source-specific limits.</li>
+        </ul>
+      </dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section" id="onboarding">
+  <div class="container">
+    {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. Each
+        step waits for a real screen (.shot-slot). -#}
+    <div class="approach">
+      <div class="approach-lead">
+        <img class="approach-photo" src="/static/img/about/field-work-vernal-utah.webp" width="768" height="1024" loading="lazy" alt="">
+        <h2>From kickoff to a live inventory. We do the engineering; your team reviews it.</h2>
+        <a class="text-action" href="/emissions">See the Emissions module</a>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Map facilities to the rule. <span>Your operations sorted into subpart W segments and basins, each checked against the 25,000-tonne threshold.</span></h3></div>
+          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>Facility map: sites grouped by basin and industry segment, each reporting facility's estimate beside the threshold.</p></figure>
+        </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Load every source as an asset. <span>Pneumatics, tanks, compressors, dehydrators, and wells, each with the attributes its equation reads.</span></h3></div>
+          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>A compressor's record with its GHG attributes: source type, segment, calculation method, and the inputs it reads.</p></figure>
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Choose each method and write it down. <span>One calculation method per source type, recorded in the GHG Monitoring Plan that 98.3(g)(5) requires.</span></h3></div>
+        </li>
+        <li class="approach-step" style="--i: 3">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA and historian tags, production accounting, gas analyses, and Trek field forms, mapped to each equation's variables.</span></h3></div>
+          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>Input mapping: an equation's variables, each linked to its historian tag, record field, or form question.</p></figure>
+        </li>
+        <li class="approach-step" style="--i: 4">
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Rerun last year, then go live. <span>We recalculate your last filed year and reconcile it source by source before the first live month.</span></h3></div>
+          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>Reconciliation: last year's filed totals beside the Assetas recalculation, by source type, with each variance explained.</p></figure>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Placeholder: no sourced GHG client quote or figures yet. Replace the bracketed text with a client's own words and
+        numbers, or remove the .story and keep the logo strip. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Operators run their air programs on Assetas. <span>[Placeholder: whose results these are, e.g. "Reported by clients running subpart W on Assetas."]</span></h2>
+    </div>
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>[Placeholder: a GHG client's quote about the inventory or the filing season.]</blockquote>
+          <figcaption>[Client, state]</figcaption>
+        </div>
+      </figure>
+      <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+        <li><p class="stat">[00%]</p><p>[Placeholder: a sourced client figure]</p></li>
+        <li><p class="stat">[00%]</p><p>[Placeholder: a sourced client figure]</p></li>
+        <li><p class="stat">[00]</p><p>[Placeholder: a sourced client figure]</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What engineers ask before they switch. <span>The rule, the methods, and who signs.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>EPA proposed suspending subpart W. Why calculate monthly now?</summary>
+        <div><p>The September 2025 reconsideration proposal is not final, so the program stays in effect, and reporting year 2025 reports are due March 10, 2027 under 98.3(b)(6). State inventories, permits, and buyers read the same equipment either way.</p></div>
+      </details>
+      <details>
+        <summary>Which calculation methods do you support?</summary>
+        <div><p>The methods 40 CFR 98 sets out: subpart W by source type, subpart C tiers for combustion, and Table A-1 GWPs. AP-42 factors cover criteria pollutants and HAPs for permits and state inventories. Each result stores its method, equation, and factor version.</p></div>
+      </details>
+      <details>
+        <summary>Most of our wells aren't measured. How are unloadings calculated?</summary>
+        <div><p>Per well, from engineering equations: W-8 without a plunger lift, from casing diameter, vertical depth, and shut-in pressure; W-9 with one, from tubing diameter and depth to the bumper. Hours vented come from the record.</p></div>
+      </details>
+      <details>
+        <summary>What happens when an input is missing?</summary>
+        <div><p>It is flagged the month it goes missing. Where 98.235 allows a substitute, such as averaging the readings either side of a gap, the substitution is applied and kept with the result so it can be reported.</p></div>
+      </details>
+      <details>
+        <summary>Who certifies the report?</summary>
+        <div><p>Your designated representative, in e-GGRT. We prepare the calculations and the record behind every figure, so the review before certification is a check, not a rebuild.</p></div>
+      </details>
+      <details>
+        <summary>Can we start from last year's filed inventory?</summary>
+        <div><p>Yes. We recalculate your last filed year on Assetas and reconcile it source by source before the first live month.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

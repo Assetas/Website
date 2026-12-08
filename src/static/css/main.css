@@ -2172,6 +2172,111 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .leak-clock-key-survey::before { content: ""; width: 2px; height: 1em; border-radius: 1px; background: var(--color-text); }
 .section--dark .headline-run span { color: var(--color-on-dark-muted); }
 
+/* Screenshot slot (/ghg): a stand-in where a real product screen goes until it is captured. A dashed frame on the
+   card glow at the screen's ratio (--ratio, default 16 / 10), naming the screen it waits for. Swap each slot for an
+   <img> of that ratio (import-media.mjs --sharpen) and delete the slot; nothing else depends on it. */
+.shot-slot { display: grid; place-content: center; gap: var(--space-1); aspect-ratio: var(--ratio, 16 / 10); margin: 0; padding: var(--space-3); border: 2px dashed var(--color-border-input); border-radius: var(--radius-lg); background: var(--card-glow); font-size: var(--text-small); text-align: center; color: var(--color-muted); }
+.shot-slot b { font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
+.shot-slot p { margin: 0 auto; max-width: 26rem; }
+.hero .shot-slot { background: var(--color-bg); box-shadow: var(--shadow-float); }
+.hero .shot-slot p { color: var(--color-muted); }  /* over the .hero p white */
+.approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
+.bento-card-shot > .shot-slot { height: 100%; }
+
+/* Event hero (/ghg): the product screen (a .shot-slot for now) with one field event's calculation card standing over
+   its lower left, as the Trek phone stands over the /ldar record. Side by side (64rem up) the card reaches into the
+   gap beside the copy; on phones it drops under the screen. */
+.event-hero { position: relative; padding-bottom: 7rem; }
+.event-hero > .shot-slot { width: 86%; margin-left: auto; align-content: start; padding-top: var(--space-4); }  /* the label sits high, clear of the card */
+.event-card { position: absolute; left: 0; bottom: 0; width: min(56%, 19rem); padding: var(--space-3); border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-float); font-size: var(--text-small); }
+.hero .event-card p { color: var(--color-muted); }  /* over the .hero p white */
+.hero .event-card .event-card-title { color: var(--color-text); }
+@media (min-width: 64rem) { .event-card { left: -6%; } }
+@media (max-width: 40rem) {
+  .event-hero { padding-bottom: 0; }
+  .event-hero > .shot-slot { width: 100%; }
+  .event-card { position: relative; width: auto; margin: calc(-1 * var(--space-4)) var(--space-2) 0; }
+}
+.event-card .mock-label { margin-bottom: 0.2rem; }
+.event-card-title { margin: 0 0 var(--space-2); font-weight: 700; color: var(--color-text); }
+.event-card .mock-fields--filled { margin-bottom: var(--space-2); }
+.event-card-rule { display: flex; justify-content: space-between; gap: var(--space-1); margin: 0; padding: var(--space-1) 0; border-top: 1px solid var(--color-border); font-size: var(--text-label); color: var(--color-muted); }
+.event-card-rule b { color: var(--color-accent-text); }
+.event-card-result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-1); margin: 0; padding-top: var(--space-1); border-top: 1px solid var(--color-border); }
+.event-card-result b { font-size: var(--text-h4); font-weight: 800; letter-spacing: -0.01em; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.event-card-result span { font-size: var(--text-label); color: var(--color-muted); }
+
+/* Engineering drawings (/ghg "The hard events"): line art in the /oilandgas asset-chain hand plus drafting marks:
+   dimension lines with arrowheads (.eng-dim, marker path .eng-arrow; give each SVG's marker its own id), gas in
+   translucent brand blue (.eng-gas), liquid in solid blue, flow dashed in blue, and the rule's inputs as labels
+   (.eng-label, the main ones in navy with --on). With data-play-once the gas fills and vents once, about 2.5 s; at
+   rest the drawing shows it vented. .event-cite is the paragraph the card's text calculates under. */
+.eng { display: block; width: 100%; max-width: 22rem; height: auto; margin-inline: auto; overflow: visible; }
+.eng-ground { fill: var(--color-section-alt); }
+.eng-ground-line { fill: none; stroke: var(--color-line-gray); stroke-width: 1.5; stroke-linecap: round; }
+.eng-line { fill: none; stroke: var(--color-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.eng-body { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; stroke-linejoin: round; }
+.eng-tint { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.5; stroke-linejoin: round; }
+.eng-gas { fill: var(--color-sketch-fill-blue); stroke: none; }
+.eng-liquid { fill: var(--color-brand); }
+.eng-flow { fill: none; stroke: var(--color-brand); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 4; }
+.eng-dim { fill: none; stroke: var(--color-muted); stroke-width: 1; }
+.eng-arrow { fill: var(--color-muted); }
+.eng-label { font-family: inherit; font-size: 10px; font-weight: 600; fill: var(--color-muted); }
+.eng-label--on { font-size: 11px; font-weight: 700; fill: var(--color-text); }
+.eng-puff { fill: var(--color-sketch-fill-blue); stroke: var(--color-brand); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
+.eng.is-armed .eng-puff { opacity: 0; transform: scale(0.3); }
+.eng.is-armed.is-in .eng-puff { opacity: 1; transform: none; transition: opacity 0.6s, transform 0.9s var(--ease); transition-delay: calc(1s + var(--p, 0) * 0.35s); }
+.eng.is-armed .eng-gas--fill { opacity: 0; }
+.eng.is-armed.is-in .eng-gas--fill { opacity: 1; transition: opacity 0.8s 0.2s; }
+.event-cite { margin: 0 0 0.2rem; font-size: var(--text-small); font-weight: 700; color: var(--color-accent-text); }  /* no uppercase: CFR paragraph letters are lowercase */
+.bento + .feature-runs { margin-top: var(--space-5); }
+
+/* Workload curve (/ghg "The deadline isn't the hard part", under the stat row in a .survey-panel): team hours on the
+   inventory across the reporting year and the filing season after it, drawn, not measured. Gray: assembled at
+   year-end, flat until a spike before the deadline. Blue: calculated as events happen, an even monthly load with a
+   small review bump. Each line draws once on scroll-in (data-play-once, about 2 s); at rest both show. */
+.workload { margin: 0; padding: var(--space-3); border-top: 1px solid var(--color-border); background: var(--card-glow); }
+.workload svg { display: block; width: 100%; max-width: 48rem; height: auto; margin-inline: auto; }  /* capped, so its labels stay near the page's small text */
+.workload figcaption { max-width: 48rem; margin-inline: auto; }
+.workload-season { fill: var(--color-surface); }
+.workload-axis { fill: none; stroke: var(--color-border-input); stroke-width: 1; }
+.workload-old, .workload-new { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.workload-old { stroke: var(--color-chart); }
+.workload-new { stroke: var(--color-brand); }
+.workload-label { font-family: inherit; font-size: 11px; font-weight: 600; fill: var(--color-muted); }
+.workload-label--on { font-weight: 700; fill: var(--color-text); }
+.workload figcaption { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-text); }
+.workload-key::before { content: ""; display: inline-block; width: 1.4em; height: 3px; margin-right: 0.5em; border-radius: 2px; vertical-align: 0.3em; background: var(--color-brand); }
+.workload-key--old::before { background: var(--color-chart); }
+.workload-note { margin-left: auto; color: var(--color-muted); }
+.workload.is-armed :is(.workload-old, .workload-new) { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.workload.is-armed.is-in :is(.workload-old, .workload-new) { stroke-dashoffset: 0; transition: stroke-dashoffset 1.8s 0.2s var(--ease-in-out); }
+
+/* Calc sheet (/ghg "Every tonne shows its work"): one event worked through as an engineer would check it, on the gray
+   stage of the /spcc plan sheet: the rule and equation, each input with the record it came from, the steps, and the
+   result. The result pill appears once on scroll-in (data-play-once); at rest it shows. */
+.calc-stage { padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
+.calc-sheet { max-width: 34rem; margin-inline: auto; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); font-size: var(--text-small); }
+.calc-sheet-kicker { margin: 0 0 0.3rem; font-weight: 700; color: var(--color-accent-text); }  /* no uppercase: CFR paragraph letters are lowercase */
+.calc-sheet-title { margin: 0 0 var(--space-2); font-weight: 700; color: var(--color-text); }
+.calc-eq { margin: 0 0 var(--space-2); padding: var(--space-2); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); line-height: 1.6; color: var(--color-text); }
+.calc-eq span { display: block; margin-top: 0.3rem; font-size: var(--text-label); color: var(--color-muted); }
+.calc-inputs { width: 100%; margin: 0 0 var(--space-2); border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.calc-inputs :is(th, td) { padding: 0.4rem var(--space-1) 0.4rem 0; border-bottom: 1px solid var(--color-border); text-align: left; vertical-align: top; }
+.calc-inputs th { font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.calc-inputs td:first-child { font-style: italic; font-weight: 600; color: var(--color-text); white-space: nowrap; }
+.calc-inputs td:nth-child(2) { font-weight: 600; color: var(--color-text); white-space: nowrap; }
+.calc-inputs td:last-child { color: var(--color-muted); }
+.calc-steps { list-style: none; margin: 0 0 var(--space-2); padding: 0; display: grid; gap: 0.3rem; font-variant-numeric: tabular-nums; color: var(--color-body); }
+.calc-steps b { color: var(--color-text); }
+.calc-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1); padding-top: var(--space-2); border-top: 2px solid var(--color-rule); }
+.calc-result p { margin: 0; color: var(--color-muted); }
+.calc-result b { padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-on-fill); font-size: var(--text-body); font-weight: 800; font-variant-numeric: tabular-nums; }
+.calc-stage.is-armed .calc-result b { opacity: 0; transform: scale(0.85); }
+.calc-stage.is-armed.is-in .calc-result b { opacity: 1; transform: none; transition: opacity 0.3s 0.8s, transform 0.4s 0.8s var(--ease-spring); }
+@media (max-width: 40rem) { .calc-stage { padding: var(--space-2) var(--space-1); } .calc-sheet { padding: var(--space-2); } }  /* phones: room for the source column */
+
 /* Stat row (/ldar): big numbers side by side, split by thin rules instead of boxed cards.
    --stack lists them down a column with rules between. */
 .stat-row { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-4) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
