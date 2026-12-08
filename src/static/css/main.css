@@ -1980,6 +1980,16 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (min-width: 64rem) { .feature-runs--icons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .feature-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); }
 .feature-icon::before { content: ""; width: 1.5rem; height: 1.5rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+/* Menu tile (/oilandgas): a page's icon drawn the way the header menu draws it (.panel-icon), its menu icon as a
+   brand-blue mask on an ice tile. Hovering the card (or the tile) tilts the tile and turns it brand blue with a
+   white icon, as in the menu. Markup: <span class="menu-tile" style="--icon: url(…)" aria-hidden="true"></span>,
+   first in a card, a feature run, or a bento card. */
+.menu-tile { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border-radius: var(--radius); background: var(--color-surface); transition: background-color 0.25s var(--ease), transform 0.35s var(--ease-spring); }
+.menu-tile::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; transition: background-color 0.25s var(--ease); }
+.rail-card--plain .menu-tile { background: var(--color-bg); }  /* on the gray plain card, the tile is white */
+:hover > .menu-tile, .rail-card--plain:hover > .menu-tile { background: var(--color-brand); transform: rotate(-8deg) scale(1.08); }
+:hover > .menu-tile::before { background: var(--color-on-fill); }
+@media (prefers-reduced-motion: reduce) { :hover > .menu-tile { transform: none; } }
 
 /* Stage (/industry facilities): the statement on the left and its explanation on the right in the softer voice
    (.stage-head), then a product screen centered on a brand-color panel, running off its foot, with callout cards
@@ -2021,7 +2031,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .feature-runs--linked { padding-inline: var(--space-4); }
   .feature-runs--linked > li { position: relative; }
   .feature-runs--linked > li::after { content: ""; position: absolute; bottom: 100%; left: calc(var(--space-3) - 1px); width: 2px; height: var(--space-5); background: var(--color-line-gray); }  /* through the stage's bottom margin to the icon box */
-  .feature-runs--linked .feature-icon { border-color: var(--color-line-gray); }  /* the icon box the line ends on, in the line color at 1px */
+  .feature-runs--linked .menu-tile { box-shadow: inset 0 0 0 1px var(--color-line-gray); }  /* the icon tile the line ends on, outlined in the line color at 1px (inset, so the tile keeps its 3rem) */
 }
 /* Asset chain (/oilandgas "One cohesive asset registry.", partials/asset-chain.njk): one production pad as
    linked record cards, each with a line drawing of what it describes. On phones the cards stack in order with a

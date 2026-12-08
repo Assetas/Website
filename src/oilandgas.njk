@@ -4,6 +4,7 @@ title: "Oil & Gas Asset Management & Compliance | Assetas"
 description: "One record for oil and gas operations: wells, compressors, tanks, and pipelines, with sensor data, field crews, and PHMSA, EPA, and SPCC compliance on each."
 permalink: /oilandgas.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "We speak O&G."
   text: "30 minutes on your assets, your crews and sensors, and the rules you report to."
@@ -11,7 +12,7 @@ cta:
 videos: ["oil-and-gas-explainer"]
 ---
 {#- The page follows the asset model: what you own (the registry), one production pad drawn as linked records (route to tank battery),
-    and the rules it answers to, then what each owner gets (operations, engineering, environmental). The client
+    and the rules it answers to, then what each owner gets (a rail of owners, each linked to its platform page). The client
     figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages. -#}
 <section class="hero hero--navy hero--gears hero--oilgas" data-loop>
   {% include "partials/hero-twin.njk" %}
@@ -72,9 +73,9 @@ videos: ["oil-and-gas-explainer"]
       <div class="stage-callout" style="--k: 2"><h3>Evergreen registry</h3><span>Inventory · Audits</span></div>
     </div>
     <ul class="feature-runs feature-runs--icons feature-runs--linked">
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span><h3>One registry</h3><p>Every pump, compressor, valve, and vessel in one hierarchy, with ID, location, and custody history. Crews scan each asset by QR code at the site, and operations, engineering, and finance work from the same list.</p></li>
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Reliability</h3><p>Run hours and condition readings roll up into MTBF and OEE. Failure history and work orders show what underperforms and what to stock, and criticality ranking sends crews where downtime costs most.</p></li>
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Evergreen registry</h3><p>Built-in inventory counts and asset audits keep the registry current, without costly walk-downs. Through retirement, custody and condition stay on the record from soil sampling to closeout.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span><h3>One registry</h3><p>Every pump, compressor, valve, and vessel in one hierarchy, with ID, location, and custody history. Crews scan each asset by QR code at the site, and operations, engineering, and finance work from the same list.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Reliability</h3><p>Run hours and condition readings roll up into MTBF and OEE. Failure history and work orders show what underperforms and what to stock, and criticality ranking sends crews where downtime costs most.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Evergreen registry</h3><p>Built-in inventory counts and asset audits keep the registry current, without costly walk-downs. Through retirement, custody and condition stay on the record from soil sampling to closeout.</p></li>
     </ul>
     <p class="story-stats-label">A Mid-Con E&amp;P company on Assetas</p>
     <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -144,7 +145,7 @@ videos: ["oil-and-gas-explainer"]
         <ul class="tags" aria-label="Regulations"><li>40 CFR 98 subpart W</li><li>Title V</li><li>State emission inventory</li></ul>
       </li>
       <li class="bento-card bento-card--text bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/link-compliance.svg' | url }})" aria-hidden="true"></span>
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/link-compliance.svg' | url }})" aria-hidden="true"></span>
         <h3>Pipeline integrity</h3>
         <p>Integrity inspections, anomalies, and repairs logged against the segment and mapped to the PHMSA part that governs it.</p>
         <ul class="tags" aria-label="Regulations"><li>PHMSA</li><li>49 CFR 192</li><li>49 CFR 195</li></ul>
@@ -156,7 +157,7 @@ videos: ["oil-and-gas-explainer"]
         <ul class="tags" aria-label="Regulations"><li>NSPS OOOOb</li><li>State LDAR rules</li></ul>
       </li>
       <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span>
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span>
         <h3>Tanks &amp; berms</h3>
         <p>Tank, berm, and secondary containment inspections tied to your <a class="text-link" href="/spcc">SPCC plan</a> and API 653 intervals.</p>
         <ul class="tags" aria-label="Regulations"><li>SPCC</li><li>40 CFR 112</li><li>API 653</li></ul>
@@ -166,31 +167,76 @@ videos: ["oil-and-gas-explainer"]
 </section>
 
 <section class="section">
+  {#- Owners: the case rail (.rail--cases, full bleed with round arrows in the head, cards cut by the right edge) in the
+      narrower copy-card track (.rail--uses), holding plain cards (.rail-card--plain): each owner's menu icon in an
+      .menu-tile at the top, the name and line at the foot, and a round arrow to that owner's platform page in the
+      card's notch. Scrolls with the arrows, keys, and drag (rail.js); it never advances on its own. -#}
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">One record, three owners. <span>Operations, engineering, and environmental each work from the asset list. When each keeps its own copy, none of them agree.</span></h2>
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Who works from the record">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One record, every owner. <span>Operations, engineering, environmental, maintenance, and field crews each work from the asset list. When each keeps its own copy, none of them agree.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Operations leaders</h3>
+          <p>Uptime, backlog, and late work by site and asset class, from the record the field keeps. See where capital and crews earn the most.</p>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Engineers</h3>
+          <p>Failure history, run hours, and readings on each asset. Catch instrument drift and plan repairs inside the P-F interval.</p>
+          <a class="rail-card-go" href="/telemetry"><span class="visually-hidden">See telemetry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Environmental teams</h3>
+          <p>Permits, LDAR, SPCC, and GHG obligations on the assets they cover, with the reading behind every number you file.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance &amp; Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/regulatory-emissions.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Emissions analysts</h3>
+          <p>GHG inventories and permit limits calculated from field records, each figure traced to the reading behind it.</p>
+          <a class="rail-card-go" href="/emissions"><span class="visually-hidden">See emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/workflows.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Maintenance planners</h3>
+          <p>Run hours and alarms open work orders at the right interval. Overdue work escalates to its owner.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/capture.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Field crews</h3>
+          <p>Rounds, inspections, and work orders in Trek with no signal, timestamped and geotagged at the asset.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Asset managers</h3>
+          <p>One registry with hierarchy, custody, and history for every well, compressor, tank, and pipeline segment.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">See the asset registry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">IT &amp; security</h3>
+          <p>Zero-Trust on Azure, mapped to NIST 800-171, with sign-on through the directory you already run.</p>
+          <a class="rail-card-go" href="/security"><span class="visually-hidden">See security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+      </ul>
     </div>
-    {#- The three readers this page is for, one card each, linking to the page that goes deeper for them. -#}
-    <ul class="bento" role="list">
-      <li class="bento-card bento-card--text bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/energy.svg' | url }})" aria-hidden="true"></span>
-        <h3>Operations leaders</h3>
-        <p>Uptime, backlog, and late work by site and asset class, from the record the field keeps. See where capital and crews earn the most.</p>
-        <a class="text-action" href="/reporting">See reporting</a>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span>
-        <h3>Engineers</h3>
-        <p>Failure history, run hours, and readings on each asset. Catch instrument drift and plan repairs inside the P-F interval.</p>
-        <a class="text-action" href="/telemetry">See telemetry</a>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
-        <h3>Environmental teams</h3>
-        <p>Permits, LDAR, SPCC, and GHG obligations on the assets they cover, with the reading behind every number you file.</p>
-        <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
-      </li>
-    </ul>
   </div>
 </section>
 
