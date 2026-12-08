@@ -992,6 +992,16 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--poster h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 0.98; letter-spacing: -0.015em; font-weight: 800; margin-bottom: var(--space-2); }
 .hero--poster h1 span { display: block; color: var(--color-amber-light); }
 .hero--poster .lead { font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem); max-width: 40rem; }
+/* Blue photo (.hero--blue-photo, /ghg): a black-and-white photo washed in brand blue (multiply) in place of the
+   navy scrim, so the machinery shows through: navy behind the headline on the left, lighter blue to the right. The top
+   fades into the menu bar's navy, so header and hero read as one block. */
+.hero--blue-photo .hero-bg img { filter: grayscale(1) contrast(1.1); }
+.hero--blue-photo .hero-bg::after { content: ""; position: absolute; inset: 0; background: var(--color-brand); mix-blend-mode: multiply; }
+.hero--blue-photo::after {
+  background:
+    linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 55%, transparent) 12%, transparent 30%),
+    linear-gradient(100deg, color-mix(in srgb, var(--color-dark) 88%, transparent) 0%, color-mix(in srgb, var(--color-dark) 62%, transparent) 50%, color-mix(in srgb, var(--color-brand-deep) 30%, transparent) 100%);
+}
 
 /* Card rail: one scrolling row with arrows above, where a grid would wrap to a second row.
    Scrolls natively without JavaScript; static/js/rail.js adds the arrows. */
@@ -2183,18 +2193,18 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
 
-/* Event hero (/ghg): the product screen (a .shot-slot for now) with one field event's calculation card standing over
+/* Event hero (/ghg): a product screen (a calculation's inputs and formula) with one field event's calculation card standing over
    its lower left, as the Trek phone stands over the /ldar record. Side by side (64rem up) the card reaches into the
    gap beside the copy; on phones it drops under the screen. */
-.event-hero { position: relative; padding-bottom: 7rem; }
-.event-hero > .shot-slot { width: 86%; margin-left: auto; align-content: start; padding-top: var(--space-4); }  /* the label sits high, clear of the card */
-.event-card { position: absolute; left: 0; bottom: 0; width: min(56%, 19rem); padding: var(--space-3); border: 0; border-radius: var(--radius-lg); box-shadow: var(--shadow-float); font-size: var(--text-small); }
+.event-hero { position: relative; padding-bottom: 11rem; }  /* the card covers only the screen's lower third */
+.event-hero-shot { display: block; width: 86%; height: auto; margin-left: auto; border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); }
+.event-card { position: absolute; left: 0; bottom: 0; width: min(56%, 19rem); padding: var(--space-3); border: 0; border-radius: var(--radius); box-shadow: var(--shadow-float); font-size: var(--text-small); }
 .hero .event-card p { color: var(--color-muted); }  /* over the .hero p white */
 .hero .event-card .event-card-title { color: var(--color-text); }
 @media (min-width: 64rem) { .event-card { left: -6%; } }
 @media (max-width: 40rem) {
   .event-hero { padding-bottom: 0; }
-  .event-hero > .shot-slot { width: 100%; }
+  .event-hero-shot { width: 100%; }
   .event-card { position: relative; width: auto; margin: calc(-1 * var(--space-4)) var(--space-2) 0; }
 }
 .event-card .mock-label { margin-bottom: 0.2rem; }

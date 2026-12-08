@@ -14,7 +14,7 @@ cta:
     url: /contact
 ---
 {#- The GHG reporting program page (Program system), for environmental leads, engineers, and executives. Order: the
-    poster hero with one blowdown's calculation card over the dashboard; the methods strip; the problem (regulatory
+    poster hero with one blowdown's calculation card over a calculation screen; the methods strip; the problem (regulatory
     figures over the workload curve); calculated monthly (bento); the hard field events as engineering drawings; one
     blowdown worked through (calc sheet); every source with its rule and method (spec sheet); the onboarding steps
     (approach); proof; FAQ; the closing band.
@@ -24,9 +24,9 @@ cta:
     Table A-1 GWPs. If any input changes, recompute every figure in the hero card and the calc sheet.
     Every .shot-slot waits for a real screen; the story section waits for a sourced client quote and figures. Until
     both are in, the page stays hidden: sitemap: false, noindex, and no link from the Programs menu or /programs. -#}
-<section class="hero hero--poster hero--product">
+<section class="hero hero--poster hero--product hero--blue-photo">
   <div class="hero-bg" aria-hidden="true">
-    <img fetchpriority="high" src="/static/img/emissions/hero-compressor-station.webp" width="1280" height="720" alt="">
+    <img fetchpriority="high" src="/static/img/ghg/hero-compressor-engine.webp" width="1280" height="960" alt="">
   </div>
   <div class="container hero-split">
     <div class="hero-copy">
@@ -34,7 +34,7 @@ cta:
       <p class="lead">Subpart W, subpart C, and AP-42 calculations run on the same record as your wells, compressors, and tanks, from onboarding to the e-GGRT submission.</p>
     </div>
     <div class="event-hero">
-      <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>GHG dashboard: reporting year to date in tCO₂e by subpart W source type, with this month's field events listed.</p></figure>
+      <img class="event-hero-shot" src="/static/img/ghg/hero-calc-inputs.webp" width="1200" height="668" alt="A calculation in Assetas: its inputs, an acrolein emission factor in lb/MMBtu, fuel heating value in Btu/scf, fuel use rate in scf/hr, and run hours per month, each linked to its source, and the formula that multiplies them and divides by 10^6, shown as entered and formatted with units.">
       <div class="mock event-card">
         <p class="mock-label">Blowdown · BD-1187</p>
         <p class="event-card-title">Compressor station 7, unit 2</p>
