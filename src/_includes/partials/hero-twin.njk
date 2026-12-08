@@ -1,17 +1,16 @@
 {#- Digital-twin art for the /oilandgas hero (.hero--oilgas): a wireframe compressor station
     (static/img/oilandgas/hero-compressor-twin.webp, supplied Dec 7, 2026) placed in the SVG (its href needs the url filter: HtmlBasePlugin skips SVG image) so the pins line up with
     it at every hero size, under a navy fade on the headline side, with a data brief that turns into charts on top.
-    One 24 s cycle, all timing in main.css (.hero--oilgas): a scan band sweeps the station, the gauges fill, the brief
-    card types four findings, the lines collapse into a bar chart under the same heading, the pressure trend draws,
-    callouts pin to the station, and the card ends as a data story summary. Without motion it shows that last frame.
-    Groups: .tw-station (the image, drifting slowly), .tw-scan, .tw-gauges, .tw-brief / .tw-bars / .tw-story (one card
+    The panels stay up and their data loops every 24 s, timing in main.css (.hero--oilgas): the gauges and pressure
+    trend redraw, the brief card types four findings, the lines collapse into a bar chart under the same heading, and
+    the card turns into a data story summary before the brief returns. Without motion it shows the summary.
+    Groups: .tw-station (the image, drifting slowly), .tw-gauges, .tw-brief / .tw-bars / .tw-story (one card
     slot, in turn), .tw-trend (the line panel), .tw-callout. If the image changes, move the callout pins with it.
     The figures are sample data on a made-up station, like the product screenshots. -#}
 <svg class="hero-twin" viewBox="0 0 1400 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="tw-fade-x" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="tw-fade-stop tw-fade-stop--full"/><stop offset="0.45" class="tw-fade-stop tw-fade-stop--mid"/><stop offset="0.7" class="tw-fade-stop"/></linearGradient>
     <linearGradient id="tw-fade-y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="tw-fade-stop tw-fade-stop--full"/><stop offset="0.22" class="tw-fade-stop"/><stop offset="0.85" class="tw-fade-stop"/><stop offset="1" class="tw-fade-stop tw-fade-stop--mid"/></linearGradient>
-    <linearGradient id="tw-scan-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="tw-scan-stop"/><stop offset="0.85" class="tw-scan-stop tw-scan-stop--on"/><stop offset="1" class="tw-scan-stop"/></linearGradient>
   </defs>
 
   {#- The station: 1600 × 905 image at 0.8125, shifted right so the stack and the middle train sit between the
@@ -19,7 +18,6 @@
   <image href="{{ '/static/img/oilandgas/hero-compressor-twin.webp' | url }}" x="300" y="-15" width="1300" height="735" class="tw-station"/>
   <rect x="0" y="0" width="1400" height="720" fill="url(#tw-fade-x)"/>
   <rect x="0" y="0" width="1400" height="720" fill="url(#tw-fade-y)"/>
-  <rect x="300" y="0" width="160" height="720" fill="url(#tw-scan-grad)" class="tw-scan"/>
 
   {#- Asset performance gauges, in the open sky right of the stack -#}
   <g class="tw-gauges">

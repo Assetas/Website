@@ -1662,11 +1662,12 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
 .hero--gears .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
 /* Digital-twin hero (/oilandgas, with .hero--gears for the gradient, headline run and pause button): the
-   scene is the station image and HUD in partials/hero-twin.njk, which documents its parts. One 24 s cycle
-   (--tw-cycle): a scan band sweeps the station (0–14%), gauges fill (14–26%), the brief types its four lines (20–31%), the lines collapse as the bars rise (32–50%),
-   the trend line draws (46–58%), callouts pin to the station (51–57%), and the card ends as the data story (68–95%)
-   before everything fades and starts again. Staggers use negative delays (--i), so every element keeps the same cycle.
-   The resting styles are the last frame, which is what shows with reduced motion. data-loop gives the pause button. */
+   scene is the station image and HUD in partials/hero-twin.njk, which documents its parts. The card frames, gauges,
+   trend panel and callouts stay up; their data loops on one 24 s cycle (--tw-cycle) with no blank frame: the gauges
+   and trend line redraw (0–18%), the brief types its four lines (3–17%), the lines collapse as the bars rise
+   (24–38%), the card turns into the data story (60–96%) and hands back to the brief. Staggers use positive delays
+   (--i) with backwards fill. The resting styles are the story frame, which is what shows with reduced motion.
+   data-loop gives the pause button. */
 .hero.hero--oilgas { background: var(--color-dark); }
 .hero-twin { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; --tw-cycle: 24s; }
 @media (max-width: 63.99rem) { .hero-twin { opacity: 0.45; } }  /* tablets and phones: the scene runs under the headline */
@@ -1676,9 +1677,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-twin .tw-fade-stop { stop-color: var(--color-dark); stop-opacity: 0; }  /* navy over the station: heavy under the headline, clear from 70% */
 .hero-twin .tw-fade-stop--mid { stop-opacity: 0.8; }
 .hero-twin .tw-fade-stop--full { stop-opacity: 0.95; }
-.hero-twin .tw-scan { opacity: 0; }
-.hero-twin .tw-scan-stop { stop-color: var(--color-hud-link); stop-opacity: 0; }
-.hero-twin .tw-scan-stop--on { stop-opacity: 0.28; }
 .hero-twin .tw-ring-track { fill: none; stroke: var(--color-on-fill-line); stroke-width: 4; }
 .hero-twin .tw-ring { fill: none; stroke: var(--color-hud-link); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--v)); transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
 .hero-twin text { font-family: inherit; }
@@ -1707,43 +1705,34 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-twin .tw-brief, .hero-twin .tw-bars { opacity: 0; }  /* the last frame shows the story card */
 .hero-twin .tw-callout { transform-box: fill-box; transform-origin: center; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-twin :is(.tw-scan, .tw-gauges, .tw-card, .tw-brief, .tw-brief-line, .tw-bars, .tw-bar, .tw-pill, .tw-trend, .tw-line, .tw-area, .tw-end, .tw-callout, .tw-story, .tw-finding, .tw-ring) { animation-duration: var(--tw-cycle); animation-iteration-count: infinite; animation-timing-function: ease-out; }
+  .hero-twin :is(.tw-brief, .tw-brief-line, .tw-bars, .tw-bar, .tw-pill, .tw-line, .tw-area, .tw-end, .tw-story, .tw-finding, .tw-ring) { animation-duration: var(--tw-cycle); animation-iteration-count: infinite; animation-timing-function: ease-out; animation-fill-mode: backwards; }
   .hero-twin .tw-station { animation: tw-drift 40s ease-in-out infinite alternate; }
-  .hero-twin .tw-scan { animation-name: tw-scan; animation-timing-function: linear; }
-  .hero-twin .tw-gauges { animation-name: tw-gauges; }
   .hero-twin .tw-ring { animation-name: tw-ring; }
-  .hero-twin .tw-card { animation-name: tw-card; }
   .hero-twin .tw-brief { animation-name: tw-brief; }
-  .hero-twin .tw-brief-line { animation-name: tw-type; animation-delay: calc(var(--i) * 0.6s - 1.8s); }
+  .hero-twin .tw-brief-line { animation-name: tw-type; animation-delay: calc(var(--i) * 0.6s); }
   .hero-twin .tw-bars { animation-name: tw-bars; }
-  .hero-twin .tw-bar { animation-name: tw-bar; animation-delay: calc(var(--i) * 0.25s - 1.25s); }
+  .hero-twin .tw-bar { animation-name: tw-bar; animation-delay: calc(var(--i) * 0.25s); }
   .hero-twin .tw-pill { animation-name: tw-pill; }
-  .hero-twin .tw-trend { animation-name: tw-trend; }
   .hero-twin .tw-line { animation-name: tw-line; }
   .hero-twin .tw-area { animation-name: tw-area; }
   .hero-twin .tw-end { animation-name: tw-end; }
-  .hero-twin .tw-callout { animation-name: tw-callout; animation-delay: calc(var(--i) * 0.7s - 1.4s); }
   .hero-twin .tw-story { animation-name: tw-story; }
-  .hero-twin .tw-finding { animation-name: tw-finding; animation-delay: calc(var(--i) * 0.5s - 1s); }
+  .hero-twin .tw-finding { animation-name: tw-finding; animation-delay: calc(var(--i) * 0.5s); }
+  .hero-twin .tw-callout .tw-pin { animation: gx-blink 3s ease-in-out infinite; animation-delay: calc(var(--i) * -1s); }
   .hero--oilgas:is(.is-paused, .is-offscreen) .hero-twin * { animation-play-state: paused; }
 }
 @keyframes tw-drift { to { transform: scale(1.04); } }
-@keyframes tw-scan { 0% { opacity: 1; transform: translateX(0); } 14% { opacity: 1; transform: translateX(1000px); } 15%, 100% { opacity: 0; transform: translateX(1000px); } }
-@keyframes tw-gauges { 0%, 12% { opacity: 0; } 15%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@keyframes tw-ring { 0%, 14% { stroke-dashoffset: 1; } 26%, 100% { stroke-dashoffset: calc(1 - var(--v)); } }
-@keyframes tw-card { 0%, 14% { opacity: 0; } 17%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@keyframes tw-brief { 0%, 16% { opacity: 0; } 19%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }  /* its heading stays over the bars */
-@keyframes tw-type { 0%, 28% { opacity: 0; transform: translateX(-8px); } 31%, 40% { opacity: 1; transform: none; } 43%, 100% { opacity: 0; transform: translateX(8px); } }
-@keyframes tw-bars { 0%, 36% { opacity: 0; } 39%, 68% { opacity: 1; } 72%, 100% { opacity: 0; } }
-@keyframes tw-bar { 0%, 42% { transform: scaleY(0); } 50%, 100% { transform: scaleY(1); } }
-@keyframes tw-pill { 0%, 50% { opacity: 0; transform: translateY(4px); } 54%, 68% { opacity: 1; transform: none; } 72%, 100% { opacity: 0; } }
-@keyframes tw-trend { 0%, 44% { opacity: 0; } 47%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@keyframes tw-line { 0%, 46% { stroke-dashoffset: 1; } 58%, 100% { stroke-dashoffset: 0; } }
-@keyframes tw-area { 0%, 54% { opacity: 0; } 60%, 100% { opacity: 1; } }
-@keyframes tw-end { 0%, 58% { opacity: 0; } 61%, 100% { opacity: 1; } }
-@keyframes tw-callout { 0%, 54% { opacity: 0; transform: scale(0.92); } 57%, 95% { opacity: 1; transform: none; } 99%, 100% { opacity: 0; } }
-@keyframes tw-story { 0%, 68% { opacity: 0; } 72%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
-@keyframes tw-finding { 0%, 72% { opacity: 0; transform: translateX(-6px); } 76%, 100% { opacity: 1; transform: none; } }
+@keyframes tw-ring { 0% { stroke-dashoffset: calc(1 - var(--v)); } 3% { stroke-dashoffset: 1; } 14%, 100% { stroke-dashoffset: calc(1 - var(--v)); } }
+@keyframes tw-brief { 0% { opacity: 0; } 3%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }  /* its heading stays over the bars */
+@keyframes tw-type { 0%, 3% { opacity: 0; transform: translateX(-8px); } 6%, 20% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateX(8px); } }
+@keyframes tw-bars { 0%, 18% { opacity: 0; } 22%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }
+@keyframes tw-bar { 0%, 24% { transform: scaleY(0); } 34%, 100% { transform: scaleY(1); } }
+@keyframes tw-pill { 0%, 34% { opacity: 0; transform: translateY(4px); } 38%, 58% { opacity: 1; transform: none; } 62%, 100% { opacity: 0; } }
+@keyframes tw-line { 0% { stroke-dashoffset: 0; } 3% { stroke-dashoffset: 1; } 18%, 100% { stroke-dashoffset: 0; } }
+@keyframes tw-area { 0% { opacity: 1; } 3%, 14% { opacity: 0; } 18%, 100% { opacity: 1; } }
+@keyframes tw-end { 0% { opacity: 1; } 3%, 18% { opacity: 0; } 20%, 100% { opacity: 1; } }
+@keyframes tw-story { 0%, 60% { opacity: 0; } 64%, 96% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tw-finding { 0%, 64% { opacity: 0; transform: translateX(-6px); } 68%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
 /* Spacious rhythm (front matter pageClass: page--spacious; on every page in the three page systems, not yet the base rhythm):
    fluid section padding that grows to 128px on wide screens, 160px for the hero, dark band and closing
