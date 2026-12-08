@@ -6,8 +6,10 @@
     the card turns into a data story summary before the brief returns. Without motion it shows the summary.
     Groups: .tw-station (the image, drifting slowly), .tw-gauges, .tw-brief / .tw-bars / .tw-story (one card
     slot, in turn), .tw-trend (the line panel), .tw-callout. If the image changes, move the callout pins with it.
+    Two SVGs: .hero-twin--scene (image, fades, gauges, callouts) turns its right side toward the viewer as the page
+    scrolls; .hero-twin--panels (the cards) stays flat on top.
     The figures are sample data on a made-up plant, like the product screenshots. -#}
-<svg class="hero-twin" viewBox="0 0 1400 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+<svg class="hero-twin hero-twin--scene" viewBox="0 0 1400 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="tw-fade-x" x1="0" x2="1" y1="0" y2="0"><stop offset="0" class="tw-fade-stop tw-fade-stop--full"/><stop offset="0.45" class="tw-fade-stop tw-fade-stop--mid"/><stop offset="0.7" class="tw-fade-stop"/></linearGradient>
     <linearGradient id="tw-fade-y" x1="0" x2="0" y1="0" y2="1"><stop offset="0" class="tw-fade-stop tw-fade-stop--full"/><stop offset="0.22" class="tw-fade-stop"/><stop offset="0.85" class="tw-fade-stop"/><stop offset="1" class="tw-fade-stop tw-fade-stop--mid"/></linearGradient>
@@ -42,6 +44,10 @@
     <rect x="1030" y="308" width="128" height="24" rx="5" class="tw-chip"/><text x="1040" y="324" class="tw-chip-text">Scrubber V-3 · OGI clear</text>
   </g>
 
+</svg>
+{#- The panels sit in a second SVG with the same viewBox and slice, so they line up with the scene but stay flat
+    while the scene tilts on scroll. -#}
+<svg class="hero-twin hero-twin--panels" viewBox="0 0 1400 720" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
   {#- The card slot: brief, then bars, then the data story -#}
   <rect x="1170" y="170" width="210" height="180" rx="8" class="tw-card"/>
   <g class="tw-brief">

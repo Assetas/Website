@@ -1722,6 +1722,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hero--oilgas:is(.is-paused, .is-offscreen) .hero-twin * { animation-play-state: paused; }
 }
 @keyframes tw-drift { to { transform: scale(1.04); } }
+/* Scroll tilt: as the hero scrolls out, the scene turns its right side toward the viewer (perspective rotateY), while
+   the panels SVG stays flat. Scroll-driven, so it only runs where animation-timeline is supported and motion is
+   allowed; elsewhere the scene stays flat. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-twin--scene { transform-origin: 35% 50%; animation: tw-tilt linear both; animation-timeline: scroll(root); animation-range: 0 28rem; }  /* the page's scroll, not view(): the hero clips (overflow: hidden), so a view() timeline would track the hero itself; full turn by 28rem, as the hero leaves */
+  }
+}
+@keyframes tw-tilt { from { transform: perspective(1400px) rotateY(0deg); } to { transform: perspective(1400px) rotateY(-24deg) scale(1.06); } }
 @keyframes tw-ring { 0% { stroke-dashoffset: calc(1 - var(--v)); } 3% { stroke-dashoffset: 1; } 14%, 100% { stroke-dashoffset: calc(1 - var(--v)); } }
 @keyframes tw-brief { 0% { opacity: 0; } 3%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }  /* its heading stays over the bars */
 @keyframes tw-type { 0%, 3% { opacity: 0; transform: translateX(-8px); } 6%, 20% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateX(8px); } }
