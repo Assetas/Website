@@ -61,13 +61,13 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The deadline isn't the hard part. The inputs are. <span>A year of blowdowns, unloadings, and run hours, pulled from SCADA and field tickets in the weeks before it is due.</span></h2>
+      <h2 class="headline-run">The deadline isn't the hard part. <span>Capturing field data, mastering calculation inputs, and the labor are the real cost, especially if not performed throughout the year.</span></h2>
     </div>
     <div class="survey-panel">
       <ul class="stat-row stat-row--spectrum" data-count="off">
         <li><p class="stat">120</p><p>calculation formulas and variations in subpart W, Petroleum and Natural Gas Systems.</p><p class="stat-source">— 40 CFR 98, subpart W</p></li>
-        <li><p class="stat">500</p><p>approximate calculation inputs: emission factors, gas composition, and operational parameters.</p><p class="stat-source">— Assetas actual projects</p></li>
-        <li><p class="stat">1,000,000</p><p>emission points in a typical GHG report.</p><p class="stat-source">— Assetas actual projects</p></li>
+        <li><p class="stat">500</p><p>calculation input types, such as emission factors, gas composition, and operational parameters.</p><p class="stat-source">— Assetas actual projects</p></li>
+        <li><p class="stat">$187,595</p><p>EPA estimated cost of compliance per reporter.</p><p class="stat-source">— <a href="https://www.federalregister.gov/documents/2024/05/14/2024-08988/greenhouse-gas-reporting-rule-revisions-and-confidentiality-determinations-for-petroleum-and-natural" target="_blank" rel="noopener">89 FR 42062 ↗</a>, Table 8, Onshore Petroleum and Natural Gas Production, 2024</p></li>
       </ul>
       {#- Drawn, not measured: where the team's hours go across the reporting year and the filing season after it. -#}
       <figure class="workload" data-play-once>
@@ -100,8 +100,8 @@ cta:
     <ul class="bento">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
-          <h3 class="h4">Month by month, by unit</h3>
-          <p>Calculations run when the data is available. Monthly fuel usage, throughput, upset flaring, and equipment blowdown emissions are written.</p>
+          <h3 class="h4">Month by month, source by source</h3>
+          <p>Calculations run automatically when data is available. Monthly fuel usage, throughput, upset flaring, and equipment blowdown emissions are written.</p>
         </div>
         <img class="bento-card-shot bento-card-shot--fade" src="/static/img/ghg/monthly-emissions-by-unit.webp" width="1200" height="501" loading="lazy" alt="Orchutt GP detailed emissions, rolling 12 months: engine ORCUTT GCS-ENG-K5, month by month from January 2026, with carbon dioxide in metric tons, carbon monoxide in tons, and ethane in metric tons per month, beside acetaldehyde and acrolein in pounds.">
       </li>
@@ -142,7 +142,7 @@ cta:
 <section class="section" id="field-events">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The hard events are where inventories break. <span>We calculate them from the rule and the physics, with the equation and every input on the record.</span></h2>
+      <h2 class="headline-run">The field events are where inventories break. <span>We calculate them from the rule and the physics, with the equation and every input on the record.</span></h2>
     </div>
     <ul class="bento">
       <li class="bento-card">
@@ -255,30 +255,42 @@ cta:
         <li><h3>Versions held</h3><p>GWPs and factors are stored with the result, so a Table A-1 change never rewrites last year.</p></li>
       </ul>
     </div>
-    <div class="calc-stage" data-play-once>
-      <div class="calc-sheet">
-        <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
-        <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
-        <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
-        <table class="calc-inputs">
-          <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
-          <tbody>
-            <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
-            <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
-            <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
-            <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
-            <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
-            <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Facility gas analysis</td></tr>
-          </tbody>
-        </table>
-        <ol class="calc-steps">
-          <li>Natural gas <b>27,181 scf</b></li>
-          <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
-          <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
-          <li>0.439 t × GWP 28 + 0.017 t</li>
-        </ol>
-        <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
-      </div>
+    {#- Three frames on a slow crossfade (data-loop): the method, its configuration in Assetas, and the results. -#}
+    <div class="calc-stage" data-play-once data-loop>
+      <figure class="calc-frame">
+        <figcaption class="calc-frame-label">Calculation method</figcaption>
+        <div class="calc-sheet">
+          <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
+          <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
+          <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
+          <table class="calc-inputs">
+            <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
+            <tbody>
+              <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
+              <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
+              <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
+              <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
+              <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
+              <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Facility gas analysis</td></tr>
+            </tbody>
+          </table>
+          <ol class="calc-steps">
+            <li>Natural gas <b>27,181 scf</b></li>
+            <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
+            <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
+            <li>0.439 t × GWP 28 + 0.017 t</li>
+          </ol>
+          <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
+        </div>
+      </figure>
+      <figure class="calc-frame">
+        <figcaption class="calc-frame-label">Assetas configuration</figcaption>
+        <img class="calc-frame-shot" src="/static/img/ghg/hero-blowdown-calc.webp" width="1600" height="795" loading="lazy" alt="A compressor blowdown calculation configured in Assetas: five inputs, ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, each tied to its source field, with the formula as entered and formatted.">
+      </figure>
+      <figure class="calc-frame">
+        <figcaption class="calc-frame-label">Resultant emissions</figcaption>
+        <img class="calc-frame-shot" src="/static/img/ghg/blowdown-emissions.webp" width="1600" height="264" loading="lazy" alt="Compressor blowdown emissions in Assetas: three carbon dioxide results from August and October 2025 in metric tons, each matching its committed value, with the calculation and formula that produced it.">
+      </figure>
     </div>
   </div>
 </section>
