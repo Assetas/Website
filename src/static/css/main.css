@@ -1965,6 +1965,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card-text { padding: var(--space-3); align-self: center; }
 .bento-card-text p { margin: 0; }
 .bento-card-shot { display: block; width: 100%; height: auto; border-top: 1px solid var(--color-border); padding: var(--space-3); }  /* plain white: the screenshot has its own white canvas */
+.bento-card-shot--fade { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); }  /* a screen cut off mid-table (/ghg): its foot fades out instead of ending on a sliced row */
 @media (min-width: 48rem) {
   .bento-card--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
   .bento-card-text { padding: var(--space-4); }
@@ -2194,15 +2195,20 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
 
-/* Event hero (/ghg): a product screen (a calculation's inputs and formula) with one field event's calculation card standing over
-   its lower left, as the Trek phone stands over the /ldar record. Side by side (64rem up) the card reaches into the
-   gap beside the copy; on phones it drops under the screen. */
+/* Event hero (/ghg): a product screen (a blowdown calculation's inputs and formula) with one field event's calculation card
+   standing over its lower left, as the Trek phone stands over the /ldar record. Both are white cards with a hairline
+   border and the float shadow. Side by side (64rem up) the screen is wider than its column and runs off the right edge
+   (the hero clips it), and the card reaches into the gap beside the copy; on phones the card drops under the screen. */
 .event-hero { position: relative; padding-bottom: 11rem; }  /* the card covers only the screen's lower third */
-.event-hero-shot { display: block; width: 86%; height: auto; margin-left: auto; border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); }
-.event-card { position: absolute; left: 0; bottom: 0; width: min(56%, 19rem); padding: var(--space-3); border: 0; border-radius: var(--radius); box-shadow: var(--shadow-float); font-size: var(--text-small); }
+.event-hero-shot { display: block; width: 92%; max-width: none; height: auto; margin-left: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); }
+.event-card { position: absolute; left: 0; bottom: 0; width: min(56%, 19rem); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-float); font-size: var(--text-small); }
 .hero .event-card p { color: var(--color-muted); }  /* over the .hero p white */
 .hero .event-card .event-card-title { color: var(--color-text); }
-@media (min-width: 64rem) { .event-card { left: -6%; } }
+@media (min-width: 64rem) {
+  .event-hero { padding-bottom: 14rem; }  /* the card drops lower, clear of most of the wide screen's formula */
+  .event-hero-shot { width: 130%; margin-left: 4%; }
+  .event-card { left: -12%; }
+}
 @media (max-width: 40rem) {
   .event-hero { padding-bottom: 0; }
   .event-hero-shot { width: 100%; }
