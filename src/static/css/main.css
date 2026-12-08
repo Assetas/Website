@@ -1661,6 +1661,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-credit { position: absolute; left: 0; right: 0; bottom: var(--space-3); margin-inline: auto; }  /* the photo credit, lower left (like .stat-wave-credit) */
 .hero-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
 .hero--gears .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
+/* Oil & gas photo hero (/oilandgas, with .hero--gears): the same gradient and headline run over the pump-jack photo
+   (static/img/forms/proof-pumpjack-tablet.webp), with no HUD drawing, so no motion and no pause button. The pump
+   jack sits under the navy side and the field tech reading her tablet stays clear on the right. */
+.hero.hero--oilgas { background-image: url("../img/forms/proof-pumpjack-tablet.webp"); background-position: 50% 40%; }
 
 /* Spacious rhythm (front matter pageClass: page--spacious; on every page in the three page systems, not yet the base rhythm):
    fluid section padding that grows to 128px on wide screens, 160px for the hero, dark band and closing
