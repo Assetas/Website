@@ -59,22 +59,22 @@ videos: ["oil-and-gas-explainer"]
 
 <section class="section">
   <div class="container">
-    {#- What you own: the /industry stage with a real asset record, a callout each for the registry, reliability, and keeping the registry current, the three stages in
-        full under their icons, then one client's registry as a quiet stat row (figures from /assets). -#}
+    {#- What you own: the /industry stage with a real asset record, a label card each for the registry, reliability, and keeping the registry current, linked by a line
+        down to its point under the icons (.stage--linked, .feature-runs--linked), then one client's registry as a quiet stat row (figures from /assets). -#}
     <div class="stage-head">
       <h2>Start with what you own.</h2>
       <p>Run hours, failure history, custody, and book value live on each asset, so reliability work and capital plans start from the same facts.</p>
     </div>
-    <div class="stage">
+    <div class="stage stage--linked">
       <img src="/static/img/assets/hero-asset-record-screen.webp" width="1600" height="1106" alt="Assetas asset record for Orcutt AGC-ENG224, an active Caterpillar CAT-3508 engine at Orcutt Hill Compressor Station: AIRS ID 123/9187/009, serial number 23701131, in service since 2006-01-15, with a photo of the engine and its QR code." loading="lazy">
-      <div class="stage-callout stage-callout--tr"><h3>One registry</h3><p>Every pump, compressor, valve, and vessel, with ID, location, and custody history.</p><span>Asset hierarchy</span></div>
-      <div class="stage-callout stage-callout--ml"><h3>Reliability</h3><p>Run hours and condition readings roll up into MTBF and OEE.</p><span>Criticality · MTBF · OEE</span></div>
-      <div class="stage-callout stage-callout--br"><h3>Evergreen registry</h3><p>Built-in inventory counts and asset audits keep the registry current, without costly walk-downs.</p><span>Inventory · Audits</span></div>
+      <div class="stage-callout" style="--k: 0"><h3>One registry</h3><span>Asset hierarchy</span></div>
+      <div class="stage-callout" style="--k: 1"><h3>Reliability</h3><span>Criticality · MTBF · OEE</span></div>
+      <div class="stage-callout" style="--k: 2"><h3>Evergreen registry</h3><span>Inventory · Audits</span></div>
     </div>
-    <ul class="feature-runs feature-runs--icons">
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span><h3>A registry the field keeps</h3><p>Field, facility, and equipment in one hierarchy, each asset scanned by QR code at the site. Operations, engineering, and finance work from the same list.</p></li>
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Reliability engineering</h3><p>Failure history, runtime, and work orders show what underperforms and what to stock. Criticality ranking sends crews where downtime costs most.</p></li>
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Retirement &amp; remediation</h3><p>Wells, facilities, tanks, and pipelines keep custody and condition from soil sampling to closeout, mapped to state and federal site closure rules.</p></li>
+    <ul class="feature-runs feature-runs--icons feature-runs--linked">
+      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span><h3>One registry</h3><p>Every pump, compressor, valve, and vessel in one hierarchy, with ID, location, and custody history. Crews scan each asset by QR code at the site, and operations, engineering, and finance work from the same list.</p></li>
+      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Reliability</h3><p>Run hours and condition readings roll up into MTBF and OEE. Failure history and work orders show what underperforms and what to stock, and criticality ranking sends crews where downtime costs most.</p></li>
+      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Evergreen registry</h3><p>Built-in inventory counts and asset audits keep the registry current, without costly walk-downs. Through retirement, custody and condition stay on the record from soil sampling to closeout.</p></li>
     </ul>
     <p class="story-stats-label">A Mid-Con E&amp;P company on Assetas</p>
     <ul class="stat-row" data-count="off">
