@@ -1732,10 +1732,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    allowed; elsewhere the scene stays flat. */
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero-twin--scene { transform-origin: 35% 50%; animation: tw-tilt linear both; animation-timeline: scroll(root); animation-range: 0 36rem; }  /* the page's scroll, not view(): the hero clips (overflow: hidden), so a view() timeline would track the hero itself; full turn by 36rem, as the hero leaves */
+    .hero-twin--scene { transform-origin: 35% 50%; animation: tw-tilt linear both; animation-timeline: scroll(root); animation-range: 0 18rem; }  /* the page's scroll, not view(): the hero clips (overflow: hidden), so a view() timeline would track the hero itself; full turn by 18rem, a quarter of the way into the page */
   }
 }
-@keyframes tw-tilt { from { transform: perspective(1400px) rotateY(0deg); } to { transform: perspective(1400px) rotateY(-42deg) scale(1.12); } }
+@keyframes tw-tilt { from { transform: perspective(1400px) rotateY(0deg); } to { transform: perspective(1400px) rotateY(-50deg) scale(1.15); } }
 @keyframes tw-ring { 0% { stroke-dashoffset: 1; } 30%, 85% { stroke-dashoffset: calc(1 - var(--v)); } 100% { stroke-dashoffset: 1; } }
 @keyframes tw-brief { 0% { opacity: 0; } 3%, 58% { opacity: 1; } 62%, 100% { opacity: 0; } }  /* its heading stays over the bars */
 @keyframes tw-type { 0%, 3% { opacity: 0; transform: translateX(-8px); } 6%, 20% { opacity: 1; transform: none; } 24%, 100% { opacity: 0; transform: translateX(8px); } }
