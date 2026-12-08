@@ -1,0 +1,149 @@
+{#- Asset chain (/oilandgas "One cohesive asset registry."): one production pad as linked records, the way
+    the registry holds it. Route → facility → the well and the separator it feeds → the tank
+    battery, each a drawn record card with a line drawing of the thing it describes, joined by dashed lines in the
+    connector SVG. The tank battery is the full record and runs off the right edge of the page.
+    Layout, connector coordinates, and the stacked layouts are in main.css (.asset-chain). The connector SVG
+    is drawn in rem × 16 units on the same grid as the cards' --x/--y/--w/--h, so move both together.
+    The names come from the brief (DJ Basin North 3, Elm-02 Pad, Elm-02-11H, SEP-02, TK-01); the
+    inspection rows and dates are sample data, like the product screenshots. -#}
+<div class="asset-chain">
+  <svg class="asset-chain-links" viewBox="0 0 1376 576" aria-hidden="true" focusable="false">
+    <defs>
+      <marker id="ac-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L8 4 L0 8 z"/></marker>
+    </defs>
+    <path d="M224 208 H272" marker-end="url(#ac-arrow)"/>             {#- route → facility -#}
+    <path d="M496 208 H520 V120 H544" marker-end="url(#ac-arrow)"/>   {#- facility → well -#}
+    <path d="M520 208 V408 H544" marker-end="url(#ac-arrow)"/>        {#- facility → separator -#}
+    <path d="M656 240 V288" marker-end="url(#ac-arrow)"/>             {#- well feeds separator -#}
+    <path d="M768 408 H816" marker-end="url(#ac-arrow)"/>             {#- separator feeds tank battery -#}
+    <circle cx="520" cy="208" r="4"/>
+  </svg>
+
+  <ol class="asset-chain-cards" role="list">
+    <li class="chain-card chain-card--route" style="--x: 0; --y: 4; --w: 14; --h: 20">
+      <div class="chain-art">
+        <svg viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+          <path class="ca-ground-line" d="M4 84 C50 80 62 50 104 48 S170 26 196 16 M104 48 L116 96 M60 4 L70 66"/>
+          <path class="ca-route" d="M22 82 C56 76 62 50 104 48 S160 28 180 20"/>
+          <circle class="ca-stop ca-stop--done" cx="22" cy="82" r="6"/>
+          <circle class="ca-stop-ring" cx="104" cy="48" r="12"/>
+          <circle class="ca-stop ca-stop--now" cx="104" cy="48" r="7"/>
+          <circle class="ca-stop" cx="180" cy="20" r="6"/>
+        </svg>
+      </div>
+      <div class="chain-body">
+        <p class="chain-kind">Route</p>
+        <h3>DJ Basin North 3</h3>
+        <ul class="chain-stops" role="list">
+          <li class="is-done"><span>Garden Creek 32-07</span><span>Done</span></li>
+          <li class="is-now"><span>Elm-02 Pad</span><span>Now</span></li>
+          <li><span>Davis CC 697-08A</span><span>Next</span></li>
+        </ul>
+      </div>
+    </li>
+
+    <li class="chain-card" style="--x: 17; --y: 4; --w: 14; --h: 20">
+      <div class="chain-art">
+        <svg viewBox="0 0 240 120" aria-hidden="true" focusable="false">
+          <path class="ca-road" d="M0 70 H34"/>
+          <rect class="ca-pad" x="30" y="14" width="196" height="94" rx="10"/>
+          <circle class="ca-body" cx="62" cy="60" r="10"/><path class="ca-line" d="M55 53 L69 67 M69 53 L55 67"/>
+          <rect class="ca-tint" x="100" y="51" width="40" height="18" rx="9"/>
+          <rect class="ca-berm" x="160" y="26" width="56" height="70" rx="4"/>
+          <circle class="ca-body" cx="176" cy="44" r="9"/><circle class="ca-body" cx="200" cy="44" r="9"/>
+          <circle class="ca-body" cx="176" cy="76" r="9"/><circle class="ca-tint" cx="200" cy="76" r="9"/>
+          <path class="ca-pipe" d="M72 60 H100 M140 60 H160"/>
+          <text class="ca-label" x="62" y="86" text-anchor="middle">11H</text>
+          <text class="ca-label" x="120" y="86" text-anchor="middle">SEP-02</text>
+          <text class="ca-label" x="188" y="106" text-anchor="middle">TK-01</text>
+        </svg>
+      </div>
+      <div class="chain-body">
+        <p class="chain-kind">Facility</p>
+        <h3>Elm-02 Pad</h3>
+        <dl class="chain-rows">
+          <div><dt>Route</dt><dd>DJ Basin North 3</dd></div>
+          <div><dt>Assets</dt><dd>Elm-02-11H, SEP-02, TK-01</dd></div>
+        </dl>
+      </div>
+    </li>
+
+    <li class="chain-card" style="--x: 34; --y: 0; --w: 14; --h: 15">
+      <div class="chain-art">
+        <svg viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+          <path class="ca-ground-line" d="M10 88 H190"/>
+          <rect class="ca-tint" x="64" y="80" width="104" height="8"/>
+          <path class="ca-line" d="M100 80 L112 34 L124 80"/>
+          <path class="ca-beam" d="M54 30 L164 38"/>
+          <path class="ca-body" d="M44 22 C56 22 60 40 52 46 L44 46 Z"/>
+          <path class="ca-line" d="M48 46 V82"/>
+          <path class="ca-line" d="M150 37 L146 66"/>
+          <circle class="ca-tint" cx="146" cy="66" r="12"/><circle class="ca-line" cx="146" cy="66" r="3"/>
+          <rect class="ca-body" x="40" y="80" width="16" height="8"/>
+        </svg>
+      </div>
+      <div class="chain-body">
+        <p class="chain-kind">Oil well</p>
+        <h3>Elm-02-11H</h3>
+        <dl class="chain-rows">
+          <div><dt>Feeds</dt><dd>SEP-02</dd></div>
+        </dl>
+      </div>
+    </li>
+
+    <li class="chain-card" style="--x: 34; --y: 18; --w: 14; --h: 15">
+      <div class="chain-art">
+        <svg viewBox="0 0 200 100" aria-hidden="true" focusable="false">
+          <path class="ca-ground-line" d="M10 88 H190"/>
+          <path class="ca-line" d="M70 72 L64 88 M80 72 L86 88 M122 72 L116 88 M132 72 L138 88"/>
+          <rect class="ca-body" x="48" y="38" width="108" height="36" rx="18"/>
+          <path class="ca-line" d="M84 38 V28 M120 38 V20 H170"/>
+          <circle class="ca-tint" cx="102" cy="56" r="7"/>
+          <path class="ca-pipe" d="M14 56 H48 M156 50 H186 M156 64 H186"/>
+        </svg>
+      </div>
+      <div class="chain-body">
+        <p class="chain-kind">Separator</p>
+        <h3>SEP-02</h3>
+        <dl class="chain-rows">
+          <div><dt>Fed by</dt><dd>Elm-02-11H</dd></div>
+          <div><dt>Feeds</dt><dd>TK-01</dd></div>
+        </dl>
+      </div>
+    </li>
+
+    <li class="chain-card chain-card--record" style="--x: 51; --y: 2; --w: 44; --h: 32">
+      <ul class="chain-tabs" role="list"><li class="is-current">Overview</li><li>Inspections</li><li>Readings</li></ul>
+      <div class="chain-record-head">
+        <div class="chain-art chain-art--tanks">
+          <svg viewBox="0 0 320 120" aria-hidden="true" focusable="false">
+            <path class="ca-ground-line" d="M8 108 H312"/>
+            <path class="ca-berm" d="M20 108 L30 92 H290 L300 108 Z"/>
+            <g class="ca-tank"><rect class="ca-body" x="46" y="30" width="56" height="70"/><ellipse class="ca-body" cx="74" cy="30" rx="28" ry="7"/></g>
+            <g class="ca-tank"><rect class="ca-body" x="112" y="30" width="56" height="70"/><ellipse class="ca-body" cx="140" cy="30" rx="28" ry="7"/></g>
+            <g class="ca-tank"><rect class="ca-body" x="178" y="30" width="56" height="70"/><ellipse class="ca-body" cx="206" cy="30" rx="28" ry="7"/></g>
+            <g class="ca-tank"><rect class="ca-tint" x="244" y="50" width="40" height="50"/><ellipse class="ca-tint" cx="264" cy="50" rx="20" ry="5"/></g>
+            <path class="ca-line" d="M60 20 H230 M74 20 V23 M140 20 V23 M206 20 V23 M230 20 L246 44"/>
+            <path class="ca-pipe" d="M8 84 H46"/>
+            <text class="ca-label ca-label--on" x="140" y="72" text-anchor="middle">TK-01</text>
+          </svg>
+        </div>
+        <div>
+          <p class="chain-kind">Tank battery</p>
+          <h3>TK-01 <span class="chain-chip">In service</span></h3>
+          <p class="chain-crumbs">DJ Basin North 3 › Elm-02 Pad › TK-01</p>
+        </div>
+      </div>
+      <dl class="chain-rows chain-rows--wide">
+        <div><dt>Fed by</dt><dd>SEP-02 · Separator</dd></div>
+        <div><dt>Plan</dt><dd>SPCC plan, 40 CFR 112</dd></div>
+      </dl>
+      <p class="chain-section">Inspections</p>
+      <ul class="chain-table" role="list">
+        <li><span>SPCC monthly inspection</span><span class="chain-chip">Passed</span><span>Nov 30</span></li>
+        <li><span>Berm and containment</span><span class="chain-chip">Passed</span><span>Nov 30</span></li>
+        <li><span>Thief hatch seals</span><span class="chain-chip chain-chip--due">Due</span><span>Dec 9</span></li>
+      </ul>
+    </li>
+  </ol>
+</div>

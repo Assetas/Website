@@ -554,6 +554,51 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .tag-groups > div { padding: var(--space-3) var(--space-2); background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); }
 .tag-groups h3 { font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; text-transform: uppercase; margin: 0; }
 .tag-groups .tags li { background: var(--color-bg); border-color: var(--color-body); }
+/* Integration map (/oilandgas "Connected to the systems you already run."): an enterprise architecture view. Assetas
+   as the navy hub (its modules), inset from the rows it spans; system groups as white cards around
+   it, each tagged with its tier (.arch-tier); identity on top and agencies below (--layer), centered over the hub at a side card's width. The
+   .arch-link cells between them draw a dashed line in --color-line-gray with arrowheads (--in: toward the hub from the
+   left; --out: down from the hub; --two: both ends; --v: vertical) and a small label naming what crosses.
+   Place each item with grid-area (sec, lsec, scada, l1, well, l2, hub, r1, erp, r2, gis, lreg, reg). Phones: the hub,
+   then the groups, in one column; 48rem: groups in pairs; 64rem: the full map with its links. */
+.arch { display: grid; gap: var(--space-2); grid-template-areas: "sec" "hub" "scada" "well" "erp" "gis" "reg"; }
+.arch-link { display: none; }
+.arch-tier { margin: 0 0 0.15rem; font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
+.arch-group { min-width: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.arch-group h3, .arch-hub h3 { margin: 0; font-size: var(--text-body); line-height: 1.3; }
+.arch-group .tags { margin-top: var(--space-2); }
+.arch-group .tags li { font-size: var(--text-mock); }
+.arch-hub { display: flex; flex-direction: column; min-width: 0; padding: var(--space-4) var(--space-3) var(--space-3); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); box-shadow: var(--shadow-raised); }
+.arch-hub .arch-tier { color: var(--color-amber); }
+.arch-hub h3 { font-size: var(--text-h4); color: var(--color-on-fill); }
+.arch-hub .tags { margin: var(--space-2) 0 0; }
+.arch-hub .tags li { font-size: var(--text-mock); }
+@media (min-width: 48rem) {
+  .arch { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "sec sec" "hub hub" "scada erp" "well gis" "reg reg"; }
+  .arch-group--layer { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--space-3); align-items: center; }
+  .arch-group--layer .arch-tier { grid-column: 1; }
+  .arch-group--layer h3 { grid-column: 1; }
+  .arch-group--layer .tags { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+@media (min-width: 64rem) {
+  .arch { column-gap: 0; row-gap: var(--space-2); grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 0.8fr) 8.5rem minmax(0, 1fr);
+    grid-template-areas: "sec sec sec sec sec" ". . lsec . ." "scada l1 hub r1 erp" "well l2 hub r2 gis" ". . lreg . ." "reg reg reg reg reg"; }
+  .arch-link { display: block; position: relative; min-height: 4.5rem; background: repeating-linear-gradient(90deg, var(--color-line-gray) 0 6px, transparent 6px 11px) center / calc(100% - 4px) 2px no-repeat; }
+  .arch-link--v { margin-block: calc(-1 * var(--space-2)); min-height: 5rem; background-image: repeating-linear-gradient(180deg, var(--color-line-gray) 0 6px, transparent 6px 11px); background-size: 2px calc(100% - 4px); }
+  .arch-hub { justify-content: center; margin-block: var(--space-4); padding-top: var(--space-3); }  /* smaller than the two rows it spans; the side lines still meet it at each row center */
+  .arch-link--above { margin-bottom: calc(-1 * (var(--space-2) + var(--space-4))); }  /* the vertical lines reach the inset hub */
+  .arch-link--below { margin-top: calc(-1 * (var(--space-2) + var(--space-4))); }
+  .arch-group--layer { display: block; justify-self: center; width: calc((100% - 17rem) / 2.8); }  /* as wide as a side card (one 1fr of the 2.8fr left after the two 8.5rem link columns), centered over the hub */
+  .arch-group--layer .tags { margin-top: var(--space-2); }
+  .arch-link::before, .arch-link::after { position: absolute; width: 10px; height: 10px; background: var(--color-line-gray); }
+  .arch-link:is(.arch-link--in, .arch-link--two)::after { content: ""; right: 0; top: calc(50% - 5px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .arch-link--two::before { content: ""; left: 0; top: calc(50% - 5px); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
+  .arch-link--v:is(.arch-link--out, .arch-link--two)::after { right: auto; top: auto; bottom: 0; left: calc(50% - 5px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .arch-link--v.arch-link--two::before { left: calc(50% - 5px); top: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .arch-link--v.arch-link--out::after { content: ""; }
+  .arch-link span { position: absolute; left: var(--space-1); right: var(--space-1); bottom: calc(50% + 0.5rem); font-size: var(--text-micro); font-weight: 600; line-height: 1.25; text-align: center; color: var(--color-muted); }
+  .arch-link--v span { left: calc(50% + var(--space-2)); right: auto; bottom: auto; top: 50%; transform: translateY(-50%); white-space: nowrap; text-align: left; }
+}
 
 /* Stats row under the hero */
 .hero-stats { list-style: none; margin: var(--space-4) 0 0; padding: var(--space-3) 0 0; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
@@ -1964,17 +2009,102 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Linked stage (/oilandgas): a larger screen running off the panel foot, label cards (title and tag strip only) in a row over its lower edge, each over
    its column of the .feature-runs--linked row below, and a vertical line runs from each card down to its icon.
    Cards and runs share the same inset and the runs' column gap (3rem), set --k (0, 1, 2) on each card for its
-   column. The line sits 1.5rem in, the icon box's center and the card's text edge. Below 64rem the cards stack
+   column. The line sits 1.5rem in, the icon box's center and the card's text edge. Lines (2px), card outlines and
+   icon boxes (1px) share one medium gray, --color-line-gray. Below 64rem the cards stack
    and the lines go. */
 @media (min-width: 64rem) {
   .stage--linked { --inset: var(--space-4); --col-gap: calc(var(--space-3) * 2); }
   .stage--linked > img { width: min(100% - 2 * var(--inset), 60rem); }  /* larger than the plain stage, still running off the panel foot; the cards sit over its lower edge */
-  .stage--linked .stage-callout { top: auto; right: auto; bottom: var(--space-4); left: calc(var(--inset) + (100% - 2 * var(--inset) + var(--col-gap)) / 3 * var(--k)); width: min(16rem, (100% - 2 * var(--inset) - 2 * var(--col-gap)) / 3); overflow: visible; }
+  .stage--linked .stage-callout { top: auto; right: auto; bottom: var(--space-4); left: calc(var(--inset) + (100% - 2 * var(--inset) + var(--col-gap)) / 3 * var(--k)); width: min(16rem, (100% - 2 * var(--inset) - 2 * var(--col-gap)) / 3); overflow: visible; border: 1px solid var(--color-line-gray); }  /* outlined in the same medium gray as the lines and icon boxes, half the lines' width */
   .stage--linked .stage-callout span { border-radius: 0 0 var(--radius) var(--radius); }  /* the card no longer clips, so its strip rounds its own corners */
-  .stage--linked .stage-callout::after { content: ""; position: absolute; top: 100%; left: calc(var(--space-3) - 1px); width: 2px; height: var(--space-4); background: var(--color-on-fill); opacity: 0.7; }
+  .stage--linked .stage-callout::after { content: ""; position: absolute; top: 100%; left: calc(var(--space-3) - 2px);  /* 1px less for the border, so it still meets the icon center */ width: 2px; height: var(--space-4); background: var(--color-line-gray); }
   .feature-runs--linked { padding-inline: var(--space-4); }
   .feature-runs--linked > li { position: relative; }
-  .feature-runs--linked > li::after { content: ""; position: absolute; bottom: 100%; left: calc(var(--space-3) - 1px); width: 2px; height: var(--space-5); background: var(--color-brand); }  /* through the stage's bottom margin to the icon box */
+  .feature-runs--linked > li::after { content: ""; position: absolute; bottom: 100%; left: calc(var(--space-3) - 1px); width: 2px; height: var(--space-5); background: var(--color-line-gray); }  /* through the stage's bottom margin to the icon box */
+  .feature-runs--linked .feature-icon { border-color: var(--color-line-gray); }  /* the icon box the line ends on, in the line color at 1px */
+}
+/* Asset chain (/oilandgas "One cohesive asset registry.", partials/asset-chain.njk): one production pad as
+   linked record cards, each with a line drawing of what it describes. On phones the cards stack in order with a
+   short dashed line between them; from 48rem the phone sits beside the facility, well, and separator with the record
+   full width below. From 80rem they sit on a fixed rem grid (each card's --x, --y, --w, --h, in rem)
+   with the dashed connector SVG drawn on the same grid (viewBox units = rem × 16), and the last card, the full
+   record, runs off the right edge of the page (the section clips it: .section--clip-x). */
+.section--clip-x { overflow-x: clip; }
+.asset-chain { position: relative; }
+.asset-chain-links { display: none; }
+.asset-chain-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+@media (max-width: 47.99rem) { .asset-chain-cards > li + li::before { content: ""; position: absolute; bottom: 100%; left: var(--space-4); height: var(--space-4); border-left: 2px dashed var(--color-line-gray); } }  /* phones: the chain as one dashed line */
+.chain-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); font-size: var(--text-small); }
+.chain-card h3 { margin: 0 0 var(--space-1); font-size: 1.1rem; line-height: 1.25; letter-spacing: -0.01em; }
+.chain-body { padding: var(--space-2) var(--space-3) var(--space-3); }
+.chain-kind { margin: 0 0 0.15rem; font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
+.chain-rows { display: grid; gap: 0.35rem; margin: 0; font-size: var(--text-mock); }
+.chain-rows > div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-1); }
+.chain-rows dt { color: var(--color-muted); }
+.chain-rows dd { margin: 0; font-weight: 600; color: var(--color-text); }
+.chain-chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: var(--radius-pill); font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.02em; vertical-align: middle; color: var(--color-ok); background: var(--color-ok-tint); }
+.chain-chip--due { color: var(--color-muted); background: var(--color-section-alt); }
+/* The drawing: a band at the top of the card on the ice surface, the line art centered in it */
+.chain-art { flex: none; height: 7rem; padding: var(--space-2); border-bottom: 1px solid var(--color-border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--card-glow); }
+.chain-art svg { display: block; width: 100%; height: 100%; }
+.ca-ground { fill: var(--color-section-alt); }
+.ca-ground-line { fill: none; stroke: var(--color-line-gray); stroke-width: 1.5; stroke-linecap: round; }
+.ca-line { fill: none; stroke: var(--color-text); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ca-body { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.5; stroke-linejoin: round; }
+.ca-tint { fill: var(--color-surface); stroke: var(--color-text); stroke-width: 1.5; stroke-linejoin: round; }
+.ca-beam { fill: none; stroke: var(--color-text); stroke-width: 5; stroke-linecap: round; }
+.ca-pipe { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linecap: round; }
+.ca-pad { fill: var(--color-section-alt); stroke: var(--color-line-gray); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.ca-berm { fill: var(--color-section-alt); stroke: var(--color-line-gray); stroke-width: 1.5; }
+.ca-road { fill: none; stroke: var(--color-bg); stroke-width: 7; stroke-linecap: round; }
+.ca-road--minor { stroke-width: 4; }
+.ca-route { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-dasharray: 6 5; stroke-linecap: round; }
+.ca-stop { fill: var(--color-bg); stroke: var(--color-line-gray); stroke-width: 2; }
+.ca-stop--done { fill: var(--color-ok); stroke: var(--color-bg); }
+.ca-stop--now { fill: var(--color-brand); stroke: var(--color-bg); stroke-width: 2.5; }
+.ca-stop-ring { fill: none; stroke: var(--color-brand); stroke-width: 1.5; opacity: 0.4; }
+.ca-label { font-family: inherit; font-size: 9px; font-weight: 700; fill: var(--color-muted); }
+.ca-label--on { font-size: 11px; fill: var(--color-text); }
+/* Route: the stop list under the route drawing, the current stop on ice */
+
+.chain-stops { list-style: none; margin: var(--space-1) 0 var(--space-2); padding: 0; font-size: var(--text-mock); }
+.chain-stops li { display: flex; justify-content: space-between; gap: var(--space-1); padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--color-border); }
+.chain-stops li > span:last-child { color: var(--color-muted); }
+.chain-stops .is-done > span:last-child { color: var(--color-ok); font-weight: 700; }
+.chain-stops .is-now { border-radius: var(--radius); border-color: transparent; background: var(--color-surface); font-weight: 700; color: var(--color-text); }
+.chain-stops .is-now > span:last-child { color: var(--color-accent-text); }
+/* The full record: tabs, the drawing beside the name and hierarchy, connections, and an inspection table */
+.chain-card--record { padding: var(--space-3) var(--space-3) var(--space-3); }
+.chain-tabs { list-style: none; display: flex; gap: var(--space-3); margin: 0 0 var(--space-3); padding: 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-mock); font-weight: 600; color: var(--color-muted); }
+.chain-tabs li { padding-bottom: var(--space-1); }
+.chain-tabs .is-current { margin-bottom: -1px; border-bottom: 2px solid var(--color-text); color: var(--color-text); }
+.chain-record-head { display: grid; gap: var(--space-2); align-items: center; margin-bottom: var(--space-3); }
+.chain-art--tanks { height: 8rem; border: 1px solid var(--color-border); border-radius: var(--radius); }
+.chain-record-head h3 { font-size: 1.35rem; }
+.chain-crumbs { margin: 0; font-size: var(--text-mock); color: var(--color-muted); }
+.chain-rows--wide { padding: var(--space-2) 0; border-block: 1px solid var(--color-border); }
+.chain-section { margin: var(--space-3) 0 var(--space-1); font-size: var(--text-mock); font-weight: 700; color: var(--color-text); }
+.chain-table { list-style: none; margin: 0; padding: 0; font-size: var(--text-mock); }
+.chain-table li { display: grid; grid-template-columns: minmax(0, 1fr) 5rem 3.5rem; gap: var(--space-1); align-items: center; padding: 0.55rem 0; border-bottom: 1px solid var(--color-border); }
+.chain-table li > span:first-child { font-weight: 600; color: var(--color-text); }
+.chain-table li > span:last-child { color: var(--color-muted); text-align: right; }
+.chain-table .chain-chip { justify-self: start; }
+@media (min-width: 40rem) {
+  .chain-record-head { grid-template-columns: 15rem minmax(0, 1fr); }
+}
+@media (min-width: 48rem) and (max-width: 79.99rem) {
+  .asset-chain-cards { grid-template-columns: 18rem minmax(0, 1fr); gap: var(--space-3); }
+  .chain-card--route { grid-row: span 3; }
+  .chain-card--record { grid-column: 1 / -1; }
+}
+@media (min-width: 80rem) {
+  .asset-chain { height: 36rem; container-type: inline-size; }  /* cqw: the canvas width, to find how much of the record shows */
+  .asset-chain-links { display: block; position: absolute; top: 0; left: 0; width: 86rem; height: 36rem; overflow: visible; fill: none; stroke: var(--color-line-gray); stroke-width: 2; stroke-dasharray: 6 5; }
+  .asset-chain-links marker path, .asset-chain-links circle { fill: var(--color-line-gray); stroke: none; }
+  .asset-chain-cards { display: block; }
+  .chain-card { position: absolute; left: calc(var(--x) * 1rem); top: calc(var(--y) * 1rem); width: calc(var(--w) * 1rem); height: calc(var(--h) * 1rem); max-width: none; }
+  .chain-card--record { width: max(calc(var(--w) * 1rem), (100vw + 100%) / 2 - var(--x) * 1rem + 4rem); max-width: 60rem; }  /* always past the viewport's right edge, at least 4rem */
+  .chain-card--record .chain-record-head, .chain-card--record .chain-rows--wide, .chain-card--record .chain-table, .chain-card--record .chain-tabs { max-width: min(40rem, (100vw + 100cqw) / 2 - var(--x) * 1rem - 5rem); }  /* the record's content stays in the part that shows: the viewport edge less the card padding and a margin */
 }
 
 /* Top cards: the bento card look (white, hairline outline, diagram on a glow above one rule) on a six-column

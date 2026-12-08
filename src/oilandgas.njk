@@ -10,9 +10,9 @@ cta:
   button: "Book a demo"
 videos: ["oil-and-gas-explainer"]
 ---
-{#- The page follows the asset model: what you own (the registry), how you run it (sensors, crews, data, and work),
+{#- The page follows the asset model: what you own (the registry), one production pad drawn as linked records (route to tank battery),
     and the rules it answers to, then what each owner gets (operations, engineering, environmental). The client
-    figures are the ones published on /platform, /assets, /telemetry and /ldar; keep them in step with those pages. -#}
+    figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages. -#}
 <section class="hero hero--navy hero--gears hero--oilgas" data-loop>
   {% include "partials/hero-twin.njk" %}
   <div class="container">
@@ -77,7 +77,7 @@ videos: ["oil-and-gas-explainer"]
       <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Evergreen registry</h3><p>Built-in inventory counts and asset audits keep the registry current, without costly walk-downs. Through retirement, custody and condition stay on the record from soil sampling to closeout.</p></li>
     </ul>
     <p class="story-stats-label">A Mid-Con E&amp;P company on Assetas</p>
-    <ul class="stat-row" data-count="off">
+    <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">$12B</p><p>in assets</p></li>
       <li><p class="stat">1,114</p><p>gas compressors</p></li>
       <li><p class="stat">4,334</p><p>storage tanks</p></li>
@@ -85,54 +85,46 @@ videos: ["oil-and-gas-explainer"]
   </div>
 </section>
 
-<section class="section">
+<section class="section section--clip-x">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Run it with sensors, crews, and data. <span>Readings, inspections, and work orders find their asset as they're captured, so everyone running the field sees the same picture.</span></h2>
+      <h2 class="headline-run">One cohesive asset registry. <span>Routes and pads for upstream. Lines and segments for midstream. Sections and units for downstream.</span></h2>
     </div>
-    {#- How you run it: the /industry bento pattern, wide then narrow, narrow then wide. Each card names what it
-        does and links to the page for its module. Figures from /telemetry (2,488) and /platform (24,800). -#}
-    <ul class="bento" role="list">
-      <li class="bento-card bento-card--wide">
-        <img class="bento-card-media bento-card-media--crop" src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" alt="AI activity: a vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in work order notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry." loading="lazy">
-        <h3>Sensors</h3>
-        <p>Every instrument tag links to one asset and its process model. Anomaly Detection flags the reading that's off before it skews an emissions calculation or hides a failing machine: 2,488 flow-meter anomalies at one California steam cogen facility.</p>
-        <a class="text-action" href="/telemetry">See telemetry</a>
-      </li>
-      <li class="bento-card bento-card--text bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
-        <h3>Crews</h3>
-        <p>Trek runs rounds, inspections, and work orders with no signal, timestamped and geotagged at the asset. Laramie Energy has logged 24,800 offline inspections.</p>
-        <a class="text-action" href="/trek">See Trek</a>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
-        <h3>Data</h3>
-        <p>Ask in plain English or build a no-code report. Production, emissions, and maintenance by site and month, for the morning call or the board.</p>
-        <a class="text-action" href="/reporting">See reporting</a>
-      </li>
-      <li class="bento-card bento-card--wide">
-        <img class="bento-card-media bento-card-media--crop" src="/static/img/workflows/case-maintenance.webp" width="622" height="432" alt="Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant: runtime at 2,000 hours opened a preventive work order, a vibration alarm opened a condition-based work order, and the next interval is scheduled at 4,000 hours." loading="lazy">
-        <h3>Work</h3>
-        <p>Run hours open preventive work at their interval, and alarms open condition-based work when the reading calls for it. A failed inspection becomes an assigned work order the moment it's submitted.</p>
-        <a class="text-action" href="/workflows">See Workflow Automation</a>
-      </li>
-    </ul>
+    {% include "partials/asset-chain.njk" %}
   </div>
 </section>
 
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Connected to the systems you already run. <span>Pre-built connectors for SCADA, ERP, GIS, and production accounting, with two-way APIs, webhooks, and scheduled jobs.</span></h2>
+      <h2 class="headline-run">Connected to the systems you already run. <span>Pre-built connectors, and the know-how to get the data you need out of each system. Two-way APIs, webhooks, and scheduled jobs.</span></h2>
     </div>
-    <div class="tag-groups">
-      <div><h3>SCADA &amp; industrial</h3><ul class="tags"><li>OSIsoft PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
-      <div><h3>Asset &amp; ERP</h3><ul class="tags"><li>Assetas</li><li>SAP EAM</li><li>IBM Maximo</li><li>SiteView</li><li>Oracle EAM</li><li>Infor EAM</li><li>Production Accounting</li></ul></div>
-      <div><h3>Geospatial &amp; GIS</h3><ul class="tags"><li>Esri ArcGIS</li><li>Petrel</li><li>Enverus</li><li>Landmark</li><li>IFS Tobin</li></ul></div>
-      <div><h3>Well data &amp; production</h3><ul class="tags"><li>WellView</li><li>P2 Merrick</li><li>Enertia</li><li>Quorum WellEz</li><li>Wynne Systems</li><li>Prometheus</li><li>IFS Tobin</li></ul></div>
-      <div><h3>Regulatory &amp; compliance</h3><ul class="tags"><li>EPA eGGRT</li><li>EPA CEDRI</li><li>OSHA</li><li>State portals</li><li>CDP</li></ul></div>
-      <div><h3>Security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
+    {#- Integration map (.arch): an enterprise architecture view with Assetas as the hub. Field and OT systems feed it from
+        the left, enterprise and engineering systems sync both ways on the right, identity runs across the top as a
+        layer, and filings go out to the agencies below. Each line is a .arch-link with what crosses it. Below 64rem
+        the systems stack under the hub and the links hide. -#}
+    <div class="arch">
+      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
+      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
+
+      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Field · OT</p><h3>SCADA &amp; industrial</h3><ul class="tags"><li>OSIsoft PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
+      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
+      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field · OT</p><h3>Well data &amp; production</h3><ul class="tags"><li>WellView</li><li>P2 Merrick</li><li>Enertia</li><li>Quorum WellEz</li><li>Wynne Systems</li><li>Prometheus</li></ul></div>
+      <div class="arch-link arch-link--in" style="grid-area: l2"><span>Wells and volumes</span></div>
+
+      <div class="arch-hub" style="grid-area: hub">
+        <p class="arch-tier">Assetas</p>
+        <h3>One unifying record</h3>
+        <ul class="tags tags--on-dark"><li>Unified Asset Intelligence</li><li>Smart Forms &amp; Tasks</li><li>Workflow Automation</li><li>Compliance &amp; Emissions</li><li>Trek</li></ul>
+      </div>
+
+      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Procurement, assets, work orders, costs</span></div>
+      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>SiteView</li><li>Oracle EAM</li><li>Infor EAM</li></ul></div>
+      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Locations and land</span></div>
+      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Engineering</p><h3>Geospatial &amp; GIS</h3><ul class="tags"><li>Esri ArcGIS</li><li>Petrel</li><li>Enverus</li><li>Landmark</li><li>IFS Tobin</li><li>Production Accounting</li></ul></div>
+
+      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Reports and filings</span></div>
+      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Agencies &amp; disclosure</p><h3>Regulatory &amp; compliance</h3><ul class="tags"><li>EPA eGGRT</li><li>EPA CEDRI</li><li>OSHA</li><li>State portals</li><li>CDP</li></ul></div>
     </div>
   </div>
 </section>
@@ -142,7 +134,7 @@ videos: ["oil-and-gas-explainer"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Stay in compliance from the same record. <span>Every permit, standard, and agency obligation mapped to the asset it governs. Audit-ready by default, not rebuilt when the auditor calls.</span></h2>
     </div>
-    {#- The obligations an operator files, as a bento: the emissions chart and a tank battery photo on the wide cards,
+    {#- The obligations an operator files, as a bento: the emissions chart and the tank battery leak finding (a stuck-open Enardo vent) on the wide cards,
         each card with the rules it answers to as tags. -#}
     <ul class="bento" role="list">
       <li class="bento-card bento-card--wide">
@@ -157,14 +149,14 @@ videos: ["oil-and-gas-explainer"]
         <p>Integrity inspections, anomalies, and repairs logged against the segment and mapped to the PHMSA part that governs it.</p>
         <ul class="tags" aria-label="Regulations"><li>PHMSA</li><li>49 CFR 192</li><li>49 CFR 195</li></ul>
       </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ldar-capture.svg' | url }})" aria-hidden="true"></span>
+      <li class="bento-card bento-card--wide">
+        <img class="bento-card-media bento-card-media--crop" src="/static/img/ldar/tank-battery-enardo-finding.webp" width="900" height="1324" alt="Tank battery on a gravel pad, with the Enardo vent on top of one tank circled: the inspection found it stuck open." loading="lazy">
         <h3>Leak detection</h3>
         <p>Method 21 and OGI surveys tied to the component, with leak duration and repair dates, from the survey to the <a class="text-link" href="/ldar">LDAR</a> report.</p>
         <ul class="tags" aria-label="Regulations"><li>NSPS OOOOb</li><li>State LDAR rules</li></ul>
       </li>
-      <li class="bento-card bento-card--wide">
-        <img class="bento-card-media bento-card-media--crop" src="/static/img/ldar/tank-battery-enardo-finding.webp" width="900" height="1324" alt="Tank battery on a gravel pad, with the Enardo vent on top of one tank circled: the inspection found it stuck open." loading="lazy">
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span>
         <h3>Tanks &amp; berms</h3>
         <p>Tank, berm, and secondary containment inspections tied to your <a class="text-link" href="/spcc">SPCC plan</a> and API 653 intervals.</p>
         <ul class="tags" aria-label="Regulations"><li>SPCC</li><li>40 CFR 112</li><li>API 653</li></ul>
@@ -212,7 +204,7 @@ videos: ["oil-and-gas-explainer"]
         </div>
       </figure>
       <div>
-        <ul class="stat-row stat-row--stack">
+        <ul class="stat-row stat-row--stack stat-row--spectrum">
           <li><p class="stat">33%</p><p>less field inspection time</p></li>
           <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p></li>
           <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Source: Assetas client time study, 2025.</p></li>
