@@ -2327,7 +2327,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    statement, the connected systems in a row, each under a hairline with its name and one line, and the Assetas
    alpha mark in pale blue in the bottom-right corner, cropped by the panel. */
 .statement-panel { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); background: var(--color-section-alt); }
-.statement-panel::after { content: ""; position: absolute; z-index: -1; right: -5rem; bottom: -9rem; width: 32rem; aspect-ratio: 1; background: var(--color-arc); -webkit-mask: url("../img/brand/alpha-light.svg") center / contain no-repeat; mask: url("../img/brand/alpha-light.svg") center / contain no-repeat; pointer-events: none; }  /* the Assetas alpha mark in one pale blue, cropped by the corner */
+.statement-panel::after { content: ""; position: absolute; z-index: -1; right: -5rem; bottom: -9rem; width: 32rem; aspect-ratio: 1; background: var(--color-arc); -webkit-mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; pointer-events: none; }  /* the Assetas alpha mark in one pale blue, cropped by the corner */
 .statement-panel-title { margin: 0 0 var(--space-5); color: var(--color-dark); }  /* the type is the shared .headline-run */
 .statement-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .statement-facts li { padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }

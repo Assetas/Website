@@ -19,7 +19,7 @@ const site = path.join(root, "_site");
 const outDir = path.join(root, "src/static/img/og");
 const nav = JSON.parse(fs.readFileSync(path.join(root, "src/_data/nav.json"), "utf8"));
 const font = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(root, "src/static/fonts", f)).toString("base64");
-const logo = "data:image/svg+xml;base64," + fs.readFileSync(path.join(root, "src/static/img/brand/assetas-logo-dark-theme.svg")).toString("base64");
+const logo = "data:image/svg+xml;base64," + fs.readFileSync(path.join(root, "src/static/img/brand/assetas_logo_dark-bg.svg")).toString("base64");
 
 const only = process.argv.slice(2);
 const sitemap = fs.readFileSync(path.join(site, "sitemap.xml"), "utf8");
