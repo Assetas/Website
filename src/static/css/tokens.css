@@ -108,6 +108,7 @@
   --color-amber-hover: #ffd352;
   --color-amber-light: #ffd352;   /* big numerals on brand blue: 3.2:1 (large text only) */
   --color-amber-dark: #9a6700;    /* amber as text on white: 4.87:1 (stacking-card step numbers) */
+  --color-amber-deep: #946300;    /* small amber text on light gray: 4.75:1 on section-alt, 5.2:1 on white (/ghg calc slide labels) */
   --color-chart: #b3b8bf;         /* light gray bars in drawn charts (decorative) */
   --color-chart-highlight: #5c9fff; /* light blue for the highlighted bar, darker and bluer than the gray: 2.7:1 on white (decorative) */
 

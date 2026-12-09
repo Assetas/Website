@@ -2273,17 +2273,17 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Calc sheet (/ghg "Every tonne shows its work"): one event worked through as an engineer would check it, on the gray
    stage of the /spcc plan sheet: the rule and equation, each input with the record it came from, the steps, and the
    result. The result pill appears once on scroll-in (data-play-once); at rest it shows.
-   The stage holds a card rail (.rail--calc, rail.js) of four labeled slides (.calc-slide), one in view at a time:
-   the calc sheet (the method), then three product screens (.calc-frame-shot): the calculation group, one
-   calculation's inputs and equation, and the emission list, where an amber ring (.calc-ring) circles the result
-   marked invalid. Arrows, keys, and drag move it; it steps on by itself every 6 s, stays 10 s on the last
-   (data-rail-hold), returns to the first, and holds under the pointer. The ring draws each time its slide arrives
+   The stage holds a card rail (.rail--calc, rail.js) of five labeled slides (.calc-slide), one in view at a time:
+   the calc sheet (the method), then four product screens (.calc-frame-shot): the calculation group, one
+   calculation's inputs and equation, the emission list, where an amber ring (.calc-ring) circles the result
+   marked invalid, and the asset's input warnings. Labels are dark amber. Arrows, keys, and drag move it; it steps on by
+   itself every 6 s, stays 10 s on the last two (data-rail-hold), returns to the first, and holds under the pointer. The ring draws each time its slide arrives
    (.is-current); without JS it shows drawn. Each screen fills its slide's width from the upper left. */
 .calc-stage { padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .rail--calc .rail-track { grid-auto-columns: 100%; gap: var(--space-3); padding: 0 0 var(--space-2); margin-inline: 0; align-items: start; }  /* no side padding: each slide snaps flush to the stage edge */
 .rail--calc .rail-track > * { height: auto; }
 .calc-slide { min-width: 0; }
-.calc-frame-label { margin: 0 0 var(--space-1); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
+.calc-frame-label { margin: 0 0 var(--space-3); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-amber-deep); }  /* deep amber: passes 4.5:1 on the gray stage, where amber-dark falls just short */
 .calc-slide > .calc-sheet { max-width: none; margin: 0; }
 .calc-frame-shot { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); -webkit-user-drag: none; }
 .calc-shot-wrap { position: relative; }
@@ -3552,6 +3552,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .section-head, .section-head--run { max-width: 60%; }
   .section-head .headline-run { max-width: none; }
   :is(.split, .capability, .faq-split) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
+  .section-head.section-head--wide { max-width: 80%; }  /* opt-in for a long run that would wrap into a tall block at 60% (/ghg methods) */
 }
 
 /* Security posture card (/security hero, .posture inside a .mock): the drawn card that replaced its screenshot. A
