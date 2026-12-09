@@ -2591,6 +2591,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach { display: grid; overflow: clip; border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .approach-lead { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); background: var(--color-dark-deep); color: var(--color-on-dark); }
 .approach-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
+.approach-photo--right { object-position: right center; }  /* a landscape photo whose subject is at its right edge (/ghg) */
 .approach-lead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, var(--color-dark-deep)); }
 .approach-lead .eyebrow { margin: 0; color: var(--color-amber); }
 .approach-lead .eyebrow::before { content: none; }
@@ -2630,6 +2631,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   52%, 82% { stroke-dashoffset: 0; opacity: 1; }
   86%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
+/* Calculation groups (.shot-pan--calc, /ghg onboarding): an engine record panned down to its Calculation Groups card,
+   ringed at its title. The record ends just under that card, so the title ends lower in the frame (--pan-at). */
+.shot-pan--calc { --pan-to: 1370; --pan-at: 60%; }
+.shot-pan--calc .shot-pan-ring { left: calc(90 / 1340 * 100cqw); top: calc(var(--pan-at) - 40 / 1340 * 100cqw); width: calc(240 / 1340 * 100cqw); height: calc(80 / 1340 * 100cqw); }
 /* Click-through (.shot-pan--click, /ai permit card): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
    link, which takes a click (.shot-pan-click); the second (.shot-pan-b, 1468 wide) loads over it, pans down to one
    row, and the ring and a note (.shot-pan-note, real text) mark it; then it fades back to the first. 14 s loop.
@@ -2921,6 +2926,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
   .approach--solo { grid-template-columns: minmax(0, 1fr); }  /* steps only, no lead panel (/workflows) */
+  .approach--narrow-lead { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }  /* the lead panel at 40%, the steps wider (/ghg) */
   .approach-lead { position: sticky; top: calc(var(--sticky-top) + var(--space-3)); align-self: start; min-height: calc(100vh - var(--sticky-top) - 2 * var(--space-3)); margin: var(--space-3) 0 var(--space-3) var(--space-3); border-radius: var(--radius); padding: var(--space-5); }
   .approach-steps { padding: var(--space-4); gap: var(--space-4); }
   /* One height for every card, so a card stacked over a taller one never lets the taller one show beneath it;

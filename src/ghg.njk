@@ -328,16 +328,19 @@ cta:
   <div class="container">
     {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. Each
         step waits for a real screen (.shot-slot). -#}
-    <div class="approach">
+    <div class="approach approach--narrow-lead">
       <div class="approach-lead">
-        <img class="approach-photo" src="/static/img/about/field-work-vernal-utah.webp" width="768" height="1024" loading="lazy" alt="">
-        <h2>From kickoff to a live inventory. We do the engineering; your team reviews it.</h2>
+        <img class="approach-photo approach-photo--right" src="/static/img/ghg/gas-plant-stacks.webp" width="1200" height="627" loading="lazy" alt="">
+        <h2>From kickoff to data submission. We do the engineering; your team reviews it.</h2>
         <a class="text-action" href="/emissions">See the Emissions module</a>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Map facilities to the rule. <span>Your operations sorted into subpart W segments and basins, each checked against the 25,000-tonne threshold.</span></h3></div>
-          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>Facility map: sites grouped by basin and industry segment, each reporting facility's estimate beside the threshold.</p></figure>
+          <div class="approach-shot shot-pan shot-pan--calc" data-loop>
+            <img src="/static/img/ghg/engine-calculation-groups.webp" width="1340" height="1704" loading="lazy" alt="An engine record in Assetas, Orcutt AGC-ENG224, a Caterpillar CAT-3508 at Orcutt Hill Compressor Station, scrolled to its calculation groups: Engine Emissions, and 40 CFR Part 98 subpart C for general stationary fuel combustion sources.">
+            <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
+          </div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Load every source as an asset. <span>Pneumatics, tanks, compressors, dehydrators, and wells, each with the attributes its equation reads.</span></h3></div>
