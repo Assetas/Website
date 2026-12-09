@@ -49,7 +49,7 @@ const css = `
       linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
       linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
       linear-gradient(160deg, #006dff 45%, #0a4fc4); }
-  .logo { height: 46px; width: auto; align-self: flex-start; }
+  .logo { height: 46px; width: auto; align-self: flex-start; filter: brightness(0) invert(1); }  /* all white: its blue parts would vanish into the blue card */
   .main { margin-top: auto; }
   .trail { display: flex; align-items: center; gap: 16px; font-size: 26px; font-weight: 600; letter-spacing: 0.02em; }
   .trail::before { content: ""; width: 48px; height: 6px; border-radius: 3px; background: #ffc21a; }
