@@ -985,6 +985,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--poster::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
+    linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 55%, transparent) 12%, transparent 30%),  /* the top fades into the menu bar's navy, as on .hero--blue-photo */
     radial-gradient(65rem 45rem at 10% 14%, var(--color-poster-glow), transparent 72%),
     linear-gradient(118deg, var(--color-scrim-deep) 0%, var(--color-scrim-mid) 66%, var(--color-scrim-edge) 100%);
 }
@@ -993,6 +994,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--poster h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 0.98; letter-spacing: -0.015em; font-weight: 800; margin-bottom: var(--space-2); }
 .hero--poster h1 span { display: block; color: var(--color-amber-light); }
 .hero--poster h1.headline-run span { display: inline; }  /* a headline run (/ghg): the explanation runs on after the statement, in the softer voice */
+.hero--poster h1.hero-statement { font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 0; }  /* home's two-voice statement (/ldar): upright white, <em> phrases in the gray italic, at the hero-run size beside the shots */
 .hero--poster .lead { font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem); max-width: 40rem; }
 /* Blue photo (.hero--blue-photo, /ghg): a black-and-white photo washed in brand blue (multiply) in place of the
    navy scrim, so the machinery shows through: navy behind the headline on the left, lighter blue to the right. The top
