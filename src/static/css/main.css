@@ -615,10 +615,11 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .split-card > div + div .label { color: var(--color-text); }
 
 /* Short label + white tiles row (frameworks strip) */
-.strip { display: grid; gap: var(--space-3); align-items: center; }
+.strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-items: center; }  /* one shrinkable column on phones, so the tiles never push past the screen */
 @media (min-width: 48rem) { .strip { grid-template-columns: 16rem 1fr; } }
 .strip h2 { font-size: var(--text-h4); margin: 0; }
 .tile-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); max-width: 40rem; }
+@media (max-width: 47.99rem) { .tile-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* two tiles a row on phones (an 11rem minimum fits only one) */
 .tile-tags li { padding: var(--space-2) var(--space-1); background: var(--color-bg); border: 1px solid var(--color-border); text-align: center; font-size: var(--text-small); color: var(--color-text); }
 
 /* Trek page */
@@ -2630,10 +2631,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   52%, 82% { stroke-dashoffset: 0; opacity: 1; }
   86%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
-/* Calculation groups (.shot-pan--calc, /ghg onboarding): an engine record panned down to its Calculation Groups card,
-   ringed at its title. The record ends just under that card, so the title ends lower in the frame (--pan-at). */
-.shot-pan--calc { --pan-to: 1370; --pan-at: 60%; }
-.shot-pan--calc .shot-pan-ring { left: calc(90 / 1340 * 100cqw); top: calc(var(--pan-at) - 40 / 1340 * 100cqw); width: calc(240 / 1340 * 100cqw); height: calc(80 / 1340 * 100cqw); }
+/* Properties (.shot-pan--props, /ghg onboarding step 2): an engine record panned down past its details to its
+   Properties card (the inputs its equations read), ringed at its title. The record ends a little below that card, so
+   the title sits lower in the frame (--pan-at). */
+.shot-pan--props { --pan-to: 1256; --pan-at: 55%; }
+.shot-pan--props .shot-pan-ring { left: calc(90 / 1340 * 100cqw); top: calc(var(--pan-at) - 40 / 1340 * 100cqw); width: calc(150 / 1340 * 100cqw); height: calc(80 / 1340 * 100cqw); }
 /* Click-through (.shot-pan--click, /ai permit card): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
    link, which takes a click (.shot-pan-click); the second (.shot-pan-b, 1468 wide) loads over it, pans down to one
    row, and the ring and a note (.shot-pan-note, real text) mark it; then it fades back to the first. 14 s loop.
@@ -2916,14 +2918,17 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes fill-form { 0%, 32% { transform: translateX(100%); } 40%, 84% { transform: translateX(0); } 91%, 100% { transform: translateX(100%); } }
 @keyframes fill-form-scroll { 0%, 50% { transform: translateY(0); } 64%, 100% { transform: translateY(-46.4%); } }
 /* Full-width screens (/ghg onboarding): every screen spans the step's text column, so all share one width, framed
-   like the .shot-pan screen (thin border, rounded corners). On desktop the cards are taller so more of each screen
+   like the .shot-pan screen (thin border, rounded corners); a drawn .mock panel may stand in for a screen. On desktop the cards are taller so more of each screen
    shows; a screen taller than the room left is cropped at its foot (object-fit: cover from the top), never shrunk. */
 .approach--full-shots .approach-shot { width: calc(100% - var(--num-col) - var(--num-gap)); max-width: none; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
+.approach--full-shots .mock.approach-shot { padding: var(--space-3); font-size: var(--text-small); }  /* a drawn panel in place of a screen (step 5) */
+.approach--full-shots .mock.approach-shot .mock-rules { margin-bottom: 0; }
 @media (min-width: 64rem) {
   .approach--full-shots .approach-step { height: min(46rem, calc(100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip))); }
   .approach--full-shots .approach-step:last-child { height: calc(min(46rem, 100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip)) + var(--space-4) * 2); }
   .approach--full-shots .approach-step:last-child > .approach-shot { margin-bottom: calc(var(--space-4) * 2); }  /* ends at the same line as the others while pinned */
   .approach--full-shots img.approach-shot { flex: 0 1 auto; object-fit: cover; object-position: left top; }
+  .approach--full-shots .mock.approach-shot { flex: none; }  /* a drawn panel keeps its own height */
 }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
 .approach--tight .approach-num { margin-top: -0.5rem; }  /* raised to the title's cap height, so the digit ends inside the strip */
@@ -3562,7 +3567,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .section-head, .section-head--run { max-width: 60%; }
   .section-head .headline-run { max-width: none; }
   :is(.split, .capability, .faq-split) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
-  .section-head.section-head--wide { max-width: 80%; }  /* opt-in for a long run that would wrap into a tall block at 60% (/ghg methods) */
+  .section-head.section-head--wide { max-width: 80%; }  /* opt-in for a long run that would wrap into a tall block at 60% (/ghg problem and methods) */
 }
 
 /* Security posture card (/security hero, .posture inside a .mock): the drawn card that replaced its screenshot. A

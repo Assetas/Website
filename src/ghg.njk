@@ -10,14 +10,11 @@ noindex: true
 cta:
   heading: "See your inventory calculated before the deadline asks."
   text: "Thirty minutes on your sources, methods, and field events. Bring one blowdown or unloading and we will work it through on the record."
-  second:
-    button: "Talk to our engineer"
-    url: /contact
 ---
 {#- The GHG reporting program page (Program system), for environmental leads, engineers, and executives. Order: the
     poster hero with one blowdown's calculation card over a calculation screen; the methods strip; the problem (regulatory
-    figures over the workload curve); calculated monthly (bento); the hard field events as engineering drawings; one
-    blowdown worked through (calc sheet); every source with its rule and method (spec sheet); the onboarding steps
+    figures over the workload curve); calculated monthly (bento); every number shown with its work (calc rail: one
+    blowdown worked through, then the product screens); the hard field events as engineering drawings; every source with its rule and method (spec sheet); the onboarding steps
     (approach); FAQ; the closing band.
     Regulatory facts were checked against the eCFR text of 40 CFR 98 as of Dec 4, 2026, and the Federal Register
     through Dec 7, 2026; recheck the deadline FAQ whenever EPA acts on the September 2025 reconsideration proposal.
@@ -30,7 +27,7 @@ cta:
   </div>
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Calculate every event as it happens. <span>Each source on the method its rule allows, tracked monthly, and reported in each regulator's format.</span></h1>
+      <h1 class="headline-run">Calculate every event as it happens. <span>Each source on the method its rule requires, tracked monthly, and reported in each regulator's format.</span></h1>
     </div>
     <div class="event-hero">
       <img class="event-hero-shot" src="/static/img/ghg/hero-blowdown-calc.webp" width="1600" height="795" alt="A compressor blowdown calculation in Assetas: ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, with the Eq. W-14A volume formula converted to tons of ethane, shown as entered and formatted with units.">
@@ -40,7 +37,7 @@ cta:
         <dl class="mock-fields mock-fields--filled">
           <dt>Unique physical volume</dt><dd>412 ft³</dd>
           <dt>Pressure at isolation</dt><dd>875 psig · 68 °F</dd>
-          <dt>Methane</dt><dd>84.1 mol%</dd>
+          <dt>Gas analysis</dt><dd>Basin average · 84.1% CH₄</dd>
         </dl>
         <p class="event-card-rule"><span>40 CFR 98.233(i)</span><b>Eq. W-14A</b></p>
         <p class="event-card-result"><b>12.3 tCO₂e</b><span>Calculated when the event was logged</span></p>
@@ -60,14 +57,14 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">The deadline isn't the hard part. <span>Capturing field data, mastering calculation inputs, and the labor are the real cost, especially if not performed throughout the year.</span></h2>
+    <div class="section-head section-head--run section-head--wide">
+      <h2 class="headline-run">The deadline isn't the hard part. <span>Capturing field data, mastering calculation inputs, and keeping up with rule changes are the real cost.</span></h2>
     </div>
     <div class="survey-panel">
       <ul class="stat-row stat-row--spectrum" data-count="off">
         <li><p class="stat">120</p><p>calculation formulas and variations in subpart W, Petroleum and Natural Gas Systems.</p><p class="stat-source">— 40 CFR 98, subpart W</p></li>
-        <li><p class="stat">500</p><p>calculation input types, such as emission factors, gas composition, and operational parameters.</p><p class="stat-source">— Assetas actual projects</p></li>
-        <li><p class="stat">$187,595</p><p>EPA estimated cost of compliance per reporter.</p><p class="stat-source">— <a href="https://www.federalregister.gov/documents/2024/05/14/2024-08988/greenhouse-gas-reporting-rule-revisions-and-confidentiality-determinations-for-petroleum-and-natural" target="_blank" rel="noopener">89 FR 42062 ↗</a>, Table 8, Onshore Petroleum and Natural Gas Production, 2024</p></li>
+        <li><p class="stat">500</p><p>calculation input types, such as emission factors, gas composition, and operational parameters.</p><p class="stat-source">— Assetas client projects</p></li>
+        <li><p class="stat">$187,595</p><p>EPA's estimated added annual cost per reporter from the 2024 subpart W revisions.</p><p class="stat-source">— <a href="https://www.federalregister.gov/documents/2024/05/14/2024-08988/greenhouse-gas-reporting-rule-revisions-and-confidentiality-determinations-for-petroleum-and-natural" target="_blank" rel="noopener">89 FR 42062 ↗</a>, Table 8, Onshore Petroleum and Natural Gas Production, 2024</p></li>
       </ul>
       {#- Drawn, not measured: where the team's hours go across the reporting year and the filing season after it. -#}
       <figure class="workload" data-play-once>
@@ -95,27 +92,27 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Calculated the month it happens. <span>Each event writes its emissions when it's recorded, so the year closes as it goes and the filing season is review and submit.</span></h2>
+      <h2 class="headline-run">The year closes as it goes. <span>Each event writes its emissions the month it's recorded, not in a year-end rebuild.</span></h2>
     </div>
     <ul class="bento">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">Month by month, source by source</h3>
-          <p>Calculations run automatically when data is available. Monthly fuel usage, throughput, upset flaring, and equipment blowdown emissions are written.</p>
+          <p>Calculations run as data arrives: fuel use, throughput, upset flaring, and blowdowns, every month.</p>
         </div>
-        <img class="bento-card-shot bento-card-shot--fade" src="/static/img/ghg/monthly-emissions-by-unit.webp" width="1200" height="501" loading="lazy" alt="Orchutt GP detailed emissions, rolling 12 months: engine ORCUTT GCS-ENG-K5, month by month from January 2026, with carbon dioxide in metric tons, carbon monoxide in tons, and ethane in metric tons per month, beside acetaldehyde and acrolein in pounds.">
+        <img class="bento-card-shot bento-card-shot--fade" src="/static/img/ghg/monthly-emissions-by-unit.webp" width="1200" height="501" loading="lazy" alt="Orcutt GP detailed emissions, rolling 12 months: engine ORCUTT GCS-ENG-K5, month by month from January 2026, with carbon dioxide in metric tons, carbon monoxide in tons, and ethane in metric tons per month, beside acetaldehyde and acrolein in pounds.">
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
-          <p class="mock-label">Flagged this month</p>
+          <p class="mock-label">Table A-1 · CH₄ GWP</p>
           <ul class="mock-rules">
-            <li>Run hours missing <b>Compressor C-12</b></li>
-            <li class="is-match">Volume not on record <b>BD-1192</b></li>
-            <li>Methane outside site range <b>Pad 7</b></li>
+            <li>RY2024, as filed <b>25 · held</b></li>
+            <li class="is-match">RY2025 onward <b>28</b></li>
+            <li>Emission factors <b>Stored per result</b></li>
           </ul>
         </div>
-        <h3 class="h4">Checked every month</h3>
-        <p>Missing inputs and outliers surface the month they happen, while the person who knows the answer still remembers it.</p>
+        <h3 class="h4">Factor versions held</h3>
+        <p>GWPs and emission factors are stored with each result, so a Table A-1 change never rewrites a year you already filed.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
@@ -136,6 +133,84 @@ cta:
         <p>December closes like every other month. What's left is review, certification, and submission.</p>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="section" id="show-your-work">
+  <div class="container split split--top">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Every number shows its work. <span>Each result carries its method, its inputs, and its checks, so the number you file is one you can defend.</span></h2>
+      </div>
+      <p>Every source runs on the method its rule requires, every input shows its value, and every result is validated before it reaches the report. A missing factor is flagged on the asset, not found by the verifier.</p>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>The right method for each source</h3><p>Calculation groups tie each asset to the rules it reports under: subpart C, subpart W, or a state inventory.</p></li>
+        <li><h3>Inputs you can trace</h3><p>Each calculation lists its equation and every input behind it: emission factor, heating value, fuel use, and runtime.</p></li>
+        <li><h3>Errors caught before filing</h3><p>Results that fail validation are marked invalid. Inputs with no value for part of the period show as warnings on the asset.</p></li>
+      </ul>
+    </div>
+    {#- Five slides in a rail (rail.js): the method, the calculation group, one calculation's inputs and equation, the
+        emission list with a result marked invalid, and the asset's input warnings. Steps on every 6 s, stays 10 s on the
+        last two, then back to the first; holds under the pointer or focus. -#}
+    <div class="calc-stage">
+      <div class="rail rail--calc" role="group" aria-label="One calculation in Assetas" data-rail-auto="6">
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <ul class="rail-track" tabindex="0">
+          <li class="calc-slide" data-play-once>
+            <p class="calc-frame-label">Calculation method</p>
+            <div class="calc-sheet">
+              <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
+              <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
+              <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
+              <table class="calc-inputs">
+                <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
+                <tbody>
+                  <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
+                  <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
+                  <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
+                  <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
+                  <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
+                  <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Basin average gas analysis</td></tr>
+                </tbody>
+              </table>
+              <ol class="calc-steps">
+                <li>Natural gas <b>27,181 scf</b></li>
+                <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
+                <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
+                <li>0.439 t × GWP 28 + 0.017 t</li>
+              </ol>
+              <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
+            </div>
+          </li>
+          <li class="calc-slide">
+            <p class="calc-frame-label">Calculation group (compressor blowdowns)</p>
+            <img class="calc-frame-shot" src="/static/img/ghg/calc-group-combustion.webp" width="1200" height="1486" loading="lazy" alt="A calculation group in Assetas, CO EI | Compressor Blowdown: the Colorado emission inventory for compressor blowdowns, managed by Jane Roberts, for compressors, with its calculations for ethane, methane, carbon monoxide, carbon dioxide, and nitrous oxide per event.">
+          </li>
+          <li class="calc-slide">
+            <p class="calc-frame-label">Individual calculation with inputs and equation</p>
+            <img class="calc-frame-shot" src="/static/img/ghg/calc-inputs-equation.webp" width="1200" height="1261" loading="lazy" alt="One calculation in Assetas: five inputs, ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, each tied to its source field, with the formula as entered and formatted.">
+          </li>
+          <li class="calc-slide" data-rail-hold="10">
+            <p class="calc-frame-label">Emission results with validation</p>
+            <div class="calc-shot-wrap">
+              <img class="calc-frame-shot" src="/static/img/ghg/emission-list-validation.webp" width="1200" height="1047" loading="lazy" alt="An emission list in Assetas for the engine Orcutt AGC-ENG224: monthly acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC results, each with the calculation that produced it, and a February acetaldehyde result flagged invalid.">
+              <svg class="calc-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
+            </div>
+          </li>
+          <li class="calc-slide" data-rail-hold="10">
+            <p class="calc-frame-label">Error validation</p>
+            <img class="calc-frame-shot" src="/static/img/ghg/engine-warnings.webp" width="1200" height="1230" loading="lazy" alt="Warnings on engine asset Orcutt AGC-ENG224 in Assetas: five calculation inputs with no value for part of the period from 2006-01-15, among them control efficiency, the C2H6, CH4 and N2O emission factors, and heating value, each linked to the asset's properties.">
+          </li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -242,84 +317,6 @@ cta:
   </div>
 </section>
 
-<section class="section" id="show-your-work">
-  <div class="container split split--top">
-    <div>
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Every tonne shows its work. <span>Each result carries its method, its inputs, and its checks, so the number you file is one you can defend.</span></h2>
-      </div>
-      <p>Every source runs on the method its rule requires, every input shows its value, and every result is validated before it reaches the report. A missing factor is flagged on the asset, not found by the verifier.</p>
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>The right method for each source</h3><p>Calculation groups tie each asset to the rules it reports under: subpart C, subpart W, or a state inventory.</p></li>
-        <li><h3>Inputs you can trace</h3><p>Each calculation lists its equation and every input behind it: emission factor, heating value, fuel use, and runtime.</p></li>
-        <li><h3>Errors caught before filing</h3><p>Results that fail validation are marked invalid. Inputs with no value for part of the period show as warnings on the asset.</p></li>
-      </ul>
-    </div>
-    {#- Five slides in a rail (rail.js): the method, the calculation group, one calculation's inputs and equation, the
-        emission list with a result marked invalid, and the asset's input warnings. Steps on every 6 s, stays 10 s on the
-        last two, then back to the first; holds under the pointer or focus. -#}
-    <div class="calc-stage">
-      <div class="rail rail--calc" role="group" aria-label="One calculation in Assetas" data-rail-auto="6">
-        <div class="rail-controls">
-          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous slide">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="next" aria-label="Next slide">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-          </button>
-        </div>
-        <ul class="rail-track" tabindex="0">
-          <li class="calc-slide" data-play-once>
-            <p class="calc-frame-label">Calculation method</p>
-            <div class="calc-sheet">
-              <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
-              <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
-              <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
-              <table class="calc-inputs">
-                <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
-                <tbody>
-                  <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
-                  <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
-                  <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
-                  <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
-                  <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
-                  <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Facility gas analysis</td></tr>
-                </tbody>
-              </table>
-              <ol class="calc-steps">
-                <li>Natural gas <b>27,181 scf</b></li>
-                <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
-                <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
-                <li>0.439 t × GWP 28 + 0.017 t</li>
-              </ol>
-              <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
-            </div>
-          </li>
-          <li class="calc-slide">
-            <p class="calc-frame-label">Calculation grouping (combustion-related)</p>
-            <img class="calc-frame-shot" src="/static/img/ghg/calc-group-combustion.webp" width="1200" height="1486" loading="lazy" alt="A calculation group in Assetas, CO EI | Compressor Blowdown: the Colorado emission inventory for compressor blowdowns, managed by Jane Roberts, for compressors, with its calculations for ethane, methane, carbon monoxide, carbon dioxide, and nitrous oxide per event.">
-          </li>
-          <li class="calc-slide">
-            <p class="calc-frame-label">Individual calculation with inputs and equation</p>
-            <img class="calc-frame-shot" src="/static/img/ghg/calc-inputs-equation.webp" width="1200" height="1261" loading="lazy" alt="One calculation in Assetas: five inputs, ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, each tied to its source field, with the formula as entered and formatted.">
-          </li>
-          <li class="calc-slide" data-rail-hold="10">
-            <p class="calc-frame-label">Emission results with validation</p>
-            <div class="calc-shot-wrap">
-              <img class="calc-frame-shot" src="/static/img/ghg/emission-list-validation.webp" width="1200" height="1047" loading="lazy" alt="An emission list in Assetas for the engine Orcutt AGC-ENG224: monthly acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC results, each with the calculation that produced it, and a February acetaldehyde result flagged invalid.">
-              <svg class="calc-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
-            </div>
-          </li>
-          <li class="calc-slide" data-rail-hold="10">
-            <p class="calc-frame-label">Error validation</p>
-            <img class="calc-frame-shot" src="/static/img/ghg/engine-warnings.webp" width="1200" height="1230" loading="lazy" alt="Warnings on engine asset Orcutt AGC-ENG224 in Assetas: five calculation inputs with no value for part of the period from 2006-01-15, among them control efficiency, the C2H6, CH4 and N2O emission factors, and heating value, each linked to the asset's properties.">
-          </li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="section section--surface" id="methods">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
@@ -355,32 +352,40 @@ cta:
     <div class="approach approach--tight approach--narrow-lead approach--full-shots">
       <div class="approach-lead">
         <img class="approach-photo approach-photo--right" src="/static/img/ghg/gas-plant-stacks.webp" width="1200" height="627" loading="lazy" alt="">
-        <h2>From kickoff to data submission. We do the engineering; your team reviews it.</h2>
+        <h2 class="headline-run">From kickoff to first submission. <span>We do the engineering; your team reviews it.</span></h2>
         <a class="text-action" href="/emissions">See the Emissions module</a>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Map facilities to the rule. <span>Your operations sorted into subpart W segments and basins, each checked against the 25,000-tonne threshold.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Map facilities to the rule. <span>Your operations sorted into subpart W segments and basins, each checked against the 25,000 metric ton CO₂e threshold.</span></h3></div>
           <img class="approach-shot" src="/static/img/ghg/facility-ghg-attributes.webp" width="1200" height="746" loading="lazy" alt="GHG attributes on a facility record in Assetas: industry segment onshore petroleum and natural gas production, 98.230(a)(2); basin 595, Piceance Basin; sub-basin Garfield, CO (45); formation type other tight reservoir rock; owner and operator Assetas Exploration.">
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Load every source as an asset. <span>Pneumatics, tanks, compressors, dehydrators, and wells, each with the attributes its equation reads.</span></h3></div>
-          <div class="approach-shot shot-pan shot-pan--calc" data-loop>
-            <img src="/static/img/ghg/engine-calculation-groups.webp" width="1340" height="1704" loading="lazy" alt="An engine record in Assetas, Orcutt AGC-ENG224, a Caterpillar CAT-3508 at Orcutt Hill Compressor Station, scrolled to its calculation groups: Engine Emissions, and 40 CFR Part 98 subpart C for general stationary fuel combustion sources.">
+          <div class="approach-shot shot-pan shot-pan--props" data-loop>
+            <img src="/static/img/ghg/engine-calculation-groups.webp" width="1340" height="1704" loading="lazy" alt="An engine record in Assetas, Orcutt AGC-ENG224, a Caterpillar CAT-3508 at Orcutt Hill Compressor Station, scrolled past its details to its Properties card, the 16 inputs its calculations read.">
             <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
           </div>
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Choose each method and write it down. <span>One calculation method per source type, recorded in the GHG Monitoring Plan that 98.3(g)(5) requires.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Choose each method. <span>Methods set per source type and per source, so federal, state, permit, and ESG protocols run side by side.</span></h3></div>
           <img class="approach-shot" src="/static/img/ghg/engine-calc-groups-list.webp" width="824" height="856" loading="lazy" alt="Calculation groups on engine asset Orcutt AGC-ENG224 in Assetas: Colorado Emission Inventory natural gas combustion and Combustion engines, both active 2006-01-15, and 40 CFR Part 98 subpart C general stationary fuel combustion, active 2026-01-01.">
         </li>
         <li class="approach-step" style="--i: 3">
-          <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA and historian tags, production accounting, gas analyses, and Trek field forms, mapped to each equation's variables.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA and historian tags, production accounting, gas analyses, and <a class="text-link" href="/trek">Trek</a> field event data, mapped to each equation's variables.</span></h3></div>
           <img class="approach-shot" src="/static/img/ghg/engine-telemetry-tags.webp" width="1200" height="1024" loading="lazy" alt="Telemetry tags on engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in degrees Fahrenheit, and a digital sensor count in four-hour blocks, all on Mountain Standard Time.">
         </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>Query invalid calculations. <span>Exception reporting, data gaps, and errors.</span></h3></div>
-          <img class="approach-shot" src="/static/img/ghg/engine-warnings.webp" width="1200" height="1230" loading="lazy" alt="Warnings on engine asset Orcutt AGC-ENG224 in Assetas: five calculation inputs with no value for part of the period from 2006-01-15, among them control efficiency, the C2H6, CH4 and N2O emission factors, and heating value, each linked to the asset's properties.">
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Review, certify, and submit. <span>Exception reports clear data gaps and errors first; your designated representative certifies in e-GGRT.</span></h3></div>
+          <div class="approach-shot mock">
+            <p class="mock-label">Reporting year 2025 · Ready to certify</p>
+            <ul class="mock-rules">
+              <li>Open exceptions <b>0</b></li>
+              <li>Invalid results <b>0</b></li>
+              <li>Data gaps substituted under 98.235 <b>Kept with each result</b></li>
+              <li class="is-match">Certify and submit <b>e-GGRT</b></li>
+            </ul>
+          </div>
         </li>
       </ol>
     </div>
@@ -390,7 +395,7 @@ cta:
 <section class="section">
   <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What engineers ask before they switch. <span>The rule, the methods, and who signs.</span></h2>
+      <h2 class="headline-run">What teams ask before they switch. <span>The rule, the methods, and who signs.</span></h2>
     </div>
     <div class="faq">
       <details>
