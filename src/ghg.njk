@@ -18,13 +18,12 @@ cta:
     poster hero with one blowdown's calculation card over a calculation screen; the methods strip; the problem (regulatory
     figures over the workload curve); calculated monthly (bento); the hard field events as engineering drawings; one
     blowdown worked through (calc sheet); every source with its rule and method (spec sheet); the onboarding steps
-    (approach); proof; FAQ; the closing band.
+    (approach); FAQ; the closing band.
     Regulatory facts were checked against the eCFR text of 40 CFR 98 as of Dec 4, 2026, and the Federal Register
     through Dec 7, 2026; recheck the deadline FAQ whenever EPA acts on the September 2025 reconsideration proposal.
     The blowdown figures (BD-1187) are illustrative but computed exactly: W-14A, then W-35 and W-36, with
     Table A-1 GWPs. If any input changes, recompute every figure in the hero card and the calc sheet.
-    Every .shot-slot waits for a real screen; the story section waits for a sourced client quote and figures. Until
-    both are in, the page stays hidden: sitemap: false, noindex, and no link from the Programs menu or /programs. -#}
+    The page stays hidden until it goes live: sitemap: false, noindex, and no link from the Programs menu or /programs. -#}
 <section class="hero hero--poster hero--product hero--blue-photo">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/ghg/hero-compressor-engine.webp" width="1280" height="960" alt="">
@@ -352,9 +351,8 @@ cta:
 
 <section class="section" id="onboarding">
   <div class="container">
-    {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. Steps 4 and 5
-        wait for real screens (.shot-slot). -#}
-    <div class="approach approach--narrow-lead">
+    {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. -#}
+    <div class="approach approach--tight approach--narrow-lead approach--full-shots">
       <div class="approach-lead">
         <img class="approach-photo approach-photo--right" src="/static/img/ghg/gas-plant-stacks.webp" width="1200" height="627" loading="lazy" alt="">
         <h2>From kickoff to data submission. We do the engineering; your team reviews it.</h2>
@@ -378,36 +376,13 @@ cta:
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA and historian tags, production accounting, gas analyses, and Trek field forms, mapped to each equation's variables.</span></h3></div>
-          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>Input mapping: an equation's variables, each linked to its historian tag, record field, or form question.</p></figure>
+          <img class="approach-shot" src="/static/img/ghg/engine-telemetry-tags.webp" width="1200" height="1024" loading="lazy" alt="Telemetry tags on engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in degrees Fahrenheit, and a digital sensor count in four-hour blocks, all on Mountain Standard Time.">
         </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>Rerun last year, then go live. <span>We recalculate your last filed year and reconcile it source by source before the first live month.</span></h3></div>
-          <figure class="shot-slot" style="--ratio: 16 / 10"><b>Screenshot</b><p>Reconciliation: last year's filed totals beside the Assetas recalculation, by source type, with each variance explained.</p></figure>
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Query invalid calculations. <span>Exception reporting, data gaps, and errors.</span></h3></div>
+          <img class="approach-shot" src="/static/img/ghg/engine-warnings.webp" width="1200" height="1230" loading="lazy" alt="Warnings on engine asset Orcutt AGC-ENG224 in Assetas: five calculation inputs with no value for part of the period from 2006-01-15, among them control efficiency, the C2H6, CH4 and N2O emission factors, and heating value, each linked to the asset's properties.">
         </li>
       </ol>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    {#- Placeholder: no sourced GHG client quote or figures yet. Replace the bracketed text with a client's own words and
-        numbers, or remove the .story and keep the logo strip. -#}
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Operators run their air programs on Assetas. <span>[Placeholder: whose results these are, e.g. "Reported by clients running subpart W on Assetas."]</span></h2>
-    </div>
-    <div class="story">
-      <figure class="story-quote">
-        <div class="story-glass">
-          <blockquote>[Placeholder: a GHG client's quote about the inventory or the filing season.]</blockquote>
-          <figcaption>[Client, state]</figcaption>
-        </div>
-      </figure>
-      <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
-        <li><p class="stat">[00%]</p><p>[Placeholder: a sourced client figure]</p></li>
-        <li><p class="stat">[00%]</p><p>[Placeholder: a sourced client figure]</p></li>
-        <li><p class="stat">[00]</p><p>[Placeholder: a sourced client figure]</p></li>
-      </ul>
     </div>
   </div>
 </section>
