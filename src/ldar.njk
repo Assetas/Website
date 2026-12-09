@@ -94,10 +94,10 @@ cta:
           <p class="mock-label">Rule applied: facility type + state</p>
           <ul class="mock-rules">
             <li>Well site · Utah <b>R307-509</b></li>
-            <li class="is-match">Compressor station · Colorado <b>Reg 7 + OOOOb</b></li>
+            <li class="is-match">Compressor station · Utah <b>NSPS OOOOb</b></li>
             <li>Gas plant · Federal <b>NSPS OOOOb</b></li>
           </ul>
-          <ol class="mock-timeline mock-timeline--due"><li class="is-done">Found <span>Oct 13</span></li><li class="is-done">Repaired <span>Oct 15</span></li><li class="is-now">Retest <span class="mock-chip mock-chip--amber">Due in 4 days</span></li><li>Verified <span>Closes the finding</span></li></ol>
+          <ol class="mock-timeline mock-timeline--due"><li class="is-done">Found <span>Oct 13</span></li><li class="is-done">Repair attempt <span>Oct 15</span></li><li class="is-now">Repaired and Verification <span>Oct 18</span> <span class="mock-chip mock-chip--amber">Due 5 days from initial inspection</span></li></ol>
         </div>
         <h3 class="h4">Intelligence compliance</h3>
         <p>Repair, retest, and verification logic run against the regulations that apply to each asset.</p>
@@ -143,7 +143,7 @@ cta:
           </div>
         </div>
         <h3 class="h4">Exported from ongoing enterprise data</h3>
-        <p>Reports come from tracked data, not calculated before submission, and mapped onto agency reporting formats.</p>
+        <p>Emissions tracked monthly, not calculated before submission, and mapped onto agency reporting formats.</p>
       </li>
     </ul>
   </div>
@@ -152,7 +152,7 @@ cta:
 <section class="section" id="what-it-is-worth">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your last survey sets the clock on the next leak. <span>Subpart W counts a leak as open since the last survey, or all year if you surveyed once.</span></h2>
+      <h2 class="headline-run">Your last survey sets the clock on the next leak. <span>More frequent surveys find leaks sooner and shorten how long each one counts as open, so your subpart W emissions are more precise.</span></h2>
     </div>
     <ul class="top-cards">
       <li class="top-card top-card--wide">
@@ -160,8 +160,8 @@ cta:
         <figure class="leak-clock">
           <figcaption>How long a found leak counts as open</figcaption>
           <div>
-            <p class="leak-clock-label"><b>Surveyed once</b> — all year</p>
-            <span class="leak-clock-track"><span class="leak-clock-fill" style="--from:0%;--to:100%"></span></span>
+            <p class="leak-clock-label"><b>Surveyed once</b> — year-to-date</p>
+            <span class="leak-clock-track"><span class="leak-clock-fill" style="--from:0%;--to:75%"></span><i style="--at:75%"></i></span>
           </div>
           <div>
             <p class="leak-clock-label"><b>Surveyed quarterly</b> — since the last survey</p>
@@ -171,8 +171,8 @@ cta:
           <p class="leak-clock-key"><span class="leak-clock-key-open">Counted as open</span><span class="leak-clock-key-survey">Survey</span></p>
         </figure>
         </div>
-        <h3>Shorter assumed duration</h3>
-        <p>More documented surveys, shorter windows.</p>
+        <h3>Found sooner, repaired on time</h3>
+        <p>Find leaks sooner, then repair and verify each one inside its rule's window, which differs by state.</p>
       </li>
       <li class="top-card top-card--fill">
         <p class="top-card-cite">40 CFR 98.233(q)</p>
@@ -180,11 +180,11 @@ cta:
       </li>
       <li class="top-card">
         <h3>Consistent inventory inputs</h3>
-        <p>Closures write the fugitive emission record as the work happens.</p>
+        <p>Verification and closure log the calculation input data for component type, service, and leak duration.</p>
       </li>
       <li class="top-card">
         <h3>Proof on the same record</h3>
-        <p>Repair, retest, and verification sit with the finding.</p>
+        <p>Leak details, repair, and verification sit with the finding.</p>
       </li>
     </ul>
   </div>
@@ -193,7 +193,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Operators run precise air programs on Assetas. <span>Reported by clients running LDAR and AVO tracking in production.</span></h2>
+      <h2 class="headline-run">Operators run precise air programs in Assetas. <span>These results come from clients tracking their LDAR and AVO programs with us.</span></h2>
     </div>
     <div class="story">
       <figure class="story-quote">
@@ -202,11 +202,14 @@ cta:
           <figcaption>Laramie Energy, Colorado</figcaption>
         </div>
       </figure>
-      <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
-        <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">— Laramie Energy</p></li>
-        <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p></li>
-        <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
-      </ul>
+      <div>
+        <p class="story-stats-label">Laramie Energy on Assetas</p>
+        <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+          <li><p class="stat">33%</p><p>less field inspection time</p></li>
+          <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p></li>
+          <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -214,32 +217,40 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2>What operators ask about the record.</h2>
+      <h2>FAQ</h2>
     </div>
     <div class="faq">
       <details>
         <summary>How does survey cadence change what we report?</summary>
-        <div><p>A leak counts from the last survey to the day it was found, or the whole year after a single survey. More documented surveys, shorter windows.</p></div>
+        <div><p>A leak counts from the last survey to the day it was found, or from January 1 to the survey date after a single survey. More documented surveys, shorter windows.</p></div>
       </details>
       <details>
-        <summary>Federal rules in one state, a stricter program in another. Two systems?</summary>
-        <div><p>No. Intervals, repair loops, and required fields vary by facility and program inside one record set, and <a class="text-link" href="/programs">LDAR and SPCC programs</a> share it.</p></div>
-      </details>
-      <details>
-        <summary>Federal rules are in flux. Why tighten the program now?</summary>
-        <div><p>States and buyers did not move with them. Both still ask for a verifiable record at the component.</p></div>
-      </details>
-      <details>
-        <summary>Does the EU Methane Regulation reach us through European buyers?</summary>
-        <div><p>Yes. EU importers need MRV equivalent to the EU's own, such as OGMP 2.0 Level 5, which is built from component records. That is the record Assetas keeps.</p></div>
+        <summary>Can the program differ by facility type and state?</summary>
+        <div><p>Yes. Survey intervals, repair deadlines, and required fields follow each site's facility type and state rules, such as a Utah well site under R307-509 or a gas plant under NSPS OOOOb, all in one record set.</p></div>
       </details>
       <details>
         <summary>Can we bring our existing history in?</summary>
         <div><p>Yes. Bring an export of your leak log and we will show you what maps directly.</p></div>
       </details>
       <details>
-        <summary>How does the assistant handle a regulatory question?</summary>
-        <div><p>It works on your records and the regulatory text, and shows what it read.</p></div>
+        <summary>My LDAR team lead is on leave. Can someone else take over?</summary>
+        <div><p>Yes. Reroute their auto-dispatched LDAR inspections to another staff member for as long as they're out.</p></div>
+      </details>
+      <details>
+        <summary>How do I know which leak repairs are overdue?</summary>
+        <div><p>Dashboards show them by route and location, and Assetas can email a daily or weekly report of leak findings by route to the staff who own them.</p></div>
+      </details>
+      <details>
+        <summary>Can I reassign leak repairs from one staff member to another?</summary>
+        <div><p>Yes. See which staff are responsible for which leaks, and reassign them.</p></div>
+      </details>
+      <details>
+        <summary>A leak is on Delay of Repair while parts are on order. How will my staff know?</summary>
+        <div><p>The leak record keeps the running correspondence between the office and the field, online or offline.</p></div>
+      </details>
+      <details>
+        <summary>Can we run one-off LDAR inspections, or must they all be scheduled?</summary>
+        <div><p>Run one on demand anytime. It doesn't change the existing LDAR dispatch schedule.</p></div>
       </details>
     </div>
   </div>
