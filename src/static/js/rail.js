@@ -5,7 +5,8 @@
    as a click on the card's link). With data-rail-auto="<seconds>" on the .rail (/reporting views), the row also
    steps one card on by itself every few seconds and goes back to the start after the last; it holds while the
    pointer is over the rail, while anything in it has focus, while it's offscreen, and during a drag, and never runs
-   with reduced motion. data-rail-drag="off" on the .rail (/assets client stories) turns mouse dragging off and keeps
+   with reduced motion. A slide with data-rail-hold="<seconds>" (/ghg calc panel) stays that long instead before
+   the next step. The slide in view carries .is-current, so its CSS can play something on arrival. data-rail-drag="off" on the .rail (/assets client stories) turns mouse dragging off and keeps
    the arrow cursor; arrows, keys, and touch swiping still work. */
 (function () {
   var rails = document.querySelectorAll(".rail");
@@ -32,6 +33,7 @@
       next.disabled = track.scrollLeft >= max - 1;
       // Tabs that name each slide ([data-rail-to], home client quotes): mark the one in view
       var current = Math.round(track.scrollLeft / step());
+      Array.prototype.forEach.call(track.children, function (slide, i) { slide.classList.toggle("is-current", i === current); });
       tabs.forEach(function (tab) {
         var on = +tab.getAttribute("data-rail-to") === current;
         tab.classList.toggle("is-current", on);
@@ -50,17 +52,21 @@
         e.preventDefault();
         var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         track.scrollTo({ left: +tab.getAttribute("data-rail-to") * step(), behavior: still ? "auto" : "smooth" });
+        restart();
       });
     });
 
-    prev.addEventListener("click", function () { go(-1); });
-    next.addEventListener("click", function () { go(1); });
+    // A manual step restarts the auto-advance clock (set below when data-rail-auto is on), so the two never stack
+    var restart = function () {};
+    prev.addEventListener("click", function () { go(-1); restart(); });
+    next.addEventListener("click", function () { go(1); restart(); });
 
     // Arrow keys move one card at a time while the row (or a link in it) has focus
     track.addEventListener("keydown", function (e) {
       if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
       e.preventDefault();
       go(e.key === "ArrowRight" ? 1 : -1);
+      restart();
     });
 
     // Mouse drag: the row follows the pointer; snapping is off while dragging and back on
@@ -93,6 +99,7 @@
       track.classList.remove("is-dragging");
       var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       track.scrollTo({ left: to * w, behavior: still ? "auto" : "smooth" });
+      restart();
       // The click that follows this release (if any) is swallowed below; clear the flag after it
       setTimeout(function () { moved = false; }, 0);
     });
@@ -114,12 +121,22 @@
       if ("IntersectionObserver" in window) {
         new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; }, { threshold: 0.3 }).observe(rail);
       } else inView = true;
-      setInterval(function () {
-        if (hovered || focused || !inView || dragging || !track.classList.contains("is-draggable")) return;
-        var max = track.scrollWidth - track.clientWidth;
-        if (track.scrollLeft >= max - 1) track.scrollTo({ left: 0, behavior: "smooth" });
-        else go(1);
-      }, every * 1000);
+      // Each step waits on the slide in view: its data-rail-hold, or the rail's interval. A held step waits again.
+      var timer;
+      var tick = function () {
+        clearTimeout(timer);
+        var slide = track.children[Math.round(track.scrollLeft / step())];
+        var wait = parseFloat(slide && slide.getAttribute("data-rail-hold")) || every;
+        timer = setTimeout(function () {
+          if (hovered || focused || !inView || dragging || !track.classList.contains("is-draggable")) return tick();
+          var max = track.scrollWidth - track.clientWidth;
+          if (track.scrollLeft >= max - 1) track.scrollTo({ left: 0, behavior: "smooth" });
+          else go(1);
+          timer = setTimeout(tick, 800);  // after the scroll settles, time the slide it lands on
+        }, wait * 1000);
+      };
+      restart = function () { clearTimeout(timer); timer = setTimeout(tick, 800); };
+      tick();
     }
 
     track.addEventListener("scroll", update, { passive: true });

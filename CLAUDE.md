@@ -64,7 +64,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | Script | Flag | Pages | Does |
 |---|---|---|---|
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
-| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`) |
+| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/ghg`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`, per-slide `data-rail-hold`) |
 | `flow.js` | `flow` | home | The product film; all its timing is in the markup |
 | `tour.js` | `tour` | `/assets`, `/trek` | Chapter list that jumps the tour video |
 | `survey.js` | `survey` | `/ldar` | Canvas survey diagram with a pause button |

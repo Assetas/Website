@@ -2273,25 +2273,24 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Calc sheet (/ghg "Every tonne shows its work"): one event worked through as an engineer would check it, on the gray
    stage of the /spcc plan sheet: the rule and equation, each input with the record it came from, the steps, and the
    result. The result pill appears once on scroll-in (data-play-once); at rest it shows.
-   The stage holds three labeled frames (.calc-frame): the calc sheet (the method), then two screens (.calc-frame-shot:
-   its configuration in Assetas, then the emissions it wrote). With data-loop they stack in one cell and crossfade on a
-   27 s cycle: 6 s on each of the first two, 9 s on the results, each change a 1 s fade out and a 1 s fade in, then back to the method. The screens are
-   wider than the stage and run off its right edge, so their text stays readable. Every frame sits at the stage's upper left. Without JS, with reduced motion, the
-   three frames stand in a column. */
-.calc-stage { position: relative; display: grid; gap: var(--space-4); overflow: clip; padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
-.calc-frame { min-width: 0; margin: 0; }
-.calc-frame:first-child { width: 100%; max-width: 34rem; }
+   The stage holds a card rail (.rail--calc, rail.js) of four labeled slides (.calc-slide), one in view at a time:
+   the calc sheet (the method), then three product screens (.calc-frame-shot): the calculation group, one
+   calculation's inputs and equation, and the emission list, where an amber ring (.calc-ring) circles the result
+   marked invalid. Arrows, keys, and drag move it; it steps on by itself every 6 s, stays 10 s on the last
+   (data-rail-hold), returns to the first, and holds under the pointer. The ring draws each time its slide arrives
+   (.is-current); without JS it shows drawn. Each screen fills its slide's width from the upper left. */
+.calc-stage { padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
+.rail--calc .rail-track { grid-auto-columns: 100%; gap: var(--space-3); padding: 0 0 var(--space-2); margin-inline: 0; align-items: start; }  /* no side padding: each slide snaps flush to the stage edge */
+.rail--calc .rail-track > * { height: auto; }
+.calc-slide { min-width: 0; }
 .calc-frame-label { margin: 0 0 var(--space-1); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
-.calc-frame-shot { display: block; width: var(--shot-width, 160%); max-width: none; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
-.calc-frame:last-of-type .calc-frame-shot { --shot-width: 125%; }  /* the results crop (Date, Calculation, Formula) is already narrow */
-.calc-stage:has(> .loop-toggle) .calc-frame { grid-area: 1 / 1; align-self: start; animation: calc-frame-1 27s var(--ease-in-out) infinite; }
-.calc-stage:has(> .loop-toggle) .calc-frame:nth-of-type(2) { opacity: 0; animation-name: calc-frame-2; }
-.calc-stage:has(> .loop-toggle) .calc-frame:nth-of-type(3) { opacity: 0; animation-name: calc-frame-3; }
-.calc-stage:is(.is-paused, .is-offscreen) .calc-frame { animation-play-state: paused; }
-.calc-stage .loop-toggle { top: auto; bottom: var(--space-2); right: var(--space-2); z-index: 1; }
-@keyframes calc-frame-1 { 0%, 22.22% { opacity: 1; } 25.93%, 96.3% { opacity: 0; } 100% { opacity: 1; } }  /* 1 s out, then the next 1 s in */
-@keyframes calc-frame-2 { 0%, 25.93% { opacity: 0; } 29.63%, 51.85% { opacity: 1; } 55.56%, 100% { opacity: 0; } }
-@keyframes calc-frame-3 { 0%, 55.56% { opacity: 0; } 59.26%, 92.59% { opacity: 1; } 96.3%, 100% { opacity: 0; } }
+.calc-slide > .calc-sheet { max-width: none; margin: 0; }
+.calc-frame-shot { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); -webkit-user-drag: none; }
+.calc-shot-wrap { position: relative; }
+.calc-ring { position: absolute; left: 74.6%; top: 70.9%; width: 9.6%; height: 5.8%; overflow: visible; pointer-events: none; }  /* around the Invalid badge, in the image's own proportions */
+.calc-ring path { fill: none; stroke: var(--color-amber); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.rail-track.is-draggable .calc-slide:not(.is-current) .calc-ring path { stroke-dashoffset: 1; }
+.rail-track.is-draggable .calc-slide.is-current .calc-ring path { transition: stroke-dashoffset 1.2s 0.9s var(--ease); }
 .calc-sheet { max-width: 34rem; margin-inline: auto; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); font-size: var(--text-small); }
 .calc-sheet-kicker { margin: 0 0 0.3rem; font-weight: 700; color: var(--color-accent-text); }  /* no uppercase: CFR paragraph letters are lowercase */
 .calc-sheet-title { margin: 0 0 var(--space-2); font-weight: 700; color: var(--color-text); }
@@ -2308,9 +2307,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .calc-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1); padding-top: var(--space-2); border-top: 2px solid var(--color-rule); }
 .calc-result p { margin: 0; color: var(--color-muted); }
 .calc-result b { padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-on-fill); font-size: var(--text-body); font-weight: 800; font-variant-numeric: tabular-nums; }
-.calc-stage.is-armed .calc-result b { opacity: 0; transform: scale(0.85); }
-.calc-stage.is-armed.is-in .calc-result b { opacity: 1; transform: none; transition: opacity 0.3s 0.8s, transform 0.4s 0.8s var(--ease-spring); }
-@media (max-width: 40rem) { .calc-stage { padding: var(--space-2) var(--space-1); } .calc-sheet { padding: var(--space-2); } }  /* phones: room for the source column */
+.calc-slide.is-armed .calc-result b { opacity: 0; transform: scale(0.85); }
+.calc-slide.is-armed.is-in .calc-result b { opacity: 1; transform: none; transition: opacity 0.3s 0.8s, transform 0.4s 0.8s var(--ease-spring); }
+@media (max-width: 40rem) { .calc-stage { padding: var(--space-2); } .calc-sheet { padding: var(--space-2); } }  /* phones: room for the source column */
 
 /* Stat row (/ldar): big numbers side by side, split by thin rules instead of boxed cards.
    --stack lists them down a column with rules between. */

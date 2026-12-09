@@ -4,6 +4,7 @@ title: "GHG Reporting Software for Subpart W & AP-42 | Assetas"
 description: "Subpart W, subpart C, and AP-42 emissions calculated as field events happen: liquids unloading, blowdowns, completions, and flares, traced to each input."
 permalink: /ghg.html
 pageClass: page--spacious
+rail: true
 sitemap: false
 noindex: true
 cta:
@@ -255,42 +256,63 @@ cta:
         <li><h3>Versions held</h3><p>GWPs and factors are stored with the result, so a Table A-1 change never rewrites last year.</p></li>
       </ul>
     </div>
-    {#- Three frames on a slow crossfade (data-loop): the method, its configuration in Assetas, and the results. -#}
-    <div class="calc-stage" data-play-once data-loop>
-      <figure class="calc-frame">
-        <figcaption class="calc-frame-label">Calculation method</figcaption>
-        <div class="calc-sheet">
-          <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
-          <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
-          <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
-          <table class="calc-inputs">
-            <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
-            <tbody>
-              <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
-              <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
-              <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
-              <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
-              <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
-              <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Facility gas analysis</td></tr>
-            </tbody>
-          </table>
-          <ol class="calc-steps">
-            <li>Natural gas <b>27,181 scf</b></li>
-            <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
-            <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
-            <li>0.439 t × GWP 28 + 0.017 t</li>
-          </ol>
-          <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
+    {#- Four slides in a rail (rail.js): the method, the calculation group, one calculation's inputs and equation, and
+        the emission list with a result marked invalid. Steps on every 6 s, stays 10 s on the last, then back to the
+        first; holds under the pointer or focus. -#}
+    <div class="calc-stage">
+      <div class="rail rail--calc" role="group" aria-label="One calculation in Assetas" data-rail-auto="6">
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next slide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
         </div>
-      </figure>
-      <figure class="calc-frame">
-        <figcaption class="calc-frame-label">Assetas configuration</figcaption>
-        <img class="calc-frame-shot" src="/static/img/ghg/hero-blowdown-calc.webp" width="1600" height="795" loading="lazy" alt="A compressor blowdown calculation configured in Assetas: five inputs, ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, each tied to its source field, with the formula as entered and formatted.">
-      </figure>
-      <figure class="calc-frame">
-        <figcaption class="calc-frame-label">Resultant emissions</figcaption>
-        <img class="calc-frame-shot" src="/static/img/ghg/blowdown-emissions.webp" width="1393" height="435" loading="lazy" alt="Compressor blowdown emissions in Assetas: three results from August and October 2025, each with the CO₂ per-event calculation and the formula that produced it.">
-      </figure>
+        <ul class="rail-track" tabindex="0">
+          <li class="calc-slide" data-play-once>
+            <p class="calc-frame-label">Calculation method</p>
+            <div class="calc-sheet">
+              <p class="calc-sheet-kicker">40 CFR 98.233(i) · Blowdown vent stacks</p>
+              <p class="calc-sheet-title">BD-1187 · Compressor station 7, unit 2</p>
+              <p class="calc-eq"><var>E</var><sub>s,n</sub> = <var>N</var> × ( (459.67 + <var>T</var><sub>s</sub>) <var>P</var><sub>a</sub> ÷ ((459.67 + <var>T</var><sub>a</sub>) <var>P</var><sub>s</sub> <var>Z</var><sub>a</sub>) − <var>C</var> ) × <var>V</var><span>Equation W-14A, then W-35 by mole fraction and W-36 to mass</span></p>
+              <table class="calc-inputs">
+                <thead><tr><th scope="col">Input</th><th scope="col">Value</th><th scope="col">From</th></tr></thead>
+                <tbody>
+                  <tr><td>V</td><td>412 ft³</td><td>Unit 2 record: case, bottles, piping between isolation valves</td></tr>
+                  <tr><td>P<sub>a</sub></td><td>889.7 psia</td><td>Historian, at isolation (875 psig)</td></tr>
+                  <tr><td>T<sub>a</sub></td><td>68 °F</td><td>Historian, at isolation</td></tr>
+                  <tr><td>Z<sub>a</sub></td><td>0.89</td><td>Site-specific, from the gas analysis</td></tr>
+                  <tr><td>N, C</td><td>1, 1</td><td>One event, not purged</td></tr>
+                  <tr><td>M<sub>CH₄</sub>, M<sub>CO₂</sub></td><td>0.841, 0.012</td><td>Facility gas analysis</td></tr>
+                </tbody>
+              </table>
+              <ol class="calc-steps">
+                <li>Natural gas <b>27,181 scf</b></li>
+                <li>CH₄ 22,859 scf × 0.0192 kg/ft³ = <b>0.439 t</b></li>
+                <li>CO₂ 326 scf × 0.0526 kg/ft³ = <b>0.017 t</b></li>
+                <li>0.439 t × GWP 28 + 0.017 t</li>
+              </ol>
+              <div class="calc-result"><p>Illustrative event</p><b>12.3 tCO₂e</b></div>
+            </div>
+          </li>
+          <li class="calc-slide">
+            <p class="calc-frame-label">Calculation grouping (combustion-related)</p>
+            <img class="calc-frame-shot" src="/static/img/ghg/calc-group-combustion.webp" width="1200" height="1486" loading="lazy" alt="A calculation group in Assetas, CO EI | Compressor Blowdown: the Colorado emission inventory for compressor blowdowns, managed by Rachel Gelman, for compressors, with its calculations for ethane, methane, carbon monoxide, carbon dioxide, and nitrous oxide per event.">
+          </li>
+          <li class="calc-slide">
+            <p class="calc-frame-label">Individual calculation with inputs and equation</p>
+            <img class="calc-frame-shot" src="/static/img/ghg/calc-inputs-equation.webp" width="1200" height="1261" loading="lazy" alt="One calculation in Assetas: five inputs, ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, each tied to its source field, with the formula as entered and formatted.">
+          </li>
+          <li class="calc-slide" data-rail-hold="10">
+            <p class="calc-frame-label">Emission results with validation</p>
+            <div class="calc-shot-wrap">
+              <img class="calc-frame-shot" src="/static/img/ghg/emission-list-validation.webp" width="1200" height="1047" loading="lazy" alt="An emission list in Assetas for the engine Orcutt AGC-ENG224: monthly acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC results, each with the calculation that produced it, and a February acetaldehyde result flagged invalid.">
+              <svg class="calc-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
+            </div>
+          </li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
