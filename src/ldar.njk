@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "LDAR Software for OOOOb & Subpart W Programs | Assetas"
-description: "LDAR surveys dispatched offline, then repair, retest, and verification on one record for every site, mapped to NSPS OOOOb, state rules, and subpart W."
+description: "LDAR surveys dispatched offline, then repair attempts, repairs, and verification on one record for every site, mapped to NSPS OOOOb, state rules, and subpart W."
 permalink: /ldar.html
 survey: true
 pageClass: page--spacious
@@ -42,15 +42,17 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every open leak is compliance exposure. <span>Federal LDAR standards, a methane charge in statute, and a 28x reporting multiplier all start from the same finding.</span></h2>
+      <h2 class="headline-run">Every open leak is compliance exposure.</h2>
     </div>
     <div class="survey-panel">
       <ul class="stat-row stat-row--spectrum" data-count="off">
-        <li><p class="stat">25+</p><p>LDAR compliance programs to manage methane</p><p class="stat-source">— EPA, See <a href="/ldar-rule-map">LDAR rule map</a>, 2026</p></li>
-        <li><p class="stat">$1,500</p><p>per ton of excess methane for large emitters under the Waste Emissions Charge. Set in statute, delayed to 2034.</p><p class="stat-source">— Clean Air Act §136(c); One Big Beautiful Bill Act, 2025</p></li>        <li><p class="stat">28x</p><p>Methane's Global Warming Potential. Every unit of methane is 28 units of carbon dioxide.</p><p class="stat-source">— 40 CFR 98, Table A-1</p></li>
+        <li><p class="stat">25+</p><p>LDAR compliance programs to manage methane</p><p class="stat-source">— Assetas <a href="/ldar-rule-map">LDAR rule map</a>, 2026</p></li>
+        <li><p class="stat">$1,500</p><p>per ton of excess methane for large emitters under the Waste Emissions Charge. Set in statute, delayed to 2034.</p><p class="stat-source">— Clean Air Act §136(c); One Big Beautiful Bill Act, 2025</p></li>
+        <li><p class="stat">28x</p><p>Methane's Global Warming Potential. Every unit of methane is 28 units of carbon dioxide.</p><p class="stat-source">— 40 CFR 98, Table A-1</p></li>
       </ul>
       <div class="survey-map"><canvas class="survey-canvas" aria-hidden="true"></canvas><img class="survey-mark" src="/static/img/brand/assetas_icon_light-bg.svg" width="26" height="26" alt="" hidden></div>
-    </div>  </div>
+    </div>
+  </div>
 </section>
 
 <section class="section">
@@ -64,7 +66,7 @@ cta:
     <ul class="bento">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
-          <h3 class="h4">Auto-dispatched at the appropriate frequency by site</h3>
+          <h3 class="h4">Auto-dispatched on each site's schedule</h3>
           <p>LDAR, AVO, and Method 22 rounds, routed to the role that owns them.</p>
         </div>
         <img class="bento-card-shot" src="/static/img/oilandgas/ldar-avo-dispatch.webp" width="672" height="443" loading="lazy" alt="Task calendar of LDAR and AVO tasks: 394 inspections generated automatically, each with an auto-created date, due date and annual frequency.">
@@ -95,18 +97,18 @@ cta:
           <ul class="mock-rules">
             <li>Well site · Utah <b>R307-509</b></li>
             <li class="is-match">Compressor station · Utah <b>NSPS OOOOb</b></li>
-            <li>Gas plant · Federal <b>NSPS OOOOb</b></li>
+            <li>Compressor station · Colorado <b>Reg 7 + OOOOb</b></li>
           </ul>
-          <ol class="mock-timeline mock-timeline--due"><li class="is-done">Found <span>Oct 13</span></li><li class="is-done">Repair attempt <span>Oct 15</span></li><li class="is-now">Repaired and Verification <span>Oct 18</span> <span class="mock-chip mock-chip--amber">Due 5 days from initial inspection</span></li></ol>
+          <ol class="mock-timeline mock-timeline--due"><li class="is-done">Found <span>Oct 13</span></li><li class="is-done">Repair attempt <span>Oct 15</span></li><li class="is-now">Repaired &amp; verified <span>Oct 18</span> <span class="mock-chip mock-chip--amber">Due 5 days from initial inspection</span></li></ol>
         </div>
-        <h3 class="h4">Intelligence compliance</h3>
-        <p>Repair, retest, and verification logic run against the regulations that apply to each asset.</p>
+        <h3 class="h4">Matched to the rule that applies</h3>
+        <p>Repair and verification deadlines run against the regulations that apply to each asset.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
           <div class="mock-stack"><span class="mock-chip mock-chip--amber">Delay of Repair</span><div class="mock-fields"><span>Reason</span><span class="mock-line" style="--w:80%"></span><span>Extension</span><span class="mock-line" style="--w:45%"></span></div><span class="mock-track"><span style="--w:62%"></span></span></div>
         </div>
-        <h3 class="h4">Master coordination</h3>
+        <h3 class="h4">Routed when repairs stall</h3>
         <p>See where delays and extensions stall, and route each Delay of Repair to the people who can clear it.</p>
       </li>
       <li class="bento-card">
@@ -142,7 +144,7 @@ cta:
             </div>
           </div>
         </div>
-        <h3 class="h4">Exported from ongoing enterprise data</h3>
+        <h3 class="h4">Exported from the running record</h3>
         <p>Emissions tracked monthly, not calculated before submission, and mapped onto agency reporting formats.</p>
       </li>
     </ul>
@@ -178,14 +180,6 @@ cta:
         <p class="top-card-cite">40 CFR 98.233(q)</p>
         <p>Equation W-30. Survey frequency and repair timelines come from NSPS OOOOb and state programs.</p>
       </li>
-      <li class="top-card">
-        <h3>Consistent inventory inputs</h3>
-        <p>Verification and closure log the calculation input data for component type, service, and leak duration.</p>
-      </li>
-      <li class="top-card">
-        <h3>Proof on the same record</h3>
-        <p>Leak details, repair, and verification sit with the finding.</p>
-      </li>
     </ul>
   </div>
 </section>
@@ -193,7 +187,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Operators run precise air programs in Assetas. <span>These results come from clients tracking their LDAR and AVO programs with us.</span></h2>
+      <h2 class="headline-run">Laramie Energy cut field inspection time by a third.</h2>
     </div>
     <div class="story">
       <figure class="story-quote">
@@ -202,14 +196,11 @@ cta:
           <figcaption>Laramie Energy, Colorado</figcaption>
         </div>
       </figure>
-      <div>
-        <p class="story-stats-label">Laramie Energy on Assetas</p>
-        <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
-          <li><p class="stat">33%</p><p>less field inspection time</p></li>
-          <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p></li>
-          <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
-        </ul>
-      </div>
+      <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+        <li><p class="stat">33%</p><p>less field inspection time</p></li>
+        <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p></li>
+        <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -221,31 +212,27 @@ cta:
     </div>
     <div class="faq">
       <details>
-        <summary>How does survey cadence change what we report?</summary>
-        <div><p>A leak counts from the last survey to the day it was found, or from January 1 to the survey date after a single survey. More documented surveys, shorter windows.</p></div>
-      </details>
-      <details>
         <summary>Can the program differ by facility type and state?</summary>
-        <div><p>Yes. Survey intervals, repair deadlines, and required fields follow each site's facility type and state rules, such as a Utah well site under R307-509 or a gas plant under NSPS OOOOb, all in one record set.</p></div>
+        <div><p>Yes. Survey intervals, repair deadlines, and required fields follow each site's facility type and state rules, such as a Utah well site under R307-509 or a Colorado compressor station under Reg 7 and OOOOb, all in one record set.</p></div>
       </details>
       <details>
         <summary>Can we bring our existing history in?</summary>
         <div><p>Yes. Bring an export of your leak log and we will show you what maps directly.</p></div>
       </details>
       <details>
-        <summary>My LDAR team lead is on leave. Can someone else take over?</summary>
+        <summary>Our LDAR team lead is on leave. Can someone else take over?</summary>
         <div><p>Yes. Reroute their auto-dispatched LDAR inspections to another staff member for as long as they're out.</p></div>
       </details>
       <details>
-        <summary>How do I know which leak repairs are overdue?</summary>
+        <summary>How do we know which leak repairs are overdue?</summary>
         <div><p>Dashboards show them by route and location, and Assetas can email a daily or weekly report of leak findings by route to the staff who own them.</p></div>
       </details>
       <details>
-        <summary>Can I reassign leak repairs from one staff member to another?</summary>
+        <summary>Can we reassign leak repairs from one staff member to another?</summary>
         <div><p>Yes. See which staff are responsible for which leaks, and reassign them.</p></div>
       </details>
       <details>
-        <summary>A leak is on Delay of Repair while parts are on order. How will my staff know?</summary>
+        <summary>A leak is on Delay of Repair while parts are on order. How will our staff know?</summary>
         <div><p>The leak record keeps the running correspondence between the office and the field, online or offline.</p></div>
       </details>
       <details>
