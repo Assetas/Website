@@ -141,12 +141,11 @@
   --color-scrim: rgb(0 0 0 / 0.55);              /* behind captions on photos */
   --color-overlay: rgb(2 27 78 / 0.45);          /* dims the page behind the open menu */
 
-  /* Poster hero (/ldar): navy scrim over the photograph, left to right, with a blue glow behind the copy.
-     White text over the deep and mid stops stays above 4.5:1. */
+  /* Poster hero (/ldar, /programs, /spcc): navy scrim over the photograph, deep behind the copy and thin at the far
+     edge so the photograph shows. White text over the deep and mid stops stays above 4.5:1. */
   --color-scrim-deep: rgb(2 27 78 / 0.93);
   --color-scrim-mid: rgb(2 27 78 / 0.85);
-  --color-scrim-edge: rgb(2 27 78 / 0.55);
-  --color-poster-glow: rgb(0 109 255 / 0.72);
+  --color-scrim-edge: rgb(2 27 78 / 0.25);
 
   /* Object detection boxes (/ai .shot-detect): the red the model draws on a photo. White label text on
      --color-detect-label is 5.3:1. */

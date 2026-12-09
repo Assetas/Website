@@ -982,12 +982,16 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 .hero--poster .hero-bg { position: absolute; inset: 0; z-index: -2; }
 .hero--poster .hero-bg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* The scrim: the top fades into the menu bar's navy (as on .hero--blue-photo), then navy, deep behind the copy and
+   thin toward the far edge so the photograph shows. Stacked, the copy is on top, so the scrim thins downward; side
+   by side (64rem up), it thins to the right, past the copy column. */
+.hero--poster { --poster-top: linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 55%, transparent) 12%, transparent 30%); }
 .hero--poster::after {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background:
-    linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 55%, transparent) 12%, transparent 30%),  /* the top fades into the menu bar's navy, as on .hero--blue-photo */
-    radial-gradient(65rem 45rem at 10% 14%, var(--color-poster-glow), transparent 72%),
-    linear-gradient(118deg, var(--color-scrim-deep) 0%, var(--color-scrim-mid) 66%, var(--color-scrim-edge) 100%);
+  background: var(--poster-top), linear-gradient(180deg, var(--color-scrim-deep) 0%, var(--color-scrim-mid) 50%, var(--color-scrim-edge) 100%);
+}
+@media (min-width: 64rem) {
+  .hero--poster::after { background: var(--poster-top), linear-gradient(100deg, var(--color-scrim-deep) 0%, var(--color-scrim-mid) 42%, var(--color-scrim-edge) 100%); }
 }
 @media (min-width: 48rem) { .hero--poster .hero-copy { max-width: calc(200% / 3); } }  /* two thirds of the container; the scrim's mid stop sits under its right edge */
 /* Sized so the longer line ("Shorten the cycle time.", about 10.5 × the font size) fits the two-thirds copy column from 48rem up */
