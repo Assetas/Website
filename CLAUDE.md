@@ -103,7 +103,7 @@ A new page takes the system of its menu group.
 | System | Pages | Hero | Typical components |
 |---|---|---|---|
 | Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | Navy, with a two-voice `.hero-statement`: `.hero--engine` on home with the `.flow` film under it, `.hero--navy` elsewhere | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
-| Program | `/programs`, `/ldar`, `/spcc` | Blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.story`, FAQ |
+| Program | `/programs`, `/ldar`, `/spcc`, `/ghg` | Blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.story`, FAQ |
 | Platform | `/platform` and every page in its menu | White `.hero--light` with a `.hero-screen` (a real screen) or a `.hero-visual` (a drawn card), or one of the variants below | `.feature-runs`, `.capability`, `.tour`, `.hstack`, `.infographic`, `.stat-wave`, `.faq-stack`, `.proof-story`, `.glide`, `.program-grid`, `.registry`, `.burst`, `.intake`, `.spec-sheet`, `.rail--cases`, `.approach` (with `.shot-pan`, `.shot-seq`, `.shot-detect`), `.rail--story`, `.statement`, `.story`, `.logo-strip` |
 
 Platform hero variants. Each class's `main.css` comment describes it.

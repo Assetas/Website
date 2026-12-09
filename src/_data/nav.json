@@ -27,7 +27,8 @@
       },
       "children": [
         { "label": "LDAR", "url": "/ldar", "image": "/static/img/menu/ldar.webp", "blurb": "Survey rounds, repair clocks, and Delay of Repair on one record" },
-        { "label": "SPCC", "url": "/spcc", "image": "/static/img/menu/spcc.webp", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" }
+        { "label": "SPCC", "url": "/spcc", "image": "/static/img/menu/spcc.webp", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
+        { "label": "GHG Reporting", "url": "/ghg", "image": "/static/img/menu/ghg.webp", "blurb": "Subpart W and AP-42 calculated as field events happen" }
       ]
     },
     {
