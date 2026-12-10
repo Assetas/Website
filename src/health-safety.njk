@@ -9,9 +9,11 @@ cta:
   text: "Thirty minutes on your incident types, OSHA logs, and corrective actions. Bring last year's 300 log."
 ---
 {#- Health & safety program page (Program system), for EHS leads and safety engineers at oil & gas operators.
-    Order: poster hero with an animated safety dashboard (.dash); rule strip; why Assetas (promo cards); reporting clocks (stat row); how it works (bento); FAQ; closing band.
-    Each .shot-slot waits for a real Assetas screen. Rule figures checked against the eCFR (29 CFR 1904.29, 1904.39;
-    49 CFR 382.303, 390.15) on Dec 9, 2026. -#}
+    Order: poster hero with an animated safety dashboard (.dash); rule strip; why Assetas (promo cards); reporting clocks (stat row);
+    how it works (bento, 50/50); the content package and three ways to start (.icon-points); FAQ; closing band.
+    The bento shows real Demo Sandbox screens (.shot-scroll, .shot-mark, .shot-frame, .shot-steps in main.css).
+    Rule figures checked against the eCFR: 29 CFR 1904.29, 1904.39 and 49 CFR 382.303, 390.15 on Dec 9, 2026; 29 CFR 1904.41
+    (the electronic reporting FAQ) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/programs/spcc.webp" width="900" height="450" alt="">
@@ -124,7 +126,7 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">One form per event type, from our library or build your own. <span>Captured at the scene, classified in the office, closed with evidence.</span></h2>
     </div>
-    <ul class="bento bento--split">
+    <ul class="bento bento--split bento--halves">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">Company incident forms for every employee, online or offline</h3>
@@ -135,32 +137,69 @@ cta:
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Classified under OSHA 1904</h3>
         <p>The form captures the 1904.7 facts, so your safety lead makes the recordability call once and it's documented.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>Recordable case with 1904.7 criteria: days away, restricted work, treatment beyond first aid</p></figure>
+        {#- .shot-mark (main.css): positions are the 1000 px image's pixels / 10, in cqw. -#}
+        <div class="shot-mark" data-loop style="--stop-1: 543cqw; --stop-2: 623cqw">
+          <div class="shot-mark-page">
+            <img src="/static/img/health-safety/injury-report-full.webp" width="1000" height="7776" loading="lazy" alt="An Injury Report in Assetas for Fred Logevall, December 10, 2026 at 7:32 AM: slipped on ice in the south parking lot at Willow Administration Office, sprained ankle, witness Jennifer Jackson, entered by Jane Roberts. The case classification records 3 days away from work, and the Health &amp; Safety review marks the case OSHA recordable.">
+            <svg class="shot-mark-ring shot-mark-ring--1" style="--x: 3cqw; --y: 567.6cqw; --w: 77cqw; --h: 6.6cqw" viewBox="0 0 77 6.6" aria-hidden="true"><path pathLength="1" d="M7.7 1 C27 -0.33 61.6 0 73.2 1.65 C78.5 3 75.5 5.6 61.6 6.27 C42.4 6.93 13.9 6.93 3.85 5.28 C-1.54 3.96 0.77 1.65 10.8 0.83 C20 0.17 30.8 0.33 40 0.5"/></svg>
+            <span class="shot-mark-field" style="--x: 5.5cqw; --y: 573.5cqw; --w: 60cqw; --h: 5.5cqw" aria-hidden="true"><span>3</span></span>
+            <svg class="shot-mark-ring shot-mark-ring--2" style="--x: 3cqw; --y: 648.4cqw; --w: 42.5cqw; --h: 5.2cqw" viewBox="0 0 42.5 5.2" aria-hidden="true"><path pathLength="1" d="M4.25 0.78 C14.9 -0.26 34 0 40.4 1.3 C43.4 2.34 41.7 4.42 34 4.94 C23.4 5.46 7.65 5.46 2.13 4.16 C-0.85 3.12 0.43 1.3 5.95 0.65 C11.05 0.13 17 0.26 22.1 0.39"/></svg>
+            <span class="shot-mark-pick" style="--x: 5.5cqw; --y: 653.7cqw; --w: 7.8cqw; --h: 5.6cqw" aria-hidden="true">Yes</span>
+          </div>
+        </div>
       </li>
       <li class="bento-card">
         <h3 class="h4">Vehicle incidents with the DOT details</h3>
-        <p>DOT-recordable status, the 382.303 testing windows, and the 390.15 register.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>Vehicle incident: unit, driver, DOT-recordable check, post-incident test times</p></figure>
+        <p>Driver, vehicle, and DOT-recordable status, with the post-accident testing deadlines.</p>
+        <figure class="shot-frame shot-frame--crop"><img src="/static/img/health-safety/vehicle-incident-form.webp" width="1247" height="1193" loading="lazy" alt="A new Vehicle Incident form in Assetas, its Incident Details entered by Jane Roberts for an incident on December 10, 2026."></figure>
       </li>
       <li class="bento-card">
         <h3 class="h4">Property incidents on the asset</h3>
         <p>Each incident lands on the asset record with its repair work order and cost.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>Property incident linked to the asset, with repair work order and cost</p></figure>
+        <figure class="shot-frame shot-frame--crop"><img src="/static/img/health-safety/property-damage-form.webp" width="1235" height="1254" loading="lazy" alt="A new Property Damage form in Assetas, its Primary Information set to type Company Property and priority High."></figure>
       </li>
       <li class="bento-card bento-card--wide">
-        <h3 class="h4">Investigations that close</h3>
-        <p>Root cause, then corrective actions with owners and due dates. Overdue items escalate.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>Investigation: root cause and corrective actions with owners and due dates</p></figure>
+        <h3 class="h4">Communicate and investigate through to closure</h3>
+        <p>Escalation contacts hear about it when the report is filed. Root cause, then corrective actions with owners and due dates. Manager and safety sign-off closes the case.</p>
+        <div class="shot-steps" data-loop>
+          <figure class="shot-steps-step" style="--i: 0; --pan: 30cqw"><img src="/static/img/health-safety/injury-email.webp" width="1272" height="1517" loading="lazy" alt="An automated email from Assetas Support at 7:34 AM: an injury has been reported on December 10, 2026 by Jane Roberts, with the basic information for injured employee Fred Logevall, date, and time."></figure>
+          <figure class="shot-steps-step" style="--i: 1; --pan: 26cqw"><img src="/static/img/health-safety/injury-review-sections.webp" width="1247" height="1564" loading="lazy" alt="The Injury Report's review sections: Escalation Contacts, Additional Incident/Injury Details, Investigation and Recommendations, Manager's Sign-Off, and the Health &amp; Safety Department Review, where both sign-offs close the related tasks and mark the form Closed, and the case is marked OSHA recordable."></figure>        </div>
       </li>
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Observations as leading indicators</h3>
         <p>Near misses and stop-work observations trended by site, contractor, and category.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>Observations and near misses trended by site, contractor, and category</p></figure>
+        <figure class="shot-frame shot-frame--crop" style="--crop-y: bottom"><img src="/static/img/health-safety/safety-observation-form.webp" width="1249" height="1552" loading="lazy" alt="A new Safety Observation form in Assetas, entered and reported by Jane Roberts on December 10, 2026 at 9:18 AM at the Grand Valley CS facility: a loose handrailing at the base of the stairs, categorized as a safety concern."></figure>
       </li>
       <li class="bento-card">
         <h3 class="h4">300, 300A, and 301 from the record</h3>
         <p>Logs and the annual summary built from the cases, not retyped in February.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>OSHA 300A annual summary generated from the case records</p></figure>
+        <figure class="shot-frame"><img src="/static/img/health-safety/osha-300a-generate.webp" width="1270" height="880" loading="lazy" alt="OSHA 300A Direct Reporting in Assetas document templates: pick the calendar year, 2026, and generate the document for download."></figure>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- The Health & Safety content package: what it holds (tags), then the three ways to take it on (.icon-points). -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A complete health &amp; safety program, three ways to start. <span>The workflows, forms, dashboards, and OSHA reporting are built. Choose who maintains them and how far they bend to your process.</span></h2>
+      <ul class="tags">
+        <li>Incident logging</li><li>Escalations</li><li>Investigations</li><li>Internal reports</li><li>Dashboards &amp; metrics</li><li>OSHA establishments</li><li>Hours worked &amp; miles driven</li><li>OSHA reporting</li>
+      </ul>
+    </div>
+    <ul class="icon-points">
+      <li>
+        <span class="icon-point-glyph" style="--icon: url({{ '/static/img/icons/subscription.svg' | url }})" aria-hidden="true"></span>
+        <p><b>Subscribe.</b> We manage the content. Your team drives the process, from the first report to the OSHA filing.</p>
+      </li>
+      <li>
+        <span class="icon-point-glyph" style="--icon: url({{ '/static/img/icons/adjust.svg' | url }})" aria-hidden="true"></span>
+        <p><b>Buy and adapt.</b> You own the content and modify it. Start from the complete package, adjust the workflows to your needs, and implement it quickly.</p>
+      </li>
+      <li>
+        <span class="icon-point-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
+        <p><b>Full implementation.</b> We configure it against your current business processes and specific needs, starting from the forms and approval steps you use today.</p>
       </li>
     </ul>
   </div>
@@ -183,6 +222,10 @@ cta:
       <details>
         <summary>How do vehicle incidents tie to the fleet?</summary>
         <div><p>Each vehicle is an asset. Its incident history, repair work orders, and assigned drivers sit on the same record.</p></div>
+      </details>
+      <details>
+        <summary>What changed in OSHA's electronic reporting rule?</summary>
+        <div><p>Since 2024, establishments with 100 or more employees in the industries listed in Appendix B to subpart E of Part 1904 submit their Form 300 and 301 case data each year by March 2, not only the 300A. Assetas builds all three from the same case records, so what you submit through OSHA's Injury Tracking Application matches your logs.</p></div>
       </details>
       <details>
         <summary>Can we bring our existing incident history?</summary>

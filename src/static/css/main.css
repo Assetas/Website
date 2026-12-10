@@ -1953,6 +1953,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .bento--split > .bento-card:nth-last-child(-n + 2) { margin-bottom: 0; }  /* the last row */
   .bento--split > .bento-card--text { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .bento--split > .bento-card--text > .text-action { margin-top: 0; align-self: end; }
+  .bento--split.bento--halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }  /* --halves (/health-safety): every row 50/50, --wide or not */
+  .bento--split.bento--halves > .bento-card:not(.bento-card--full) { grid-column: span 1; grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }  /* name, line, screen on three shared rows, so the screens in a row start level */
 }
 /* Sector bento card (/industry): the name and blurb as one headline run at the top left (name bold, blurb in the
    muted voice), a round arrow link (.rail-card-go) in the top right corner, and a screenshot filling the rest. */
@@ -1974,19 +1976,19 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card-media { display: block; width: calc(100% + 2 * var(--space-3)); max-width: none; height: auto; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); border-bottom: 1px solid var(--color-border); }  /* a full-bleed illustration with its own gray canvas, in place of a .mock--panel (/assets) */
 /* Split card: text beside a real screenshot on the glow, split by one rule (below on narrow screens). */
 .bento-card--split { display: grid; padding: 0; }
-.bento-card-text { padding: var(--space-3); align-self: center; }
+.bento-card-text { padding: var(--space-3); align-self: start; }  /* top-aligned beside its screen */
 .bento-card-text p { margin: 0; }
 .bento-card-shot { display: block; width: 100%; height: auto; border-top: 1px solid var(--color-border); padding: var(--space-3); }  /* plain white: the screenshot has its own white canvas */
 .bento-card-shot--fade { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); }  /* a screen cut off mid-table (/ghg): its foot fades out instead of ending on a sliced row */
 /* Click-through screen (.shot-scroll, /health-safety Create Form): two tall screenshots in a 4:3 browser frame, up to 40rem
-   wide, centered in its panel. Played once, 14 s, when it comes into view: the first screen (.shot-scroll-a, the
+   wide, at the top left of its panel. Played once, 14 s, when it comes into view: the first screen (.shot-scroll-a, the
    Create Form list) scrolls down to its foot; a cursor (.shot-scroll-cursor) moves in and clicks a row, with a ring
    (.shot-scroll-tap); the second screen (.shot-scroll-b, the form that opens) fades in at its top and scrolls down to
    its foot, where it stays. Set --a-ratio and --b-ratio to each image's height / width, and --click-x / --click-y to
    the clicked spot on the first screen once scrolled (--click-y in cqw from the frame top). It runs over 5 s, so
    data-loop gives it a pause button and holds it while offscreen; it runs only once that button exists. Without JS or
    with reduced motion the first screen rests at its foot and the second stays hidden. */
-.shot-scroll { --a-ratio: 1.2; --b-ratio: 2; --click-x: 14%; --click-y: 30cqw; container-type: inline-size; position: relative; overflow: hidden; width: 100%; max-width: 40rem; aspect-ratio: 4 / 3; margin-inline: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.shot-scroll { --a-ratio: 1.2; --b-ratio: 2; --click-x: 14%; --click-y: 30cqw; container-type: inline-size; position: relative; overflow: hidden; width: 100%; max-width: 40rem; aspect-ratio: 4 / 3; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
 .shot-scroll > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; }
 .shot-scroll-a { transform: translateY(calc((var(--a-ratio) - 0.75) * -100cqw)); }
 .shot-scroll-b { opacity: 0; }
@@ -2020,6 +2022,69 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   0%, 48% { opacity: 0; transform: none; }
   52%, 56% { opacity: 1; transform: none; }
   94%, 100% { opacity: 1; transform: translateY(calc((var(--b-ratio) - 0.75) * -100cqw)); }
+}
+/* Still screen (.shot-frame, /health-safety bento): one screenshot, whole unless --crop, in the same soft frame as
+   .shot-scroll and .shot-mark, at the image's own ratio. */
+.shot-frame { overflow: hidden; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.shot-frame > img { display: block; width: 100%; height: auto; }
+.shot-frame--crop { aspect-ratio: 16 / 10; }  /* a tall screen: cropped to the 16:10 of the other frames, showing the part at --crop-y (top, center, bottom or a %) */
+.shot-frame--crop > img { height: 100%; object-fit: cover; object-position: center var(--crop-y, top); }
+/* Captioned screens (.shot-steps, /health-safety investigation card): two screenshots (.shot-steps-step) take turns
+   in a 16:10 frame, 5 s each on a 10 s loop. Each fades in at its top, pans down by its --pan (in cqw: the image's
+   px x 100 / its width) and crossfades into the next; an optional caption (figcaption) sits over the top-left, where
+   only the app header is covered. Set --i (0, 1) on each step for its turn. It loops, so data-loop gives it a
+   pause button and holds it offscreen; it runs only once that button exists. Without JS or with reduced motion the
+   first step shows still. */
+.shot-steps { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.shot-steps-step { position: absolute; inset: 0; margin: 0; background: var(--color-bg); opacity: 0; }
+.shot-steps-step:first-child { opacity: 1; }
+.shot-steps-step > img { display: block; width: 100%; height: auto; max-width: none; }
+.shot-steps-step > figcaption { position: absolute; left: var(--space-2); top: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); background: var(--color-dark); box-shadow: var(--shadow-soft); font-size: var(--text-small); font-weight: 600; line-height: 1.3; color: var(--color-bg); }
+@container (max-width: 30rem) { .shot-steps-step > figcaption { left: var(--space-1); top: var(--space-1); max-width: calc(100% - 2 * var(--space-1)); padding: 0.25rem 0.6rem; font-size: var(--text-label); } }  /* a phone-width frame: the caption keeps off most of the screen */
+.shot-steps .loop-toggle { top: auto; bottom: var(--space-2); z-index: 3; }
+.shot-steps:has(> .loop-toggle) .shot-steps-step { animation: shot-steps-step 10s linear calc(var(--i) * 5s) infinite both; }
+.shot-steps:has(> .loop-toggle) .shot-steps-step > img { animation: shot-steps-pan 10s var(--ease-in-out) calc(var(--i) * 5s) infinite both; }
+.shot-steps:is(.is-paused, .is-offscreen) :is(.shot-steps-step, .shot-steps-step > img) { animation-play-state: paused; }
+@keyframes shot-steps-step { 0% { opacity: 0; } 6%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
+@keyframes shot-steps-pan { 0%, 12% { transform: none; } 42%, 100% { transform: translateY(calc(-1 * var(--pan, 0cqw))); } }
+/* Marked-up screen (.shot-mark, /health-safety Injury Report): one tall screenshot in a 16:10 frame that scrolls to two
+   questions, rings each with a highlighter stroke, and fills in the answers. Played once, 13 s, when it comes into
+   view: 2 s at the top; scroll to --stop-1; ring 1 (.shot-mark-ring--1) draws on and holds 2 s; the field
+   (.shot-mark-field) takes focus and its value appears; scroll to --stop-2; ring 2 draws on and holds 2 s; the
+   answer button (.shot-mark-pick) turns blue, and it stays there. Every position is in cqw of the frame, which is the
+   image's own pixels x 100 / its width (a 1000 px image: px / 10): set --stop-1 / --stop-2 to the scroll offset of
+   each stop, and --x, --y, --w, --h on each overlay. A ring's viewBox is its own --w x --h, so its 0.8 stroke is in cqw too. It runs over 5 s, so data-loop gives it a pause button and holds
+   it while offscreen; it runs only once that button exists. Without JS or with reduced motion it rests at the end:
+   at --stop-2, ring 2 drawn, the answer picked. */
+.shot-mark { --stop-1: 0cqw; --stop-2: 0cqw; container-type: inline-size; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.shot-mark-page { position: relative; transform: translateY(calc(-1 * var(--stop-2))); }
+.shot-mark-page > img { display: block; width: 100%; height: auto; max-width: none; }
+.shot-mark-page > :not(img) { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; }
+.shot-mark-ring { overflow: visible; }
+.shot-mark-ring path { fill: none; stroke: var(--color-amber); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.75; mix-blend-mode: multiply; }
+.shot-mark-field { display: flex; align-items: center; padding-left: 1.5cqw; border: 2px solid transparent; border-radius: 0.8cqw; font-size: 1.9cqw; line-height: 1; color: var(--color-text); }
+.shot-mark-pick { display: grid; place-items: center; border-radius: 1cqw; background: var(--color-brand); font-size: 1.9cqw; line-height: 1; color: var(--color-bg); }
+.shot-mark .loop-toggle { top: auto; bottom: var(--space-2); z-index: 3; }
+.shot-mark:has(> .loop-toggle) .shot-mark-page { animation: shot-mark-page 13s var(--ease-in-out) both; }
+.shot-mark:has(> .loop-toggle) .shot-mark-ring--1 path { animation: shot-mark-ring-1 13s var(--ease) both; }
+.shot-mark:has(> .loop-toggle) .shot-mark-ring--2 path { animation: shot-mark-ring-2 13s var(--ease) both; }
+.shot-mark:has(> .loop-toggle) .shot-mark-field { animation: shot-mark-field 13s step-end both; }
+.shot-mark:has(> .loop-toggle) .shot-mark-field > span { animation: shot-mark-type 13s step-end both; }
+.shot-mark:has(> .loop-toggle) .shot-mark-pick { animation: shot-mark-pick 13s var(--ease) both; }
+.shot-mark:is(.is-paused, .is-offscreen) :is(.shot-mark-page, .shot-mark-ring path, .shot-mark-field, .shot-mark-field > span, .shot-mark-pick) { animation-play-state: paused; }
+@keyframes shot-mark-page {   /* 2 s at the top, 2 s scroll, ring 1, field, then a 1.2 s scroll to stop 2 */
+  0%, 15.4% { transform: none; }
+  30.8%, 63.8% { transform: translateY(calc(-1 * var(--stop-1))); }
+  73.1%, 100% { transform: translateY(calc(-1 * var(--stop-2))); }
+}
+@keyframes shot-mark-ring-1 { 0%, 30.8% { stroke-dashoffset: 1; } 36.9%, 100% { stroke-dashoffset: 0; } }
+@keyframes shot-mark-ring-2 { 0%, 73.1% { stroke-dashoffset: 1; } 79.2%, 100% { stroke-dashoffset: 0; } }
+@keyframes shot-mark-field { 0% { border-color: transparent; } 52.3% { border-color: var(--color-brand); } 66% { border-color: transparent; } }   /* focus while the value goes in */
+@keyframes shot-mark-type { 0% { opacity: 0; } 55% { opacity: 1; } }
+@keyframes shot-mark-pick {   /* the 2 s hold on ring 2 ends, then the button is pressed */
+  0%, 94.6% { opacity: 0; transform: scale(1); }
+  95.8% { opacity: 1; transform: scale(0.92); }
+  97.5%, 100% { opacity: 1; transform: none; }
 }
 @media (min-width: 48rem) {
   .bento-card--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
@@ -2184,6 +2249,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .chain-card--record .chain-record-head, .chain-card--record .chain-rows--wide, .chain-card--record .chain-table, .chain-card--record .chain-tabs { max-width: min(40rem, (100vw + 100cqw) / 2 - var(--x) * 1rem - 5rem); }  /* the record's content stays in the part that shows: the viewport edge less the card padding and a margin */
 }
 
+/* Icon points (.icon-points, /health-safety "three ways to start"): a row of short options with no card around them.
+   Each has a line icon (24px-grid SVG, painted brand blue through --icon) in a hairline square, then one paragraph that
+   opens with its name in bold (<b>Name.</b>) and runs on in the muted voice. Thirds from 48rem; stacked below. */
+.icon-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4) var(--space-3); }
+.icon-point-glyph { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.icon-point-glyph::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.icon-points p { margin: 0; max-width: 24rem; color: var(--color-muted); }
+.icon-points p b { font-weight: 700; color: var(--color-text); }
+@media (min-width: 48rem) { .icon-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Top cards: the bento card look (white, hairline outline, diagram on a glow above one rule) on a six-column
    grid. --wide spans four columns and puts its diagram in a .top-card-panel above the text, like a bento mock; --fill is
    a solid brand-blue card for a rule or a quote; --narrow spans two, beside a --wide one or two more --narrow ones for a bento row (/forms "Forms
@@ -2251,8 +2325,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
 .bento-card > .shot-slot { margin-bottom: var(--space-3); }  /* a slot leading a plain bento card, in place of its .mock--panel */
-.bento-card > p:has(+ .shot-slot) { margin-bottom: var(--space-3); }
-.bento-card > p + .shot-slot { margin: auto 0 0; }  /* a slot under the text (/health-safety): pushed to the card foot, so the slots in a row line up */
+.bento-card > p:has(+ :is(.shot-slot, .shot-mark, .shot-frame, .shot-steps)) { margin-bottom: var(--space-3); }
+.bento-card > p + :is(.shot-mark, .shot-frame, .shot-steps) { margin: 0; }  /* a real screen sits right under its text, at the card's top left */
+.bento-card > p + .shot-slot { margin: auto 0 0; }  /* a placeholder slot under the text: pushed to the card foot, so the slots in a row line up */
 
 /* Safety dashboard (.dash, /health-safety hero): a drawn dashboard card, one figure with role="img" and its own
    aria-label. A bar chart of incidents by type (each .dash-col's --v on a 0 to --max scale, --i for the stagger) beside four
