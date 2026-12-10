@@ -2144,12 +2144,12 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (prefers-reduced-motion: reduce) { :hover > .menu-tile { transform: none; } }
 
 /* Spectrum icons (every page): each brand icon (.rail-card-glyph, .menu-tile, .feature-icon, the header's .panel-icon,
-   .icon-tile, .line-icon) is filled with a spectrum gradient instead of flat brand blue, as in the spectrum stat row.
+   .icon-tile, .line-icon) and each approach step number (.approach-num) is filled with a spectrum gradient instead of flat brand blue, as in the spectrum stat row.
    The gradient steps along a row by the item's position, so neighbours differ: --spectrum-1 to -4, then again. An icon
    on brand blue (a hovered tile) turns white, as before. */
-:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card):nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
-:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card):nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
-:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card):nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
+:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step):nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
+:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step):nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
+:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step):nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 
 /* Stage (/industry facilities): the statement on the left and its explanation on the right in the softer voice
    (.stage-head), then a product screen centered on a brand-color panel, running off its foot, with callout cards
@@ -2887,7 +2887,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-steps { list-style: none; margin: 0; padding: var(--space-3); display: grid; gap: var(--space-3); }
 .approach-step { --num-col: 2.25rem; --num-gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }  /* the number keeps its own column; the run and the screen share one left edge after it */
 .approach-step-head { display: flex; align-items: flex-start; gap: var(--num-gap); }
-.approach-num { flex: none; width: var(--num-col); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--color-amber-dark); }  /* set like the rule-anatomy words (.stat-row--formats .stat), in dark amber (4.87:1 on white), with a period (Dec 3, 2026) */
+.approach-num { flex: none; width: var(--num-col); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--color-amber-dark); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* spectrum fill, stepping with the card (see Spectrum icons); dark amber where text clipping is unsupported. Set like the rule-anatomy words (.stat-row--formats .stat), in dark amber (4.87:1 on white), with a period (Dec 3, 2026) */
 .approach-num::after { content: "."; }
 .approach-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; color: var(--color-dark); }  /* a headline run: the title, then its line in the softer voice */
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
