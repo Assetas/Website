@@ -2207,6 +2207,68 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card-shot > .shot-slot { height: 100%; }
 .bento-card > .shot-slot { margin-bottom: var(--space-3); }  /* a slot leading a plain bento card, in place of its .mock--panel */
 
+/* Safety dashboard (.dash, /health-safety hero): a drawn dashboard card, one figure with role="img" and its own
+   aria-label. A bar chart of incidents by type (each .dash-col's --v on a 0 to --max scale, --i for the stagger) beside four
+   tiles: TRIR with a meter to the goal (--to), DART with a sparkline, days since the last recordable in a ring (--to,
+   a fraction of a year), and the recordable count as dots. From 32rem of card width the chart takes the left column
+   and the tiles sit two by two beside it; narrower, the chart runs full width over them.
+   Motion (data-play-once): bars grow up from the axis one after another, each figure appearing as its bar tops out, the meter fills, the sparkline draws, the
+   ring closes, and the case dots pop in. The tile figures are .stat
+   count-ups (menu.js), slowed and staggered with data-count-ms and data-count-delay. Everything ends by about 4 s, so
+   no pause control. Without JS or with reduced motion it shows finished. */
+.dash { container-type: inline-size; width: 100%; max-width: 46rem; margin: 0 auto; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-float); color: var(--color-text); }
+.dash .dash-bar-title { display: flex; justify-content: space-between; gap: var(--space-2); margin: 0 0 var(--space-2); padding: 0 var(--space-1); font-size: var(--text-mock); font-weight: 700; color: var(--color-text); }
+.dash .dash-bar-title span + span { font-weight: 500; color: var(--color-muted); }
+.dash-grid { display: grid; gap: var(--space-1); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.dash-panel--chart { grid-column: 1 / -1; }
+@container (min-width: 32rem) {
+  .dash-grid { grid-template-columns: minmax(0, 2.4fr) repeat(2, minmax(0, 1fr)); }
+  .dash-panel--chart { grid-column: auto; grid-row: span 2; }
+}
+.dash-panel { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.dash .dash-label { margin: 0; font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-muted); }
+.dash .dash-note { margin: 0; font-size: var(--text-mock); color: var(--color-muted); }
+.dash .stat { margin: auto 0 0; font-size: var(--text-dash); font-weight: 800; line-height: 1; letter-spacing: -0.03em; color: var(--color-text); }
+
+/* The chart: a plot area with gridlines every 5 (labels on the left), bars rising from its foot, type names under it */
+.dash-chart { position: relative; flex: 1; min-height: 11rem; margin: var(--space-1) 0 1.3rem 1.2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.dash-grid-line { position: absolute; left: 0; right: 0; bottom: calc(var(--t) / var(--max) * 100%); border-top: 1px solid var(--color-border); }
+.dash-grid-line b { position: absolute; right: calc(100% + 0.3rem); top: 0; transform: translateY(-50%); font-size: var(--text-micro); font-weight: 500; color: var(--color-muted); }
+.dash-col { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.dash-col-val { margin-bottom: 0.2rem; font-size: var(--text-mock); font-weight: 800; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.dash-col-bar { display: block; width: 72%; height: calc(var(--v) / var(--max) * 100%); border-radius: 0.3rem 0.3rem 0 0; background: var(--color-accent); transform-origin: bottom; }
+.dash-col.is-hot .dash-col-bar { background: var(--color-chart-highlight); }
+.dash-col small { position: absolute; top: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-micro); color: var(--color-muted); }
+
+/* The tiles' drawings */
+.dash-meter { position: relative; display: block; height: 0.4rem; border-radius: var(--radius-pill); background: var(--color-surface); }
+.dash-meter > span { position: absolute; inset: 0 auto 0 0; width: var(--to); border-radius: inherit; background: var(--color-accent); transform-origin: left; }
+.dash-meter::after { content: ""; position: absolute; right: 0; top: -0.2rem; bottom: -0.2rem; width: 2px; background: var(--color-text); }  /* the goal */
+.dash-spark { display: block; width: 100%; height: 1.5rem; overflow: visible; }
+.dash-spark path { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.dash-ring { display: grid; place-items: center; margin-top: auto; }
+.dash-ring > * { grid-area: 1 / 1; }
+.dash-ring svg { width: min(100%, 5.5rem); transform: rotate(-90deg); }
+.dash-ring circle { fill: none; stroke: var(--color-surface); stroke-width: 3.5; }
+.dash-ring .dash-ring-fill { stroke: var(--color-accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--to)); }
+.dash .dash-ring .stat { margin: 0; font-size: var(--text-h4); }
+.dash-cases { display: flex; gap: 0.3rem; }
+.dash-cases i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--color-amber); }
+
+/* Motion */
+.dash.is-armed .dash-col-bar { transition: transform 1.4s var(--ease) calc(0.3s + var(--i) * 0.18s); }
+.dash.is-armed:not(.is-in) .dash-col-bar { transform: scaleY(0); }
+.dash.is-armed .dash-col-val { transition: opacity 0.35s var(--ease) calc(1.4s + var(--i) * 0.18s), transform 0.35s var(--ease) calc(1.4s + var(--i) * 0.18s); }  /* as its bar tops out */
+.dash.is-armed:not(.is-in) .dash-col-val { opacity: 0; transform: translateY(0.3rem); }
+.dash.is-armed .dash-meter > span { transition: transform 2.4s var(--ease) 0.4s; }
+.dash.is-armed:not(.is-in) .dash-meter > span { transform: scaleX(0); }
+.dash.is-armed .dash-spark path { transition: stroke-dashoffset 2.2s var(--ease-in-out) 0.55s; }
+.dash.is-armed:not(.is-in) .dash-spark path { stroke-dashoffset: 1; }
+.dash.is-armed .dash-ring-fill { transition: stroke-dashoffset 3.4s var(--ease) 0.3s; }
+.dash.is-armed:not(.is-in) .dash-ring-fill { stroke-dashoffset: 1; }
+.dash.is-armed .dash-cases i { transition: transform 0.45s var(--ease-spring) calc(0.9s + var(--i) * 0.45s); }
+.dash.is-armed:not(.is-in) .dash-cases i { transform: scale(0); }
+
 /* Event hero (/ghg): a product screen (a blowdown calculation's inputs and formula) with one field event's calculation card
    standing over its lower left, as the Trek phone stands over the /ldar record. Both are white cards with a hairline
    border and the float shadow. Side by side (64rem up) the screen is wider than its column and runs off the right edge
@@ -3643,3 +3705,30 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row--spectrum li:nth-child(4n + 2) { --spectrum: linear-gradient(90deg, var(--color-brand), var(--color-accent-hover)); }
 .stat-row--spectrum li:nth-child(4n + 3) { --spectrum: linear-gradient(90deg, var(--color-accent-hover), var(--color-brand-muted)); }
 .stat-row--spectrum li:nth-child(4n + 4) { --spectrum: linear-gradient(90deg, var(--color-brand-muted), var(--color-text)); }
+
+/* Promo cards (/health-safety "One report reaches everyone"): two to a row from 48rem, each a pale card with a headline
+   run (bold title running into the muted line) and a link, and brand-color art filling its right side behind an
+   angled edge that feathers into the card. The art is decorative CSS on ::after; pick it per card:
+   --blue (blue to navy), --amber (amber facets), --grid (the drafting grid on warm amber, light at the top right going to dark amber), --bands (flat bands
+   at a shallow angle on navy: brand blue, then ice over it from a third of the way in, navy-blue where they overlap). From 48rem the text keeps to 60% of the card; narrower, the art becomes an angled band across the top
+   and the text takes the full width under it. */
+.promo-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+@media (min-width: 48rem) { .promo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.promo-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); min-height: 13rem; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-section-alt); }
+@media (min-width: 48rem) { .promo-card > * { max-width: 60%; } }
+.promo-card p { margin: 0; font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); }
+.promo-card p b { font-weight: 600; color: var(--color-text); }
+.promo-card .text-action { align-self: flex-start; }
+.promo-card::after {
+  content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 42%; pointer-events: none;
+  clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
+  -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%);
+}
+@media (max-width: 47.99rem) {
+  .promo-card { padding-top: calc(var(--space-4) + 5rem); }
+  .promo-card::after { left: 0; width: auto; bottom: auto; height: 5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%); -webkit-mask-image: none; mask-image: none; }
+}
+.promo-card--blue::after { background: radial-gradient(70% 60% at 90% 10%, var(--color-chart-highlight), transparent 70%), linear-gradient(200deg, var(--color-accent), var(--color-brand) 45%, var(--color-dark) 95%); }
+.promo-card--amber::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(118deg, var(--color-amber-light) 0 46%, transparent 46%), linear-gradient(64deg, transparent 0 58%, var(--color-amber) 58%), color-mix(in srgb, var(--color-amber) 72%, var(--color-amber-dark)); }
+.promo-card--grid::after { background: linear-gradient(var(--color-on-fill-tint) 1px, transparent 1px) 0 0 / 1rem 1rem, linear-gradient(90deg, var(--color-on-fill-tint) 1px, transparent 1px) 0 0 / 1rem 1rem, radial-gradient(80% 70% at 85% 15%, var(--color-amber-light), transparent 75%), linear-gradient(200deg, var(--color-amber), var(--color-amber-dark) 90%); }
+.promo-card--bands::after { -webkit-mask-image: none; mask-image: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpolygon points='0,112 200,82 200,124 0,154' fill='%23006dff'/%3E%3Cpolygon points='64,58 200,38 200,104 64,124' fill='%23edf4ff'/%3E%3Cpolygon points='64,102.4 200,82 200,104 64,124' fill='%230047b3'/%3E%3C/svg%3E") center / 100% 100% no-repeat, var(--color-dark); }  /* flat bands in the token colors (brand, surface, accent-hover) on navy */

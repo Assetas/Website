@@ -223,6 +223,7 @@
   --text-mock: 0.72rem;           /* labels inside product placeholders */
   --text-micro: 0.66rem;          /* the smallest uppercase labels (/industry field stat cards) */
   --text-stat-row: clamp(2.5rem, 3vw + 1.25rem, 3.75rem); /* numbers in a divided stat row */
+  --text-dash: clamp(1.6rem, 1vw + 1.1rem, 2.1rem); /* figures in a drawn dashboard tile (.dash, /health-safety hero) */
 
   /* Spacing */
   --space-1: 0.5rem;

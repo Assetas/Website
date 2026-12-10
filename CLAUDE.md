@@ -76,7 +76,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` when the element scrolls into view. The component's CSS defines both states.
 - **`data-loop`:** adds a pause button and toggles `.is-paused` / `.is-offscreen`, and the CSS pauses on both. WCAG 2.2.2 requires it on any motion longer than 5 s.
-- **Stat count-up:** `.stat` figures of 10 or more count up once. A figure may have `$` or `+` before it and `%`, `+`, `k` or `x` after it. Prices and `data-count="off"` stay static. `data-count="decimal"` also counts decimal figures of any size and keeps their decimal places.
+- **Stat count-up:** `.stat` figures of 10 or more count up once. A figure may have `$` or `+` before it and `%`, `+`, `k` or `x` after it. Prices and `data-count="off"` stay static. `data-count="decimal"` also counts decimal figures of any size and keeps their decimal places. `data-count="any"` counts whole figures under 10; `data-count-ms` and `data-count-delay` slow and stagger a count.
 - Without JS, or with reduced motion, everything shows finished and still.
 
 ### Features
@@ -103,7 +103,7 @@ A new page takes the system of its menu group.
 | System | Pages | Hero | Typical components |
 |---|---|---|---|
 | Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | Navy, with a two-voice `.hero-statement`: `.hero--engine` on home with the `.flow` film under it, `.hero--navy` elsewhere | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
-| Program | `/programs`, `/ldar`, `/spcc`, `/ghg`, `/health-safety`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/moc`, `/pha` | Blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.story`, FAQ |
+| Program | `/programs`, `/ldar`, `/spcc`, `/ghg`, `/health-safety`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/moc`, `/pha` | Blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.promo-cards`, `.story`, FAQ |
 | Platform | `/platform` and every page in its menu | White `.hero--light` with a `.hero-screen` (a real screen) or a `.hero-visual` (a drawn card), or one of the variants below | `.feature-runs`, `.capability`, `.tour`, `.hstack`, `.infographic`, `.stat-wave`, `.faq-stack`, `.proof-story`, `.glide`, `.program-grid`, `.registry`, `.burst`, `.intake`, `.spec-sheet`, `.rail--cases`, `.approach` (with `.shot-pan`, `.shot-seq`, `.shot-detect`), `.rail--story`, `.statement`, `.story`, `.logo-strip` |
 
 Platform hero variants. Each class's `main.css` comment describes it.

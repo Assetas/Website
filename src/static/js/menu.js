@@ -143,7 +143,8 @@ if (loops.length && !window.matchMedia("(prefers-reduced-motion: reduce)").match
 // Counts plain figures of 10 or more with an optional $ or + in front and %, +, k or x after ("92%",
 // "34,632", "+86", "$1,500", "25+"); anything else ("24/7", "≤ 4 hrs", "$1.8B+") is left alone, as are
 // prices and any stat marked data-count="off". A stat marked data-count="decimal" also counts a figure with
-// decimals, of any size ("6.5", "47.6"), keeping its places.
+// decimals, of any size ("6.5", "47.6"), keeping its places; data-count="any" counts a whole figure of any size ("3").
+// data-count-ms sets how long the count runs (default 1600) and data-count-delay how long it waits first, in ms.
 const stats = [...document.querySelectorAll(".stat")].filter((el) => !el.closest(".price, [data-count='off']"));
 
 if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -159,7 +160,7 @@ if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(pre
     const [, before, digits, after = ""] = match;
     const places = decimal ? decimal[3].length : 0;
     const value = Number(digits.replace(/,/g, ""));
-    if (!places && value < 10) return;
+    if (!places && value < 10 && el.dataset.count !== "any") return;
     const grouped = digits.includes(",");
     const shown = document.createElement("span");
     shown.setAttribute("aria-hidden", "true");
@@ -174,13 +175,13 @@ if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(pre
     // Whole figures round each frame; decimals keep their places
     const format = (n) => before + (places ? n.toFixed(places) : grouped ? Math.round(n).toLocaleString("en-US") : String(Math.round(n))) + after;
     shown.textContent = format(0);
-    counters.set(el, { shown, value, format });
+    counters.set(el, { shown, value, format, ms: Number(el.dataset.countMs) || 1600, delay: Number(el.dataset.countDelay) || 0 });
   });
 
-  const count = ({ shown, value, format }) => {
-    const start = performance.now();
+  const count = ({ shown, value, format, ms, delay }) => {
+    const start = performance.now() + delay;
     const step = (now) => {
-      const t = Math.min(1, (now - start) / 1600);
+      const t = Math.min(1, Math.max(0, (now - start) / ms));
       shown.textContent = format(value * (1 - Math.pow(1 - t, 3)));
       if (t < 1) requestAnimationFrame(step);
     };
