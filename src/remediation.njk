@@ -4,14 +4,20 @@ title: "Remediation & Reclamation Project Software | Assetas"
 description: "Release sites tracked from spill report to closure: soil and groundwater results against ECMC Table 915-1, reclamation stages, and periodic inspections."
 permalink: /remediation.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See a release site carried through to closure."
   text: "Thirty minutes on your open sites, your lab data, and your reclamation inspections."
 ---
 {#- Remediation and reclamation program page (Program system), for environmental engineers and remediation managers at
-    oil & gas operators. Order: poster hero; rule strip; why Assetas (promo cards); the four parts of the program (feature runs); how it works
-    (bento); FAQ; closing band. Each .shot-slot waits for a real Assetas screen. ECMC form and rule numbers checked
-    against the ECMC rules (2 CCR 404-1) on Dec 9, 2026. -#}
+    oil & gas operators. Order: poster hero; rule strip; why Assetas (plain-card rail, auto-advancing); the agency clocks (stat row);
+    the site's lifecycle, release to reclamation, each stage naming its agency record (feature runs; every rule in the strip is
+    cited here); the exceedance workflow (rule anatomy, .stat-row--spectrum); how it works
+    (bento, 50/50 rows, text above each screen); FAQ; closing band. Each .shot-slot waits for a real Assetas screen; the hero
+    photo is borrowed from /spcc until this page has its own. ECMC form and rule numbers checked against the ECMC rules
+    (2 CCR 404-1) on Dec 9, 2026. The New Mexico figures (24-hour notice and 15-day form C-141, 19.15.29.10; 90 days to
+    characterize or close, 19.15.29.11(A) and 19.15.29.12(B); 70% of pre-disturbance plant cover, 19.15.29.13(D)(3))
+    checked against 19.15.29 NMAC (eff. Aug 14, 2018) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/spcc/berm-inspection.webp" width="1200" height="899" alt="">
@@ -41,23 +47,56 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every site carried to closure. <span>The project, the lab data, and the field work on one record that outlasts staff changes.</span></h2>
     </div>
-    <ul class="promo-cards">
-      <li class="promo-card">
-        <p><b>One project record.</b> Workplans, consultant reports, agency letters, and costs stay with the site, not in inboxes.</p>
-        <a class="text-action" href="/assets">Explore Assets</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Lab data checked on arrival.</b> Results are compared to the cleanup standard for the site, and exceedances are flagged.</p>
-        <a class="text-action" href="/compliance">See Compliance</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Field work from the source.</b> Sampling and reclamation inspections captured in Trek with photos and GPS, online or offline.</p>
-        <a class="text-action" href="/trek">See Trek</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Inspections until closure.</b> Workflow Automation dispatches monitoring and revegetation inspections on schedule.</p>
-        <a class="text-action" href="/workflows">See Workflow Automation</a>
-      </li>
+    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
+    <div class="rail rail--plain" role="group" aria-label="Why Assetas for remediation and reclamation" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">One project record</h3>
+          <p>Workplans, consultant reports, agency letters, and costs stay with the site, not in inboxes.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">Explore Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Lab data checked on arrival</h3>
+          <p>Results are compared to the cleanup standard for the site, and exceedances are flagged.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/capture.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Field work from the source</h3>
+          <p>Sampling and reclamation inspections captured in Trek with photos and GPS, online or offline.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Inspections until closure</h3>
+          <p>Workflow Automation dispatches monitoring and revegetation inspections on schedule.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The agency's clock starts at discovery. <span>In New Mexico, the rule sets when you report, when you characterize, and when the ground counts as reclaimed.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">24 hours</p><p>to notify the NMOCD of a major release of 25 barrels or more, and 15 days to file form C-141</p><p class="stat-source">— 19.15.29.10 NMAC</p></li>
+      <li><p class="stat">90 days</p><p>to characterize the release, or to close it with a final closure report</p><p class="stat-source">— 19.15.29.11 and .12 NMAC</p></li>
+      <li><p class="stat">70%</p><p>of pre-disturbance plant cover, excluding noxious weeds, before reclamation counts as complete</p><p class="stat-source">— 19.15.29.13(D) NMAC</p></li>
+      {#- Client proof goes here once a client agrees to be named: sites closed or open sites tracked, or a quote (.story). Never invent one. -#}
     </ul>
   </div>
 </section>
@@ -67,12 +106,29 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Closure takes years. The file has to outlast the staff. <span>Sample results, workplans, and revegetation photos spread across consultants and inboxes rarely survive a handover.</span></h2>
     </div>
+    {#- The site's lifecycle, one run per stage, each naming its agency record. -#}
     <ul class="feature-runs">
-      <li><h3>Project tracking</h3><p>Each site carries its phase, workplan, consultant, budget, and agency correspondence, from the release report to the closure request.</p></li>
-      <li><h3>Soil and water analysis</h3><p>Lab results loaded per sample, location, and depth. Each analyte compared to its applicable standard; exceedances flagged.</p></li>
-      <li><h3>Restoration lifecycle</h3><p>Excavation, backfill, recontouring, topsoil, seeding, and final reclamation, each stage dated and photographed.</p></li>
-      <li><h3>Periodic inspection</h3><p>Revegetation, erosion, and weed inspections dispatched on schedule and captured offline in Trek until success criteria are met.</p></li>
+      <li><h3>Release reported</h3><p>Volume, location, cause, and the agency notice on ECMC Form 19 or NMOCD form C-141. Every deadline that follows runs from the discovery date on this record.</p></li>
+      <li><h3>Characterized</h3><p>Horizontal and vertical delineation, depth to groundwater, and distance to water sources, with each sample on the site map. In Colorado, the workplan goes in on ECMC Form 27.</p></li>
+      <li><h3>Remediated and closed</h3><p>The plan, the agency's approval and conditions, and the excavation on one timeline. Confirmation samples from the walls and base, against Table 915-1 or Table I, become the closure report.</p></li>
+      <li><h3>Reclaimed</h3><p>Backfill, recontouring, topsoil, and seeding, each stage dated and photographed, then revegetation inspections until the cover standard is met. ECMC 1000 Series, 19.15.29.13 NMAC, or the BLM Gold Book on federal land.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">An exceedance becomes the next task. <span>Workflow Automation flags the sample, assigns the follow-up, and keeps the agency deadline in view.</span></h2>
+    </div>
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the spectrum stat style, as on /industrial-hygiene. -#}
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">Trigger</p><p>A lab result loaded over the cleanup standard for its analyte, media, and depth.</p></li>
+      <li><p class="stat">Condition</p><p>Jurisdiction, site phase, or the consultant who manages the site.</p></li>
+      <li><p class="stat">Action</p><p>The sample flagged on the site map, a step-out sample or excavation task assigned, and the consultant notified.</p></li>
+      <li><p class="stat">Escalation</p><p>Up to your remediation manager if the task nears the characterization or closure deadline.</p></li>
+    </ul>
+    <p><a class="text-action" href="/workflows">See Workflow Automation</a></p>
   </div>
 </section>
 
@@ -81,33 +137,33 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every site, every sample, every stage. <span>The release, the cleanup, and the reclamation on the same record as the location.</span></h2>
     </div>
-    <ul class="bento">
+    <ul class="bento bento--split bento--halves">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">Every open site, by phase</h3>
-          <p>Investigation, remediation, monitoring, reclamation, or closure requested, on a map and a list.</p>
+          <p>Investigation, remediation, monitoring, reclamation, or closure requested, on a map and a list. Filter by state, consultant, or phase, and open any site to its release, samples, and agency letters.</p>
         </div>
-        <div class="bento-card-shot">{#- Stand-in photo (Unsplash photo-1632789124528-07b43ba96460) until the real screen: Map and list of remediation sites colored by phase -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-aerial-cleared-site.webp" width="1200" height="750" loading="lazy" alt="An aerial view of a graded dirt site and access road cut through forest."></figure></div>
+        <div class="bento-card-shot">{#- Stand-in photo (Unsplash photo-1624771002998-4aadfd43e7c4, shared with the /bradenhead hero) until the real screen: Map and list of remediation sites colored by phase -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-pumpjack-green-field.webp" width="1200" height="750" loading="lazy" alt="A pumpjack on a producing well in green rolling farmland."></figure></div>
       </li>
       <li class="bento-card bento-card--wide">
-        {#- Stand-in photo (Unsplash photo-1583912372325-0c5be28e3590) until the real screen: Lab results table: benzene, TPH, and chlorides by sample and depth against Table 915-1, exceedances highlighted -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-analytical-lab.webp" width="1200" height="750" loading="lazy" alt="Analytical instruments stacked on a bench in a laboratory, beside a computer."></figure>
         <h3 class="h4">Results against the standard</h3>
-        <p>Each analyte checked against the standard for its jurisdiction and media as the results arrive.</p>
+        <p>Benzene, TPH, chlorides, and the rest of the lab's deliverable, loaded per sample and depth. Each analyte checked against Table 915-1, Table I, or a site-specific level as the results arrive.</p>
+        {#- Stand-in photo (Unsplash photo-1583912372325-0c5be28e3590) until the real screen: Lab results table: benzene, TPH, and chlorides by sample and depth against Table 915-1, exceedances highlighted -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-analytical-lab.webp" width="1200" height="750" loading="lazy" alt="Analytical instruments stacked on a bench in a laboratory, beside a computer."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1598132393741-dc8c8eb5a54d) until the real screen: Sample location on the site map with depth and collection date -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-soil-probe.webp" width="1200" height="750" loading="lazy" alt="A soil probe pushed into the ground to take a sample."></figure>
         <h3 class="h4">Samples where they were taken</h3>
-        <p>Location, depth, media, and chain of custody on each sample.</p>
+        <p>Each sample pinned to the site map with its depth, media, collection date, and chain of custody, so the delineation reads the same to your consultant, the agency, and whoever inherits the site.</p>
+        {#- Stand-in photo (Unsplash photo-1598132393741-dc8c8eb5a54d) until the real screen: Sample location on the site map with depth and collection date -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-soil-probe.webp" width="1200" height="750" loading="lazy" alt="A soil probe pushed into the ground to take a sample."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1765972280045-7d0e47b376e3) until the real screen: Reclamation stages timeline with dates and photos -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-dozer-regrading.webp" width="1200" height="750" loading="lazy" alt="A bulldozer regrading bare red soil below forested hills."></figure>
         <h3 class="h4">Reclamation by stage</h3>
-        <p>Interim and final reclamation, each stage dated with photos.</p>
+        <p>Excavation, backfill, recontouring, topsoil, and seeding, each stage dated with photos, from interim reclamation on a working pad to final reclamation after the well is plugged.</p>
+        {#- Stand-in photo (Unsplash photo-1765972280045-7d0e47b376e3) until the real screen: Reclamation stages timeline with dates and photos -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-dozer-regrading.webp" width="1200" height="750" loading="lazy" alt="A bulldozer regrading bare red soil below forested hills."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1626867589307-61e208503794) until the real screen: Trek revegetation inspection: cover estimate, erosion, weeds, photo points -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-grassland-cover.webp" width="1200" height="750" loading="lazy" alt="Open grassland under a wide sky."></figure>
         <h3 class="h4">Inspections until it holds</h3>
-        <p>Cover, erosion, and weeds from fixed photo points, offline in <a class="text-link" href="/trek">Trek</a>.</p>
+        <p>Cover, erosion, and weeds recorded from fixed photo points, offline in <a class="text-link" href="/trek">Trek</a>, each season until the site meets its revegetation standard and the agency signs off.</p>
+        {#- Stand-in photo (Unsplash photo-1626867589307-61e208503794) until the real screen: Trek revegetation inspection: cover estimate, erosion, weeds, photo points -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/remediation/stand-in-grassland-cover.webp" width="1200" height="750" loading="lazy" alt="Open grassland under a wide sky."></figure>
       </li>
     </ul>
   </div>
@@ -134,6 +190,14 @@ cta:
       <details>
         <summary>Does the project start from the spill report?</summary>
         <div><p>Yes. The release record, with its volumes, location, and agency report, becomes the start of the remediation project.</p></div>
+      </details>
+      <details>
+        <summary>Does it track the agency deadlines?</summary>
+        <div><p>Yes. Each deadline runs from the discovery date on the release record: in New Mexico, the 24-hour notice, form C-141 at 15 days, and characterization or closure at 90 days. Each is a task with an owner, escalated as it nears.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>
