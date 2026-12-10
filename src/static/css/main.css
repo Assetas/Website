@@ -2398,6 +2398,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .shot-slot p { margin: 0 auto; max-width: 26rem; }
 .hero .shot-slot { background: var(--color-bg); box-shadow: var(--shadow-float); }
 .hero .shot-slot p { color: var(--color-muted); }  /* over the .hero p white */
+/* Stand-in photo (.shot-slot--photo, the oil & gas Program pages): a stock photo filling a slot, at the slot's size and
+   place, until the real screen arrives. A comment beside each one names the screen it waits for. */
+.shot-slot--photo { display: block; padding: 0; border: 0; overflow: hidden; }
+.shot-slot--photo > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
 .bento-card > .shot-slot { margin-bottom: var(--space-3); }  /* a slot leading a plain bento card, in place of its .mock--panel */
