@@ -1,71 +1,27 @@
 ---
 layout: layouts/base.njk
 title: "Safety Equipment Inspection & Calibration | Assetas"
-description: "Fire extinguishers, H2S monitors, and respirators in one registry: monthly inspections, bump tests, calibrations, fit tests, and hydrostatic dates per unit."
+description: "Fire extinguishers, AEDs, H2S monitors, PIDs, FIDs, and respirators in one registry: inspections, bump tests, calibrations, fit tests, and expiration dates."
 permalink: /industrial-hygiene.html
 pageClass: page--spacious
+rail: true
 cta:
-  heading: "See your extinguishers, monitors, and respirators on one schedule."
+  heading: "See your extinguishers, AEDs, detectors, and respirators on one schedule."
   text: "Thirty minutes. Bring a unit list and we will show you what's due this month."
 ---
 {#- Industrial hygiene program page (Program system), for EHS leads and industrial hygienists at oil & gas operators.
-    Order: poster hero with an animated equipment dashboard (.dash); rule strip; why Assetas (promo cards); three equipment types with their intervals (feature runs); how it works (bento, 60/40 rows, text above each screen);
-    FAQ; closing band. Each .shot-slot waits for a real Assetas screen. Intervals checked against the eCFR
-    (29 CFR 1910.157(e), 1910.134(e), (f), (h)) and OSHA SHIB 09-30-2013 on Dec 9, 2026. -#}
-<section class="hero hero--poster hero--product">
-  <div class="hero-bg" aria-hidden="true">
-    <img fetchpriority="high" src="/static/img/ghg/hero-compressor-engine.webp" width="1280" height="960" alt="">
-  </div>
-  <div class="container hero-split hero-split--wide">
+    Order: light sign hero (.hero--sign: a gray gradient blending into a fire extinguisher sign); rule strip; why Assetas (plain-card rail, auto-advancing); five equipment types with their intervals (feature runs); how it works (bento, 50/50 rows, text above each screen);
+    FAQ; closing band. The registry and calibration cards show a real Demo Sandbox record, the H2S detector DRM-BWC2H-317 (.shot-frame); each .shot-slot waits for one. Intervals checked against the eCFR
+    (29 CFR 1910.157(e), 1910.134(e), (f), (h)) and OSHA SHIB 09-30-2013 on Dec 9, 2026, and the PID and FID checks against
+    EPA Method 21 (40 CFR 60, appendix A-7, sections 6.1 and 8.1.1-8.1.3) on Dec 10, 2026. Method 21 sets no daily
+    calibration interval; the subpart that requires the survey does. AED checks follow the manufacturer, not a rule. -#}
+<section class="hero hero--poster hero--product hero--sign">
+  <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="hero-statement">Every extinguisher, monitor, and mask on a schedule. <em>Every test on its record.</em></h1>
-      <p class="lead">One registry for fire extinguishers, H2S monitors, and respirators. Inspections, bump tests, calibrations, and fit tests dispatched by due date and captured in Trek.</p>
+      <h1 class="hero-statement">Every extinguisher, AED, detector, and mask on a schedule. <em>Every test on its record.</em></h1>
+      <p class="lead">One registry for fire extinguishers, AEDs, H2S monitors, PIDs and FIDs, and respirators. Inspections, bump tests, calibrations, and fit tests dispatched by due date and captured in Trek.</p>
     </div>
-    <div class="hero-visual">
-      {#- A drawn equipment dashboard (.dash in main.css, as on /health-safety). Its figures are illustrative: keep each
-          bar's --v and its label, the aria-label, and the tiles in step if any changes. -#}
-      <figure class="dash" data-play-once role="img" aria-label="Safety equipment dashboard for the Rockies business unit. Units due this month: 9 fire extinguishers, 7 H2S monitors, 4 respirators, and 3 SCBA. Bump tests passed 98.6% against a goal of 100%. Calibrations on time 96.0%, trending up. Fit tests current for 92% of wearers. 3 units out of service.">
-        <p class="dash-bar-title"><span>Safety equipment</span><span>Rockies BU · This month</span></p>
-        <div class="dash-grid">
-          <div class="dash-panel dash-panel--chart">
-            <p class="dash-label">Due this month by type</p>
-            <div class="dash-chart" style="--max: 11">
-              <span class="dash-grid-line" style="--t: 0"><b>0</b></span>
-              <span class="dash-grid-line" style="--t: 5"><b>5</b></span>
-              <span class="dash-grid-line" style="--t: 10"><b>10</b></span>
-              <div class="dash-col" style="--v: 9; --i: 0"><span class="dash-col-val">9</span><span class="dash-col-bar"></span><small>Extinguishers</small></div>
-              <div class="dash-col" style="--v: 7; --i: 1"><span class="dash-col-val">7</span><span class="dash-col-bar"></span><small>H2S</small></div>
-              <div class="dash-col" style="--v: 4; --i: 2"><span class="dash-col-val">4</span><span class="dash-col-bar"></span><small>Respirators</small></div>
-              <div class="dash-col" style="--v: 3; --i: 3"><span class="dash-col-val">3</span><span class="dash-col-bar"></span><small>SCBA</small></div>
-            </div>
-          </div>
-          <div class="dash-panel">
-            <p class="dash-label">Bump tests passed</p>
-            <p class="stat" data-count="decimal" data-count-ms="2400" data-count-delay="400">98.6%</p>
-            <span class="dash-meter" style="--to: 98.6%"><span></span></span>
-            <p class="dash-note">Goal 100%</p>
-          </div>
-          <div class="dash-panel">
-            <p class="dash-label">Calibrations on time</p>
-            <p class="stat" data-count="decimal" data-count-ms="2400" data-count-delay="550">96.0%</p>
-            <svg class="dash-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><defs><linearGradient id="ih-ink-spark" x1="0" y1="0" x2="1" y2="1"><stop class="dash-ink-a" offset="0"/><stop class="dash-ink-b" offset="1"/></linearGradient></defs><path style="stroke: url(#ih-ink-spark)" pathLength="1" d="M0 19 L14 17 L28 18 L42 13 L56 12 L70 9 L84 8 L100 5"/></svg>
-            <p class="dash-note">Trending up</p>
-          </div>
-          <div class="dash-panel">
-            <p class="dash-label">Fit tests current</p>
-            <div class="dash-ring">
-              <svg viewBox="0 0 40 40"><defs><linearGradient id="ih-ink-ring" x1="0" y1="0" x2="1" y2="1"><stop class="dash-ink-a" offset="0"/><stop class="dash-ink-b" offset="1"/></linearGradient></defs><circle cx="20" cy="20" r="17"/><circle class="dash-ring-fill" style="--to: 0.92; stroke: url(#ih-ink-ring)" cx="20" cy="20" r="17" pathLength="1"/></svg>
-              <p class="stat" data-count-ms="3000" data-count-delay="300">92%</p>
-            </div>
-          </div>
-          <div class="dash-panel">
-            <p class="dash-label">Out of service</p>
-            <p class="stat" data-count="any" data-count-ms="2000" data-count-delay="700">3</p>
-            <span class="dash-cases"><i style="--i: 0"></i><i style="--i: 1"></i><i style="--i: 2"></i></span>
-          </div>
-        </div>
-      </figure>
-    </div>
+    <figure class="hero-sign"><img fetchpriority="high" src="/static/img/industrial-hygiene/hero-extinguisher-sign.webp" width="1500" height="1500" alt=""></figure>
   </div>
 </section>
 
@@ -73,7 +29,7 @@ cta:
   <div class="container strip">
     <h2>Built on the standards your auditor reads</h2>
     <ul class="tile-tags">
-      <li>OSHA ● 29 CFR 1910.157</li><li>NFPA 10</li><li>OSHA ● 29 CFR 1910.134</li><li>OSHA SHIB 09-30-2013</li><li>ANSI/API RP 55</li><li>Manufacturer intervals</li>
+      <li>OSHA ● 29 CFR 1910.157</li><li>NFPA 10</li><li>OSHA ● 29 CFR 1910.134</li><li>OSHA SHIB 09-30-2013</li><li>EPA ● Method 21</li><li>ANSI/API RP 55</li><li>Manufacturer intervals</li>
     </ul>
   </div>
 </section>
@@ -81,26 +37,51 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every unit ready when the crew needs it. <span>One registry, schedules that run themselves, and proof on file for the auditor.</span></h2>
+      <h2 class="headline-run">Every unit ready when the crew reaches for it. <span>One registry, schedules that run themselves, and the proof on file before the auditor asks.</span></h2>
     </div>
-    <ul class="promo-cards">
-      <li class="promo-card">
-        <p><b>Nothing slips past due.</b> Inspections, bump tests, calibrations, and fit tests are dispatched by due date, and overdue units escalate.</p>
-        <a class="text-action" href="/workflows">See Workflow Automation</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Results at the unit.</b> Trek records each test with photos, timestamps, and GPS coordinates, online or offline.</p>
-        <a class="text-action" href="/trek">See Trek</a>
-      </li>
-      <li class="promo-card">
-        <p><b>One registry.</b> Every extinguisher, monitor, and respirator with its location, wearer, and full history.</p>
-        <a class="text-action" href="/assets">Explore Assets</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Audit-ready history.</b> Inspection and calibration records export by site or unit when the auditor asks.</p>
-        <a class="text-action" href="/reporting">See Reporting</a>
-      </li>
-    </ul>
+    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
+    <div class="rail rail--plain" role="group" aria-label="Why Assetas for safety equipment" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">One registry</h3>
+          <p>Every extinguisher, AED, H2S monitor, PID, FID, and respirator in one list, with its serial number, location or wearer, and next due date. No spreadsheet per site.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">Explore Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Nothing slips past due</h3>
+          <p>Inspections, bump tests, calibrations, and fit tests dispatched by due date. An overdue unit escalates before it turns into a finding.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/capture.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Results at the unit</h3>
+          <p>Scan the tag, run the test, and Trek records the result with photos, timestamps, and GPS coordinates. Online or offline, at the plant or the field office.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Out of service until it passes</h3>
+          <p>A failed bump test or an expired AED pad flags the unit and opens a task to repair or replace it. The flag stays until a passing result is on the record.</p>
+          <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Audit-ready history</h3>
+          <p>Every inspection, calibration, and fit test per unit, exported by site or date range. Audit-ready by default, not rebuilt when the auditor calls.</p>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -109,9 +90,11 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">A dead sensor looks like clean air. <span>An H2S monitor that skipped its bump test reads zero either way. The test record is what tells them apart.</span></h2>
     </div>
-    <ul class="feature-runs">
+    <ul class="feature-runs feature-runs--thirds">
       <li><h3>Fire extinguishers</h3><p>Monthly visual inspection, annual maintenance, and hydrostatic tests on the 5- or 12-year interval for the extinguishing agent. 29 CFR 1910.157(e).</p></li>
+      <li><h3>AEDs</h3><p>Readiness checks on the manufacturer's schedule, and pad and battery expiration dates on each unit, from the field office lobby to the plant control room.</p></li>
       <li><h3>H2S and multi-gas monitors</h3><p>A bump test before each day's use and calibration on the manufacturer's interval, as OSHA's SHIB 09-30-2013 recommends. As-found and as-left on every calibration.</p></li>
+      <li><h3>PIDs and FIDs</h3><p>The analyzers behind LDAR surveys at your gas plants: a response time test before first use, calibration precision every 3 months, and response factors below 10. EPA Method 21.</p></li>
       <li><h3>Respirators</h3><p>Medical evaluation and an annual fit test per wearer, and monthly inspection of emergency-use units such as SCBA. 29 CFR 1910.134(e), (f), and (h).</p></li>
     </ul>
   </div>
@@ -122,18 +105,18 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Inventory, tracking, testing, and calibration on one record. <span>Each unit carries its schedule, its results, and where it is today.</span></h2>
     </div>
-    <ul class="bento bento--split">
+    <ul class="bento bento--split bento--halves">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">One registry, every unit</h3>
-          <p>Serial number, type, model, location or wearer, and next due date for each extinguisher, monitor, and respirator.</p>
+          <p>Each extinguisher, AED, gas detector, and respirator on its own record: model, serial number, in-service date, status, photo, and the QR tag crews scan.</p>
         </div>
-        <div class="bento-card-shot"><figure class="shot-slot"><b>Screenshot</b><p>Registry list filtered to units due this month, by site</p></figure></div>
+        <div class="bento-card-shot"><figure class="shot-frame shot-frame--crop" style="--crop-y: bottom"><img src="/static/img/industrial-hygiene/h2s-detector-record.webp" width="1242" height="1251" loading="lazy" alt="An asset record in Assetas for DRM-BWC2H-317, an H2S detector of type Direct-Reading Monitors: status Active, model Honeywell BWC2-H, serial number 120-03-4515, in service since July 20, 2026, with a photo of the yellow monitor in a gloved hand and its QR tag."></figure></div>
       </li>
       <li class="bento-card bento-card--wide">
-        <h3 class="h4">Bump tests and calibrations per unit</h3>
-        <p>Logged in <a class="text-link" href="/trek">Trek</a> or loaded in bulk, each with gas, concentration, and pass/fail.</p>
-        <figure class="shot-slot"><b>Screenshot</b><p>H2S monitor record: bump tests and calibrations with gas, concentration, as-found and as-left readings</p></figure>
+        <h3 class="h4">Calibration dates and an owner on every unit</h3>
+        <p>Last and next full calibration on each H2S monitor, PID, and FID, with the person responsible for it. Results logged in <a class="text-link" href="/trek">Trek</a> or loaded in bulk.</p>
+        <figure class="shot-frame"><img src="/static/img/industrial-hygiene/h2s-detector-calibration.webp" width="1239" height="1186" loading="lazy" alt="The H2S detector's record in Assetas, continued: Safety Information with the last full calibration test on August 10, 2026 and the next due February 10, 2027, no locations, and one associated contact, Jane Roberts, active staff in Facilities Maintenance."></figure>
       </li>
       <li class="bento-card">
         <h3 class="h4">Out of service until it passes</h3>
@@ -147,7 +130,7 @@ cta:
       </li>
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Monthly rounds by QR code</h3>
-        <p>Scan the tag on the unit; its inspection opens with the unit filled in.</p>
+        <p>Scan the tag on the extinguisher or AED cabinet; its inspection opens with the unit filled in.</p>
         <figure class="shot-slot"><b>Screenshot</b><p>Monthly extinguisher inspection opened from the QR tag on the unit</p></figure>
       </li>
       <li class="bento-card bento-card--full bento-card--split">
@@ -169,7 +152,7 @@ cta:
     <div class="faq">
       <details>
         <summary>Can units be assigned to people instead of locations?</summary>
-        <div><p>Yes. A personal H2S monitor or respirator follows its wearer; an extinguisher stays on its site. Both keep their location history.</p></div>
+        <div><p>Yes. A personal H2S monitor or respirator follows its wearer; an extinguisher or AED stays on its site. Both keep their location history.</p></div>
       </details>
       <details>
         <summary>Can intervals differ by manufacturer and model?</summary>
@@ -182,6 +165,10 @@ cta:
       <details>
         <summary>Does this cover vendor-serviced extinguishers?</summary>
         <div><p>Yes. Annual maintenance and hydrostatic tests by your vendor are recorded on each unit, with the vendor's tag date.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>

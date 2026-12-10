@@ -1051,24 +1051,25 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* The line sits a little clear of the tile, and the link follows it directly, in regular weight */
 .rail--story .rail-card > p { margin-top: var(--space-2); }
 .rail--story .rail-card > .text-action { align-self: start; padding-top: 0; font-weight: 400; }
-/* Plain rail (home key features, after the Lexington service cards): very light cards with the module icon in the
-   top left (drawn from its menu icon as a mask, in brand blue), the name and its line at the foot, and a round
+/* Plain rail (/platform, /defense, /municipality, /forms, /telemetry, /industrial-hygiene; plain cards also on the
+   /oilandgas case rail): very light cards with the module icon in the top left (drawn from its menu icon as a mask,
+   in brand blue, or a .menu-tile), the name and its line toward the foot, and a round
    arrow link sitting in a notch cut from the bottom-right corner: the card's fill is a ::before masked in three layers
    (two plain blocks, and a 5.75rem corner piece whose edges round off into a cut that curves around the 3.75rem
    button with a 0.5rem gap), so the page shows through the notch and the button sits in it unmasked. */
 .rail--plain .rail-track { grid-auto-columns: clamp(16rem, 30%, 24rem); }
-.rail-card--plain { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 26rem; padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--space-2)); }
+/* Icon, name, and line on three rows the whole track shares (subgrid): the icon row takes the free height, so the
+   text sits toward the foot, and every name starts on one line and every line on the next, however long they run. */
+.rail .rail-track:has(> .rail-card--plain) { grid-template-rows: 1fr auto auto; row-gap: 0; min-height: calc(26rem + 3px + var(--space-2)); }  /* the cards' 26rem floor, set here: a subgridded card takes its rows' height, not its own min-height (3px and --space-2 are the track's padding) */
+.rail-card--plain { position: relative; isolation: isolate; display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; padding: var(--space-4) var(--space-4) calc(var(--space-4) + var(--space-2)); }
+.rail-card--plain > :first-child { align-self: start; }
 .rail-card--plain::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-lg); background: var(--color-section-alt);
   --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
   -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
   mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
-/* --aligned (/forms features): the text hangs from the top instead of sitting at the foot, each name in a two-line
-   box, so every name starts on one line and every description on the next, however long the text runs */
-.rail--aligned .rail-card-name { margin: var(--space-5) 0 var(--space-1); min-height: calc(2 * 1.2em); }
-.rail--aligned .rail-card--plain p { min-height: 0; }
-/* A card with no arrow link (/forms feature cards) keeps its whole corner: no notch */
+/* A card that links ends with the round arrow (.rail-card-go) in the notch; a card with no page to link to keeps its whole corner: no notch */
 .rail-card--plain:not(:has(.rail-card-go))::before { -webkit-mask: none; mask: none; }
 /* Outlined plain cards (/platform, on a gray section): a white fill inset 1px over a fill in the border color, both
    cut by the same notch mask, so the thin outline follows the notch too. */
@@ -1080,9 +1081,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
 .rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--color-brand); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
-.rail-card-name { margin: auto 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
+/* In a plain card, one height for every icon (as home's art cards do), so wide and tall icons read the same size */
+.rail-card--plain > .rail-card-glyph { width: 100%; height: 3.5rem; -webkit-mask-size: auto 100%; mask-size: auto 100%; }
+/* Hovering or focusing the card tilts its icon, as home's art cards and the header menu do (about the icon's middle, not the full-width box's) */
+.rail-card--plain > .rail-card-glyph { transform-origin: 1.75rem 50%; transition: transform 0.35s var(--ease-spring); }
+.rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: none; } }
+.rail-card-name { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
 .rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
-.rail-card--plain p { margin: 0; max-width: 17rem; min-height: calc(3 * 1.5em); line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow; three lines' room in every card, so the names align */
+.rail-card--plain p { margin: 0; max-width: 17rem; line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow */
 .rail-card-go { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--color-dark); color: var(--color-on-fill); transition: background 0.2s var(--ease), transform 0.2s var(--ease); }
 .rail-card-go svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rail-card-go:hover { background: var(--color-brand); transform: translateX(2px); }
@@ -1113,7 +1120,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rail-card-body { position: absolute; z-index: 2; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); display: grid; gap: var(--space-1); }
 .rail-card-body .rail-card-title { position: static; }
 .rail-card-body p { margin: 0; min-height: calc(2 * 1.45em); font-size: var(--text-small); line-height: 1.45; color: var(--color-on-fill); }  /* two lines' room, so the names start level */
-.rail-card:has(> .rail-card-go) { position: relative; display: block; align-self: start; }  /* the card ends with the tile, so the button sits in its corner */
+.rail-card:not(.rail-card--plain):has(> .rail-card-go) { position: relative; display: block; align-self: start; }  /* the card ends with the tile, so the button sits in its corner */
 .rail-card:has(> .rail-card-go) .rail-card-media {
   margin-bottom: 0;
   --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
@@ -1240,6 +1247,17 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hero-split--wide { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }  /* a wider visual, for a photo with panels drawn over it (/emissions) */
   .hero--poster.hero--product .hero-copy { max-width: none; }
 }
+/* Sign hero (.hero--sign, /industrial-hygiene): the product hero on a light gray gradient with dark text, no scrim
+   and no drafting grid. The visual is a product photograph on a white ground (.hero-sign), multiplied into the
+   gradient so the white disappears and the sign stands on the gray; stacked below the copy under 64rem. */
+.hero--poster.hero--sign { background: linear-gradient(100deg, var(--color-bg) 0%, var(--color-section-alt) 50%, var(--color-mist) 100%); color: var(--color-text); }
+.hero--sign::before, .hero--sign::after { content: none; }
+.hero--sign .hero-statement { color: var(--color-text); }
+.hero--sign .hero-statement em { color: var(--color-muted); }
+.hero--sign .lead { color: var(--color-body); }
+.hero-sign { margin: 0; justify-self: center; width: min(70%, 18rem); }  /* stacked: a smaller sign under the copy */
+@media (min-width: 64rem) { .hero-sign { width: min(100%, 32rem); } }
+.hero-sign img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
 /* Product shots: a record card (styled like the /assets hero image) with the Trek phone standing over its
    left side, 38% of the width and about 1.5 times the card's height; the padding centers the card on the
    phone. Side by side (64rem and up) the phone reaches past the card's left edge into the gap beside the
@@ -2118,7 +2136,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    first in a card, a feature run, or a bento card. */
 .menu-tile { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border-radius: var(--radius); background: var(--color-surface); transition: background-color 0.25s var(--ease), transform 0.35s var(--ease-spring); }
 .menu-tile::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; transition: background-color 0.25s var(--ease); }
-.rail-card--plain .menu-tile { background: var(--color-bg); }  /* on the gray plain card, the tile is white */
+.rail-card--plain .menu-tile { width: 3.5rem; height: 3.5rem; background: var(--color-bg); }  /* on the gray plain card, the tile is white, at the plain cards' icon height */
+.rail-card--plain .menu-tile::before { width: 2rem; height: 2rem; }
 :hover > .menu-tile, .rail-card--plain:hover > .menu-tile { background: var(--color-brand); transform: rotate(-8deg) scale(1.08); }
 :hover > .menu-tile::before { background: var(--color-on-fill); }
 @media (prefers-reduced-motion: reduce) { :hover > .menu-tile { transform: none; } }

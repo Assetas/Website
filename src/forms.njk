@@ -154,7 +154,7 @@ videos: ["creating-a-new-form"]
     </div>
     {#- Feature cards in home's plain rail (.rail--plain, rail.js): the builder and admin side, one per feature, no links.
         The field side (logic, registry fields, dispatch, offline) is the bento above; keep the two from repeating. -#}
-    <div class="rail rail--plain rail--aligned" role="group" aria-label="Smart Forms features">
+    <div class="rail rail--plain" role="group" aria-label="Smart Forms features">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
@@ -173,6 +173,7 @@ videos: ["creating-a-new-form"]
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">AI form assistant</h3>
           <p>Upload the PDF, image, or spreadsheet you use today, and AI builds the digital form from its sections, questions, and data types.</p>
+          <a class="rail-card-go" href="/ai"><span class="visually-hidden">See AI features</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/submit.svg' | url }})" aria-hidden="true"></span>
@@ -183,6 +184,7 @@ videos: ["creating-a-new-form"]
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Cascading security</h3>
           <p>Set who can see and edit at the form, section, and field level. Each level follows the one above unless you override it.</p>
+          <a class="rail-card-go" href="/security"><span class="visually-hidden">See security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>

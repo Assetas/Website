@@ -64,7 +64,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | Script | Flag | Pages | Does |
 |---|---|---|---|
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
-| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/ghg`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`, per-slide `data-rail-hold`) |
+| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/ghg`, `/industrial-hygiene`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`, per-slide `data-rail-hold`) |
 | `flow.js` | `flow` | home | The product film; all its timing is in the markup |
 | `tour.js` | `tour` | `/assets`, `/trek` | Chapter list that jumps the tour video |
 | `survey.js` | `survey` | `/ldar` | Canvas survey diagram with a pause button |
@@ -127,6 +127,7 @@ On a `.hero--film` page, the next section's `.film` video panel rises into the h
 ### Rules
 
 - **Components:** change a component in `main.css`, never per page, so every page improves together.
+- **Rail cards:** every plain card (`.rail-card--plain`) follows home's art cards: one icon height for every icon, and the name and line toward the foot of the card, on rows the whole rail shares, so names and lines start level across cards. The icon tilts when the card is hovered or focused. A card whose topic has a page links to it with the round arrow button (`.rail-card-go`) in a notch cut from the bottom-right corner; a card with no page keeps its whole corner. Never size an icon or place the text per page.
 - **Section heads:** 60% of the container from 48rem up. Beside an image or the FAQ cards (`.split`, `.capability`, `.faq-split`), they fill their column.
 - **Tokens:** `src/static/css/tokens.css` holds every color, font, size and spacing value, with contrast notes. `main.css` uses only tokens; if the scale lacks a value, add a token.
 - **Color:**

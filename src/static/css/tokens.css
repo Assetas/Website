@@ -84,6 +84,7 @@
   --color-surface: #edf4ff;       /* Ice: panels, icon circles, small surfaces */
   --color-arc: #cfe0fb;           /* a deeper ice: the alpha mark on light panels (home integrations) */
   --color-section-alt: #f4f5f7;   /* Light gray: alternate page sections. Graphite text 15.5:1, muted 6.1:1, small blue text 5.8:1 */
+  --color-mist: #e6e9ee;          /* Mist gray: the far end of the sign hero's gradient (.hero--sign). Navy text 13.9:1, body 7.8:1, muted 5.4:1 */
   --color-panel-gray: #eef0f3;   /* Flat gray panel (home film): navy text 15:1, muted 5.8:1, small blue text 5.5:1 */
   --color-panel-line: #dcdfe5;   /* hairline around a flat gray panel and what sits on it (decorative) */
   --color-border: #d3e2f8;        /* dividers and card outlines (decorative) */

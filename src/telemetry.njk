@@ -211,7 +211,7 @@ videos: ["telemetry-and-anomaly-detection"]
       <h2 class="headline-run">After the flag. <span>Tune the check, correct the reading, or open the work order, all on the asset record.</span></h2>
     </div>
     {#- Feature cards in the plain rail (.rail--plain, rail.js), as on /forms: what happens after a reading is flagged. -#}
-    <div class="rail rail--plain rail--aligned" role="group" aria-label="After a reading is flagged">
+    <div class="rail rail--plain" role="group" aria-label="After a reading is flagged">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
@@ -235,6 +235,7 @@ videos: ["telemetry-and-anomaly-detection"]
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">From flag to work order</h3>
           <p>The flag sits on the asset, beside its work orders, inspections, and maintenance history, not in a separate alarm list.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>

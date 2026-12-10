@@ -30,7 +30,7 @@
         { "label": "SPCC", "url": "/spcc", "icon": "permits.svg", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
         { "label": "GHG Reporting", "url": "/ghg", "icon": "regulatory-emissions.svg", "blurb": "Subpart W and AP-42 calculated as field events happen" },
         { "label": "Health & Safety", "url": "/health-safety", "icon": "shield-check.svg", "blurb": "Personnel, vehicle, and property incidents under OSHA 1904" },
-        { "label": "Industrial Hygiene", "url": "/industrial-hygiene", "icon": "testing.svg", "blurb": "Extinguishers, H2S monitors, and respirators tested on schedule" },
+        { "label": "Industrial Hygiene", "url": "/industrial-hygiene", "icon": "testing.svg", "blurb": "Extinguishers, AEDs, gas detectors, and respirators on schedule" },
         { "label": "Remediation", "url": "/remediation", "icon": "location.svg", "blurb": "Release sites from lab results to final reclamation" },
         { "label": "Bradenhead", "url": "/bradenhead", "icon": "equipment.svg", "blurb": "ECMC Rule 419 tests on a calendar, ready for Form 17" },
         { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "link-assets.svg", "blurb": "Valves, crossings, and anodes to 49 CFR 192 and 195" },
