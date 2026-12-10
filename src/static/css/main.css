@@ -3755,12 +3755,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row--spectrum li:nth-child(4n + 4) { --spectrum: linear-gradient(90deg, var(--color-brand-muted), var(--color-text)); }
 
 /* Promo cards (the why-Assetas section under the rule strip on the oil & gas Program pages, /health-safety to /pha): two to a row from 48rem, each a pale card with a headline
-   run (bold title running into the muted line) and a link, and brand-color art filling its right side behind an
-   angled edge. The art is decorative CSS on ::after, flat facets in hard-stop gradients mixing the brand blues and
-   ambers; pick it per card: --blue (blue facets, an amber sliver), --amber (amber facets), --sand (pale amber, a
-   blue corner), --steel (ice and steel, an amber foot), all at 45% opacity so they stay subtle.
-   Each page picks a pattern family on the list instead (.promo-cards--rings and the rest, below), which overrides the
-   card variants; /health-safety keeps the facets. From 48rem the text keeps to 60% of the card; narrower, the art becomes an angled band across the top
+   run (bold title running into the muted line) and a link, and a flat light-gray panel (decorative ::after) filling
+   its right side behind an angled edge. From 48rem the text keeps to 60% of the card; narrower, the panel becomes an angled band across the top
    and the text takes the full width under it. */
 .promo-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 @media (min-width: 48rem) { .promo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -3770,37 +3766,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .promo-card p b { font-weight: 600; color: var(--color-text); }
 .promo-card .text-action { align-self: flex-start; }
 .promo-card::after {
-  content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 42%; pointer-events: none; opacity: 0.45;  /* subtle: washed toward the card gray */
+  content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 42%; pointer-events: none; background: color-mix(in srgb, var(--color-text) 12%, var(--color-section-alt));
   clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
-  -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%);
 }
 @media (max-width: 47.99rem) {
   .promo-card { padding-top: calc(var(--space-4) + 5rem); }
   .promo-card::after { left: 0; width: auto; bottom: auto; height: 5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%); -webkit-mask-image: none; mask-image: none; }
 }
-.promo-card--amber::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(118deg, var(--color-amber-light) 0 46%, transparent 46%), linear-gradient(64deg, transparent 0 58%, var(--color-amber) 58%), color-mix(in srgb, var(--color-amber) 72%, var(--color-amber-dark)); }
-.promo-card--blue::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(152deg, transparent 0 63%, var(--color-amber-light) 63% 67%, transparent 67%), linear-gradient(116deg, color-mix(in srgb, var(--color-brand) 20%, var(--color-surface)) 0 44%, transparent 44%), linear-gradient(66deg, transparent 0 58%, color-mix(in srgb, var(--color-brand) 55%, var(--color-surface)) 58%), color-mix(in srgb, var(--color-brand) 36%, var(--color-surface)); }  /* blue facets with an amber sliver */
-.promo-card--sand::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(242deg, color-mix(in srgb, var(--color-brand) 42%, var(--color-surface)) 0 30%, transparent 30%), linear-gradient(108deg, transparent 0 56%, var(--color-amber) 56%), color-mix(in srgb, var(--color-amber) 45%, var(--color-bg)); }  /* pale amber with a deeper amber facet and a blue corner */
-.promo-card--steel::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(70deg, var(--color-amber-light) 0 20%, transparent 20%), linear-gradient(126deg, transparent 0 46%, color-mix(in srgb, var(--color-brand-muted) 50%, var(--color-surface)) 46%), color-mix(in srgb, var(--color-brand) 18%, var(--color-surface)); }  /* ice and steel facets with an amber foot */
-/* Pattern families for the promo cards, one per page, each varied card to card with --x, --y, and --a set by
-   position. All stay quiet: thin lines or small marks in one or two brand tones on a pale ground, feathered in from
-   the angled edge. */
-.promo-cards[class*="promo-cards--"] .promo-card::after { opacity: 0.7; }
-.promo-cards[class*="promo-cards--"] .promo-card:nth-child(1) { --x: 85%; --y: 20%; --a: 0deg; }
-.promo-cards[class*="promo-cards--"] .promo-card:nth-child(2) { --x: 25%; --y: 95%; --a: 35deg; }
-.promo-cards[class*="promo-cards--"] .promo-card:nth-child(3) { --x: 95%; --y: 85%; --a: -25deg; }
-.promo-cards[class*="promo-cards--"] .promo-card:nth-child(4) { --x: 55%; --y: 5%; --a: 60deg; }
-/* Rings (/industrial-hygiene): concentric rings like a gauge face, amber on pale sand */
-.promo-cards--rings .promo-card::after { background: repeating-radial-gradient(circle at var(--x) var(--y), transparent 0 0.85rem, color-mix(in srgb, var(--color-amber) 60%, transparent) 0.85rem calc(0.85rem + 1.5px)), color-mix(in srgb, var(--color-amber) 12%, var(--color-bg)); }
-/* Contours (/remediation): two sets of elliptical contour lines crossing, steel on ice, like a site survey */
-.promo-cards--contours .promo-card::after { background: repeating-radial-gradient(ellipse 140% 90% at var(--x) var(--y), transparent 0 0.7rem, color-mix(in srgb, var(--color-brand-muted) 45%, transparent) 0.7rem calc(0.7rem + 1px)), repeating-radial-gradient(ellipse 80% 120% at calc(100% - var(--x)) calc(100% - var(--y)), transparent 0 1.1rem, color-mix(in srgb, var(--color-amber) 45%, transparent) 1.1rem calc(1.1rem + 1px)), var(--color-surface); }
-/* Columns (/bradenhead): vertical bars like pressure readings, graphite on light gray, stepping down at an angle */
-.promo-cards--columns .promo-card::after { background: linear-gradient(calc(160deg + var(--a) / 3), var(--color-section-alt) 0 30%, transparent 30%), repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-text) 22%, transparent) 0 0.55rem, transparent 0.55rem 1.15rem), linear-gradient(0deg, color-mix(in srgb, var(--color-text) 10%, var(--color-bg)), var(--color-bg)); }
-/* Pipe runs (/pipeline-integrity): parallel bands with joints every few feet, brand blue on ice, at an angle */
-.promo-cards--pipes .promo-card::after { background: repeating-linear-gradient(calc(90deg + var(--a)), transparent 0 3.5rem, var(--color-bg) 3.5rem 3.75rem), repeating-linear-gradient(var(--a), color-mix(in srgb, var(--color-brand) 35%, transparent) 0 1rem, transparent 1rem 2.2rem), color-mix(in srgb, var(--color-brand) 8%, var(--color-bg)); }
-/* Rain (/stormwater): rows of small scallops like ripples, accent blue on pale blue */
-.promo-cards--rain .promo-card::after { background: radial-gradient(circle at 50% 0, transparent 0.55rem, color-mix(in srgb, var(--color-accent) 45%, transparent) 0.55rem calc(0.55rem + 1.5px), transparent calc(0.55rem + 2.5px)) 0 0 / 1.6rem 1rem, radial-gradient(circle at 50% 0, transparent 0.55rem, color-mix(in srgb, var(--color-accent) 30%, transparent) 0.55rem calc(0.55rem + 1.5px), transparent calc(0.55rem + 2.5px)) 0.8rem 0.5rem / 1.6rem 1rem, color-mix(in srgb, var(--color-brand) 10%, var(--color-bg)); }
-/* Blueprint (/moc): a drafting grid, fine and coarse, brand blue on pale blue, with one amber revision line */
-.promo-cards--blueprint .promo-card::after { background: linear-gradient(calc(120deg + var(--a)), transparent 0 58%, color-mix(in srgb, var(--color-amber) 70%, transparent) 58% calc(58% + 2px), transparent calc(58% + 2px)), linear-gradient(color-mix(in srgb, var(--color-brand) 35%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem, linear-gradient(90deg, color-mix(in srgb, var(--color-brand) 35%, transparent) 1px, transparent 1px) 0 0 / 3rem 3rem, linear-gradient(color-mix(in srgb, var(--color-brand) 14%, transparent) 1px, transparent 1px) 0 0 / 0.75rem 0.75rem, linear-gradient(90deg, color-mix(in srgb, var(--color-brand) 14%, transparent) 1px, transparent 1px) 0 0 / 0.75rem 0.75rem, color-mix(in srgb, var(--color-brand) 10%, var(--color-bg)); }
-/* Halftone (/pha): a dot screen in navy, densest at one corner and fading out, on light gray */
-.promo-cards--halftone .promo-card::after { background: radial-gradient(circle at var(--x) var(--y), transparent 0 10%, var(--color-section-alt) 75%), radial-gradient(circle, color-mix(in srgb, var(--color-dark) 40%, transparent) 0 28%, transparent 32%) 0 0 / 0.8rem 0.8rem, var(--color-bg); }
