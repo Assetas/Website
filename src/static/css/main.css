@@ -2252,12 +2252,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Ways (.ways, /health-safety "three ways to start"): a stacked list of options beside an animated drawing.
    List (.ways-list): each option has a duotone icon (inline SVG, 48px grid: a light tile, .ways-duo-bg, under a blue
    line icon, .ways-duo-fg), then its name (h3) with a short blue marker in the gutter, then a muted line.
-   Drawing (.ways-art, one SVG, 480 x 480 viewBox): hairline drafting lines (.ways-line); the options' icons in three
-   nodes (.ways-node) joined by tracks (.ways-track) that lead to a ring labeled "Audit-ready by default". On a 10 s loop
-   a point of light (.ways-run, three segments, pathLength 1) runs node to node, each node pulses as it arrives
-   (--at), and the ring's arc (.ways-arc) closes a third at each arrival, holds, then fades and restarts. It loops, so
+   Drawing (.ways-art, one SVG, 480 x 480 viewBox): hairline drafting lines (.ways-line); five safety nodes (.ways-node:
+   observation, hazard, injury, vehicle, OSHA log) joined by tracks (.ways-track) that lead to a ring labeled
+   "Audit-ready by default". On a 12 s loop a point of light (.ways-run, five segments, pathLength 1, each starting at
+   --k x 1.44 s) runs node to node, each node pulses as it arrives (--at), and the ring's arc (.ways-arc) closes a fifth
+   at each arrival while its label (.ways-say, five outcomes) changes to match, holds, then fades and restarts. It loops, so
    data-loop gives it a pause button and holds it offscreen; it runs only once that button exists. Without JS or with
-   reduced motion the ring shows closed and still. Two columns from 64rem; the drawing under the list below that. */
+   reduced motion the ring shows closed and still, with its last label. Two columns from 64rem; the drawing under the list below that. */
 .ways { display: grid; gap: var(--space-5) var(--space-4); align-items: center; }
 .ways-list { list-style: none; margin: 0; padding: 0 0 0 var(--space-3); display: grid; gap: var(--space-4); }
 .ways-icon { display: block; width: 3rem; height: 3rem; margin-bottom: var(--space-2); overflow: visible; }
@@ -2284,22 +2285,33 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .ways-art text { font-family: var(--font-body); text-anchor: middle; fill: var(--color-text); }
 .ways-ring-label { font-size: 19px; font-weight: 700; }
 .ways-ring-sub { font-size: 14px; fill: var(--color-muted); }
-.ways-art:has(> .loop-toggle) .ways-run--1 { animation: ways-run-1 10s linear infinite; }
-.ways-art:has(> .loop-toggle) .ways-run--2 { animation: ways-run-2 10s linear infinite; }
-.ways-art:has(> .loop-toggle) .ways-run--3 { animation: ways-run-3 10s linear infinite; }
-.ways-art:has(> .loop-toggle) .ways-node-pulse { animation: ways-pulse 10s var(--ease) var(--at, 0s) infinite both; }
-.ways-art:has(> .loop-toggle) .ways-arc { animation: ways-arc 10s var(--ease-in-out) infinite; }
-.ways-art:is(.is-paused, .is-offscreen) :is(.ways-run, .ways-node-pulse, .ways-arc) { animation-play-state: paused; }
+.ways-say { opacity: 0; }
+.ways-say--5 { opacity: 1; }  /* still: the closed ring's label */
+.ways-art:has(> .loop-toggle) .ways-run { animation: ways-run 12s linear calc(var(--k, 0) * 1.44s) infinite both; }
+.ways-art:has(> .loop-toggle) .ways-node-pulse { animation: ways-pulse 12s var(--ease) var(--at, 0s) infinite both; }
+.ways-art:has(> .loop-toggle) .ways-arc { animation: ways-arc 12s var(--ease-in-out) infinite; }
+.ways-art:has(> .loop-toggle) .ways-say { animation: 12s linear infinite both; }
+.ways-art:has(> .loop-toggle) .ways-say--1 { animation-name: ways-say-1; }
+.ways-art:has(> .loop-toggle) .ways-say--2 { animation-name: ways-say-2; }
+.ways-art:has(> .loop-toggle) .ways-say--3 { animation-name: ways-say-3; }
+.ways-art:has(> .loop-toggle) .ways-say--4 { animation-name: ways-say-4; }
+.ways-art:has(> .loop-toggle) .ways-say--5 { animation-name: ways-say-5; }
+.ways-art:is(.is-paused, .is-offscreen) :is(.ways-run, .ways-node-pulse, .ways-arc, .ways-say) { animation-play-state: paused; }
 @media (min-width: 64rem) { .ways { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
-@keyframes ways-run-1 { 0% { stroke-dashoffset: 0; opacity: 1; } 20% { stroke-dashoffset: -1; opacity: 1; } 20.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
-@keyframes ways-run-2 { 0%, 19.9% { stroke-dashoffset: 0; opacity: 0; } 20% { stroke-dashoffset: 0; opacity: 1; } 40% { stroke-dashoffset: -1; opacity: 1; } 40.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
-@keyframes ways-run-3 { 0%, 39.9% { stroke-dashoffset: 0; opacity: 0; } 40% { stroke-dashoffset: 0; opacity: 1; } 60% { stroke-dashoffset: -1; opacity: 1; } 60.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
-@keyframes ways-pulse { 0% { opacity: 0.7; transform: scale(1); } 12%, 100% { opacity: 0; transform: scale(1.55); } }
-@keyframes ways-arc {   /* a third closes as the light reaches node 2, node 3, then the ring; holds; fades; restarts */
-  0%, 20% { stroke-dashoffset: 1; opacity: 1; }
-  25%, 40% { stroke-dashoffset: 0.667; opacity: 1; }
-  45%, 60% { stroke-dashoffset: 0.333; opacity: 1; }
-  65%, 90% { stroke-dashoffset: 0; opacity: 1; }
+@keyframes ways-run { 0% { stroke-dashoffset: 0; opacity: 0; } 0.1% { stroke-dashoffset: 0; opacity: 1; } 12% { stroke-dashoffset: -1; opacity: 1; } 12.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }  /* one segment, 1.44 s of the 12 s loop; --k delays it to its turn */
+@keyframes ways-say-1 { 0%, 23% { opacity: 1; } 25%, 100% { opacity: 0; } }  /* each label in its window: 0-24%, then 12% each, the last 60-97% */
+@keyframes ways-say-2 { 0%, 24% { opacity: 0; } 26%, 35% { opacity: 1; } 37%, 100% { opacity: 0; } }
+@keyframes ways-say-3 { 0%, 36% { opacity: 0; } 38%, 47% { opacity: 1; } 49%, 100% { opacity: 0; } }
+@keyframes ways-say-4 { 0%, 48% { opacity: 0; } 50%, 59% { opacity: 1; } 61%, 100% { opacity: 0; } }
+@keyframes ways-say-5 { 0%, 60% { opacity: 0; } 62%, 95% { opacity: 1; } 97%, 100% { opacity: 0; } }
+@keyframes ways-pulse { 0% { opacity: 0.7; transform: scale(1); } 10%, 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes ways-arc {   /* a fifth closes as the light reaches each node after the first, then the ring; holds; fades; restarts */
+  0%, 12% { stroke-dashoffset: 1; opacity: 1; }
+  15%, 24% { stroke-dashoffset: 0.8; opacity: 1; }
+  27%, 36% { stroke-dashoffset: 0.6; opacity: 1; }
+  39%, 48% { stroke-dashoffset: 0.4; opacity: 1; }
+  51%, 60% { stroke-dashoffset: 0.2; opacity: 1; }
+  63%, 90% { stroke-dashoffset: 0; opacity: 1; }
   97% { stroke-dashoffset: 0; opacity: 0; }
   98%, 100% { stroke-dashoffset: 1; opacity: 1; }
 }

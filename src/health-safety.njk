@@ -206,29 +206,39 @@ cta:
           <p>We configure it against your current business processes and specific needs, starting from the forms and approval steps you use today.</p>
         </li>
       </ul>
-      {#- The drawing (.ways-art in main.css): node centers 110,250 · 250,400 · 400,320; ring center 340,130. Each
-          .ways-run segment matches the .ways-track under it. -#}
+      {#- The drawing (.ways-art in main.css): five safety nodes, centers 90,110 (observation) · 90,300 (hazard) ·
+          250,410 (injury) · 410,410 (vehicle) · 410,290 (OSHA log), then the ring at 340,130, whose label (.ways-say) names an outcome as each fifth closes. Each .ways-run segment
+          matches the .ways-track under it; --k is its turn, and each node's pulse --at is its arrival (k x 1.44 s). -#}
       <div class="ways-art" data-loop>
         <svg viewBox="0 0 480 480" aria-hidden="true">
           <defs><linearGradient id="ways-ink" x1="0" y1="0" x2="1" y2="1"><stop class="ways-ink-a" offset="0"/><stop class="ways-ink-b" offset="1"/></linearGradient></defs>
-          <path class="ways-line" d="M20 230 H460 M200 230 V470 M440 10 V470 M20 470 H470 M20 330 A140 140 0 0 1 160 470 M200 300 H170 V340 H140 V380 H110 V420 H80"/>
-          <path class="ways-track" d="M110 250 L250 400"/>
-          <path class="ways-track" d="M250 400 H330 V320 H400"/>
-          <path class="ways-track" d="M400 320 V250 H340 V234"/>
-          <path class="ways-run ways-run--1" pathLength="1" d="M110 250 L250 400"/>
-          <path class="ways-run ways-run--2" pathLength="1" d="M250 400 H330 V320 H400"/>
-          <path class="ways-run ways-run--3" pathLength="1" d="M400 320 V250 H340 V234"/>
+          <path class="ways-line" d="M20 210 H230 M30 20 H210 M200 210 V470 M462 10 V470 M20 470 H470 M20 340 A130 130 0 0 1 150 470 M330 470 V350 H462"/>
+          <path class="ways-track" d="M90 110 V300"/>
+          <path class="ways-track" d="M90 300 L250 410"/>
+          <path class="ways-track" d="M250 410 H410"/>
+          <path class="ways-track" d="M410 410 V290"/>
+          <path class="ways-track" d="M410 290 V250 H340 V234"/>
+          <path class="ways-run" style="--k: 0" pathLength="1" d="M90 110 V300"/>
+          <path class="ways-run" style="--k: 1" pathLength="1" d="M90 300 L250 410"/>
+          <path class="ways-run" style="--k: 2" pathLength="1" d="M250 410 H410"/>
+          <path class="ways-run" style="--k: 3" pathLength="1" d="M410 410 V290"/>
+          <path class="ways-run" style="--k: 4" pathLength="1" d="M410 290 V250 H340 V234"/>
           <g transform="translate(340 130)">
             <circle class="ways-ring-line" r="104"/>
             <circle class="ways-ring-track" r="84"/>
             <circle class="ways-arc" r="84" pathLength="1"/>
             <circle class="ways-ring-line" r="66"/>
-            <text class="ways-ring-label" y="2">Audit-ready</text>
-            <text class="ways-ring-sub" y="24">by default</text>
+            <g class="ways-say ways-say--1"><text class="ways-ring-label" y="2">Hazards</text><text class="ways-ring-sub" y="24">caught early</text></g>
+            <g class="ways-say ways-say--2"><text class="ways-ring-label" y="2">Injuries</text><text class="ways-ring-sub" y="24">on one record</text></g>
+            <g class="ways-say ways-say--3"><text class="ways-ring-label" y="2">Vehicles</text><text class="ways-ring-sub" y="24">with DOT details</text></g>
+            <g class="ways-say ways-say--4"><text class="ways-ring-label" y="2">OSHA logs</text><text class="ways-ring-sub" y="24">built, not retyped</text></g>
+            <g class="ways-say ways-say--5"><text class="ways-ring-label" y="2">Audit-ready</text><text class="ways-ring-sub" y="24">by default</text></g>
           </g>
-          <g class="ways-node" transform="translate(110 250)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 0s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.5v3.3h-3.3"/><path d="M6.5 20.5v-3.3h3.3"/></g></g>
-          <g class="ways-node" transform="translate(250 400)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 2s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></g>
-          <g class="ways-node" transform="translate(400 320)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 4s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 6.5h5.5M15 10h5.5M17 13.5h3.5"/></g></g>
+          <g class="ways-node" transform="translate(90 110)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 0s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></g></g>
+          <g class="ways-node" transform="translate(90 300)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 1.44s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M3.5 20h17"/><path d="M6 20 10.2 4h3.6L18 20"/><path d="M8.3 11.5h7.4M7.2 15.5h9.6"/></g></g>
+          <g class="ways-node" transform="translate(250 410)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 2.88s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9Z"/></g></g>
+          <g class="ways-node" transform="translate(410 410)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 4.32s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M2.5 6.5h11v10h-11Z"/><path d="M13.5 9.5h4l3 3.5v3.5h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/></g></g>
+          <g class="ways-node" transform="translate(410 290)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 5.76s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><rect x="5" y="4.5" width="14" height="16.5" rx="2"/><path d="M9 4.5V3h6v1.5"/><path d="M8.5 10h7M8.5 13.5h7M8.5 17h4"/></g></g>
         </svg>
       </div>
     </div>
