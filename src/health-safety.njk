@@ -10,7 +10,7 @@ cta:
 ---
 {#- Health & safety program page (Program system), for EHS leads and safety engineers at oil & gas operators.
     Order: poster hero with an animated safety dashboard (.dash); rule strip; why Assetas (promo cards); reporting clocks (stat row);
-    how it works (bento, 50/50); the content package and three ways to start (.icon-points); FAQ; closing band.
+    how it works (bento, 50/50); the content package and three ways to start (.ways); FAQ; closing band.
     The bento shows real Demo Sandbox screens (.shot-scroll, .shot-mark, .shot-frame, .shot-steps in main.css).
     Rule figures checked against the eCFR: 29 CFR 1904.29, 1904.39 and 49 CFR 382.303, 390.15 on Dec 9, 2026; 29 CFR 1904.41
     (the electronic reporting FAQ) on Dec 10, 2026. -#}
@@ -115,7 +115,7 @@ cta:
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">8 hours</p><p>to report a work-related fatality to OSHA</p><p class="stat-source">— 29 CFR 1904.39(a)(1)</p></li>
-      <li><p class="stat">24 hours</p><p>to report an in-patient hospitalization, amputation, or loss of an eye</p><p class="stat-source">— 29 CFR 1904.39(a)(2)</p></li>
+      <li><p class="stat">24 hours</p><p>to report a hospitalization, amputation, or lost eye</p><p class="stat-source">— 29 CFR 1904.39(a)(2)</p></li>
       <li><p class="stat">7 days</p><p>to enter a recordable case on the OSHA 300 log</p><p class="stat-source">— 29 CFR 1904.29(b)(3)</p></li>
     </ul>
   </div>
@@ -181,27 +181,57 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- The Health & Safety content package: what it holds (tags), then the three ways to take it on (.icon-points). -#}
+    {#- The Health & Safety content package: what it holds (tags), then the three ways to take it on beside an animated drawing (.ways). -#}
     <div class="section-head section-head--run">
       <h2 class="headline-run">A complete health &amp; safety program, three ways to start. <span>The workflows, forms, dashboards, and OSHA reporting are built. Choose who maintains them and how far they bend to your process.</span></h2>
       <ul class="tags">
         <li>Incident logging</li><li>Escalations</li><li>Investigations</li><li>Internal reports</li><li>Dashboards &amp; metrics</li><li>OSHA establishments</li><li>Hours worked &amp; miles driven</li><li>OSHA reporting</li>
       </ul>
     </div>
-    <ul class="icon-points">
-      <li>
-        <span class="icon-point-glyph" style="--icon: url({{ '/static/img/icons/subscription.svg' | url }})" aria-hidden="true"></span>
-        <p><b>Subscribe.</b> We manage the content. Your team drives the process, from the first report to the OSHA filing.</p>
-      </li>
-      <li>
-        <span class="icon-point-glyph" style="--icon: url({{ '/static/img/icons/adjust.svg' | url }})" aria-hidden="true"></span>
-        <p><b>Buy and adapt.</b> You own the content and modify it. Start from the complete package, adjust the workflows to your needs, and implement it quickly.</p>
-      </li>
-      <li>
-        <span class="icon-point-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
-        <p><b>Full implementation.</b> We configure it against your current business processes and specific needs, starting from the forms and approval steps you use today.</p>
-      </li>
-    </ul>
+    <div class="ways">
+      <ul class="ways-list">
+        <li>
+          <svg class="ways-icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="ways-duo-bg" x="2" y="2" width="30" height="30" rx="8"/><g class="ways-duo-fg" transform="translate(12 12) scale(1.4)"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.5v3.3h-3.3"/><path d="M6.5 20.5v-3.3h3.3"/></g></svg>
+          <h3>Subscribe</h3>
+          <p>We manage the content. Your team drives the process, from the first report to the OSHA filing.</p>
+        </li>
+        <li>
+          <svg class="ways-icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="ways-duo-bg" x="2" y="2" width="30" height="30" rx="8"/><g class="ways-duo-fg" transform="translate(12 12) scale(1.4)"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></svg>
+          <h3>Buy and adapt</h3>
+          <p>You own the content and modify it. Start from the complete package, adjust the workflows to your needs, and implement it quickly.</p>
+        </li>
+        <li>
+          <svg class="ways-icon" viewBox="0 0 48 48" aria-hidden="true"><rect class="ways-duo-bg" x="2" y="2" width="30" height="30" rx="8"/><g class="ways-duo-fg" transform="translate(12 12) scale(1.4)"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 6.5h5.5M15 10h5.5M17 13.5h3.5"/></g></svg>
+          <h3>Full implementation</h3>
+          <p>We configure it against your current business processes and specific needs, starting from the forms and approval steps you use today.</p>
+        </li>
+      </ul>
+      {#- The drawing (.ways-art in main.css): node centers 110,250 · 250,400 · 400,320; ring center 340,130. Each
+          .ways-run segment matches the .ways-track under it. -#}
+      <div class="ways-art" data-loop>
+        <svg viewBox="0 0 480 480" aria-hidden="true">
+          <defs><linearGradient id="ways-ink" x1="0" y1="0" x2="1" y2="1"><stop class="ways-ink-a" offset="0"/><stop class="ways-ink-b" offset="1"/></linearGradient></defs>
+          <path class="ways-line" d="M20 230 H460 M200 230 V470 M440 10 V470 M20 470 H470 M20 330 A140 140 0 0 1 160 470 M200 300 H170 V340 H140 V380 H110 V420 H80"/>
+          <path class="ways-track" d="M110 250 L250 400"/>
+          <path class="ways-track" d="M250 400 H330 V320 H400"/>
+          <path class="ways-track" d="M400 320 V250 H340 V234"/>
+          <path class="ways-run ways-run--1" pathLength="1" d="M110 250 L250 400"/>
+          <path class="ways-run ways-run--2" pathLength="1" d="M250 400 H330 V320 H400"/>
+          <path class="ways-run ways-run--3" pathLength="1" d="M400 320 V250 H340 V234"/>
+          <g transform="translate(340 130)">
+            <circle class="ways-ring-line" r="104"/>
+            <circle class="ways-ring-track" r="84"/>
+            <circle class="ways-arc" r="84" pathLength="1"/>
+            <circle class="ways-ring-line" r="66"/>
+            <text class="ways-ring-label" y="2">Audit-ready</text>
+            <text class="ways-ring-sub" y="24">by default</text>
+          </g>
+          <g class="ways-node" transform="translate(110 250)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 0s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3"/><path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3"/><path d="M17.5 3.5v3.3h-3.3"/><path d="M6.5 20.5v-3.3h3.3"/></g></g>
+          <g class="ways-node" transform="translate(250 400)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 2s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></g></g>
+          <g class="ways-node" transform="translate(400 320)"><circle class="ways-node-halo" r="34"/><circle class="ways-node-pulse" r="34" style="--at: 4s"/><circle class="ways-node-disc" r="25"/><g class="ways-node-icon" transform="translate(-12 -12)"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M15 6.5h5.5M15 10h5.5M17 13.5h3.5"/></g></g>
+        </svg>
+      </div>
+    </div>
   </div>
 </section>
 

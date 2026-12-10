@@ -198,6 +198,7 @@
   --shadow-raised: 0 30px 60px -30px rgb(2 27 78 / 0.5);
   --shadow-float: 0 40px 80px -30px rgb(2 27 78 / 0.6);
   --shadow-menu: 0 20px 50px rgb(2 27 78 / 0.3);
+  --shadow-node: drop-shadow(0 6px 12px rgb(2 27 78 / 0.14));  /* a filter, for SVG shapes: the nodes in the /health-safety ways drawing */
   --shadow-hover: 0 20px 40px -24px rgb(0 109 255 / 0.6);
   /* A filter, not a box-shadow: follows the alpha edge of a cut-out image such as a phone frame */
   --shadow-cutout: drop-shadow(0 24px 28px rgb(2 27 78 / 0.45)) drop-shadow(0 4px 8px rgb(2 27 78 / 0.25));

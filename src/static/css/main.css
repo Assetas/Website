@@ -616,11 +616,11 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Short label + white tiles row (frameworks strip) */
 .strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-items: center; }  /* one shrinkable column on phones, so the tiles never push past the screen */
-@media (min-width: 48rem) { .strip { grid-template-columns: 16rem 1fr; } }
+@media (min-width: 48rem) { .strip { grid-template-columns: 12rem 1fr; } }
 .strip h2 { font-size: var(--text-h4); margin: 0; }
-.tile-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); max-width: 40rem; }
-@media (max-width: 47.99rem) { .tile-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* two tiles a row on phones (an 11rem minimum fits only one) */
-.tile-tags li { padding: var(--space-2) var(--space-1); background: var(--color-bg); border: 1px solid var(--color-border); text-align: center; font-size: var(--text-small); color: var(--color-text); }
+.tile-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); max-width: 46rem; }  /* three tiles a row, wide enough for a two-part label on one line */
+@media (max-width: 47.99rem) { .tile-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* two tiles a row on phones (a 13rem minimum fits only one) */
+.tile-tags li { padding: var(--space-2) var(--space-1); background: var(--color-bg); border: 1px solid var(--color-border); border-radius: var(--radius); text-align: center; font-size: var(--text-small); color: var(--color-text); }
 
 /* Trek page */
 .qr-codes { margin: var(--space-4) auto 0; max-width: 35rem; width: 100%; scroll-margin-top: var(--space-4); }
@@ -2249,15 +2249,60 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .chain-card--record .chain-record-head, .chain-card--record .chain-rows--wide, .chain-card--record .chain-table, .chain-card--record .chain-tabs { max-width: min(40rem, (100vw + 100cqw) / 2 - var(--x) * 1rem - 5rem); }  /* the record's content stays in the part that shows: the viewport edge less the card padding and a margin */
 }
 
-/* Icon points (.icon-points, /health-safety "three ways to start"): a row of short options with no card around them.
-   Each has a line icon (24px-grid SVG, painted brand blue through --icon) in a hairline square, then one paragraph that
-   opens with its name in bold (<b>Name.</b>) and runs on in the muted voice. Thirds from 48rem; stacked below. */
-.icon-points { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4) var(--space-3); }
-.icon-point-glyph { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
-.icon-point-glyph::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.icon-points p { margin: 0; max-width: 24rem; color: var(--color-muted); }
-.icon-points p b { font-weight: 700; color: var(--color-text); }
-@media (min-width: 48rem) { .icon-points { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Ways (.ways, /health-safety "three ways to start"): a stacked list of options beside an animated drawing.
+   List (.ways-list): each option has a duotone icon (inline SVG, 48px grid: a light tile, .ways-duo-bg, under a blue
+   line icon, .ways-duo-fg), then its name (h3) with a short blue marker in the gutter, then a muted line.
+   Drawing (.ways-art, one SVG, 480 x 480 viewBox): hairline drafting lines (.ways-line); the options' icons in three
+   nodes (.ways-node) joined by tracks (.ways-track) that lead to a ring labeled "Audit-ready by default". On a 10 s loop
+   a point of light (.ways-run, three segments, pathLength 1) runs node to node, each node pulses as it arrives
+   (--at), and the ring's arc (.ways-arc) closes a third at each arrival, holds, then fades and restarts. It loops, so
+   data-loop gives it a pause button and holds it offscreen; it runs only once that button exists. Without JS or with
+   reduced motion the ring shows closed and still. Two columns from 64rem; the drawing under the list below that. */
+.ways { display: grid; gap: var(--space-5) var(--space-4); align-items: center; }
+.ways-list { list-style: none; margin: 0; padding: 0 0 0 var(--space-3); display: grid; gap: var(--space-4); }
+.ways-icon { display: block; width: 3rem; height: 3rem; margin-bottom: var(--space-2); overflow: visible; }
+.ways-duo-bg { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg)); }
+.ways-duo-fg { fill: none; stroke: var(--color-accent-hover); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.ways-list h3 { position: relative; margin: 0 0 var(--space-1); font-size: var(--text-h4); }
+.ways-list h3::before { content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.2em; width: 2px; height: 1em; background: var(--color-accent); }
+.ways-list p { margin: 0; max-width: 30rem; color: var(--color-muted); }
+.ways-art { position: relative; width: 100%; max-width: 30rem; justify-self: center; }
+.ways-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ways-art .loop-toggle { top: auto; bottom: 0; right: 0; }
+.ways-line, .ways-track { fill: none; stroke: var(--color-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ways-track { stroke-width: 1.5; }
+.ways-run { fill: none; stroke: var(--color-accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.0001 2; opacity: 0; filter: drop-shadow(0 0 5px var(--color-accent)); }
+.ways-node-halo { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1; }
+.ways-node-disc { fill: var(--color-bg); filter: var(--shadow-node); }
+.ways-node-pulse { fill: none; stroke: var(--color-accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ways-node-icon { fill: none; stroke: var(--color-accent-hover); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.ways-ring-line { fill: none; stroke: var(--color-border); stroke-width: 1; }
+.ways-ring-track { fill: none; stroke: var(--color-surface); stroke-width: 14; }
+.ways-arc { fill: none; stroke: url(#ways-ink); stroke-width: 14; stroke-dasharray: 1; stroke-dashoffset: 0; transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
+.ways-ink-a { stop-color: var(--color-accent); }
+.ways-ink-b { stop-color: var(--color-accent-hover); }
+.ways-art text { font-family: var(--font-body); text-anchor: middle; fill: var(--color-text); }
+.ways-ring-label { font-size: 19px; font-weight: 700; }
+.ways-ring-sub { font-size: 14px; fill: var(--color-muted); }
+.ways-art:has(> .loop-toggle) .ways-run--1 { animation: ways-run-1 10s linear infinite; }
+.ways-art:has(> .loop-toggle) .ways-run--2 { animation: ways-run-2 10s linear infinite; }
+.ways-art:has(> .loop-toggle) .ways-run--3 { animation: ways-run-3 10s linear infinite; }
+.ways-art:has(> .loop-toggle) .ways-node-pulse { animation: ways-pulse 10s var(--ease) var(--at, 0s) infinite both; }
+.ways-art:has(> .loop-toggle) .ways-arc { animation: ways-arc 10s var(--ease-in-out) infinite; }
+.ways-art:is(.is-paused, .is-offscreen) :is(.ways-run, .ways-node-pulse, .ways-arc) { animation-play-state: paused; }
+@media (min-width: 64rem) { .ways { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+@keyframes ways-run-1 { 0% { stroke-dashoffset: 0; opacity: 1; } 20% { stroke-dashoffset: -1; opacity: 1; } 20.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes ways-run-2 { 0%, 19.9% { stroke-dashoffset: 0; opacity: 0; } 20% { stroke-dashoffset: 0; opacity: 1; } 40% { stroke-dashoffset: -1; opacity: 1; } 40.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes ways-run-3 { 0%, 39.9% { stroke-dashoffset: 0; opacity: 0; } 40% { stroke-dashoffset: 0; opacity: 1; } 60% { stroke-dashoffset: -1; opacity: 1; } 60.1%, 100% { stroke-dashoffset: -1; opacity: 0; } }
+@keyframes ways-pulse { 0% { opacity: 0.7; transform: scale(1); } 12%, 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes ways-arc {   /* a third closes as the light reaches node 2, node 3, then the ring; holds; fades; restarts */
+  0%, 20% { stroke-dashoffset: 1; opacity: 1; }
+  25%, 40% { stroke-dashoffset: 0.667; opacity: 1; }
+  45%, 60% { stroke-dashoffset: 0.333; opacity: 1; }
+  65%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  97% { stroke-dashoffset: 0; opacity: 0; }
+  98%, 100% { stroke-dashoffset: 1; opacity: 1; }
+}
 /* Top cards: the bento card look (white, hairline outline, diagram on a glow above one rule) on a six-column
    grid. --wide spans four columns and puts its diagram in a .top-card-panel above the text, like a bento mock; --fill is
    a solid brand-blue card for a rule or a quote; --narrow spans two, beside a --wide one or two more --narrow ones for a bento row (/forms "Forms
@@ -2376,7 +2421,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .dash-ring .dash-ring-fill { stroke: url(#dash-ink-ring); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--to)); }
 .dash .dash-ring .stat { margin: 0; font-size: var(--text-h4); }
 .dash-cases { display: flex; gap: 0.3rem; }
-.dash-cases i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--color-amber); }
+.dash-cases i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: linear-gradient(135deg, var(--color-amber-light), color-mix(in srgb, var(--color-amber) 80%, var(--color-amber-dark))); }  /* amber, lit from the top left and deepening, like the ring and line gradients */
 
 /* Motion */
 .dash.is-armed .dash-col-bar { transition: transform 1.4s var(--ease) calc(0.3s + var(--i) * 0.18s); }
@@ -2515,7 +2560,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .stat-row p { margin: 0; }
 .stat-row .stat { font-size: var(--text-stat-row); margin-bottom: var(--space-1); letter-spacing: -0.015em; }  /* looser than the big .stat: at this size -0.045em made longer figures (34,632) read condensed */
 .story .stat-row .stat { color: var(--color-muted); }  /* numbers beside a quote card in the headline-run gray, not brand blue */
-.stat-row p:not(.stat):not(.stat-source) { color: var(--color-text); max-width: 22rem; }
+.stat-row p:not(.stat):not(.stat-source) { color: var(--color-text); max-width: 16rem; }
 .stat-row .stat-source { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-muted); }
 .stat-row--stack { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
 .stat-row--stack li { padding: var(--space-3) 0; border-left: 0; border-top: 1px solid var(--color-border); }
