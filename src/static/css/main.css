@@ -1978,14 +1978,49 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card-text p { margin: 0; }
 .bento-card-shot { display: block; width: 100%; height: auto; border-top: 1px solid var(--color-border); padding: var(--space-3); }  /* plain white: the screenshot has its own white canvas */
 .bento-card-shot--fade { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); }  /* a screen cut off mid-table (/ghg): its foot fades out instead of ending on a sliced row */
-/* Scroll-once screen (.shot-scroll, /health-safety Create Form): a tall screenshot in a 4:3 browser frame, up to 40rem wide,
-   centered in its panel. With data-play-once it starts at the top and, once in view, scrolls slowly down to the foot of
-   the screen, once (4.5 s after a short wait, so no pause control). Set --shot-ratio to the image's height / width.
-   Without JS or with reduced motion it rests at the foot, the finished frame. */
-.shot-scroll { --shot-ratio: 1.2; container-type: inline-size; position: relative; overflow: hidden; width: 100%; max-width: 40rem; aspect-ratio: 4 / 3; margin-inline: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
-.shot-scroll img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; transform: translateY(calc((var(--shot-ratio) - 0.75) * -100cqw)); }
-.shot-scroll.is-armed img { transition: transform 4.5s var(--ease-in-out) 0.6s; }
-.shot-scroll.is-armed:not(.is-in) img { transform: none; }
+/* Click-through screen (.shot-scroll, /health-safety Create Form): two tall screenshots in a 4:3 browser frame, up to 40rem
+   wide, centered in its panel. Played once, 14 s, when it comes into view: the first screen (.shot-scroll-a, the
+   Create Form list) scrolls down to its foot; a cursor (.shot-scroll-cursor) moves in and clicks a row, with a ring
+   (.shot-scroll-tap); the second screen (.shot-scroll-b, the form that opens) fades in at its top and scrolls down to
+   its foot, where it stays. Set --a-ratio and --b-ratio to each image's height / width, and --click-x / --click-y to
+   the clicked spot on the first screen once scrolled (--click-y in cqw from the frame top). It runs over 5 s, so
+   data-loop gives it a pause button and holds it while offscreen; it runs only once that button exists. Without JS or
+   with reduced motion the first screen rests at its foot and the second stays hidden. */
+.shot-scroll { --a-ratio: 1.2; --b-ratio: 2; --click-x: 14%; --click-y: 30cqw; container-type: inline-size; position: relative; overflow: hidden; width: 100%; max-width: 40rem; aspect-ratio: 4 / 3; margin-inline: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.shot-scroll > img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; }
+.shot-scroll-a { transform: translateY(calc((var(--a-ratio) - 0.75) * -100cqw)); }
+.shot-scroll-b { opacity: 0; }
+.shot-scroll-cursor { position: absolute; left: var(--click-x); top: var(--click-y); z-index: 2; width: 1.6rem; height: 1.6rem; margin: -0.2rem 0 0 -0.3rem; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 3px rgb(2 27 78 / 0.35)); }
+.shot-scroll-cursor path { fill: var(--color-bg); stroke: var(--color-dark); stroke-width: 1.5; stroke-linejoin: round; }
+.shot-scroll-tap { position: absolute; left: var(--click-x); top: var(--click-y); z-index: 1; width: 2.6rem; height: 2.6rem; margin: -1.3rem 0 0 -1.3rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
+.shot-scroll .loop-toggle { top: auto; bottom: var(--space-2); z-index: 3; }
+.shot-scroll:has(> .loop-toggle) .shot-scroll-a { animation: shot-scroll-a 14s var(--ease-in-out) both; }
+.shot-scroll:has(> .loop-toggle) .shot-scroll-b { animation: shot-scroll-b 14s var(--ease-in-out) both; }
+.shot-scroll:has(> .loop-toggle) .shot-scroll-cursor { animation: shot-scroll-cursor 14s var(--ease) both; }
+.shot-scroll:has(> .loop-toggle) .shot-scroll-tap { animation: shot-scroll-tap 14s var(--ease) both; }
+.shot-scroll:is(.is-paused, .is-offscreen) > :is(img, .shot-scroll-cursor, .shot-scroll-tap) { animation-play-state: paused; }
+@keyframes shot-scroll-a {
+  0%, 4% { transform: none; }
+  34%, 100% { transform: translateY(calc((var(--a-ratio) - 0.75) * -100cqw)); }
+}
+@keyframes shot-scroll-cursor {
+  0%, 34% { opacity: 0; transform: translate(14rem, 7rem); }
+  37% { opacity: 1; transform: translate(14rem, 7rem); }
+  44% { opacity: 1; transform: none; }
+  45.5% { opacity: 1; transform: scale(0.85); }
+  47% { opacity: 1; transform: none; }
+  52%, 100% { opacity: 0; transform: none; }
+}
+@keyframes shot-scroll-tap {
+  0%, 45% { opacity: 0; transform: scale(0.4); }
+  46.5% { opacity: 1; transform: scale(1); }
+  51%, 100% { opacity: 0; transform: scale(1.8); }
+}
+@keyframes shot-scroll-b {
+  0%, 48% { opacity: 0; transform: none; }
+  52%, 56% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 1; transform: translateY(calc((var(--b-ratio) - 0.75) * -100cqw)); }
+}
 @media (min-width: 48rem) {
   .bento-card--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
   .bento-card-text { padding: var(--space-4); }
@@ -3721,9 +3756,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 /* Promo cards (/health-safety "One report reaches everyone"): two to a row from 48rem, each a pale card with a headline
    run (bold title running into the muted line) and a link, and brand-color art filling its right side behind an
-   angled edge that feathers into the card. The art is decorative CSS on ::after; pick it per card:
-   --blue (blue to navy), --amber (amber facets), --grid (the drafting grid on warm amber, light at the top right going to dark amber), --bands (soft flat bands
-   at a shallow angle on pale blue: light blue, then white over it from a third of the way in, a mid blue where they overlap). From 48rem the text keeps to 60% of the card; narrower, the art becomes an angled band across the top
+   angled edge. The art is decorative CSS on ::after, flat facets in hard-stop gradients mixing the brand blues and
+   ambers; pick it per card: --blue (blue facets, an amber sliver), --amber (amber facets), --sand (pale amber, a
+   blue corner), --steel (ice and steel, an amber foot), all at 45% opacity so they stay subtle. From 48rem the text keeps to 60% of the card; narrower, the art becomes an angled band across the top
    and the text takes the full width under it. */
 .promo-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 @media (min-width: 48rem) { .promo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -3733,7 +3768,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .promo-card p b { font-weight: 600; color: var(--color-text); }
 .promo-card .text-action { align-self: flex-start; }
 .promo-card::after {
-  content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 42%; pointer-events: none;
+  content: ""; position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: 42%; pointer-events: none; opacity: 0.45;  /* subtle: every variant washed toward the card gray */
   clip-path: polygon(38% 0, 100% 0, 100% 100%, 0 100%);
   -webkit-mask-image: linear-gradient(100deg, transparent 4%, #000 34%); mask-image: linear-gradient(100deg, transparent 4%, #000 34%);
 }
@@ -3741,7 +3776,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .promo-card { padding-top: calc(var(--space-4) + 5rem); }
   .promo-card::after { left: 0; width: auto; bottom: auto; height: 5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%); -webkit-mask-image: none; mask-image: none; }
 }
-.promo-card--blue::after { background: radial-gradient(70% 60% at 90% 10%, var(--color-chart-highlight), transparent 70%), linear-gradient(200deg, var(--color-accent), var(--color-brand) 45%, var(--color-dark) 95%); }
 .promo-card--amber::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(118deg, var(--color-amber-light) 0 46%, transparent 46%), linear-gradient(64deg, transparent 0 58%, var(--color-amber) 58%), color-mix(in srgb, var(--color-amber) 72%, var(--color-amber-dark)); }
-.promo-card--grid::after { background: linear-gradient(var(--color-on-fill-tint) 1px, transparent 1px) 0 0 / 1rem 1rem, linear-gradient(90deg, var(--color-on-fill-tint) 1px, transparent 1px) 0 0 / 1rem 1rem, radial-gradient(80% 70% at 85% 15%, var(--color-amber-light), transparent 75%), linear-gradient(200deg, var(--color-amber), var(--color-amber-dark) 90%); }
-.promo-card--bands::after { -webkit-mask-image: none; mask-image: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpolygon points='0,112 200,82 200,124 0,154' fill='%238fbcff'/%3E%3Cpolygon points='64,58 200,38 200,104 64,124' fill='%23ffffff'/%3E%3Cpolygon points='64,102.4 200,82 200,104 64,124' fill='%235c9fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat, color-mix(in srgb, var(--color-brand) 20%, var(--color-surface)); }  /* soft flat bands (a light blue, white, and the chart highlight where they overlap) on pale blue */
+.promo-card--blue::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(152deg, transparent 0 63%, var(--color-amber-light) 63% 67%, transparent 67%), linear-gradient(116deg, color-mix(in srgb, var(--color-brand) 20%, var(--color-surface)) 0 44%, transparent 44%), linear-gradient(66deg, transparent 0 58%, color-mix(in srgb, var(--color-brand) 55%, var(--color-surface)) 58%), color-mix(in srgb, var(--color-brand) 36%, var(--color-surface)); }  /* blue facets with an amber sliver */
+.promo-card--sand::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(242deg, color-mix(in srgb, var(--color-brand) 42%, var(--color-surface)) 0 30%, transparent 30%), linear-gradient(108deg, transparent 0 56%, var(--color-amber) 56%), color-mix(in srgb, var(--color-amber) 45%, var(--color-bg)); }  /* pale amber with a deeper amber facet and a blue corner */
+.promo-card--steel::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(70deg, var(--color-amber-light) 0 20%, transparent 20%), linear-gradient(126deg, transparent 0 46%, color-mix(in srgb, var(--color-brand-muted) 50%, var(--color-surface)) 46%), color-mix(in srgb, var(--color-brand) 18%, var(--color-surface)); }  /* ice and steel facets with an amber foot */
