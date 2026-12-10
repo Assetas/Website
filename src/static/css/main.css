@@ -1968,7 +1968,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .bento--split > .bento-card { grid-column: span 2; margin-bottom: var(--space-3); }
   .bento--split > .bento-card--wide { grid-column: span 3; }
   .bento--split > .bento-card--full { grid-column: 1 / -1; }
-  .bento--split > .bento-card:nth-last-child(-n + 2) { margin-bottom: 0; }  /* the last row */
+  .bento--split > .bento-card:last-child, .bento--split > .bento-card:not(.bento-card--full):nth-last-child(2):has(+ .bento-card:not(.bento-card--full)) { margin-bottom: 0; }  /* the last row: the last card, and the one beside it when they share the row */
   .bento--split > .bento-card--text { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .bento--split > .bento-card--text > .text-action { margin-top: 0; align-self: end; }
   .bento--split.bento--halves { grid-template-columns: repeat(2, minmax(0, 1fr)); }  /* --halves (/health-safety): every row 50/50, --wide or not */
@@ -2047,6 +2047,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .shot-frame > img { display: block; width: 100%; height: auto; }
 .shot-frame--crop { aspect-ratio: 16 / 10; }  /* a tall screen: cropped to the 16:10 of the other frames, showing the part at --crop-y (top, center, bottom or a %) */
 .shot-frame--crop > img { height: 100%; object-fit: cover; object-position: center var(--crop-y, top); }
+.shot-frame--tall { width: min(100%, 28rem); margin-inline: auto; }  /* a screen about as tall as wide (/industrial-hygiene registry): shown whole, at a narrower width, so its card stays short */
 /* Captioned screens (.shot-steps, /health-safety investigation card): two screenshots (.shot-steps-step) take turns
    in a 16:10 frame, 5 s each on a 10 s loop. Each fades in at its top, pans down by its --pan (in cqw: the image's
    px x 100 / its width) and crossfades into the next; an optional caption (figcaption) sits over the top-left, where
@@ -2065,7 +2066,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .shot-steps:is(.is-paused, .is-offscreen) :is(.shot-steps-step, .shot-steps-step > img) { animation-play-state: paused; }
 @keyframes shot-steps-step { 0% { opacity: 0; } 6%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
 @keyframes shot-steps-pan { 0%, 12% { transform: none; } 42%, 100% { transform: translateY(calc(-1 * var(--pan, 0cqw))); } }
-/* Marked-up screen (.shot-mark, /health-safety Injury Report): one tall screenshot in a 16:10 frame that scrolls to two
+/* Marked-up screen (.shot-mark, /health-safety Injury Report; /industrial-hygiene history, rings only, no field or pick): one tall screenshot in a 16:10 frame that scrolls to two
    questions, rings each with a highlighter stroke, and fills in the answers. Played once, 13 s, when it comes into
    view: 2 s at the top; scroll to --stop-1; ring 1 (.shot-mark-ring--1) draws on and holds 2 s; the field
    (.shot-mark-field) takes focus and its value appears; scroll to --stop-2; ring 2 draws on and holds 2 s; the
@@ -2408,6 +2409,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card > p:has(+ :is(.shot-slot, .shot-mark, .shot-frame, .shot-steps)) { margin-bottom: var(--space-3); }
 .bento-card > p + :is(.shot-mark, .shot-frame, .shot-steps) { margin: 0; }  /* a real screen sits right under its text, at the card's top left */
 .bento-card > p + .shot-slot { margin: auto 0 0; }  /* a placeholder slot under the text: pushed to the card foot, so the slots in a row line up */
+.bento--halves > .bento-card > p + .shot-slot { margin: 0; align-self: start; }  /* --halves: the screens share a row, so a slot starts at its top, level with a screen beside it */
 
 /* Safety dashboard (.dash, /health-safety hero): a drawn dashboard card, one figure with role="img" and its own
    aria-label. A bar chart of incidents by type (each .dash-col's --v on a 0 to --max scale, --i for the stagger) beside four
