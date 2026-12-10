@@ -28,7 +28,7 @@ cta:
           illustrative: keep each bar's --v and its label, the aria-label, and the tiles in step if any changes; the
           chart's --max sets the top of its scale. Bars grow from the axis (data-play-once) and show their figure on
           arrival, while the tile figures count up (.stat, data-count, menu.js), all done in under 5 s. -#}
-      <figure class="dash" data-play-once role="img" aria-label="Safety dashboard for the Rockies business unit, year to date. Incidents by type: 6 personnel incidents, 8 property incidents, 9 safety observations, and 7 vehicle incidents. TRIR 0.32 against a corporate goal of 0.40. DART rate 3.0. 272 days since the last recordable incident. 3 OSHA-recordable incidents.">
+      <figure class="dash" data-play-once role="img" aria-label="Safety dashboard for the Rockies business unit, year to date. Incidents by type: 6 personnel incidents, 8 property incidents, 9 safety observations, and 7 vehicle incidents. TRIR 0.32 against a corporate goal of 0.40. DART rate 0.21. 272 days since the last recordable incident. 3 OSHA-recordable incidents.">
         <p class="dash-bar-title"><span>Safety dashboard</span><span>Rockies BU · YTD</span></p>
         <div class="dash-grid">
           <div class="dash-panel dash-panel--chart">
@@ -51,7 +51,7 @@ cta:
           </div>
           <div class="dash-panel">
             <p class="dash-label">DART rate</p>
-            <p class="stat" data-count="decimal" data-count-ms="2400" data-count-delay="550">3.0</p>
+            <p class="stat" data-count="decimal" data-count-ms="2400" data-count-delay="550">0.21</p>
             <svg class="dash-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><defs><linearGradient id="dash-ink-spark" x1="0" y1="0" x2="1" y2="1"><stop class="dash-ink-a" offset="0"/><stop class="dash-ink-b" offset="1"/></linearGradient></defs><path pathLength="1" d="M0 6 L14 9 L28 7 L42 13 L56 12 L70 16 L84 15 L100 19"/></svg>
             <p class="dash-note">Trending down</p>
           </div>
@@ -114,8 +114,8 @@ cta:
       <h2 class="headline-run">The clock starts at the incident, not the paperwork. <span>Workflow Automation notifies the people who must act the moment a report is filed, and captures facts at the source.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">8 hours</p><p>to notify OSHA of the highest-tier reportable event</p><p class="stat-source">— 29 CFR 1904.39(a)(1)</p></li>
-      <li><p class="stat">24 hours</p><p>to notify OSHA of other reportable events</p><p class="stat-source">— 29 CFR 1904.39(a)(2)</p></li>
+      <li><p class="stat">8 hours</p><p>to report a work-related fatality to OSHA</p><p class="stat-source">— 29 CFR 1904.39(a)(1)</p></li>
+      <li><p class="stat">24 hours</p><p>to report an in-patient hospitalization, amputation, or loss of an eye</p><p class="stat-source">— 29 CFR 1904.39(a)(2)</p></li>
       <li><p class="stat">7 days</p><p>to enter a recordable case on the OSHA 300 log</p><p class="stat-source">— 29 CFR 1904.29(b)(3)</p></li>
     </ul>
   </div>
@@ -217,7 +217,7 @@ cta:
       </details>
       <details>
         <summary>Can we use our own incident forms?</summary>
-        <div><p>Yes. Fields, categories, and approval steps are configured to your program. We start from the forms you use today.</p></div>
+        <div><p>Yes. Take the package and adapt it yourself, or have us configure it from the forms and approval steps you use today. See the three ways to start above.</p></div>
       </details>
       <details>
         <summary>How do vehicle incidents tie to the fleet?</summary>
@@ -226,6 +226,10 @@ cta:
       <details>
         <summary>What changed in OSHA's electronic reporting rule?</summary>
         <div><p>Since 2024, establishments with 100 or more employees in the industries listed in Appendix B to subpart E of Part 1904 submit their Form 300 and 301 case data each year by March 2, not only the 300A. Assetas builds all three from the same case records, so what you submit through OSHA's Injury Tracking Application matches your logs.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
       <details>
         <summary>Can we bring our existing incident history?</summary>
