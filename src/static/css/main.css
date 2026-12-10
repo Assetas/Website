@@ -1941,13 +1941,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card--text > p { margin: 0; color: var(--color-muted); max-width: 38rem; }
 .bento-card--text > .text-action { margin-top: auto; padding-top: var(--space-3); font-size: var(--text-small); }
 .bento-card--tint { border-color: transparent; background: var(--color-surface); }
-/* --split (/compliance): rows split 60/40 and 40/60 instead of thirds, on five columns (wide 3, the rest 2). Each text
+/* --split (/compliance, /health-safety): rows split 60/40 and 40/60 instead of thirds, on five columns (wide 3, the rest 2;
+   a --full card still spans the row). Each text
    card spans four shared rows (subgrid: icon, name, line, link), so names, lines, and links start level across a row
    even when a name wraps; the grid's row gap is 0 and each card carries the space under it instead. */
 @media (min-width: 64rem) {
   .bento--split { grid-template-columns: repeat(5, minmax(0, 1fr)); row-gap: 0; }
   .bento--split > .bento-card { grid-column: span 2; margin-bottom: var(--space-3); }
   .bento--split > .bento-card--wide { grid-column: span 3; }
+  .bento--split > .bento-card--full { grid-column: 1 / -1; }
   .bento--split > .bento-card:nth-last-child(-n + 2) { margin-bottom: 0; }  /* the last row */
   .bento--split > .bento-card--text { grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
   .bento--split > .bento-card--text > .text-action { margin-top: 0; align-self: end; }
@@ -1976,6 +1978,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .bento-card-text p { margin: 0; }
 .bento-card-shot { display: block; width: 100%; height: auto; border-top: 1px solid var(--color-border); padding: var(--space-3); }  /* plain white: the screenshot has its own white canvas */
 .bento-card-shot--fade { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); }  /* a screen cut off mid-table (/ghg): its foot fades out instead of ending on a sliced row */
+/* Scroll-once screen (.shot-scroll, /health-safety Create Form): a tall screenshot in a 4:3 browser frame, up to 40rem wide,
+   centered in its panel. With data-play-once it starts at the top and, once in view, scrolls slowly down to the foot of
+   the screen, once (4.5 s after a short wait, so no pause control). Set --shot-ratio to the image's height / width.
+   Without JS or with reduced motion it rests at the foot, the finished frame. */
+.shot-scroll { --shot-ratio: 1.2; container-type: inline-size; position: relative; overflow: hidden; width: 100%; max-width: 40rem; aspect-ratio: 4 / 3; margin-inline: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.shot-scroll img { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; transform: translateY(calc((var(--shot-ratio) - 0.75) * -100cqw)); }
+.shot-scroll.is-armed img { transition: transform 4.5s var(--ease-in-out) 0.6s; }
+.shot-scroll.is-armed:not(.is-in) img { transform: none; }
 @media (min-width: 48rem) {
   .bento-card--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
   .bento-card-text { padding: var(--space-4); }
@@ -2206,6 +2216,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
 .bento-card > .shot-slot { margin-bottom: var(--space-3); }  /* a slot leading a plain bento card, in place of its .mock--panel */
+.bento-card > p:has(+ .shot-slot) { margin-bottom: var(--space-3); }
+.bento-card > p + .shot-slot { margin: auto 0 0; }  /* a slot under the text (/health-safety): pushed to the card foot, so the slots in a row line up */
 
 /* Safety dashboard (.dash, /health-safety hero): a drawn dashboard card, one figure with role="img" and its own
    aria-label. A bar chart of incidents by type (each .dash-col's --v on a 0 to --max scale, --i for the stagger) beside four
@@ -2236,21 +2248,22 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .dash-grid-line b { position: absolute; right: calc(100% + 0.3rem); top: 0; transform: translateY(-50%); font-size: var(--text-micro); font-weight: 500; color: var(--color-muted); }
 .dash-col { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
 .dash-col-val { margin-bottom: 0.2rem; font-size: var(--text-mock); font-weight: 800; color: var(--color-text); font-variant-numeric: tabular-nums; }
-.dash-col-bar { display: block; width: 72%; height: calc(var(--v) / var(--max) * 100%); border-radius: 0.3rem 0.3rem 0 0; background: var(--color-accent); transform-origin: bottom; }
-.dash-col.is-hot .dash-col-bar { background: var(--color-chart-highlight); }
+.dash-col-bar { display: block; width: 72%; height: calc(var(--v) / var(--max) * 100%); border-radius: 0.3rem 0.3rem 0 0; background: linear-gradient(180deg, var(--color-accent), var(--color-accent-hover)); transform-origin: bottom; }  /* one blue, deepening slightly toward the axis */
 .dash-col small { position: absolute; top: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-micro); color: var(--color-muted); }
 
 /* The tiles' drawings */
 .dash-meter { position: relative; display: block; height: 0.4rem; border-radius: var(--radius-pill); background: var(--color-surface); }
-.dash-meter > span { position: absolute; inset: 0 auto 0 0; width: var(--to); border-radius: inherit; background: var(--color-accent); transform-origin: left; }
+.dash-meter > span { position: absolute; inset: 0 auto 0 0; width: var(--to); border-radius: inherit; background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover)); transform-origin: left; }
 .dash-meter::after { content: ""; position: absolute; right: 0; top: -0.2rem; bottom: -0.2rem; width: 2px; background: var(--color-text); }  /* the goal */
 .dash-spark { display: block; width: 100%; height: 1.5rem; overflow: visible; }
-.dash-spark path { fill: none; stroke: var(--color-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
+.dash-spark path { fill: none; stroke: url(#dash-ink-spark); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; }
 .dash-ring { display: grid; place-items: center; margin-top: auto; }
 .dash-ring > * { grid-area: 1 / 1; }
 .dash-ring svg { width: min(100%, 5.5rem); transform: rotate(-90deg); }
+.dash-ink-a { stop-color: var(--color-accent); }
+.dash-ink-b { stop-color: var(--color-accent-hover); }  /* the line and ring gradients (SVG defs in the markup): the bars' blue, deepening */
 .dash-ring circle { fill: none; stroke: var(--color-surface); stroke-width: 3.5; }
-.dash-ring .dash-ring-fill { stroke: var(--color-accent); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--to)); }
+.dash-ring .dash-ring-fill { stroke: url(#dash-ink-ring); stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--to)); }
 .dash .dash-ring .stat { margin: 0; font-size: var(--text-h4); }
 .dash-cases { display: flex; gap: 0.3rem; }
 .dash-cases i { width: 0.65rem; height: 0.65rem; border-radius: 50%; background: var(--color-amber); }
@@ -3709,8 +3722,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 /* Promo cards (/health-safety "One report reaches everyone"): two to a row from 48rem, each a pale card with a headline
    run (bold title running into the muted line) and a link, and brand-color art filling its right side behind an
    angled edge that feathers into the card. The art is decorative CSS on ::after; pick it per card:
-   --blue (blue to navy), --amber (amber facets), --grid (the drafting grid on warm amber, light at the top right going to dark amber), --bands (flat bands
-   at a shallow angle on navy: brand blue, then ice over it from a third of the way in, navy-blue where they overlap). From 48rem the text keeps to 60% of the card; narrower, the art becomes an angled band across the top
+   --blue (blue to navy), --amber (amber facets), --grid (the drafting grid on warm amber, light at the top right going to dark amber), --bands (soft flat bands
+   at a shallow angle on pale blue: light blue, then white over it from a third of the way in, a mid blue where they overlap). From 48rem the text keeps to 60% of the card; narrower, the art becomes an angled band across the top
    and the text takes the full width under it. */
 .promo-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 @media (min-width: 48rem) { .promo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -3731,4 +3744,4 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .promo-card--blue::after { background: radial-gradient(70% 60% at 90% 10%, var(--color-chart-highlight), transparent 70%), linear-gradient(200deg, var(--color-accent), var(--color-brand) 45%, var(--color-dark) 95%); }
 .promo-card--amber::after { -webkit-mask-image: none; mask-image: none; background: linear-gradient(118deg, var(--color-amber-light) 0 46%, transparent 46%), linear-gradient(64deg, transparent 0 58%, var(--color-amber) 58%), color-mix(in srgb, var(--color-amber) 72%, var(--color-amber-dark)); }
 .promo-card--grid::after { background: linear-gradient(var(--color-on-fill-tint) 1px, transparent 1px) 0 0 / 1rem 1rem, linear-gradient(90deg, var(--color-on-fill-tint) 1px, transparent 1px) 0 0 / 1rem 1rem, radial-gradient(80% 70% at 85% 15%, var(--color-amber-light), transparent 75%), linear-gradient(200deg, var(--color-amber), var(--color-amber-dark) 90%); }
-.promo-card--bands::after { -webkit-mask-image: none; mask-image: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpolygon points='0,112 200,82 200,124 0,154' fill='%23006dff'/%3E%3Cpolygon points='64,58 200,38 200,104 64,124' fill='%23edf4ff'/%3E%3Cpolygon points='64,102.4 200,82 200,104 64,124' fill='%230047b3'/%3E%3C/svg%3E") center / 100% 100% no-repeat, var(--color-dark); }  /* flat bands in the token colors (brand, surface, accent-hover) on navy */
+.promo-card--bands::after { -webkit-mask-image: none; mask-image: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 160' preserveAspectRatio='none'%3E%3Cpolygon points='0,112 200,82 200,124 0,154' fill='%238fbcff'/%3E%3Cpolygon points='64,58 200,38 200,104 64,124' fill='%23ffffff'/%3E%3Cpolygon points='64,102.4 200,82 200,104 64,124' fill='%235c9fff'/%3E%3C/svg%3E") center / 100% 100% no-repeat, color-mix(in srgb, var(--color-brand) 20%, var(--color-surface)); }  /* soft flat bands (a light blue, white, and the chart highlight where they overlap) on pale blue */

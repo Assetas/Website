@@ -37,7 +37,7 @@ cta:
               <span class="dash-grid-line" style="--t: 10"><b>10</b></span>
               <div class="dash-col" style="--v: 6; --i: 0"><span class="dash-col-val">6</span><span class="dash-col-bar"></span><small>Personnel</small></div>
               <div class="dash-col" style="--v: 8; --i: 1"><span class="dash-col-val">8</span><span class="dash-col-bar"></span><small>Property</small></div>
-              <div class="dash-col is-hot" style="--v: 9; --i: 2"><span class="dash-col-val">9</span><span class="dash-col-bar"></span><small>Observations</small></div>
+              <div class="dash-col" style="--v: 9; --i: 2"><span class="dash-col-val">9</span><span class="dash-col-bar"></span><small>Observations</small></div>
               <div class="dash-col" style="--v: 7; --i: 3"><span class="dash-col-val">7</span><span class="dash-col-bar"></span><small>Vehicle</small></div>
             </div>
           </div>
@@ -50,13 +50,13 @@ cta:
           <div class="dash-panel">
             <p class="dash-label">DART rate</p>
             <p class="stat" data-count="decimal" data-count-ms="2400" data-count-delay="550">3.0</p>
-            <svg class="dash-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><path pathLength="1" d="M0 6 L14 9 L28 7 L42 13 L56 12 L70 16 L84 15 L100 19"/></svg>
+            <svg class="dash-spark" viewBox="0 0 100 24" preserveAspectRatio="none"><defs><linearGradient id="dash-ink-spark" x1="0" y1="0" x2="1" y2="1"><stop class="dash-ink-a" offset="0"/><stop class="dash-ink-b" offset="1"/></linearGradient></defs><path pathLength="1" d="M0 6 L14 9 L28 7 L42 13 L56 12 L70 16 L84 15 L100 19"/></svg>
             <p class="dash-note">Trending down</p>
           </div>
           <div class="dash-panel">
             <p class="dash-label">Days since last recordable</p>
             <div class="dash-ring">
-              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17"/><circle class="dash-ring-fill" cx="20" cy="20" r="17" pathLength="1" style="--to: 0.745"/></svg>
+              <svg viewBox="0 0 40 40"><defs><linearGradient id="dash-ink-ring" x1="0" y1="0" x2="1" y2="1"><stop class="dash-ink-a" offset="0"/><stop class="dash-ink-b" offset="1"/></linearGradient></defs><circle cx="20" cy="20" r="17"/><circle class="dash-ring-fill" cx="20" cy="20" r="17" pathLength="1" style="--to: 0.745"/></svg>
               <p class="stat" data-count-ms="3400" data-count-delay="300">272</p>
             </div>
           </div>
@@ -124,43 +124,43 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">One form per event type, one record behind them. <span>Captured at the scene, classified in the office, closed with evidence.</span></h2>
     </div>
-    <ul class="bento">
+    <ul class="bento bento--split">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
-          <h3 class="h4">Reported at the scene, offline</h3>
-          <p>Personnel, vehicle, or property incident, or a safety observation, in <a class="text-link" href="/trek">Trek</a>. Photos, GPS, witnesses, and signatures, timestamped.</p>
+          <h3 class="h4">Company incident forms for every employee, online or offline</h3>
+          <p>Photos, automatic geotags, witness statements, signatures, and timestamps on every form, with automated workflows behind them.</p>
         </div>
-        <div class="bento-card-shot"><figure class="shot-slot"><b>Screenshot</b><p>Trek incident report on a phone: event type, location, photos, and witness statements</p></figure></div>
+        <div class="bento-card-shot"><div class="shot-scroll" data-play-once style="--shot-ratio: calc(1494 / 1247)"><img src="/static/img/health-safety/create-form-health-safety.webp" width="1247" height="1494" loading="lazy" alt="Create Form in Assetas with the Health &amp; Safety category open, seven forms: monthly hours worked and monthly miles driven for each establishment, Injury Report for OSHA Forms 300, 300A, and 301, Property Damage, Report a Public Health Problem or Concern, Safety Observation for near misses and safety concerns, and Vehicle Incident."></div></div>
       </li>
       <li class="bento-card bento-card--wide">
-        <figure class="shot-slot"><b>Screenshot</b><p>Recordable case with 1904.7 criteria: days away, restricted work, treatment beyond first aid</p></figure>
         <h3 class="h4">Classified under OSHA 1904</h3>
         <p>The form captures the 1904.7 facts, so your safety lead makes the recordability call once and it's documented.</p>
+        <figure class="shot-slot"><b>Screenshot</b><p>Recordable case with 1904.7 criteria: days away, restricted work, treatment beyond first aid</p></figure>
       </li>
       <li class="bento-card">
-        <figure class="shot-slot"><b>Screenshot</b><p>Vehicle incident: unit, driver, DOT-recordable check, post-incident test times</p></figure>
         <h3 class="h4">Vehicle incidents with the DOT details</h3>
         <p>DOT-recordable status, the 382.303 testing windows, and the 390.15 register.</p>
+        <figure class="shot-slot"><b>Screenshot</b><p>Vehicle incident: unit, driver, DOT-recordable check, post-incident test times</p></figure>
       </li>
       <li class="bento-card">
-        <figure class="shot-slot"><b>Screenshot</b><p>Property incident linked to the asset, with repair work order and cost</p></figure>
         <h3 class="h4">Property incidents on the asset</h3>
         <p>Each incident lands on the asset record with its repair work order and cost.</p>
-      </li>
-      <li class="bento-card">
-        <figure class="shot-slot"><b>Screenshot</b><p>Investigation: root cause and corrective actions with owners and due dates</p></figure>
-        <h3 class="h4">Investigations that close</h3>
-        <p>Root cause, then corrective actions with owners and due dates. Overdue items escalate.</p>
+        <figure class="shot-slot"><b>Screenshot</b><p>Property incident linked to the asset, with repair work order and cost</p></figure>
       </li>
       <li class="bento-card bento-card--wide">
-        <figure class="shot-slot"><b>Screenshot</b><p>Observations and near misses trended by site, contractor, and category</p></figure>
+        <h3 class="h4">Investigations that close</h3>
+        <p>Root cause, then corrective actions with owners and due dates. Overdue items escalate.</p>
+        <figure class="shot-slot"><b>Screenshot</b><p>Investigation: root cause and corrective actions with owners and due dates</p></figure>
+      </li>
+      <li class="bento-card bento-card--wide">
         <h3 class="h4">Observations as leading indicators</h3>
         <p>Near misses and stop-work observations trended by site, contractor, and category.</p>
+        <figure class="shot-slot"><b>Screenshot</b><p>Observations and near misses trended by site, contractor, and category</p></figure>
       </li>
       <li class="bento-card">
-        <figure class="shot-slot"><b>Screenshot</b><p>OSHA 300A annual summary generated from the case records</p></figure>
         <h3 class="h4">300, 300A, and 301 from the record</h3>
         <p>Logs and the annual summary built from the cases, not retyped in February.</p>
+        <figure class="shot-slot"><b>Screenshot</b><p>OSHA 300A annual summary generated from the case records</p></figure>
       </li>
     </ul>
   </div>
