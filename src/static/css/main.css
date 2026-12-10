@@ -2251,11 +2251,11 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Ways (.ways, /health-safety "three ways to start"): a stacked list of options beside an animated drawing.
    List (.ways-list): each option has a duotone icon (inline SVG, 48px grid: a light tile, .ways-duo-bg, under a blue
-   line icon, .ways-duo-fg), then its name (h3) with a short blue marker in the gutter, then a muted line.
+   line icon, .ways-duo-fg), then its name (h3) with a short amber marker in the gutter, then a muted line.
    Drawing (.ways-art, one SVG, 480 x 480 viewBox): hairline drafting lines (.ways-line); five safety nodes (.ways-node:
    observation, hazard, injury, vehicle, OSHA log) joined by tracks (.ways-track) that lead to a ring labeled
-   "Audit-ready by default". On a 12 s loop a point of light (.ways-run, five segments, pathLength 1, each starting at
-   --k x 1.44 s) runs node to node, each node pulses as it arrives (--at), and the ring's arc (.ways-arc) closes a fifth
+   "Audit-ready by default". On a 12 s loop an amber point of light (.ways-run, five segments, pathLength 1, each starting at
+   --k x 1.44 s) runs node to node, each node pulses amber as it arrives (--at), and the ring's arc (.ways-arc) closes a fifth
    at each arrival while its label (.ways-say, five outcomes) changes to match, holds, then fades and restarts. It loops, so
    data-loop gives it a pause button and holds it offscreen; it runs only once that button exists. Without JS or with
    reduced motion the ring shows closed and still, with its last label. Two columns from 64rem; the drawing under the list below that. */
@@ -2265,17 +2265,17 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .ways-duo-bg { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg)); }
 .ways-duo-fg { fill: none; stroke: var(--color-accent-hover); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ways-list h3 { position: relative; margin: 0 0 var(--space-1); font-size: var(--text-h4); }
-.ways-list h3::before { content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.2em; width: 2px; height: 1em; background: var(--color-accent); }
+.ways-list h3::before { content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.2em; width: 3px; height: 1em; border-radius: var(--radius-pill); background: var(--color-amber); }  /* amber: a mark, never text, on white */
 .ways-list p { margin: 0; max-width: 30rem; color: var(--color-muted); }
 .ways-art { position: relative; width: 100%; max-width: 30rem; justify-self: center; }
 .ways-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ways-art .loop-toggle { top: auto; bottom: 0; right: 0; }
 .ways-line, .ways-track { fill: none; stroke: var(--color-border); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .ways-track { stroke-width: 1.5; }
-.ways-run { fill: none; stroke: var(--color-accent); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.0001 2; opacity: 0; filter: drop-shadow(0 0 5px var(--color-accent)); }
+.ways-run { fill: none; stroke: var(--color-amber); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 0.0001 2; opacity: 0; filter: drop-shadow(0 0 5px var(--color-amber-glow)); }
 .ways-node-halo { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1; }
 .ways-node-disc { fill: var(--color-bg); filter: var(--shadow-node); }
-.ways-node-pulse { fill: none; stroke: var(--color-accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ways-node-pulse { fill: none; stroke: var(--color-amber); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
 .ways-node-icon { fill: none; stroke: var(--color-accent-hover); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .ways-ring-line { fill: none; stroke: var(--color-border); stroke-width: 1; }
 .ways-ring-track { fill: none; stroke: var(--color-surface); stroke-width: 14; }
@@ -2304,7 +2304,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes ways-say-3 { 0%, 36% { opacity: 0; } 38%, 47% { opacity: 1; } 49%, 100% { opacity: 0; } }
 @keyframes ways-say-4 { 0%, 48% { opacity: 0; } 50%, 59% { opacity: 1; } 61%, 100% { opacity: 0; } }
 @keyframes ways-say-5 { 0%, 60% { opacity: 0; } 62%, 95% { opacity: 1; } 97%, 100% { opacity: 0; } }
-@keyframes ways-pulse { 0% { opacity: 0.7; transform: scale(1); } 10%, 100% { opacity: 0; transform: scale(1.55); } }
+@keyframes ways-pulse { 0% { opacity: 0; transform: scale(1); } 0.1% { opacity: 0.8; transform: scale(1); } 10%, 100% { opacity: 0; transform: scale(1.55); } }
 @keyframes ways-arc {   /* a fifth closes as the light reaches each node after the first, then the ring; holds; fades; restarts */
   0%, 12% { stroke-dashoffset: 1; opacity: 1; }
   15%, 24% { stroke-dashoffset: 0.8; opacity: 1; }
