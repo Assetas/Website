@@ -2193,7 +2193,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .leak-clock-key-survey::before { content: ""; width: 2px; height: 1em; border-radius: 1px; background: var(--color-text); }
 .section--dark .headline-run span { color: var(--color-on-dark-muted); }
 
-/* Screenshot slot (/ghg): a stand-in where a real product screen goes until it is captured. A dashed frame on the
+/* Screenshot slot (/ghg and the oil & gas Program pages: /health-safety, /industrial-hygiene, /remediation, /bradenhead,
+   /pipeline-integrity, /stormwater, /moc, /pha): a stand-in where a real product screen goes until it is captured. A dashed frame on the
    card glow at the screen's ratio (--ratio, default 16 / 10), naming the screen it waits for. Swap each slot for an
    <img> of that ratio (import-media.mjs --sharpen) and delete the slot; nothing else depends on it. */
 .shot-slot { display: grid; place-content: center; gap: var(--space-1); aspect-ratio: var(--ratio, 16 / 10); margin: 0; padding: var(--space-3); border: 2px dashed var(--color-border-input); border-radius: var(--radius-lg); background: var(--card-glow); font-size: var(--text-small); text-align: center; color: var(--color-muted); }
@@ -2203,6 +2204,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero .shot-slot p { color: var(--color-muted); }  /* over the .hero p white */
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
+.bento-card > .shot-slot { margin-bottom: var(--space-3); }  /* a slot leading a plain bento card, in place of its .mock--panel */
 
 /* Event hero (/ghg): a product screen (a blowdown calculation's inputs and formula) with one field event's calculation card
    standing over its lower left, as the Trek phone stands over the /ldar record. Both are white cards with a hairline

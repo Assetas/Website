@@ -26,9 +26,17 @@
         "more": "All programs"
       },
       "children": [
-        { "label": "LDAR", "url": "/ldar", "image": "/static/img/menu/ldar.webp", "blurb": "Survey rounds, repair clocks, and Delay of Repair on one record" },
-        { "label": "SPCC", "url": "/spcc", "image": "/static/img/menu/spcc.webp", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
-        { "label": "GHG Reporting", "url": "/ghg", "image": "/static/img/menu/ghg.webp", "blurb": "Subpart W and AP-42 calculated as field events happen" }
+        { "label": "LDAR", "url": "/ldar", "icon": "ldar-capture.svg", "blurb": "Survey rounds, repair clocks, and Delay of Repair on one record" },
+        { "label": "SPCC", "url": "/spcc", "icon": "permits.svg", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
+        { "label": "GHG Reporting", "url": "/ghg", "icon": "regulatory-emissions.svg", "blurb": "Subpart W and AP-42 calculated as field events happen" },
+        { "label": "Health & Safety", "url": "/health-safety", "icon": "shield-check.svg", "blurb": "Injuries, vehicle accidents, and observations under OSHA 1904" },
+        { "label": "Industrial Hygiene", "url": "/industrial-hygiene", "icon": "testing.svg", "blurb": "Extinguishers, H2S monitors, and respirators tested on schedule" },
+        { "label": "Remediation", "url": "/remediation", "icon": "location.svg", "blurb": "Release sites from lab results to final reclamation" },
+        { "label": "Bradenhead", "url": "/bradenhead", "icon": "equipment.svg", "blurb": "ECMC Rule 419 tests on a calendar, ready for Form 17" },
+        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "link-assets.svg", "blurb": "Valves, crossings, and anodes to 49 CFR 192 and 195" },
+        { "label": "Stormwater", "url": "/stormwater", "icon": "pollution.svg", "blurb": "BMP inspections and corrective actions per permit" },
+        { "label": "MOC", "url": "/moc", "icon": "workflows.svg", "blurb": "Change requests routed, approved, and locked under PSM" },
+        { "label": "PHA", "url": "/pha", "icon": "risk-controls.svg", "blurb": "Checklist sessions to closed recommendations and revalidation" }
       ]
     },
     {
