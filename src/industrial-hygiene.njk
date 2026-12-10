@@ -10,7 +10,7 @@ cta:
   text: "Thirty minutes. Bring a unit list and we will show you what's due this month."
 ---
 {#- Safety Equipment program page (Program system; URL kept as /industrial-hygiene), for EHS and safety leads at oil & gas operators.
-    Order: light sign hero (.hero--sign: a gray gradient blending into a fire extinguisher sign); rule strip; why Assetas (plain-card rail, auto-advancing); proof (stat row); five equipment types and exposure with their intervals (feature runs); the failed-test workflow (rule anatomy, .stat-row--formats); how it works (bento, 50/50 rows, text above each screen: equipment, then exposure);
+    Order: light sign hero (.hero--sign: a gray gradient blending into a fire extinguisher sign); rule strip; why Assetas (plain-card rail, auto-advancing); proof (stat row); five equipment types and exposure with their intervals (feature runs); the failed-test workflow (rule anatomy, .stat-row--spectrum); how it works (bento, 50/50 rows, text above each screen: equipment, then exposure);
     FAQ; closing band. The registry and calibration cards show a real Demo Sandbox record, the H2S detector DRM-BWC2H-317 (.shot-frame); the history card scrolls a hydraulic test stand record to its two inspections and rings them (.shot-mark); each .shot-slot waits for a real screen. Intervals checked against the eCFR
     (29 CFR 1910.157(e), (f), 1910.134(e), (f), (h), (i)(4)) and OSHA SHIB 09-30-2013 on Dec 9, 2026, the benzene action level and limits (29 CFR 1910.1028(b), (c), (e)(3)), the noise triggers (29 CFR 1910.95(c), (d), (g)(6)), and OSHA's preliminary FY2026 most-cited list (osha.gov/top10citedstandards, updated Oct 5, 2026) on Dec 10, 2026, and the PID and FID checks against
     EPA Method 21 (40 CFR 60, appendix A-7, sections 6.1 and 8.1.1-8.1.3) on Dec 10, 2026. Method 21 sets no daily
@@ -120,8 +120,8 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">A failed test takes the unit out of service. <span>Workflow Automation changes its status, assigns the repair, and tells the people who need to know, before anyone hands that unit to a crew.</span></h2>
     </div>
-    {#- Rule anatomy as on /workflows (.stat-row--formats.stat-row--start). -#}
-    <ul class="stat-row stat-row--formats stat-row--start" data-count="off">
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the spectrum stat style. -#}
+    <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">Trigger</p><p>A failed bump test or calibration, captured in Trek or imported from a docking station.</p></li>
       <li><p class="stat">Condition</p><p>Unit type, site, or the person the unit is assigned to.</p></li>
       <li><p class="stat">Action</p><p>Status set to Out of Service, a repair or replacement task assigned, and the owner notified.</p></li>

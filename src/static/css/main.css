@@ -79,7 +79,7 @@ a { color: inherit; }
 .chev { display: inline-block; flex: none; width: 0.42rem; height: 0.42rem; border-right: 1.5px solid; border-bottom: 1.5px solid; transform: translateY(-0.15rem) rotate(45deg); transition: transform 0.35s var(--ease); }
 .nav-acc[aria-expanded="true"] .chev { transform: translateY(0.1rem) rotate(225deg); }
 .panel-icon { flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: calc(var(--radius) * 0.8); background: var(--color-surface); transition: background-color 0.25s var(--ease), transform 0.35s var(--ease-spring); }
-.panel-icon img { width: 1.35rem; height: 1.35rem; filter: var(--filter-brand); }
+.panel-icon::before { content: ""; width: 1.35rem; height: 1.35rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }  /* the page's icon, masked from --icon in the spectrum fill */
 .panel-label strong { display: block; font-weight: 600; }
 .panel-photo { display: block; overflow: hidden; border-radius: var(--radius); }
 .panel-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.6s var(--ease); }
@@ -122,7 +122,7 @@ a { color: inherit; }
   .panel-grid a { display: flex; align-items: center; gap: 0.75rem; padding: 0.4rem 0; color: var(--color-text); }
   .panel-grid a[aria-current="page"] strong { color: var(--color-accent-text); }
   .panel-icon { width: 2rem; height: 2rem; border-radius: calc(var(--radius) * 0.6); }
-  .panel-icon img { width: 1.1rem; height: 1.1rem; }
+  .panel-icon::before { width: 1.1rem; height: 1.1rem; }
   .panel-label strong { font-weight: 500; }
   .panel-label small { display: none; }
   .panel-grid--photos { grid-template-columns: 1fr 1fr; gap: 0.75rem; padding-top: 0.25rem; }
@@ -177,7 +177,7 @@ a { color: inherit; }
   .panel-grid a { display: flex; align-items: flex-start; gap: 0.85rem; height: 100%; padding: 0.75rem; border-radius: var(--radius); color: var(--color-text); transition: background-color 0.2s var(--ease); }
   .panel-grid a:hover, .panel-grid a[aria-current="page"] { background: var(--color-surface); }
   .panel-grid a:hover .panel-icon { background: var(--color-brand); transform: rotate(-8deg) scale(1.08); }
-  .panel-grid a:hover .panel-icon img { filter: var(--filter-white); }
+  .panel-grid a:hover .panel-icon::before { background: var(--color-on-fill); }
   .panel-label small { display: block; margin-top: 0.15rem; font-size: 0.85rem; line-height: 1.35; color: var(--color-muted); }
   .panel-grid--photos a { flex-direction: column; gap: 0.6rem; }
   .panel-grid--photos a:hover .panel-photo img { transform: scale(1.06); }
@@ -447,9 +447,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Icon tile: a line icon in a light circle */
 .icon-tile { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--color-surface); margin-bottom: var(--space-2); }
-.icon-tile img { width: 32px; height: 32px; filter: var(--filter-brand); }
+.icon-tile::before { content: ""; width: 32px; height: 32px; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 /* Bare line icon (/ldar "One record" cards): no circle, drawn in its own navy stroke rather than recolored */
-.line-icon { width: 52px; height: 52px; margin-bottom: var(--space-3); filter: var(--filter-brand); }
+.line-icon { display: block; width: 52px; height: 52px; margin-bottom: var(--space-3); background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
 
 /* Stats: a row of figures with captions */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-3); padding-inline: var(--space-4); margin-bottom: var(--space-3); }
@@ -1080,9 +1080,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
   mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
-.rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--color-brand); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
+.rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
 /* In a plain card, one height for every icon (as home's art cards do), so wide and tall icons read the same size */
-.rail-card--plain > .rail-card-glyph { width: 100%; height: 3.5rem; -webkit-mask-size: auto 100%; mask-size: auto 100%; }
+.rail-card--plain > .rail-card-glyph { width: 100%; height: 3.5rem; -webkit-mask-size: auto 100%; mask-size: auto 100%; background-size: 3.5rem 100%; background-repeat: no-repeat; }  /* the gradient spans the icon, not the full-width box */
 /* Hovering or focusing the card tilts its icon, as home's art cards and the header menu do (about the icon's middle, not the full-width box's) */
 .rail-card--plain > .rail-card-glyph { transform-origin: 1.75rem 50%; transition: transform 0.35s var(--ease-spring); }
 .rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
@@ -2130,18 +2130,26 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .feature-runs--icons > li::before { display: none; }
 @media (min-width: 64rem) { .feature-runs--icons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .feature-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.feature-icon::before { content: ""; width: 1.5rem; height: 1.5rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.feature-icon::before { content: ""; width: 1.5rem; height: 1.5rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 /* Menu tile (/oilandgas): a page's icon drawn the way the header menu draws it (.panel-icon), its menu icon as a
    brand-blue mask on an ice tile. Hovering the card (or the tile) tilts the tile and turns it brand blue with a
    white icon, as in the menu. Markup: <span class="menu-tile" style="--icon: url(…)" aria-hidden="true"></span>,
    first in a card, a feature run, or a bento card. */
 .menu-tile { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border-radius: var(--radius); background: var(--color-surface); transition: background-color 0.25s var(--ease), transform 0.35s var(--ease-spring); }
-.menu-tile::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; transition: background-color 0.25s var(--ease); }
+.menu-tile::before { content: ""; width: 1.6rem; height: 1.6rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; transition: background-color 0.25s var(--ease); }
 .rail-card--plain .menu-tile { width: 3.5rem; height: 3.5rem; background: var(--color-bg); }  /* on the gray plain card, the tile is white, at the plain cards' icon height */
 .rail-card--plain .menu-tile::before { width: 2rem; height: 2rem; }
 :hover > .menu-tile, .rail-card--plain:hover > .menu-tile { background: var(--color-brand); transform: rotate(-8deg) scale(1.08); }
 :hover > .menu-tile::before { background: var(--color-on-fill); }
 @media (prefers-reduced-motion: reduce) { :hover > .menu-tile { transform: none; } }
+
+/* Spectrum icons (every page): each brand icon (.rail-card-glyph, .menu-tile, .feature-icon, the header's .panel-icon,
+   .icon-tile, .line-icon) is filled with a spectrum gradient instead of flat brand blue, as in the spectrum stat row.
+   The gradient steps along a row by the item's position, so neighbours differ: --spectrum-1 to -4, then again. An icon
+   on brand blue (a hovered tile) turns white, as before. */
+:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card):nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
+:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card):nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
+:is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card):nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 
 /* Stage (/industry facilities): the statement on the left and its explanation on the right in the softer voice
    (.stage-head), then a product screen centered on a brand-color panel, running off its foot, with callout cards
@@ -3903,13 +3911,15 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .cta-band.cta-band--wave { padding-block: calc(var(--space-section-lg) * 3.5) var(--space-section-lg); }  /* the band for the wave above the head, not under the buttons */
 .cta-band--wave .wave-canvas { inset: 0 0 auto; height: calc(var(--space-section-lg) * 3); }  /* stops half a section above the heading */
 
-/* Spectrum stat row (.stat-row--spectrum, /security, stacked beside the /assets quotes, and the home proof band): lighter, tighter figures, each filled with its own gradient
+/* Spectrum stat row (.stat-row--spectrum, /security, stacked beside the /assets quotes, the home proof band, and the /industrial-hygiene proof and rule rows): lighter, tighter figures, each filled with its own gradient
    along the brand range, amber-dark through brand blue to navy, after Stripe's scale figures. Every stop keeps 3:1 or
    more on white (large text). */
-.stat-row--spectrum .stat { font-weight: 400; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, linear-gradient(90deg, var(--color-amber-dark), var(--color-brand))); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
-.stat-row--spectrum li:nth-child(4n + 2) { --spectrum: linear-gradient(90deg, var(--color-brand), var(--color-accent-hover)); }
-.stat-row--spectrum li:nth-child(4n + 3) { --spectrum: linear-gradient(90deg, var(--color-accent-hover), var(--color-brand-muted)); }
-.stat-row--spectrum li:nth-child(4n + 4) { --spectrum: linear-gradient(90deg, var(--color-brand-muted), var(--color-text)); }
+.stat-row--spectrum .stat { font-weight: 400; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
+.stat-row--spectrum li:nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
+.stat-row--spectrum li:nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
+.stat-row--spectrum li:nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
+.stat-row--spectrum li { container-type: inline-size; }
+.stat-row--spectrum .stat { font-size: min(var(--text-stat-row), 24cqi); }  /* a long word figure (Escalation, /industrial-hygiene) shrinks to its column instead of spilling past it; short figures keep the full size */
 
 /* Promo cards (the why-Assetas section under the rule strip on the oil & gas Program pages, /health-safety to /pha): two to a row from 48rem, each a pale card with a headline
    run (bold title running into the muted line) and a link, and a flat light-gray panel (decorative ::after) filling

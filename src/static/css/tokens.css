@@ -190,9 +190,6 @@
   --color-focus: #021b4e;         /* keyboard focus: 16.5:1 on white, 3.6:1 on brand blue */
   --color-focus-on-dark: #ffc21a; /* keyboard focus on navy: 10.2:1 */
 
-  /* Icons are single-color SVGs used as <img>; this filter paints them brand blue */
-  --filter-brand: brightness(0) saturate(100%) invert(47%) sepia(84%) saturate(7041%) hue-rotate(209deg) brightness(103%) contrast(104%);
-  --filter-white: brightness(0) invert(1);  /* ...and this paints them white (on brand blue) */
 
   /* Shadows (navy-tinted) */
   --shadow-soft: 0 20px 50px rgb(2 27 78 / 0.06);
@@ -258,4 +255,12 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* slow start and finish: the film's page scrolls */
   --ease-spring: cubic-bezier(0.3, 1.35, 0.5, 1);  /* slight overshoot: menu icons on hover */
+
+  /* Spectrum: four gradients along the brand range, amber-dark through brand blue to navy. Spectrum stat figures and
+     every brand icon take them in turn along a row (--spectrum, set by position in main.css). Every stop keeps 3:1 or
+     more on white. */
+  --spectrum-1: linear-gradient(90deg, var(--color-amber-dark), var(--color-brand));
+  --spectrum-2: linear-gradient(90deg, var(--color-brand), var(--color-accent-hover));
+  --spectrum-3: linear-gradient(90deg, var(--color-accent-hover), var(--color-brand-muted));
+  --spectrum-4: linear-gradient(90deg, var(--color-brand-muted), var(--color-text));
 }

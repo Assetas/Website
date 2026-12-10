@@ -135,6 +135,7 @@ On a `.hero--film` page, the next section's `.film` video panel rises into the h
   - Navy (`--color-dark`) for the header, dark bands and the footer. Brand blue (`--color-brand`) as a surface with a drafting grid on Program heroes. Steel blue (`--color-brand-muted`) for the closing band.
   - Small blue text: `--color-accent-text`.
   - Amber (`--color-amber`) is the action color on blue and the accent on navy, never text on white. Big numbers on blue use `--color-amber-light`. Focus rings on navy are amber.
+  - Icons and spectrum stat figures: filled with the spectrum gradients (`--spectrum-1` to `-4`, amber-dark through brand blue to navy), stepping along a row by position. Draw an icon as a mask from `--icon`, never an `<img>` with a color filter. Icons on navy art-card panels stay white.
 - **Font:** Inter is the only font, self-hosted (`static/fonts/`, with `@font-face` in `tokens.css`).
 - **Videos:**
   - Markup: `<video autoplay muted loop playsinline controls poster="…" width="1280" height="720">`. Keep `controls`, and never use `preload="none"`.

@@ -32,7 +32,7 @@
                 {%- for child in item.children %}
                 <li style="--i: {{ loop.index0 }}"><a href="{{ child.url }}"{% if current == child.url %} aria-current="page"{% endif %}>
                   {%- if child.image %}<span class="panel-photo"><img src="{{ child.image }}" alt="" width="432" height="288" loading="lazy"></span>
-                  {%- else %}<span class="panel-icon"><img src="/static/img/icons/{{ child.icon }}" alt="" width="22" height="22" loading="lazy"></span>{% endif %}
+                  {%- else %}<span class="panel-icon" style="--icon: url({{ ('/static/img/icons/' + child.icon) | url }})"></span>{% endif %}
                   <span class="panel-label"><strong>{{ child.label }}</strong><small>{{ child.blurb }}</small></span>
                 </a></li>
                 {%- endfor %}
