@@ -3754,7 +3754,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row--spectrum li:nth-child(4n + 3) { --spectrum: linear-gradient(90deg, var(--color-accent-hover), var(--color-brand-muted)); }
 .stat-row--spectrum li:nth-child(4n + 4) { --spectrum: linear-gradient(90deg, var(--color-brand-muted), var(--color-text)); }
 
-/* Promo cards (/health-safety "One report reaches everyone"): two to a row from 48rem, each a pale card with a headline
+/* Promo cards (the why-Assetas section under the rule strip on the oil & gas Program pages, /health-safety to /pha): two to a row from 48rem, each a pale card with a headline
    run (bold title running into the muted line) and a link, and brand-color art filling its right side behind an
    angled edge. The art is decorative CSS on ::after, flat facets in hard-stop gradients mixing the brand blues and
    ambers; pick it per card: --blue (blue facets, an amber sliver), --amber (amber facets), --sand (pale amber, a
