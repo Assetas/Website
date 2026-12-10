@@ -999,6 +999,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--poster h1 span { display: block; color: var(--color-amber-light); }
 .hero--poster h1.headline-run span { display: inline; }  /* a headline run (/ghg): the explanation runs on after the statement, in the softer voice */
 .hero--poster h1.hero-statement { font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 0; }  /* home's two-voice statement (/ldar): upright white, <em> phrases in the gray italic, at the hero-run size beside the shots */
+.hero--poster .hero-statement + .lead { margin-top: var(--space-3); }  /* a lead under the statement (the oil & gas Program pages, /health-safety to /pha) */
 .hero--poster .lead { font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem); max-width: 40rem; }
 /* Blue photo (.hero--blue-photo, /ghg): a black-and-white photo washed in brand blue (multiply) in place of the
    navy scrim, so the machinery shows through: navy behind the headline on the left, lighter blue to the right. The top
