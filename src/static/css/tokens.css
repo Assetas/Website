@@ -100,6 +100,7 @@
   --color-brand-shade: rgb(2 27 78 / 0.18); /* navy shading on blue blocks (only ever darkens, so text contrast only rises) */
   --color-brand-glow: rgb(0 109 255 / 0.45); /* blue glow on navy panels */
   --color-accent: #006dff;        /* big numerals, rules and markers on white: 4.5:1, 4.1:1 on ice */
+  --color-menu-icon: var(--color-brand); /* the header menu's icons: brand blue, 4.1:1 on their ice tiles */
   --color-accent-text: #0058d6;   /* small blue text: eyebrows, labels. 6.2:1 on white, 5.6:1 on ice */
   --color-accent-hover: #0047b3;
   --color-link: #0058d6;          /* inline links: 6.2:1 on white */
@@ -107,6 +108,7 @@
   /* Safety amber: the main action on blue, and accents on navy. Never text on white (1.6:1). */
   --color-amber: #ffc21a;         /* navy text on amber 10.2:1; amber on navy 10.2:1 */
   --color-amber-hover: #ffd352;
+  --color-amber-warm: #f2a000;    /* the warm end of the amber gradient: a fill behind navy text (7.7:1), never text */
   --color-amber-light: #ffd352;   /* big numerals on brand blue: 3.2:1 (large text only) */
   --color-amber-dark: #9a6700;    /* amber as text on white: 4.87:1 (stacking-card step numbers) */
   --color-amber-deep: #946300;    /* small amber text on light gray: 4.75:1 on section-alt, 5.2:1 on white (/ghg calc slide labels) */
@@ -120,7 +122,7 @@
   --color-band: #021b4e;          /* dark bands and panels (stats, dark CTA, dark-band, tooltips) */
   --color-on-dark: #b5c6e6;       /* body text on navy: 9.6:1 */
   --color-on-dark-muted: #8fa3c8; /* secondary text on navy: 6.5:1 */
-  --color-on-dark-gray: #a7adb7;  /* neutral gray text on navy (home hero italics): about 7:1 */
+  --color-on-dark-gray: #d3d7de;  /* the softer voice of a hero statement (its italics): 11.5:1 on navy, 3.1:1 on brand blue (large text only); white beside it stays the louder voice */
   --color-accent-on-dark: #ffc21a;/* small accent text on navy: amber 10.2:1 */
   --color-on-fill: #ffffff;       /* text on blue (4.5:1) and navy (16.5:1) */
   --color-on-fill-line: rgb(255 255 255 / 0.22); /* rules and outlines on blue and navy */
@@ -257,6 +259,13 @@
   --step-strip: 7rem;           /* how much of a stacked step card stays showing: its number and two lines of its headline run */
   --step-strip-tight: 4.75rem;  /* ...its number and the first line only, for five or more steps (.approach--tight, /ai) */
   --grid-major: 120px;            /* drafting grid spacing */
+  /* The footer's animated alpha logo, and the closing band's grid that lines up with it. The logo's viewBox is 520
+     units square; its construction frame is the 426-unit square inset 47 units on every side. */
+  --alpha-w: clamp(14rem, 30vw, 28rem);                                    /* the logo's width (and height) */
+  --alpha-right: clamp(-5rem, -3vw, -1rem);                                /* its right edge past the page's right edge */
+  --alpha-frame: calc(var(--alpha-w) * 426 / 520);                         /* its frame's side */
+  --alpha-frame-right: calc(var(--alpha-right) + var(--alpha-w) * 47 / 520);  /* the frame's right edge, in from the page's right edge */
+  --alpha-frame-top: calc(var(--alpha-w) / 3 - var(--alpha-w) * 47 / 520);   /* the frame's top edge, above the footer's top (a third of the logo rises out) */
   --grid-minor: 24px;
 
   /* Motion */
@@ -267,6 +276,7 @@
   /* Spectrum: four gradients along the brand range, amber-dark through brand blue to navy. Spectrum stat figures and
      every brand icon take them in turn along a row (--spectrum, set by position in main.css). Every stop keeps 3:1 or
      more on white. */
+  --gradient-amber: linear-gradient(100deg, var(--color-amber-warm) 0%, var(--color-amber) 45%, var(--color-amber-light) 100%);  /* the header's Book a demo: mostly amber, warmer at its left, lighter at its right; navy text 7.7:1 at the warm end, 10.2:1 on amber */
   --spectrum-1: linear-gradient(90deg, var(--color-amber-dark), var(--color-brand));
   --spectrum-2: linear-gradient(90deg, var(--color-brand), var(--color-accent-hover));
   --spectrum-3: linear-gradient(90deg, var(--color-accent-hover), var(--color-brand-muted));

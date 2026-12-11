@@ -1,70 +1,67 @@
 {
   "header": [
     {
-      "label": "Industry",
+      "label": "Industries",
       "url": "/industry",
       "intro": {
-        "eyebrow": "Industries",
         "title": "Built for the regulations you answer to",
         "text": "Asset and compliance management for oil & gas, municipalities, defense, and infrastructure.",
         "more": "All industries"
       },
       "children": [
-        { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, tanks, and pipelines, tracked to PHMSA and EPA rules" },
-        { "label": "Municipality", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Water systems and capital projects" },
+        { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, compressors, tanks, and pipelines, tracked to PHMSA and EPA rules" },
+        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, bridges, water mains, and fleets, from condition to capital plan" },
         { "label": "Defense", "url": "/defense", "image": "/static/img/menu/defense.webp", "blurb": "Custody, condition, and location on every asset" },
-        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "One asset model across sites, fleets, and networks" }
+        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers on one asset model" }
       ]
     },
     {
       "label": "Programs",
       "url": "/programs",
       "intro": {
-        "eyebrow": "Programs",
         "title": "Compliance programs with a clock on them",
         "text": "Survey rounds, repair deadlines, and the evidence behind them, on the same record as your assets.",
         "more": "All programs"
       },
       "children": [
-        { "label": "LDAR", "url": "/ldar", "icon": "ldar-capture.svg", "blurb": "Survey rounds, repair clocks, and Delay of Repair on one record" },
-        { "label": "SPCC", "url": "/spcc", "icon": "permits.svg", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
-        { "label": "GHG Reporting", "url": "/ghg", "icon": "regulatory-emissions.svg", "blurb": "Subpart W and AP-42 calculated as field events happen" },
-        { "label": "Health & Safety", "url": "/health-safety", "icon": "shield-check.svg", "blurb": "Personnel, vehicle, and property incidents under OSHA 1904" },
-        { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "testing.svg", "blurb": "Extinguishers, AEDs, gas detectors, and respirators on schedule" },
-        { "label": "Remediation", "url": "/remediation", "icon": "location.svg", "blurb": "Release sites from lab results to final reclamation" },
-        { "label": "Bradenhead", "url": "/bradenhead", "icon": "equipment.svg", "blurb": "ECMC Rule 419 tests on a calendar, ready for Form 17" },
-        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "link-assets.svg", "blurb": "Valves, crossings, and anodes to 49 CFR 192 and 195" },
-        { "label": "Stormwater", "url": "/stormwater", "icon": "pollution.svg", "blurb": "BMP inspections and corrective actions per permit" },
-        { "label": "MOC", "url": "/moc", "icon": "workflows.svg", "blurb": "Change requests routed, approved, and locked under PSM" },
-        { "label": "PHA", "url": "/pha", "icon": "risk-controls.svg", "blurb": "Checklist sessions to closed recommendations and revalidation" }
+        { "label": "LDAR", "url": "/ldar", "icon": "menu/ldar.svg", "blurb": "Survey rounds, repair clocks, and Delay of Repair on one record" },
+        { "label": "SPCC", "url": "/spcc", "icon": "menu/spcc.svg", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
+        { "label": "GHG Reporting", "url": "/ghg", "icon": "menu/ghg.svg", "blurb": "Subpart W and AP-42 calculated as field events happen" },
+        { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Personnel, vehicle, and property incidents under OSHA 1904" },
+        { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers, AEDs, gas detectors, and respirators on schedule" },
+        { "label": "Remediation", "url": "/remediation", "icon": "menu/remediation.svg", "blurb": "Release sites from lab results to final reclamation" },
+        { "label": "Bradenhead", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "ECMC Rule 419 tests on a calendar, ready for Form 17" },
+        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "menu/pipeline-integrity.svg", "blurb": "Valves, crossings, and anodes to 49 CFR 192 and 195" },
+        { "label": "Stormwater", "url": "/stormwater", "icon": "menu/stormwater.svg", "blurb": "BMP inspections and corrective actions per permit" },
+        { "label": "MOC", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Change requests routed, approved, and locked under PSM" },
+        { "label": "PHA", "url": "/pha", "icon": "menu/pha.svg", "blurb": "Checklist sessions to closed recommendations and revalidation" }
       ]
     },
     {
       "label": "Platform",
       "url": "/platform",
       "intro": {
-        "eyebrow": "Platform",
         "title": "One platform from the field to the boardroom",
         "text": "Assets, inspections, telemetry, and compliance on one data model.",
         "more": "Platform overview"
       },
       "children": [
-        { "label": "Assets", "url": "/assets", "icon": "assets.svg", "blurb": "Every asset in one searchable registry" },
-        { "label": "Smart Forms", "url": "/forms", "icon": "forms.svg", "blurb": "Offline forms with photos, GPS, and signatures" },
-        { "label": "Compliance", "url": "/compliance", "icon": "compliance.svg", "blurb": "Permits and findings tracked against the rules" },
-        { "label": "Telemetry", "url": "/telemetry", "icon": "sensor-feeds.svg", "blurb": "Sensor feeds with anomaly detection" },
-        { "label": "Emissions", "url": "/emissions", "icon": "regulatory-emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
-        { "label": "AI", "url": "/ai", "icon": "ai-node.svg", "blurb": "Models that run on governed, traceable history" },
-        { "label": "Reporting", "url": "/reporting", "icon": "aggregate.svg", "blurb": "Audit-ready reports from asset and field data" },
-        { "label": "Workflows", "url": "/workflows", "icon": "workflows.svg", "blurb": "Route work orders and escalate overdue items" },
-        { "label": "Security", "url": "/security", "icon": "risk-controls.svg", "blurb": "Zero-Trust on Azure, mapped to NIST 800-171" },
-        { "label": "Trek", "url": "/trek", "icon": "capture.svg", "blurb": "Assetas in your pocket for field crews" }
+        { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry" },
+        { "label": "Smart Forms & Tasks", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos, GPS, and signatures, filed on the asset" },
+        { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits and agency obligations mapped to the assets they govern" },
+        { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset, with anomaly detection" },
+        { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
+        { "label": "AI Assistants", "url": "/ai", "icon": "menu/ai.svg", "blurb": "Five models that read sensor feeds, field notes, permits, and photos" },
+        { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports and dashboards from the record, built in plain English" },
+        { "label": "Workflow Automation", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" },
+        { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero-Trust on Azure, mapped to NIST 800-171" },
+        { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "The offline field app for iOS, Android, and Windows" }
       ]
     },
     { "label": "Pricing", "url": "/pricing" },
     { "label": "Contact", "url": "/contact" }
   ],
-  "footerTagline": "Where operational technology meets compliance — one platform connecting the field to the boardroom.",
+  "footerTagline": "Everything starts with the asset. Its data, its compliance, and its people, on one record.",
   "footer": [
     {
       "heading": "Industries",
@@ -76,20 +73,32 @@
       ]
     },
     {
-      "heading": "Product",
+      "heading": "Programs",
       "links": [
-        { "label": "Platform", "url": "/platform" },
-        { "label": "AI Features", "url": "/ai" },
-        { "label": "Security", "url": "/security" },
-        { "label": "Pricing", "url": "/pricing" }
+        { "label": "LDAR", "url": "/ldar" },
+        { "label": "SPCC", "url": "/spcc" },
+        { "label": "GHG Reporting", "url": "/ghg" },
+        { "label": "Health & Safety", "url": "/health-safety" },
+        { "label": "See all programs", "url": "/programs", "more": true }
+      ]
+    },
+    {
+      "heading": "Platform",
+      "links": [
+        { "label": "Assets", "url": "/assets" },
+        { "label": "Smart Forms & Tasks", "url": "/forms" },
+        { "label": "Compliance", "url": "/compliance" },
+        { "label": "Telemetry", "url": "/telemetry" },
+        { "label": "See the platform", "url": "/platform", "more": true }
       ]
     },
     {
       "heading": "Company",
       "links": [
         { "label": "About", "url": "/about" },
+        { "label": "Pricing", "url": "/pricing" },
         { "label": "Contact", "url": "/contact" },
-        { "label": "Book a demo", "url": "/contact?topic=demo" }
+        { "label": "Book a demo", "url": "/contact?topic=demo#contact" }
       ]
     }
   ],

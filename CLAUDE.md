@@ -63,7 +63,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 
 | Script | Flag | Pages | Does |
 |---|---|---|---|
-| `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
+| `menu.js` | — | all | Drawer, menu bar, footer art (telemetry trace, animated alpha logo), stat count-up, `data-play-once`, `data-loop` |
 | `rail.js` | `rail` | home, `/about`, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/ghg`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/pha`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`, per-slide `data-rail-hold`) |
 | `flow.js` | `flow` | home | The product film; all its timing is in the markup |
 | `tour.js` | `tour` | `/assets`, `/trek` | Chapter list that jumps the tour video |
@@ -185,7 +185,7 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 - "&" in titles, nav labels and headings; "and" in sentences.
 - Numerals for stats.
 - Write regulations and agencies the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb), and don't expand acronyms the sector uses daily.
-- Capitalize product and module names: Assetas, Trek, Unified Asset Intelligence, Smart Forms & Tasks, Workflow Automation, Compliance & Emissions.
+- Capitalize product and module names: Assetas, Trek, Assets, Smart Forms & Tasks, Workflow Automation, Compliance & Emissions.
 
 **Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and tell the user.
 
