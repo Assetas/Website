@@ -108,7 +108,7 @@ cta:
   </div>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="hero-statement">Every asset on one record. <em>Its data, its compliance, and the people who keep it running.</em></h1>
+      <h1 class="hero-statement">Everything starts with the asset. <em>Its data, its compliance, and its people, on one record.</em></h1>
     </div>
     <ul class="hero-industries">
       <li><a href="/oilandgas">Oil &amp; Gas</a></li>
@@ -270,7 +270,7 @@ cta:
         <figure class="quote-slide" id="story-laramie">
           <blockquote>“[Assetas] has streamlined our processes and made it much easier to stay ahead of <em>ever-changing regulations</em>.”</blockquote>
           <figcaption><b>Laramie Energy,</b> Colorado</figcaption>
-          <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
+          <a class="text-action" href="/static/files/smart-forms-case-study.pdf">Read the case study<span class="visually-hidden"> (PDF)</span></a>
         </figure>
         <figure class="quote-slide" id="story-water-mission">
           <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
@@ -406,32 +406,62 @@ cta:
 
 <section class="section" id="programs">
   <div class="container">
-    {#- Programs as a plain-card rail (rail.js), one card per page in the Programs menu, read from _data/nav.json
-        (label, icon, blurb), so a program added to the menu shows here too. -#}
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Compliance programs with a clock on them. <span>LDAR, SPCC, subpart W, PHMSA, and OSHA 1904, each with its calendar, forms, and evidence on the same record as your assets.</span></h2>
-    </div>
-    <div class="rail rail--plain" role="group" aria-label="Compliance programs">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    {#- Program stories (.program-stories in main.css), after Stripe's enterprise stories: a head in two columns, then four
+        programs as an exclusive accordion of <details name> elements, so one is open at a time and it works without JS.
+        The open one shows its icon, its line, a "See" button at the right, a wide photo and three highlights; a closed
+        one shows a thumbnail of its photo and a + toggle. The four are the first four in the Programs menu. Every
+        highlight repeats a figure or a line from the program's own page (/ldar, /spcc, /ghg, /health-safety, or
+        /programs); keep them in step. The photos are stand-ins already used on the site, not client sites. -#}
+    {%- set programStories = [
+      { slug: "ldar", name: "LDAR", line: "Every survey round dispatched, every repair on the clock.", icon: "ldar-capture.svg",
+        photo: "/static/img/ldar/industrial-pipe-structure.webp", w: 1200, h: 800,
+        alt: "A steel pipe rack carrying process lines between units.",
+        facts: [["45%", "less time tracking LDAR and AVO leaks at Laramie Energy"], ["25+", "federal and state LDAR rules on the Assetas rule map"], ["Repair clocks", "for first attempt and final repair, with Delay of Repair history"]] },
+      { slug: "spcc", name: "SPCC", line: "From the tape measure to the PE stamp.", icon: "permits.svg",
+        photo: "/static/img/compliance/registry-tank.webp", w: 1200, h: 667,
+        alt: "The shell of an aboveground storage tank and its access stairway.",
+        facts: [["Captured once", "in Trek at the berm, even offline"], ["Largest tank plus freeboard", "checked against each berm under 40 CFR 112"], ["Draft SPCC Plan", "on your company template, ready for PE review"]] },
+      { slug: "ghg", name: "GHG Reporting", line: "Subpart W calculated the month each event happens.", icon: "regulatory-emissions.svg",
+        photo: "/static/img/ghg/gas-plant-stacks.webp", w: 1200, h: 627,
+        alt: "Exhaust stacks and process units at a gas plant at dusk.",
+        facts: [["120", "calculation formulas and variations in subpart W"], ["500", "calculation input types across client projects"], ["Every event", "liquids unloading, blowdowns, completions, and flares, each with its equation and inputs"]] },
+      { slug: "health-safety", name: "Health & Safety", line: "The clock starts at the incident, not the paperwork.", icon: "shield-check.svg",
+        photo: "/static/img/pha/stand-in-crew-with-clipboard.webp", w: 1200, h: 750,
+        alt: "Two field workers in hard hats and high-visibility vests reviewing a report on a clipboard.",
+        facts: [["Reported from the field", "personnel, vehicle, and property incidents, and safety observations"], ["OSHA 1904", "classification on every case"], ["Forms 300, 300A, and 301", "built from the cases"]] }
+    ] %}
+    <div class="program-stories-head">
+      <div>
+        <h2 class="headline-run">Programs for operators of every size. <span>Run each compliance program on one reliable record that adapts to your rules, sites, and crews.</span></h2>
       </div>
-      <div class="rail-track" tabindex="0">
-        {%- for menu in nav.header %}{% if menu.url == "/programs" %}{% for program in menu.children %}
-        <article class="rail-card rail-card--plain">
-          <span class="rail-card-glyph" style="--icon: url({{ ('/static/img/icons/' + program.icon) | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">{{ program.label }}</h3>
-          <p>{{ program.blurb }}.</p>
-          <a class="rail-card-go" href="{{ program.url }}"><span class="visually-hidden">See {{ program.label }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        {%- endfor %}{% endif %}{% endfor %}
+      <div>
+        <p>Assetas programs: fast answers to the common challenges of every operator.</p>
+        <a class="program-story-go" href="/programs">See all programs</a>
       </div>
     </div>
-    <p class="chapter-links"><a class="text-action" href="/programs">See all programs</a></p>
+    <div class="program-stories">
+      {%- for p in programStories %}
+      <details class="program-story" name="program-stories"{% if loop.first %} open{% endif %}>
+        <summary>
+          <span class="program-story-mark" aria-hidden="true">
+            <img class="program-story-thumb" src="{{ p.photo }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" alt="">
+            <span class="rail-card-glyph" style="--icon: url({{ ('/static/img/icons/' + p.icon) | url }})"></span>
+          </span>
+          <h3 class="program-story-title"><b>{{ p.name }}.</b> {{ p.line }}</h3>
+          <span class="program-story-toggle" aria-hidden="true"></span>
+        </summary>
+        <div class="program-story-body">
+          <a class="program-story-go" href="/{{ p.slug }}">See {{ p.name }}</a>
+          <img class="program-story-photo" src="{{ p.photo }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" alt="{{ p.alt }}">
+          <ul class="program-story-facts">
+            {%- for fact in p.facts %}
+            <li><b>{{ fact[0] }}</b> {{ fact[1] }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+      </details>
+      {%- endfor %}
+    </div>
   </div>
 </section>
 

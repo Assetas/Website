@@ -1215,7 +1215,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    (.rail-card-go, after the tile) that sits in a notch cut from the tile's bottom-right corner, the same notch as the
    plain cards; the icon rides higher to clear them. */
 .rail-card-body { position: absolute; z-index: 2; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); display: grid; gap: var(--space-1); }
-.rail-card-body .rail-card-title { position: static; }
+.rail-card-body .rail-card-title { position: static; min-height: calc(2 * 1.2em); }  /* two lines' room, so a one-line name starts level with a two-line one, and every line under them starts level too */
 .rail-card-body p { margin: 0; min-height: calc(2 * 1.45em); font-size: var(--text-small); line-height: 1.45; color: var(--color-on-fill); }  /* two lines' room, so the names start level */
 .rail-card:not(.rail-card--plain):has(> .rail-card-go) { position: relative; display: block; align-self: start; }  /* the card ends with the tile, so the button sits in its corner */
 .rail-card:has(> .rail-card-go) .rail-card-media {
@@ -1226,6 +1226,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 .rail-card:has(> .rail-card-go) .rail-card-body { right: 5.75rem; }
 .rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(3 * 1.45em); }  /* three lines' room beside the notch */
+@container (max-width: 19.5rem) { .rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(4 * 1.45em); } }  /* four in a narrow tile (phones, and /assets around tablet widths), where some lines wrap to four */
 .rail-card-media:has(.rail-card-body) .rail-card-icon { margin-bottom: 62%; }
 .rail-card-media:has(.rail-card-body) .rail-card-icon { transition: transform 0.35s var(--ease-spring); }
 .rail-card:has(.rail-card-body):is(:hover, :focus-within) .rail-card-icon { transform: rotate(-8deg) scale(1.08); }  /* the menu icons' hover tilt */
@@ -3688,6 +3689,54 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 40rem) { .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .program-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .program-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six tiles in two even rows (/reporting security) */
+/* Program stories (home "Assetas programs"), after Stripe's enterprise stories: the head in two columns (the statement
+   on the left; the softer line with the "See all programs" button under it on the right), then an exclusive accordion of <details name> rows under
+   hairlines. A closed row: a thumbnail of its photo, its line, and a + tile at the right. The open row: the program's
+   icon in place of the thumbnail, its "See" link as an outline button at the right, then a wide photo and three
+   highlights (a bold lead, then the softer rest). Works without JS; the opening fades in unless motion is reduced. */
+.program-stories-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+.program-stories-head h2 { margin: 0; }
+.program-stories-head p { margin: 0 0 var(--space-3); max-width: 40rem; font-size: var(--text-lead); color: var(--color-muted); }
+@media (min-width: 48rem) { .program-stories-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; } .program-stories-head p { padding-top: 0.4rem; } }
+.program-story { position: relative; border-top: 1px solid var(--color-border); }
+.program-story:first-child { border-top: 0; }
+.program-story:last-child { border-bottom: 1px solid var(--color-border); }
+.program-story > summary { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-2); list-style: none; cursor: pointer; }
+.program-story > summary::-webkit-details-marker { display: none; }
+.program-story > summary:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; border-radius: var(--radius); }
+.program-story-mark { position: relative; flex: none; width: 3.5rem; aspect-ratio: 1; overflow: hidden; border-radius: var(--radius); background: var(--color-surface); }
+.program-story-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+.program-story-mark .rail-card-glyph { position: absolute; inset: 22%; width: auto; height: auto; display: none; }
+.program-story[open] .program-story-thumb { display: none; }
+.program-story[open] .program-story-mark .rail-card-glyph { display: block; }
+.program-story:nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
+.program-story:nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
+.program-story:nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
+.program-story-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--text-h4); font-weight: 400; line-height: 1.3; color: var(--color-text); }
+.program-story-title b { font-weight: 600; color: var(--color-dark); }
+.program-story-toggle { position: relative; flex: none; width: 2.75rem; aspect-ratio: 1; border-radius: var(--radius); background: var(--color-surface); transition: background-color 0.2s var(--ease); }
+.program-story-toggle::before, .program-story-toggle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1rem; height: 2px; border-radius: 1px; background: var(--color-brand); translate: -50% -50%; }
+.program-story-toggle::after { rotate: 90deg; }
+.program-story > summary:hover .program-story-toggle { background: var(--color-border); }
+.program-story[open] .program-story-toggle { display: none; }
+.program-story-body { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
+.program-story-go { justify-self: start; display: inline-flex; align-items: center; gap: 0.5em; padding: 0.6rem var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); color: var(--color-link); font-weight: 600; text-decoration: none; transition: border-color 0.2s var(--ease); }
+.program-story-go::after { content: ""; width: 0.42em; height: 0.42em; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }  /* the site's chevron, as on .text-action */
+.program-story-go:hover { border-color: var(--color-link); }
+.program-story-photo { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-lg); }
+.program-story-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2) var(--space-4); }
+.program-story-facts li { font-size: var(--text-body); color: var(--color-muted); }
+.program-story-facts b { font-weight: 600; color: var(--color-dark); }
+@media (min-width: 48rem) {
+  .program-story[open] > summary { padding-right: 14rem; }  /* room for the "See" button beside the line */
+  .program-story .program-story-go { position: absolute; top: var(--space-2); right: 0; min-height: 3.5rem; }  /* in an open row; the head's button stays in flow */
+  .program-story-photo { aspect-ratio: 21 / 9; }
+  .program-story-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .program-story[open] .program-story-body { animation: program-story-in 0.45s var(--ease); }
+}
+@keyframes program-story-in { from { opacity: 0; translate: 0 0.5rem; } }
 .program-tile { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .program-tile .rail-card-glyph { width: var(--space-4); height: var(--space-4); margin-bottom: var(--space-2); }
 .program-tile h3 { margin: 0 0 var(--space-1); font-size: var(--text-lead); line-height: 1.3; }
