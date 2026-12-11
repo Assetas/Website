@@ -132,6 +132,7 @@
   --color-grid-ink: rgb(2 27 78 / 0.05);           /* drafting grid on a warm light field (/contact beacon), major lines */
   --color-grid-ink-fine: rgb(2 27 78 / 0.025);     /* ...and minor lines */
   --color-wash-amber: rgb(255 194 26 / 0.2);       /* warm pools in the /contact beacon's gradient (decorative, behind no text) */
+  --color-mark-amber: rgb(255 194 26 / 0.45);      /* highlighter stroke behind navy text on white (quote phrases); navy keeps over 12:1 on it */
   --color-wash-sand: rgb(196 160 110 / 0.16);
   --color-grid-light-fine: rgb(0 109 255 / 0.04);  /* ...and minor lines */
 
