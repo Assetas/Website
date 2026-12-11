@@ -1,0 +1,53 @@
+{#- The three tier cards, on /pricing and in home's pricing teaser: each a white card with a hairline outline, the
+    price in spectrum type set low above the plan name, its line, and a light gray foot with what the tier adds and
+    its button (.price-card and .price-card-foot in main.css). Every figure and line comes from the comparison rows
+    in _data/pricingCompare.json; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
+<ul class="price-cards">
+  <li class="price-card">
+    <div class="price-card-top"><p class="price-card-figure">$0</p><p class="price-card-term">Forever</p></div>
+    <h3 class="price-card-name">Standard</h3>
+    <p>For one person or a pilot getting off spreadsheets and paper. No commitment and no end date.</p>
+    <div class="price-card-foot">
+      <ul>
+        <li>Asset registry, documents &amp; contacts</li>
+        <li>Compliance obligations &amp; permit limits</li>
+        <li>Emissions calculations on AP-42 and GHG libraries</li>
+        <li>1 custom form, 5 reports &amp; 2 dashboards</li>
+        <li>Audit trail, encryption &amp; MFA</li>
+      </ul>
+      <a class="button button--outline" href="https://app.assetas.com/Identity/Account/Register">Start free ↗</a>
+    </div>
+  </li>
+  <li class="price-card">
+    <div class="price-card-top"><p class="price-card-figure">$60</p><p class="price-card-term">Per user a month</p></div>
+    <h3 class="price-card-name">Professional</h3>
+    <p>For operating teams that run inspections and file with agencies. Annual commitment.</p>
+    <div class="price-card-foot">
+      <ul>
+        <li>Custom forms, reports &amp; dashboards</li>
+        <li>Field inventory &amp; criticality scoring</li>
+        <li>Gas &amp; liquid analyses</li>
+        <li>Electronic reporting to EPA eGGRT &amp; state inventories</li>
+        <li>Role-based access &amp; 99% uptime guarantee</li>
+        <li>Add-ons: Trek, SSO, integrations, AI services &amp; the LDAR and SPCC programs</li>
+      </ul>
+      <a class="button" href="/contact">Talk to sales</a>
+    </div>
+  </li>
+  <li class="price-card">
+    <div class="price-card-top"><p class="price-card-figure">$90</p><p class="price-card-term">Per user a month</p></div>
+    <h3 class="price-card-name">Enterprise</h3>
+    <p>For portfolio-wide operations on one record. Annual commitment, 25-user minimum: from $27,000 a year.</p>
+    <div class="price-card-foot">
+      <ul>
+        <li>Work orders, parts &amp; workflow automation</li>
+        <li>Telemetry &amp; the AI Assistant</li>
+        <li>API, SCADA, ERP, GIS &amp; Microsoft Graph integrations</li>
+        <li>SSO, SIEM export &amp; configurable audit retention</li>
+        <li>99.9% uptime guarantee</li>
+      <li>Add-ons: Trek, the LDAR and SPCC programs, regional residency &amp; custom hosting</li>
+      </ul>
+      <a class="button" href="/contact">Talk to enterprise sales</a>
+    </div>
+  </li>
+</ul>

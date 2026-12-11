@@ -2650,8 +2650,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    inside it; it keeps the panel's taller padding top and bottom and counts as the page's one gray band. */
 .statement-panel--band, .statement-panel--band.section { border-radius: 0; padding-inline: 0; }
 
-/* Price cards (home pricing teaser): tall white cards on a light gray section, the price large in the top left
-   with its term small in the top right (the price in spectrum gradient type), and the plan name and its line at the foot */
+/* Price cards (partials/price-cards.njk: /pricing and home's pricing teaser): tall white cards, the price large in
+   the top left with its term small in the top right (the price in spectrum gradient type), then the plan name and
+   its line. A card without a foot keeps them at its bottom; the full cards below add the gray foot. */
 .price-cards { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-2); }
 @media (min-width: 48rem) { .price-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .price-card { display: flex; flex-direction: column; min-height: 18rem; padding: var(--space-4) var(--space-4) var(--space-4); border-radius: var(--radius-lg); background: var(--color-bg); }

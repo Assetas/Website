@@ -86,7 +86,7 @@ Shared behaviors in `menu.js`:
 - **404 page** (`src/404.njk`): its inline script uses the `pageIndex` filter to forward near misses (case, trailing slash, `.htm`, dashes or underscores). Otherwise it suggests the three closest pages, and those suggestions work without JS.
 - **Trek downloads:** the zips are on the GitHub Release `trek-v4.0.2.0` because they exceed git's 100 MB limit. For a new version, publish a release and update `site.trekRelease`.
 - **Hidden pages** (not in nav): `/design-system`, the visual reference, is noindex and out of the sitemap. `/ldar-rule-map` is in the sitemap and linked from the `/ldar` stat row; recheck every rule status whenever you change its date.
-- **Kept in step by hand:** the home pricing teaser, the SoftwareApplication offers in `base.njk`, and `/pricing` (every figure and line, with the comparison rows in `_data/pricingCompare.json`).
+- **Kept in step by hand:** the tier cards (`partials/price-cards.njk`, shared by home and `/pricing`), the SoftwareApplication offers in `base.njk`, and the rest of `/pricing` (every figure and line, with the comparison rows in `_data/pricingCompare.json`).
 
 ## Design rules
 
