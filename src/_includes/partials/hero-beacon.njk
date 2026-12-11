@@ -1,0 +1,48 @@
+{#- Beacon behind the /contact hero (.hero--beacon in main.css): eight field nodes on the right of the drafting grid,
+    each joined to one navy node by a gentle curve. Signals (.bc-signal: the same curves, drawn as a short dash
+    with pathLength 100) run from the field nodes to the center, and rings pulse out from it: every question reaches
+    one team. Four tags name what people ask about. The center sits at 74% 46%, among the warm pools .hero--beacon draws.
+    Drawn by hand: each curve's control point is its midpoint pushed 40 units to one side. The two orbits (.bc-orbit)
+    are clusters of dots around rings of radius 130 and 260, scattered by a seeded script (not kept), that turn
+    slowly about the center in opposite directions. -#}
+<svg class="hero-beacon" viewBox="0 0 1440 800" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+  <g class="bc-orbit bc-orbit--inner"><circle cx="1195.8" cy="404.7" r="2.0"/><circle cx="1192.1" cy="417.3" r="2.5"/><circle cx="1191.3" cy="424.5" r="2.9"/><circle cx="1187.4" cy="436.8" r="2.7"/><circle cx="1176.1" cy="449.9" r="2.1"/><circle cx="1184.4" cy="446.3" r="1.5"/><circle cx="956.1" cy="477.4" r="3.2"/><circle cx="957.2" cy="470.6" r="2.4"/><circle cx="948.0" cy="471.0" r="2.7"/><circle cx="953.9" cy="484.7" r="3.2"/><circle cx="998.4" cy="288.1" r="3.1"/><circle cx="997.4" cy="291.7" r="2.0"/><circle cx="1002.0" cy="286.9" r="3.3"/><circle cx="1007.4" cy="277.6" r="3.2"/><circle cx="981.5" cy="300.4" r="2.5"/><circle cx="1006.1" cy="282.9" r="1.8"/><circle cx="1032.7" cy="279.3" r="2.1"/></g>
+  <g class="bc-orbit bc-orbit--outer"><circle cx="1237.2" cy="593.4" r="3.2"/><circle cx="1223.3" cy="596.3" r="2.2"/><circle cx="1237.5" cy="587.3" r="2.2"/><circle cx="1236.6" cy="591.5" r="2.6"/><circle cx="1245.5" cy="590.3" r="2.3"/><circle cx="914.6" cy="617.9" r="2.7"/><circle cx="948.5" cy="634.9" r="2.8"/><circle cx="909.7" cy="610.4" r="2.8"/><circle cx="974.8" cy="646.9" r="2.1"/><circle cx="967.6" cy="641.4" r="3.0"/><circle cx="917.4" cy="610.9" r="3.0"/><circle cx="993.6" cy="650.0" r="1.7"/><circle cx="991.5" cy="658.0" r="1.8"/><circle cx="832.5" cy="284.8" r="2.3"/><circle cx="831.5" cy="287.0" r="3.2"/><circle cx="831.0" cy="265.7" r="3.2"/><circle cx="833.3" cy="265.4" r="2.0"/><circle cx="1127.7" cy="152.6" r="1.6"/><circle cx="1127.9" cy="147.3" r="1.9"/><circle cx="1217.2" cy="193.1" r="2.8"/><circle cx="1160.0" cy="154.2" r="1.9"/><circle cx="1177.3" cy="161.8" r="1.6"/><circle cx="1185.3" cy="180.2" r="3.2"/><circle cx="1209.1" cy="179.8" r="1.4"/><circle cx="1231.1" cy="210.0" r="3.3"/><circle cx="1198.9" cy="177.3" r="1.9"/><circle cx="1303.7" cy="321.9" r="2.5"/><circle cx="1308.7" cy="312.1" r="2.8"/><circle cx="1313.5" cy="342.1" r="1.5"/></g>
+  <g class="bc-lines">
+    <path d="M720 170Q868 318 1060 400"/>
+    <path d="M860 110Q927 278 1060 400"/>
+    <path d="M1300 150Q1151 247 1060 400"/>
+    <path d="M1380 330Q1211 326 1060 400"/>
+    <path d="M1340 600Q1223 467 1060 400"/>
+    <path d="M1180 700Q1157 535 1060 400"/>
+    <path d="M820 660Q969 557 1060 400"/>
+    <path d="M700 430Q883 455 1060 400"/>
+  </g>
+  <g class="bc-signals">
+    <path class="bc-signal" pathLength="100" d="M720 170Q868 318 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M860 110Q927 278 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M1300 150Q1151 247 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M1380 330Q1211 326 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M1340 600Q1223 467 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M1180 700Q1157 535 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M820 660Q969 557 1060 400"/>
+    <path class="bc-signal" pathLength="100" d="M700 430Q883 455 1060 400"/>
+  </g>
+  <g class="bc-nodes">
+    <circle cx="720" cy="170" r="5"/><circle cx="860" cy="110" r="5"/><circle cx="1300" cy="150" r="5"/><circle cx="1380" cy="330" r="5"/>
+    <circle cx="1340" cy="600" r="5"/><circle cx="1180" cy="700" r="5"/><circle cx="820" cy="660" r="5"/><circle cx="700" cy="430" r="5"/>
+  </g>
+  <g class="bc-tags">
+    <g transform="translate(878 92)"><rect width="78" height="30" rx="15"/><text x="39" y="20">Demo</text></g>
+    <g transform="translate(1336 282)"><rect width="84" height="30" rx="15"/><text x="42" y="20">Pricing</text></g>
+    <g transform="translate(1198 704)"><rect width="84" height="30" rx="15"/><text x="42" y="20">Rollout</text></g>
+    <g transform="translate(596 444)"><rect width="88" height="30" rx="15"/><text x="44" y="20">Support</text></g>
+  </g>
+  <g class="bc-core">
+    <circle class="bc-ring" cx="1060" cy="400" r="22"/>
+    <circle class="bc-ring" cx="1060" cy="400" r="22"/>
+    <circle class="bc-ring" cx="1060" cy="400" r="22"/>
+    <circle class="bc-halo" cx="1060" cy="400" r="22"/>
+    <circle class="bc-dot" cx="1060" cy="400" r="10"/>
+  </g>
+</svg>

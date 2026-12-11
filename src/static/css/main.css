@@ -855,29 +855,91 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rule-src a { display: block; color: var(--color-link); }
 .rule-src a + a { margin-top: var(--space-1); }
 
-/* Contact page */
-.contact-stack { max-width: 66rem; }
-.contact-form { display: grid; gap: var(--space-3) var(--space-3); padding: var(--space-3); background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); }
-@media (min-width: 48rem) { .contact-form { grid-template-columns: 1fr 1fr; } }
-.field { display: grid; gap: 0.4rem; margin: 0; padding: 0; border: 0; min-width: 0; color: var(--color-text); font-size: var(--text-small); }
-.field--full { grid-column: 1 / -1; }
-.field legend { padding: 0; margin-bottom: 0.4rem; }
-.field input[type="text"], .field input[type="email"], .field textarea {
-  width: 100%; padding: 0.6rem 0.8rem; font: inherit; color: var(--color-text);
-  background: var(--color-bg); border: 1.5px solid var(--color-border-input); border-radius: var(--radius);
+/* Contact page (/contact): the form alone in one column, then the ways to reach us in a gray band (.contact-lines:
+   three grouped lists, stacked, at the form's width). Kept plain, after Apple's forms:
+   two text sizes (--text-h4 for the legends and the band's titles, --text-body for the rest), two groups, no panel
+   around the form, centered, its group headings visually hidden. The topic is three framed pill buttons (.segmented:
+   radios hidden over them; they lift on hover, and the chosen one fills ice with a doubled blue frame). Fields are
+   tall and rounded, with the label inside: it floats up on focus or once
+   filled (.field--float: the placeholder is a single space, so :placeholder-shown says it is empty), or stays up
+   over a real hint (.field--lifted: the industry select's "Choose one", the message's placeholder). A soft blue
+   halo shows focus, and a red border a required field left invalid (:user-invalid). */
+.contact-form { display: grid; gap: var(--space-4); max-width: 46rem; margin-inline: auto; color: var(--color-text); }  /* one centered column, the width of a comfortable form */
+.page--spacious .section.section--form { padding-top: var(--space-4); }  /* close under the white hero, which already ends in open space */
+@media (min-width: 48rem) {  /* the form rises over the hero's lower part, the beacon running behind it; its fields and buttons are filled white */
+  .page--spacious .section.section--form { position: relative; z-index: 1; margin-top: -10rem; padding-top: 0; pointer-events: none; }  /* the clear band over the hero lets clicks through to its pause button */
+  .section--form .contact-form { pointer-events: auto; }
 }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-brand); outline-offset: 1px; border-color: var(--color-brand); }
-.choices { display: grid; gap: 0.6rem var(--space-3); }
-@media (min-width: 48rem) { .choices { grid-template-columns: 1fr 1fr; } }
-.choices label, .choice-inline { display: flex; gap: 0.6rem; align-items: flex-start; }
-.choices input, .choice-inline input { width: 1rem; height: 1rem; margin-top: 0.2rem; accent-color: var(--color-button); }
-.button--submit { width: 100%; background: var(--color-brand); border-color: var(--color-brand); font-size: var(--text-small); }
-.button--submit:disabled { opacity: 0.5; cursor: not-allowed; }
-.form-note { margin: 0; padding: var(--space-1) var(--space-2); border-left: 3px solid var(--color-accent); background: var(--color-bg); font-size: var(--text-small); }
-.contact-direct { margin-top: var(--space-5); padding: var(--space-3); background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); }
-.contact-direct dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; color: var(--color-text); }
-@media (min-width: 48rem) { .contact-direct dl { grid-template-columns: 12rem 1fr; } }
-.contact-direct dd { margin: 0; }
+.form-group { display: grid; gap: var(--space-2); margin: 0; padding: 0; border: 0; min-width: 0; }
+.form-group legend { padding: 0; margin-bottom: var(--space-2); font-size: var(--text-h4); font-weight: 700; letter-spacing: -0.02em; line-height: 1.3; }
+.field-grid { display: grid; gap: 0.85rem; }
+@media (min-width: 40rem) { .field-grid { grid-template-columns: 1fr 1fr; } }
+.field { position: relative; display: grid; min-width: 0; }
+.field input, .field textarea {
+  width: 100%; min-height: 3.75rem; padding: 1.6rem 1rem 0.55rem; font: inherit; font-size: var(--text-body); color: var(--color-text);
+  background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.field textarea { min-height: 8.5rem; resize: vertical; line-height: 1.5; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 1px var(--color-brand), 0 0 0 5px var(--color-field-ring); }
+.field input:user-invalid, .field textarea:user-invalid { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+.field--float label {
+  position: absolute; left: 1rem; top: 1.15rem; max-width: calc(100% - 2rem); overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  color: var(--color-muted); font-size: var(--text-body); line-height: 1.4; pointer-events: none; transform-origin: 0 0;
+  transition: transform 0.18s var(--ease), color 0.18s var(--ease);
+}
+.field--float :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label { transform: translateY(-0.6rem) scale(0.78); }
+.field--float :is(input, textarea, select):focus + label { color: var(--color-accent-text); }
+.field--float :is(input, textarea, select):user-invalid + label { color: var(--color-error); }
+.field--lifted label { transform: translateY(-0.6rem) scale(0.78); }  /* a field with a real placeholder (the /contact message): the label stays up, so the gray hint shows under it until the visitor types */
+.field textarea::placeholder { color: var(--color-muted); opacity: 1; }
+.field select {
+  width: 100%; min-height: 3.75rem; padding: 1.6rem 2.75rem 0.55rem 1rem; font: inherit; font-size: var(--text-body); color: var(--color-text); cursor: pointer;
+  appearance: none; background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+.field select:has(option[value=""]:checked) { color: var(--color-muted); }  /* "Choose one" reads as a hint, as the message's placeholder */
+.field select option { color: var(--color-text); }
+.field select:focus { outline: none; border-color: var(--color-brand); box-shadow: 0 0 0 1px var(--color-brand), 0 0 0 5px var(--color-field-ring); }
+.field select:user-invalid { border-color: var(--color-error); box-shadow: 0 0 0 1px var(--color-error); }
+.field--select::after { content: ""; position: absolute; right: 1.25rem; top: 50%; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--color-muted); border-bottom: 2px solid var(--color-muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }  /* the down chevron, drawn as .text-action's */
+.field--full { grid-column: 1 / -1; }
+.segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0.75rem; }
+@media (max-width: 29.99rem) { .segmented { grid-auto-flow: row; } }  /* phones: the three stack */
+.segmented label {
+  position: relative; display: grid; place-items: center; min-height: 3.5rem; padding: 0.5rem 1rem; cursor: pointer;
+  background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-pill);
+  color: var(--color-text); font-weight: 500; text-align: center;
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.25s var(--ease);
+}
+.segmented input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }  /* still focusable and required: the browser's own "pick one" message points at it */
+.segmented label:hover { border-color: var(--color-brand); color: var(--color-accent-text); box-shadow: var(--shadow-hover); }
+@media (prefers-reduced-motion: no-preference) { .segmented label:hover { transform: translateY(-2px); } }  /* a small lift, with a little spring */
+.segmented label:has(input:checked) { background: var(--color-surface); border-color: var(--color-brand); color: var(--color-accent-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--color-brand); }  /* ice fill, a doubled blue frame, bold blue text */
+.segmented label:has(input:focus-visible) { box-shadow: 0 0 0 2px var(--color-brand), 0 0 0 6px var(--color-field-ring); }
+.segmented:has(input:user-invalid) label { border-color: var(--color-error); color: var(--color-error); }  /* sent with no topic: all three turn red, as an empty field does */
+.support-hint { display: none; margin: calc(-1 * var(--space-2)) 0 0; color: var(--color-body); }  /* shown only once "Get support" is chosen (:has), pointing clients to the app's ticket form */
+.contact-form:has(.segmented input[value="User support"]:checked) .support-hint { display: block; }
+.choice-inline { display: flex; gap: 0.75rem; align-items: flex-start; color: var(--color-body); font-size: var(--text-body); line-height: 1.5; }
+.choice-inline input { flex: none; width: 1.15rem; height: 1.15rem; margin-top: 0.15rem; accent-color: var(--color-button); }
+.button--submit { justify-self: start; min-width: min(100%, 16rem); padding-block: 1rem; font: inherit; font-weight: 600; }  /* a <button> doesn't inherit the page font */
+@media (max-width: 39.99rem) { .button--submit { justify-self: stretch; } }
+.button--submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.form-note { margin: 0; padding: var(--space-1) var(--space-2); border-left: 3px solid var(--color-accent); background: var(--color-surface); font-size: var(--text-body); }
+.contact-lines, .contact-story { max-width: calc(46rem + 2 * var(--space-3)); }  /* the form's width plus the container's side padding, so the edges line up with the form */
+.contact-lines h2 { margin: 0 0 var(--space-1); color: var(--color-text); }
+.bento--pair .rail-card-glyph { transform-origin: 1.5rem 50%; transition: transform 0.35s var(--ease-spring); }  /* tilts on hover, as the plain rail cards' icons */
+.bento--pair .bento-card:is(:hover, :focus-within) > .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .bento--pair .bento-card:is(:hover, :focus-within) > .rail-card-glyph { transform: none; } }
+.contact-list { margin: 0; font-size: var(--text-body); line-height: 1.5; }  /* each item its label over its value, parted by space alone */
+.contact-list > div { padding-block: 0.85rem; }
+.contact-list > div:last-child { padding-bottom: 0; }
+.contact-list dt { color: var(--color-body); }
+.contact-list dd { margin: 0; color: var(--color-text); font-weight: 500; overflow-wrap: anywhere; }  /* navy and a step heavier, so the values read darker than the labels */
+.contact-list a { color: inherit; text-decoration: none; text-underline-offset: 0.25em; }  /* no underline until hover; the offset keeps the hover line below the phone number's "(", where a nearer one breaks and leaves a stub that reads as a period */
+.contact-list a:hover { text-decoration: underline; }
+.contact-list a.text-action { padding-block: 0; font-weight: inherit; }  /* the sign-in link: the site's chevron, at the list's weight */
+.contact-story .headline-run { margin: 0; }
 
 /* Closing call-to-action band: back to the blue block (navy with --dark) */
 .cta-band { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: var(--space-5); color: var(--color-on-fill); background: radial-gradient(50rem 24rem at 100% 100%, var(--color-brand-shade), transparent 70%), var(--color-brand-muted); }
@@ -1681,7 +1743,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes engine-flag { from { fill: var(--color-hud-link); } }
 @keyframes engine-pop { from { opacity: 0; scale: 0.3; } }
 
-/* Navy hero (the home-style pages other than home: /industry, the four industry pages, /pricing, /contact): home's
+/* Navy hero (the home-style pages other than home: /industry, the four industry pages, /pricing): home's
    engine-hero field without the engine. Deep navy falling to near-black, a brand-blue spotlight behind the visual
    on the right, a cyan haze above it and a deep glow under the headline, and the drafting grid faded to a pool
    around the visual. The H1 is a two-voice .hero-statement (upright white, then <em> phrases in the gray italic);
@@ -1729,6 +1791,68 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes hero-run-sweep {
   0% { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
   70%, 100% { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }  /* crosses in 8.4 s, then rests off the left edge */
+}
+/* Beacon hero (/contact, over .hero--light): a tall white band with a headline run on the left, at the hero size, and
+   partials/hero-beacon.njk on the right: field nodes joined by faint blue curves to one navy node, over an irregular
+   warm gradient and a faint navy drafting grid (::before) faded to a circle around the node. Two orbits of dot clusters
+   turn about the node in opposite directions (110 s and 170 s); beacon.js makes their dots lean toward the cursor,
+   warm to amber and link to it (.is-lit, .bc-links, .bc-cursor). Blue signals run in along the
+   curves and blue rings pulse out from the node, slowly and out of step: each signal and ring has its own duration
+   and offset (--bc-d, --bc-o), and the signals ease in and out along the curve, so the rhythm never settles. Both
+   run only once menu.js adds the pause button (data-loop), so without JS or with reduced motion the drawing is
+   still, the orbits stopped, with no signals or rings; all pause on .is-paused and .is-offscreen. Below 64rem the drawing fades
+   under the headline. */
+.hero.hero--beacon { display: grid; grid-template-rows: 1fr auto 2fr; min-height: 40rem; background: radial-gradient(30rem 22rem at 86% 18%, var(--color-wash-amber), transparent 70%), radial-gradient(26rem 34rem at 64% 62%, var(--color-wash-sand), transparent 72%), radial-gradient(34rem 18rem at 98% 56%, var(--color-mist), transparent 70%), radial-gradient(18rem 14rem at 72% 40%, var(--color-wash-amber), transparent 70%), var(--color-bg); }  /* an irregular warm field: amber, sand and mist pools of different sizes, off center, overlapping */
+.hero--beacon > .container { grid-row: 2; max-width: calc(46rem + 2 * var(--space-3)); }  /* the headline a third of the way down (rows 1fr, it, 2fr), indented to the form's left edge below it */
+@media (max-width: 47.99rem) { .hero.hero--beacon { min-height: 30rem; } }
+.hero.hero--beacon::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--color-grid-ink) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-ink) 1px, transparent 1px), linear-gradient(var(--color-grid-ink-fine) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-ink-fine) 1px, transparent 1px);
+  background-size: var(--grid-major) var(--grid-major), var(--grid-major) var(--grid-major), var(--grid-minor) var(--grid-minor), var(--grid-minor) var(--grid-minor);
+  -webkit-mask-image: radial-gradient(ellipse 38% 58% at 74% 46%, #000, transparent 75%); mask-image: radial-gradient(ellipse 38% 58% at 74% 46%, #000, transparent 75%);
+}
+.hero--light.hero--beacon .headline-run { font-size: var(--text-run-hero); line-height: 1.05; letter-spacing: -0.03em; max-width: 34rem; }
+.hero-beacon { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+@media (max-width: 63.99rem) { .hero-beacon { opacity: 0.35; } }
+.hero-beacon .bc-orbit circle { fill: var(--color-brand-muted); opacity: 0.55; }
+.hero-beacon .bc-orbit { transform-box: view-box; transform-origin: 1060px 400px; }  /* turns about the center node */
+.hero-beacon .bc-orbit circle { transition: fill 0.3s var(--ease); }
+.hero-beacon .bc-orbit circle.is-lit { fill: var(--color-amber-dark); }  /* beacon.js: dots near the cursor warm to amber */
+.hero-beacon .bc-links line { stroke: var(--color-amber); stroke-width: 1.25; opacity: 0; }  /* beacon.js: links from the cursor to the nearest dots */
+.hero-beacon .bc-cursor { fill: none; stroke: var(--color-amber); stroke-width: 1.5; opacity: 0; }
+.hero-beacon .bc-lines path { fill: none; stroke: var(--color-border); stroke-width: 1.5; }
+.hero-beacon .bc-nodes circle { fill: var(--color-brand-muted); stroke: var(--color-bg); stroke-width: 10; paint-order: stroke; }
+.hero-beacon .bc-tags rect { fill: var(--color-bg); stroke: var(--color-border); }
+.hero-beacon .bc-tags text { fill: var(--color-text); font-size: 14px; font-weight: 600; text-anchor: middle; }
+.hero-beacon .bc-dot { fill: var(--color-dark); }
+.hero-beacon .bc-halo { fill: var(--color-brand); opacity: 0.12; }
+.hero-beacon .bc-signal { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 10 110; stroke-dashoffset: 10; opacity: 0; }
+.hero-beacon .bc-ring { fill: none; stroke: var(--color-brand); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.hero-beacon .bc-signal:nth-child(1) { --bc-d: 11s; --bc-o: -2s; }
+.hero-beacon .bc-signal:nth-child(2) { --bc-d: 15s; --bc-o: -9s; }
+.hero-beacon .bc-signal:nth-child(3) { --bc-d: 9s; --bc-o: -4.5s; }
+.hero-beacon .bc-signal:nth-child(4) { --bc-d: 17s; --bc-o: -1s; }
+.hero-beacon .bc-signal:nth-child(5) { --bc-d: 12.5s; --bc-o: -7s; }
+.hero-beacon .bc-signal:nth-child(6) { --bc-d: 14s; --bc-o: -11.5s; }
+.hero-beacon .bc-signal:nth-child(7) { --bc-d: 10s; --bc-o: -3s; }
+.hero-beacon .bc-signal:nth-child(8) { --bc-d: 19s; --bc-o: -13s; }
+.hero-beacon .bc-ring:nth-child(1) { --bc-d: 8s; --bc-o: 0s; }
+.hero-beacon .bc-ring:nth-child(2) { --bc-d: 11s; --bc-o: -4s; }
+.hero-beacon .bc-ring:nth-child(3) { --bc-d: 13.5s; --bc-o: -9s; }
+.hero--beacon:has(> .loop-toggle) .bc-signal { opacity: 1; animation: bc-signal var(--bc-d) cubic-bezier(0.45, 0, 0.25, 1) var(--bc-o) infinite; }
+.hero--beacon:has(> .loop-toggle) .bc-ring { animation: bc-ring var(--bc-d) var(--ease) var(--bc-o) infinite; }
+.hero--beacon:has(> .loop-toggle) .bc-orbit--inner { animation: bc-orbit 110s linear infinite; }
+.hero--beacon:has(> .loop-toggle) .bc-orbit--outer { animation: bc-orbit 170s linear infinite reverse; }
+.hero--beacon:is(.is-paused, .is-offscreen) .hero-beacon * { animation-play-state: paused; }
+.hero--beacon .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+@keyframes bc-signal {
+  0% { stroke-dashoffset: 10; }
+  45%, 100% { stroke-dashoffset: -100; }  /* runs in over 45% of its own cycle, easing in and out, then waits */
+}
+@keyframes bc-orbit { to { rotate: 360deg; } }
+@keyframes bc-ring {
+  0% { opacity: 0.6; scale: 1; }
+  70%, 100% { opacity: 0; scale: 6; }  /* swells and fades, then rests */
 }
 /* Gear hero (/industry, over .hero--navy): the airlifter photo (static/img/industry/hero-airlifter.webp) fills the
    hero under a blue gradient, navy on the left for the headline, brand blue thinning to the right so the aircraft
@@ -1970,6 +2094,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bento-card--wide { grid-column: span 2; }
 }
+@media (min-width: 48rem) { .bento.bento--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* --pair (/contact): two equal cards side by side at every width from 48rem */
 /* Outlined like .survey-panel: a white card with a hairline border; the drawing fills the top edge to edge on
    the same soft gray glow as the survey diagram, split from the text by one rule. No nested boxes or shadows. */
 .bento-card { min-width: 0; display: flex; flex-direction: column; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }

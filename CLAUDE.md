@@ -71,6 +71,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | `hstack.js` | `hstack` | `/forms` | Horizontal stack; arrows, slivers and arrow keys bring a panel forward |
 | `compare.js` | `compare` | `/pricing` | Marks the capability group in view in the comparison's side menu |
 | `burst.js` | `burst` | `/compliance` | Ray fan from the source asset to its destinations |
+| `beacon.js` | `beacon` | `/contact` | Magnetic orbit dots in the hero: they lean toward the cursor, warm to amber and link to it |
 | `wave.js` | `wave` | `/security` | Twisting line-ribbon wave with pulsing dots, in the hero and the closing band |
 
 Shared behaviors in `menu.js`:
@@ -96,13 +97,13 @@ Every main page follows one of three systems, built from shared components in `m
 - `pageClass: page--spacious` and headline-run section heads, no eyebrows.
 - White sections, with at most one light gray band.
 - No hero buttons: the call to action is in the header and the closing band.
-- The page ends with `partials/cta-band.njk`, with its own `cta.heading` and `cta.text`. Every page outside the systems does too, except the 404, `/contact-thanks` and `/design-system`.
+- The page ends with `partials/cta-band.njk`, with its own `cta.heading` and `cta.text`, except `/contact`, where the form is the call to action. Every page outside the systems does too, except the 404, `/contact-thanks` and `/design-system`.
 
 A new page takes the system of its menu group.
 
 | System | Pages | Hero | Typical components |
 |---|---|---|---|
-| Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | Navy, with a two-voice `.hero-statement`: `.hero--engine` on home with the `.flow` film under it, `.hero--navy` elsewhere | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
+| Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | Navy, with a two-voice `.hero-statement`: `.hero--engine` on home with the `.flow` film under it, `.hero--navy` elsewhere. `/contact` is the exception: a white `.hero--light.hero--beacon`, a headline run beside an animated drawing | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
 | Program | `/programs`, `/ldar`, `/spcc`, `/ghg`, `/health-safety`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/moc`, `/pha` | Blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.promo-cards`, `.story`, FAQ |
 | Platform | `/platform` and every page in its menu | White `.hero--light` with a `.hero-screen` (a real screen) or a `.hero-visual` (a drawn card), or one of the variants below | `.feature-runs`, `.capability`, `.tour`, `.hstack`, `.infographic`, `.stat-wave`, `.faq-stack`, `.proof-story`, `.glide`, `.program-grid`, `.registry`, `.burst`, `.intake`, `.spec-sheet`, `.rail--cases`, `.approach` (with `.shot-pan`, `.shot-seq`, `.shot-detect`), `.rail--story`, `.statement`, `.story`, `.logo-strip` |
 

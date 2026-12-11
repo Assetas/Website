@@ -89,7 +89,7 @@
       "links": [
         { "label": "About", "url": "/about" },
         { "label": "Contact", "url": "/contact" },
-        { "label": "Book a demo", "url": "/contact" }
+        { "label": "Book a demo", "url": "/contact?topic=demo" }
       ]
     }
   ],

@@ -163,6 +163,51 @@ rail: true
   </div>
 </section>
 
+<section class="section">
+  <div class="container contact-lines">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Form parts. <span>From /contact: framed choice buttons, fields with the label inside, and a pair of bento cards. Its hero, the beacon, is on <a href="/contact">/contact</a>.</span></h2>
+    </div>
+    <form class="contact-form" onsubmit="return false" style="margin-bottom: var(--space-4)">
+      <fieldset class="form-group">
+        <legend class="visually-hidden">Choice buttons</legend>
+        <div class="segmented">
+          <label><input type="radio" name="ds-topic" checked><span>Chosen</span></label>
+          <label><input type="radio" name="ds-topic"><span>Hover me</span></label>
+          <label><input type="radio" name="ds-topic"><span>Third</span></label>
+        </div>
+      </fieldset>
+      <div class="field-grid">
+        <div class="field field--float">
+          <input id="ds-field" type="text" placeholder=" ">
+          <label for="ds-field">Label floats up as you type</label>
+        </div>
+        <div class="field field--float field--lifted field--select">
+          <select id="ds-select"><option value="" selected disabled>Choose one</option><option>An option</option></select>
+          <label for="ds-select">Select</label>
+        </div>
+      </div>
+    </form>
+    <ul class="bento bento--pair">
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <h3 class="h4">Bento pair</h3>
+        <dl class="contact-list">
+          <div><dt>Label</dt><dd>Over its value</dd></div>
+          <div><dt>Hover</dt><dd>The icon tilts</dd></div>
+        </dl>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }}); --spectrum: var(--spectrum-2)" aria-hidden="true"></span>
+        <h3 class="h4">Second card</h3>
+        <dl class="contact-list">
+          <div><dt>Spectrum</dt><dd>Steps by position</dd></div>
+        </dl>
+      </li>
+    </ul>
+  </div>
+</section>
+
 <section class="cta-band">
   <div class="container">
     <p class="eyebrow">Blue band</p>

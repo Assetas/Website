@@ -37,6 +37,10 @@
     "email": "info@assetas.com",
     "sameAs": [{% for item in nav.social %}"{{ item.url }}"{% if not loop.last %}, {% endif %}{% endfor %}],
     "telephone": "+1-303-731-8629",
+    "contactPoint": [
+      { "@type": "ContactPoint", "contactType": "sales", "email": "sales@assetas.com", "telephone": "+1-303-731-8629" },
+      { "@type": "ContactPoint", "contactType": "customer support", "email": "support@assetas.com", "url": "https://app.assetas.com/SystemTicket/Create" }
+    ],
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "1001 Bannock Street, Ste 414",
@@ -151,6 +155,9 @@
   {%- endif %}
   {%- if compare %}
   <script src="/static/js/compare.js" defer></script>
+  {%- endif %}
+  {%- if beacon %}
+  <script src="/static/js/beacon.js" defer></script>
   {%- endif %}
   {%- if burst %}
   <script src="/static/js/burst.js" defer></script>

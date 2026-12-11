@@ -1,104 +1,133 @@
 ---
 layout: layouts/base.njk
-title: "Contact | Assetas"
-description: "Assetas unifies asset management, digital inspections, and compliance workflows in one platform for oil & gas, utilities, defense, and infrastructure."
+title: "Contact Sales & Support or Book a Demo | Assetas"
+description: "Reach Assetas sales and support, or book a demo scoped to your industry, your sites, and the rules you report to, from SPCC and LDAR to PHMSA."
 permalink: /contact.html
 pageClass: page--spacious
-cta:
-  heading: "Where operational data meets the compliance record."
-  text: "One data model for assets, inspections, workflows, and requirements. No re-keying between field and office."
-  button: "See the platform"
-  url: "/platform"
-  second:
-    button: "See pricing"
-    url: "/pricing"
+beacon: true
 ---
-<section class="hero hero--navy">
+{#- Contact (Home system), for prospects booking a demo and clients asking for help.
+    Order: tall white beacon hero (.hero--beacon: a headline run beside partials/hero-beacon.njk, questions running in
+    to one navy node, with its pause button); the form (.contact-form: three framed topic buttons, floating labels,
+    an industry select and a large pill button, after Apple's forms); a gray band of two bento cards (.contact-lines):
+    the direct lines and the lines for clients; then what to expect, as one headline run (.contact-story). No
+    closing band: the form is the call to action. -#}
+<section class="hero hero--light hero--beacon" data-loop>
+  {% include "partials/hero-beacon.njk" %}
   <div class="container">
-    <h1 class="hero-statement">See where your operations meet <em>your obligations.</em></h1>
-    <p class="lead">Thirty minutes. Your industry, your regulatory context, your questions. Bring your complex workflow — we'll show you how it lands in the data model. Or ask sales anything about pricing, deployment, and rollout.</p>
+    <h1 class="headline-run">Contact us.</h1>
   </div>
 </section>
 
-<section class="section" id="contact">
-  <div class="container contact-stack">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">How can we help?</h2>
-    </div>
-
-    <form class="contact-form panel"{% if site.formAction %} action="{{ site.formAction }}" method="post"{% endif %}>
+<section class="section section--form" id="contact">
+  <div class="container">
+    <form class="contact-form"{% if site.formAction %} action="{{ site.formAction }}" method="post"{% endif %}>
       {#- Web3Forms settings (https://docs.web3forms.com): access key, email subject and sender name,
           where to go after sending (the free plan only redirects within the site's own domain), and
-          a hidden honeypot checkbox that bots tick and people don't. The visitor's "email" field
-          becomes the reply-to address. -#}
+          a hidden honeypot checkbox that bots tick and people don't. Each field's name is its label in the
+          email; the visitor's "email" field becomes the reply-to address. The topic radios and the industry
+          select are required, so the browser stops a send without them. -#}
       <input type="hidden" name="access_key" value="{{ site.formAccessKey }}">
       <input type="hidden" name="subject" value="New inquiry from the Assetas website">
       <input type="hidden" name="from_name" value="Assetas website">
       <input type="hidden" name="redirect" value="{{ '/contact-thanks' | absoluteUrl }}">
       <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <fieldset class="field field--full">
-        <legend>How can we help? <span aria-hidden="true">*</span></legend>
-        <div class="choices">
-          <label><input type="checkbox" name="How can we help: Book a demo" value="Yes"> Book a demo</label>
-          <label><input type="checkbox" name="How can we help: Ask a sales question" value="Yes"> Ask a sales question</label>
-          <label><input type="checkbox" name="How can we help: User support" value="Yes"> User support</label>
+
+      <fieldset class="form-group">
+        <legend class="visually-hidden">What can we help with?</legend>
+        <div class="segmented">
+          <label><input type="radio" name="Topic" value="Book a demo" required><span>Book a demo</span></label>
+          <label><input type="radio" name="Topic" value="Sales question"><span>Ask sales</span></label>
+          <label><input type="radio" name="Topic" value="User support"><span>Get support</span></label>
+        </div>
+      </fieldset>
+      <p class="support-hint">Already a client? You can also <a href="https://app.assetas.com/SystemTicket/Create">log a support ticket in the app ↗</a>.</p>
+
+      <fieldset class="form-group">
+        <legend class="visually-hidden">Your details</legend>
+        <div class="field-grid">
+          <div class="field field--float">
+            <input id="first-name" name="First name" type="text" autocomplete="given-name" placeholder=" " required>
+            <label for="first-name">First name</label>
+          </div>
+          <div class="field field--float">
+            <input id="last-name" name="Last name" type="text" autocomplete="family-name" placeholder=" " required>
+            <label for="last-name">Last name</label>
+          </div>
+          <div class="field field--float">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder=" " required>
+            <label for="email">Work email</label>
+          </div>
+          <div class="field field--float">
+            <input id="company" name="Company or organization" type="text" autocomplete="organization" placeholder=" " required>
+            <label for="company">Company or organization</label>
+          </div>
+          <div class="field field--float field--lifted field--select field--full">
+            <select id="industry" name="Industry" required>
+              <option value="" selected disabled>Choose one</option>
+              <option>Oil &amp; Gas</option>
+              <option>Municipalities &amp; Utilities</option>
+              <option>Defense</option>
+              <option>Infrastructure</option>
+              <option>Other</option>
+            </select>
+            <label for="industry">Industry</label>
+          </div>
+          <div class="field field--float field--lifted field--full">
+            <textarea id="message" name="Message" rows="4" placeholder="What you need, and anything we should know."></textarea>
+            <label for="message">Message (optional)</label>
+          </div>
         </div>
       </fieldset>
 
-      <div class="field">
-        <label for="first-name">First name</label>
-        <input id="first-name" name="First name" type="text" autocomplete="given-name" placeholder="Enter your first name">
-      </div>
-      <div class="field">
-        <label for="last-name">Last name</label>
-        <input id="last-name" name="Last name" type="text" autocomplete="family-name" placeholder="Enter your last name">
-      </div>
-      <div class="field">
-        <label for="email">Email <span aria-hidden="true">*</span></label>
-        <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
-      </div>
-      <div class="field">
-        <label for="company">Company or organization <span aria-hidden="true">*</span></label>
-        <input id="company" name="Company or organization" type="text" autocomplete="organization" required>
-      </div>
-
-      <fieldset class="field field--full">
-        <legend>Industry <span aria-hidden="true">*</span></legend>
-        <div class="choices">
-          <label><input type="checkbox" name="Industry: Oil & Gas" value="Yes"> Oil &amp; Gas</label>
-          <label><input type="checkbox" name="Industry: Municipalities & Utilities" value="Yes"> Municipalities &amp; Utilities</label>
-          <label><input type="checkbox" name="Industry: Defense" value="Yes"> Defense</label>
-          <label><input type="checkbox" name="Industry: Infrastructure" value="Yes"> Infrastructure</label>
-          <label><input type="checkbox" name="Industry: Other" value="Yes"> Other</label>
-        </div>
-      </fieldset>
-
-      <div class="field field--full">
-        <label for="demo-topics">What would you like to cover?</label>
-        <textarea id="demo-topics" name="Topics to cover" rows="3" placeholder="Asset, maintenance, smart forms, offline capability, operational workflows, compliance, emissions."></textarea>
-      </div>
-
-      <div class="field field--full">
-        <label class="choice-inline"><input type="checkbox" name="Keep me posted on product updates" value="Yes"> Keep me posted on Assetas product updates and industry guides. We won't share your details, and you can unsubscribe any time.</label>
-      </div>
+      <label class="choice-inline"><input type="checkbox" name="Keep me posted on product updates" value="Yes"> Send me Assetas product updates and industry guides. We won't share your details, and you can unsubscribe any time.</label>
 
       {%- if not site.formAction %}
-      <p class="field--full form-note" role="note">This preview doesn't send messages yet. Please email <a href="mailto:sales@assetas.com">sales@assetas.com</a> instead.</p>
+      <p class="form-note" role="note">This preview doesn't send messages. Email <a href="mailto:sales@assetas.com">sales@assetas.com</a> instead.</p>
       {%- endif %}
-      <button class="button button--submit field--full" type="submit"{% if not site.formAction %} disabled{% endif %}>Submit</button>
+      <button class="button button--submit" type="submit"{% if not site.formAction %} disabled{% endif %}>Send message</button>
     </form>
-
-    <div class="contact-direct panel">
-      <h2 class="h4">Prefer to reach us directly?</h2>
-      <dl>
-        <dt>Sales</dt><dd><a href="mailto:sales@assetas.com?subject=Assetas%20-%20Sales%20Inquiry">sales@assetas.com</a></dd>
-        <dt>Support:</dt><dd><a href="mailto:support@assetas.com?subject=Assetas%20-%20Support%20Inquiry">support@assetas.com</a></dd>
-        <dt>Address:</dt><dd>1001 Bannock Street, Ste 414, Denver, CO 80204. USA</dd>
-        <dt>General Info:</dt><dd><a href="mailto:info@assetas.com?subject=Assetas%20-%20Info%20Inquiry">info@assetas.com</a></dd>
-        <dt>Phone:</dt><dd><a href="tel:+13037318629">(303) 731-8629</a></dd>
-      </dl>
-    </div>
+    {#- A link can preselect the topic: ?topic=demo, sales or support (the header's and footer's "Book a demo" use demo). -#}
+    <script>
+      (function () {
+        var topics = { demo: "Book a demo", sales: "Sales question", support: "User support" };
+        var pick = topics[new URLSearchParams(location.search).get("topic")];
+        var input = pick && document.querySelector('.segmented input[value="' + pick + '"]');
+        if (input) input.checked = true;
+      })();
+    </script>
   </div>
 </section>
 
-{% include "partials/cta-band.njk" %}
+<section class="section section--surface" aria-label="Other ways to reach us">
+  <div class="container contact-lines">
+    {#- Two bento text cards (.bento--pair), each led by its icon, the spectrum stepping by position; each item in
+        .contact-list is its label over its value. -#}
+    <ul class="bento bento--pair">
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <h2 class="h4">Reach us directly</h2>
+        <dl class="contact-list">
+          <div><dt>Sales</dt><dd><a href="mailto:sales@assetas.com?subject=Assetas%20-%20Sales%20Inquiry">sales@assetas.com</a></dd></div>
+          <div><dt>General</dt><dd><a href="mailto:info@assetas.com?subject=Assetas%20-%20Info%20Inquiry">info@assetas.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+13037318629">(303) 731-8629</a></dd></div>
+          <div><dt>Office</dt><dd>1001 Bannock Street, Suite 414<br>Denver, CO 80204</dd></div>
+        </dl>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }}); --spectrum: var(--spectrum-2)" aria-hidden="true"></span>
+        <h2 class="h4">Already a client?</h2>
+        <dl class="contact-list">
+          <div><dt>Support</dt><dd><a href="mailto:support@assetas.com?subject=Assetas%20-%20Support%20Inquiry">support@assetas.com</a></dd></div>
+          <div><dt>Log support ticket</dt><dd><a class="text-action" href="https://app.assetas.com/SystemTicket/Create" aria-label="Log a support ticket at app.assetas.com">app.assetas.com</a></dd></div>
+        </dl>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container contact-story">
+    <h2 class="headline-run">What to expect from us. <span>Our technical team replies to your message and runs your demo. Bring your assets, forms, workflows, and compliance needs, and we'll show them back to you in Assetas.</span></h2>
+  </div>
+</section>

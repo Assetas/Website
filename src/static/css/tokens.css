@@ -129,6 +129,10 @@
   --color-grid-fine: rgb(255 255 255 / 0.05);    /* drafting grid, minor lines */
   --color-grid-glow: rgb(111 216 255 / 0.22);     /* drafting grid lit by a passing sweep (/pricing hero), in the HUD cyan */
   --color-grid-light: rgb(0 109 255 / 0.08);       /* drafting grid on white (desk hero), major lines */
+  --color-grid-ink: rgb(2 27 78 / 0.05);           /* drafting grid on a warm light field (/contact beacon), major lines */
+  --color-grid-ink-fine: rgb(2 27 78 / 0.025);     /* ...and minor lines */
+  --color-wash-amber: rgb(255 194 26 / 0.2);       /* warm pools in the /contact beacon's gradient (decorative, behind no text) */
+  --color-wash-sand: rgb(196 160 110 / 0.16);
   --color-grid-light-fine: rgb(0 109 255 / 0.04);  /* ...and minor lines */
 
   /* Footer drawing (decorative, no contrast requirement): the alpha mark drawn on navy, the telemetry trace */
@@ -190,6 +194,8 @@
   --color-button-hover: #0058d6;  /* white text 6.2:1 */
   --color-focus: #021b4e;         /* keyboard focus: 16.5:1 on white, 3.6:1 on brand blue */
   --color-focus-on-dark: #ffc21a; /* keyboard focus on navy: 10.2:1 */
+  --color-field-ring: rgb(0 109 255 / 0.22); /* soft halo around a focused form field (/contact), outside its brand-blue outline */
+  --color-error: #c0262d;         /* invalid form fields: border and text, 5.9:1 on white */
 
 
   /* Shadows (navy-tinted) */
