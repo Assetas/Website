@@ -1702,9 +1702,32 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--navy .lead { max-width: 36rem; color: var(--color-on-dark); }
 .hero--navy .hero-statement + .lead { margin-top: var(--space-3); }
 /* Run hero (/pricing, over .hero--navy): no lead and no visual, only home's one-paragraph two-voice statement,
-   60% of the container from 48rem, centered in a taller band. */
-.hero--run { display: grid; align-content: center; min-height: 32rem; }
+   60% of the container from 48rem, in a tall band with the statement's middle about two-thirds of the way down
+   (rows 6fr, the statement, 1fr: the hero's own padding takes part of the space). A slow, dim sweep of cyan light crosses the drafting grid's major lines (::after: the
+   same lines as .hero::before, a little brighter, seen only through a soft diagonal band that slides left to right,
+   then rests, and only inside the grid's pool on the right, away from the headline).
+   It runs only once menu.js adds the pause button (data-loop), so without JS or with reduced motion the grid is
+   still; it pauses on .is-paused and .is-offscreen. */
+.hero--run { display: grid; grid-template-rows: 6fr auto 1fr; min-height: 42rem; }
+.hero--run > .container { grid-row: 2; }
+@media (max-width: 47.99rem) { .hero--run { min-height: 32rem; } }
 @media (min-width: 48rem) { .hero--run .hero-statement { max-width: 60%; } }
+.hero--run::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  background-image: linear-gradient(var(--color-grid-glow) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-glow) 1px, transparent 1px);
+  background-size: var(--grid-major) var(--grid-major);
+  -webkit-mask-image: linear-gradient(110deg, transparent 42%, #000 50%, transparent 58%), radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
+  mask-image: linear-gradient(110deg, transparent 42%, #000 50%, transparent 58%), radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
+  -webkit-mask-size: 300% 100%, 100% 100%; mask-size: 300% 100%, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in; mask-composite: intersect;  /* lit only where the band and .hero--navy's grid pool overlap, so it stays behind the headline */
+}
+.hero--run:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
+.hero--run:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
+.hero--run .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
+@keyframes hero-run-sweep {
+  0% { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
+  70%, 100% { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }  /* crosses in 8.4 s, then rests off the left edge */
+}
 /* Gear hero (/industry, over .hero--navy): the airlifter photo (static/img/industry/hero-airlifter.webp) fills the
    hero under a blue gradient, navy on the left for the headline, brand blue thinning to the right so the aircraft
    shows. partials/hero-gears.njk draws the HUD over it, low on the photo: a crosshair ring, an outline gear train,
@@ -2634,14 +2657,19 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .price-card .price-card-term { margin: 0; font-size: var(--text-small); color: var(--color-muted); text-align: right; }
 .price-card-name { margin: 0 0 var(--space-1); font-size: var(--text-h4); }
 .price-card p:last-child { margin: 0; line-height: 1.5; color: var(--color-muted); }
-/* Full tier cards (/pricing): a short list of what the tier adds, then its button at the foot. The top keeps a
-   fixed gap instead of pushing the name down, so the names line up and the buttons line up at the bottom. */
-.price-card:has(> ul) .price-card-top { margin-bottom: 0; }
+/* Full tier cards (/pricing, on a white section): a hairline outline, as the comparison cards, and a light gray foot
+   (.price-card-foot) running to the card's edges with a short list of what the tier adds, then its button. The top
+   keeps a fixed gap instead of pushing the name down, so the names line up, and the feet fill the rest of the card,
+   so the buttons line up at the bottom. */
+.price-card:has(> .price-card-foot) { overflow: hidden; border: 1px solid var(--color-rule); }
+.price-card:has(> .price-card-foot) .price-card-top { margin-bottom: 0; padding-top: var(--space-5); padding-bottom: var(--space-3); }  /* the price set low, just above the plan name, with the card's open space above it */
+.price-card-foot { flex: 1 0 auto; display: flex; flex-direction: column; margin: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4) var(--space-4); background: var(--color-section-alt); }
 .price-card > p:not(.price-card-figure):not(.price-card-term) { margin: 0; line-height: 1.5; color: var(--color-muted); }
-.price-card > ul { list-style: none; margin: var(--space-3) 0 var(--space-4); padding: var(--space-3) 0 0; display: grid; gap: var(--space-1); border-top: 1px solid var(--color-border); font-size: var(--text-small); color: var(--color-body); }
-.price-card > ul li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.6em; border-radius: 50%; background: var(--color-brand); vertical-align: 0.15em; }
-.price-card > .button { align-self: flex-start; margin-top: auto; }
-@media (min-width: 48rem) { .price-card p:last-child { min-height: calc(3 * 1.5em); } }  /* side by side, every line gets three lines' room so the plan names align */
+.price-card-foot > ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-small); color: var(--color-body); }
+.price-card-foot > ul li { padding-left: 1.05em; text-indent: -1.05em; }  /* a wrapped line hangs under the text, not the dot */
+.price-card-foot > ul li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.6em; border-radius: 50%; background: var(--color-brand); vertical-align: 0.15em; }
+.price-card-foot > .button { align-self: flex-start; margin-top: auto; }
+@media (min-width: 48rem) { .price-card p:last-child, .price-card:has(> .price-card-foot) > p { min-height: calc(3 * 1.5em); } }  /* side by side, every line gets three lines' room so the plan names align, and on /pricing so the gray feet start level */
 
 /* Story panel (/ldar): a client quote on a navy card beside the numbers it stands behind */
 .story { display: grid; gap: var(--space-4); }

@@ -127,6 +127,7 @@
   --color-on-fill-tint: rgb(255 255 255 / 0.08); /* chips and tags on navy, tiles on blue */
   --color-grid: rgb(255 255 255 / 0.09);         /* drafting grid, major lines */
   --color-grid-fine: rgb(255 255 255 / 0.05);    /* drafting grid, minor lines */
+  --color-grid-glow: rgb(111 216 255 / 0.22);     /* drafting grid lit by a passing sweep (/pricing hero), in the HUD cyan */
   --color-grid-light: rgb(0 109 255 / 0.08);       /* drafting grid on white (desk hero), major lines */
   --color-grid-light-fine: rgb(0 109 255 / 0.04);  /* ...and minor lines */
 
