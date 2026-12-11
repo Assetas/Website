@@ -1685,15 +1685,17 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    engine-hero field without the engine. Deep navy falling to near-black, a brand-blue spotlight behind the visual
    on the right, a cyan haze above it and a deep glow under the headline, and the drafting grid faded to a pool
    around the visual. The H1 is a two-voice .hero-statement (upright white, then <em> phrases in the gray italic);
-   the lead and buttons follow; an optional .hero-visual sits beside it in the usual .split. */
-.hero--navy {
+   the lead and buttons follow; an optional .hero-visual sits beside it in the usual .split. The grid band
+   (.cta-band--grid, cta.grid on /pricing) takes the same field, pool and sweep, so the page ends as it opens. */
+.hero--navy, .cta-band.cta-band--grid {
   background:
     radial-gradient(38rem 28rem at 74% 46%, color-mix(in srgb, var(--color-brand) 50%, transparent), transparent 70%),
     radial-gradient(28rem 20rem at 88% 12%, color-mix(in srgb, var(--color-hud-link) 14%, transparent), transparent 70%),
     radial-gradient(44rem 28rem at 14% 92%, color-mix(in srgb, var(--color-brand-deep) 40%, transparent), transparent 70%),
     linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
 }
-.hero--navy::before {
+/* the closing band's rule comes earlier in the file, so this later one wins for it too */
+.hero--navy::before, .cta-band--grid::before {
   -webkit-mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
   mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
 }
@@ -1712,7 +1714,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero--run > .container { grid-row: 2; }
 @media (max-width: 47.99rem) { .hero--run { min-height: 32rem; } }
 @media (min-width: 48rem) { .hero--run .hero-statement { max-width: 60%; } }
-.hero--run::after {
+.hero--run::after, .cta-band--grid::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
   background-image: linear-gradient(var(--color-grid-glow) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-glow) 1px, transparent 1px);
   background-size: var(--grid-major) var(--grid-major);
@@ -1721,9 +1723,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   -webkit-mask-size: 300% 100%, 100% 100%; mask-size: 300% 100%, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in; mask-composite: intersect;  /* lit only where the band and .hero--navy's grid pool overlap, so it stays behind the headline */
 }
-.hero--run:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
-.hero--run:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
-.hero--run .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
+.hero--run:has(> .loop-toggle)::after, .cta-band--grid:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
+.hero--run:is(.is-paused, .is-offscreen)::after, .cta-band--grid:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
+.hero--run .loop-toggle, .cta-band--grid .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
 @keyframes hero-run-sweep {
   0% { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
   70%, 100% { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }  /* crosses in 8.4 s, then rests off the left edge */
