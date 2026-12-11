@@ -64,7 +64,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | Script | Flag | Pages | Does |
 |---|---|---|---|
 | `menu.js` | — | all | Drawer, menu bar, footer art, stat count-up, `data-play-once`, `data-loop` |
-| `rail.js` | `rail` | home, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/ghg`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/pha`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`, per-slide `data-rail-hold`) |
+| `rail.js` | `rail` | home, `/about`, `/industry`, `/defense`, `/municipality`, `/oilandgas`, `/ghg`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/pha`, `/assets`, `/platform`, `/forms`, `/telemetry`, `/reporting`, `/workflows`, `/security`, `/trek`, `/design-system` | Card rails: arrows, keys, drag, slide tabs (`data-rail-to`), auto-advance that holds on hover or focus (`data-rail-auto`, per-slide `data-rail-hold`) |
 | `flow.js` | `flow` | home | The product film; all its timing is in the markup |
 | `tour.js` | `tour` | `/assets`, `/trek` | Chapter list that jumps the tour video |
 | `survey.js` | `survey` | `/ldar` | Canvas survey diagram with a pause button |
@@ -85,6 +85,7 @@ Shared behaviors in `menu.js`:
 - **Contact form:** posts to Web3Forms, which emails the access key's inbox and redirects to `/contact-thanks` (the free plan only allows redirects to the same domain). Each field's `name` becomes its label in the email; `email` is required and becomes the reply-to. The `botcheck` honeypot is the spam control. `formAction: ""` disables the form.
 - **No redirects:** a moved or removed URL returns 404, and the 404 page suggests the closest pages. The old meta-refresh setup (`_data/redirects.json`, `redirects.njk`) is in git history.
 - **404 page** (`src/404.njk`): its inline script uses the `pageIndex` filter to forward near misses (case, trailing slash, `.htm`, dashes or underscores). Otherwise it suggests the three closest pages, and those suggestions work without JS.
+- **Team roster and quotes:** `/about`'s team grid and quote rail read `_data/team.js`. Entries marked `placeholder: true` show only in preview builds, and a section with no real entries is left out of production.
 - **Trek downloads:** the zips are on the GitHub Release `trek-v4.0.2.0` because they exceed git's 100 MB limit. For a new version, publish a release and update `site.trekRelease`.
 - **Hidden pages** (not in nav): `/design-system`, the visual reference, is noindex and out of the sitemap. `/ldar-rule-map` is in the sitemap and linked from the `/ldar` stat row; recheck every rule status whenever you change its date.
 - **Kept in step by hand:** the tier cards (`partials/price-cards.njk`, shared by home and `/pricing`), the SoftwareApplication offers in `base.njk`, and the rest of `/pricing` (every figure and line, with the comparison rows in `_data/pricingCompare.json`).
@@ -97,13 +98,13 @@ Every main page follows one of three systems, built from shared components in `m
 - `pageClass: page--spacious` and headline-run section heads, no eyebrows.
 - White sections, with at most one light gray band.
 - No hero buttons: the call to action is in the header and the closing band.
-- The page ends with `partials/cta-band.njk`, with its own `cta.heading` and `cta.text`, except `/contact`, where the form is the call to action. Every page outside the systems does too, except the 404, `/contact-thanks` and `/design-system`.
+- The page ends with `partials/cta-band.njk`, with its own `cta.heading` and `cta.text`, except `/contact`, where the form is the call to action, and `/about`, which ends on its clients section. Every page outside the systems does too, except the 404, `/contact-thanks` and `/design-system`.
 
 A new page takes the system of its menu group.
 
 | System | Pages | Hero | Typical components |
 |---|---|---|---|
-| Home | home, `/industry`, the four industry pages, `/pricing`, `/contact` | Navy, with a two-voice `.hero-statement`: `.hero--engine` on home with the `.flow` film under it, `.hero--navy` elsewhere. `/contact` is the exception: a white `.hero--light.hero--beacon`, a headline run beside an animated drawing | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
+| Home | home, `/industry`, the four industry pages, `/pricing`, `/contact`, `/about` | Navy, with a two-voice `.hero-statement`: `.hero--engine` on home with the `.flow` film under it, `.hero--navy` elsewhere. `/contact` and `/about` are the exceptions: on `/contact` a white `.hero--light.hero--beacon`, a headline run beside an animated drawing; on `/about` a white `.hero--light.hero--team`, a centered headline run over a mosaic of team photos | `.rail--plain`, `.approach`, `.statement-panel`, `.rail--quotes`, `.price-cards`, proof band, `.feature-runs`, `.stat-row` |
 | Program | `/programs`, `/ldar`, `/spcc`, `/ghg`, `/health-safety`, `/industrial-hygiene`, `/remediation`, `/bradenhead`, `/pipeline-integrity`, `/stormwater`, `/moc`, `/pha` | Blue `.hero--poster.hero--product` | `.stat-row`, `.top-cards`, `.bento`, `.feature-runs`, `.promo-cards`, `.story`, FAQ |
 | Platform | `/platform` and every page in its menu | White `.hero--light` with a `.hero-screen` (a real screen) or a `.hero-visual` (a drawn card), or one of the variants below | `.feature-runs`, `.capability`, `.tour`, `.hstack`, `.infographic`, `.stat-wave`, `.faq-stack`, `.proof-story`, `.glide`, `.program-grid`, `.registry`, `.burst`, `.intake`, `.spec-sheet`, `.rail--cases`, `.approach` (with `.shot-pan`, `.shot-seq`, `.shot-detect`), `.rail--story`, `.statement`, `.story`, `.logo-strip` |
 

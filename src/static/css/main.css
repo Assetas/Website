@@ -449,7 +449,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .icon-tile { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--color-surface); margin-bottom: var(--space-2); }
 .icon-tile::before { content: ""; width: 32px; height: 32px; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 /* Bare line icon (/ldar "One record" cards): no circle, drawn in its own navy stroke rather than recolored */
-.line-icon { display: block; width: 52px; height: 52px; margin-bottom: var(--space-3); background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
 
 /* Stats: a row of figures with captions */
 .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--space-3); padding-inline: var(--space-4); margin-bottom: var(--space-3); }
@@ -485,9 +484,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .tags { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tags li { padding: 0.25rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--text-small); font-weight: 500; }
 @media (max-width: 39.99rem) { .tags li { padding: 0.2rem 0.6rem; font-size: var(--text-label); } }  /* phones: a long list (a dozen authorities) stays about half as tall, each tag on one line */
-
-/* Card with an image on top (numbered steps) */
-.card--surface { background: var(--color-surface); border: 0; }
 
 /* White tags (on ice sections) */
 .tags--white li { background: var(--color-bg); border-color: var(--color-border); }
@@ -696,17 +692,62 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .directory-group li a:hover { color: var(--color-accent-text); text-decoration: underline; }
 .directory-group li p { margin: 0.15rem 0 0; font-size: var(--text-small); color: var(--color-muted); }
 
-/* About page */
-.about-photo { margin: 0; justify-self: center; max-width: 28rem; }
-.about-photo figcaption { margin-top: var(--space-1); font-size: 0.8rem; }
+/* Top-aligned split and small print */
 .split--top { align-items: start; }
-.card--bordered { border: 1.5px solid var(--color-border); }
-.stat--light { color: var(--color-amber); font-style: italic; margin: var(--space-3) 0 0; }
 .small-print { font-size: var(--text-small); }
-.photo-grid { display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
-.photo-grid figure { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; aspect-ratio: 1 / 1; }
-.photo-grid img { width: 100%; height: 100%; object-fit: cover; }
-.photo-grid figcaption { position: absolute; inset: auto 0 0; padding: var(--space-2); text-align: center; font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
+
+/* Team hero (/about, over .hero--light), after Atomic Object's team page: the headline run centered over a mosaic
+   of team photos, four across from 48rem (two on phones), every other photo set lower so the row reads as a loose
+   stack of prints. Each photo is cropped to 4:5 with its caption on a scrim at the foot. */
+.hero--team { text-align: center; }
+.hero--team .headline-run { margin-inline: auto; }
+.team-mosaic { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.team-mosaic figure { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-float); }
+.team-mosaic img { width: 100%; height: 100%; object-fit: cover; }
+.team-mosaic figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
+@media (min-width: 48rem) {
+  .team-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); padding-bottom: var(--space-4); }
+  .team-mosaic li:nth-child(even) { translate: 0 var(--space-4); }
+}
+
+/* Figures over a photo (/about "What we bring to your site", after Atomic Object's team figures): a field photo fills
+   the section under a deep navy scrim; the headline run and a .stat-row in white sit over it, three across from 64rem.
+   The photo is decorative (alt=""). */
+.photo-stats { position: relative; isolation: isolate; overflow: hidden; color: var(--color-on-fill); background: var(--color-dark); }
+.photo-stats-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.photo-stats::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, var(--color-scrim-deep) 30%, var(--color-scrim-mid) 100%); }
+.photo-stats .headline-run { max-width: 52rem; margin: 0 0 var(--space-5); color: var(--color-on-fill); }
+.photo-stats .headline-run span { color: var(--color-on-dark-muted); }
+.photo-stats .stat-row { margin: 0; row-gap: var(--space-5); }
+.photo-stats .stat-row li { border-left-color: var(--color-on-fill-line); }
+.photo-stats .stat-row .stat { color: var(--color-on-fill); }
+.photo-stats .stat-row p:not(.stat):not(.stat-source) { color: var(--color-on-dark); }  /* beats the later .stat-row text rule */
+@media (min-width: 64rem) { .photo-stats .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Team grid (/about "Meet the team", after Atomic Object's "Meet the Atoms"; people and disciplines from
+   _data/team.js): one square tile per person, big initials over the name and role, filled with the color of their
+   discipline; the key above names each color. Field & compliance in brand blue, engineering in navy, client success
+   in steel blue, leadership in amber with navy text. The initials tilt when the tile is hovered. */
+.team-key { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-small); color: var(--color-muted); }
+.team-key li { display: flex; align-items: center; gap: 0.5rem; }
+.team-key li::before { content: ""; width: 0.9rem; height: 0.9rem; border-radius: 3px; background: var(--team-color); }
+.team-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.team-tile { display: flex; flex-direction: column; aspect-ratio: 1; padding: var(--space-2); border-radius: var(--radius); background: var(--team-color); color: var(--team-ink, var(--color-on-fill)); }
+.team-tile-initials { margin-bottom: auto; font-size: var(--text-h2); font-weight: 700; line-height: 1; letter-spacing: -0.03em; transition: transform 0.3s var(--ease); transform-origin: left bottom; }
+.team-tile:hover .team-tile-initials { transform: rotate(-8deg) scale(1.08); }
+.team-tile-name { font-weight: 600; line-height: 1.25; }
+.team-tile-role { font-size: var(--text-label); line-height: 1.3; }
+@media (prefers-reduced-motion: reduce) { .team-tile:hover .team-tile-initials { transform: none; } }
+@media (max-width: 47.99rem) {  /* phones: three across, smaller initials */
+  .team-grid { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
+  .team-tile { padding: var(--space-1); }
+  .team-tile-initials { font-size: var(--text-h3); }
+  .team-tile-name { font-size: var(--text-small); }
+}
+.team-key--field, .team-tile--field { --team-color: var(--color-brand); }
+.team-key--engineering, .team-tile--engineering { --team-color: var(--color-dark); }
+.team-key--clients, .team-tile--clients { --team-color: var(--color-brand-muted); }
+.team-key--leadership, .team-tile--leadership { --team-color: var(--color-amber); --team-ink: var(--color-dark); }
 
 /* Design system reference page */
 .swatches { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); font-size: var(--text-small); }
@@ -2295,7 +2336,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (prefers-reduced-motion: reduce) { :hover > .menu-tile { transform: none; } }
 
 /* Spectrum icons (every page): each brand icon (.rail-card-glyph, .menu-tile, the header's .panel-icon,
-   .icon-tile, .line-icon), each approach step number (.approach-num) and each price (.price-card-figure) is filled with a spectrum gradient instead of flat brand blue, as in the spectrum stat row.
+   .icon-tile), each approach step number (.approach-num) and each price (.price-card-figure) is filled with a spectrum gradient instead of flat brand blue, as in the spectrum stat row.
    The gradient steps along a row by the item's position, so neighbours differ: --spectrum-1 to -4, then again. An icon
    on brand blue (a hovered tile) turns white, as before. */
 :is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step, .price-card):nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
