@@ -17,7 +17,7 @@ cta:
 {#- Pricing (Home system), for operations, EHS, and procurement leads pricing a rollout.
     Order: navy run hero (.hero--run: the pricing model as one two-voice statement, as home's, with a light sweep
     across the grid and its pause button); the three tiers
-    (.price-cards with a gray foot, on white, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel, as home's integrations); the capability comparison (grouped cards with a side menu); the questions buyers and
+    (.price-cards with a gray foot, on white, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the capability comparison (grouped cards with a side menu); the questions buyers and
     procurement ask (.faq, as /security); closing band.
     Every figure and line here comes from _data/pricingCompare.json. Home's pricing teaser and the
     SoftwareApplication offers in base.njk repeat the prices: keep all three in step. -#}
@@ -86,7 +86,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The record is never the upsell. <span>Higher tiers add modules, integrations, and administration. The data model, the audit trail, and your right to take your data with you come with every tier.</span></h2>
+      <h2 class="headline-run">The record is never the upsell. <span>Every tier keeps the data model, the audit trail, and open export.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>The full data model</h3><p>Assets, documents, telemetry, work orders, emissions, and requirements share one schema. No reduced version on the free tier.</p></li>
@@ -99,19 +99,18 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section statement-panel statement-panel--band">
   <div class="container">
-    {#- What sets the price, on home's statement panel: the four things a quote is built from, each from the compare
-        table's commitment, minimum, add-on, and quota rows. -#}
-    <div class="statement-panel">
+    {#- What sets the price, on home's statement panel run full width as the page's one gray band
+        (.statement-panel--band): the four things a quote is built from, as /telemetry's row of words,
+        left-aligned (.stat-row--formats.stat-row--start), each from the comparison's commitment, minimum, add-on, and quota rows. -#}
       <h2 class="headline-run statement-panel-title">Four things set your price. <span>None of them is the number of wells, stations, or assets you manage.</span></h2>
-      <ul class="statement-facts">
-        <li><h3>Users</h3><p>A monthly rate per licensed user. Enterprise starts at 25 users.</p></li>
-        <li><h3>Tier</h3><p>Which modules, integrations, and administration controls your teams need.</p></li>
-        <li><h3>Add-ons</h3><p>Trek and the LDAR and SPCC programs on either paid tier, SSO and integrations on Professional, residency and custom hosting on Enterprise.</p></li>
-        <li><h3>Usage</h3><p>Each tier sets storage, AI token, anomaly tag, and message quotas. More storage, tokens, and tags are add-ons.</p></li>
+      <ul class="stat-row stat-row--formats stat-row--start" data-count="off">
+        <li><p class="stat">Users</p><p>A monthly rate per licensed user. Enterprise starts at 25 users.</p></li>
+        <li><p class="stat">Tier</p><p>Which modules, integrations, and administration controls your teams need.</p></li>
+        <li><p class="stat">Add-ons</p><p>Trek and the LDAR and SPCC programs on either paid tier, SSO and integrations on Professional, residency and custom hosting on Enterprise.</p></li>
+        <li><p class="stat">Usage</p><p>Each tier sets storage, AI token, anomaly tag, and message quotas. More storage, tokens, and tags are add-ons.</p></li>
       </ul>
-    </div>
   </div>
 </section>
 

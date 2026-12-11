@@ -2642,10 +2642,11 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
 .statement-facts p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .statement-panel-link { margin: var(--space-4) 0 0; }
-@media (min-width: 40rem) { .statement-facts:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* four facts (/pricing) sit two by two until all four fit, never three and one */
-@media (min-width: 80rem) { .statement-facts:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 48rem) { .statement-panel { padding: calc(var(--space-5) * 1.5) var(--space-5); } }
 @media (max-width: 47.99rem) { .statement-panel::after { right: -4rem; bottom: -5rem; width: 18rem; } }  /* smaller on phones, clear of most of the text */
+/* Band (/pricing): the panel as a whole section, edge to edge with square corners, its content in the .container
+   inside it; it keeps the panel's taller padding top and bottom and counts as the page's one gray band. */
+.statement-panel--band, .statement-panel--band.section { border-radius: 0; padding-inline: 0; }
 
 /* Price cards (home pricing teaser): tall white cards on a light gray section, the price large in the top left
    with its term small in the top right (the price in spectrum gradient type), and the plan name and its line at the foot */
