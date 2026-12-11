@@ -1975,22 +1975,27 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .bento--split.bento--halves > .bento-card:not(.bento-card--full) { grid-column: span 1; grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }  /* name, line, screen on three shared rows, so the screens in a row start level */
 }
 /* Sector bento card (/industry): the name and blurb as one headline run at the top left (name bold, blurb in the
-   muted voice), a round arrow link (.rail-card-go) in the top right corner, and a screenshot filling the rest. */
+   muted voice), a round arrow link (.rail-card-go) in the top right corner, and a screenshot filling the rest.
+   Every card is half the row from 48rem (.bento--sectors). */
 .bento-card--sector { position: relative; padding: var(--space-4); }
-.bento-card--sector .headline-run { margin: 0 4.5rem var(--space-4) 0; max-width: 30rem; font-size: var(--text-h4); line-height: 1.3; letter-spacing: -0.01em; }
+.bento-card--sector .headline-run { margin: 0 4.5rem var(--space-3) 0; max-width: 30rem; font-size: var(--text-h4); line-height: 1.3; letter-spacing: -0.01em; }
 .bento-card--sector > .rail-card-go { top: var(--space-3); right: var(--space-3); bottom: auto; }
 /* Sector photo: one fixed height, pinned to the card's foot edge to edge, so every photo lines up. Every photo gets the same treatment so the four read as a set:
    desaturated and a little contrasty, washed in brand blue (multiply), with navy deepening toward the bottom. */
 .sector-photo { position: relative; flex: none; height: 16rem; margin: auto calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); overflow: hidden; background: var(--color-dark); }
 .sector-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) contrast(1.1) brightness(1.02); transition: transform 0.6s var(--ease); }
 .sector-photo::after { content: ""; position: absolute; inset: 0; pointer-events: none; mix-blend-mode: multiply; background: linear-gradient(180deg, color-mix(in srgb, var(--color-brand) 55%, transparent), color-mix(in srgb, var(--color-dark) 80%, transparent)); }
-@media (min-width: 64rem) {  /* 60-40, then 40-60: five columns, the wide card takes three */
-  .bento--sectors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .bento--sectors > .bento-card { grid-column: span 2; }
-  .bento--sectors > .bento-card--wide { grid-column: span 3; }
+.bento-card--sector > .tags { margin: 0; }  /* right under the headline run */
+@media (min-width: 64rem) { .bento--sectors { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* 50-50: the base bento's third column stays off */
+/* Headline, tags, and photo on three rows the two cards of a row share (subgrid), so the tags in a row start level,
+   right under the taller headline. */
+@media (min-width: 48rem) {
+  .bento--sectors > .bento-card--sector { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+  .bento--sectors > .bento-card--sector > .tags { align-self: start; }
+  .bento--sectors > .bento-card--sector > .sector-photo { margin-top: var(--space-4); }
 }
 .bento-card--sector:is(:hover, :focus-within) .sector-photo img { transform: scale(1.04); }
-.bento-card-media--crop { aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }  /* a tall screen cut to a band from its top (/industry values) */
+.bento-card-media--crop { aspect-ratio: 2 / 1; object-fit: cover; object-position: top; }  /* a tall screen cut to a band from its top (/oilandgas) */
 .bento-card-media { display: block; width: calc(100% + 2 * var(--space-3)); max-width: none; height: auto; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); border-bottom: 1px solid var(--color-border); }  /* a full-bleed illustration with its own gray canvas, in place of a .mock--panel (/assets) */
 /* Split card: text beside a real screenshot on the glow, split by one rule (below on narrow screens). */
 .bento-card--split { display: grid; padding: 0; }
@@ -2125,12 +2130,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .section--dark .feature-runs h3 { color: var(--color-on-fill); }
 .section--dark .feature-runs p { color: var(--color-on-dark); }
 
-/* Feature runs with icons (/industry facilities): the row of points under a stage, each led by a small outlined icon
-   box in brand blue instead of the amber tick. */
+/* Feature runs with icons (/oilandgas): the row of points under a stage, each led by a .menu-tile instead of
+   the amber tick. */
 .feature-runs--icons > li::before { display: none; }
 @media (min-width: 64rem) { .feature-runs--icons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.feature-icon { display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); }
-.feature-icon::before { content: ""; width: 1.5rem; height: 1.5rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 /* Menu tile (/oilandgas): a page's icon drawn the way the header menu draws it (.panel-icon), its menu icon as a
    brand-blue mask on an ice tile. Hovering the card (or the tile) tilts the tile and turns it brand blue with a
    white icon, as in the menu. Markup: <span class="menu-tile" style="--icon: url(…)" aria-hidden="true"></span>,
@@ -2143,7 +2146,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 :hover > .menu-tile::before { background: var(--color-on-fill); }
 @media (prefers-reduced-motion: reduce) { :hover > .menu-tile { transform: none; } }
 
-/* Spectrum icons (every page): each brand icon (.rail-card-glyph, .menu-tile, .feature-icon, the header's .panel-icon,
+/* Spectrum icons (every page): each brand icon (.rail-card-glyph, .menu-tile, the header's .panel-icon,
    .icon-tile, .line-icon) and each approach step number (.approach-num) is filled with a spectrum gradient instead of flat brand blue, as in the spectrum stat row.
    The gradient steps along a row by the item's position, so neighbours differ: --spectrum-1 to -4, then again. An icon
    on brand blue (a hovered tile) turns white, as before. */
@@ -2151,9 +2154,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 :is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step):nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
 :is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step):nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 
-/* Stage (/industry facilities): the statement on the left and its explanation on the right in the softer voice
+/* Stage (/oilandgas, as the base of .stage--linked): the statement on the left and its explanation on the right in the softer voice
    (.stage-head), then a product screen centered on a brand-color panel, running off its foot, with callout cards
-   (title, line, and a tag strip) overlapping the panel's edges. Below 64rem the callouts stack under the screen. */
+   (title, line, and a tag strip) overlapping the panel's edges; the variant places them. Below 64rem the callouts stack under the screen. */
 .stage-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
 .stage-head h2 { margin: 0; font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; color: var(--color-text); }
 .stage-head p { margin: 0; max-width: 34rem; font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); }
@@ -2172,9 +2175,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .stage { display: block; padding: var(--space-5) 0 0; min-height: 30rem; }
   .stage > img { display: block; margin-inline: auto; }
   .stage-callout { position: absolute; width: 16rem; }
-  .stage-callout--tr { top: var(--space-4); right: var(--space-4); }
-  .stage-callout--ml { top: 42%; left: var(--space-4); }
-  .stage-callout--br { bottom: var(--space-4); right: var(--space-5); }
 }
 /* Linked stage (/oilandgas): a larger screen running off the panel foot, label cards (title and tag strip only) in a row over its lower edge, each over
    its column of the .feature-runs--linked row below, and a vertical line runs from each card down to its icon.
@@ -3841,6 +3841,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-copy p { margin: 0; color: var(--color-muted); }
 .case-art { display: grid; place-items: start center; min-height: 18rem; padding: var(--space-4); background: var(--color-section-alt); }
 .case-art img { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
+.case-copy p + p { margin-top: var(--space-2); }  /* the problem, then what Assetas does about it (/industry) */
+/* Outcomes panel (/industry sectors): the client figures in place of the art, in a row (stacked on phones), then their
+   source and the link to the sector's page, top-aligned in the gray panel so every slide's figures start level. */
+.case-art--outcomes { place-items: stretch; align-content: start; gap: var(--space-3); min-height: 0; }
+.case-art--outcomes .stat-row { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-art--outcomes .stat-source { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.case-art--outcomes .text-action { justify-self: start; }
+@media (max-width: 47.99rem) { .case-art--outcomes .stat-row { grid-template-columns: minmax(0, 1fr); } }
 
 /* Use case rail (.rail--uses, /trek): the case rail with no tabs or art, in narrower cards of copy alone, each led by
    a small line icon at its top left. Copy is left-aligned. */

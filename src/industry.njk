@@ -4,10 +4,16 @@ title: "Asset & Compliance Software by Industry | Assetas"
 description: "Asset and compliance software for oil & gas, municipalities, defense, and infrastructure, built around PHMSA, OOOOb, NPDES, SDWA, DoDI 4151.22, and FHWA."
 permalink: /industry.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See Assetas on assets like yours."
   text: "A 30-minute briefing built around your sector, the rules you report to, and the records you file today."
 ---
+{#- Industry hub (Home system), for operations and EHS leads choosing their sector.
+    Order: navy gear hero; the gaps every sector shares, the problem first (plain-card rail, auto-advancing, each card
+    linked to the module that closes it); the four sectors (bento, each linked to its page); proof band; the record in three
+    steps (.approach); what changed in each sector, the problem, the fix, and the client figures (.rail--cases, one slide
+    per industry page); client quotes (.rail--quotes, as on home); closing band. -#}
 <section class="hero hero--navy hero--gears" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
@@ -19,14 +25,64 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
+      <h2 class="headline-run">Different rules. The same gaps. <span>Paper in the field, data in silos, deadlines in someone's calendar, and evidence rebuilt when the auditor calls. Every sector we serve starts here.</span></h2>
+    </div>
+    {#- The gaps every sector shares, as plain cards (auto-advancing), each linked to the module that closes it. -#}
+    <div class="rail rail--plain" role="group" aria-label="The gaps every sector shares" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/disconnected.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">No signal in the field</h3>
+          <p>Well pads, flight lines, and pump stations rarely have coverage. Trek captures offline and syncs to the asset record when signal returns.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Clipboards and re-keying</h3>
+          <p>Paper inspections get typed in late, if at all. Smart Forms capture each answer once, timestamped and geotagged, on the asset it describes.</p>
+          <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms &amp; Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Data in silos</h3>
+          <p>SCADA, ERP, GIS, and the maintenance system each hold a piece. Assetas puts readings, work orders, and permits on one data model.</p>
+          <a class="rail-card-go" href="/platform"><span class="visually-hidden">See the platform</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Deadlines in a calendar</h3>
+          <p>Inspection intervals, PMs, and permit renewals live with whoever remembers them. Workflow Automation dispatches each by due date and escalates what's late.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">The audit scramble</h3>
+          <p>Evidence gets pulled from binders and inboxes the week before. Assetas maps every record to the rule it satisfies, so you're audit-ready by default.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance &amp; Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
       <h2 class="headline-run">Built for the rules you answer to. <span>Each sector keeps its own regulations, clocks, and paperwork. Pick yours to see the records behind it.</span></h2>
     </div>
-    {#- The four industry pages as a bento (.bento-card--sector): 60-40 then 40-60 (.bento--sectors), each with
-        its name and blurb as one headline run at the top, the rules that sector reports to as tags (each named on its page), a round arrow link in the top corner, and a photo
-        below, every photo toned alike (.sector-photo). Each blurb is that
-        page's blurb in the Industry menu (nav.json); keep them in step. -#}
+    {#- The four industry pages as a bento (.bento--sectors, .bento-card--sector), two cards a row, half each, each with its name and
+        blurb as one headline run at the top, the rules that sector reports to as tags (each named on its page), a
+        round arrow link in the top corner, and a photo at the foot, every photo toned alike (.sector-photo). Each blurb is that page's blurb in the Industry menu (nav.json); keep them in step. -#}
     <ul class="bento bento--sectors" role="list">
-      <li class="bento-card bento-card--sector bento-card--wide">
+      <li class="bento-card bento-card--sector">
         <h3 class="headline-run">Oil &amp; Gas. <span>Wells, tanks, and pipelines, tracked to PHMSA and EPA rules.</span></h3>
         <ul class="tags" aria-label="Regulations"><li>PHMSA</li><li>NSPS OOOOb</li><li>40 CFR 98</li><li>SPCC</li></ul>
         <a class="rail-card-go" href="/oilandgas"><span class="visually-hidden">Explore oil &amp; gas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -44,7 +100,7 @@ cta:
         <a class="rail-card-go" href="/defense"><span class="visually-hidden">Explore defense</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="sector-photo"><img src="/static/img/industry/sector-defense.webp" width="1200" height="896" alt="Diesel ground power cart for aircraft, with its cable stowed in the side tray" loading="lazy" decoding="async"></div>
       </li>
-      <li class="bento-card bento-card--sector bento-card--wide">
+      <li class="bento-card bento-card--sector">
         <h3 class="headline-run">Infrastructure. <span>One asset model across sites, fleets, and networks.</span></h3>
         <ul class="tags" aria-label="Regulations"><li>FHWA</li><li>NBI bridges</li><li>NERC CIP</li><li>PFAS MCL</li></ul>
         <a class="rail-card-go" href="/infrastructure"><span class="visually-hidden">Explore infrastructure</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -58,66 +114,164 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- Laid out as a stage: the statement on the left and its explanation on the right (.stage-head), then the
-        dashboard on a brand-color panel with three callout cards over its edges (.stage), then the three points in a
-        row, each under an icon box (.feature-runs--icons). -#}
-    <div class="stage-head">
-      <h2>Your operating data is a competitive advantage.</h2>
-      <p>Every inspection, reading, and work order adds to a record no competitor has. Assetas turns it into the insight behind your next decision.</p>
+    {#- The record in three steps, on the home page's .approach panel: capture, the record, the filing. The step 3
+        screen is /compliance's sector configuration: each sector's rule set on the same record. -#}
+    <div class="approach">
+      <div class="approach-lead">
+        <img class="approach-photo" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" loading="lazy" alt="">
+        <h2>Capture once, report from the same record.</h2>
+        <a class="text-action" href="/platform">See the platform</a>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>Offline, timestamped, geotagged field capture on a phone or tablet, synced when signal returns.</span></h3></div>
+          <img class="approach-shot" src="/static/img/forms/offline-capture.webp" width="531" height="318" loading="lazy" alt="Field tablet 04, offline since 8:52 AM with 3 forms pending sync: 2 inspections and 1 work order captured. They will sync automatically when signal returns, with no re-entry required.">
+        </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits land on the asset they describe. One data model, no re-keying.</span></h3></div>
+          <img class="approach-shot" src="/static/img/platform/one-data-model.webp" width="611" height="556" loading="lazy" alt="One data model: Skid A-114 at Cedar Ridge Plant. Telemetry, inspections, work orders, and assets feed one unified record, mapped to Title V, last synced 4 minutes ago.">
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector runs its own rule set on the same record, from the field to the filing.</span></h3></div>
+          <img class="approach-shot" src="/static/img/compliance/sector-configuration.webp" width="531" height="242" loading="lazy" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.">
+        </li>
+      </ol>
     </div>
-    <div class="stage">
-      <img src="/static/img/platform/hero-laptop-dashboard.webp" width="1246" height="738" alt="The Foreman dashboard in Assetas on a laptop: a task calendar with backflow, outfall monitoring, and LDAR work, engine maintenance in progress, an alarms and faults log, and monthly natural gas withdrawal and produced water recycling charts." loading="lazy">
-      <div class="stage-callout stage-callout--tr"><h3>One source of truth</h3><p>Field, sensor, and compliance data on the same asset record.</p><span>Data foundation</span></div>
-      <div class="stage-callout stage-callout--ml"><h3>Trends you can act on</h3><p>Production, emissions, and maintenance charted by site and month.</p><span>Benchmarking · Trend analysis</span></div>
-      <div class="stage-callout stage-callout--br"><h3>Decisions on facts</h3><p>Compare sites and asset classes to see where capital and crews earn the most.</p><span>Competitive intelligence</span></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Sector by sector (.rail--cases, as on /workflows): each slide sums up its industry page, the problem first, then
+        what Assetas puts on the record, with that page's client figures in the gray panel (.case-art--outcomes) and a
+        link to the page. The figures and their sources are the industry pages' own; keep them in step. The
+        municipality and infrastructure pages publish their figures without a named client or source, so their
+        slides carry none either. -#}
+    <div class="rail rail--cases" role="group" aria-label="Outcomes by sector">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">What changed, sector by sector. <span>The problem each sector brought us, what Assetas put on the record, and the results our clients report.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous sector">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next sector">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ol class="case-tabs">
+        <li><a href="#sector-oil-gas" data-rail-to="0"><b>Oil &amp; Gas</b> <span>53% fewer late work orders</span></a></li>
+        <li><a href="#sector-municipalities" data-rail-to="1"><b>Municipalities</b> <span>18% smaller service backlog</span></a></li>
+        <li><a href="#sector-defense" data-rail-to="2"><b>Defense</b> <span>80% less lost-tool search time</span></a></li>
+        <li><a href="#sector-infrastructure" data-rail-to="3"><b>Infrastructure</b> <span>28% fewer unplanned failures</span></a></li>
+      </ol>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide" id="sector-oil-gas">
+          <div class="case-copy">
+            <h3>Oil &amp; Gas</h3>
+            <p>Operations, engineering, environmental, and maintenance each keep their own copy of the asset list, so none of them agree, and every filing starts from a spreadsheet.</p>
+            <p>Assetas keeps one registry of wells, compressors, tanks, and pipeline segments, with sensor tags, inspections, and work orders on each, and every reading mapped to the citation it satisfies.</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">33%</p><p>less field inspection time</p></li>
+              <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p></li>
+              <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
+            </ul>
+            <p class="stat-source">Independent producer in the Rockies. Source: Assetas client time study, 2025.</p>
+            <a class="text-action" href="/oilandgas">Explore oil &amp; gas</a>
+          </div>
+        </li>
+        <li class="case-slide" id="sector-municipalities">
+          <div class="case-copy">
+            <h3>Municipalities</h3>
+            <p>Public works, utilities, transit, and parks each run their own systems. Deferred maintenance grows faster than budgets can clear it, and leadership has no single view of the backlog.</p>
+            <p>Assetas scores every road segment, main, and structure from digital inspections, puts crews' work orders on their phones, and ties each capital project to the assets it touches, for the CIP and GASB 34.</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">18%</p><p>reduction in service backlog</p></li>
+              <li><p class="stat">60%</p><p>faster budget reconciliation</p></li>
+              <li><p class="stat">12k</p><p>assets tracked per deployment</p></li>
+            </ul>
+            <a class="text-action" href="/municipality">Explore municipalities</a>
+          </div>
+        </li>
+        <li class="case-slide" id="sector-defense">
+          <div class="case-copy">
+            <h3>Defense</h3>
+            <p>Flightlines and hardened facilities work without a network, command needs FMC, PMC, and NMC status on every line item, and a single untracked tool can compromise a mission.</p>
+            <p>Assetas records custody, condition, and location on every asset, works offline and syncs when the link returns, and keeps maintenance records aligned to DoDI 4151.22.</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p></li>
+              <li><p class="stat">80%</p><p>reduction in lost tool search time</p></li>
+            </ul>
+            <p class="stat-source">437th Maintenance Squadron, US Air Force.</p>
+            <a class="text-action" href="/defense">Explore defense</a>
+          </div>
+        </li>
+        <li class="case-slide" id="sector-infrastructure">
+          <div class="case-copy">
+            <h3>Infrastructure</h3>
+            <p>Capital decisions get made from inspection reports months old and condition scores never standardized, while GIS, ERP, and inspection apps each hold a piece of the portfolio.</p>
+            <p>Assetas runs one asset model across sites: telemetry in, inspections mapped, work orders dispatched, and requirements tracked per jurisdiction, from FHWA to NPDES and NERC CIP.</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">28%</p><p>reduction in unplanned asset failures</p></li>
+              <li><p class="stat">35%</p><p>reduction in CIP overspend</p></li>
+              <li><p class="stat">60%</p><p>faster federal grant compliance reporting</p></li>
+            </ul>
+            <a class="text-action" href="/infrastructure">Explore infrastructure</a>
+          </div>
+        </li>
+      </ul>
     </div>
-    <ul class="feature-runs feature-runs--icons">
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span><h3>Capture once, use everywhere</h3><p>Data entered in the field feeds maintenance, compliance, and reporting without re-keying.</p></li>
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})" aria-hidden="true"></span><h3>Benchmark every site</h3><p>Compare OEE, energy intensity, and reliability across facilities and like-kind assets.</p></li>
-      <li><span class="feature-icon" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span><h3>Insight from the record</h3><p>Anomaly Detection and trend analysis read the same data, so every finding points to the asset and its history.</p></li>
-    </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What every module shares. <span>One data model, field capture that works offline, an audit trail by default, Zero-Trust security, and AI that reads the record.</span></h2>
+      <h2 class="headline-run">Clients on the record. <span>Defense, oil and gas, and water operators, in their own words.</span></h2>
     </div>
-    {#- The platform's values as a bento, each line drawn from its feature page: the wide card with the compliance
-        dashboard (cropped from the top, .bento-card-media--crop), then four text cards with the module icon. -#}
-    <ul class="bento" role="list">
-      <li class="bento-card bento-card--wide">
-        <img class="bento-card-media bento-card-media--crop" src="/static/img/industry/compliance-emissions-dashboard.webp" width="575" height="537" alt="Compliance and emissions dashboard: 3 reports due, 47 of 98 filed year to date, 5 of 5 pollutants within permit limits, and a compliance register of upcoming and overdue filings." loading="lazy">
-        <h3>One data model</h3>
-        <p>Assets, inspections, work orders, permits, and readings on the same record. Capture once, report from the same record.</p>
-        <a class="text-action" href="/platform">See the platform</a>
-      </li>
-      <li class="bento-card bento-card--text bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
-        <h3>Offline field capture</h3>
-        <p>Trek works with no signal. Every answer is timestamped, geotagged, and synced to the asset record.</p>
-        <a class="text-action" href="/trek">See Trek</a>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
-        <h3>Audit-ready by default</h3>
-        <p>Every permit, standard, and agency obligation mapped to the assets it governs. Not rebuilt when the auditor calls.</p>
-        <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
-        <h3>Zero-Trust security</h3>
-        <p>Encrypted end to end on Microsoft Azure, monitored around the clock, with immutable audit logs.</p>
-        <a class="text-action" href="/security">See platform security</a>
-      </li>
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
-        <h3>AI on the record</h3>
-        <p>Anomaly Detection checks every reading against the asset's process model and flags the one that's off.</p>
-        <a class="text-action" href="/ai">See AI in Assetas</a>
-      </li>
-    </ul>
+    {#- The home page's client quotes (.rail--quotes), one per sector: keep them in step with home. -#}
+    <div class="rail rail--quotes" role="group" aria-label="Client stories">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Next story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <figure class="quote-slide" id="story-air-force">
+          <blockquote>“The Assetas program is undeniably superior to our current program in every way. The ability to work <em>online/offline</em> is a must.”</blockquote>
+          <figcaption><b>437th MXS,</b> US Air Force</figcaption>
+          <a class="text-action" href="/defense#air-force-testimonial">Read the Air Force story</a>
+        </figure>
+        <figure class="quote-slide" id="story-laramie">
+          <blockquote>“Switching to Assetas has been a game-changer for us! It has streamlined our processes and made it much easier to stay ahead of <em>ever-changing regulations</em>.”</blockquote>
+          <figcaption><b>Laramie Energy,</b> Colorado</figcaption>
+          <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
+        </figure>
+        <figure class="quote-slide" id="story-water-mission">
+          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
+          <figcaption><b>George Greene IV, PE,</b> CEO, Water Mission</figcaption>
+          <a class="text-action" href="/assets">See the asset registry</a>
+        </figure>
+      </div>
+      <ol class="quote-tabs" aria-label="Clients">
+        <li><a href="#story-air-force" data-rail-to="0">US Air Force</a></li>
+        <li><a href="#story-laramie" data-rail-to="1">Laramie Energy</a></li>
+        <li><a href="#story-water-mission" data-rail-to="2">Water Mission</a></li>
+      </ol>
+    </div>
   </div>
 </section>
 
