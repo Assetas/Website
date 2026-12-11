@@ -4,14 +4,22 @@ title: "Bradenhead Testing Software for ECMC Form 17 | Assetas"
 description: "Bradenhead monitoring and annual tests under ECMC Rule 419 on a compliance calendar, captured offline in Trek, and prepared for ECMC as Form 17 test data."
 permalink: /bradenhead.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See your bradenhead program on one calendar."
   text: "Thirty minutes on your well list, last year's tests, and your Form 17 filings."
 ---
 {#- Bradenhead testing program page (Program system), for production engineers and regulatory leads at Colorado
-    operators. Order: poster hero; rule strip; why Assetas (promo cards); the deadlines (stat row); how it works (bento); FAQ; closing band.
-    Each .shot-slot waits for a real Assetas screen. Rule 419 and 420 facts are from the ECMC rules and its bradenhead
-    operator guidance, checked Dec 9, 2026; ECMC revises that guidance, so recheck the stat row whenever it does. -#}
+    operators. Order: poster hero; rule strip; why Assetas (plain-card rail, auto-advancing); the agency clocks (stat row);
+    the well's life under Rule 419, rig release to sustained casing pressure, each stage naming its ECMC form (feature runs;
+    every form in the strip is cited here); the over-threshold workflow (rule anatomy, .stat-row--spectrum); how it works
+    (bento, 50/50 rows, text above each screen); FAQ; closing band. Each .shot-slot waits for a real Assetas screen.
+    Rule 419 facts (monthly monitoring, the 30% action threshold, the annual test by Dec 31, Form 17 in 10 days, Form 4
+    in 60 days with a PMP, Form 42 in 24 hours and Form 4 in 15 days during stimulation, 300 ft offset monitoring, 5-year
+    records, Order 1-232 thresholds) checked against ECMC's operator guidance "Bradenhead Pressure Monitoring, Testing,
+    Management, Mitigation, and Reporting" (last revised Apr 29, 2025) on Dec 10, 2026. ECMC revises that guidance, so
+    recheck the stat row, the lifecycle and the FAQ whenever it does. The Rule 420 citation predates that check and is
+    not in the guidance. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/forms/proof-pumpjack-tablet.webp" width="1600" height="900" alt="">
@@ -22,7 +30,7 @@ cta:
       <p class="lead">Bradenhead monitoring and tests scheduled per well, captured offline in Trek, and prepared for ECMC as Form 17 data instead of retyped from paper.</p>
     </div>
     <div class="hero-visual">
-      {#- Stand-in photo (Unsplash photo-1624771002998-4aadfd43e7c4) until the real screen: Bradenhead compliance calendar: wells by next test date, with overdue and threshold flags -#}<figure class="shot-slot shot-slot--photo" style="--ratio: 4 / 3"><img src="/static/img/bradenhead/stand-in-pumpjack-green-field.webp" width="1200" height="750" fetchpriority="high" alt="A pumpjack on a producing well in green rolling farmland."></figure>
+      {#- Stand-in photo (Unsplash photo-1624771002998-4aadfd43e7c4, shared with the /remediation bento) until the real screen: Bradenhead compliance calendar: wells by next test date, with overdue and threshold flags -#}<figure class="shot-slot shot-slot--photo" style="--ratio: 4 / 3"><img src="/static/img/bradenhead/stand-in-pumpjack-green-field.webp" width="1200" height="750" fetchpriority="high" alt="A pumpjack on a producing well in green rolling farmland."></figure>
     </div>
   </div>
 </section>
@@ -31,7 +39,7 @@ cta:
   <div class="container strip">
     <h2>Built on Colorado's bradenhead rules</h2>
     <ul class="tile-tags">
-      <li>ECMC ● Rule 419</li><li>ECMC ● Rule 420</li><li>ECMC ● Form 17</li><li>ECMC ● Form 4</li><li>Sustained casing pressure</li><li>Annual testing</li>
+      <li>ECMC ● Rule 419</li><li>ECMC ● Rule 420</li><li>ECMC ● Form 17</li><li>ECMC ● Form 4</li><li>ECMC ● Form 42</li><li>Order 1-232</li><li>Sustained casing pressure</li>
     </ul>
   </div>
 </section>
@@ -41,23 +49,57 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every test on time, every result filed. <span>A calendar that runs itself, capture at the wellhead, and Form 17 data without re-keying.</span></h2>
     </div>
-    <ul class="promo-cards">
-      <li class="promo-card">
-        <p><b>A calendar per well.</b> Each next test is generated from the last and routed to the crew that owns the route.</p>
-        <a class="text-action" href="/workflows">See Workflow Automation</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Captured at the wellhead.</b> Trek records pressures and flow offline, timestamped and geotagged.</p>
-        <a class="text-action" href="/trek">See Trek</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Exceptions surface at once.</b> A reading over the action threshold opens a follow-up task before the truck leaves.</p>
-        <a class="text-action" href="/compliance">See Compliance</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Form 17 ready.</b> Test data laid out for ECMC from the field record, not retyped from paper.</p>
-        <a class="text-action" href="/reporting">See Reporting</a>
-      </li>
+    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
+    <div class="rail rail--plain" role="group" aria-label="Why Assetas for bradenhead testing" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">A calendar per well</h3>
+          <p>Each next test is generated from the last and routed to the crew that owns the route.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/capture.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Captured at the wellhead</h3>
+          <p>Trek records pressures and flow offline, timestamped and geotagged.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Exceptions surface at once</h3>
+          <p>A reading over the action threshold opens a follow-up task before the truck leaves.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/submit.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Form 17 ready</h3>
+          <p>Test data laid out for ECMC from the field record, not retyped from paper.</p>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Hundreds of wells, one deadline each. <span>Rule 419 puts monthly monitoring and an annual test on every well that isn't permanently plugged, and a clock on every reading over the threshold.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">Dec 31</p><p>for each well's annual bradenhead test, 9 to 12 months after the last one</p><p class="stat-source">— ECMC Rule 419; ECMC operator guidance</p></li>
+      <li><p class="stat">10 days</p><p>to submit test results to ECMC on Form 17</p><p class="stat-source">— ECMC Rule 420; ECMC operator guidance</p></li>
+      <li><p class="stat">60 days</p><p>to file Form 4 with diagnostic results after a reading over the action threshold</p><p class="stat-source">— ECMC Rule 419; ECMC operator guidance</p></li>
+      <li><p class="stat">5 years</p><p>to keep monitoring records available for inspection</p><p class="stat-source">— ECMC Rule 419</p></li>
+      {#- Client proof goes here once a client agrees to be named: wells tested or tests filed on time, or a quote (.story). Never invent one. -#}
     </ul>
   </div>
 </section>
@@ -65,13 +107,31 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Hundreds of wells, one deadline each. <span>Rule 419 puts monitoring and an annual test on every well that isn't plugged and abandoned.</span></h2>
+      <h2 class="headline-run">The rule follows the well through its life. <span>What you monitor, how often, and which form is due change from rig release to production.</span></h2>
     </div>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">Annual</p><p>bradenhead test on every well not permanently plugged</p><p class="stat-source">— ECMC Rule 419</p></li>
-      <li><p class="stat">10 days</p><p>to submit test results to ECMC on Form 17</p><p class="stat-source">— ECMC Rule 420; ECMC operator guidance</p></li>
-      <li><p class="stat">5 years</p><p>to keep monitoring records available for inspection</p><p class="stat-source">— ECMC Rule 419</p></li>
+    {#- The well's life under Rule 419, one run per stage, each naming its ECMC form. -#}
+    <ul class="feature-runs">
+      <li><h3>Waiting on completion</h3><p>Monthly monitoring starts at rig release. A reading over the action threshold needs the Director's approval before stimulation, and the initial test is due before the frac.</p></li>
+      <li><h3>Stimulated</h3><p>Continuous monitoring on the treated well and every well within 300 feet. A high reading or offset communication stops the job: Form 42 within 24 hours, Form 4 within 15 days.</p></li>
+      <li><h3>Producing</h3><p>Monthly readings and an annual test by December 31, reported on Form 17 within 10 days. Lab results from any fluid sample go to ECMC on Form 43.</p></li>
+      <li><h3>Sustained casing pressure</h3><p>Diagnostic testing to find the source, then Form 4 with a pressure management plan. The plan's thresholds and frequency replace the statewide ones until ECMC lets you discontinue it.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A high reading becomes the next task. <span>Workflow Automation checks each reading against the well's own threshold and starts the Form 17 and Form 4 clocks.</span></h2>
+    </div>
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the spectrum stat style, as on /industrial-hygiene and /remediation. -#}
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">Trigger</p><p>A monthly reading over the well's action threshold: 30% of the surface casing shoe depth in psig, or the stricter Order 1-232 or plan figure.</p></li>
+      <li><p class="stat">Condition</p><p>Well status, field, route, or whether the well already has a pressure management plan.</p></li>
+      <li><p class="stat">Action</p><p>A bradenhead test with Form 17 due in 10 days, and diagnostic testing with Form 4 due in 60, assigned to the well's engineer.</p></li>
+      <li><p class="stat">Escalation</p><p>Up to your regulatory lead if either form nears its deadline.</p></li>
+    </ul>
+    <p><a class="text-action" href="/workflows">See Workflow Automation</a></p>
   </div>
 </section>
 
@@ -80,33 +140,33 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Scheduled, captured, reported. <span>One calendar, one Trek form, and test data ready for ECMC.</span></h2>
     </div>
-    <ul class="bento">
+    <ul class="bento bento--split bento--halves">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">A compliance calendar by well</h3>
-          <p>Each well's next test generated from its last, dispatched to the route that owns it.</p>
+          <p>Each well's next test generated from its last and dispatched to the route that owns it, inside the 9-to-12-month window and before December 31. Monthly readings sit on the same calendar.</p>
         </div>
         <div class="bento-card-shot">{#- Stand-in photo (Unsplash photo-1648369000096-109763c11e8e) until the real screen: Calendar of bradenhead tests due by route and month -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-pumpjacks-on-route.webp" width="1200" height="750" loading="lazy" alt="Several pumpjacks spread across a grassy oil field under a cloudy sky."></figure></div>
       </li>
       <li class="bento-card bento-card--wide">
-        {#- Stand-in photo (Unsplash photo-1744302570296-d4bcb55b7002) until the real screen: Trek Well Bradenhead Test form: shut-in pressures for tubing, production, intermediate, and surface casing; flow type and duration -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-valves-and-gauges.webp" width="1200" height="750" loading="lazy" alt="Pressure gauges and hand valves on a gas manifold."></figure>
         <h3 class="h4">Captured at the wellhead, offline</h3>
-        <p>Casing and tubing pressures, flow character and duration, and samples in <a class="text-link" href="/trek">Trek</a>, timestamped and geotagged.</p>
+        <p>Shut-in pressures on the tubing, production, intermediate, and surface casing, flow character and duration, and samples in <a class="text-link" href="/trek">Trek</a>, timestamped and geotagged.</p>
+        {#- Stand-in photo (Unsplash photo-1744302570296-d4bcb55b7002) until the real screen: Trek Well Bradenhead Test form: shut-in pressures for tubing, production, intermediate, and surface casing; flow type and duration -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-valves-and-gauges.webp" width="1200" height="750" loading="lazy" alt="Pressure gauges and hand valves on a gas manifold."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1703041555997-f51216e6a532) until the real screen: Reading over the action threshold, with a follow-up task opened -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-brass-pressure-gauge.webp" width="1200" height="750" loading="lazy" alt="A brass pressure gauge on threaded fittings, its needle partway up the scale."></figure>
         <h3 class="h4">Thresholds flagged on submit</h3>
-        <p>A reading over the action threshold opens the follow-up task before the truck leaves.</p>
+        <p>Each reading checked against the well's own action threshold as it is saved. One over the line opens the follow-up test and diagnostic tasks before the truck leaves.</p>
+        {#- Stand-in photo (Unsplash photo-1703041555997-f51216e6a532) until the real screen: Reading over the action threshold, with a follow-up task opened -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-brass-pressure-gauge.webp" width="1200" height="750" loading="lazy" alt="A brass pressure gauge on threaded fittings, its needle partway up the scale."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1598114335556-119dbed6b051) until the real screen: Form 17 data prepared from the test record -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-pumpjack-storm.webp" width="1200" height="750" loading="lazy" alt="A pumpjack under dark storm clouds on open grassland."></figure>
         <h3 class="h4">Form 17 without re-keying</h3>
-        <p>Test data laid out for ECMC's Form 17, straight from the field record.</p>
+        <p>Test data laid out for ECMC's Form 17 straight from the field record, with the well, the pressures, and the flow already filled in for your staff to review and submit.</p>
+        {#- Stand-in photo (Unsplash photo-1598114335556-119dbed6b051) until the real screen: Form 17 data prepared from the test record -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-pumpjack-storm.webp" width="1200" height="750" loading="lazy" alt="A pumpjack under dark storm clouds on open grassland."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1778124691381-ee0ef169500c) until the real screen: Pressure trend across tests for one well -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-pumpjack-sunset.webp" width="1200" height="750" loading="lazy" alt="A pumpjack silhouetted against the setting sun over distant hills."></figure>
         <h3 class="h4">History per well</h3>
-        <p>Pressures across every test, the trend a diagnostic review starts from.</p>
+        <p>Pressures across every monthly reading and annual test on one trend, the place a diagnostic review starts and the record ECMC asks for within its 5-year retention.</p>
+        {#- Stand-in photo (Unsplash photo-1778124691381-ee0ef169500c) until the real screen: Pressure trend across tests for one well -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/bradenhead/stand-in-pumpjack-sunset.webp" width="1200" height="750" loading="lazy" alt="A pumpjack silhouetted against the setting sun over distant hills."></figure>
       </li>
     </ul>
   </div>
@@ -127,12 +187,24 @@ cta:
         <div><p>The follow-up diagnostic test and the Form 4 sundry become tasks on the same well, with their due dates.</p></div>
       </details>
       <details>
+        <summary>Does it track the agency deadlines?</summary>
+        <div><p>Yes. The annual test is due by December 31, 9 to 12 months after the last. Form 17 is due 10 days after each test, and Form 4 60 days after a reading over the threshold. During a frac, Form 42 is due in 24 hours. Each is a task with an owner, escalated as it nears.</p></div>
+      </details>
+      <details>
+        <summary>Do wells under Order 1-232 get their own thresholds?</summary>
+        <div><p>Yes. Each well carries its own action threshold: the statewide 30% of surface casing shoe depth, the stricter Order 1-232 figure in the D-J Basin monitoring area, or the one in its pressure management plan.</p></div>
+      </details>
+      <details>
         <summary>Can we scan a code at the wellhead to open the test?</summary>
         <div><p>Yes. A QR code on the well opens its bradenhead test form in Trek with the well filled in.</p></div>
       </details>
       <details>
         <summary>Can we bring our existing test history?</summary>
         <div><p>Yes. Bring an export of past tests and Form 17 filings, and we will show you what maps to each well.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>
