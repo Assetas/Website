@@ -69,7 +69,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | `tour.js` | `tour` | `/assets`, `/trek` | Chapter list that jumps the tour video |
 | `survey.js` | `survey` | `/ldar` | Canvas survey diagram with a pause button |
 | `hstack.js` | `hstack` | `/forms` | Horizontal stack; arrows, slivers and arrow keys bring a panel forward |
-| `compare.js` | `compare` | `/pricing` | Compare-table marks and row highlight |
+| `compare.js` | `compare` | `/pricing` | Marks the capability group in view in the comparison's side menu |
 | `burst.js` | `burst` | `/compliance` | Ray fan from the source asset to its destinations |
 | `wave.js` | `wave` | `/security` | Twisting line-ribbon wave with pulsing dots, in the hero and the closing band |
 
@@ -86,7 +86,7 @@ Shared behaviors in `menu.js`:
 - **404 page** (`src/404.njk`): its inline script uses the `pageIndex` filter to forward near misses (case, trailing slash, `.htm`, dashes or underscores). Otherwise it suggests the three closest pages, and those suggestions work without JS.
 - **Trek downloads:** the zips are on the GitHub Release `trek-v4.0.2.0` because they exceed git's 100 MB limit. For a new version, publish a release and update `site.trekRelease`.
 - **Hidden pages** (not in nav): `/design-system`, the visual reference, is noindex and out of the sitemap. `/ldar-rule-map` is in the sitemap and linked from the `/ldar` stat row; recheck every rule status whenever you change its date.
-- **Kept in step by hand:** the home pricing teaser, the SoftwareApplication offers in `base.njk`, and `/pricing` (every figure and line).
+- **Kept in step by hand:** the home pricing teaser, the SoftwareApplication offers in `base.njk`, and `/pricing` (every figure and line, with the comparison rows in `_data/pricingCompare.json`).
 
 ## Design rules
 

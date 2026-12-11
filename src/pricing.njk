@@ -1,65 +1,74 @@
 ---
 layout: layouts/base.njk
 title: "Pricing: Standard, Professional & Enterprise | Assetas"
-description: "Standard is $0 forever; Professional is $60 and Enterprise $90 per user a month. Every tier includes the full data model, audit trail, and offline capture."
+description: "Standard is $0 forever; Professional is $60 and Enterprise $90 per user a month. Every tier keeps the full data model, the audit trail, and open-format export."
 permalink: /pricing.html
 pageClass: page--spacious
 compare: true
 cta:
-  heading: "Get a number that reflects your operation."
-  text: "Tell us how many users and what tier you need. We'll scope the tier and quote it — no drawn-out discovery cycle."
+  heading: "Get a quote scoped to your operation."
+  text: "Tell us your user count, your sites, and the rules you report to. We'll recommend a tier and the add-ons you need, and quote it."
+  button: "Get a quote"
+  url: "/contact"
   second:
-    button: "Talk to sales"
-    url: "/contact"
+    button: "Start free ↗"
+    url: "https://app.assetas.com/Identity/Account/Register"
 ---
-<section class="hero hero--navy">
+{#- Pricing (Home system), for operations, EHS, and procurement leads pricing a rollout.
+    Order: navy run hero (.hero--run: the pricing model as one two-voice statement, as home's); the three tiers
+    (.price-cards on the one gray band, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel, as home's integrations); the capability comparison (grouped cards with a side menu); proof band; the questions buyers and
+    procurement ask (.faq, as /security); closing band.
+    Every figure and line here comes from _data/pricingCompare.json. Home's pricing teaser and the
+    SoftwareApplication offers in base.njk repeat the prices: keep all three in step. -#}
+<section class="hero hero--navy hero--run">
   <div class="container">
-    <h1 class="hero-statement">Where scope meets <em>scale.</em></h1>
-    <p class="lead">Plans that match how your organization grows — from a single facility to an enterprise portfolio, with straightforward terms.</p>
+    <h1 class="hero-statement">Priced per user, <em>never per asset, site, or record.</em> Every tier, <em>the free one included,</em> keeps the full data model and audit trail.</h1>
   </div>
 </section>
 
-{#- Home's pricing teaser repeats these figures and lines; keep them in step. -#}
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every tier includes the full data model and audit trail. <span>Tiers differ by modules, integrations, and administration — not by how trustworthy your records are or the number of records.</span></h2>
+      <h2 class="headline-run">Three tiers, one record.</h2>
     </div>
     <ul class="price-cards">
       <li class="price-card">
         <div class="price-card-top"><p class="price-card-figure">$0</p><p class="price-card-term">Forever</p></div>
         <h3 class="price-card-name">Standard</h3>
-        <p>For individuals getting off spreadsheets and paper processes. No commitments or end date.</p>
+        <p>For one person or a pilot getting off spreadsheets and paper. No commitment and no end date.</p>
         <ul>
-          <li>Standard modules</li>
-          <li>Default mobile data collection</li>
-          <li>Default workflows &amp; reporting</li>
+          <li>Asset registry, documents &amp; contacts</li>
+          <li>Compliance obligations &amp; permit limits</li>
+          <li>Emissions calculations on AP-42 and GHG libraries</li>
+          <li>1 custom form, 5 reports &amp; 2 dashboards</li>
+          <li>Audit trail, encryption &amp; MFA</li>
         </ul>
-        <a class="button button--outline" href="https://app.assetas.com/Identity/Account/Register">Start now</a>
+        <a class="button button--outline" href="https://app.assetas.com/Identity/Account/Register">Start free ↗</a>
       </li>
       <li class="price-card">
         <div class="price-card-top"><p class="price-card-figure">$60</p><p class="price-card-term">Per user a month</p></div>
         <h3 class="price-card-name">Professional</h3>
-        <p>For small teams and operators with standard modules and workflows. Annual commitment.</p>
+        <p>For operating teams that run inspections and file with agencies. Annual commitment.</p>
         <ul>
-          <li>Professional modules</li>
-          <li>Mobile data collection</li>
-          <li>Dashboards and reports</li>
-          <li>Limited data integrations</li>
+          <li>Custom forms, reports &amp; dashboards</li>
+          <li>Field inventory &amp; criticality scoring</li>
+          <li>Gas &amp; liquid analyses</li>
+          <li>Electronic reporting to EPA eGGRT &amp; state inventories</li>
+          <li>Role-based access &amp; 99% uptime guarantee</li>
+          <li>Add-ons: Trek offline app, SSO &amp; integrations</li>
         </ul>
         <a class="button" href="/contact">Talk to sales</a>
       </li>
       <li class="price-card">
         <div class="price-card-top"><p class="price-card-figure">$90</p><p class="price-card-term">Per user a month</p></div>
         <h3 class="price-card-name">Enterprise</h3>
-        <p>Portfolio-wide operations with full-platform capabilities. Annual commitment.</p>
+        <p>For portfolio-wide operations on one record. Annual commitment, 25-user minimum.</p>
         <ul>
-          <li>All modules</li>
-          <li>25 user minimum</li>
-          <li>Industrial AI models</li>
-          <li>Full API access &amp; integrations</li>
-          <li>Advanced configuration options</li>
-          <li>Uptime guarantees</li>
+          <li>Work orders, parts &amp; workflow automation</li>
+          <li>Telemetry &amp; the AI Assistant</li>
+          <li>API, SCADA, ERP, GIS &amp; Microsoft Graph integrations</li>
+          <li>SSO, SIEM export &amp; configurable audit retention</li>
+          <li>99.9% uptime guarantee</li>
         </ul>
         <a class="button" href="/contact">Talk to enterprise sales</a>
       </li>
@@ -70,26 +79,82 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The record is never the upsell. <span>Some vendors put complex pricing behind each tier. We don't. Every plan includes the full data model, complete traceability, and encrypted, role-controlled access.</span></h2>
+      <h2 class="headline-run">The record is never the upsell. <span>Higher tiers add modules, integrations, and administration. The data model, the audit trail, and your right to take your data with you come with every tier.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>The full data model</h3><p>Assets, telemetry, inspections, work orders, and requirements in one schema — no reduced version on smaller plans.</p></li>
-      <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with user, timestamp, and prior value. Immutable and exportable.</p></li>
-      <li><h3>Requirement mapping</h3><p>Records carry the rule they satisfy from day one, so compliance is a byproduct of running well.</p></li>
-      <li><h3>Offline field capture</h3><p>Crews work in dead zones on every plan. Capture time and coordinates are preserved on sync.</p></li>
-      <li><h3>Encryption &amp; access control</h3><p>Encryption in transit and at rest, plus role-based permissions — standard, not an add-on.</p></li>
-      <li><h3>Your data, exportable</h3><p>Full export of your records in open formats, any time. No hostage-taking at renewal.</p></li>
+      <li><h3>The full data model</h3><p>Assets, documents, telemetry, work orders, emissions, and requirements share one schema. No reduced version on the free tier.</p></li>
+      <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value. Deleted records stay recoverable.</p></li>
+      <li><h3>Requirements on the record</h3><p>Permit conditions and regulatory obligations mapped to sites and assets, with intervals, limits, and due dates.</p></li>
+      <li><h3>Your data, exportable</h3><p>Full export in open formats at any time, not only at renewal. Bulk-import your registry from a CMMS, ERP, or spreadsheet.</p></li>
+      <li><h3>Encryption &amp; MFA</h3><p>Data encrypted in transit and at rest, with multi-factor sign-in, on every tier. Not an add-on.</p></li>
+      <li><h3>Backups across regions</h3><p>Point-in-time recovery replicated across paired Azure regions: a recovery point of 15 minutes or less, recovery in 4 hours or less.</p></li>
     </ul>
-    <p class="chapter-links">Higher tiers have additional capabilities and complexity to match your operating needs.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- What sets the price, on home's statement panel: the four things a quote is built from, each from the compare
+        table's commitment, minimum, add-on, and quota rows. -#}
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Four things set your price. <span>None of them is the number of wells, stations, or assets you manage.</span></h2>
+      <ul class="statement-facts">
+        <li><h3>Users</h3><p>A monthly rate per licensed user. Enterprise starts at 25 users.</p></li>
+        <li><h3>Tier</h3><p>Which modules, integrations, and administration controls your teams need.</p></li>
+        <li><h3>Add-ons</h3><p>Trek and the LDAR and SPCC programs on either paid tier, SSO and integrations on Professional, residency and custom hosting on Enterprise.</p></li>
+        <li><h3>Usage</h3><p>Each tier sets storage, AI token, anomaly tag, and message quotas. More storage, tokens, and tags are add-ons.</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Compare features. <span>Tiers differ by how much you need, the complexity of your operations, and the need to connect to other systems — not by the number of facilities, assets, or integrity of the record underneath.</span></h2>
+      <h2 class="headline-run">Compare every capability. <span>Tiers differ by modules, integrations, and administration, never by the record underneath.</span></h2>
     </div>
     {% include "partials/pricing-compare.html" %}
+  </div>
+</section>
+
+{% include "partials/proof-band.njk" %}
+
+<section class="section">
+  <div class="container">
+    {#- FAQ (.faq, as /security): every answer restates a row of the compare table or a line on /security. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What buyers and procurement ask. <span>Terms, data ownership, and security review, before the first call.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Is Standard really free?</summary>
+        <div><p>Yes. Standard is $0 with no commitment and no end date. It includes the full data model, compliance obligations, and emissions calculations, with 1 custom form, 5 reports, 2 dashboards, and 100 MB of storage.</p></div>
+      </details>
+      <details>
+        <summary>What are the contract terms?</summary>
+        <div><p>Professional and Enterprise are annual commitments, priced per licensed user a month. Enterprise has a 25-user minimum. Standard has no term.</p></div>
+      </details>
+      <details>
+        <summary>Is Trek, the offline field app, included?</summary>
+        <div><p>Trek is an add-on on Professional and Enterprise. It runs on iOS, Android, and Windows, captures offline, and syncs to the asset record when signal returns.</p></div>
+      </details>
+      <details>
+        <summary>Can we bring our existing records, and take them with us?</summary>
+        <div><p>Yes, on every tier. Bulk-import your asset registry from a CMMS, ERP, or spreadsheet, and export every record in open formats at any time, not only at renewal.</p></div>
+      </details>
+      <details>
+        <summary>Where is our data hosted?</summary>
+        <div><p>On Microsoft Azure, backed up across paired regions. Enterprise can add regional data residency, single-tenant hosting, separate staging and training environments, and government and DoD deployments.</p></div>
+      </details>
+      <details>
+        <summary>Can we get security documentation for vendor review?</summary>
+        <div><p>Yes, on Professional and Enterprise. Assetas's controls are mapped to NIST SP 800-171 and 800-53, on Azure infrastructure that holds ISO/IEC 27001 certification and SOC 2 Type II reports. <a class="text-link" href="/security">See security</a></p></div>
+      </details>
+      <details>
+        <summary>How is AI usage metered?</summary>
+        <div><p>Document analysis has a monthly allowance per user on every tier. The Requirements Assistant, sentiment analysis, and reality capture share a monthly token allowance on Enterprise and are add-ons on Professional. More tokens are available as an add-on.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 
