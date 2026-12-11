@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Pricing: Standard, Professional & Enterprise | Assetas"
-description: "Standard is $0 forever; Professional is $60 and Enterprise $90 per user a month. Every tier keeps the full data model, the audit trail, and open-format export."
+description: "Standard is $0 forever; Professional is $60 and Enterprise $90 per user a month. Every tier shares one data model, an audit trail, and open-format export."
 permalink: /pricing.html
 pageClass: page--spacious
 compare: true
@@ -24,7 +24,7 @@ cta:
     SoftwareApplication offers in base.njk repeat the prices: keep all three in step. -#}
 <section class="hero hero--navy hero--run" data-loop>
   <div class="container">
-    <h1 class="hero-statement">Priced per user, <em>never per asset, site, or record.</em> Every tier, <em>the free one included,</em> keeps the full data model and audit trail.</h1>
+    <h1 class="hero-statement">Priced per user, <em>never per asset, site, or record.</em> Every tier, <em>the free one included,</em> keeps the same data model and audit trail.</h1>
   </div>
 </section>
 
@@ -60,7 +60,7 @@ cta:
             <li>Gas &amp; liquid analyses</li>
             <li>Electronic reporting to EPA eGGRT &amp; state inventories</li>
             <li>Role-based access &amp; 99% uptime guarantee</li>
-            <li>Add-ons: Trek offline app, SSO &amp; integrations</li>
+            <li>Add-ons: Trek, SSO, integrations, AI services &amp; the LDAR and SPCC programs</li>
           </ul>
           <a class="button" href="/contact">Talk to sales</a>
         </div>
@@ -68,7 +68,7 @@ cta:
       <li class="price-card">
         <div class="price-card-top"><p class="price-card-figure">$90</p><p class="price-card-term">Per user a month</p></div>
         <h3 class="price-card-name">Enterprise</h3>
-        <p>For portfolio-wide operations on one record. Annual commitment, 25-user minimum.</p>
+        <p>For portfolio-wide operations on one record. Annual commitment, 25-user minimum: from $27,000 a year.</p>
         <div class="price-card-foot">
           <ul>
             <li>Work orders, parts &amp; workflow automation</li>
@@ -76,6 +76,7 @@ cta:
             <li>API, SCADA, ERP, GIS &amp; Microsoft Graph integrations</li>
             <li>SSO, SIEM export &amp; configurable audit retention</li>
             <li>99.9% uptime guarantee</li>
+          <li>Add-ons: Trek, the LDAR and SPCC programs, regional residency &amp; custom hosting</li>
           </ul>
           <a class="button" href="/contact">Talk to enterprise sales</a>
         </div>
@@ -90,8 +91,8 @@ cta:
       <h2 class="headline-run">The record is never the upsell. <span>Every tier keeps the data model, the audit trail, and open export.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>The full data model</h3><p>Assets, documents, telemetry, work orders, emissions, and requirements share one schema. No reduced version on the free tier.</p></li>
-      <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value. Deleted records stay recoverable.</p></li>
+      <li><h3>One data model on every tier</h3><p>Every tier runs on the same asset schema. Higher tiers add modules on that record, not a different one.</p></li>
+      <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value. Kept 1 year, or multi-year windows on Enterprise.</p></li>
       <li><h3>Requirements on the record</h3><p>Permit conditions and regulatory obligations mapped to sites and assets, with intervals, limits, and due dates.</p></li>
       <li><h3>Your data, exportable</h3><p>Full export in open formats at any time, not only at renewal. Bulk-import your registry from a CMMS, ERP, or spreadsheet.</p></li>
       <li><h3>Encryption &amp; MFA</h3><p>Data encrypted in transit and at rest, with multi-factor sign-in, on every tier. Not an add-on.</p></li>
@@ -105,11 +106,11 @@ cta:
     {#- What sets the price, on home's statement panel run full width as the page's one gray band
         (.statement-panel--band): the four things a quote is built from, as /telemetry's row of words,
         left-aligned (.stat-row--formats.stat-row--start), each from the comparison's commitment, minimum, add-on, and quota rows. -#}
-      <h2 class="headline-run statement-panel-title">Four things set your price. <span>None of them is the number of wells, stations, or assets you manage.</span></h2>
+      <h2 class="headline-run statement-panel-title">Four things set your price. <span>Bring these to the first call and we can quote it.</span></h2>
       <ul class="stat-row stat-row--formats stat-row--start" data-count="off">
         <li><p class="stat">Users</p><p>A monthly rate per licensed user. Enterprise starts at 25 users.</p></li>
         <li><p class="stat">Tier</p><p>Which modules, integrations, and administration controls your teams need.</p></li>
-        <li><p class="stat">Add-ons</p><p>Trek and the LDAR and SPCC programs on either paid tier, SSO and integrations on Professional, residency and custom hosting on Enterprise.</p></li>
+        <li><p class="stat">Add-ons</p><p>Trek and the LDAR and SPCC programs on either paid tier; SSO, integrations, and AI services on Professional; residency and custom hosting on Enterprise.</p></li>
         <li><p class="stat">Usage</p><p>Each tier sets storage, AI token, anomaly tag, and message quotas. More storage, tokens, and tags are add-ons.</p></li>
       </ul>
   </div>
@@ -118,7 +119,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Compare every capability. <span>Tiers differ by modules, integrations, and administration, never by the record underneath.</span></h2>
+      <h2 class="headline-run">Compare every capability. <span>Pick a group to see what each tier includes, with its quotas and add-ons.</span></h2>
     </div>
     {% include "partials/pricing-compare.html" %}
   </div>
@@ -133,7 +134,7 @@ cta:
     <div class="faq">
       <details>
         <summary>Is Standard really free?</summary>
-        <div><p>Yes. Standard is $0 with no commitment and no end date. It includes the full data model, compliance obligations, and emissions calculations, with 1 custom form, 5 reports, 2 dashboards, and 100 MB of storage.</p></div>
+        <div><p>Yes. Standard is $0 with no commitment and no end date. It runs on the same data model as the paid tiers, with compliance obligations, and emissions calculations, with 1 custom form, 5 reports, 2 dashboards, and 100 MB of storage.</p></div>
       </details>
       <details>
         <summary>What are the contract terms?</summary>

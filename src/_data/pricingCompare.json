@@ -8,7 +8,7 @@
     {
       "id": "compare-data",
       "name": "Data foundation",
-      "intro": "One asset model, a full audit trail, and open export, on every tier.",
+      "intro": "Search, import, export, and change history, the same on every tier.",
       "rows": [
         {
           "title": "Unify data on one asset model",
@@ -102,7 +102,7 @@
           "title": "Smart field forms",
           "body": "The Forms module: build inspections, audits, checklists, and walk-down forms — capturing photos, GPS coordinates, equipment pick list, signatures, and structured answers.",
           "tiers": [
-            "1 Custom Form",
+            "1 custom form",
             "yes",
             "yes"
           ]
@@ -272,7 +272,7 @@
     {
       "id": "compare-ai",
       "name": "Industrial AI",
-      "intro": "Models that read your documents, sensors, and permits, each with a monthly allowance.",
+      "intro": "Models that read your documents, sensors, and permits, most with a monthly allowance.",
       "rows": [
         {
           "title": "Ask the AI Assistant",
@@ -424,7 +424,7 @@
           "title": "Monitor interactive dashboards",
           "body": "Interactive Dashboards: configurable, real-time views per role — from field technicians to compliance specialists to corporate leads — tracking measures of safety, uptime, compliance, and other KPIs.",
           "tiers": [
-            "2 Dashboards",
+            "2 dashboards",
             "yes",
             "yes"
           ]
@@ -574,8 +574,8 @@
           "title": "Minimum users",
           "body": "The minimum number of licensed users on the plan.",
           "tiers": [
-            "no",
-            "no",
+            "None",
+            "None",
             "25 users"
           ]
         },
