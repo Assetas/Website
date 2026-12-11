@@ -8,14 +8,17 @@ pageClass: page--spacious
 rail: true
 softwareApp: true
 cta:
+  heading: "Bring the systems you run today."
   text: "Thirty minutes on your industry, your enterprise systems, and your field workflows. We'll show you how they land in one data model."
 ---
-{#- A desk hero of real screens, the logo strip, the bento infographic, the module rail in the gray band, and the
-    navy client-stats band over the cargo-hold photo. No closing band. -#}
+{#- Platform overview, the problem first. Order: a desk hero of real screens; the logo strip; why (the problem each
+    platform page opens with, as feature runs); the loop from warning sign to report (infographic); what changed for
+    clients (.rail--cases, one slide per client story on the site); the module rail in the gray band; the navy
+    client-stats band over the cargo-hold photo; closing band. -#}
 <section class="hero hero--light hero--desk" data-play-once data-loop>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the work order meets operational technology. <span>One record for operations, engineering, and EHS.</span></h1>
+      <h1 class="headline-run">Where operational technology drives operational excellence. <span>One foundation for operations, engineering, and EHS.</span></h1>
     </div>
   </div>
   {#- Screens from the product (demo account), cut out with transparent corners. -#}
@@ -46,6 +49,21 @@ cta:
         <li><img style="--logo-scale:1.15" src="/static/img/logos/us-air-force.svg" width="116" height="91" alt="U.S. Air Force"></li>
       </ul>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Why: the problem each platform page opens with, in its own words, then what that module does about it. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every team keeps its own copy. None of them agree. <span>Finance, operations, and EHS each work from their own asset list, readings sit in the historian, and the evidence gets rebuilt when the auditor calls.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>If it isn't in the registry, it isn't counted</h3><p>An asset missing from the list has no inspections scheduled and no emissions counted. Assetas files every inspection, work order, and permit on the asset it covers. <a class="text-action" href="/assets">See the asset registry</a></p></li>
+      <li><h3>Paper in the field</h3><p>Clipboards get retyped at the office, late. Smart Forms capture each answer once in Trek, offline, and file it on its asset. <a class="text-action" href="/forms">See Smart Forms</a></p></li>
+      <li><h3>Too many readings to watch</h3><p>One bad reading can skew an emissions calculation or hide a failing machine. Anomaly Detection checks each tag against its expected range and alerts your staff. <a class="text-action" href="/telemetry">See telemetry</a></p></li>
+      <li><h3>Every agency, its own portal</h3><p>Each agency has its own portal and its own schema. Assetas captures the data once and delivers it everywhere it's owed. <a class="text-action" href="/compliance">See Compliance &amp; Emissions</a></p></li>
+    </ul>
   </div>
 </section>
 
@@ -203,6 +221,84 @@ cta:
   </div>
 </section>
 
+<section class="section">
+  <div class="container">
+    {#- Results (.rail--cases with the /industry outcomes panel): one slide per client story already on the site, the
+        problem first, what changed, and the client's own figures with their source. Laramie Energy from /forms and
+        static/files/smart-forms-case-study.pdf (Feb 2025); Water Mission from /assets; the 437th MXS from /defense.
+        Keep them in step with those pages. -#}
+    <div class="rail rail--cases" role="group" aria-label="Client results">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">What changed for our clients. <span>The problem they brought, the modules that took it on, and the figures they measured.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous client">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next client">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ol class="case-tabs">
+        <li><a href="#result-laramie" data-rail-to="0"><b>Laramie Energy</b> <span>16,776 hours saved</span></a></li>
+        <li><a href="#result-air-force" data-rail-to="1"><b>US Air Force</b> <span>92% faster tool check-in</span></a></li>
+        <li><a href="#result-water-mission" data-rail-to="2"><b>Water Mission</b> <span>34,632 assets in 57 countries</span></a></li>
+      </ol>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide" id="result-laramie">
+          <div class="case-copy">
+            <h3>Laramie Energy</h3>
+            <p>Colorado field crews ran inspections, maintenance tickets, and incident reports on paper.</p>
+            <p>In nine months they moved off it: forms run offline in Trek and Smart Forms &amp; Tasks, routed by Workflow Automation, and filed on the asset.</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">24,800</p><p>inspections in one year</p></li>
+              <li><p class="stat">16,776</p><p>hours saved</p></li>
+              <li><p class="stat">$1.7M</p><p>labor savings over three years</p></li>
+            </ul>
+            <p class="stat-source">Laramie Energy. Source: Smart Forms case study, February 2025.</p>
+            <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
+          </div>
+        </li>
+        <li class="case-slide" id="result-air-force">
+          <div class="case-copy">
+            <h3>US Air Force</h3>
+            <p>Flightline maintenance runs where the network doesn't, and a single untracked tool can compromise a mission.</p>
+            <p>Every tool checked in and out on the record, online or offline, with a full chain of custody: who had it, when, and where.</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p></li>
+              <li><p class="stat">80%</p><p>reduction in lost tool search time</p></li>
+            </ul>
+            <p class="stat-source">437th Maintenance Squadron, US Air Force.</p>
+            <a class="text-action" href="/defense#air-force-testimonial">Read the Air Force story</a>
+          </div>
+        </li>
+        <li class="case-slide" id="result-water-mission">
+          <div class="case-copy">
+            <h3>Water Mission</h3>
+            <p>Safe-water systems in 57 countries, each one running, offline, or waiting on maintenance.</p>
+            <p>One registry holds every system with its status, maintenance, and history. “Assetas allows us to see the status of every system in real time.”</p>
+          </div>
+          <div class="case-art case-art--outcomes">
+            <ul class="stat-row stat-row--spectrum" data-count="off">
+              <li><p class="stat">34,632</p><p>maintainable assets</p></li>
+              <li><p class="stat">2,700</p><p>projects</p></li>
+              <li><p class="stat">57</p><p>countries</p></li>
+            </ul>
+            <p class="stat-source">Water Mission on Assetas. Quote: George Greene IV, PE, CEO.</p>
+            <a class="text-action" href="/assets">See the asset registry</a>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="section section--surface" id="modules">
   <div class="container">
     <div class="section-head section-head--run">
@@ -296,6 +392,7 @@ cta:
       <li><p class="stat">80%</p><p>less time finding lost tools</p><p class="stat-source">437th MXS, US Air Force</p></li>
     </ul>
   </div>
-  <div class="container stat-wave-credit"><p>Photo: Assetas field testing on a USAF C-5M Super Galaxy.</p></div>
+  <div class="container stat-wave-credit"><p>Assetas conducting field testing with USAF 60th MXG on a C-5M Super Galaxy.</p></div>
 </section>
 
+{% include "partials/cta-band.njk" %}

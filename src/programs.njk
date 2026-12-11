@@ -4,13 +4,16 @@ title: "Compliance Programs: LDAR, SPCC & GHG Reporting | Assetas"
 description: "LDAR, SPCC, and GHG programs on one asset record: NSPS OOOOb/c repair clocks, 40 CFR 112 containment sizing, and subpart W emissions calculated as they happen."
 permalink: /programs.html
 pageClass: page--spacious
+rail: true
 cta:
-  heading: "See your LDAR, SPCC, and GHG programs on one record."
-  text: "Thirty minutes on your survey rounds, repair clocks, containment checks, and emissions, and the records an auditor will ask for."
+  heading: "See your programs on one record."
+  text: "Thirty minutes on your survey rounds, repair clocks, inspections, and filings, and the records an auditor will ask for."
 ---
-{#- Overview of the Programs menu. Facts and stats come from /ldar, /spcc and /ghg; the "Eight more" runs
-    restate the leads of /health-safety, /industrial-hygiene, /remediation, /bradenhead, /pipeline-integrity, /stormwater,
-    /moc and /pha. -#}
+{#- Overview of the Programs menu, the problem first. Order: blue hero; the clocks the rules set (spectrum stat row, one
+    regulatory fact each from /health-safety, /pipeline-integrity, /stormwater and /pha, with their citations); LDAR, SPCC
+    and GHG (top cards); the eight more programs as plain cards, each opening with its page's problem (rail, auto-advancing);
+    the loop every program runs; Laramie Energy's quote and figures (.story, as on /ldar, the only program page
+    with client figures); FAQ; closing band. Keep each card, fact, and figure in step with its page. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" alt="">
@@ -18,8 +21,22 @@ cta:
   <div class="container">
     <div class="hero-copy">
       <h1 class="headline-run">Where the inspection round <em>meets the regulation.</em></h1>
-      <p class="lead">LDAR, SPCC, and GHG reporting programs run on the same record as your assets. Findings become owned work with due dates, and the evidence is on file before anyone asks for it.</p>
+      <p class="lead">Every program runs on a clock: a repair deadline, an inspection interval, a filing date. Eleven programs run on the same record as your assets. Findings become owned work with due dates, and the evidence is on file before anyone asks for it.</p>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every program runs on a clock. <span>The rule sets the deadline and the interval, and the auditor checks your records against both.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">8 hours</p><p>to report a work-related fatality to OSHA</p><p class="stat-source">— 29 CFR 1904.39(a)(1)</p></li>
+      <li><p class="stat">15 months</p><p>maximum between gas valve inspections, at least once each calendar year</p><p class="stat-source">— 49 CFR 192.745</p></li>
+      <li><p class="stat">7 days</p><p>between stormwater inspections on a construction site, or every 14 days and within 24 hours of a 0.25-inch storm</p><p class="stat-source">— EPA 2022 CGP, Part 4.2</p></li>
+      <li><p class="stat">5 years</p><p>at most between PHA revalidations, each by a team that meets the same expertise rules as the first</p><p class="stat-source">— 1910.119(e)(6)</p></li>
+    </ul>
   </div>
 </section>
 
@@ -57,18 +74,69 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Eight more programs, same record. <span>Safety, process safety, pipeline, and site programs on the assets you already track.</span></h2>
+      <h2 class="headline-run">Eight more programs, same record. <span>Safety, process safety, pipeline, and site programs on the assets you already track. Each one starts from the problem its rule creates.</span></h2>
     </div>
-    <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Health &amp; safety</h3><p>Personnel, vehicle, and property incidents and safety observations, classified under OSHA 1904. <a class="text-action" href="/health-safety">Explore health &amp; safety</a></p></li>
-      <li><h3>Safety equipment</h3><p>Fire extinguishers, AEDs, H2S monitors, PIDs and FIDs, and respirators: inspections, bump tests, calibrations, and fit tests. <a class="text-action" href="/industrial-hygiene">Explore safety equipment</a></p></li>
-      <li><h3>Remediation &amp; reclamation</h3><p>Release sites tracked by phase, lab results against cleanup standards, and reclamation inspected to closure. <a class="text-action" href="/remediation">Explore remediation</a></p></li>
-      <li><h3>Bradenhead testing</h3><p>ECMC Rule 419 tests on a compliance calendar, captured offline, and prepared for Form 17. <a class="text-action" href="/bradenhead">Explore bradenhead testing</a></p></li>
-      <li><h3>Pipeline integrity</h3><p>Valves, crossings, and sacrificial anodes, inspected and tested to 49 CFR 192 and 195 intervals. <a class="text-action" href="/pipeline-integrity">Explore pipeline integrity</a></p></li>
-      <li><h3>Stormwater</h3><p>Routine and post-storm inspections, BMPs by site, and corrective actions with due dates. <a class="text-action" href="/stormwater">Explore stormwater</a></p></li>
-      <li><h3>Management of change</h3><p>MOC requests routed for approval under 1910.119(l) and 68.75, then locked with final P&amp;IDs and SOPs. <a class="text-action" href="/moc">Explore MOC</a></p></li>
-      <li><h3>Process hazard analysis</h3><p>PHA checklist sessions under 1910.119(e) and 68.67, recommendations to closure, and revalidation. <a class="text-action" href="/pha">Explore PHA</a></p></li>
-    </ul>
+    {#- One plain card per program page, each line opening with that page's own problem, then what Assetas does. -#}
+    <div class="rail rail--plain" role="group" aria-label="Eight more programs" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Health &amp; Safety</h3>
+          <p>The clock starts at the incident, not the paperwork. Incidents reported from the field, classified under OSHA 1904, and Forms 300, 300A, and 301 built from the cases.</p>
+          <a class="rail-card-go" href="/health-safety"><span class="visually-hidden">Explore health &amp; safety</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Safety Equipment</h3>
+          <p>A dead sensor looks like clean air. Bump tests, calibrations, and fit tests dispatched by due date, and a failed test takes the unit out of service.</p>
+          <a class="rail-card-go" href="/industrial-hygiene"><span class="visually-hidden">Explore safety equipment</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Remediation</h3>
+          <p>The agency's clock starts at discovery, and closure takes years. Lab results checked against cleanup standards, and reclamation inspected until the regulator signs off.</p>
+          <a class="rail-card-go" href="/remediation"><span class="visually-hidden">Explore remediation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Bradenhead</h3>
+          <p>Hundreds of wells, one deadline each. Rule 419 tests scheduled per well, captured offline, and prepared as Form 17 data instead of retyped from paper.</p>
+          <a class="rail-card-go" href="/bradenhead"><span class="visually-hidden">Explore bradenhead testing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/link-assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Pipeline Integrity</h3>
+          <p>PHMSA sets a calendar-year rule and a maximum interval on every component. Valves, crossings, and anodes scheduled to 49 CFR 192 and 195, and a low reading opens a work order.</p>
+          <a class="rail-card-go" href="/pipeline-integrity"><span class="visually-hidden">Explore pipeline integrity</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Stormwater</h3>
+          <p>A failed silt fence is a finding. An undocumented fix is a second one. Post-storm inspections in Trek, and every deficiency routed with a due date.</p>
+          <a class="rail-card-go" href="/stormwater"><span class="visually-hidden">Explore stormwater</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/workflows.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">MOC</h3>
+          <p>Every change approved before it's made. Every P&amp;ID current after. Requests follow 1910.119(l) and 68.75, then lock with the final documentation.</p>
+          <a class="rail-card-go" href="/moc"><span class="visually-hidden">Explore MOC</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">PHA</h3>
+          <p>A PHA is never finished. Checklist sessions under 1910.119(e) and 68.67, recommendations owned to closure, and revalidation due before five years are up.</p>
+          <a class="rail-card-go" href="/pha"><span class="visually-hidden">Explore PHA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -88,24 +156,37 @@ cta:
 
 <section class="section">
   <div class="container">
+    {#- The client figures and quote from /ldar, credited as there. No other program page has client figures yet. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Operators run their programs on Assetas. <span>Reported by clients running LDAR and AVO tracking in production.</span></h2>
+      <h2 class="headline-run">Laramie Energy cut field inspection time by a third. <span>Their LDAR and AVO program runs on Assetas, from the survey round to the repair.</span></h2>
     </div>
-    <ul class="stat-row">
-      <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">— Laramie Energy</p></li>
-      <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p><p class="stat-source">— Environmental Specialist, oil &amp; gas operator</p></li>
-      <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">— Upstream oil &amp; gas operator</p></li>
-    </ul>
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“Switching to Assetas has been a game-changer for us! It has streamlined our processes and made it much easier to stay ahead of ever-changing regulations.”</blockquote>
+          <figcaption>Laramie Energy, Colorado</figcaption>
+        </div>
+      </figure>
+      <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+        <li><p class="stat">33%</p><p>less field inspection time</p></li>
+        <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p></li>
+        <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    {#- FAQ (Dec 4, 2026, for search depth): every answer restates what /ldar, /spcc or this page already says. -#}
+    {#- FAQ, for search depth: every answer restates what a program page or this page already says. -#}
     <div class="section-head section-head--run">
-      <h2>What operators ask about running both programs.</h2>
+      <h2>What operators ask about running their programs on Assetas.</h2>
     </div>
     <div class="faq">
+      <details>
+        <summary>Which programs run on Assetas?</summary>
+        <div><p>Eleven: LDAR, SPCC, GHG reporting, health and safety, safety equipment, remediation, bradenhead testing, pipeline integrity, stormwater, management of change, and process hazard analysis. Each keeps its own rules and clocks on the same asset record.</p></div>
+      </details>
       <details>
         <summary>Do LDAR and SPCC need separate systems?</summary>
         <div><p>No. Each program keeps its own rules, clocks, and paperwork. The assets, crews, Trek forms, and audit trail underneath are shared, so a site's leak log and its containment record sit on the same assets.</p></div>
