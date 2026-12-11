@@ -4,14 +4,17 @@ title: "Process Hazard Analysis (PHA) Checklist Software | Assetas"
 description: "PHA checklist sessions under OSHA 1910.119(e) and 40 CFR 68.67: team and scope, checklist review, recommendations to closure, and five-year revalidation."
 permalink: /pha.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See a PHA from setup to sign-off."
   text: "Thirty minutes on your PHA method, your open recommendations, and your revalidation dates."
 ---
 {#- Process Hazard Analysis program page (Program system), for process safety engineers and PHA facilitators. Order:
-    poster hero; rule strip; why Assetas (promo cards); what (e)(3) requires the team to address (feature runs); the form's five-step flow
-    (approach); FAQ; closing band. The flow follows the Assetas Content Pack Documentation, Process Hazard Analysis.
-    Rule text checked against the eCFR (29 CFR 1910.119(e), 40 CFR 68.67) on Dec 9, 2026. -#}
+    poster hero; rule strip; why Assetas (plain-card rail, auto-advancing); the clocks (stat row); what (e)(3) and (e)(4)
+    require (feature runs in thirds); the form's five-step flow (approach); the recommendation workflow (rule anatomy,
+    .stat-row--spectrum, on the page's one gray band); FAQ; closing band. The flow follows the Assetas Content Pack
+    Documentation, Process Hazard Analysis. Rule text checked against the eCFR (29 CFR 1910.119(e) and (o),
+    40 CFR 68.67) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/ghg/gas-plant-stacks.webp" width="1200" height="627" alt="">
@@ -41,23 +44,55 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every recommendation tracked to closure. <span>The session, the findings, and the revalidation date on one record.</span></h2>
     </div>
-    <ul class="promo-cards">
-      <li class="promo-card">
-        <p><b>Structured sessions.</b> Smart Forms walk the team through each checklist prompt and record what it decides.</p>
-        <a class="text-action" href="/forms">Explore Smart Forms</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Owned findings.</b> Each recommendation gets an owner and a due date; overdue items escalate.</p>
-        <a class="text-action" href="/workflows">See Workflow Automation</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Linked to change.</b> MOCs made since the last PHA sit on the same asset for the next session.</p>
-        <a class="text-action" href="/moc">See Management of Change</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Revalidation on the calendar.</b> The five-year date is scheduled from the last session, sooner after a major change.</p>
-        <a class="text-action" href="/compliance">See Compliance</a>
-      </li>
+    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
+    <div class="rail rail--plain" role="group" aria-label="Why Assetas for process hazard analysis" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Structured sessions</h3>
+          <p>Smart Forms walk the team through each checklist prompt and record what it decides.</p>
+          <a class="rail-card-go" href="/forms"><span class="visually-hidden">Explore Smart Forms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Owned findings</h3>
+          <p>Each recommendation gets an owner and a due date; overdue items escalate.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/link-assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Linked to change</h3>
+          <p>MOCs made since the last PHA sit on the same asset for the next session.</p>
+          <a class="rail-card-go" href="/moc"><span class="visually-hidden">See Management of Change</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Revalidation on the calendar</h3>
+          <p>The five-year date is scheduled from the last session, sooner after a major change.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A PHA is never finished. <span>The standard sets when it comes back, how long it is kept, and how often someone checks that the system works.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">5 years</p><p>at most between revalidations, each by a team that meets the same expertise rules as the first</p><p class="stat-source">— 1910.119(e)(6)</p></li>
+      <li><p class="stat">For life</p><p>of the process: every PHA, revalidation, and documented resolution of its recommendations, retained</p><p class="stat-source">— 1910.119(e)(7)</p></li>
+      <li><p class="stat">3 years</p><p>at most between compliance audits that verify your PHA procedures are adequate and followed</p><p class="stat-source">— 1910.119(o)(1)</p></li>
     </ul>
   </div>
 </section>
@@ -109,6 +144,22 @@ cta:
   </div>
 </section>
 
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A recommendation becomes a dated task. <span>1910.119(e)(5) asks for a written schedule and word to the people the action affects. Workflow Automation keeps both.</span></h2>
+    </div>
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the spectrum stat style, as on /industrial-hygiene. -#}
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">Trigger</p><p>A recommendation saved in Section 4 with its responsible party and due date.</p></li>
+      <li><p class="stat">Condition</p><p>Unit, responsible party, or the session it came from.</p></li>
+      <li><p class="stat">Action</p><p>A task to the owner on the written schedule, and the operating and maintenance staff on that unit notified of the action.</p></li>
+      <li><p class="stat">Escalation</p><p>Up to your process safety manager when a recommendation passes its due date without a documented resolution.</p></li>
+    </ul>
+    <p><a class="text-action" href="/workflows">See Workflow Automation</a></p>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
@@ -130,6 +181,10 @@ cta:
       <details>
         <summary>Who can edit a closed PHA?</summary>
         <div><p>No one. Once signed off it is archived and locked. Revalidation starts a new session.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>

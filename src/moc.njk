@@ -9,9 +9,12 @@ cta:
   text: "Thirty minutes on your MOC policy and approval chain. We will walk through the regulatory mapping."
 ---
 {#- Management of Change program page (Program system), for process safety engineers and PSM coordinators. Order:
-    poster hero; rule strip; why Assetas (promo cards); what (l)(2) requires (feature runs); the form's four-step flow (approach, the real MOC
-    request screen on step 1); FAQ; closing band. The flow follows the Assetas Content Pack Documentation, Management
-    of Change. Rule text checked against the eCFR (29 CFR 1910.119(l), 40 CFR 68.75) on Dec 9, 2026. -#}
+    poster hero; rule strip; why Assetas (bento of text cards, .bento--split, wide cards tinted); the five things
+    (l)(2) requires before a change (stacking cards beside their head, .faq-split); the form's four-step flow (approach,
+    the real MOC request screen on step 1); what follows approval (word stats, .stat-row--spectrum, on the page's one
+    gray band); FAQ beside its head (.faq-split with the plain .faq); closing band. The flow follows the Assetas Content
+    Pack Documentation, Management of Change. Rule text checked against the eCFR (29 CFR 1910.119(i), (l), and (o);
+    40 CFR 68.75) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" alt="">
@@ -31,7 +34,7 @@ cta:
   <div class="container strip">
     <h2>Mapped to process safety rules</h2>
     <ul class="tile-tags">
-      <li>OSHA ● 29 CFR 1910.119(l)</li><li>EPA ● 40 CFR 68.75</li><li>PSM</li><li>RMP Program 3</li><li>P&amp;ID updates</li><li>SOP updates</li>
+      <li>OSHA ● 29 CFR 1910.119(l)</li><li>EPA ● 40 CFR 68.75</li><li>PSM</li><li>RMP Program 3</li><li>Pre-startup safety review</li><li>P&amp;ID &amp; SOP updates</li>
     </ul>
   </div>
 </section>
@@ -41,21 +44,30 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every change reviewed before it's made. <span>The request, the approvals, and the final documents on one locked record.</span></h2>
     </div>
-    <ul class="promo-cards">
-      <li class="promo-card">
-        <p><b>Approvals routed for you.</b> Sequential or parallel, per your policy, with each sign-off timestamped.</p>
+    {#- Why Assetas as text cards (.bento--split, as on /compliance): 60/40, then 40/60; the wide cards tinted. -#}
+    <ul class="bento bento--split">
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/workflows.svg' | url }})" aria-hidden="true"></span>
+        <h3>Approvals routed for you</h3>
+        <p>Sequential or parallel, per your policy, with each sign-off timestamped. An approver who sits on a change is reminded, then escalated.</p>
         <a class="text-action" href="/workflows">See Workflow Automation</a>
       </li>
-      <li class="promo-card">
-        <p><b>Mapped to the rule.</b> Each question on the form maps to 1910.119(l) and 40 CFR 68.75.</p>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/compliance.svg' | url }})" aria-hidden="true"></span>
+        <h3>Mapped to the rule</h3>
+        <p>Each question on the form maps to 1910.119(l) and 40 CFR 68.75.</p>
         <a class="text-action" href="/compliance">See Compliance</a>
       </li>
-      <li class="promo-card">
-        <p><b>Documents kept current.</b> Final P&amp;IDs, SOPs, and the effective date are filed before the change closes.</p>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/forms.svg' | url }})" aria-hidden="true"></span>
+        <h3>Documents kept current</h3>
+        <p>Final P&amp;IDs, SOPs, and the effective date are filed before the change closes.</p>
         <a class="text-action" href="/forms">Explore Smart Forms</a>
       </li>
-      <li class="promo-card">
-        <p><b>Locked for the audit.</b> Closed MOCs are archived and retrievable for the auditor and the next PHA.</p>
+      <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
+        <h3>Locked for the audit</h3>
+        <p>Closed MOCs are archived on the unit they changed, retrievable for the three-year compliance audit and in front of the team at the next PHA revalidation.</p>
         <a class="text-action" href="/reporting">See Reporting</a>
       </li>
     </ul>
@@ -63,17 +75,33 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The rule names what to address before a change. The form asks for each. <span>Every question maps to 1910.119(l) and 68.75; the mapping is in the Assetas Content Pack documentation.</span></h2>
+      <h2 class="headline-run">The rule names five things to settle before a change. The form asks for each. <span>Each question maps to 1910.119(l)(2) and 68.75(b).</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Technical basis</h3><p>Why the change is needed and what it changes, stated by the requester.</p></li>
-      <li><h3>Safety and health impact</h3><p>What the change does to the process hazards, reviewed before approval.</p></li>
-      <li><h3>Operating procedures</h3><p>Which procedures change, and the updated SOPs filed before close.</p></li>
-      <li><h3>Time period</h3><p>Temporary changes carry an end date and a reminder to revert.</p></li>
-      <li><h3>Authorization</h3><p>Approvers set by your policy, each sign-off timestamped.</p></li>
-    </ul>
+    {#- Stacking cards (.faq-stack in main.css), as on /telemetry: one card per (l)(2) consideration, in the rule's order. -#}
+    <ol class="faq-stack">
+      <li class="faq-card" style="--i: 0">
+        <h3>Technical basis</h3>
+        <p>Why the change is needed and what it changes, stated by the requester: equipment installed or transferred, a process change, or a procedure change.</p>
+      </li>
+      <li class="faq-card" style="--i: 1">
+        <h3>Impact on safety and health</h3>
+        <p>What the change does to the process hazards, reviewed before approval, with the PHA it touches linked on the same unit.</p>
+      </li>
+      <li class="faq-card" style="--i: 2">
+        <h3>Operating procedures</h3>
+        <p>Which procedures change, and the updated SOPs filed before the change closes.</p>
+      </li>
+      <li class="faq-card" style="--i: 3">
+        <h3>Time period</h3>
+        <p>Temporary changes carry an end date and a reminder to revert.</p>
+      </li>
+      <li class="faq-card" style="--i: 4">
+        <h3>Authorization</h3>
+        <p>Approvers set by your policy, each sign-off timestamped on the record.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -106,10 +134,24 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2>FAQ</h2>
+      <h2 class="headline-run">Approval isn't the end of the change. <span>The standard asks for four more things before and after start-up. Each one is a task on the same MOC.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">Train</p><p>Operators, maintenance, and contract employees whose work the change affects, informed and trained before start-up.</p><p class="stat-source">— 1910.119(l)(3)</p></li>
+      <li><p class="stat">Update</p><p>Process safety information and operating procedures changed to match the process as built.</p><p class="stat-source">— 1910.119(l)(4) and (l)(5)</p></li>
+      <li><p class="stat">Review</p><p>A pre-startup safety review when the change is significant enough to alter the process safety information.</p><p class="stat-source">— 1910.119(i)(1)</p></li>
+      <li><p class="stat">Audit</p><p>Compliance certified at least every 3 years, MOC procedures and records included.</p><p class="stat-source">— 1910.119(o)(1)</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What PSM coordinators ask. <span>The short answers, before the demo.</span></h2>
     </div>
     <div class="faq">
       <details>
@@ -127,6 +169,10 @@ cta:
       <details>
         <summary>Can an approved MOC be edited?</summary>
         <div><p>No. Once closed it is locked. A further change starts a new MOC that references the first.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>

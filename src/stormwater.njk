@@ -4,13 +4,20 @@ title: "Stormwater Inspection & BMP Tracking Software | Assetas"
 description: "Stormwater inspections captured offline in Trek, every BMP tracked by site, and corrective actions routed with due dates, under EPA, CDPHE, and ECMC permits."
 permalink: /stormwater.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See a deficiency go from inspection to closed fix."
   text: "Thirty minutes on your sites, your BMPs, and the permits they answer to."
 ---
 {#- Stormwater program page (Program system), for environmental leads and field environmental techs at oil & gas
-    operators. Order: poster hero; rule strip; why Assetas (promo cards); the program in four parts (feature runs); how it works (bento, two real
-    Trek screens); FAQ; closing band. Each .shot-slot waits for a real Assetas screen. -#}
+    operators. Order: poster hero; rule strip; why Assetas (use case rail, .rail--uses: copy cards led by line icons);
+    the permit's clocks (stat row); one storm, start to finish (feature runs); the statement band; how it works (bento,
+    50/50 rows, text above each picture, two real Trek screens); FAQ; closing band. Each .shot-slot waits for a real
+    Assetas screen. The clocks (Parts 4.2, 5.2, and 5.4) checked against EPA's 2022 CGP as modified (Apr 2025) on
+    Dec 10, 2026; EPA has proposed a 2027 CGP, so recheck them when it is issued. State permits such as CDPHE
+    COR400000 set their own clocks, and the FAQ says so. Oil and gas construction: exempt from federal NPDES coverage
+    for uncontaminated discharges (CWA 402(l)(2)), but covered in Colorado under COR400000 at one acre or more, and
+    then ECMC's post-construction program; checked against CDPHE's COR400000 permit pages on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/trek/shift-outfall-photo.webp" width="760" height="570" alt="">
@@ -30,7 +37,59 @@ cta:
   <div class="container strip">
     <h2>Built on the permits your sites hold</h2>
     <ul class="tile-tags">
-      <li>Clean Water Act ● NPDES</li><li>EPA ● CGP</li><li>CDPHE ● COR400000</li><li>ECMC ● Rule 1002.f</li><li>SWMP</li><li>Post-storm inspections</li>
+      <li>Clean Water Act ● NPDES</li><li>EPA ● 2022 CGP</li><li>CDPHE ● COR400000</li><li>ECMC ● Rule 1002.f</li><li>SWMP &amp; SWPPP</li><li>Corrective action log</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Use case rail (.rail--uses, as on /trek): copy cards, each led by a small line icon; arrows and mouse drag. -#}
+    <div class="rail rail--cases rail--uses" role="group" aria-label="Why Assetas for stormwater">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Every BMP inspected, every fix closed. <span>Inspections, controls, and corrective actions on one site record.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3>Inspections on schedule</h3><p>Routine and post-storm inspections routed per permit to the crew that owns the site. <a class="text-link" href="/workflows">See Workflow Automation</a></p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17 16"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><h3>Storms that start the clock</h3><p>A 0.25-inch storm recorded in the form opens the post-storm inspection, due within 24 hours.</p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11Z"/><circle cx="12" cy="10" r="2"/></svg><h3>Captured at the outfall</h3><p>Trek takes photos and GPS at each BMP and outfall, online or offline. <a class="text-link" href="/trek">See Trek</a></p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Fixes with due dates</h3><p>Each deficiency becomes a corrective action with an owner and its permit deadline; overdue items escalate. <a class="text-link" href="/compliance">See Compliance</a></p></div>
+        </li>
+        <li class="case-slide">
+          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><h3>A plan that stays current</h3><p>Site maps and BMP lists for the SWMP or SWPPP export from the record as of the last inspection. <a class="text-link" href="/reporting">See Reporting</a></p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The permit runs on days, not seasons. <span>Under EPA's Construction General Permit, every inspection and every fix has a clock. State permits set their own.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">7 days</p><p>between inspections, or every 14 days and within 24 hours of a 0.25-inch storm</p><p class="stat-source">— EPA 2022 CGP, Part 4.2</p></li>
+      <li><p class="stat">Next day</p><p>to finish a fix that needs no new control, by the close of the next business day</p><p class="stat-source">— EPA 2022 CGP, Part 5.2</p></li>
+      <li><p class="stat">7 days</p><p>to install a new or replacement control, or finish a significant repair, from discovery</p><p class="stat-source">— EPA 2022 CGP, Part 5.2</p></li>
+      <li><p class="stat">24 hours</p><p>to log the condition in the corrective action log, and again after the fix</p><p class="stat-source">— EPA 2022 CGP, Part 5.4</p></li>
     </ul>
   </div>
 </section>
@@ -38,40 +97,22 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every BMP inspected, every fix closed. <span>Inspections, controls, and corrective actions on one site record.</span></h2>
+      <h2 class="headline-run">One storm, start to finish. <span>The rain gauge, the inspection, the fix, and the plan update on the same site record.</span></h2>
     </div>
-    <ul class="promo-cards">
-      <li class="promo-card">
-        <p><b>Inspections on schedule.</b> Routine and post-storm inspections routed per permit to the crew that owns the site.</p>
-        <a class="text-action" href="/workflows">See Workflow Automation</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Captured at the outfall.</b> Trek takes photos and GPS at each BMP and outfall, online or offline.</p>
-        <a class="text-action" href="/trek">See Trek</a>
-      </li>
-      <li class="promo-card">
-        <p><b>Fixes with due dates.</b> Each deficiency becomes a corrective action with an owner; overdue items escalate.</p>
-        <a class="text-action" href="/compliance">See Compliance</a>
-      </li>
-      <li class="promo-card">
-        <p><b>A SWMP that stays current.</b> Site maps and BMP lists export from the record as of the last inspection.</p>
-        <a class="text-action" href="/reporting">See Reporting</a>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">A failed silt fence is a finding. An undocumented fix is a second one. <span>Permits ask for the inspection, the corrective action, and proof it was done on time.</span></h2>
-    </div>
+    {#- One storm as four runs, each naming the record it leaves. -#}
     <ul class="feature-runs">
-      <li><h3>Field inspection</h3><p>Routine and post-storm inspections on the frequency each permit sets, with photos and GPS, offline.</p></li>
-      <li><h3>BMP tracking</h3><p>Silt fence, wattles, berms, diversions, and sediment traps on each site, with location, install date, and condition.</p></li>
-      <li><h3>Corrective actions</h3><p>Each deficiency becomes a task with an owner and a due date, closed with a photo.</p></li>
-      <li><h3>SWMP kept current</h3><p>Site maps and BMP lists update from the record, so the plan matches the ground.</p></li>
+      <li><h3>Storm recorded</h3><p>The inspector answers whether a 0.25-inch storm has fallen since the last visit. A yes sets the inspection type and starts the 24-hour clock.</p></li>
+      <li><h3>Inspected</h3><p>Each BMP and outfall rated in Trek with photos and GPS, offline if the site has no signal. The report is on the record the moment it syncs.</p></li>
+      <li><h3>Fixed</h3><p>Each deficiency becomes a corrective action with an owner and its deadline, logged with the date and time it was found, and closed with a photo.</p></li>
+      <li><h3>Plan updated</h3><p>When a fix changes a control, the BMP list and site map change with it, so the SWMP or SWPPP matches the ground.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="statement">
+  <div class="container">
+    <p>A failed silt fence is a finding.</p>
+    <p>An undocumented fix is a second one.</p>
   </div>
 </section>
 
@@ -80,33 +121,33 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">From the outfall to the closed task. <span>The inspection, the BMP, and the fix share one site record.</span></h2>
     </div>
-    <ul class="bento">
+    <ul class="bento bento--split bento--halves">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">Post-storm, by the permit</h3>
-          <p>The inspector records the storm event in <a class="text-link" href="/trek">Trek</a>; the inspection type and what follows come from the answer.</p>
+          <p>The inspector records the storm event in <a class="text-link" href="/trek">Trek</a>, and the inspection type and what follows come from the answer. A site on a 14-day schedule gets its post-storm visit without anyone checking the forecast.</p>
         </div>
         <img class="bento-card-shot" src="/static/img/trek/shift-storm-form.webp" width="760" height="698" loading="lazy" alt="Trek stormwater inspection form: type of inspection set to Post-Storm Event, a camera button and optional comments, then weather information: has there been a 0.25 inch storm event since the last inspection, yes or no.">
       </li>
       <li class="bento-card bento-card--wide">
-        {#- Stand-in photo (Unsplash photo-1782421649288-32828d5b1689) until the real screen: BMP register for one site: type, location, install date, condition at last inspection -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/stormwater/stand-in-erosion-wattles.webp" width="1200" height="750" loading="lazy" alt="Rows of erosion-control wattles laid across a sandy slope."></figure>
         <h3 class="h4">Every BMP on its site</h3>
-        <p>Each control located, dated, and rated at every inspection.</p>
+        <p>Silt fence, wattles, berms, diversions, and sediment traps, each located, dated, and rated at every inspection, so a control that keeps failing shows up before the inspector finds it.</p>
+        {#- Stand-in photo (Unsplash photo-1782421649288-32828d5b1689) until the real screen: BMP register for one site: type, location, install date, condition at last inspection -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/stormwater/stand-in-erosion-wattles.webp" width="1200" height="750" loading="lazy" alt="Rows of erosion-control wattles laid across a sandy slope."></figure>
       </li>
       <li class="bento-card">
-        <img class="bento-card-media" src="/static/img/trek/shift-outfall-photo.webp" width="760" height="570" loading="lazy" alt="Water discharging from a concrete stormwater outfall into a stream after a storm, below a chain-link fence.">
         <h3 class="h4">Photographed at the outfall</h3>
-        <p>Photos taken in the form, timestamped and geotagged.</p>
+        <p>Photos taken in the form, timestamped and geotagged, so the discharge, the sediment, and the repair are each on the record where they happened.</p>
+        <img class="bento-card-media" src="/static/img/trek/shift-outfall-photo.webp" width="760" height="570" loading="lazy" alt="Water discharging from a concrete stormwater outfall into a stream after a storm, below a chain-link fence.">
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1784853646743-1a499cfbe93f) until the real screen: Corrective action: deficiency, owner, due date, closing photo -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/stormwater/stand-in-culvert-grate.webp" width="1200" height="750" loading="lazy" alt="A grated culvert inlet surrounded by riprap stone."></figure>
         <h3 class="h4">Fixes with a due date</h3>
-        <p>Deficiencies routed to the crew that owns the site; overdue items escalate.</p>
+        <p>Deficiencies routed to the crew or contractor that owns the site, due by the next business day or within 7 days for a new control. Overdue items escalate.</p>
+        {#- Stand-in photo (Unsplash photo-1784853646743-1a499cfbe93f) until the real screen: Corrective action: deficiency, owner, due date, closing photo -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/stormwater/stand-in-culvert-grate.webp" width="1200" height="750" loading="lazy" alt="A grated culvert inlet surrounded by riprap stone."></figure>
       </li>
       <li class="bento-card">
-        {#- Stand-in photo (Unsplash photo-1577335029365-35029f68d093) until the real screen: Site stabilization status and permit termination readiness -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/stormwater/stand-in-graded-site.webp" width="1200" height="750" loading="lazy" alt="A graded construction site with equipment and stockpiled pipe."></figure>
         <h3 class="h4">Stabilized to termination</h3>
-        <p>Final stabilization tracked per site until the permit coverage ends.</p>
+        <p>Final stabilization tracked per site until the permit coverage ends. On a Colorado oil and gas location, the site then carries into ECMC's post-construction program.</p>
+        {#- Stand-in photo (Unsplash photo-1577335029365-35029f68d093) until the real screen: Site stabilization status and permit termination readiness -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/stormwater/stand-in-graded-site.webp" width="1200" height="750" loading="lazy" alt="A graded construction site with equipment and stockpiled pipe."></figure>
       </li>
     </ul>
   </div>
@@ -123,6 +164,10 @@ cta:
         <div><p>Yes. Each site follows its own permit, whether EPA's Construction General Permit, a state permit such as CDPHE COR400000, or ECMC's post-construction requirements.</p></div>
       </details>
       <details>
+        <summary>Oil and gas construction is exempt from federal NPDES. Does this apply to us?</summary>
+        <div><p>Often, yes. The federal exemption covers uncontaminated stormwater, but states can require their own coverage. In Colorado, oil and gas construction that disturbs one acre or more needs coverage under COR400000, and the location then moves to ECMC's post-construction program.</p></div>
+      </details>
+      <details>
         <summary>How does a storm trigger a post-storm inspection?</summary>
         <div><p>The inspector records the qualifying storm event, and the post-storm inspection and its due date follow.</p></div>
       </details>
@@ -133,6 +178,10 @@ cta:
       <details>
         <summary>Can contractors close corrective actions?</summary>
         <div><p>Yes. Assign the task to the contractor; they close it in Trek with a photo.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero-Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>

@@ -3831,6 +3831,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-tabs span { font-size: var(--text-small); color: var(--color-muted); }
 .case-tabs li:has(~ li .is-current) a, .case-tabs a.is-current { border-top-color: var(--color-brand); }
 .case-tabs a:hover b { color: var(--color-link); }
+@media (max-width: 47.99rem) { .case-tabs { column-gap: var(--space-1); } .case-tabs span { display: none; } .case-tabs b { font-size: var(--text-label); } }  /* phones: names only, so four or five tabs fit one row */
 .rail--cases { --bleed: calc(max(0px, (100vw - var(--container)) / 2) + var(--space-3)); }  /* from the page edge to the container's text edge */
 .rail--cases .rail-track { list-style: none; margin-block: 0; margin-inline: calc(var(--bleed) * -1); padding-inline: var(--bleed) max(var(--bleed), calc(100vw - var(--bleed) - min(36rem, 82vw))); scroll-padding-inline: var(--bleed);  /* room after the last card, so it can come to the start and its tab light up */ grid-auto-columns: min(36rem, 82vw); gap: var(--space-3); }
 .rail--cases .rail-track { grid-template-rows: auto 1fr; }  /* copy row, art row: shared by every card through subgrid, so the copy blocks match in height and the art starts on one line */
