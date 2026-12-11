@@ -2,6 +2,7 @@ import { HtmlBasePlugin } from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import site from "./src/_data/site.js";
+import { minifyDir } from "./tools/minify-css.mjs";
 
 // "/contact.html" -> "/contact". GitHub Pages serves extensionless URLs from .html files.
 const cleanUrl = (url) => String(url).replace(/index\.html$/, "").replace(/\.html$/, "");
@@ -14,6 +15,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/static": "static" });
   // Browsers and crawlers request /favicon.ico whatever the <link rel="icon"> says.
   eleventyConfig.addPassthroughCopy({ "src/static/img/brand/favicon.ico": "favicon.ico" });
+
+  // The published CSS drops its comments and spare whitespace (tools/minify-css.mjs); the source keeps them. Under
+  // --serve, Eleventy serves src/static directly, so the dev server shows the commented source, and the copy that
+  // `npm run build` left in _site (what CI uploads) is minified again, which changes nothing.
+  eleventyConfig.on("eleventy.after", () => { minifyDir("_site/static/css"); });
 
   // Sitemap <lastmod>: the date of the last commit that touched the page's template (YYYY-MM-DD), or ""
   // for a file not yet committed. Needs full history: deploy.yml checks out with fetch-depth: 0, else

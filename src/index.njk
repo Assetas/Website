@@ -21,7 +21,9 @@ cta:
       1800 x 1215 coordinates; the script that wrote it isn't in the repo either, so edit the markup by hand.
       Panel values: fuel use follows PGEN.FuelUse.MCF.Monthly from telemetry-and-anomaly-detection.mp4 (Jun–Oct, 280.09–327.82 band),
       but August is 182.4 (60% of the others, as asked) instead of the demo's 9.66; the daily inspection is
-      illustrative; the NESHAP ZZZZ 1,500 hp actual / PTE figures are made up (78, 52 and 65% of a made-up PTE).
+      illustrative; the 1,500 hp engine's actual / PTE figures are made up (78, 52 and 65% of a made-up PTE). The panel
+      is labeled as permit limits, not a NESHAP: tons a year against PTE are permit terms, and RICE NESHAP ZZZZ limits
+      are concentrations, not annual tons.
       Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2). -#}
   <div class="engine-art">
     <img fetchpriority="high" src="/static/img/assets/hero-engine.webp" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with August flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
@@ -76,7 +78,7 @@ cta:
       <g class="engine-panel" transform="translate(1200 70)" style="--d: 1.1s">
         <rect class="engine-panel-box" width="300" height="230" rx="10"/>
         <text class="engine-panel-tag" x="18" y="32" font-size="17">Actual / PTE, cumulative</text>
-        <text class="engine-panel-label" x="18" y="56" font-size="16">NESHAP ZZZZ · 1,500 hp engine</text>
+        <text class="engine-panel-label" x="18" y="56" font-size="16">Permit limits · 1,500 hp engine</text>
         <g class="engine-limit" style="--c: 0">
           <text class="engine-panel-text" x="18" y="94">NOx</text>
           <text class="engine-panel-label" x="242" y="94" font-size="16" text-anchor="end">11.3 / 14.5 tpy</text>
@@ -106,7 +108,7 @@ cta:
   </div>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="hero-statement">Operational intelligence for <em>every asset.</em> Its data, <em>its compliance,</em> and <em>the people who keep it running,</em> on one record.</h1>
+      <h1 class="hero-statement">Every asset on one record. <em>Its data, its compliance, and the people who keep it running.</em></h1>
     </div>
     <ul class="hero-industries">
       <li><a href="/oilandgas">Oil &amp; Gas</a></li>
@@ -242,6 +244,49 @@ cta:
 
 {% include "partials/proof-band.njk" %}
 
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Clients on the record. <span>Defense, oil and gas, and water operators, in their own words.</span></h2>
+    </div>
+    {#- After Stripe's customer quote: one centered quote per slide (large gray type, the name in bold, then the
+        story link), arrows above, and the client names below as tabs that mark and jump to the current slide
+        (rail.js). Drag with a mouse or swipe to slide. -#}
+    <div class="rail rail--quotes" role="group" aria-label="Client stories">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Next story">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <figure class="quote-slide" id="story-air-force">
+          <blockquote>“The Assetas program is undeniably superior to our current program in every way. The ability to work <em>online/offline</em> is a must.”</blockquote>
+          <figcaption><b>437th MXS,</b> US Air Force</figcaption>
+          <a class="text-action" href="/defense#air-force-testimonial">Read the Air Force story</a>
+        </figure>
+        <figure class="quote-slide" id="story-laramie">
+          <blockquote>“[Assetas] has streamlined our processes and made it much easier to stay ahead of <em>ever-changing regulations</em>.”</blockquote>
+          <figcaption><b>Laramie Energy,</b> Colorado</figcaption>
+          <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
+        </figure>
+        <figure class="quote-slide" id="story-water-mission">
+          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
+          <figcaption><b>George Greene IV, PE,</b> CEO, Water Mission</figcaption>
+          <a class="text-action" href="/platform#result-water-mission">Read the Water Mission story</a>
+        </figure>
+      </div>
+      <ol class="quote-tabs" aria-label="Clients">
+        <li><a href="#story-air-force" data-rail-to="0">US Air Force</a></li>
+        <li><a href="#story-laramie" data-rail-to="1">Laramie Energy</a></li>
+        <li><a href="#story-water-mission" data-rail-to="2">Water Mission</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="the-platform">
   <div class="container">
     {#- The key features as nine art cards, in order of importance to a buyer, the same tiles as the /assets story rail:
@@ -268,7 +313,7 @@ cta:
           <div class="rail-card-media rail-card-media--depreciation">
             <img class="rail-card-icon" src="/static/img/icons/assets.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
-              <h3 class="rail-card-title">Asset registry</h3>
+              <h3 class="rail-card-title">Unified Asset Intelligence</h3>
               <p>Every asset in one registry. Searchable, with its full history.</p>
             </div>
           </div>
@@ -359,6 +404,37 @@ cta:
   </div>
 </section>
 
+<section class="section" id="programs">
+  <div class="container">
+    {#- Programs as a plain-card rail (rail.js), one card per page in the Programs menu, read from _data/nav.json
+        (label, icon, blurb), so a program added to the menu shows here too. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Compliance programs with a clock on them. <span>LDAR, SPCC, subpart W, PHMSA, and OSHA 1904, each with its calendar, forms, and evidence on the same record as your assets.</span></h2>
+    </div>
+    <div class="rail rail--plain" role="group" aria-label="Compliance programs">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        {%- for menu in nav.header %}{% if menu.url == "/programs" %}{% for program in menu.children %}
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ ('/static/img/icons/' + program.icon) | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">{{ program.label }}</h3>
+          <p>{{ program.blurb }}.</p>
+          <a class="rail-card-go" href="{{ program.url }}"><span class="visually-hidden">See {{ program.label }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        {%- endfor %}{% endif %}{% endfor %}
+      </div>
+    </div>
+    <p class="chapter-links"><a class="text-action" href="/programs">See all programs</a></p>
+  </div>
+</section>
+
 <section class="section">
   <div class="container">
     {#- After the Carrington "Our Approach" section: a dark panel over a field photo stays pinned on the left while the
@@ -398,7 +474,7 @@ cta:
     {#- After the Lexington statement panel: one large statement on a light panel, the systems it connects to in a
         row under hairlines, and a decorative arc in the corner. -#}
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Connects to what's already running. <span>Data interoperability with enterprise architecture.</span></h2>
+      <h2 class="headline-run statement-panel-title">Connects to what's already running. <span>SCADA, historians, production accounting, ERP, and GIS feed the same record.</span></h2>
       <ul class="statement-facts">
         <li><h3>SCADA &amp; historian</h3><p>Instrumentation and meter tags with telemetry stream onto each asset.</p></li>
         <li><h3>Production accounting</h3><p>Daily and monthly volumes to drive downstream allocations and workflows.</p></li>
@@ -409,48 +485,6 @@ cta:
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Clients on the record. <span>Defense, oil and gas, and water operators, in their own words.</span></h2>
-    </div>
-    {#- After Stripe's customer quote: one centered quote per slide (large gray type, the name in bold, then the
-        story link), arrows above, and the client names below as tabs that mark and jump to the current slide
-        (rail.js). Drag with a mouse or swipe to slide. -#}
-    <div class="rail rail--quotes" role="group" aria-label="Client stories">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Next story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        <figure class="quote-slide" id="story-air-force">
-          <blockquote>“The Assetas program is undeniably superior to our current program in every way. The ability to work <em>online/offline</em> is a must.”</blockquote>
-          <figcaption><b>437th MXS,</b> US Air Force</figcaption>
-          <a class="text-action" href="/defense#air-force-testimonial">Read the Air Force story</a>
-        </figure>
-        <figure class="quote-slide" id="story-laramie">
-          <blockquote>“Switching to Assetas has been a game-changer for us! It has streamlined our processes and made it much easier to stay ahead of <em>ever-changing regulations</em>.”</blockquote>
-          <figcaption><b>Laramie Energy,</b> Colorado</figcaption>
-          <a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the case study ↗</a>
-        </figure>
-        <figure class="quote-slide" id="story-water-mission">
-          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em> — whether it’s running, offline, or needs maintenance.”</blockquote>
-          <figcaption><b>George Greene IV, PE,</b> CEO, Water Mission</figcaption>
-          <a class="text-action" href="/assets">See the asset registry</a>
-        </figure>
-      </div>
-      <ol class="quote-tabs" aria-label="Clients">
-        <li><a href="#story-air-force" data-rail-to="0">US Air Force</a></li>
-        <li><a href="#story-laramie" data-rail-to="1">Laramie Energy</a></li>
-        <li><a href="#story-water-mission" data-rail-to="2">Water Mission</a></li>
-      </ol>
-    </div>
-  </div>
-</section>
 
 {#- Pricing teaser: /pricing's own tier cards (partials/price-cards.njk), on white as there. -#}
 <section class="section">

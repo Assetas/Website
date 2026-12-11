@@ -40,7 +40,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 - **Pages:** one `src/<slug>.njk` per page with `permalink: /<slug>.html`; Pages serves it extensionless. Never create a folder under a page's slug: a `/platform/` folder would shadow `/platform.html`. `cleanUrl` strips `.html` for canonicals and the sitemap.
 - **Shell:** `layouts/base.njk` holds the meta tags, the OG tags (with the page's card from `static/img/og/` when one exists), the JSON-LD and GA, plus `_includes/partials/`. JSON-LD: Organization and WebSite on home, SoftwareApplication where `softwareApp` is set, BreadcrumbList on every page in the header menus, and a VideoObject per `videos` entry.
 - **Navigation:** menus, footer, social and legal links come from `src/_data/nav.json` (`intro` per menu; `blurb` plus `icon` or `image` per child). From 64rem the header menus open as CSS-only panels; below that, as a drawer.
-- **Static files:** `src/static/` publishes to `/static/`, because `/assets` is a page.
+- **Static files:** `src/static/` publishes to `/static/`, because `/assets` is a page. The build minifies the published CSS (`tools/minify-css.mjs`); the source keeps its comments.
 - **Filters** (`eleventy.config.js`): `cleanUrl`, `absoluteUrl`, `lastmod` (git date for the sitemap; CI checks out full history), `ogImageFor`, `breadcrumbs`, `pageIndex` (the 404 page's index).
 
 ### Front matter
