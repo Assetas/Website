@@ -276,10 +276,12 @@
 
   /* Spectrum: four gradients along the brand range, amber-dark through brand blue to navy. Spectrum stat figures and
      every brand icon take them in turn along a row (--spectrum, set by position in main.css). Every stop keeps 3:1 or
-     more on white. */
+     more on white. Every stop is shaded toward black by --spectrum-shade (a color and its share, for color-mix), so
+     the fills read a little deeper than the flat brand colors they start from. */
+  --spectrum-shade: #000 12%;
   --gradient-amber: linear-gradient(100deg, var(--color-amber-warm) 0%, var(--color-amber) 45%, var(--color-amber-light) 100%);  /* the header's Book a demo: mostly amber, warmer at its left, lighter at its right; navy text 7.7:1 at the warm end, 10.2:1 on amber */
-  --spectrum-1: linear-gradient(90deg, var(--color-amber-dark), var(--color-brand));
-  --spectrum-2: linear-gradient(90deg, var(--color-brand), var(--color-accent-hover));
-  --spectrum-3: linear-gradient(90deg, var(--color-accent-hover), var(--color-brand-muted));
-  --spectrum-4: linear-gradient(90deg, var(--color-brand-muted), var(--color-text));
+  --spectrum-1: linear-gradient(90deg, color-mix(in oklab, var(--color-amber-dark), var(--spectrum-shade)), color-mix(in oklab, var(--color-brand), var(--spectrum-shade)));
+  --spectrum-2: linear-gradient(90deg, color-mix(in oklab, var(--color-brand), var(--spectrum-shade)), color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)));
+  --spectrum-3: linear-gradient(90deg, color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)), color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)));
+  --spectrum-4: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)), color-mix(in oklab, var(--color-text), var(--spectrum-shade)));
 }
