@@ -2354,12 +2354,13 @@ main > .cta-band--grid:last-child::after {
 }
 
 /* Feature runs (/ldar): each point is one paragraph, a bold title running into a softer explanation,
-   under a short amber tick. --stack puts them in one column. */
+   under a hairline with an amber tick. --stack puts them in one column. */
 .feature-runs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4) calc(var(--space-3) * 2); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .feature-runs--stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 @media (min-width: 64rem) { .feature-runs--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six items as two even rows of three */
 .feature-runs > li { min-width: 0; line-height: 1.5; }
-.feature-runs > li::before { content: ""; display: block; width: var(--space-3); height: 3px; margin-bottom: var(--space-2); border-radius: var(--radius-pill); background: var(--color-amber); }
+.feature-runs:not(.feature-runs--icons) > li { padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }  /* a hairline over each point, with the amber tick on it (see "Amber tick on a hairline") */
+.section--dark .feature-runs > li { border-top-color: var(--color-on-fill-line); }
 .feature-runs > li > :is(h3, h4), .feature-runs > li > p { display: inline; margin: 0; font-size: var(--text-body); line-height: inherit; }
 .feature-runs > li > :is(h3, h4) { font-family: var(--font-body); font-weight: 600; color: var(--color-text); }
 .feature-runs > li > :is(h3, h4)::after { content: ". "; white-space: pre; }  /* the markup has no space between </h3> and <p> */
@@ -2855,7 +2856,13 @@ main > .cta-band--grid:last-child::after {
 .statement-panel-title { margin: 0 0 var(--space-5); color: var(--color-dark); }  /* the type is the shared .headline-run */
 .statement-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .statement-facts li { position: relative; padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }
-.statement-facts li::before { content: ""; position: absolute; top: -2px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); }  /* a short amber tick on each hairline, an accent only */
+/* Amber tick on a hairline: wherever a hairline rule sits above a block of text, a short amber tick sits on its left
+   end, an accent only. The statement facts here, the stacked stats (.stat-row--stack),
+   home's program stories, the hero stats (/municipality), and
+   the feature runs (not --icons).
+   Not the spec sheet rows (a table's rules), nor the rules inside product mockups, tabs, or the footer. Add a new ruled text list to this selector. */
+:is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--icons) > li) { position: relative; }
+:is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--icons) > li)::before { content: ""; position: absolute; top: -2px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); }
 .statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
 .statement-facts p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .statement-panel-link { margin: var(--space-4) 0 0; }
