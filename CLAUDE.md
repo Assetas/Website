@@ -23,7 +23,7 @@ npm run build                        # preview: /Website/ prefix, noindex, no GA
 SITE_ENV=production npm run build    # www.assetas.com: no prefix, indexable, GA4 (what CI deploys)
 npm run check                        # the gate; needs a running server
 node tools/audit.mjs [--base URL]    # titles, descriptions, headings, alt text, external links
-node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--sharpen] [--audio]
+node tools/import-media.mjs <src> <dest> [--width 1600] [--quality 80] [--alpha-quality 100] [--sharpen] [--audio]
 node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build first; rerun when an H1 changes
 ```
 

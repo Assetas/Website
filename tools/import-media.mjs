@@ -1,11 +1,13 @@
 // Copy an original image, video or file into the site, resized and compressed for the web.
 //
-//   node tools/import-media.mjs <source> <dest> [--width 1600] [--quality 80] [--sharpen]
+//   node tools/import-media.mjs <source> <dest> [--width 1600] [--quality 80] [--alpha-quality 100] [--sharpen]
 //
 // <source>  path to the original file
 // <dest>    path under src/static/ without an extension, e.g. img/home/hero-card
 //
 // Images  -> src/static/<dest>.webp  (resized to --width, never upscaled; transparency kept)
+//            --alpha-quality: lossy transparency below 100 (the default, lossless). Resizing an image with alpha
+//            adds edge levels that lossless alpha stores at great cost: 70 made the home hero's variants a third smaller.
 //            --sharpen: for UI screenshots with small text. A light unsharp mask, then quality 95 unless
 //            --quality is given, so text edges stay crisp (about 1.7x the file size of the default).
 // SVGs    -> src/static/<dest>.svg   (copied as-is)
@@ -24,7 +26,7 @@ const opt = (name, def) => {
 };
 const positional = args.filter((a, i) => !a.startsWith("--") && !args[i - 1]?.startsWith("--"));
 const [source, dest] = positional;
-if (!source || !dest) throw new Error("usage: node tools/import-media.mjs <source> <dest> [--width 1600] [--quality 80] [--sharpen] [--audio]");
+if (!source || !dest) throw new Error("usage: node tools/import-media.mjs <source> <dest> [--width 1600] [--quality 80] [--alpha-quality 100] [--sharpen] [--audio]");
 
 const src = source;
 if (!(await fs.stat(src).then(() => true, () => false))) throw new Error(`not found: ${src}`);
@@ -37,10 +39,11 @@ if ([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"].includes(ext)) {
   const width = Number(opt("width", 1600));
   const sharpen = args.includes("--sharpen");
   const quality = Number(opt("quality", sharpen ? 95 : 80));
+  const alphaQuality = Number(opt("alpha-quality", 100));
   const out = `${base}.webp`;
   let img = sharp(src).rotate().resize({ width, withoutEnlargement: true });
   if (sharpen) img = img.sharpen({ sigma: 0.7, m1: 0.5, m2: 2.5 });
-  const info = await img.webp({ quality, smartSubsample: sharpen }).toFile(out);
+  const info = await img.webp({ quality, alphaQuality, smartSubsample: sharpen }).toFile(out);
   console.log(`${src} (${await kb(src)}) -> ${out} ${info.width}x${info.height} (${await kb(out)})`);
 } else if (ext === ".svg") {
   const out = `${base}.svg`;

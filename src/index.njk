@@ -24,9 +24,12 @@ cta:
       illustrative; the 1,500 hp engine's actual / PTE figures are made up (78, 52 and 65% of a made-up PTE). The panel
       is labeled as permit limits, not a NESHAP: tons a year against PTE are permit terms, and RICE NESHAP ZZZZ limits
       are concentrations, not annual tons.
-      Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2). -#}
+      Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2).
+      It is the page's LCP, so phones get a smaller copy: hero-engine-850 and -1200 are resized from the 1500 with
+      `import-media.mjs --width <w> --alpha-quality 70`. Redo both whenever the 1500 changes. `sizes` follows
+      .engine-art (full width on phones, at most 54rem). -#}
   <div class="engine-art">
-    <img fetchpriority="high" src="/static/img/assets/hero-engine.webp" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with August flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
+    <img fetchpriority="high" src="/static/img/assets/hero-engine.webp" srcset="/static/img/assets/hero-engine-850.webp 850w, /static/img/assets/hero-engine-1200.webp 1200w, /static/img/assets/hero-engine.webp 1500w" sizes="(min-width: 60rem) 54rem, 100vw" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with August flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
     <svg class="engine-links" viewBox="0 0 1800 1215" preserveAspectRatio="xMidYMid meet" font-size="21" aria-hidden="true" focusable="false">
       <g class="engine-link-group" style="--d: 0.2s; --i: 0">
         <path class="engine-link" pathLength="1" d="M326 596 V300 H470"/>
