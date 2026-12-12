@@ -4,7 +4,8 @@
         on white, a wide field photo with a phone rising from its bottom edge, and the client numbers in one quiet
         row under it: one per industry, and they don't count up (data-count="off").
         Logo ticker: every logo in _data/clients.js (sorted A to Z there), in color, scrolling left in a loop. The
-        list is written twice, the copy hidden from screen readers, so the loop has no seam. data-loop adds the
+        list is written twice, so the loop has no seam. The logos carry no client names (alt="", both lists
+        hidden from screen readers) and robots.txt blocks /static/img/logos/, so search engines index no names. data-loop adds the
         pause button. Hovering stops it and grays every logo but the one under the pointer. -#}
     <div class="proof-head">
       <h2 class="headline-run">Proven where the work happens.</h2>
@@ -13,9 +14,9 @@
       <div class="proof-logos-window">
         <div class="proof-logos-track">
           {%- for copy in [1, 2] %}
-          <ul class="proof-logos-set"{% if copy == 2 %} aria-hidden="true"{% else %} aria-label="Clients"{% endif %}>
+          <ul class="proof-logos-set" aria-hidden="true">
             {%- for c in clients %}
-            <li><img src="/static/img/logos/{{ c.file }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt="{{ c.name if copy == 1 }}"></li>
+            <li><img src="/static/img/logos/{{ c.file }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt=""></li>
             {%- endfor %}
           </ul>
           {%- endfor %}

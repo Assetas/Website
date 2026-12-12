@@ -1,6 +1,6 @@
 // Client logos for the proof band's ticker (partials/proof-band.njk): home and /industry.
 // Every logo shows at one height (set in main.css), so crop each file to its art with no margin.
-// Each entry: name (the alt text, written the way the client writes it), file (under /static/img/logos/), its
+// Each entry: name (for sorting and reference only: it never reaches the page, so search engines index no client names), file (under /static/img/logos/), its
 // intrinsic width and height, and an optional sortAs when the name would sort out of place (a leading symbol).
 // The export is sorted by name, so add entries in any order. List only real clients.
 const clients = [
