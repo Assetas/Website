@@ -1979,6 +1979,13 @@ main > .cta-band--grid:last-child::after {
 .hero-credit { position: absolute; left: 0; right: 0; bottom: var(--space-3); margin-inline: auto; }  /* the photo credit, lower left (like .stat-wave-credit) */
 .hero-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
 .hero--gears .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
+.hero--gears .tags { margin-top: var(--space-3); }  /* the segments or credentials under the headline run (/infrastructure, /defense), with .tags--on-dark */
+/* Sector photo heroes (/municipality, /defense, /infrastructure, over .hero--gears for the gradient, HUD, headline run
+   and pause button): the sector's photo from /industry's bento in place of the airlifter, so each industry page opens
+   like /oilandgas. The photos are 1200 px wide; the gradient keeps them soft on wide screens. */
+.hero.hero--gears.hero--municipal { background-image: url("../img/industry/sector-municipalities.webp"); background-position: 60% 50%; }
+.hero.hero--gears.hero--defense { background-image: url("../img/industry/sector-defense.webp"); background-position: 60% 55%; }
+.hero.hero--gears.hero--infra { background-image: url("../img/industry/sector-infrastructure.webp"); background-position: 60% 50%; }
 /* Digital-twin hero (/oilandgas, with .hero--gears for the gradient, headline run and pause button): the
    scene is the station image and HUD in partials/hero-twin.njk, which documents its parts. The card frames, gauges,
    trend panel and callouts stay up; their data loops on one 24 s cycle (--tw-cycle) with no blank frame: the trend line
@@ -2372,6 +2379,7 @@ main > .cta-band--grid:last-child::after {
    the amber tick. */
 .feature-runs--icons > li::before { display: none; }
 @media (min-width: 64rem) { .feature-runs--icons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.feature-runs--icons + :is(.stat-row, .story-stats-label) { margin-top: var(--space-5); }  /* the figures under "Start with what you own" (/oilandgas and the other industry pages) */
 /* Menu tile (/oilandgas): a page's icon drawn the way the header menu draws it (.panel-icon), its menu icon as a
    brand-blue mask on an ice tile. Hovering the card (or the tile) tilts the tile and turns it brand blue with a
    white icon, as in the menu. Markup: <span class="menu-tile" style="--icon: url(…)" aria-hidden="true"></span>,

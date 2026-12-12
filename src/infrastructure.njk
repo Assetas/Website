@@ -4,28 +4,78 @@ title: "Infrastructure Asset Management Software | Assetas"
 description: "Infrastructure asset management for transportation, utilities, water, and data centers: telemetry, inspections, work orders, and compliance per site."
 permalink: /infrastructure.html
 pageClass: page--spacious
+rail: true
 cta:
   heading: "See Assetas in your industry segment."
   text: "Thirty minutes on your sites, from roads and substations to water plants and data centers, and the inspections and work orders that keep them running."
+videos: ["telemetry-and-anomaly-detection"]
 ---
-<section class="hero hero--navy">
+{#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), what you own,
+    the three segments, the integration map (the page's one gray band), the obligations as a bento, the owners rail,
+    then Water Mission (its figures and quote as published on /platform; keep them in step). The figures under
+    "Start with what you own" are the ones this page has always published; they carry no client name. -#}
+<section class="hero hero--navy hero--gears hero--infra" data-loop>
+  {% include "partials/hero-gears.njk" %}
   <div class="container">
-    <h1 class="hero-statement">Where distributed assets meet <em>unified oversight.</em></h1>
-    <p class="lead">Infrastructure asset management across sites, fleets, and networks: maximize uptime and prove compliance in every jurisdiction they sit in. One asset model spanning every site: telemetry in, inspections mapped, work orders dispatched, requirements tracked per location.</p>
-    <ul class="tags"><li>Transportation</li><li>Utilities &amp; Energy</li><li>Water &amp; Wastewater</li><li>Data Centers</li></ul>
+    <h1 class="headline-run">Where distributed assets meet unified oversight. <span>Roads, substations, treatment plants, and data centers on one asset model: telemetry in, inspections mapped, work orders dispatched, requirements tracked per site.</span></h1>
+    <ul class="tags tags--on-dark"><li>Transportation</li><li>Utilities &amp; Energy</li><li>Water &amp; Wastewater</li><li>Data Centers</li></ul>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="media media--video">
+      <video autoplay muted loop playsinline controls poster="/static/video/telemetry-and-anomaly-detection.jpg" width="1280" height="720">
+        <source src="/static/video/telemetry-and-anomaly-detection.mp4" type="video/mp4">
+      </video>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Infrastructure demands more than a maintenance spreadsheet. <span>Aging assets. Multi-decade lifespans. Federal funding cycles. Environmental and regulatory obligations. The complexity of infrastructure operations has outpaced every software tool built before Assetas.</span></h2>
+    {#- The model in three steps, on the home page's .approach panel: every site in one view, work that opens itself,
+        requirements per jurisdiction. -#}
+    <div class="approach">
+      <div class="approach-lead">
+        <img class="approach-photo" src="/static/img/assets/statement-turbine.webp" width="1920" height="1080" loading="lazy" alt="">
+        <h2>Every reading, inspection, and repair on the asset it describes.</h2>
+        <a class="text-action" href="/telemetry">See telemetry and anomaly detection</a>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Every site in one view. <span>Tasks, alarms, and equipment in maintenance across the portfolio, from the same record the field keeps.</span></h3></div>
+          <img class="approach-shot" src="/static/img/platform/hero-laptop-dashboard.webp" width="1246" height="738" loading="lazy" alt="The Foreman dashboard in Assetas on a laptop: a task calendar with backflow, outfall monitoring, and LDAR work, engine maintenance in progress, an alarms and faults log, and monthly natural gas withdrawal and produced water recycling charts.">
+        </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Work that opens itself. <span>Run hours open the preventive work order. An alarm opens a condition-based one. The next interval is already scheduled.</span></h3></div>
+          <img class="approach-shot" src="/static/img/workflows/case-maintenance.webp" width="622" height="432" loading="lazy" alt="Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant, 2 open: runtime at 2,000 hours opened a preventive work order (done), a vibration alarm opened a condition-based work order (open), next interval at 4,000 hours (scheduled).">
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Requirements per jurisdiction. <span>Each site runs the rules it answers to, from FERC to the state commission, and every record maps to the requirement it satisfies.</span></h3></div>
+          <img class="approach-shot" src="/static/img/compliance/sector-configuration.webp" width="531" height="242" loading="lazy" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.">
+        </li>
+      </ol>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Aging asset backlog</h3><p>Roads, bridges, tunnels, dams, and utility systems degrade on a schedule no one controls. Without continuous condition assessment and AI-driven prioritization, every year of deferred maintenance compounds risk — and cost.</p></li>
-      <li><h3>Capital planning without real data</h3><p>CIP decisions worth hundreds of millions are made using inspection reports that are months old, condition scores that were never standardized, and spreadsheets that no one fully trusts. There is a better way.</p></li>
-      <li><h3>Fragmented data across systems</h3><p>GIS, ERP, document management, maintenance, inspection apps, and project management tools each hold pieces of the picture. Without integration, no one — owner, operator, or regulator — can see the full condition of a portfolio.</p></li>
-      <li><h3>Distributed workforce and contractors</h3><p>Infrastructure projects span years and involve dozens of contractors, subcontractors, inspectors, and agency reviewers. Coordination without a shared platform means gaps in records, delays in approvals, and unresolved deficiencies.</p></li>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="stage-head">
+      <h2>Start with what you own.</h2>
+      <p>Multi-decade assets, federal funding cycles, and dozens of contractors. The condition of each asset, and the work behind it, should not live in a spreadsheet.</p>
+    </div>
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span><h3>Condition registry</h3><p>Every bridge, segment, substation, and plant asset scored the same way from field inspections, with location, install details, and work history attached.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span><h3>Capital planning</h3><p>CIP decisions built on current condition scores and work history, not inspection reports months old. Every project links to the assets it touches.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/trek.svg' | url }})" aria-hidden="true"></span><h3>Contractors &amp; reviewers</h3><p>Contractors, inspectors, and agency reviewers work from one record in <a class="text-link" href="/trek">Trek</a>, so deficiencies close and approvals don't stall between systems.</p></li>
+    </ul>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">28%</p><p>fewer unplanned asset failures across transportation and utility portfolios</p></li>
+      <li><p class="stat">35%</p><p>less CIP overspend through condition-based scope justification</p></li>
+      <li><p class="stat">60%</p><p>faster federal grant compliance reporting</p></li>
+      <li><p class="stat">$1.8B+</p><p>in infrastructure assets under management</p></li>
     </ul>
   </div>
 </section>
@@ -33,13 +83,46 @@ cta:
 <section class="section">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Understanding asset deterioration and risk — before issues arise. <span>Mission-critical infrastructure cannot afford manual processes that fail at scale.</span></h2>
+      <h2 class="headline-run statement-panel-title">See deterioration before it becomes a failure. <span>Three segments, one asset model. Condition, readings, and work history on every asset, wherever it sits.</span></h2>
       <ul class="statement-facts">
-        <li><h3>Transportation — Roads, Bridges &amp; Rail</h3><p>Transportation infrastructure is the most visible category of public and private investment — and the most politically consequential when it fails. Assetas gives transportation asset owners a live, defensible picture of network condition, maintenance requirements, and capital prioritization — from a single bridge to a 1,000-mile highway corridor.</p></li>
-        <li><h3>Utilities &amp; Energy — Power &amp; Gas Infrastructure</h3><p>Electric utilities, natural gas networks, and renewable energy operators manage thousands of assets across geographically dispersed service territories — substations, transmission lines, distribution equipment, and generation facilities. Assetas connects every asset to a single operational intelligence layer.</p></li>
-        <li><h3>Water &amp; Wastewater — Treatment, Distribution &amp; Collection</h3><p>Water utilities and wastewater treatment authorities operate under the tightest regulatory scrutiny in the infrastructure sector. A single permit exceedance or main break can trigger enforcement action, public health emergencies, and federal oversight. Assetas connects treatment operations, distribution networks, and regulatory compliance into one always-current system.</p></li>
+        <li><h3>Transportation</h3><p>Roads, bridges, and rail, from a single bridge to a 1,000-mile corridor: network condition, maintenance requirements, and capital priority you can defend.</p></li>
+        <li><h3>Utilities &amp; energy</h3><p>Substations, transmission lines, distribution equipment, and generation across a service territory, each asset with its readings and work history.</p></li>
+        <li><h3>Water &amp; wastewater</h3><p>Treatment, distribution, and collection on one record with the permits they run under. A single exceedance or main break can bring enforcement; the record shows it coming.</p></li>
       </ul>
       <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/telemetry">See telemetry and anomaly detection</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Connected to the systems you already run. <span>SCADA, GIS, ERP, and your directory feed the same record, through two-way APIs, webhooks, and scheduled jobs.</span></h2>
+    </div>
+    {#- Integration map (.arch, documented in main.css): the /oilandgas map with the infrastructure systems; every
+        product named here is named on /oilandgas or home. -#}
+    <div class="arch">
+      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
+      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
+
+      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Field · OT</p><h3>SCADA &amp; historian</h3><ul class="tags"><li>OSIsoft PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
+      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
+      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field</p><h3>Inspectors &amp; contractors</h3><ul class="tags"><li>Trek, offline</li><li>QR codes on assets</li><li>Photos &amp; GPS</li><li>Signatures</li></ul></div>
+      <div class="arch-link arch-link--in" style="grid-area: l2"><span>Inspections and closed work</span></div>
+
+      <div class="arch-hub" style="grid-area: hub">
+        <p class="arch-tier">Assetas</p>
+        <h3>One unifying record</h3>
+        <ul class="tags tags--on-dark"><li>Assets</li><li>Smart Forms &amp; Tasks</li><li>Workflow Automation</li><li>Compliance &amp; Emissions</li><li>Reporting</li></ul>
+      </div>
+
+      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Assets, work orders, costs</span></div>
+      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>SiteView</li><li>Oracle EAM</li><li>Infor EAM</li></ul></div>
+      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Locations and documents</span></div>
+      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Engineering</p><h3>GIS &amp; documents</h3><ul class="tags"><li>Esri ArcGIS</li><li>SharePoint</li></ul></div>
+
+      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Reports and filings</span></div>
+      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Agencies &amp; funders</p><h3>Regulatory &amp; grant reporting</h3><ul class="tags"><li>FHWA</li><li>FTA</li><li>EPA</li><li>FEMA</li><li>NERC</li></ul></div>
     </div>
   </div>
 </section>
@@ -47,31 +130,124 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Measured in the field. <span>Validated by owners.</span></h2>
+      <h2 class="headline-run">Stay in compliance from the same record. <span>Federal, state, and local obligations, including funding programs, mapped to the asset each one governs. Audit-ready by default, not rebuilt when the auditor calls.</span></h2>
     </div>
-    <ul class="stat-row">
-      <li><p class="stat">28%</p><p>Reduction in unplanned asset failures across transportation and utility portfolios</p></li>
-      <li><p class="stat">35%</p><p>Reduction in CIP overspend through condition-based scope justification</p></li>
-      <li><p class="stat">60%</p><p>Faster federal grant compliance reporting — FHWA, EPA, FTA</p></li>
-      <li><p class="stat">$1.8B+</p><p>in infrastructure assets under management</p></li>
+    {#- The obligations an infrastructure owner files, as a bento: the communication tower on the first wide card, each
+        card with the rules it answers to as tags (the regulator groups this page used to list). -#}
+    <ul class="bento" role="list">
+      <li class="bento-card bento-card--wide">
+        <img class="bento-card-media bento-card-media--crop" src="/static/img/municipality/communication-tower.webp" width="564" height="473" alt="Looking up a communication tower lined with cables." loading="lazy">
+        <h3>Grid &amp; energy</h3>
+        <p>Infrastructure documentation, reliability records, and asset management for bulk electric system assets, with the inspection behind each record.</p>
+        <ul class="tags" aria-label="Regulations"><li>NERC</li><li>NERC CIP</li><li>BES assets</li><li>FERC</li></ul>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+        <h3>Highways &amp; bridges</h3>
+        <p>Pavement and bridge condition from field inspections, ready for federal reporting and funding cycles.</p>
+        <ul class="tags" aria-label="Regulations"><li>FHWA</li><li>HPMS</li><li>NBI</li><li>BIL/IIJA</li></ul>
+      </li>
+      <li class="bento-card bento-card--wide bento-card--text">
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+        <h3>Water &amp; wastewater</h3>
+        <p>Discharge monitoring, stormwater, treatment data, and drinking water sampling on the plant and network assets they describe, from the sample to the <a class="text-link" href="/stormwater">stormwater</a> or discharge report.</p>
+        <ul class="tags" aria-label="Regulations"><li>NPDES</li><li>SDWA</li><li>Lead &amp; Copper</li><li>PFAS</li><li>SPCC</li></ul>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
+        <h3>Transit &amp; resilience</h3>
+        <p>State of good repair for transit assets, and the condition records hazard mitigation grants ask for.</p>
+        <ul class="tags" aria-label="Regulations"><li>FTA TAM</li><li>SGR</li><li>FEMA BRIC</li><li>HMGP</li></ul>
+      </li>
     </ul>
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="section">
+  {#- Owners: the case rail of plain cards, as on /oilandgas (documented there and in rail.js). -#}
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every stakeholder. Every regulator. Every obligation. Covered. <span>Assetas supports a range of compliance requirements and reporting workflows for federal, state, and local regulatory frameworks, including federal funding programs and state GHG and climate reporting.</span></h2>
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Who works from the record">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One record, every owner. <span>Owners, engineers, contractors, and regulators each need the condition of the same assets. When each keeps its own copy, none of them agree.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Asset owners</h3>
+          <p>Condition, backlog, and spend by site and asset class, from the record the field keeps. See where capital earns the most.</p>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Engineers</h3>
+          <p>Readings, run hours, and failure history on each asset, with outliers flagged against their expected range.</p>
+          <a class="rail-card-go" href="/telemetry"><span class="visually-hidden">See telemetry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Compliance teams</h3>
+          <p>Permits, grant conditions, and agency obligations on the assets they cover, with the record behind every number you report.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance &amp; Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Maintenance planners</h3>
+          <p>Run hours and alarms open work orders at the right interval. Overdue work escalates to its owner.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/trek.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Inspectors &amp; contractors</h3>
+          <p>Inspections and work orders in Trek with no signal, timestamped and geotagged at the asset.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Asset managers</h3>
+          <p>One registry with hierarchy, location, and history for every segment, substation, and plant asset.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">See the asset registry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">IT &amp; security</h3>
+          <p>Zero-Trust on Azure, mapped to NIST 800-171, with sign-on through the directory you already run.</p>
+          <a class="rail-card-go" href="/security"><span class="visually-hidden">See security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </li>
+      </ul>
     </div>
-    <div class="tag-groups">
-      <div><h3>FHWA — Federal Highway</h3><ul class="tags"><li>HPMS Pavement</li><li>NBI Bridges</li><li>Highway</li><li>MAP-21</li><li>BIL/IIJA</li></ul></div>
-      <div><h3>EPA — Clean Water / NPDES</h3><ul class="tags"><li>Discharge Monitoring</li><li>Stormwater</li><li>PFAS MCL</li><li>CSO Control</li><li>SPCC</li><li>NRC Reporting</li></ul></div>
-      <div><h3>EPA — Safe Drinking Water</h3><ul class="tags"><li>Consumer Confidence</li><li>Lead &amp; Copper</li><li>PFAS</li><li>Treatment Data</li></ul></div>
-      <div><h3>FTA — Transit Infrastructure</h3><ul class="tags"><li>TAM Asset Plan</li><li>Good Repair</li><li>Capital Projects</li><li>FTA SOGR</li></ul></div>
-      <div><h3>FEMA — Resilience &amp; Hazard Mitigation</h3><ul class="tags"><li>BRIC Documentation</li><li>HMGP</li><li>Post-Disaster Condition</li></ul></div>
-      <div><h3>NERC — Grid Reliability</h3><ul class="tags"><li>Infrastructure Documentation</li><li>Reliability</li><li>Asset Management</li><li>NERC CIP</li><li>BES Assets</li></ul></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Water Mission, as published on /platform (case slide "result-water-mission"): the quote and figures. -#}
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em>.”</blockquote>
+          <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
+        </div>
+      </figure>
+      <div>
+        <p class="story-stats-label">Water Mission on Assetas: safe-water systems in 57 countries</p>
+        <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+          <li><p class="stat">34,632</p><p>maintainable assets</p></li>
+          <li><p class="stat">2,700</p><p>projects</p></li>
+          <li><p class="stat">57</p><p>countries</p></li>
+        </ul>
+        <a class="text-action" href="/platform#result-water-mission">Read the Water Mission story</a>
+      </div>
     </div>
-    <p class="chapter-links"><a class="text-action" href="/compliance">See Compliance</a></p>
   </div>
 </section>
 
