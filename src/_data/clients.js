@@ -11,7 +11,6 @@ const clients = [
   { name: "437th Maintenance Squadron, US Air Force", file: "437th-maintenance-squadron.webp", width: 117, height: 120 },
   { name: "60th Aircraft Maintenance Squadron, US Air Force", file: "60th-aircraft-maintenance-squadron.webp", width: 116, height: 120 },
   { name: "Aditco", file: "aditco.webp", width: 441, height: 120 },
-  { name: "Animal Rescue League of Boston", file: "animal-rescue-league-of-boston.webp", width: 94, height: 120 },
   { name: "Beleza Expeditions", file: "beleza-expeditions.webp", width: 276, height: 87 },
   { name: "Bureau of Land Management", file: "bureau-of-land-management.webp", width: 138, height: 120 },
   { name: "Chemtrade Logistics", file: "chemtrade-logistics.webp", width: 211, height: 65 },
