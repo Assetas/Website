@@ -1,18 +1,27 @@
 <section class="section section--proof">
   <div class="container">
-    {#- Proof band (home, /industry), after Stripe's enterprise block: the statement, the client logos in a
-        row on white, a wide field photo with a
-        phone rising from its bottom edge, and the client numbers in one quiet row under it: one per industry, and
-        they don't count up (data-count="off"). -#}
+    {#- Proof band (home, /industry), after Stripe's enterprise block: the statement, a ticker of client logos
+        on white, a wide field photo with a phone rising from its bottom edge, and the client numbers in one quiet
+        row under it: one per industry, and they don't count up (data-count="off").
+        Logo ticker: every logo in _data/clients.js (sorted A to Z there), in color, scrolling left in a loop. The
+        list is written twice, the copy hidden from screen readers, so the loop has no seam. data-loop adds the
+        pause button. Hovering stops it and grays every logo but the one under the pointer. -#}
     <div class="proof-head">
       <h2 class="headline-run">Proven where the work happens.</h2>
     </div>
-    <ul class="proof-logos" aria-label="Trusted by leading operators">
-      <li><img style="--logo-scale:1.09" src="/static/img/logos/chevron.svg" width="82" height="91" alt="Chevron"></li>
-      <li><img style="--logo-scale:1.00" src="/static/img/logos/el-dorado-county.webp" width="94" height="94" alt="El Dorado County, California"></li>
-      <li><img style="--logo-scale:0.91" src="/static/img/logos/utah-gas-corp.webp" width="174" height="94" alt="Utah Gas Corp"></li>
-      <li><img style="--logo-scale:1.15" src="/static/img/logos/us-air-force.svg" width="116" height="91" alt="U.S. Air Force"></li>
-    </ul>
+    <div class="proof-logos" data-loop style="--logo-count: {{ clients.length }}">
+      <div class="proof-logos-window">
+        <div class="proof-logos-track">
+          {%- for copy in [1, 2] %}
+          <ul class="proof-logos-set"{% if copy == 2 %} aria-hidden="true"{% else %} aria-label="Clients"{% endif %}>
+            {%- for c in clients %}
+            <li><img{% if c.scale %} style="--logo-scale: {{ c.scale }}"{% endif %} src="/static/img/logos/{{ c.file }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt="{{ c.name if copy == 1 }}"></li>
+            {%- endfor %}
+          </ul>
+          {%- endfor %}
+        </div>
+      </div>
+    </div>
     <figure class="proof-photo">
       <img class="proof-photo-field" src="/static/img/spcc/berm-inspection.webp" width="1200" height="899" loading="lazy" alt="Field inspection at a tank battery: an operator in a hard hat records a reading on a tablet beside a used-oil tank.">
       <img class="proof-photo-device" src="/static/img/home/spcc-inspection-phone.webp" width="700" height="1074" loading="lazy" alt="An SPCC Annual Inspection form on a phone: inspector Doe, Jamie, started 2022-10-04 2:17 PM at the A100 Tank Battery, with sections for inspection information, oil spill, and bulk storage containers.">

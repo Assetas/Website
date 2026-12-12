@@ -1216,6 +1216,14 @@ main > .cta-band--grid:last-child::after {
 .rail-card--plain > .rail-card-glyph { transform-origin: 1.75rem 50%; transition: transform 0.35s var(--ease-spring); }
 .rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
 @media (prefers-reduced-motion: reduce) { .rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: none; } }
+/* Menu icons (icons/menu/, also the header's) are line drawings on a 24-unit square with a 3-unit margin, where the
+   other page icons are cropped to their art. Drawn 4/3 larger and centered, the line art fills the same box, so the
+   two kinds read the same size. Not .menu-tile, which draws them the menu's way, margin included.
+   On a navy art card (.rail-card-icon) a menu icon keeps its margin, so it reads smaller there, and its src ends in
+   #thin: each menu icon's own style (#thin:target) then draws its lines at 1.1 units instead of 1.5, which suits the
+   card's large size. */
+.rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: 133.333%; mask-size: 133.333%; -webkit-mask-position: center; mask-position: center; }
+.rail-card--plain > .rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: auto 133.333%; mask-size: auto 133.333%; -webkit-mask-position: calc(3.5rem / -6) center; mask-position: calc(3.5rem / -6) center; }
 .rail-card-name { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
 .rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
 .rail-card--plain p { margin: 0; max-width: 17rem; line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow */
@@ -1245,10 +1253,10 @@ main > .cta-band--grid:last-child::after {
 
 /* Body inside the tile (/assets): the name and a short line in white at the tile's foot, clear of a round arrow link
    (.rail-card-go, after the tile) that sits in a notch cut from the tile's bottom-right corner, the same notch as the
-   plain cards; the icon rides higher to clear them. */
+   plain cards; the icon sits centered in the space above them, higher still in a narrow tile. */
 .rail-card-body { position: absolute; z-index: 2; left: var(--space-3); right: var(--space-3); bottom: var(--space-3); display: grid; gap: var(--space-1); }
 .rail-card-body .rail-card-title { position: static; min-height: calc(2 * 1.2em); }  /* two lines' room, so a one-line name starts level with a two-line one, and every line under them starts level too */
-.rail-card-body p { margin: 0; min-height: calc(2 * 1.45em); font-size: var(--text-small); line-height: 1.45; color: var(--color-on-fill); }  /* two lines' room, so the names start level */
+.rail-card-body p { margin: 0; min-height: calc(2 * 1.45em); font-size: var(--text-body); line-height: 1.45; color: var(--color-on-fill); }  /* the body size, as the program facts; two lines' room, so the names start level */
 .rail-card:not(.rail-card--plain):has(> .rail-card-go) { position: relative; display: block; align-self: start; }  /* the card ends with the tile, so the button sits in its corner */
 .rail-card:has(> .rail-card-go) .rail-card-media {
   margin-bottom: 0;
@@ -1258,8 +1266,9 @@ main > .cta-band--grid:last-child::after {
 }
 .rail-card:has(> .rail-card-go) .rail-card-body { right: 5.75rem; }
 .rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(3 * 1.45em); }  /* three lines' room beside the notch */
-@container (max-width: 19.5rem) { .rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(4 * 1.45em); } }  /* four in a narrow tile (phones, and /assets around tablet widths), where some lines wrap to four */
-.rail-card-media:has(.rail-card-body) .rail-card-icon { margin-bottom: 62%; }
+@container (max-width: 19.5rem) { .rail-card-body p { font-size: var(--text-small); } .rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(4 * 1.45em); } }  /* a narrow tile (phones, and /assets around tablet widths): the small size, and four lines' room, where some lines wrap to four; at the body size they would run to five and reach the icon */
+.rail-card-media:has(.rail-card-body) .rail-card-icon { margin-bottom: 40%; }  /* centered in the space above the name and line, not the whole tile */
+@container (max-width: 21.5rem) { .rail-card-media:has(.rail-card-body) .rail-card-icon { margin-bottom: 62%; } }  /* narrower tiles (phones, tablets): higher still, clear of the text */
 .rail-card-media:has(.rail-card-body) .rail-card-icon { transition: transform 0.35s var(--ease-spring); }
 .rail-card:has(.rail-card-body):is(:hover, :focus-within) .rail-card-icon { transform: rotate(-8deg) scale(1.08); }  /* the menu icons' hover tilt */
 
@@ -1335,10 +1344,9 @@ main > .cta-band--grid:last-child::after {
   background: repeating-linear-gradient(90deg, var(--color-on-fill-tint) 0 22px, transparent 22px 30px);
   -webkit-mask-image: linear-gradient(to top right, #000 50%, transparent 50%); mask-image: linear-gradient(to top right, #000 50%, transparent 50%);
 }
-/* Anomaly detection: a quiet field of points with one in amber, off to the side. */
+/* Anomaly detection (the Emissions cards): a quiet field of points over a blue glow. */
 .rail-card-media--anomaly {
-  background: radial-gradient(18% 14% at 74% 22%, color-mix(in srgb, var(--color-amber) 75%, transparent), transparent 70%),
-              radial-gradient(70% 50% at 30% 80%, color-mix(in srgb, var(--color-brand) 45%, transparent), transparent 70%),
+  background: radial-gradient(70% 50% at 30% 80%, color-mix(in srgb, var(--color-brand) 45%, transparent), transparent 70%),
               linear-gradient(180deg, var(--color-dark), var(--color-dark-deep));
 }
 .rail-card-media--anomaly::before {
@@ -4066,11 +4074,27 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .page--spacious .section--proof { padding-top: var(--space-section-lg); }
 .proof-head { margin-bottom: var(--space-4); }
 .proof-head .headline-run { margin: 0; }
-.proof-logos { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; justify-content: space-between; align-items: center; gap: var(--space-1) var(--space-3); }
-.proof-logos li { display: flex; }
-.proof-logos img { height: calc(var(--logo-scale, 1) * 2rem); width: auto; max-width: 5rem; object-fit: contain; filter: grayscale(1); opacity: 0.85; mix-blend-mode: multiply; transition: opacity 0.25s var(--ease), filter 0.25s var(--ease); }
-@media (min-width: 48rem) { .proof-logos { margin-bottom: var(--space-4); padding-inline: var(--space-3); } .proof-logos img { height: calc(var(--logo-scale, 1) * 3rem); max-width: 12rem; } }
-.proof-logos li:hover img { filter: none; opacity: 1; }  /* grayscale at 85%, so the marks stay recognizable at phone size (2rem tall) */
+/* Logo ticker: the logos in color, scrolling left in a loop and cut cleanly at both edges of the window, with the pause
+   button (data-loop) on the right. The track holds the list twice and slides by one list's width (-50%), so the
+   loop has no seam; each logo carries its own trailing gap (padding, not flex gap) for that to come out exact.
+   The speed is per logo (--logo-count, set in the markup), so adding logos doesn't speed it up. Hovering the window
+   stops it and grays every logo but the one under the pointer. Reduced motion: no loop, one list, scrolled by hand. */
+.proof-logos { --logo-gap: var(--space-4); position: relative; display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); }
+.proof-logos-window { flex: 1; min-width: 0; overflow: hidden; }
+.proof-logos-track { display: flex; width: max-content; animation: proof-logos-scroll calc(var(--logo-count, 10) * 5s) linear infinite; }
+.proof-logos-set { list-style: none; display: flex; align-items: center; margin: 0; padding: 0; }
+.proof-logos-set li { display: flex; flex: none; padding-inline-end: var(--logo-gap); }
+.proof-logos img { height: calc(var(--logo-scale, 1) * 2rem); width: auto; max-width: 6rem; object-fit: contain; mix-blend-mode: multiply; transition: opacity 0.25s var(--ease), filter 0.25s var(--ease); }
+@media (min-width: 48rem) { .proof-logos { --logo-gap: var(--space-5); margin-bottom: var(--space-4); } .proof-logos img { height: calc(var(--logo-scale, 1) * 3rem); max-width: 12rem; } }
+.proof-logos-window:hover .proof-logos-track, .proof-logos:is(.is-paused, .is-offscreen) .proof-logos-track { animation-play-state: paused; }
+.proof-logos-window:has(li:hover) img { filter: grayscale(1); opacity: 0.45; }
+.proof-logos-window li:hover img { filter: none; opacity: 1; }
+.proof-logos .loop-toggle { position: static; flex: none; }
+@keyframes proof-logos-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .proof-logos-window { overflow-x: auto; }
+  .proof-logos-set[aria-hidden] { display: none; }
+}
 .proof-photo { position: relative; margin: 0 0 var(--space-4); overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; background: var(--color-section-alt); }
 @media (min-width: 48rem) { .proof-photo { aspect-ratio: 21 / 9; } }
 .proof-photo-field { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }

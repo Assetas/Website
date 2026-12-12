@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Asset Management & Compliance Software | Assetas"
-description: "Asset management, digital inspections, and regulatory compliance on one data model, from field capture to the filed report, with a complete audit trail."
+title: "Operations Management & Compliance Software | Assetas"
+description: "Operations management, digital inspections, and regulatory compliance on one data model, from field capture to the filed report, with a complete audit trail."
 permalink: /index.html
 pageClass: page--spacious
 rail: true
@@ -292,15 +292,15 @@ cta:
 
 <section class="section" id="the-platform">
   <div class="container">
-    {#- The key features as nine art cards, in order of importance to a buyer, the same tiles as the /assets story rail:
+    {#- The key features as art cards, one per Platform page in the Platform menu's order, the same tiles as the /assets story rail:
         the module's Platform menu icon in white over a drawn background (the art variants are styles, not topics), the
         name and two short sentences in home's own wording inside the tile, and a round arrow link in a notch cut from
         the corner. Laid out as the case rail (.rail--cases.rail--uses: head beside the arrows, cards running to the
-        page edge). Security is on /security. -#}
+        page edge). Nine backgrounds for ten cards: Security reuses Assets's, far apart in the rail. -#}
     <div class="rail rail--cases rail--uses" role="group" aria-label="Key features of Assetas">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Capture in the field, act on the findings, report from the same record. <span>Asset management and compliance software, built on one data model.</span></h2>
+          <h2 class="headline-run">Capture in the field, act on the findings, report from the same record. <span>Operations management and compliance software, built on one data model.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
@@ -314,7 +314,7 @@ cta:
       <div class="rail-track" tabindex="0">
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--depreciation">
-            <img class="rail-card-icon" src="/static/img/icons/assets.svg" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/assets.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Assets</h3>
               <p>Every asset in one registry. Searchable, with its full history.</p>
@@ -323,18 +323,8 @@ cta:
           <a class="rail-card-go" href="/assets"><span class="visually-hidden">See Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
-          <div class="rail-card-media rail-card-media--compliance">
-            <img class="rail-card-icon" src="/static/img/icons/compliance.svg" width="64" height="64" alt="">
-            <div class="rail-card-body">
-              <h3 class="rail-card-title">Compliance</h3>
-              <p>A calendar for every rule. Workflows carry each requirement to done.</p>
-            </div>
-          </div>
-          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card">
           <div class="rail-card-media rail-card-media--forms">
-            <img class="rail-card-icon" src="/static/img/icons/forms.svg" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/forms.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Smart Forms &amp; Tasks</h3>
               <p>Forms that work offline. Photos, GPS, and signatures on every record.</p>
@@ -343,48 +333,18 @@ cta:
           <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms &amp; Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
-          <div class="rail-card-media rail-card-media--association">
-            <img class="rail-card-icon" src="/static/img/icons/workflows.svg" width="64" height="64" alt="">
+          <div class="rail-card-media rail-card-media--compliance">
+            <img class="rail-card-icon" src="/static/img/icons/menu/compliance.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
-              <h3 class="rail-card-title">Workflow Automation</h3>
-              <p>Work orders routed to the right crew. Overdue items escalate.</p>
+              <h3 class="rail-card-title">Compliance</h3>
+              <p>A calendar for every rule. Workflows carry each requirement to done.</p>
             </div>
           </div>
-          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--location">
-            <img class="rail-card-icon" src="/static/img/icons/capture.svg" width="64" height="64" alt="">
-            <div class="rail-card-body">
-              <h3 class="rail-card-title">Trek mobile app</h3>
-              <p>Assetas in your crew's pocket. Capture works without signal.</p>
-            </div>
-          </div>
-          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--anomaly">
-            <img class="rail-card-icon" src="/static/img/icons/regulatory-emissions.svg" width="64" height="64" alt="">
-            <div class="rail-card-body">
-              <h3 class="rail-card-title">Emissions</h3>
-              <p>Permitted, GHG, and inventory emissions. Calculated as data arrives.</p>
-            </div>
-          </div>
-          <a class="rail-card-go" href="/emissions"><span class="visually-hidden">See Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </article>
-        <article class="rail-card">
-          <div class="rail-card-media rail-card-media--documentation">
-            <img class="rail-card-icon" src="/static/img/icons/aggregate.svg" width="64" height="64" alt="">
-            <div class="rail-card-body">
-              <h3 class="rail-card-title">Reporting</h3>
-              <p>Reports and dashboards from one record. Electronic deliveries, ready to file.</p>
-            </div>
-          </div>
-          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--telemetry">
-            <img class="rail-card-icon" src="/static/img/icons/sensor-feeds.svg" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/telemetry.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Telemetry</h3>
               <p>Sensor feeds on the asset. Anomalies flagged as they happen.</p>
@@ -393,14 +353,64 @@ cta:
           <a class="rail-card-go" href="/telemetry"><span class="visually-hidden">See Telemetry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card">
+          <div class="rail-card-media rail-card-media--anomaly">
+            <img class="rail-card-icon" src="/static/img/icons/menu/emissions.svg#thin" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Emissions</h3>
+              <p>Permitted, GHG, and inventory emissions. Calculated as data arrives.</p>
+            </div>
+          </div>
+          <a class="rail-card-go" href="/emissions"><span class="visually-hidden">See Emissions</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card">
           <div class="rail-card-media rail-card-media--attributes">
-            <img class="rail-card-icon" src="/static/img/icons/ai-node.svg" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/ai.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">AI Assistants</h3>
               <p>Models that flag anomalies and read permits. Each shows the data it used.</p>
             </div>
           </div>
           <a class="rail-card-go" href="/ai"><span class="visually-hidden">See AI Assistants</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--documentation">
+            <img class="rail-card-icon" src="/static/img/icons/menu/reporting.svg#thin" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Reporting</h3>
+              <p>Reports and dashboards from one record. Electronic deliveries, ready to file.</p>
+            </div>
+          </div>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--association">
+            <img class="rail-card-icon" src="/static/img/icons/menu/workflows.svg#thin" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Workflow Automation</h3>
+              <p>Work orders routed to the right crew. Overdue items escalate.</p>
+            </div>
+          </div>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflow Automation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--depreciation">
+            <img class="rail-card-icon" src="/static/img/icons/menu/security.svg#thin" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Security</h3>
+              <p>Zero-Trust on Azure. Mapped to NIST 800-171.</p>
+            </div>
+          </div>
+          <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card">
+          <div class="rail-card-media rail-card-media--location">
+            <img class="rail-card-icon" src="/static/img/icons/menu/trek.svg#thin" width="64" height="64" alt="">
+            <div class="rail-card-body">
+              <h3 class="rail-card-title">Trek mobile app</h3>
+              <p>Assetas in your crew's pocket. Capture works without signal.</p>
+            </div>
+          </div>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
@@ -416,19 +426,19 @@ cta:
         highlight repeats a figure or a line from the program's own page (/ldar, /spcc, /ghg, /health-safety, or
         /programs); keep them in step. The photos are stand-ins already used on the site, not client sites. -#}
     {%- set programStories = [
-      { slug: "ldar", name: "LDAR", line: "Every survey round dispatched, every repair on the clock.", icon: "ldar-capture.svg",
+      { slug: "ldar", name: "LDAR", line: "Every survey round dispatched, every repair on the clock.", icon: "menu/ldar.svg",
         photo: "/static/img/ldar/industrial-pipe-structure.webp", w: 1200, h: 800,
         alt: "A steel pipe rack carrying process lines between units.",
         facts: [["45%", "less time tracking LDAR and AVO leaks at Laramie Energy"], ["25+", "federal and state LDAR rules on the Assetas rule map"], ["Repair clocks", "for first attempt and final repair, with Delay of Repair history"]] },
-      { slug: "spcc", name: "SPCC", line: "From the tape measure to the PE stamp.", icon: "permits.svg",
+      { slug: "spcc", name: "SPCC", line: "From the tape measure to the PE stamp.", icon: "menu/spcc.svg",
         photo: "/static/img/compliance/registry-tank.webp", w: 1200, h: 667,
         alt: "The shell of an aboveground storage tank and its access stairway.",
         facts: [["Captured once", "in Trek at the berm, even offline"], ["Largest tank plus freeboard", "checked against each berm under 40 CFR 112"], ["Draft SPCC Plan", "on your company template, ready for PE review"]] },
-      { slug: "ghg", name: "GHG Reporting", line: "Subpart W calculated the month each event happens.", icon: "regulatory-emissions.svg",
+      { slug: "ghg", name: "GHG Reporting", line: "Subpart W calculated the month each event happens.", icon: "menu/ghg.svg",
         photo: "/static/img/ghg/gas-plant-stacks.webp", w: 1200, h: 627,
         alt: "Exhaust stacks and process units at a gas plant at dusk.",
         facts: [["120", "calculation formulas and variations in subpart W"], ["500", "calculation input types across client projects"], ["Every event", "liquids unloading, blowdowns, completions, and flares, each with its equation and inputs"]] },
-      { slug: "health-safety", name: "Health & Safety", line: "The clock starts at the incident, not the paperwork.", icon: "shield-check.svg",
+      { slug: "health-safety", name: "Health & Safety", line: "The clock starts at the incident, not the paperwork.", icon: "menu/health-safety.svg",
         photo: "/static/img/pha/stand-in-crew-with-clipboard.webp", w: 1200, h: 750,
         alt: "Two field workers in hard hats and high-visibility vests reviewing a report on a clipboard.",
         facts: [["Reported from the field", "personnel, vehicle, and property incidents, and safety observations"], ["OSHA 1904", "classification on every case"], ["Forms 300, 300A, and 301", "built from the cases"]] }
