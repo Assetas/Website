@@ -12,7 +12,7 @@ import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { chromium, devices } from "playwright";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -42,6 +42,9 @@ const build = spawnSync(process.execPath, [join(root, "node_modules/@11ty/eleven
   cwd: root, env: { ...process.env, SITE_ENV: "production" }, stdio: ["ignore", "inherit", "inherit"],
 });
 if (build.status !== 0) { console.error("Build failed."); process.exit(1); }
+// eleventy.config.js minifies only _site/static/css, so minify this build's copy too, or CSS weight reads high.
+const { minifyDir } = await import(pathToFileURL(join(root, "tools/minify-css.mjs")).href);
+minifyDir(join(siteDir, "static/css"));
 
 // ---- 2. Serve it like GitHub Pages -----------------------------------------------------------
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
@@ -78,7 +81,9 @@ const sitemapXml = readFileSync(join(siteDir, "sitemap.xml"), "utf8");
 const sitemapLocs = [...sitemapXml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].trim());
 const sitemap = new Set(sitemapLocs.map((l) => norm(new URL(l).pathname)));
 const nav = JSON.parse(readFileSync(join(root, "src/_data/nav.json"), "utf8"));
-const redirects = JSON.parse(readFileSync(join(root, "src/_data/redirects.json"), "utf8"));
+// The site has no redirects (a moved URL returns 404); read redirects.json only if it comes back.
+const redirectsFile = join(root, "src/_data/redirects.json");
+const redirects = existsSync(redirectsFile) ? JSON.parse(readFileSync(redirectsFile, "utf8")) : [];
 const redirectFrom = new Map(redirects.map((r) => [norm(r.from), norm(r.to)]));
 const group = new Map();
 for (const item of nav.header) {
@@ -126,7 +131,7 @@ while (queue.length) {
     const main = document.querySelector("main") || document.body;
     const text = main.innerText.replace(/\n{3,}/g, "\n\n").trim();
     const where = (el) => el.closest("main") ? "main" : el.closest("header, footer, nav") ? "nav" : "other";
-    const anchor = (a) => (a.innerText || a.getAttribute("aria-label") || a.querySelector("img")?.alt || a.title || "").replace(/\s+/g, " ").trim();
+    const anchor = (a) => (a.innerText || a.textContent.trim() || a.getAttribute("aria-label") || a.querySelector("img")?.alt || a.title || "").replace(/\s+/g, " ").trim();
     const headings = [...main.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => ({ level: +h.tagName[1], text: h.innerText.replace(/\s+/g, " ").trim() }));
     const lcp = await new Promise((r) => {
       let last = null;

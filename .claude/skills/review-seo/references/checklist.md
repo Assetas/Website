@@ -5,7 +5,7 @@ Ordered by impact, the same bands the score uses. Each item says where its facts
 ## Impact 5: indexing, and rankings lost at launch
 
 - **Indexing blockers.** The report's "Production pages with noindex", "Sitemap problems" and "Canonical problems" lists should all be empty. A canonical must point to the page itself on `https://www.assetas.com/`, never to another page, the preview, a redirect page or a 404. `robots.txt` must allow everything and name the sitemap.
-- **URLs that break when DNS moves.** "www.assetas.com sitemap: paths this build neither serves nor redirects" lists URLs that already rank or carry backlinks. Each one 404s after go-live, and whatever it ranked for goes with it. Fix: add `{ "from", "to", "note" }` to `src/_data/redirects.json`, pointing at the closest page. Paths are case-sensitive on Pages, so each spelling needs its own entry. Score this on the reach of the target page. If the comparison couldn't run, say so under Not covered.
+- **URLs that break when DNS moves.** "www.assetas.com sitemap: paths this build neither serves nor redirects" lists URLs that already rank or carry backlinks. Each one 404s after go-live, and whatever it ranked for goes with it. The site has no redirects (the 404 page suggests the closest pages), so the fix is a decision: restore the page, or accept the loss. Paths are case-sensitive on Pages. Score this on the reach of the target page. If the comparison couldn't run, say so under Not covered.
 - **Orphans that should rank.** A sitemap page with no links from any page may be crawled late or not at all. Link it from the menus or a related page. An orphan that shouldn't rank (a utility page) is hygiene, and the fix is `noindex` and `sitemap: false`.
 
 ## Impact 4: what each money page can rank for
@@ -33,7 +33,7 @@ Ordered by impact, the same bands the score uses. Each item says where its facts
 - **LCP.** The report gives each page's largest paint element, and lists the LCP images without `fetchpriority="high"`. A hero image over about 200 KB, an LCP image with `loading="lazy"`, or one that only CSS reveals slows the main metric. Fix: compress with `tools/import-media.mjs`, add `fetchpriority="high"` on the hero image, and never lazy-load it.
 - **CLS over 0.1, and images without width and height,** cause layout shift.
 - **Page weight.** Autoplaying videos download in full. Flag pages over about 5 MB on a phone. Re-encode from the source with `tools/import-media.mjs`, where `--crf` sets video quality (default 28; higher is smaller). Keep the `<video>` attributes `CLAUDE.md` requires: no `preload="none"`. Oversized images (over 1.5x their displayed size at phone pixel density) belong to the `srcset` backlog item.
-- **Render-blocking.** The Google Fonts stylesheet loads from a third-party origin before first paint. Self-hosting Inter and preloading it is the "preloaded fonts" backlog item.
+- **Render-blocking.** `tokens.css` and `main.css` block first paint on every page; `main.css` carries every component's rules. Inter is self-hosted, so check only that the fonts used above the fold are preloaded.
 - **Social cards.** Every page sharing the default `og:image` makes LinkedIn and Teams shares look alike. Per-page cards (1200 x 630) help click-through from shares, though not rankings.
 
 ## Impact 1: hygiene

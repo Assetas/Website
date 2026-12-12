@@ -76,15 +76,15 @@ If the team will read it, offer once to publish the report as a page.
 
 ## Rules that shape the suggestions
 
-These come from `CLAUDE.md`. Re-read its Design rules, Voice and tone, and Decided sections before writing suggestions, because they change.
+These come from `CLAUDE.md`. Re-read its Features, Design rules, and Voice and tone sections before writing suggestions, because they change.
 
 - **Production only.** The preview's `noindex`, `/Website/` prefix and `Disallow: /` are intentional. Never flag them.
 - **House voice for every proposed line.** Titles follow "<What it is> | Assetas" in under 60 characters. Descriptions run 120–160 characters, name the record types or regulations, and carry no call to action. American English, sentence case, no hype words.
 - **Never invent** stats, clients, quotes, certifications or regulatory claims, and don't invent schema properties such as ratings or reviews. If a fix needs a fact the site doesn't state, write a placeholder and say who must supply it.
 - **H1s** follow the house pattern ("Where X meets Y.", or the two-voice `.hero-statement`), and the home H1 is the user's own wording. When an H1 misses the target query, put the query in the title, the description, the H1's softer second voice or the first H2 before you propose changing the H1. If changing it is still worth it, mark it as a decision.
 - **Decided items stay decided:** separate `/oilandgas`, `/ldar` and `/spcc` pages, the Industry, Programs and Platform menu groups, Security under Platform, and no pricing FAQ. Resolve overlap by giving each page its own target query and linking between them, not by merging pages.
-- **URLs stay stable.** Don't propose renaming a working URL for keywords. If a move is truly worth it, it needs an entry in `src/_data/redirects.json`.
-- **GitHub Pages limits:** no server redirects, headers, `.htaccess` or 301s. Redirects are `redirects.json` pages (meta refresh plus a canonical).
+- **URLs stay stable.** Don't propose renaming a working URL for keywords. The site has no redirects: a moved URL returns 404 and the 404 page suggests the closest pages, so a move loses whatever the old URL ranked for. Treat one as a decision.
+- **GitHub Pages limits:** no server redirects, headers, `.htaccess` or 301s. The old meta-refresh redirect pages were removed (see `CLAUDE.md`, Features); proposing to bring one back is a decision.
 - **Not worth suggesting:** meta keywords, keyword-density targets, FAQ or HowTo markup for rich results (Google stopped showing FAQ results for most sites and dropped HowTo in 2023), and "start a blog" without a named query and page.
 - **The repo is public.** Keep the report out of the repo and don't commit it.
 
