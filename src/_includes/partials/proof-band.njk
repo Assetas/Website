@@ -15,7 +15,7 @@
           {%- for copy in [1, 2] %}
           <ul class="proof-logos-set"{% if copy == 2 %} aria-hidden="true"{% else %} aria-label="Clients"{% endif %}>
             {%- for c in clients %}
-            <li><img{% if c.scale %} style="--logo-scale: {{ c.scale }}"{% endif %} src="/static/img/logos/{{ c.file }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt="{{ c.name if copy == 1 }}"></li>
+            <li><img src="/static/img/logos/{{ c.file }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt="{{ c.name if copy == 1 }}"></li>
             {%- endfor %}
           </ul>
           {%- endfor %}
