@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:8080/Website/. The preview build serves everything under `/Website/`, the same as GitHub Pages does.
+Open http://localhost:8080/Website/. The preview build serves everything under `/Website/`; the production build (`SITE_ENV=production`) serves from the root, as www.assetas.com does.
 
 ## Build
 

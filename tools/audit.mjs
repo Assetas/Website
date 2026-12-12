@@ -1,6 +1,6 @@
 // Structural audit of the built site: headings, titles, descriptions, images, and external links.
 //
-//   node tools/audit.mjs [--base https://assetas.github.io/Website/]
+//   node tools/audit.mjs [--base http://localhost:8080/Website/]   (or a live base: https://www.assetas.com/)
 //
 // Prints one line per page with anything worth a look, then checks every external link once.
 import { chromium } from "playwright";

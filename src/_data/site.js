@@ -4,13 +4,13 @@ const production = process.env.SITE_ENV === "production";
 export default {
   name: "Assetas",
   production,
-  // The preview lives at https://assetas.github.io/Website/.
+  // The preview build (npm run dev / npm run build) keeps the old project-site URL and /Website/ prefix.
+  // assetas.github.io/Website/ itself now forwards to www.assetas.com.
   url: production ? "https://www.assetas.com/" : "https://assetas.github.io/Website/",
   pathPrefix: production ? "/" : "/Website/",
-  // Keep the preview out of search engines so it can't compete with www.assetas.com.
+  // Keep any preview build out of search engines so it can't compete with www.assetas.com.
   noindex: !production,
-  // G-HJYFX0NXR6 is the www.assetas.com GA4 property. The preview should get its own property;
-  // leave it empty to turn analytics off.
+  // G-HJYFX0NXR6 is the www.assetas.com GA4 property. Preview builds send no analytics.
   gaId: production ? "G-HJYFX0NXR6" : "",
   appUrl: "https://app.assetas.com/",
   statusUrl: "https://app.assetas.com/SystemHealth",

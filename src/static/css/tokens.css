@@ -3,10 +3,10 @@
    Contrast ratios are WCAG 2.2: normal text needs 4.5:1, large text (24px+, or 19px+ bold) and
    UI boundaries need 3:1.
 
-   Look: "Blueprint" (chosen 2026-11-18). Brand blue is a surface: the header, every hero and the
-   closing band are blocks of #006dff with a drafting grid. Pages are white with ice sections;
-   deep navy carries the dark bands and the footer. Safety amber marks the main action on blue.
-   Inter throughout. */
+   Look: "Blueprint" (chosen 2026-11-18). Brand blue is a surface: Program heroes are blocks of
+   #006dff with a drafting grid. Pages are white, with light gray alternate sections and ice panels;
+   deep navy carries the header, the dark bands and the footer, and steel blue the closing band.
+   Safety amber marks the main action on blue. Inter throughout. */
 
 /* Inter, self-hosted (Dec 4, 2026; SIL Open Font License): the variable Latin files from Google Fonts v20, weights
    300-800 (italic 400-800) with the optical-size axis. The site's text needs no other subset; arrows, subscripts and
@@ -94,7 +94,7 @@
   --color-rule: rgb(2 27 78 / 0.3); /* strong table rules */
 
   /* Brand blue */
-  --color-brand: #006dff;         /* Electric blue: header, hero, closing band, buttons. White text 4.5:1 */
+  --color-brand: #006dff;         /* Electric blue: Program heroes, main buttons. White text 4.5:1 */
   --color-brand-deep: #0062e6;    /* bottom of the hero gradient. White text 5.4:1 */
   --color-brand-muted: #34609f;   /* steel blue: the closing band, quieter than the hero. White text 6.3:1 */
   --color-brand-shade: rgb(2 27 78 / 0.18); /* navy shading on blue blocks (only ever darkens, so text contrast only rises) */
@@ -116,7 +116,7 @@
   --color-chart-highlight: #5c9fff; /* light blue for the highlighted bar, darker and bluer than the gray: 2.7:1 on white (decorative) */
 
   /* Navy bands and footer */
-  --color-dark: #021b4e;          /* statement band, footer */
+  --color-dark: #021b4e;          /* header, statement band, footer */
   --color-dark-deep: #010d29;     /* deeper navy for the quote card field, under its glows. White text 18:1 */
   --color-dark-night: #00081c;    /* near-black navy, the foot of the /telemetry mesh hero. White text 19:1 */
   --color-band: #021b4e;          /* dark bands and panels (stats, dark CTA, dark-band, tooltips) */
