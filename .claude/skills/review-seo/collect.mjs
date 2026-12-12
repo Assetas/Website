@@ -1,13 +1,14 @@
 // Collects the facts for an SEO review of the production build.
 //
-//   node .claude/skills/review-seo/collect.mjs --out <dir> [--pages home,ldar,platform/emissions] [--no-domain]
+//   node .claude/skills/review-seo/collect.mjs --out <dir> [--pages home,ldar,emissions] [--no-domain]
 //
 // Builds the site with SITE_ENV=production into <out>/site (the repo's _site/ is left alone), serves
 // it the way GitHub Pages does (extensionless URLs, 404.html with a 404 status), and loads every built
-// page in a phone viewport with analytics blocked. Writes <out>/report.md (site-level findings, then
-// one block per page), <out>/pages.json (everything collected) and <out>/text/<slug>.txt (each page's
-// visible main text). Unless --no-domain, it also reads https://www.assetas.com/sitemap.xml and lists
-// the paths this build neither serves nor redirects.
+// page in a phone viewport with every other host blocked, analytics included. Writes <out>/report.md
+// (site-level findings, then one block per page), <out>/pages.json (everything collected) and
+// <out>/text/<slug>.txt (each page's visible main text). <out> must be outside the repo, which is
+// public. Unless --no-domain, it also reads the live https://www.assetas.com/sitemap.xml and lists the
+// URLs this build would 404, so a deploy of it would remove them.
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -19,6 +20,9 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
 const args = process.argv.slice(2);
 const opt = (name) => { const i = args.indexOf(name); return i === -1 ? null : args[i + 1]; };
 const out = resolve(opt("--out") || join(process.env.TEMP || process.env.TMPDIR || "/tmp", "assetas-seo"));
+// The report is internal and the repo is public, so keep it (and the rmSync below) out of the repo.
+const within = (a, b) => { const [x, y] = process.platform === "win32" ? [a.toLowerCase(), b.toLowerCase()] : [a, b]; return x === y || x.startsWith(y + sep); };
+if (within(out, root)) { console.error(`--out ${out} is inside the repo, which is public. Choose a folder outside it.`); process.exit(1); }
 // Git Bash rewrites arguments that start with "/" into Windows paths, so pages are also accepted
 // without the slash ("ldar,spcc"), with "home" for the home page.
 const only = opt("--pages") ? new Set(opt("--pages").split(",").map((p) => (/^(home|\/)$/i.test(p.trim()) ? "/" : norm(p.trim())))) : null;
@@ -103,12 +107,8 @@ const seen = new Set(queue);
 const browser = await chromium.launch();
 // Reduced motion so count-up stats read as written, not caught mid-count.
 const ctx = await browser.newContext({ ...devices["Pixel 7"], reducedMotion: "reduce" });
-// Keep the crawl out of GA4 and off other hosts; Google Fonts stay so layout and CLS are real.
-await ctx.route(/^https?:\/\//, (route) => {
-  const u = new URL(route.request().url());
-  if (u.origin === origin || /(^|\.)fonts\.(googleapis|gstatic)\.com$/.test(u.hostname)) return route.continue();
-  return route.abort();
-});
+// Keep the crawl on the local server, out of GA4. The site self-hosts its fonts and images, so layout and CLS stay real.
+await ctx.route(/^https?:\/\//, (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
 const page = await ctx.newPage();
 const pages = [];
 
@@ -296,9 +296,12 @@ for (const p of publicPages) {
 // ---- 7. Write the report -----------------------------------------------------------------------
 const kb = (b) => (b >= 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.round(b / 1024) + " KB");
 const file = (u) => { try { return decodeURIComponent(new URL(u).pathname.split("/").pop()); } catch { return u; } };
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+const redirectPages = pages.filter((p) => p.kind === "redirect");
 const L = [];
-L.push(`# SEO facts: production build (${new Date().toISOString().slice(0, 10)})`, "");
-L.push(`Pages built: ${real.length} · public (indexable and in the sitemap or linked): ${publicPages.length} · in sitemap: ${sitemap.size} · hidden but linked: ${hiddenLinked.length} · redirect pages: ${pages.filter((p) => p.kind === "redirect").length}`, "");
+L.push(`# SEO facts: production build (${today})`, "");
+L.push(`Pages built: ${real.length} · public (indexable and in the sitemap or linked): ${publicPages.length} · in sitemap: ${sitemap.size} · linked but not in the sitemap: ${hiddenLinked.length}${redirectPages.length ? ` · redirect pages: ${redirectPages.length}` : ""}`, "");
 L.push("## Site level", "");
 L.push("**robots.txt**", "```", robots, "```", "");
 const list = (title, items, none = "none") => { L.push(`**${title}** (${items.length})`); L.push(items.length ? items.map((i) => `- ${i}`).join("\n") : `- ${none}`); L.push(""); };
@@ -317,11 +320,12 @@ list("Duplicate titles", dupes((p) => p.title).map(([v, ps]) => `"${v}": ${ps.jo
 list("Duplicate descriptions", dupes((p) => p.description).map(([v, ps]) => `"${v.slice(0, 70)}…": ${ps.join(", ")}`));
 list("Duplicate H1s", dupes((p) => p.headings.filter((h) => h.level === 1).map((h) => h.text).join(" | ")).map(([v, ps]) => `"${v}": ${ps.join(", ")}`));
 list("Generic link text in main content", generic);
-list("Links to redirect pages", [...new Set(toRedirect)]);
+// The site has no redirect pages; list links to them only if they come back.
+if (redirectPages.length) list("Links to redirect pages", [...new Set(toRedirect)]);
 list("Broken internal links", [...new Set(broken)]);
 if (domain) {
-  if (domain.error) list("www.assetas.com sitemap comparison", [`not checked: ${domain.error}`]);
-  else list(`www.assetas.com sitemap: paths this build neither serves nor redirects (of ${domain.checked.length} listed)`,
+  if (domain.error) list("Live sitemap comparison (www.assetas.com)", [`not checked: ${domain.error}`]);
+  else list(`Live sitemap (www.assetas.com): URLs this build would 404 (of ${domain.checked.length} listed)`,
     domain.missing.map((m) => m.path + (m.hint ? ` (${m.hint})` : "")));
 }
 const tpl = real.find((p) => p.path === "/") || real[0];
@@ -334,23 +338,26 @@ L.push(`og:image is the default card on ${ogDefault} of ${publicPages.length} pu
 
 L.push("## Pages", "");
 L.push("Order: home, then menu groups as in nav.json, then the rest. `in:` counts pages linking from main content, then menus. Lengths in characters. LCP is the element only: the crawl is local, so it gives no real timings. `title terms` lists title words and word pairs that never appear in the page's visible text.", "");
-const STOP = new Set("a an and the for of to in on with your our every per what we by at from is one need today it its how all you".split(" "));
+const STOP = new Set(("a an and the for of to in on with your our every per what we by at from is one need today it its how all you " +
+  "who did are was not but this that than into over under about has have can will").split(" "));
 const flat = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
 const stem = (w) => (w.length > 4 ? w.replace(/(ies|es|s)$/, "") : w);
+const term = (w) => w.length > 2 && w !== "assetas" && !STOP.has(w);
 const missingTerms = (p) => {
   const body = flat(p.text);
-  // Pairs only within a run of words: "Telemetry & Anomaly Detection" gives "anomaly detection", not "telemetry anomaly".
-  const runs = p.title.split(/[|&:,;—–/+()]|\s-\s/).map((s) => flat(s).trim().split(" ").filter((w) => w.length > 2 && w !== "assetas")).filter((r) => r.length);
-  const words = runs.flat();
-  const miss = [...new Set(words.filter((w) => !STOP.has(w) && !body.includes(` ${stem(w)}`)))];
+  // Pairs only of words next to each other in one run: "Telemetry & Anomaly Detection" gives "anomaly detection",
+  // not "telemetry anomaly", and "Subpart W Programs" gives no pair, because "w" sits between the two terms.
+  const runs = p.title.split(/[|&:,;—–/+()]|\s-\s/).map((s) => flat(s).trim().split(" ").filter(Boolean)).filter((r) => r.length);
+  const miss = [...new Set(runs.flat().filter((w) => term(w) && !body.includes(` ${stem(w)}`)))];
   for (const run of runs) for (let k = 0; k < run.length - 1; k++) {
     const [a, b] = [run[k], run[k + 1]];
-    if (STOP.has(a) || STOP.has(b) || miss.includes(a) || miss.includes(b)) continue;
+    if (!term(a) || !term(b) || miss.includes(a) || miss.includes(b)) continue;
     if (!body.includes(` ${a} ${stem(b)}`) && !miss.includes(`"${a} ${b}"`)) miss.push(`"${a} ${b}"`);
   }
   return miss;
 };
-const order = ["Header", "Industry", "Programs", "Platform", "Footer", "Legal"];
+// Home, then the header menus in nav.json order ("Industries", "Programs", "Platform"), the header's own links, footer, legal.
+const order = [...nav.header.filter((i) => i.children?.length).map((i) => i.label), "Header", "Footer", "Legal"];
 const rank = (p) => (p.path === "/" ? -1 : p.group ? order.indexOf(p.group) : 99);
 const shown = [...publicPages, ...real.filter((p) => !publicPages.includes(p))].sort((a, b) => rank(a) - rank(b) || a.path.localeCompare(b.path));
 for (const p of shown) {
@@ -362,7 +369,7 @@ for (const p of shown) {
   const imgs = p.images.filter((i) => i.where === "main");
   const noAlt = imgs.filter((i) => i.alt === null);
   const heavy = [...imgs].sort((a, b) => b.bytes - a.bytes)[0];
-  const status = !indexable(p) ? "NOINDEX" : p.inSitemap ? "sitemap" : linked(p) ? "hidden, linked" : "hidden, unlinked";
+  const status = !indexable(p) ? "NOINDEX" : p.inSitemap ? "sitemap" : linked(p) ? "not in sitemap, linked" : "not in sitemap, unlinked";
   const flags = [];
   if (p.title.length > 60) flags.push(`title ${p.title.length}`);
   if (!/\| Assetas$/.test(p.title)) flags.push("title not '… | Assetas'");
