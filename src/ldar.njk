@@ -46,8 +46,8 @@ cta:
     </div>
     <div class="survey-panel">
       <ul class="stat-row stat-row--spectrum" data-count="off">
-        <li><p class="stat">25+</p><p>LDAR compliance programs to manage methane</p><p class="stat-source">— Assetas <a href="/ldar-rule-map">LDAR rule map</a>, 2026</p></li>
-        <li><p class="stat">$1,500</p><p>per ton of excess methane for large emitters under the Waste Emissions Charge. Set in statute, delayed to 2034.</p><p class="stat-source">— Clean Air Act §136(c); One Big Beautiful Bill Act, 2025</p></li>
+        <li><p class="stat">25+</p><p>federal standards require a formal Method 21 LDAR program, by EPA's 2007 count. The methane, BLM, and PHMSA rules came after.</p><p class="stat-source">— EPA LDAR guide; Assetas <a href="/ldar-rule-map">LDAR rule map</a>, 2026</p></li>
+        <li><p class="stat">$1,500</p><p>per ton of excess methane for large emitters under the Waste Emissions Charge. Set in statute, delayed to 2034.</p><p class="stat-source">— Clean Air Act §136(c), (g); One Big Beautiful Bill Act, 2025</p></li>
         <li><p class="stat">28x</p><p>Methane's Global Warming Potential. Every unit of methane is 28 units of carbon dioxide.</p><p class="stat-source">— 40 CFR 98, Table A-1</p></li>
       </ul>
       <div class="survey-map"><canvas class="survey-canvas" aria-hidden="true"></canvas><img class="survey-mark" src="/static/img/brand/assetas_icon_light-bg.svg" width="26" height="26" alt="" hidden></div>
@@ -131,7 +131,7 @@ cta:
             <div>
               <p class="mock-label">Ready to export</p>
               <ul class="mock-reports">
-                <li><b>GHGRP subpart W</b><span>e-GGRT</span><span class="mock-chip">Due Mar 31</span></li>
+                <li><b>GHGRP subpart W</b><span>e-GGRT</span><span class="mock-chip">Due Mar 10</span></li>
                 <li><b>NSPS OOOOb annual report</b><span>CEDRI</span><span class="mock-chip">Startup anniversary</span></li>
                 <li><b>Texas emissions inventory</b><span>STARS</span><span class="mock-chip">Due Mar 31</span></li>
                 <li><b>Colorado emission inventory</b><span>ONGAEIR</span><span class="mock-chip">Due Jun 30</span></li>
@@ -181,6 +181,26 @@ cta:
         <p>Equation W-30. Survey frequency and repair timelines come from NSPS OOOOb and state programs.</p>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="section" id="rule-map">
+  <div class="container">
+    {#- The LDAR rule map as a resource: the page and its PDF (static/files/ldar-rule-map.pdf, made by
+        tools/rule-map-pdf.mjs). Keep the as-of month here in step with the rule map's hero. -#}
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Know which rules reach each site. <span>Our LDAR rule map lists federal and state rules by segment, with status and sources, as of December 2026.</span></h2>
+      <ul class="statement-facts">
+        <li><h3>Federal rules</h3><p>NSPS OOOOa, OOOOb, and KKK, NESHAP CC, HH, and R, BLM 3179, and PHMSA Part 192, with what each requires.</p></li>
+        <li><h3>State rules</h3><p>Colorado Reg 7, CARB, 20.2.50 NMAC, Pennsylvania's RACT rules, and the other states that write their own.</p></li>
+        <li><h3>Status and sources</h3><p>Whether each rule is in force, the proposals pending against it, and a link to the rule text.</p></li>
+        <li><h3>By segment</h3><p>Upstream, midstream, and downstream, marked for every rule.</p></li>
+      </ul>
+      <div class="button-row">
+        <a class="button button--accent" href="/ldar-rule-map">See the LDAR rule map</a>
+        <a class="button button--outline" href="/static/files/ldar-rule-map.pdf">Download the PDF &#8599;</a>
+      </div>
+    </div>
   </div>
 </section>
 

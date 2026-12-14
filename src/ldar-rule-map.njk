@@ -11,8 +11,9 @@ cta:
     button: "See how LDAR works"
     url: /ldar
 ---
-{#- Hidden reference page: not in the navigation, but in the sitemap; linked from the /ldar stat row and /programs. Static content as of
-    November 19, 2026 (the hero shows the month and year): edit the rows, counts and dates here by hand, and recheck every status when you do.
+{#- Hidden reference page: not in the navigation, but in the sitemap; linked from /ldar (its stat row and its rule map panel, which
+    repeats the as-of month) and /programs. Static content as of
+    December 14, 2026 (the hero shows the month and year): edit the rows, counts and dates here by hand, and recheck every status when you do.
     The "Rules by segment" button links static/files/ldar-rule-map.pdf, the same tables as an Assetas reference guide:
     after any change to the tables or the as-of month, build and rerun `node tools/rule-map-pdf.mjs`, and commit the PDF. -#}
 <section class="hero hero--poster hero--product">
@@ -20,7 +21,7 @@ cta:
     <img fetchpriority="high" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" alt="">
   </div>
   <div class="container">
-    <h1 class="headline-run">Where the leak survey meets the rulebook. <span>Federal and state LDAR rules by segment, as of November 2026.</span></h1>
+    <h1 class="headline-run">Where the leak survey meets the rulebook. <span>Federal and state LDAR rules by segment, as of December 2026.</span></h1>
   </div>
 </section>
 
@@ -64,7 +65,7 @@ cta:
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">An LDAR program, repairs, and records on federal and tribal oil and gas leases.</td>
-            <td class="rule-state"><span class="rule-status rule-status--warn">Partly delayed</span><p class="rule-note">Repairs (3179.101) and records (3179.102) apply now. BLM is not enforcing the statewide program filing until Dec 10, 2026, and a June 24, 2026 proposal would replace subpart 3179.</p></td>
+            <td class="rule-state"><span class="rule-status rule-status--warn">In force, changes proposed</span><p class="rule-note">Repairs (3179.101) and records (3179.102) apply now. Statewide LDAR programs were due Dec 10, 2026, and no extension has been published. A June 24, 2026 proposal would replace subpart 3179.</p></td>
             <td class="rule-src"><a href="https://www.blm.gov/about/laws-and-regulations/2024-waste-prevention-rule" target="_blank" rel="noopener">BLM ↗</a><a href="https://www.federalregister.gov/documents/2026/06/24/2026-12738/royalty-for-oil-and-gas-lost-from-onshore-federal-and-indian-leases" target="_blank" rel="noopener">2026 proposal ↗</a></td>
           </tr>
           <tr>
@@ -73,7 +74,7 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">The same fugitive program for sites built on or before Dec 6, 2022, applied through state plans.</td>
-            <td class="rule-state"><span class="rule-status rule-status--off">Waiting on state plans</span><p class="rule-note">State plans are due Jan 22, 2027, extended from Mar 9, 2026.</p></td>
+            <td class="rule-state"><span class="rule-status rule-status--off">Waiting on state plans</span><p class="rule-note">State plans are due Jan 22, 2027, extended from Mar 9, 2026. On Nov 30, 2026, 24 states asked EPA to extend it again.</p></td>
             <td class="rule-src"><a href="https://www.epa.gov/system/files/documents/2025-11/fact-sheet_o-g_final-ifr_20251124.pdf" target="_blank" rel="noopener">EPA fact sheet, Nov 2025 ↗</a></td>
           </tr>
           <tr>
@@ -83,7 +84,7 @@ cta:
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">Reporting, not LDAR: leak survey results set reported equipment-leak emissions (Equation W-30). The longer since the last survey, the longer a leak counts as open.</td>
             <td class="rule-state"><span class="rule-status rule-status--warn">In force, suspension proposed</span><p class="rule-note">A September 2025 proposal would suspend reporting until reporting year 2034. Reporting year 2025 reports are due Mar 10, 2027.</p></td>
-            <td class="rule-src"><a href="https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03995.htm" target="_blank" rel="noopener">Feb 2026 rule ↗</a></td>
+            <td class="rule-src"><a href="https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03995.htm" target="_blank" rel="noopener">Feb 2026 rule ↗</a><a href="https://www.federalregister.gov/documents/2026/10/14/2026-20982" target="_blank" rel="noopener">Oct 2026 deadline rule ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>NESHAP CC</strong><code>40 CFR 63.648</code></td>
@@ -109,7 +110,7 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">Equipment-leak standards at gas processing plants that are major sources of HAP.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">An April 22, 2026 proposal would add methanol standards and revise "associated equipment." It is not final.</p></td>
             <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-63/subpart-HH" target="_blank" rel="noopener">eCFR ↗</a></td>
           </tr>
           <tr>
@@ -118,8 +119,8 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-what">Equipment leaks at bulk gasoline terminals and pipeline breakout stations. The 2024 amendments added semiannual OGI or Method 21 monitoring.</td>
-            <td class="rule-state"><span class="rule-status rule-status--warn">In force, under review</span><p class="rule-note">EPA opened a reconsideration of the gasoline distribution rules in 2026.</p></td>
-            <td class="rule-src"><a href="https://www.federalregister.gov/documents/2024/05/08/2024-04629/national-emission-standards-for-hazardous-air-pollutants-gasoline-distribution-technology-reviews" target="_blank" rel="noopener">2024 final rule ↗</a></td>
+            <td class="rule-state"><span class="rule-status rule-status--warn">In force, under review</span><p class="rule-note">EPA proposed a reconsideration of the gasoline distribution rules on Sept 28, 2026. It is not final.</p></td>
+            <td class="rule-src"><a href="https://www.federalregister.gov/documents/2024/05/08/2024-04629/national-emission-standards-for-hazardous-air-pollutants-gasoline-distribution-technology-reviews" target="_blank" rel="noopener">2024 final rule ↗</a><a href="https://www.federalregister.gov/documents/2026/09/28/2026-19774" target="_blank" rel="noopener">2026 proposal ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>NSPS GGG and GGGa</strong><code>40 CFR 60.590, 60.590a</code></td>
@@ -154,7 +155,7 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">OGI or Method 21 surveys and repair deadlines at well sites and compressor stations built or modified Sept 18, 2015 – Dec 6, 2022, plus gas plant equipment leaks.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">An October 2026 proposal would drop the Super Emitter program across OOOO through OOOOc.</p></td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">The October 29, 2026 proposal would drop the Super Emitter program across OOOO through OOOOc; comments close Dec 18, 2026.</p></td>
             <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-OOOOa" target="_blank" rel="noopener">eCFR ↗</a></td>
           </tr>
           <tr>
@@ -163,7 +164,7 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">Fugitive monitoring at every well site, centralized production facility, and compressor station built or modified after Dec 6, 2022: quarterly OGI at well sites with major equipment, monthly AVO at compressor stations.</td>
-            <td class="rule-state"><span class="rule-status rule-status--warn">In force, changes proposed</span><p class="rule-note">The October 29, 2026 proposal would move marginal well sites (15 boe a day or less) to quarterly AVO. Some deadlines moved to Jan 22, 2027.</p></td>
+            <td class="rule-state"><span class="rule-status rule-status--warn">In force, changes proposed</span><p class="rule-note">The October 29, 2026 proposal offers lighter monitoring options for marginal well sites; comments close Dec 18, 2026. Some deadlines moved to Jan 22, 2027.</p></td>
             <td class="rule-src"><a href="https://www.epa.gov/system/files/documents/2023-12/summary-of-key-requirements-table.pdf" target="_blank" rel="noopener">EPA requirements table ↗</a><a href="https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and" target="_blank" rel="noopener">2026 proposal ↗</a></td>
           </tr>
           <tr>
@@ -233,8 +234,8 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">LDAR at well production facilities and compressor stations since 2014. Frequency depends on emissions and on distance to occupied areas or disproportionately impacted communities.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">Revisions adopted in early 2026.</p></td>
-            <td class="rule-src"><a href="https://www.iea.org/policies/8857-colorado-regulation-no-7-control-of-ozone-precursors-and-control-of-hydrocarbons-via-oil-and-gas-emissions" target="_blank" rel="noopener">IEA summary ↗</a></td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">The final existing-source revisions and Colorado's EG OOOOc state plan were adopted Sept 18, 2026.</p></td>
+            <td class="rule-src"><a href="https://www.iea.org/policies/8857-colorado-regulation-no-7-control-of-ozone-precursors-and-control-of-hydrocarbons-via-oil-and-gas-emissions" target="_blank" rel="noopener">IEA summary ↗</a><a href="https://www.edf.org/media/colorado-becomes-first-state-fully-adopt-2024-epa-methane-standards" target="_blank" rel="noopener">EDF, Sept 2026 ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>Delaware</strong><code>7 DE Admin. Code 1124, §29.0, §32.0</code></td>
@@ -323,8 +324,8 @@ cta:
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-what">LDAR at well sites, tank batteries, gathering and boosting stations, gas plants, and transmission compressor stations, at a frequency set by each facility's VOC potential to emit.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
-            <td class="rule-src"><a href="https://stateline.org/2024/01/12/federal-rule-forces-oil-states-to-cut-planet-warming-methane-emissions/" target="_blank" rel="noopener">Stateline ↗</a></td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">A proposed 20.2.51 NMAC (methane: a super-emitter program and zero-emission pneumatics) went to hearing Dec 1–8, 2026; the board deliberates Dec 18.</p></td>
+            <td class="rule-src"><a href="https://stateline.org/2024/01/12/federal-rule-forces-oil-states-to-cut-planet-warming-methane-emissions/" target="_blank" rel="noopener">Stateline ↗</a><a href="https://www.env.nm.gov/air-quality/?p=150" target="_blank" rel="noopener">NMED, 20.2.51 ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>New York</strong><code>6 NYCRR Part 203, Subpart 203-7</code></td>
