@@ -22,5 +22,5 @@ export default {
   formAction: "https://api.web3forms.com/submit",
   formAccessKey: "c82ea54f-e7bf-4034-9d9c-912587998e52",
   // Trek app packages are published as a GitHub Release (they're too big for the repo).
-  trekRelease: "https://github.com/Assetas/Website/releases/download/trek-v4.0.2.0",
+  trekRelease: "https://github.com/Assetas/Website/releases/download/trek-v4.0.3.0",
 };
