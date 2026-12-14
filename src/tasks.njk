@@ -6,8 +6,8 @@ permalink: /tasks.html
 pageClass: page--spacious
 rail: true
 cta:
-  heading: "See a work order from schedule to sign-off."
-  text: "Thirty minutes on your maintenance and inspection schedule, and the tasks, owners, and close-out records it produces."
+  heading: "See a finding go from EHS to operations and back."
+  text: "Thirty minutes on one of your findings: who owns the fix, how it escalates, and the record that closes it."
   second: { button: "See the platform", url: "/platform" }
 ---
 {#- Tasks & Work Orders: the work itself (the schedule, the owner, the close-out), where /forms is the record a task
@@ -21,7 +21,7 @@ cta:
   {% include "partials/hero-schedule.njk" %}
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the work order meets its owner. <span>Scheduled from the asset, owned by one person, closed with the form that proves it.</span></h1>
+      <h1 class="headline-run">Where the work order meets its owner. <span>Scheduled from the asset, assigned to named owners, closed with the form that proves it.</span></h1>
     </div>
     <div class="hero-screen">
       <img fetchpriority="high" src="/static/img/home/flow/my-tasks.webp" width="1504" height="940" alt="My Tasks in Assetas, filtered to open tasks for Roberts, Jane: a winter maintenance program, an LDAR work order for Elm-02, a compressor start-up maintenance task, and a critical corrective action for a potential leak, each with its due date, priority, and status.">
@@ -32,12 +32,12 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Done means done on the record. <span>Each task carries its asset, its owner, and the form that closes it.</span></h2>
+      <h2 class="headline-run">Done means done on the record. <span>Each task carries its asset, its owners, and the form that closes it.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Scheduled from the asset</h3><p>Set the interval once, by calendar, runtime hours, or mileage, and each task is created on its date with its due date.</p></li>
-      <li><h3>One owner, one due date</h3><p>Every task has a type, a priority, a status, a primary assignee, and a reviewer. Who owns it is never a question.</p></li>
-      <li><h3>Closed with proof</h3><p>A task closes with the form that completes it, its photos, and its parts and labor, all filed on the asset.</p></li>
+      <li><h3>Named owners, one due date</h3><p>Every task has a type, a priority, a status, and its assignees by name, with a reviewer where the work needs one. Who owns it is never a question.</p></li>
+      <li><h3>Closed with proof</h3><p>A task closes with the form that completes it and its photos, all filed on the asset.</p></li>
     </ul>
   </div>
 </section>
@@ -52,12 +52,12 @@ cta:
     <div class="approach approach--narrow-lead approach--full-shots approach--bare">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/about/field-work-vernal-utah.webp" width="768" height="1024" loading="lazy" alt="">
-        <h2 class="headline-run">One leak, two teams, one record. <span>EHS finds it, operations fixes it, EHS signs it off.</span></h2>
+        <h2 class="headline-run">One finding, two teams, one record. <span>EHS finds it, operations fixes it, EHS signs it off.</span></h2>
         <a class="text-action" href="/workflows">See Workflow Automation</a>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>EHS logs the finding. <span>The LDAR inspection records a leak. When it's submitted, a repair work order opens on the component, linked to the inspection that triggered it, with the repair form attached and the repair clock running.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>EHS logs the finding. <span>The LDAR inspection records a leak. When it's submitted, a repair work order opens on the component, linked to the inspection that triggered it, with the repair form attached.</span></h3></div>
           <img class="approach-shot" src="/static/img/home/flow/task-ldar.webp" width="1504" height="940" loading="lazy" alt="The LDAR work order for Elm-02, tag ID 12345, separator connector: normal priority, in progress, triggered by the LDAR inspection of the Elm-02 Production Facility on 2025-04-08, with a Leak Repair Form, due 2026-11-25.">
         </li>
         <li class="approach-step" style="--i: 1">
@@ -89,7 +89,7 @@ cta:
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span><h3>Inspection findings</h3><p>A failed answer on a <a class="text-link" href="/forms">Smart Form</a> opens its corrective action task, with the form linked as its trigger.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Permit limits</h3><p>A <a class="text-link" href="/compliance">permit requirement</a>, such as a rolling 12-month VOC limit, opens a corrective action task when it's exceeded.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span><h3>Agency deadlines</h3><p>Filing clocks, such as ECMC Form 17 within 10 days of a <a class="text-link" href="/bradenhead">bradenhead test</a>, become tasks with an owner.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Sensor alarms</h3><p>A vibration alarm or a low oil pressure reading opens condition-based work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Sensor alarms</h3><p>A vibration alarm opens condition-based work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>Rules and escalation</h3><p><a class="text-link" href="/workflows">Workflow Automation</a> routes each task by location and role, and escalates it as the due date nears.</p></li>
     </ul>
   </div>
@@ -143,7 +143,7 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Reviewer sign-off</h3>
-          <p>Name a reviewer on the task. Their sign-off closes it, and the form behind it is marked closed.</p>
+          <p>Name a reviewer on the task. Their sign-off on the form closes the task.</p>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
@@ -154,8 +154,8 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Parts &amp; labor</h3>
-          <p>Parts and labor go on the work order and stay in the asset's completion history.</p>
-          <a class="rail-card-go" href="/assets"><span class="visually-hidden">See the asset registry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <p>On Enterprise, parts and labor go on the work order and stay in the asset's completion history.</p>
+          <a class="rail-card-go" href="/pricing"><span class="visually-hidden">See pricing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
     </div>
@@ -187,7 +187,7 @@ cta:
       </details>
       <details>
         <summary>Where does a closed task go?</summary>
-        <div><p>It stays on the asset it was done to, with its assignees, form, photos, parts, and labor, so the maintenance history is the record.</p></div>
+        <div><p>It stays on the asset it was done to, with its assignees, form, and photos, so the maintenance history is the record. On Enterprise, its parts and labor stay with it.</p></div>
       </details>
     </div>
   </div>
