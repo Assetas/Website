@@ -197,3 +197,17 @@ if (stats.length && "IntersectionObserver" in window && !window.matchMedia("(pre
   }, { threshold: 0.6 });
   counters.forEach((_, el) => watch.observe(el));
 }
+
+// Campaign source: a page opened with UTM parameters saves them, with the page they landed on, for the rest of the
+// tab's session (sessionStorage "assetas_utm"), so they survive the click through to /contact. The contact form copies
+// them into its hidden fields (src/contact.njk). A later landing with UTMs replaces them; one without keeps them.
+(() => {
+  try {
+    const params = new URLSearchParams(location.search);
+    const keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+    if (!keys.some((k) => params.get(k))) return;
+    const saved = { landing_page: location.pathname };
+    keys.forEach((k) => { if (params.get(k)) saved[k] = params.get(k); });
+    sessionStorage.setItem("assetas_utm", JSON.stringify(saved));
+  } catch (e) {} // storage blocked: the form just goes without a source
+})();

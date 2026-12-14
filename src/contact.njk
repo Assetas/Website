@@ -32,6 +32,14 @@ beacon: true
       <input type="hidden" name="from_name" value="Assetas website">
       <input type="hidden" name="redirect" value="{{ '/contact-thanks' | absoluteUrl }}">
       <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
+      {#- Campaign source, filled by the script after the form from the UTMs menu.js saved for this session (or this
+          page's own URL); empty when the visitor came without them. -#}
+      <input type="hidden" name="utm_source">
+      <input type="hidden" name="utm_medium">
+      <input type="hidden" name="utm_campaign">
+      <input type="hidden" name="utm_content">
+      <input type="hidden" name="utm_term">
+      <input type="hidden" name="landing_page">
 
       <fieldset class="form-group">
         <legend class="visually-hidden">What can we help with?</legend>
@@ -87,13 +95,32 @@ beacon: true
       {%- endif %}
       <button class="button button--submit" type="submit"{% if not site.formAction %} disabled{% endif %}>Send message</button>
     </form>
-    {#- A link can preselect the topic: ?topic=demo, sales or support (the header's and footer's "Book a demo" use demo). -#}
+    {#- A link can preselect the topic: ?topic=demo, sales or support (the header's and footer's "Book a demo" use demo).
+        The second script fills the campaign-source fields. -#}
     <script>
       (function () {
         var topics = { demo: "Book a demo", sales: "Sales question", support: "User support" };
         var pick = topics[new URLSearchParams(location.search).get("topic")];
         var input = pick && document.querySelector('.segmented input[value="' + pick + '"]');
         if (input) input.checked = true;
+      })();
+      // Campaign source: this inline script runs before the deferred menu.js, so UTMs on /contact's own URL are
+      // read here (landing_page is then /contact); otherwise it uses what menu.js saved on the landing page.
+      (function () {
+        var form = document.querySelector(".contact-form");
+        var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+        var params = new URLSearchParams(location.search);
+        var source = {};
+        if (keys.some(function (k) { return params.get(k); })) {
+          source.landing_page = location.pathname;
+          keys.forEach(function (k) { if (params.get(k)) source[k] = params.get(k); });
+        } else {
+          try { source = JSON.parse(sessionStorage.getItem("assetas_utm") || "{}"); } catch (e) {}
+        }
+        Object.keys(source).forEach(function (k) {
+          var input = form && form.querySelector('input[type="hidden"][name="' + k + '"]');
+          if (input) input.value = String(source[k]);
+        });
       })();
     </script>
   </div>
