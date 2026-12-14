@@ -3205,8 +3205,9 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach { display: grid; overflow: clip; border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .approach--bare { background: none; }  /* no gray field: the step cards sit on the white section (/tasks), the lead panel and cards flush with the container */
 @media (max-width: 63.99rem) { .approach--bare .approach-steps { padding-inline: 0; } }  /* stacked: the cards run the container's width */
+.approach--bare .approach-step { border-color: color-mix(in srgb, var(--color-border-input) 55%, var(--color-border)); }  /* on white, with no gray field to set them off, the cards take the darker outline of the /tasks hero screen */
 @media (min-width: 64rem) { .approach--bare .approach-lead { margin-left: 0; } .approach--bare .approach-steps { padding-right: 0; } }
-.approach-lead { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); background: var(--color-dark-deep); color: var(--color-on-dark); }
+.approach-lead { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); background: var(--color-dark-deep); color: var(--color-on-dark); }  /* overflow: clip, so the photo and its wash follow the rounded corners */
 .approach-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
 .approach-photo--right { object-position: right center; }  /* a landscape photo whose subject is at its right edge (/ghg) */
 .approach-lead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, var(--color-dark-deep)); }
