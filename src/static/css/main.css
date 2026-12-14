@@ -3203,10 +3203,6 @@ button.tour-step:hover { background: var(--color-section-alt); }
    stack. The block uses overflow: clip, not hidden, so the sticky parts still follow the page. */
 .stat-row--formats + .approach { margin-top: var(--space-5); }  /* the rule anatomy above the steps (/workflows) */
 .approach { display: grid; overflow: clip; border-radius: var(--radius-lg); background: var(--color-section-alt); }
-.approach--bare { background: none; }  /* no gray field: the step cards sit on the white section (/tasks), the lead panel and cards flush with the container */
-@media (max-width: 63.99rem) { .approach--bare .approach-steps { padding-inline: 0; } }  /* stacked: the cards run the container's width */
-.approach--bare .approach-step { border-color: color-mix(in srgb, var(--color-border-input) 55%, var(--color-border)); }  /* on white, with no gray field to set them off, the cards take the darker outline of the /tasks hero screen */
-@media (min-width: 64rem) { .approach--bare .approach-lead { margin-left: 0; } .approach--bare .approach-steps { padding-right: 0; } }
 .approach-lead { position: relative; isolation: isolate; overflow: clip; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); padding: var(--space-5) var(--space-4); background: var(--color-dark-deep); color: var(--color-on-dark); }  /* overflow: clip, so the photo and its wash follow the rounded corners */
 .approach-photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; opacity: 0.28; }
 .approach-photo--right { object-position: right center; }  /* a landscape photo whose subject is at its right edge (/ghg) */
@@ -3541,18 +3537,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .approach--full-shots .approach-shot { width: calc(100% - var(--num-col) - var(--num-gap)); max-width: none; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
 .approach--full-shots .mock.approach-shot { padding: var(--space-3); font-size: var(--text-small); }  /* a drawn panel in place of a screen (step 5) */
 .approach--full-shots .mock.approach-shot .mock-rules { margin-bottom: 0; }
-/* A device cut-out (/tasks, the Trek tablet): it brings its own bezel, so no frame, a soft drop shadow instead, and
-   at most 24rem wide on a narrow card so the tall tablet doesn't fill the screen */
-.approach--full-shots .approach-shot--device { width: auto; max-width: min(24rem, calc(100% - var(--num-col) - var(--num-gap))); border: 0; border-radius: 0; box-shadow: none; background: none; filter: var(--shadow-cutout-light); }
-/* A drawn card (/tasks, the /workflows escalation and handoff cards): it has its own frame, so none is added, and it shows
-   whole, at most 30rem wide, with the soft shadow the drawn cards carry elsewhere */
-.approach--full-shots .approach-shot--drawn { width: auto; max-width: min(30rem, calc(100% - var(--num-col) - var(--num-gap))); border: 0; border-radius: 0; box-shadow: none; background: none; }
 @media (min-width: 64rem) {
   .approach--full-shots .approach-step { height: min(46rem, calc(100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip))); }
   .approach--full-shots .approach-step:last-child { height: calc(min(46rem, 100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip)) + var(--space-4) * 2); }
   .approach--full-shots .approach-step:last-child > .approach-shot { margin-bottom: calc(var(--space-4) * 2); }  /* ends at the same line as the others while pinned */
   .approach--full-shots img.approach-shot { flex: 0 1 auto; object-fit: cover; object-position: left top; }
-  .approach--full-shots img:is(.approach-shot--device, .approach-shot--drawn) { object-fit: contain; }  /* the whole tablet or card, scaled to the room left */
   .approach--full-shots .mock.approach-shot { flex: none; }  /* a drawn panel keeps its own height */
 }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
@@ -3581,7 +3570,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach-step:last-child { height: calc(var(--step-height) + var(--space-4) * 2); }
 }
 
-/* Horizontal stack (/forms "One form engine"; static/js/hstack.js), after Stripe's "What's happening": arrows above,
+/* Horizontal stack (/forms "One form engine", /tasks "One finding, two teams"; static/js/hstack.js), after Stripe's "What's happening": arrows above,
    then one row of panels. The active one takes the room left over, with its caption (a headline run) under it; the
    panels after it narrow to slivers on its right (data-d 1, 2, 3+), and the ones before it collapse to nothing on the
    left, so stepping forward slides the row along. Each stage is a tinted gradient (--tone-a, --tone-b) holding one
@@ -3595,6 +3584,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
               linear-gradient(160deg, var(--tone-a, var(--color-chart-highlight)), var(--tone-b, var(--color-brand))); }
 .hstack-shot { position: absolute; left: 50%; top: var(--space-5); width: clamp(16rem, 6rem + 22vw, 28rem);  /* tall enough that even the shortest screen (848 x 1077) runs off the stage's bottom */ max-width: none; height: auto; transform: translateX(-50%); border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--shadow-float); }
 .hstack-shot--wide { left: var(--space-5); width: clamp(22rem, 10rem + 55vw, 60rem); transform: none; }  /* a desktop screen: sits left and runs off the bottom */
+.hstack-shot--device { width: clamp(14rem, 4rem + 18vw, 22rem); border-radius: 0; box-shadow: none; filter: var(--shadow-cutout-light); }  /* a device cut-out (/tasks, the Trek tablet): it brings its own bezel, so no frame or box shadow, a drop shadow that follows its shape */
+.hstack-shot--card { top: 50%; width: clamp(16rem, 8rem + 24vw, 30rem); border-radius: var(--radius-lg); transform: translate(-50%, -50%); }  /* a drawn card (/tasks, the /workflows cards): shorter than the stage, so it sits whole in the middle, its corners rounded all round */
+.hstack.is-live .hstack-slide:not([data-d="0"]) .hstack-shot--card { top: var(--space-5); transform: none; }  /* on a sliver, its top left corner, like the screens */
 .hstack-caption { margin: var(--space-3) 0 0; max-width: 44rem; font-size: var(--text-lead); line-height: 1.4; color: var(--color-muted); }
 .hstack-caption b { font-weight: 600; color: var(--color-text); }
 .hstack.is-live .rail-controls { margin-bottom: var(--space-3); }

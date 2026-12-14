@@ -1,4 +1,4 @@
-/* Horizontal stack (/forms "One form engine"), after Stripe's "What's happening": one wide panel with its caption,
+/* Horizontal stack (/forms "One form engine", /tasks "One finding, two teams"), after Stripe's "What's happening": one wide panel with its caption,
    and the panels after it stacked to its right as narrowing slivers. Loaded only on pages with `hstack: true`.
 
    Markup: .hstack > .rail-controls (two .rail-btn buttons, data-hstack="prev" / "next") + ol.hstack-track >
