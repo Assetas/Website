@@ -14,7 +14,7 @@ cta:
     url: "/platform"
 videos: ["creating-a-new-form"]
 ---
-{#- Hero, then the form film rising into it (as on home), the horizontal stack, capability cards and module links, feature rail, client story, QR codes. The
+{#- Hero, then the form film rising into it (as on home), the horizontal stack, the same forms in other sectors, capability cards and module links, feature rail, client story, QR codes. The
     hero and capability images are drawn cards (sample data), not product screens. Backgrounds as on /platform: the
     capability cards on the faint wash, the QR codes on the gray band, everything else white. -#}
 {#- The brush behind the visual: .hero--brush; the room for the film: .hero--film (both in main.css). -#}
@@ -87,6 +87,25 @@ videos: ["creating-a-new-form"]
         </li>
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The clipboard looks the same everywhere. <span>Paper inspections get typed in late, if at all. Stormwater crews, installation DPWs, transit agencies, and safety leads capture theirs once, on the asset.</span></h2>
+    </div>
+    {#- One example per sector beyond oil & gas (the stack above and the client story below are already oil & gas), each in
+        the words its own page uses: /stormwater, /municipality, /defense, /infrastructure, /industrial-hygiene,
+        /health-safety. The lead's first sentence is /industry's. Keep them in step; /tasks has the same section for work orders. -#}
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p>A 0.25-inch storm recorded in the form opens the <a class="text-link" href="/stormwater">post-storm inspection</a>, due within 24 hours. Each deficiency goes out as a corrective action with a due date.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works &amp; utilities</h3><p><a class="text-link" href="/municipality">Backflow and facility checklists</a> built from the PDFs you file today, each saved to its asset.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">Facility inspections and service orders</a> built from your own checklists, each saved to the building or system.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Bridges, substations &amp; transit</h3><p>Every bridge, substation, and plant asset <a class="text-link" href="/infrastructure">scored the same way from field inspections</a>, with DOT inspection reports beside each transit unit's maintenance records.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>Monthly extinguisher inspections, <a class="text-link" href="/industrial-hygiene">bump tests, and fit tests</a> captured in Trek. A unit that fails its bump test is marked out of service.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/health-safety.svg' | url }})" aria-hidden="true"></span><h3>Incident reports</h3><p>The form captures the 1904.7 facts, so your safety lead makes the recordability call once. <a class="text-link" href="/health-safety">Forms 300, 300A, and 301</a> build from the same case records.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -205,7 +224,7 @@ videos: ["creating-a-new-form"]
     <div class="proof-story">
       <div class="proof-story-head">
         <h2 class="headline-run">No paper left in the field. <span>What changed when Laramie Energy dropped the clipboard.</span></h2>
-        <p>Laramie Energy moved its Colorado field crews off paper in nine months: inspections, maintenance tickets, and incident reports run offline in Trek on Smart Forms and Tasks &amp; Work Orders, routed by Workflow Automation, and reported through Compliance &amp; Emissions.</p>
+        <p>Laramie Energy moved its Colorado field crews off paper in nine months: inspections, maintenance tickets, and incident reports run offline in Trek on Smart Forms and Tasks &amp; Work Orders, routed by Workflow Automation, and reported through Compliance and Emissions.</p>
       </div>
       <div class="proof-story-bar">
         <p class="proof-story-brand"><img src="/static/img/logos/laramie-energy.webp" width="154" height="188" alt="">Laramie Energy took its field crews off paper.</p>
