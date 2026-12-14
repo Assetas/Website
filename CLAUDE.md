@@ -135,26 +135,29 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 **Voice:** an operator who has been through an audit: confident, plain, specific, a little dry. Not a software marketer.
 - Name the real thing (berm, wellhead, work order, PE stamp, 40 CFR 98 subpart W, PHMSA, NPDES, DoDI 4151.22), not "solutions" or "seamless".
 - Short declarative sentences; fragments are fine ("One data model. Full audit trail."). State the reader's problem first, then what Assetas does.
-- Back every claim with a sourced number, a named regulation or a named client.
-- No hype words (best-in-class, cutting-edge, revolutionary, unlock, empower, leverage, game-changer) and no exclamation marks.
+- Back every claim with a sourced number, a named regulation or a named client. A stat that claims an outcome (a percentage, a dollar figure, time saved) carries a `.stat-source` naming its client or document; without one, it stays off the page. A `.stat` holds a figure; a word such as "Trigger" or "XML" is a label, not a stat.
+- No hype words (best-in-class, cutting-edge, revolutionary, unlock, empower, leverage, game-changer, seamless, streamline, elevate, easily) and no exclamation marks.
+- Quote clients word for word. Shorten only with an ellipsis or [brackets], and choose a passage that keeps these rules. One quote has one wording on every page that uses it.
 - "You/your" for the reader, "we" for Assetas, "clients" for customers.
 - AI is a tool that works on the record: say what each model does and what data it reads.
 - Reuse these lines rather than inventing slogans: *Where X meets Y*; one record / one data model / one source of truth; capture once, report from the same record; from the field to the filing; audit-ready by default, not rebuilt when the auditor calls; offline, timestamped, geotagged field capture.
 
 | Element | Pattern |
 |---|---|
-| H1 | "Where X meets Y." (X operational, Y accountability, both concrete), or a two-voice headline run |
-| Headline run (H1, H2, section heads) | A bold sentence-case statement ending in a period, then its explanation in the softer voice (`<span>`, or `<em>` in the hero statement). It replaces a separate eyebrow and lead |
+| H1 | Home and Platform systems: "Where X meets Y." (X operational, Y accountability, both concrete), or a two-voice headline run. Program system: two parallel claims, "Every X. *Every Y.*" ("Every BMP inspected. *Every fix closed before the next storm.*") |
+| Headline run (H1, H2, section heads) | A bold sentence-case statement ending in a period, then its explanation in the softer voice (`<span>`, or `<em>` in the hero statement). It replaces a separate eyebrow and lead. Every section head is one, the rules and FAQ sections included: "Built on the permits your sites hold." The FAQ head names who asks ("What security reviewers ask."), never "FAQ" |
+| Closing band | Heading: a "See …" sentence naming what the reader will see in the demo, ending in a period ("See a PHA from setup to sign-off."). Text: one sentence |
+| Menu intro (`nav.json`) | Title: sentence-case statement, no period. Text: one sentence |
 | H3, card title | Sentence-case noun phrase, no period |
 | Explanation / lead | 1–2 sentences, ≤ ~35 words: what it does and for whom |
 | Card text | 1–2 sentences, ≤ ~30 words |
-| Buttons | Sentence case. Main: "Book a demo" → `/contact`. Second: "See the platform" or a specific "See how it works". End links to documents or other sites with ↗ |
+| Buttons | Sentence case, from this list. Main: "Book a demo" → `/contact?topic=demo#contact`, which preselects the form's demo topic. Second: "See the platform" or a specific "See how it works". Technical pages may use "Talk to an engineer"; `/pricing` uses "Get a quote". Add a label only when none of these fits. End links to documents or other sites with ↗ |
 | Links | Say where they go ("Explore oil & gas"). Give any "Learn more" you keep a `visually-hidden` suffix naming its target |
-| Title | "<What it is> \| Assetas", under 60 characters, naming the page's search query |
+| Title | "<What it is> \| Assetas" in Title Case, under 60 characters, naming the page's search query |
 | Description | 120–160 characters naming the record types or regulations; no call to action |
 | Alt text | What the image shows in its operational context; no "image of". Decorative images get `alt=""` |
 
-**Mechanics:** American English and the Oxford comma. A spaced em dash ( — ) for asides. "&" in titles, nav labels and headings; "and" in sentences. Numerals for stats. Write regulations and agencies the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb), and don't expand acronyms the sector uses daily. Capitalize product and module names: Assetas, Trek, Assets, Smart Forms & Tasks, Workflow Automation, Compliance & Emissions.
+**Mechanics:** American English and the Oxford comma. A spaced em dash ( — ) for asides. "&" in titles, nav labels and headings; "and" in sentences. Numerals for stats. Straight apostrophes ('), curly quotation marks (“ ”). No all-caps headings, legal pages included. Write regulations, agencies and standards the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb, Zero Trust), with "subpart" lowercase in sentences (subpart W), and don't expand acronyms the sector uses daily. Capitalize Assetas, Trek and each Platform page's name as `nav.json` writes it (Assets, Smart Forms & Tasks, Compliance, Telemetry, Emissions, AI Assistants, Reporting, Workflow Automation). Features inside a module stay lowercase: anomaly detection, audit trail, repair clock.
 
 **Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and tell the user.
 
