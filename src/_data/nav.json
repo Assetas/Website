@@ -47,7 +47,8 @@
       },
       "children": [
         { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry" },
-        { "label": "Smart Forms & Tasks", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos, GPS, and signatures, filed on the asset" },
+        { "label": "Smart Forms", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos, GPS, and signatures, filed on the asset" },
+        { "label": "Tasks & Work Orders", "url": "/tasks", "icon": "menu/tasks.svg", "blurb": "Scheduled, assigned, and closed out on the asset they're for" },
         { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits and agency obligations mapped to the assets they govern" },
         { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset, with anomaly detection" },
         { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
@@ -86,9 +87,9 @@
       "heading": "Platform",
       "links": [
         { "label": "Assets", "url": "/assets" },
-        { "label": "Smart Forms & Tasks", "url": "/forms" },
+        { "label": "Smart Forms", "url": "/forms" },
+        { "label": "Tasks & Work Orders", "url": "/tasks" },
         { "label": "Compliance", "url": "/compliance" },
-        { "label": "Telemetry", "url": "/telemetry" },
         { "label": "See the platform", "url": "/platform", "more": true }
       ]
     },

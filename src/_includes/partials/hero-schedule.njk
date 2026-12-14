@@ -1,0 +1,27 @@
+{#- The schedule behind the /tasks hero (.hero--schedule in main.css): day columns, ten rows of task bars, and a
+    "today" line. Each bar's row (--r), start (--x) and length (--w) are percentages of the box; --d is its delay in
+    seconds within the loop, shuffled so the bars arrive in no order a reader can follow. Every bar ends in a marker:
+    a check (closed) by default, or an exclamation mark on .is-late (escalated, in amber). .is-done marks a bar that
+    ends before today, drawn paler; the tone classes (.is-a to .is-c) pick the brand blue, light blue or steel blue,
+    as the /compliance streams do. -#}
+<div class="hero-schedule" aria-hidden="true">
+  <span class="is-a is-done" style="--r: 0; --x: 50; --w: 10; --d: 3.5"></span>
+  <span class="is-b" style="--r: 0; --x: 76; --w: 16; --d: 1"></span>
+  <span class="is-c is-done" style="--r: 1; --x: 38; --w: 22; --d: 6.5"></span>
+  <span class="is-late" style="--r: 1; --x: 70; --w: 22; --d: 0"></span>
+  <span class="is-a" style="--r: 2; --x: 56; --w: 32; --d: 5"></span>
+  <span class="is-b is-done" style="--r: 3; --x: 44; --w: 14; --d: 2.5"></span>
+  <span class="is-c" style="--r: 3; --x: 66; --w: 12; --d: 8"></span>
+  <span class="is-late" style="--r: 4; --x: 58; --w: 24; --d: 1.5"></span>
+  <span class="is-a is-done" style="--r: 5; --x: 36; --w: 20; --d: 5.5"></span>
+  <span class="is-b" style="--r: 5; --x: 64; --w: 28; --d: 4"></span>
+  <span class="is-c is-done" style="--r: 6; --x: 48; --w: 12; --d: 0.5"></span>
+  <span class="is-a" style="--r: 6; --x: 74; --w: 18; --d: 7"></span>
+  <span class="is-b is-done" style="--r: 7; --x: 28; --w: 26; --d: 3"></span>
+  <span class="is-late" style="--r: 7; --x: 60; --w: 14; --d: 8.5"></span>
+  <span class="is-a is-done" style="--r: 8; --x: 42; --w: 18; --d: 2"></span>
+  <span class="is-c" style="--r: 8; --x: 78; --w: 14; --d: 6"></span>
+  <span class="is-c is-done" style="--r: 9; --x: 32; --w: 18; --d: 4.5"></span>
+  <span class="is-b" style="--r: 9; --x: 58; --w: 24; --d: 7.5"></span>
+  <i class="hero-schedule-today" style="--x: 62"></i>
+</div>
