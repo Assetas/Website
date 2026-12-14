@@ -96,13 +96,25 @@ beacon: true
       <button class="button button--submit" type="submit"{% if not site.formAction %} disabled{% endif %}>Send message</button>
     </form>
     {#- A link can preselect the topic: ?topic=demo, sales or support (the header's and footer's "Book a demo" use demo).
-        The second script fills the campaign-source fields. -#}
+        On send, the same slug goes on the thank-you URL (/contact-thanks?topic=demo), so the LinkedIn conversion
+        "Demo request (site)" can match topic=demo and skip sales and support messages. Without JS the redirect stays
+        plain /contact-thanks. The second script fills the campaign-source fields. -#}
     <script>
       (function () {
         var topics = { demo: "Book a demo", sales: "Sales question", support: "User support" };
         var pick = topics[new URLSearchParams(location.search).get("topic")];
         var input = pick && document.querySelector('.segmented input[value="' + pick + '"]');
         if (input) input.checked = true;
+
+        var form = document.querySelector(".contact-form");
+        var redirect = form && form.querySelector('input[name="redirect"]');
+        if (!redirect) return;
+        var base = redirect.value;
+        form.addEventListener("submit", function () {
+          var checked = form.querySelector('input[name="Topic"]:checked');
+          var slug = checked && Object.keys(topics).filter(function (k) { return topics[k] === checked.value; })[0];
+          redirect.value = base + (slug ? "?topic=" + slug : "");
+        });
       })();
       // Campaign source: this inline script runs before the deferred menu.js, so UTMs on /contact's own URL are
       // read here (landing_page is then /contact); otherwise it uses what menu.js saved on the landing page.
