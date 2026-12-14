@@ -12,7 +12,9 @@ cta:
     url: /ldar
 ---
 {#- Hidden reference page: not in the navigation, but in the sitemap; linked from the /ldar stat row and /programs. Static content as of
-    November 19, 2026 (the hero shows the month and year): edit the rows, counts and dates here by hand, and recheck every status when you do. -#}
+    November 19, 2026 (the hero shows the month and year): edit the rows, counts and dates here by hand, and recheck every status when you do.
+    The "Rules by segment" button links static/files/ldar-rule-map.pdf, the same tables as an Assetas reference guide:
+    after any change to the tables or the as-of month, build and rerun `node tools/rule-map-pdf.mjs`, and commit the PDF. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" alt="">
@@ -33,6 +35,7 @@ cta:
       <li><p class="stat">4</p><p>federal LDAR rules reach downstream refineries and petrochemical plants. 11 states add their own.</p></li>
     </ul>
     <p class="note-ref">Subpart W (40 CFR 98.233(q)) turns leak survey results into reported emissions. EPA proposed in September 2025 to suspend it until reporting year 2034; reporting year 2025 reports are due March 10, 2027.</p>
+    <div class="button-row"><a class="button button--outline" href="/static/files/ldar-rule-map.pdf">Download the rule map (PDF) &#8599;</a></div>
   </div>
 </section>
 
