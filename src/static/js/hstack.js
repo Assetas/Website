@@ -1,10 +1,11 @@
 /* Horizontal stack (/forms "One form engine", /tasks "One finding, two teams"), after Stripe's "What's happening": one wide panel with its caption,
-   and the panels after it stacked to its right as narrowing slivers. Loaded only on pages with `hstack: true`.
+   and at most two other panels beside it as narrowing slivers. Loaded only on pages with `hstack: true`.
 
    Markup: .hstack > .rail-controls (two .rail-btn buttons, data-hstack="prev" / "next") + ol.hstack-track >
    li.hstack-slide, each a button.hstack-stage (the picture) and a p.hstack-caption. The script adds .is-live, sets
-   data-d on every slide (its distance from the active one: negative ones collapse to the left, 1, 2 and 3+ narrow
-   to the right; the widths are in main.css), and wires the arrows, a click on a sliver, and the left and right arrow
+   data-d on every slide: 0 on the active one; on the two slivers, their distance from it (1 and 2 on its right,
+   or -1 and -2 on its left when the right runs out, so the last panels show their slivers on the left); "x" on
+   every other slide, which collapses; .is-edge on the rightmost one shown (the widths are in main.css), and wires the arrows, a click on a sliver, and the left and right arrow
    keys while the track has focus. Without it the slides run as a plain row of cards that scrolls sideways. */
 (function () {
   [].forEach.call(document.querySelectorAll(".hstack"), function (stack) {
@@ -17,14 +18,18 @@
     var active = 0;
     function show(i) {
       active = Math.max(0, Math.min(slides.length - 1, i));
+      /* the two slivers: the nearest panels, the right side first */
+      var shown = [1, 2, -1, -2].filter(function (d) { return slides[active + d]; }).slice(0, 2);
       slides.forEach(function (slide, k) {
         var d = k - active;
-        slide.setAttribute("data-d", d > 3 ? 3 : d);
+        var on = d === 0 || shown.indexOf(d) !== -1;
+        slide.setAttribute("data-d", on ? d : "x");
+        slide.classList.toggle("is-edge", on && d === Math.max.apply(null, shown.concat(0)));  /* the rightmost one shown: no gap after it */
         slide.classList.toggle("is-active", d === 0);
         var stage = slide.querySelector(".hstack-stage");
         if (stage) {
           stage.setAttribute("aria-current", d === 0 ? "true" : "false");
-          stage.tabIndex = d === 0 ? -1 : 0;  /* the active panel needs no button stop */
+          stage.tabIndex = d === 0 || !on ? -1 : 0;  /* the active panel needs no button stop, and a collapsed one can't be seen */
         }
         slide.querySelector(".hstack-caption").setAttribute("aria-hidden", d === 0 ? "false" : "true");
       });

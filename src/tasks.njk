@@ -14,8 +14,8 @@ cta:
 {#- Tasks & Work Orders: the work itself (the schedule, the owner, the close-out), where /forms is the record a task
     closes with and /workflows the rules that open, route and escalate tasks. Keep the three from repeating.
     The schedule hero (headline beside the My Tasks screen, over a planner's board that keeps drawing itself in, with a pause button); what a
-    task carries, led by the problem (three runs, on the page's one gray band); one LDAR finding handed between EHS
-    and operations (the /forms horizontal stack, .hstack); the same task in other sectors, each linked to its page; where
+    task carries, led by the problem (three runs, on the page's one gray band); six kinds of task (the /forms
+    horizontal stack, .hstack); the same task in other sectors, each linked to its page; where
     tasks come from, linked to each source's page; the planner's features (plain rail); two client stories (the /assets
     carousel); FAQ; the closing band. The product screens are from the demo account, shared with home's film (img/home/flow);
     re-export them together. The escalation and handoff cards are /workflows' drawn cards (img/workflows). -#}
@@ -56,46 +56,63 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One finding, two teams, one record. <span>EHS finds it, operations fixes it, EHS signs it off.</span></h2>
+      <h2 class="headline-run">Every kind of work, one task record. <span>Maintenance, compliance, inspections, and escalations are assigned, worked, and closed the same way, in the office and in the field.</span></h2>
     </div>
-    {#- One LDAR finding handed between EHS and operations, in the /forms horizontal stack (.hstack in main.css,
-        static/js/hstack.js), each stage in its own tones: amber for the escalation. Panels 1 and 2 are product screens
-        (Elm-02, the demo account; the work order a desktop screen, --wide; Trek a tablet cut-out, --device); panels 3
-        and 4 are /workflows' drawn cards (Elm Ridge Gas Plant, WO-33915, sample data; --card), so the captions name
-        no site or tag. -#}
-    <div class="hstack" role="group" aria-label="One LDAR finding from EHS to operations and back">
+    {#- The /forms horizontal stack (.hstack in main.css, static/js/hstack.js), each stage in its own tones, amber for the
+        escalation. Real screens from the demo account (img/tasks, imported 848 px wide; Trek 555), except panel 1,
+        the hero's My Tasks screen, and panel 5, /workflows' drawn escalation card (sample data). Panel 4 is a
+        sequence (.hstack-seq): the crane review task, a tap on its triggering form link, then the inspection form
+        slides in and pans down. .hstack--screens widens and outlines the screens; the tall task screens (--pan) pan
+        down and back; the Trek phone stays still. Every moving panel takes data-loop for a pause button. -#}
+    <div class="hstack hstack--screens" role="group" aria-label="Kinds of tasks in Assetas">
       <div class="rail-controls">
-        <button class="rail-btn" type="button" data-hstack="prev" aria-label="Previous step">
+        <button class="rail-btn" type="button" data-hstack="prev" aria-label="Previous task">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
         </button>
-        <button class="rail-btn" type="button" data-hstack="next" aria-label="Next step">
+        <button class="rail-btn" type="button" data-hstack="next" aria-label="Next task">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
         </button>
       </div>
       <ol class="hstack-track" tabindex="0">
-        <li class="hstack-slide">
-          <button class="hstack-stage" type="button" aria-label="Show step 1, EHS logs the finding">
-            <img class="hstack-shot hstack-shot--wide" src="/static/img/home/flow/task-ldar.webp" width="1504" height="940" loading="lazy" alt="The LDAR work order for Elm-02, tag ID 12345, separator connector: normal priority, in progress, triggered by the LDAR inspection of the Elm-02 Production Facility on 2025-04-08, with a Leak Repair Form, due 2026-11-25.">
+        <li class="hstack-slide" style="--tone-a: var(--color-dark); --tone-b: var(--color-brand-muted)">
+          <button class="hstack-stage" type="button" aria-label="Show the task list">
+            <img class="hstack-shot hstack-shot--wide" src="/static/img/home/flow/my-tasks.webp" width="1504" height="940" loading="lazy" alt="My Tasks in Assetas, filtered to open tasks for Roberts, Jane: a winter maintenance program, an LDAR work order for Elm-02, a compressor start-up maintenance task, and a critical corrective action for a potential leak, each with its due date, priority, and status.">
           </button>
-          <p class="hstack-caption"><b>1. EHS logs the finding.</b> The LDAR inspection records a leak. When it's submitted, a repair work order opens on the component, linked to the inspection that triggered it, with the repair form attached.</p>
+          <p class="hstack-caption"><b>One list for every role.</b> Filter by assignee and status: each assignee works their own list, and supervisors and planners see their crews' work by due date, priority, and status.</p>
         </li>
-        <li class="hstack-slide" style="--tone-a: var(--color-brand); --tone-b: var(--color-dark)">
-          <button class="hstack-stage" type="button" aria-label="Show step 2, operations owns the fix">
-            <img class="hstack-shot hstack-shot--device" src="/static/img/home/flow/trek-task-ipad.webp" width="900" height="1206" loading="lazy" alt="Trek on an iPad: the LDAR work order for Elm-02, tag ID 12345, separator connector, due 11/25/2026, normal priority, in progress, 154 miles away, assigned to Duong, Tom and Roberts, Jane, with the Leak Repair Form to fill out, the Elm-02 Production Facility well pad, and a button to close out the task.">
+        <li class="hstack-slide" data-loop>
+          <button class="hstack-stage" type="button" aria-label="Show maintenance work orders">
+            <img class="hstack-shot hstack-shot--pan" src="/static/img/tasks/task-pump-flush.webp" width="848" height="1237" loading="lazy" alt="A critical maintenance task in Assetas, flush pump casing of vacuum pump, in progress: the procedure in its description (shut down the unit, dismantle the piping, place drain-off containers, open the drain plugs), triggered by the Equipment Maintenance Form of 2025-04-18, with the pump's cumulative runtime of 555.0 under its telemetry attributes.">
           </button>
-          <p class="hstack-caption"><b>2. Operations owns the fix.</b> The work order lands with the operators who cover the pad, in <a class="text-link" href="/trek">Trek</a>, with its due date and its assignees named. They fill out the repair form and close it out, signal or not.</p>
+          <p class="hstack-caption"><b>Maintenance work orders.</b> A critical pump flush, opened from the equipment maintenance form, with the procedure written into the task and the pump's runtime beside it.</p>
+        </li>
+        <li class="hstack-slide" style="--tone-a: var(--color-brand); --tone-b: var(--color-dark)" data-loop>
+          <button class="hstack-stage" type="button" aria-label="Show compliance tasks">
+            <img class="hstack-shot hstack-shot--pan" src="/static/img/tasks/task-outfall-monitoring.webp" width="848" height="1080" loading="lazy" alt="An inspection task in Assetas, conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, normal priority, in progress, due 2026-12-03, with the Stormwater Construction Inspection form attached, the Manager, Environmental Services (a contractor) as reviewer, and Roberts, Jane (staff) as primary assignee.">
+          </button>
+          <p class="hstack-caption"><b>Compliance tasks.</b> Monthly wet bacterial monitoring at an outfall, due on schedule, with the stormwater inspection form attached, a contractor as reviewer, and staff as primary assignee.</p>
+        </li>
+        <li class="hstack-slide" style="--tone-a: var(--color-chart-highlight); --tone-b: var(--color-brand-muted)" data-loop>
+          <button class="hstack-stage" type="button" aria-label="Show inspection tasks">
+            <span class="hstack-shot hstack-seq">
+              <img src="/static/img/tasks/task-crane-review.webp" width="848" height="822" loading="lazy" alt="A maintenance task in Assetas, a crane inspection is ready for review: the Daily Crane Inspection for CRN0816, a 1-ton mounted jib crane, is available for review, linked as the triggering form, due 2026-12-08.">
+              <span class="hstack-seq-tap" style="--tap-x: 75%; --tap-y: 71.5%" aria-hidden="true"></span>
+              <img class="hstack-seq-next" src="/static/img/tasks/form-crane-inspection.webp" width="848" height="1142" loading="lazy" alt="The Daily Crane Inspection form it opens, for CRN0816: crane location by latitude and longitude, unit, cumulative hours operated, operator and oiler names, then the walk-around inspection, each item satisfactory, unsatisfactory, or not applicable.">
+            </span>
+          </button>
+          <p class="hstack-caption"><b>Inspection tasks.</b> A daily crane inspection opens a review task for the supervisor. One tap on its link opens the inspection itself: location, unit, hours, operator, and the walk-around.</p>
         </li>
         <li class="hstack-slide" style="--tone-a: var(--color-amber-light); --tone-b: var(--color-amber)">
-          <button class="hstack-stage" type="button" aria-label="Show step 3, escalated before it's late">
+          <button class="hstack-stage" type="button" aria-label="Show escalation">
             <img class="hstack-shot hstack-shot--card" src="/static/img/workflows/escalation-paths.webp" width="622" height="420" loading="lazy" alt="LDAR inspection with finding, work order WO-33915: assigned to M. Ortega Nov 17 at 7:15 AM, repairs partially completed Nov 20 at 9:33 AM (2 of 4 tags), PSM priority, escalated to the ops manager at 9:37 AM, air quality engineer notified at 9:37 AM for a delay of repair review.">
           </button>
-          <p class="hstack-caption"><b>3. Escalated before it's late.</b> Two of four repairs are done on a PSM-covered unit, so the task goes up to the operations manager and brings in the air quality engineer for a delay of repair review.</p>
+          <p class="hstack-caption"><b>Escalation.</b> Two of four repairs are done on a PSM-covered unit, so the task goes up to the operations manager and brings in the air quality engineer for a delay of repair review.</p>
         </li>
-        <li class="hstack-slide" style="--tone-a: var(--color-dark); --tone-b: var(--color-brand-muted)">
-          <button class="hstack-stage" type="button" aria-label="Show step 4, back to EHS to close">
-            <img class="hstack-shot hstack-shot--card" src="/static/img/workflows/case-ldar-finding.webp" width="622" height="432" loading="lazy" alt="LDAR finding for tag LDR-1042 at Elm Ridge Gas Plant, a leak with photo and OGI reading: environmental logs the finding (done), operations repairs it on work order WO-33915 (done), environmental verifies by re-monitoring, then closes it (pending).">
+        <li class="hstack-slide" style="--tone-a: var(--color-brand-deep); --tone-b: var(--color-dark)">
+          <button class="hstack-stage" type="button" aria-label="Show tasks in Trek">
+            <img class="hstack-shot hstack-shot--device" src="/static/img/tasks/trek-home.webp" width="555" height="1125" loading="lazy" alt="Trek on a phone, synchronized: 10 tasks, 1 evaluation, 2 draft forms, and 0 documents, with shortcuts for a new form, lookup, and the outbox.">
           </button>
-          <p class="hstack-caption"><b>4. Back to EHS to close.</b> Environmental re-monitors the repair and closes the finding on the same record. Who knew, who acted, and when is logged before the auditor asks.</p>
+          <p class="hstack-caption"><b>In the field, in <a class="text-link" href="/trek">Trek</a>.</b> Tasks, evaluations, draft forms, and documents on one screen. Crews work with no signal, and the outbox syncs when coverage returns.</p>
         </li>
       </ol>
     </div>

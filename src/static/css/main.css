@@ -3571,15 +3571,15 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 }
 
 /* Horizontal stack (/forms "One form engine", /tasks "One finding, two teams"; static/js/hstack.js), after Stripe's "What's happening": arrows above,
-   then one row of panels. The active one takes the room left over, with its caption (a headline run) under it; the
-   panels after it narrow to slivers on its right (data-d 1, 2, 3+), and the ones before it collapse to nothing on the
-   left, so stepping forward slides the row along. Each stage is a tinted gradient (--tone-a, --tone-b) holding one
+   then one row of panels. The active one takes the room left over, with its caption (a headline run) under it; two
+   others show beside it as narrowing slivers (data-d 1 and 2 on its right, or -1 and -2 on its left once the right
+   runs out), and the rest collapse to nothing (data-d x), so stepping forward slides the row along. Each stage is a tinted gradient (--tone-a, --tone-b) holding one
    product screen (the phone screens 848 px wide, centered at one fixed width and cut off by the stage's bottom edge;
    a desktop screen, --wide, sits left and runs off the bottom); a sliver shows its screen's top left corner. A sliver is a button that brings its panel forward. Without the script the
    panels run as a row of equal cards that scrolls sideways, every caption showing. */
 .hstack-track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; }
 .hstack-slide { flex: 0 0 min(85%, 30rem); min-width: 0; scroll-snap-align: start; }
-.hstack-stage { position: relative; display: block; width: 100%; height: clamp(22rem, 18rem + 18vw, 36rem); padding: 0; overflow: hidden; border: 0; border-radius: var(--radius-lg); cursor: pointer; font: inherit;
+.hstack-stage { position: relative; display: block; width: 100%; --stage-h: clamp(22rem, 18rem + 18vw, 36rem); height: var(--stage-h); padding: 0; overflow: hidden; border: 0; border-radius: var(--radius-lg); cursor: pointer; font: inherit;
   background: radial-gradient(26rem 20rem at 85% 0%, color-mix(in srgb, var(--color-amber-light) 45%, transparent), transparent 70%),
               linear-gradient(160deg, var(--tone-a, var(--color-chart-highlight)), var(--tone-b, var(--color-brand))); }
 .hstack-shot { position: absolute; left: 50%; top: var(--space-5); width: clamp(16rem, 6rem + 22vw, 28rem);  /* tall enough that even the shortest screen (848 x 1077) runs off the stage's bottom */ max-width: none; height: auto; transform: translateX(-50%); border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--shadow-float); }
@@ -3587,25 +3587,57 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hstack-shot--device { width: clamp(14rem, 4rem + 18vw, 22rem); border-radius: 0; box-shadow: none; filter: var(--shadow-cutout-light); }  /* a device cut-out (/tasks, the Trek tablet): it brings its own bezel, so no frame or box shadow, a drop shadow that follows its shape */
 .hstack-shot--card { top: 50%; width: clamp(16rem, 8rem + 24vw, 30rem); border-radius: var(--radius-lg); transform: translate(-50%, -50%); }  /* a drawn card (/tasks, the /workflows cards): shorter than the stage, so it sits whole in the middle, its corners rounded all round */
 .hstack.is-live .hstack-slide:not([data-d="0"]) .hstack-shot--card { top: var(--space-5); transform: none; }  /* on a sliver, its top left corner, like the screens */
+/* Sequence (/tasks panel 3): a task screen, a tap on its form link (--tap-x, --tap-y, percent of the screen), then
+   the form it opens slides in over it from the right, holds, and slides back out, on a 10 s loop. It loops, so its
+   slide takes data-loop (the pause button sits in the stage's top right corner, on the open panel only); the motion runs only
+   once that button exists and holds while paused or offscreen. Without JS or with reduced motion the task shows, still. */
+.hstack-seq { display: block; overflow: hidden; }
+.hstack-seq > img { display: block; width: 100%; height: auto; }
+.hstack-seq > .hstack-seq-next { position: absolute; left: 0; top: 0; transform: translateX(101%); }
+.hstack-seq-tap { position: absolute; left: var(--tap-x); top: var(--tap-y); width: 2.4rem; height: 2.4rem; margin: -1.2rem 0 0 -1.2rem; border-radius: 50%; background: color-mix(in srgb, var(--color-amber) 40%, transparent); box-shadow: 0 0 0 2px var(--color-amber); opacity: 0; }
+.hstack-slide:has(> .loop-toggle) { position: relative; }
+.hstack-slide > .loop-toggle { top: var(--space-2); right: var(--space-2); left: auto; z-index: 2; }
+.hstack.is-live .hstack-slide:not([data-d="0"]) > .loop-toggle { display: none; }
+.hstack.is-live .hstack-slide[data-d="0"]:has(> .loop-toggle) .hstack-seq-next { animation: seq-form 10s var(--ease) infinite both; }
+.hstack.is-live .hstack-slide[data-d="0"]:has(> .loop-toggle) .hstack-seq-tap { animation: seq-tap 10s var(--ease) infinite both; }
+.hstack-slide:is(.is-paused, .is-offscreen) :is(.hstack-seq-next, .hstack-seq-tap) { animation-play-state: paused; }
+@keyframes seq-tap { 0%, 22% { opacity: 0; transform: scale(1.6); } 27% { opacity: 1; transform: scale(1); } 33%, 100% { opacity: 0; transform: scale(0.8); } }
+@keyframes seq-form { 0%, 32% { transform: translateX(101%); } 40%, 86% { transform: translateX(0); } 94%, 100% { transform: translateX(101%); } }
+/* Screens variant (.hstack--screens, /tasks): the screenshots wider than on /forms and outlined in the darker line of
+   the /tasks hero screen (a tablet or phone cut-out and a drawn card keep their own edges). A tall screen
+   (.hstack-shot--pan) pans slowly down to its foot and back while its panel is open (a sliver stays still), on a 14 s loop, so its slide
+   takes data-loop for a pause button; it starts over each time the panel opens and holds while paused or offscreen.
+   The pan runs the screen's own height less the stage's room (--stage-h less the gap above and below), so each
+   screen stops at its foot. Without JS or with reduced motion the top of each screen shows, still. */
+.hstack--screens .hstack-shot:not(.hstack-shot--wide, .hstack-shot--device, .hstack-shot--card) { width: clamp(18rem, 4rem + 34vw, 38rem); }
+.hstack--screens .hstack-shot:not(.hstack-shot--device, .hstack-shot--card) { border: 1px solid color-mix(in srgb, var(--color-border-input) 55%, var(--color-border)); border-bottom: 0; }
+.hstack--screens .hstack-shot--device { width: auto; height: calc((var(--stage-h) - var(--space-5)) * 1.5); }  /* a phone, still and enlarged: its top two-thirds fill the stage below the gap, and the rest runs off its foot */
+.hstack--screens .hstack-shot--pan { --pan: calc(-100% + var(--stage-h) - 2 * var(--space-5)); }
+.hstack.is-live .hstack-slide[data-d="0"]:has(> .loop-toggle) .hstack-shot--pan { animation: hstack-pan 14s ease-in-out infinite both; }
+.hstack-slide:is(.is-paused, .is-offscreen) .hstack-shot--pan { animation-play-state: paused; }
+.hstack--screens .hstack-seq { height: calc(var(--stage-h) - var(--space-5)); }  /* the sequence fills the stage's room, so its form pans to its own foot */
+.hstack--screens .hstack-seq-next { --pan: calc(-100% + var(--stage-h) - var(--space-5)); }
+.hstack--screens.is-live .hstack-slide[data-d="0"]:has(> .loop-toggle) .hstack-seq-next { animation: seq-form 10s var(--ease) infinite both, seq-form-pan 10s ease-in-out infinite both; }
+.hstack-slide:is(.is-paused, .is-offscreen) .hstack-seq-next { animation-play-state: paused; }
+@keyframes seq-form-pan { 0%, 44% { translate: 0 0; } 70%, 86% { translate: 0 var(--pan); } 100% { translate: 0 var(--pan); } }
+@keyframes hstack-pan { 0%, 12% { translate: 0 0; } 48%, 62% { translate: 0 var(--pan); } 96%, 100% { translate: 0 0; } }
 .hstack-caption { margin: var(--space-3) 0 0; max-width: 44rem; font-size: var(--text-lead); line-height: 1.4; color: var(--color-muted); }
 .hstack-caption b { font-weight: 600; color: var(--color-text); }
 .hstack.is-live .rail-controls { margin-bottom: var(--space-3); }
 .hstack.is-live .hstack-track { gap: 0; overflow: hidden; scroll-snap-type: none; }
 .hstack.is-live .hstack-slide { flex: 0 0 var(--w, 0px); margin-right: var(--space-2); overflow: hidden; transition: flex-basis 0.7s var(--ease), flex-grow 0.7s var(--ease), margin 0.7s var(--ease); }
 .hstack.is-live .hstack-slide[data-d="0"] { flex: 1 1 0; }
-.hstack.is-live .hstack-slide[data-d^="-"] { --w: 0px; margin-right: 0; }
-.hstack.is-live .hstack-slide[data-d="1"] { --w: clamp(3rem, 14vw, 18rem); }
-.hstack.is-live .hstack-slide[data-d="2"] { --w: clamp(1.5rem, 6vw, 8rem); }
-.hstack.is-live .hstack-slide[data-d="3"] { --w: 1rem; }
-.hstack.is-live .hstack-slide:last-child { margin-right: 0; }
+.hstack.is-live .hstack-slide[data-d="x"] { --w: 0px; margin-right: 0; }  /* every panel but the open one and its two slivers */
+.hstack.is-live .hstack-slide:is([data-d="1"], [data-d="-1"]) { --w: clamp(3rem, 14vw, 18rem); }
+.hstack.is-live .hstack-slide:is([data-d="2"], [data-d="-2"]) { --w: clamp(1.5rem, 6vw, 8rem); }
+.hstack.is-live .hstack-slide.is-edge { margin-right: 0; }
 /* A sliver shows its screen's top left corner (the app bar and title), not a slice from the middle; the screen slides
    to center as its panel opens */
 .hstack.is-live .hstack-shot { transition: left 0.7s var(--ease), transform 0.7s var(--ease); }
 .hstack.is-live .hstack-slide:not([data-d="0"]) .hstack-shot { left: var(--space-3); transform: none; }
 @media (max-width: 39.99rem) {  /* phones: one thin sliver, so the active panel keeps room for its screen and caption */
-  .hstack.is-live .hstack-slide[data-d="1"] { --w: 2rem; }
-  .hstack.is-live .hstack-slide:is([data-d="2"], [data-d="3"]) { --w: 0px; margin-right: 0; }
-  .hstack.is-live .hstack-slide[data-d="1"]:not(:last-child) { margin-right: 0; }
+  .hstack.is-live .hstack-slide:is([data-d="1"], [data-d="-1"]) { --w: 2rem; }
+  .hstack.is-live .hstack-slide:is([data-d="2"], [data-d="-2"]), .hstack.is-live .hstack-slide[data-d="-1"]:has(~ [data-d="1"]) { --w: 0px; margin-right: 0; }
   .hstack.is-live .hstack-slide:not([data-d="0"]) .hstack-shot { left: var(--space-1); }
 }
 .hstack.is-live .hstack-slide[data-d="0"] .hstack-stage { cursor: default; }
