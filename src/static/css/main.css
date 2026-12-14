@@ -432,18 +432,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .media--video video { width: 100%; height: 100%; object-fit: cover; }
 .measure { max-width: 52rem; }
 
-/* Logo strip: customer logos in one tone on an ice panel */
-.logo-strip { padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--color-surface); text-align: center; }
-.logo-strip-title { text-transform: uppercase; font-size: var(--text-small); font-weight: 600; letter-spacing: 0.12em; color: var(--color-text); margin-bottom: var(--space-4); }
-.logo-strip ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: var(--space-4); }
-.logo-strip img { height: 94px; width: auto; max-width: 14rem; object-fit: contain; filter: grayscale(1); opacity: 0.7; mix-blend-mode: multiply; transition: opacity 0.2s var(--ease), filter 0.2s var(--ease); }
-.logo-strip img:hover { filter: none; opacity: 1; }
-/* Optical sizing (/ldar): --logo-scale is set per logo from its ink area, so a sparse emblem and a
-   dense wordmark carry the same visual weight. Full color on hover or keyboard focus. */
-.logo-strip--optical { background: none; }
-.logo-strip--optical img { height: calc(var(--logo-scale, 1) * 3.5rem); max-width: 15rem; opacity: 0.66; transition: opacity 0.25s var(--ease), filter 0.25s var(--ease); }
-.logo-strip--optical li:hover img, .logo-strip--optical li:focus-within img { filter: none; opacity: 1; }
-@media (hover: none) { .logo-strip--optical img { filter: grayscale(0.5); opacity: 0.85; } }
+/* Logo band title (/platform, /assets, /ldar): a small centered label over the logo ticker (.proof-logos) under the hero */
+.logo-strip-title { text-transform: uppercase; font-size: var(--text-small); font-weight: 600; letter-spacing: 0.12em; color: var(--color-text); text-align: center; margin-bottom: var(--space-4); }
 
 /* Icon tile: a line icon in a light circle */
 .icon-tile { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--color-surface); margin-bottom: var(--space-2); }
@@ -4095,7 +4085,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .page--spacious .section--proof { padding-top: var(--space-section-lg); }
 .proof-head { margin-bottom: var(--space-4); }
 .proof-head .headline-run { margin: 0; }
-/* Logo ticker: the logos in color, scrolling left in a loop and cut cleanly at both edges of the window, with the pause
+/* Logo ticker (partials/logo-ticker.njk: the proof band, and the logo band on /platform, /assets and /ldar): the logos in color, scrolling left in a loop and cut cleanly at both edges of the window, with the pause
    button (data-loop) on the right. The track holds the list twice and slides by one list's width (-50%), so the
    loop has no seam; each logo carries its own trailing gap (padding, not flex gap) for that to come out exact.
    The speed is per logo (--logo-count, set in the markup), so adding logos doesn't speed it up. Hovering the window
@@ -4114,7 +4104,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes proof-logos-scroll { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) {
   .proof-logos-window { overflow-x: auto; }
-  .proof-logos-set[aria-hidden] { display: none; }
+  .proof-logos-set + .proof-logos-set { display: none; }  /* the second copy only: both lists are aria-hidden */
 }
 .proof-photo { position: relative; margin: 0 0 var(--space-4); overflow: hidden; border-radius: var(--radius-lg); aspect-ratio: 4 / 3; background: var(--color-section-alt); }
 @media (min-width: 48rem) { .proof-photo { aspect-ratio: 21 / 9; } }

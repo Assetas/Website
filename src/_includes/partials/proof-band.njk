@@ -3,26 +3,11 @@
     {#- Proof band (home, /industry), after Stripe's enterprise block: the statement, a ticker of client logos
         on white, a wide field photo with a phone rising from its bottom edge, and the client numbers in one quiet
         row under it: one per industry, and they don't count up (data-count="off").
-        Logo ticker: every logo in _data/clients.js (sorted A to Z there), in color, scrolling left in a loop. The
-        list is written twice, so the loop has no seam. The logos carry no client names (alt="", both lists
-        hidden from screen readers) and robots.txt blocks /static/img/logos/, so search engines index no names. data-loop adds the
-        pause button. Hovering stops it and grays every logo but the one under the pointer. -#}
+        Logo ticker: every client logo (partials/logo-ticker.njk). -#}
     <div class="proof-head">
       <h2 class="headline-run">Proven where the work happens. <span>Measured in field hours saved and faster turnarounds.</span></h2>
     </div>
-    <div class="proof-logos" data-loop style="--logo-count: {{ clients.length }}">
-      <div class="proof-logos-window">
-        <div class="proof-logos-track">
-          {%- for copy in [1, 2] %}
-          <ul class="proof-logos-set" aria-hidden="true">
-            {%- for c in clients %}
-            <li><img src="/static/img/logos/{{ c.file }}" width="{{ c.width }}" height="{{ c.height }}" loading="lazy" alt=""></li>
-            {%- endfor %}
-          </ul>
-          {%- endfor %}
-        </div>
-      </div>
-    </div>
+    {% include "partials/logo-ticker.njk" %}
     <figure class="proof-photo">
       <img class="proof-photo-field" src="/static/img/spcc/berm-inspection.webp" width="1200" height="899" loading="lazy" alt="Field inspection at a tank battery: an operator in a hard hat records a reading on a tablet beside a used-oil tank.">
       <img class="proof-photo-device" src="/static/img/home/spcc-inspection-phone.webp" width="700" height="1074" loading="lazy" alt="An SPCC Annual Inspection form on a phone: inspector Doe, Jamie, started 2022-10-04 2:17 PM at the A100 Tank Battery, with sections for inspection information, oil spill, and bulk storage containers.">
