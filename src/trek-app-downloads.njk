@@ -11,7 +11,8 @@ cta:
 <section class="hero">
   <div class="container">
     <h1>Trek App Downloads</h1>
-    {#- Files are attached to the trek-v4.0.3.0 GitHub Release (see site.trekRelease). -#}
+    {#- Files are attached to the GitHub Release named in site.trekRelease; site.trekVersion is read from its tag. -#}
+    <p>Version {{ site.trekVersion }}</p>
     <ul class="download-list">
       <li><a href="{{ site.trekRelease }}/Trek_Android.zip">Android (aab)</a></li>
       <li><a href="{{ site.trekRelease }}/Trek_iOS.zip">iOS (ipa)</a></li>

@@ -1,6 +1,11 @@
 // Site-wide settings. Build with SITE_ENV=production for www.assetas.com.
 const production = process.env.SITE_ENV === "production";
 
+// Trek app packages are published as a GitHub Release (they're too big for the repo). For a new
+// version, publish a release and change the tag here; /trek-app-downloads shows the version from it.
+// Keep the tag written out in full: the github-pages-usage skill greps this file for it.
+const trekRelease = "https://github.com/Assetas/Website/releases/download/trek-v4.0.3.0";
+
 export default {
   name: "Assetas",
   production,
@@ -21,6 +26,6 @@ export default {
   // and a disabled Submit button).
   formAction: "https://api.web3forms.com/submit",
   formAccessKey: "c82ea54f-e7bf-4034-9d9c-912587998e52",
-  // Trek app packages are published as a GitHub Release (they're too big for the repo).
-  trekRelease: "https://github.com/Assetas/Website/releases/download/trek-v4.0.3.0",
+  trekRelease,
+  trekVersion: trekRelease.split("/trek-v").pop(),
 };
