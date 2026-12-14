@@ -17,6 +17,9 @@ export default {
   noindex: !production,
   // G-HJYFX0NXR6 is the www.assetas.com GA4 property. Preview builds send no analytics.
   gaId: production ? "G-HJYFX0NXR6" : "",
+  // LinkedIn Insight Tag partner ID (Campaign Manager > Signals manager). It powers LinkedIn ad
+  // conversions, such as "Demo request (site)" on /contact-thanks. Production builds only.
+  linkedinPartnerId: production ? "10631516" : "",
   appUrl: "https://app.assetas.com/",
   statusUrl: "https://app.assetas.com/SystemHealth",
   year: new Date().getFullYear(),

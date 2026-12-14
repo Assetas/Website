@@ -17,8 +17,8 @@ Node 20+ (CI uses 22). Each tool's options are in its header comment.
 
 ```bash
 npm run dev                          # http://localhost:8080/Website/
-npm run build                        # preview: /Website/ prefix, noindex, no GA
-SITE_ENV=production npm run build    # www.assetas.com: root, indexable, GA4 (what CI deploys)
+npm run build                        # preview: /Website/ prefix, noindex, no GA or LinkedIn tag
+SITE_ENV=production npm run build    # www.assetas.com: root, indexable, GA4, LinkedIn tag (what CI deploys)
 npm run check                        # the only gate; needs a running server
 node tools/audit.mjs [--base URL]    # titles, descriptions, headings, alt text, external links
 node tools/import-media.mjs <src> <dest> [--sharpen] [--audio]   # into src/static/<dest>; needs ffmpeg
@@ -34,10 +34,10 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 
 ## Architecture
 
-- **Environments:** `SITE_ENV=production` switches `src/_data/site.js`: `url`, `pathPrefix`, `noindex`, `gaId`. It also holds the contact form's Web3Forms settings (public by design) and `trekRelease`.
+- **Environments:** `SITE_ENV=production` switches `src/_data/site.js`: `url`, `pathPrefix`, `noindex`, `gaId`, `linkedinPartnerId` (the LinkedIn Insight Tag). It also holds the contact form's Web3Forms settings (public by design) and `trekRelease`.
 - **Links:** write them root-relative (`/contact`, `/static/...`). `HtmlBasePlugin` adds the `/Website/` prefix to HTML attributes but not inside `<script>`; there, use the `url` filter.
 - **Pages:** one `src/<slug>.njk` per page with `permalink: /<slug>.html`; Pages serves it extensionless. Never create a folder under a page's slug: a `/platform/` folder would shadow `/platform.html`.
-- **Shell:** `layouts/base.njk` holds the meta, OG and JSON-LD tags, GA and the script tags. Partials are in `_includes/partials/`.
+- **Shell:** `layouts/base.njk` holds the meta, OG and JSON-LD tags, GA, the LinkedIn Insight Tag and the script tags. Partials are in `_includes/partials/`.
 - **Navigation:** menus, footer, social and legal links come from `src/_data/nav.json`. The header menus also drive breadcrumbs, share cards and the 404 page's labels.
 - **Static files:** `src/static/` publishes to `/static/`, because `/assets` is a page. The build minifies the published CSS; the source keeps its comments.
 - **Filters** (`eleventy.config.js`): `cleanUrl`, `absoluteUrl`, `lastmod`, `ogImageFor`, `breadcrumbs`, `pageIndex`.
