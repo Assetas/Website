@@ -1,7 +1,9 @@
 {#- Site header. Desktop: Industry, Programs and Platform open a full-width panel on hover or focus (CSS only);
     phones and tablets: a drawer from the right with expandable sections. Content comes from
     nav.json (each menu's intro, and each page's icon or image and one-liner); behaviour from
-    static/js/menu.js. -#}
+    static/js/menu.js.
+    Below 64rem the drawer hides the nav's Book a demo, so .header-demo repeats it in the bar beside the
+    menu button: the sticky header keeps it in view on every page. Desktop hides it. -#}
 {%- set current = canonicalPath or (page.url | cleanUrl) -%}
 <header class="site-header">
   <div class="container header-inner">
@@ -48,6 +50,7 @@
       </div>
     </nav>
 
+    <a class="button header-demo" href="/contact?topic=demo#contact">Book a demo</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Menu</span>
       <span class="menu-icon" aria-hidden="true"></span>

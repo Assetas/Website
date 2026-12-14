@@ -90,6 +90,7 @@ a { color: inherit; }
 .panel-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.6s var(--ease); }
 .nav-scrim { position: absolute; left: 0; right: 0; top: 100%; z-index: -1; height: 100vh; background: var(--color-overlay); opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
 .nav-ink { display: none; }
+@media (min-width: 64rem) { .header-demo { display: none; } }
 
 /* Menu button: three lines that turn into a cross */
 .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; color: var(--color-on-fill); }
@@ -103,6 +104,14 @@ a { color: inherit; }
 
 /* Phones and tablets: drawer */
 @media (max-width: 63.99rem) {
+  /* The bar's own Book a demo (header.njk): the header button's amber gradient, compact so it fits beside
+     the logo and menu button at 375 px; the drawer covers it when open */
+  .header-inner { gap: var(--space-1); }
+  .header-demo { margin-left: auto; padding: 0.5rem 1rem; font-size: var(--text-small); white-space: nowrap; border-color: transparent; background: var(--gradient-amber) 0 0 / 200% 100% border-box; color: var(--color-text); transition: background-position 0.4s var(--ease), transform 0.2s var(--ease); }
+  .header-demo:hover { background: var(--gradient-amber) 100% 0 / 200% 100% border-box; }
+  .header-demo:focus-visible { outline-color: var(--color-focus-on-dark); }
+  @media (max-width: 23.99rem) { .logo img { width: 7.5rem; } }  /* 360 px phones: a smaller logo makes room */
+  @media (max-width: 20.99rem) { .header-demo { display: none; } }  /* under 336 px it can't fit; the drawer keeps it */
   html.menu-open { overflow: hidden; }
   .site-nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 2; display: flex; flex-direction: column; width: min(25rem, 100%); overflow-y: auto; overscroll-behavior: contain; background: var(--color-bg); box-shadow: var(--shadow-float); visibility: hidden; transform: translateX(105%); transition: transform 0.45s var(--ease), visibility 0s linear 0.45s; }
   .site-header.is-open .site-nav { visibility: visible; transform: none; transition-delay: 0s; }
