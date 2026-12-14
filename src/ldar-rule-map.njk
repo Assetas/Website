@@ -3,30 +3,34 @@ layout: layouts/base.njk
 title: "Federal & State LDAR Rule Map | Assetas"
 description: "Federal and state LDAR rules by segment: NSPS OOOOa, OOOOb, KKK, GGGa, NESHAP CC and R, BLM 3179, PHMSA Part 192, Colorado Reg 7, CARB, and 20.2.50 NMAC."
 permalink: /ldar-rule-map.html
+pageClass: page--spacious
 cta:
-  heading: "Capture once, report to every rule that reaches you."
+  heading: "See your sites matched to the rules that reach them."
   text: "Thirty minutes. Your sites, the rules that apply to them, and your survey records."
+  second:
+    button: "See how LDAR works"
+    url: /ldar
 ---
 {#- Hidden reference page: not in the navigation, but in the sitemap; linked from the /ldar stat row and /programs. Static content as of
-    November 19, 2026: edit the rows, counts and dates here by hand, and recheck every status when you do. -#}
-<section class="hero">
+    November 19, 2026 (the hero shows the month and year): edit the rows, counts and dates here by hand, and recheck every status when you do. -#}
+<section class="hero hero--poster hero--product">
+  <div class="hero-bg" aria-hidden="true">
+    <img fetchpriority="high" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" alt="">
+  </div>
   <div class="container">
-    <p class="eyebrow">LDAR rule map</p>
-    <h1>Where the leak survey meets the rulebook.</h1>
-    <p class="lead">The federal and state LDAR rules that reach upstream, midstream, and downstream sites, and where each one stands as of November 19, 2026.</p>
+    <h1 class="headline-run">Where the leak survey meets the rulebook. <span>Federal and state LDAR rules by segment, as of November 2026.</span></h1>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head">
-      <h2>Rules by segment.</h2>
-      <p class="lead">Federal rules in force or being revised, and the states on this map that write their own. Many other states adopt the federal rules by reference.</p>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Rules by segment. <span>Federal rules in force or being revised, and the states on this map that write their own. Many other states adopt the federal rules by reference.</span></h2>
     </div>
-    <ul class="stat-row">
-      <li><p class="stat">3</p><p>federal LDAR rules reach upstream well sites, tank batteries, and centralized production. 7 states add their own.</p></li>
-      <li><p class="stat">7</p><p>federal LDAR rules reach midstream gathering, gas plants, transmission, storage, and terminals. 7 states add their own.</p></li>
-      <li><p class="stat">4</p><p>federal LDAR rules reach downstream refineries and petrochemical plants. 2 states add their own.</p></li>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">3</p><p>federal LDAR rules reach upstream well sites, tank batteries, and centralized production. 11 states add their own.</p></li>
+      <li><p class="stat">7</p><p>federal LDAR rules reach midstream gathering, gas plants, transmission, storage, and terminals. 14 states add their own.</p></li>
+      <li><p class="stat">4</p><p>federal LDAR rules reach downstream refineries and petrochemical plants. 11 states add their own.</p></li>
     </ul>
     <p class="note-ref">Subpart W (40 CFR 98.233(q)) turns leak survey results into reported emissions. EPA proposed in September 2025 to suspend it until reporting year 2034; reporting year 2025 reports are due March 10, 2027.</p>
   </div>
@@ -34,9 +38,8 @@ cta:
 
 <section class="section section--surface" id="federal">
   <div class="container">
-    <div class="section-head">
-      <h2>Federal rules.</h2>
-      <p class="lead">EPA's 2007 LDAR guide counted 25 federal standards that require a formal Method 21 program, most of them for chemical plants. These are the ones that reach oil &amp; gas, plus the methane, BLM, and PHMSA rules written since.</p>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Federal rules. <span>EPA's 2007 LDAR guide counted 25 federal standards that require a formal Method 21 program, most of them for chemical plants. These are the ones that reach oil &amp; gas, plus the methane, BLM, and PHMSA rules written since.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -53,22 +56,13 @@ cta:
         </thead>
         <tbody>
           <tr>
-            <td class="rule-name"><strong>NSPS OOOOa</strong><code>40 CFR 60.5397a</code></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">OGI or Method 21 surveys and repair deadlines at well sites and compressor stations built or modified Sept 18, 2015 – Dec 6, 2022, plus gas plant equipment leaks.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">An October 2026 proposal would drop the Super Emitter program across OOOO through OOOOc.</p></td>
-            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-OOOOa" target="_blank" rel="noopener">eCFR ↗</a></td>
-          </tr>
-          <tr>
-            <td class="rule-name"><strong>NSPS OOOOb</strong><code>40 CFR 60.5397b</code></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-name"><strong>BLM Waste Prevention rule</strong><code>43 CFR 3179.100–102</code></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">Fugitive monitoring at every well site, centralized production facility, and compressor station built or modified after Dec 6, 2022: quarterly OGI at well sites with major equipment, monthly AVO at compressor stations.</td>
-            <td class="rule-state"><span class="rule-status rule-status--warn">In force, changes proposed</span><p class="rule-note">The October 29, 2026 proposal would move marginal well sites (15 boe a day or less) to quarterly AVO. Some deadlines moved to Jan 22, 2027.</p></td>
-            <td class="rule-src"><a href="https://www.epa.gov/system/files/documents/2023-12/summary-of-key-requirements-table.pdf" target="_blank" rel="noopener">EPA requirements table ↗</a><a href="https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and" target="_blank" rel="noopener">2026 proposal ↗</a></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">An LDAR program, repairs, and records on federal and tribal oil and gas leases.</td>
+            <td class="rule-state"><span class="rule-status rule-status--warn">Partly delayed</span><p class="rule-note">Repairs (3179.101) and records (3179.102) apply now. BLM is not enforcing the statewide program filing until Dec 10, 2026, and a June 24, 2026 proposal would replace subpart 3179.</p></td>
+            <td class="rule-src"><a href="https://www.blm.gov/about/laws-and-regulations/2024-waste-prevention-rule" target="_blank" rel="noopener">BLM ↗</a><a href="https://www.federalregister.gov/documents/2026/06/24/2026-12738/royalty-for-oil-and-gas-lost-from-onshore-federal-and-indian-leases" target="_blank" rel="noopener">2026 proposal ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>EG OOOOc</strong><code>40 CFR 60, subpart OOOOc</code></td>
@@ -80,22 +74,31 @@ cta:
             <td class="rule-src"><a href="https://www.epa.gov/system/files/documents/2025-11/fact-sheet_o-g_final-ifr_20251124.pdf" target="_blank" rel="noopener">EPA fact sheet, Nov 2025 ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>NSPS OOOO</strong><code>40 CFR 60.5400</code></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-name"><strong>GHGRP subpart W</strong><code>40 CFR 98.233(q)</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">Equipment-leak LDAR at onshore gas processing plants built or modified Aug 23, 2011 – Sept 18, 2015, using VVa procedures. No well-site fugitive program.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
-            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-OOOO" target="_blank" rel="noopener">eCFR ↗</a></td>
+            <td class="rule-what">Reporting, not LDAR: leak survey results set reported equipment-leak emissions (Equation W-30). The longer since the last survey, the longer a leak counts as open.</td>
+            <td class="rule-state"><span class="rule-status rule-status--warn">In force, suspension proposed</span><p class="rule-note">A September 2025 proposal would suspend reporting until reporting year 2034. Reporting year 2025 reports are due Mar 10, 2027.</p></td>
+            <td class="rule-src"><a href="https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03995.htm" target="_blank" rel="noopener">Feb 2026 rule ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>NSPS KKK</strong><code>40 CFR 60.630</code></td>
+            <td class="rule-name"><strong>NESHAP CC</strong><code>40 CFR 63.648</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">Equipment-leak LDAR at onshore gas processing plants built or modified Jan 20, 1984 – Aug 23, 2011, using VV procedures and Method 21.</td>
+            <td class="rule-what">The refinery MACT equipment-leak program for components in HAP service.</td>
             <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
             <td class="rule-src"><a href="https://19january2021snapshot.epa.gov/sites/static/files/2014-02/documents/ldarguide.pdf" target="_blank" rel="noopener">EPA LDAR guide, App. A ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>NESHAP H (HON) and NSPS VV, VVa, VVb</strong><code>40 CFR 63 H; 60 VV, VVa, VVb</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Equipment-leak LDAR at petrochemical and chemical units. VVb covers units built after Apr 25, 2023.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-VVb" target="_blank" rel="noopener">eCFR, VVb ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>NESHAP HH</strong><code>40 CFR 63.769</code></td>
@@ -125,40 +128,40 @@ cta:
             <td class="rule-src"><a href="https://19january2021snapshot.epa.gov/sites/static/files/2014-02/documents/ldarguide.pdf" target="_blank" rel="noopener">EPA LDAR guide, App. A ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>NESHAP CC</strong><code>40 CFR 63.648</code></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-name"><strong>NSPS KKK</strong><code>40 CFR 60.630</code></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-what">The refinery MACT equipment-leak program for components in HAP service.</td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">Equipment-leak LDAR at onshore gas processing plants built or modified Jan 20, 1984 – Aug 23, 2011, using VV procedures and Method 21.</td>
             <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
             <td class="rule-src"><a href="https://19january2021snapshot.epa.gov/sites/static/files/2014-02/documents/ldarguide.pdf" target="_blank" rel="noopener">EPA LDAR guide, App. A ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>NESHAP H (HON) and NSPS VV, VVa, VVb</strong><code>40 CFR 63 H; 60 VV, VVa, VVb</code></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-name"><strong>NSPS OOOO</strong><code>40 CFR 60.5400</code></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-what">Equipment-leak LDAR at petrochemical and chemical units. VVb covers units built after Apr 25, 2023.</td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">Equipment-leak LDAR at onshore gas processing plants built or modified Aug 23, 2011 – Sept 18, 2015, using VVa procedures. No well-site fugitive program.</td>
             <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
-            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-VVb" target="_blank" rel="noopener">eCFR, VVb ↗</a></td>
+            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-OOOO" target="_blank" rel="noopener">eCFR ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>BLM Waste Prevention rule</strong><code>43 CFR 3179.100–102</code></td>
+            <td class="rule-name"><strong>NSPS OOOOa</strong><code>40 CFR 60.5397a</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">An LDAR program, repairs, and records on federal and tribal oil and gas leases.</td>
-            <td class="rule-state"><span class="rule-status rule-status--warn">Partly delayed</span><p class="rule-note">Repairs (3179.101) and records (3179.102) apply now. BLM is not enforcing the statewide program filing until Dec 10, 2026, and a June 24, 2026 proposal would replace subpart 3179.</p></td>
-            <td class="rule-src"><a href="https://www.blm.gov/about/laws-and-regulations/2024-waste-prevention-rule" target="_blank" rel="noopener">BLM ↗</a><a href="https://www.federalregister.gov/documents/2026/06/24/2026-12738/royalty-for-oil-and-gas-lost-from-onshore-federal-and-indian-leases" target="_blank" rel="noopener">2026 proposal ↗</a></td>
+            <td class="rule-what">OGI or Method 21 surveys and repair deadlines at well sites and compressor stations built or modified Sept 18, 2015 – Dec 6, 2022, plus gas plant equipment leaks.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">An October 2026 proposal would drop the Super Emitter program across OOOO through OOOOc.</p></td>
+            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-60/subpart-OOOOa" target="_blank" rel="noopener">eCFR ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>PHMSA leakage surveys</strong><code>49 CFR 192.706, 192.723</code></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-name"><strong>NSPS OOOOb</strong><code>40 CFR 60.5397b</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">Periodic leakage surveys on gas transmission and distribution pipelines.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
-            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192" target="_blank" rel="noopener">eCFR, Part 192 ↗</a></td>
+            <td class="rule-what">Fugitive monitoring at every well site, centralized production facility, and compressor station built or modified after Dec 6, 2022: quarterly OGI at well sites with major equipment, monthly AVO at compressor stations.</td>
+            <td class="rule-state"><span class="rule-status rule-status--warn">In force, changes proposed</span><p class="rule-note">The October 29, 2026 proposal would move marginal well sites (15 boe a day or less) to quarterly AVO. Some deadlines moved to Jan 22, 2027.</p></td>
+            <td class="rule-src"><a href="https://www.epa.gov/system/files/documents/2023-12/summary-of-key-requirements-table.pdf" target="_blank" rel="noopener">EPA requirements table ↗</a><a href="https://www.federalregister.gov/documents/2026/10/29/2026-22082/additional-reconsideration-standards-of-performance-for-new-reconstructed-and-modified-sources-and" target="_blank" rel="noopener">2026 proposal ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>PHMSA Gas Pipeline LDAR rule</strong><code>PIPES Act of 2020, §113</code></td>
@@ -170,13 +173,13 @@ cta:
             <td class="rule-src"><a href="https://www.govinfo.gov/content/pkg/BILLS-119s2508is/pdf/BILLS-119s2508is.pdf" target="_blank" rel="noopener">S. 2508 ↗</a></td>
           </tr>
           <tr>
-            <td class="rule-name"><strong>GHGRP subpart W</strong><code>40 CFR 98.233(q)</code></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-name"><strong>PHMSA leakage surveys</strong><code>49 CFR 192.706, 192.723</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">Reporting, not LDAR: leak survey results set reported equipment-leak emissions (Equation W-30). The longer since the last survey, the longer a leak counts as open.</td>
-            <td class="rule-state"><span class="rule-status rule-status--warn">In force, suspension proposed</span><p class="rule-note">A September 2025 proposal would suspend reporting until reporting year 2034. Reporting year 2025 reports are due Mar 10, 2027.</p></td>
-            <td class="rule-src"><a href="https://www.govinfo.gov/content/pkg/FR-2026-02-27/html/2026-03995.htm" target="_blank" rel="noopener">Feb 2026 rule ↗</a></td>
+            <td class="rule-what">Periodic leakage surveys on gas transmission and distribution pipelines.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://www.ecfr.gov/current/title-49/subtitle-B/chapter-I/subchapter-D/part-192" target="_blank" rel="noopener">eCFR, Part 192 ↗</a></td>
           </tr>
         </tbody>
       </table>
@@ -186,9 +189,8 @@ cta:
 
 <section class="section" id="state">
   <div class="container">
-    <div class="section-head">
-      <h2>State rules.</h2>
-      <p class="lead">States that set their own LDAR requirements on top of the federal rules.</p>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">State rules. <span>States that set their own LDAR requirements on top of the federal rules.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -204,15 +206,6 @@ cta:
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="rule-name"><strong>Colorado</strong><code>Regulation 7, Part D (5 CCR 1001-9)</code></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">LDAR at well production facilities and compressor stations since 2014. Frequency depends on emissions and on distance to occupied areas or disproportionately impacted communities.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">Revisions adopted in early 2026.</p></td>
-            <td class="rule-src"><a href="https://www.iea.org/policies/8857-colorado-regulation-no-7-control-of-ozone-precursors-and-control-of-hydrocarbons-via-oil-and-gas-emissions" target="_blank" rel="noopener">IEA summary ↗</a></td>
-          </tr>
           <tr>
             <td class="rule-name"><strong>California</strong><code>CARB, 17 CCR 95665–95677</code></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
@@ -232,6 +225,96 @@ cta:
             <td class="rule-src"><a href="https://www.aqmd.gov/home/rules-compliance/rules/scaqmd-rule-book" target="_blank" rel="noopener">SCAQMD rule book ↗</a></td>
           </tr>
           <tr>
+            <td class="rule-name"><strong>Colorado</strong><code>Regulation 7, Part D (5 CCR 1001-9)</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">LDAR at well production facilities and compressor stations since 2014. Frequency depends on emissions and on distance to occupied areas or disproportionately impacted communities.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">Revisions adopted in early 2026.</p></td>
+            <td class="rule-src"><a href="https://www.iea.org/policies/8857-colorado-regulation-no-7-control-of-ozone-precursors-and-control-of-hydrocarbons-via-oil-and-gas-emissions" target="_blank" rel="noopener">IEA summary ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Delaware</strong><code>7 DE Admin. Code 1124, §29.0, §32.0</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Quarterly monitoring and weekly visual pump checks at refineries (§29.0) and natural gas and gasoline processing plants (§32.0). First repair attempt within 5 days, repair within 15.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/delaware/7-Del-Admin-Code-SS-1124-29.0" target="_blank" rel="noopener">7 DE Admin. Code 1124-29.0 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Illinois</strong><code>35 Ill. Adm. Code 218.445–218.452, 219.445–219.452</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Refinery monitoring programs in the Chicago and Metro East areas: liquid components yearly, gas components quarterly, pump seals weekly by sight, repair within 22 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/illinois/title-35/part-218/subpart-R" target="_blank" rel="noopener">35 Ill. Adm. Code 218, subpart R ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Indiana</strong><code>326 IAC 8-4-8</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Method 21 LDAR at refineries: liquid components yearly, gas components quarterly, weekly visual pump checks, repair within 15 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://law.cornell.edu/regulations/indiana/326-IAC-8-4-8" target="_blank" rel="noopener">326 IAC 8-4-8 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Kentucky</strong><code>401 KAR 61:137</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Method 21 LDAR at refinery equipment that existed before Feb 4, 1981, in ozone nonattainment counties classified above marginal. Repair within 15 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://apps.legislature.ky.gov/law/kar/titles/401/061/137/" target="_blank" rel="noopener">401 KAR 61:137 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Louisiana</strong><code>LAC 33:III.2121, 2122; 2199, App. B</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Statewide Method 21 LDAR at refineries, gas processing plants, and chemical plants, with lower leak definitions in the Baton Rouge parishes and Calcasieu. Repair within 15 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">The Consolidated Fugitive Emissions Program lets a facility run the single most stringent program that reaches it.</p></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/louisiana/La-Admin-Code-tit-33-SS-III-2121" target="_blank" rel="noopener">La. Admin. Code III-2121 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Maryland</strong><code>COMAR 26.11.41</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">Methane monitoring plans and quarterly AVO inspections at compressor stations, underground storage, and LNG facilities, with survey summaries posted publicly.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://mde.maryland.gov/programs/Regulations/air/Documents/TSD_NG_Methane.pdf" target="_blank" rel="noopener">MDE technical support document ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Michigan</strong><code>R 336.1622, R 336.1629</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Method 21 LDAR at refineries, and at gas processing plants in 12 southeast and west Michigan counties: quarterly monitoring, weekly visual pump checks, repair within 15 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">Both amended in 2023.</p></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-336-1622" target="_blank" rel="noopener">Mich. Admin. Code R 336.1622 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Montana</strong><code>ARM 17.8.1604</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">Monthly sight, sound, and smell inspections at oil and gas well facilities that operate before they are permitted, with repairs within 15 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/montana/Mont-Admin-r-17.8.1604" target="_blank" rel="noopener">Mont. Admin. R. 17.8.1604 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>New Jersey</strong><code>N.J.A.C. 7:27-16.18</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Method 21 LDAR at refineries, natural gas and gasoline processing plants, and chemical plants, with leaks counted from 1,000 ppm. Repair within 15 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-27-16-18" target="_blank" rel="noopener">N.J.A.C. 7:27-16.18 ↗</a></td>
+          </tr>
+          <tr>
             <td class="rule-name"><strong>New Mexico</strong><code>20.2.50 NMAC (2022)</code></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
@@ -239,6 +322,42 @@ cta:
             <td class="rule-what">LDAR at well sites, tank batteries, gathering and boosting stations, gas plants, and transmission compressor stations, at a frequency set by each facility's VOC potential to emit.</td>
             <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
             <td class="rule-src"><a href="https://stateline.org/2024/01/12/federal-rule-forces-oil-states-to-cut-planet-warming-methane-emissions/" target="_blank" rel="noopener">Stateline ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>New York</strong><code>6 NYCRR Part 203, Subpart 203-7</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">OGI or Method 21 LDAR at wells (semiannual), gathering and boosting stations and city gates (quarterly), and transmission compressor stations and underground storage (every two months). Repair within 30 days.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">Adopted in 2022.</p></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/new-york/6-NYCRR-203-7.2" target="_blank" rel="noopener">6 NYCRR 203-7 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>North Dakota</strong><code>NDAC 33.1-15-20-04; 33.1-15-12</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">No state survey schedule. Well production facilities must be routinely inspected and maintained (tanks, hatches, compressors, vent lines, and relief valves), and a leaking hatch repaired or replaced. NSPS OOOO and OOOOa are adopted by reference.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">No EG OOOOc state plan has been drafted.</p></td>
+            <td class="rule-src"><a href="https://ndlegis.gov/information/acdata/pdf/33.1-15-20.pdf" target="_blank" rel="noopener">N.D. Admin. Code 33.1-15-20 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Ohio</strong><code>General permits 12.1, 12.2, 18.1; OAC 3745-21-09(T)</code></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Quarterly OGI or Method 21 LDAR at horizontal well sites since 2014, stepping down to semiannual and annual after a year under 2% leaking, and at compressor stations. Refinery LDAR in listed counties.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">EPA accepts the well-site and compressor station permits as alternatives to OOOOa fugitive monitoring (40 CFR 60.5399a).</p></td>
+            <td class="rule-src"><a href="https://dam.assets.ohio.gov/image/upload/epa.ohio.gov/Portals/27/oil%20and%20gas/GP12.1_PTIOA20140403final.pdf" target="_blank" rel="noopener">Ohio EPA GP 12.1 ↗</a><a href="https://codes.ohio.gov/ohio-administrative-code/rule-3745-21-09" target="_blank" rel="noopener">OAC 3745-21-09 ↗</a></td>
+          </tr>
+          <tr>
+            <td class="rule-name"><strong>Oklahoma</strong><code>OAC 252:100-39-15</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-what">Method 21 LDAR at refineries in Tulsa and Oklahoma counties: gas-service valves and compressor seals quarterly, pump seals and liquid valves yearly, weekly visual pump checks, repair within 15 days. Well sites and compressor stations follow the federal rules through the permit by rule (OAC 252:100-7-60.5).</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">DEQ has paused work on its EG OOOOc state plan.</p></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/oklahoma/OAC-252-100-39-15" target="_blank" rel="noopener">Okla. Admin. Code ↗</a><a href="https://oklahoma.gov/deq/divisions/air-quality/rules-planning/111d-plans.html" target="_blank" rel="noopener">DEQ state plans ↗</a></td>
           </tr>
           <tr>
             <td class="rule-name"><strong>Pennsylvania</strong><code>25 Pa. Code §§129.121–129.140</code></td>
@@ -268,6 +387,15 @@ cta:
             <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/utah/environmental-quality/title-R307/rule-R307-509" target="_blank" rel="noopener">Utah Admin. Code ↗</a></td>
           </tr>
           <tr>
+            <td class="rule-name"><strong>West Virginia</strong><code>45CSR21 §29; general permits G70-E, G35-E</code></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
+            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
+            <td class="rule-what">Quarterly compressor monitoring and weekly pump checks at natural gas and gasoline processing plants in Putnam, Kanawha, Cabell, Wayne, and Wood counties. The well-site and compressor station general permits defer to OOOOa and OOOOb.</td>
+            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span><p class="rule-note">G70-E and G35-E replaced G70-D and G35-D in September 2024.</p></td>
+            <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/west-virginia/W-Va-C-S-R-SS-45-21-29" target="_blank" rel="noopener">W. Va. Code R. 45-21-29 ↗</a><a href="https://dep.wv.gov/daq/permitting/Pages/airgeneralpermit.aspx" target="_blank" rel="noopener">WVDEP general permits ↗</a></td>
+          </tr>
+          <tr>
             <td class="rule-name"><strong>Wyoming</strong><code>WAQSR Chapter 8, §6</code></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
             <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
@@ -276,19 +404,10 @@ cta:
             <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
             <td class="rule-src"><a href="https://www.law.cornell.edu/regulations/wyoming/020-8-Wyo-Code-R-SS-8-6" target="_blank" rel="noopener">Wyo. Code R. 020-8 §6 ↗</a></td>
           </tr>
-          <tr>
-            <td class="rule-name"><strong>Maryland</strong><code>COMAR 26.11.41</code></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-seg"><span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span></td>
-            <td class="rule-seg"><span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span></td>
-            <td class="rule-what">Methane monitoring plans and quarterly AVO inspections at compressor stations, underground storage, and LNG facilities, with survey summaries posted publicly.</td>
-            <td class="rule-state"><span class="rule-status rule-status--ok">In force</span></td>
-            <td class="rule-src"><a href="https://mde.maryland.gov/programs/Regulations/air/Documents/TSD_NG_Methane.pdf" target="_blank" rel="noopener">MDE technical support document ↗</a></td>
-          </tr>
         </tbody>
       </table>
     </div>
-    <p class="compare-note">Not on this map yet: Ohio, West Virginia, North Dakota, Oklahoma, and Louisiana, and refinery rules in New Jersey, Illinois, and Delaware.</p>
+    <p class="compare-note">States without a row rely on the federal rules. Virginia adopts EG OOOOc by reference (9VAC5-40-9000), effective July 15, 2026.</p>
     <p class="compare-note">A reference, not legal advice. Check the rule text and your permits for each site.</p>
   </div>
 </section>
