@@ -54,7 +54,7 @@
         { "label": "AI Assistants", "url": "/ai", "icon": "menu/ai.svg", "blurb": "Five models that read sensor feeds, field notes, permits, and photos" },
         { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports and dashboards from the record, built in plain English" },
         { "label": "Workflow Automation", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" },
-        { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero-Trust on Azure, mapped to NIST 800-171" },
+        { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171" },
         { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "The offline field app for iOS, Android, and Windows" }
       ]
     },

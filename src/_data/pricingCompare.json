@@ -306,7 +306,7 @@
         },
         {
           "title": "24/7 instrument anomaly agent",
-          "body": "Anomaly Detection: monitor every sensor and instrument to identify drift, upsets, and issues with global or specific models of single or multi-variable anomalies.",
+          "body": "Anomaly detection: monitor every sensor and instrument to identify drift, upsets, and issues with global or specific models of single or multi-variable anomalies.",
           "tiers": [
             "1k tags/month",
             {
