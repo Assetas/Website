@@ -1836,80 +1836,84 @@ main > .cta-band--grid:last-child::after {
 .film .media--video { max-width: none; margin: 0; overflow: hidden; border: 1px solid var(--color-panel-line); border-radius: var(--radius); box-shadow: none; }
 @keyframes hero-brush { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 
-/* Engine hero (home): a generated photo of two field techs at a generator set drawn half as the machine and half as
-   a blueprint wireframe, with its dashboard panels painted in, on a wide concrete floor (1493 x 640; the scene starts
-   38.3% in). From 75rem up the hero is screen-tall less the header (at most 56rem), with the white headline and the
-   industry links at its foot on the left, at most 35rem or 42vw wide. The photo sits at its own proportions,
-   anchored bottom right with its foot just behind the .flow film's top edge, as wide as lets
-   its scene start a gap past the headline's right edge, so no text crosses the techs or the panels; its left, top and
-   bottom edges fade into the hero's navy, the header's --color-dark, over the outer 34% (left) and 22% (bottom) on eased ramps, and along the top in an arc:
-   an ellipse centered on the photo's foot (75% by 100% of it, at 63% across, under the checklist), whose rim meets
-   the top edge there and curves down toward the top corners, fading over its outer 8%: the top edge is clear of
-   the checklist panel and never runs as a flat line, so the photo sits in a soft dark blue gradient that runs on from the header. White on the navy is 16.5:1; the <em> is the
-   dashboards' cyan (10.2:1).
-   Narrower, the photo is a 16:9 band at the top, cropped close to the scene, with the headline under it on the same
-   navy. As the hero scrolls away the photo drifts down and fades (parallax, a CSS scroll-driven animation where
-   supported; still with reduced motion).
-   The three dashboard panels are drawn over the photo (.engine-marks, an SVG in the image's coordinates; index.njk
-   places each with a matrix onto the floor plane): fuel use and the daily inspection, left of the engine, face
-   across it; actual / PTE, right of the generator, runs along it. A thin gray callout line from a node on the engine
-   draws in to each panel just before it rises (.engine-link). They are the .engine-* panels below, also used by
-   /emissions' .hud-panels, and animate as those rules say: on load, once, left to right, about 3.6 s, so no pause
-   button (WCAG 2.2.2). Reduced motion or no CSS animation: everything shows finished. */
+/* Engine hero (home): a generator drawn half as the machine and half as a blueprint wireframe, cut out of its
+   generated backdrop (transparent around the machine and between the wireframe's lines). Below 64rem it is centered
+   at the top of the hero with the headline under it; from 64rem up it sits right of the headline (below). Over it, an SVG in the image's 1800 x 1215 coordinates draws glass
+   dashboard panels above the engine, linked to points on it: monthly fuel use (the demo generator's months, with
+   August below its expected band at 60% of the others, flagged amber), a daily inspection, and cumulative NOx,
+   SOx and VOC against PTE for a NESHAP ZZZZ engine (illustrative actuals at 52 to 78% of PTE, each checked within
+   its limit). On load (CSS, once, about 3.1 s) the links draw in, the panels rise, the bars grow, August turns
+   amber, the checks tick, the emissions fill and check off; it plays once, with no pause button. As the hero
+   scrolls away the engine drifts down and fades (parallax, a CSS scroll-driven animation where supported). Reduced
+   motion: everything drawn, nothing moves. On phones the panel text hides. */
+/* The background, behind the cut-out engine: deep navy falling to near-black, a brand-blue spotlight under the
+   engine, a cyan haze over the wireframe side, a deep blue glow under the headline, and the drafting grid, faded
+   to a pool around the engine. */
 .hero--engine {
-  padding-block: 0 calc(var(--space-5) + var(--flow-overlap, var(--space-overlap)));
-  background: var(--color-dark);
-  overflow: hidden; overflow: clip;
+  background:
+    radial-gradient(40rem 28rem at 50% 36%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 78% 16%, color-mix(in srgb, var(--color-hud-link) 16%, transparent), transparent 70%),
+    radial-gradient(48rem 30rem at 18% 88%, color-mix(in srgb, var(--color-brand-deep) 45%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
 }
+.hero--engine::before {
+  -webkit-mask-image: radial-gradient(ellipse 40% 38% at 50% 36%, #000, transparent 75%);
+  mask-image: radial-gradient(ellipse 40% 38% at 50% 36%, #000, transparent 75%);
+}
+.engine-art { position: relative; width: min(100%, 54rem); margin-inline: auto; aspect-ratio: 1800 / 1215; }
+/* From tablets up, the art also shrinks with the screen's height, so the headline and the industry links stay above
+   the fold on a 1366 x 768 laptop: its height is what the screen leaves after the header and --engine-copy (the
+   headline, the links and the hero's padding), never below 34rem wide */
+@media (min-width: 48rem) {
+  .hero--engine { --engine-copy: 20rem; }
+  .engine-art { width: min(100%, 54rem, max(34rem, (100svh - var(--sticky-top) - var(--engine-copy)) * 1800 / 1215)); }
+}
+.engine-art img, .engine-links { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero--engine { padding-block: var(--space-3) calc(var(--space-5) + var(--flow-overlap, var(--space-overlap))); overflow: hidden; overflow: clip; }
 /* The bottom padding leaves room for the .flow film, which rises into the hero by a third of its height (--flow-overlap
    from flow.js; --space-overlap until then). Overflow is clip, not hidden: hidden makes the hero a scroll container,
-   and the parallax view() timeline would track it instead of the page. No drafting grid over the photo. */
-.hero--engine::before { content: none; }
-/* Narrow: a 16:9 window on the image's x 393-1493, y 21-640 (the scene with a little floor around it) */
-.engine-art { position: relative; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; }
-.engine-art img, .engine-marks { position: absolute; left: -35.73%; top: -3.39%; width: 135.73%; height: 103.39%; max-width: none; }
-.hero--engine > .container { position: relative; z-index: 1; margin-top: var(--space-2); }
-/* The headline's softer voice in the dashboards' cyan, tying it to the panels: 10.2:1 on the navy, 3.5:1 at worst where
-   it crosses the photo's faded floor (large text) */
-.hero--engine .hero-statement em { color: var(--color-hud-link); }
-@media (min-width: 75rem) {
-  .hero--engine {
-    display: flex; flex-direction: column; justify-content: flex-end;
-    min-height: min(100svh - var(--sticky-top), 56rem);
-    padding-top: var(--space-5);
-  }
-  /* The image at its own 1493:640, anchored bottom right with its foot --space-4 behind the film's top edge (so no
-     gap shows between them), as wide as lets its scene (from x 572, 38.3% in) start a gap past the headline's right
-     edge (--engine-text-end), and no taller than the screen leaves. Its left, top and bottom edges fade into the
-     slate: the bottom fade shows only beside the film, where the photo would otherwise end on a hard line. */
-  .hero--engine { --engine-text-end: calc(max(0px, (100vw - var(--container)) / 2) + var(--space-3) + min(35rem, 42vw)); }
-  .engine-art {
-    position: absolute; right: 0; bottom: calc(var(--flow-overlap, var(--space-overlap)) - var(--space-4)); z-index: 0;
-    width: min(100%, (100vw - var(--engine-text-end) - var(--space-3)) / 0.617, (100svh - var(--sticky-top) - var(--flow-overlap, var(--space-overlap)) + var(--space-4)) * 1493 / 640);
-    aspect-ratio: 1493 / 640;
-    -webkit-mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.06) 5.1%, rgb(0 0 0 / 0.2) 10.2%, rgb(0 0 0 / 0.4) 15.3%, rgb(0 0 0 / 0.62) 20.4%, rgb(0 0 0 / 0.8) 25.5%, rgb(0 0 0 / 0.94) 30.6%, rgb(0 0 0 / 1) 34%), radial-gradient(ellipse 75% 100% at 63% 100%, rgb(0 0 0 / 1) 92%, rgb(0 0 0 / 0.99) 92.8%, rgb(0 0 0 / 0.94) 93.6%, rgb(0 0 0 / 0.84) 94.4%, rgb(0 0 0 / 0.68) 95.2%, rgb(0 0 0 / 0.5) 96%, rgb(0 0 0 / 0.32) 96.8%, rgb(0 0 0 / 0.16) 97.6%, rgb(0 0 0 / 0.06) 98.4%, rgb(0 0 0 / 0.01) 99.2%, rgb(0 0 0 / 0) 100%), linear-gradient(180deg, #000 78%, rgb(0 0 0 / 0.94) 80.2%, rgb(0 0 0 / 0.8) 83.5%, rgb(0 0 0 / 0.62) 86.8%, rgb(0 0 0 / 0.4) 90.1%, rgb(0 0 0 / 0.2) 93.4%, rgb(0 0 0 / 0.06) 96.7%, rgb(0 0 0 / 0) 100%);
-    -webkit-mask-composite: source-in, source-in;
-    mask-image: linear-gradient(90deg, rgb(0 0 0 / 0) 0%, rgb(0 0 0 / 0.06) 5.1%, rgb(0 0 0 / 0.2) 10.2%, rgb(0 0 0 / 0.4) 15.3%, rgb(0 0 0 / 0.62) 20.4%, rgb(0 0 0 / 0.8) 25.5%, rgb(0 0 0 / 0.94) 30.6%, rgb(0 0 0 / 1) 34%), radial-gradient(ellipse 75% 100% at 63% 100%, rgb(0 0 0 / 1) 92%, rgb(0 0 0 / 0.99) 92.8%, rgb(0 0 0 / 0.94) 93.6%, rgb(0 0 0 / 0.84) 94.4%, rgb(0 0 0 / 0.68) 95.2%, rgb(0 0 0 / 0.5) 96%, rgb(0 0 0 / 0.32) 96.8%, rgb(0 0 0 / 0.16) 97.6%, rgb(0 0 0 / 0.06) 98.4%, rgb(0 0 0 / 0.01) 99.2%, rgb(0 0 0 / 0) 100%), linear-gradient(180deg, #000 78%, rgb(0 0 0 / 0.94) 80.2%, rgb(0 0 0 / 0.8) 83.5%, rgb(0 0 0 / 0.62) 86.8%, rgb(0 0 0 / 0.4) 90.1%, rgb(0 0 0 / 0.2) 93.4%, rgb(0 0 0 / 0.06) 96.7%, rgb(0 0 0 / 0) 100%);
-    mask-composite: intersect, intersect;
-  }
-  .engine-art img, .engine-marks { inset: 0; width: 100%; height: 100%; }
-  .hero--engine > .container { width: 100%; margin-top: 0; }
-  .hero--engine .hero-copy, .hero--engine .hero-industries { max-width: min(35rem, 42vw); }
-}
+   and the parallax view() timeline would track it instead of the page. */
+.hero--engine > .container { position: relative; z-index: 1; margin-top: var(--space-3); }
 /* The headline as one statement in two voices (after a studio's intro line): upright medium in white, with
    phrases in Inter's true italic, regular weight, in the softer blue-gray */
 .hero-statement { max-width: 64rem; margin: 0; font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; color: var(--color-on-fill); }
 .hero-statement em { font-style: italic; font-weight: 400; color: var(--color-on-dark-gray); padding-right: 0.04em; }
 @media (max-width: 47.99rem) { .engine-links text { display: none; } }
+/* From 64rem up, two columns: the headline and the industry links in a column a third of the page wide, starting
+   at the container's left edge, centered on the art's height; the art in the right two thirds, smaller (at most 44rem,
+   and no taller than the screen leaves) and aligned to the container's right edge. The spotlight, the cyan haze and
+   the grid's pool move right with it. The art sits at the start of its column, just past the headline; the grid's
+   pool is wide and set right of the art's center, so its lines run behind the whole engine and on to the right edge. */
+@media (min-width: 64rem) {
+  .hero--engine {
+    --engine-gutter: max(var(--space-3), (100vw - var(--container)) / 2 + var(--space-3));  /* the container's left edge */
+    display: grid; grid-template-columns: var(--engine-gutter) minmax(0, 33.333vw) minmax(0, 1fr); align-items: center;
+    background:
+      radial-gradient(34rem 24rem at 64% 44%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
+      radial-gradient(28rem 20rem at 86% 18%, color-mix(in srgb, var(--color-hud-link) 16%, transparent), transparent 70%),
+      radial-gradient(40rem 30rem at 12% 60%, color-mix(in srgb, var(--color-brand-deep) 45%, transparent), transparent 70%),
+      linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
+  }
+  .hero--engine::before {
+    -webkit-mask-image: radial-gradient(ellipse 58% 48% at 74% 44%, #000 30%, transparent 85%);
+    mask-image: radial-gradient(ellipse 58% 48% at 74% 44%, #000 30%, transparent 85%);
+  }
+  .hero--engine > .container { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: 0; }
+  .hero--engine .hero-statement { font-size: clamp(2.25rem, 1.6vw + 1rem, 3.25rem); }
+  .engine-art {
+    grid-column: 3; grid-row: 1; justify-self: start; margin: 0 var(--engine-gutter) 0 var(--space-4);
+    width: min(100% - var(--engine-gutter) - var(--space-4), 44rem, (100svh - var(--sticky-top) - var(--space-5)) * 1800 / 1215);
+  }
+}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .engine-art { animation: engine-parallax linear both; animation-timeline: view(); animation-range: exit var(--sticky-top) exit 100%; }  /* after the header's height, so the photo is still on load and no field shows above it */
+    .engine-art { animation: engine-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
   }
 }
 @keyframes engine-parallax { to { translate: 0 28%; opacity: 0.35; } }
 .engine-links :where(text) { font-family: var(--font-body); fill: var(--color-on-fill); }
-.engine-link { fill: none; stroke: var(--color-on-dark-gray); stroke-width: 1.2; stroke-dasharray: 1; }  /* hairline gray callouts, quieter than the cyan panels */
-.engine-node { fill: var(--color-on-dark-gray); }
+.engine-link { fill: none; stroke: var(--color-hud-link); stroke-width: 2.5; stroke-dasharray: 1; }
+.engine-node { fill: var(--color-hud-link); filter: drop-shadow(0 0 6px var(--color-hud-glow)); }
 .engine-panel-box { fill: var(--color-hud-fill); stroke: var(--color-hud-line); stroke-width: 2; filter: drop-shadow(0 0 12px var(--color-hud-glow)); }
 .engine-panel-tag { font-weight: 600; fill: var(--color-hud-link); }
 .engine-panel-text { font-weight: 600; }
