@@ -1879,15 +1879,18 @@ main > .cta-band--grid:last-child::after {
 .hero-statement { max-width: 64rem; margin: 0; font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; color: var(--color-on-fill); }
 .hero-statement em { font-style: italic; font-weight: 400; color: var(--color-on-dark-gray); padding-right: 0.04em; }
 @media (max-width: 47.99rem) { .engine-links text { display: none; } }
-/* From 64rem up, two columns: the headline and the industry links in a column a third of the page wide, starting
-   at the container's left edge, centered on the art's height; the art in the right two thirds, smaller (at most 44rem,
+/* From 64rem up, two columns: the headline and the industry links (on one row) in a column 40% of the page wide,
+   starting at the container's left edge, centered on the art's height; the art in the right two thirds, smaller (at most 44rem,
    and no taller than the screen leaves) and aligned to the container's right edge. The spotlight, the cyan haze and
-   the grid's pool move right with it. The art sits at the start of its column, just past the headline; the grid's
-   pool is wide and set right of the art's center, so its lines run behind the whole engine and on to the right edge. */
+   the grid's pool move right with it. The art sits at the end of its column, on the container's right edge; the grid's
+   pool is wide and set right of the art's center, so its lines run behind the whole engine and on to the right edge.
+   The hero's padding is deeper here (--space-5 above, --space-4 more below), so the headline and art sit lower and the
+   film rises in further down. */
 @media (min-width: 64rem) {
   .hero--engine {
     --engine-gutter: max(var(--space-3), (100vw - var(--container)) / 2 + var(--space-3));  /* the container's left edge */
-    display: grid; grid-template-columns: var(--engine-gutter) minmax(0, 33.333vw) minmax(0, 1fr); align-items: center;
+    padding-block: var(--space-5) calc(var(--space-5) + var(--space-4) + var(--flow-overlap, var(--space-overlap)));  /* headline and art lower, the film's overlap lower */
+    display: grid; grid-template-columns: var(--engine-gutter) minmax(0, max(40vw, 31rem)) minmax(0, 1fr);  /* never under 31rem, the width the four links need on one row */ align-items: center;
     background:
       radial-gradient(34rem 24rem at 64% 44%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
       radial-gradient(28rem 20rem at 86% 18%, color-mix(in srgb, var(--color-hud-link) 16%, transparent), transparent 70%),
@@ -1899,9 +1902,10 @@ main > .cta-band--grid:last-child::after {
     mask-image: radial-gradient(ellipse 58% 48% at 74% 44%, #000 30%, transparent 85%);
   }
   .hero--engine > .container { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: 0; }
-  .hero--engine .hero-statement { font-size: clamp(2.25rem, 1.6vw + 1rem, 3.25rem); }
+  .hero--engine .hero-industries { flex-wrap: nowrap; }  /* the four industry links on one row */
+  .hero--engine .hero-industries a { white-space: nowrap; }
   .engine-art {
-    grid-column: 3; grid-row: 1; justify-self: start; margin: 0 var(--engine-gutter) 0 var(--space-4);
+    grid-column: 3; grid-row: 1; justify-self: end; margin: 0 var(--engine-gutter) 0 var(--space-4);
     width: min(100% - var(--engine-gutter) - var(--space-4), 44rem, (100svh - var(--sticky-top) - var(--space-5)) * 1800 / 1215);
   }
 }
