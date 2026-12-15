@@ -1,57 +1,60 @@
-{#- Capability comparison for /pricing, laid out after Stripe's pricing page: the capability groups listed in a
-    sticky side menu on the left (from 64rem; a wrapping row of links above the groups on smaller screens), and for
-    each group a heading, a one-line intro, and one card per capability on an ice panel. Each card holds the
-    capability as its title and what it covers as its body, and lists the three tiers in a gray column on the
-    right (under it on phones): a check, a dash, or the tier's value, with footnote marks for the notes below.
-    The rows live in _data/pricingCompare.json. /pricing's tier cards, "included on every plan" runs, price panel
-    and FAQ restate them: keep them in step. compare.js marks the group in view in the side menu. -#}
-<div class="compare">
-  <nav class="compare-nav" aria-label="Capability groups">
-    <ul>
-      {%- for g in pricingCompare.groups %}
-      <li><a href="#{{ g.id }}">{{ g.name }}</a></li>
-      {%- endfor %}
-    </ul>
-  </nav>
-  <div class="compare-groups">
-    {%- for g in pricingCompare.groups %}
-    <section class="compare-group" id="{{ g.id }}" aria-labelledby="{{ g.id }}-name">
-      <div class="compare-group-head">
-        <h3 id="{{ g.id }}-name">{{ g.name }}</h3>
-        <p>{{ g.intro }}</p>
-      </div>
-      <ul class="compare-rows">
-        {%- for r in g.rows %}
-        <li class="compare-row">
-          <div class="compare-cap">
-            <h4>{% if r.link %}<a href="{{ r.link }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</h4>
-            <p>{{ r.body }}</p>
-          </div>
-          <dl class="compare-tiers">
-            {%- for t in r.tiers %}
-            <div>
-              <dt>{{ pricingCompare.tiers[loop.index0] }}</dt>
-              {%- if t == "yes" %}
-              <dd class="is-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Included</span></dd>
-              {%- elif t == "no" %}
-              <dd class="is-no"><span aria-hidden="true">&mdash;</span><span class="visually-hidden">Not included</span></dd>
-              {%- elif t.value %}
-              <dd>{{ t.value }}<sup><a href="#compare-note-{{ t.note }}" aria-label="Note {{ t.note }}">{{ t.note }}</a></sup></dd>
-              {%- else %}
-              <dd>{{ t }}</dd>
-              {%- endif %}
-            </div>
-            {%- endfor %}
-          </dl>
-        </li>
-        {%- endfor %}
-      </ul>
-    </section>
+{#- Feature comparison for /pricing: one table, grouped by Platform section in the Platform menu's order, then
+    Integrations, the Program add-ons, and plan terms. A sticky head names each tier (prices are on the tier cards above). Each group is a
+    <details> (the first open) holding its own <table>: a row per feature, its name over a one-line description, and
+    a check, a dash, an "Add-on" tag, or the tier's value in each tier's column, with footnote marks for the notes
+    below. On phones, compare.js turns the head into a tier switcher and the table shows one tier at a time; without
+    JS all three columns show. compare.js also adds the "Expand all" button.
+    The rows live in _data/pricingCompare.json. The tier cards, the "never the upsell" runs, the price factors and
+    the FAQ restate them: keep them in step. -#}
+{%- set pc = pricingCompare %}
+<div class="plan-table">
+  <div class="plan-table-head">
+    <div class="plan-table-corner"><p>Features by Platform section</p></div>
+    {%- for t in pc.tiers %}
+    <div class="plan-table-tier" data-tier-index="{{ loop.index }}"><b>{{ t.name }}</b></div>
     {%- endfor %}
-    <div class="compare-notes">
-      {%- for n in pricingCompare.notes %}
-      <p id="compare-note-{{ loop.index }}"><sup>{{ loop.index }}</sup> {{ n }}</p>
-      {%- endfor %}
-    </div>
+  </div>
+  {%- for g in pc.groups %}
+  <details class="plan-group" id="{{ g.id }}"{% if loop.first %} open{% endif %}>
+    <summary>
+      <span class="plan-group-name">{{ g.name }}</span>
+      <span class="plan-group-count">{{ g.rows.length }} {{ "feature" if g.rows.length == 1 else "features" }}</span>
+    </summary>
+    <table>
+      <caption class="visually-hidden">{{ g.name }}: what each tier includes</caption>
+      <colgroup><col class="plan-col-feature">{% for t in pc.tiers %}<col class="plan-col-tier">{% endfor %}</colgroup>
+      <thead class="visually-hidden">
+        <tr><th scope="col">Feature</th>{% for t in pc.tiers %}<th scope="col">{{ t.name }}</th>{% endfor %}</tr>
+      </thead>
+      <tbody>
+        {%- for r in g.rows %}
+        <tr>
+          <th scope="row">
+            <span class="plan-feature">{% if r.link %}<a href="{{ r.link }}">{{ r.title }}</a>{% else %}{{ r.title }}{% endif %}</span>
+            {%- if r.body %}<span class="plan-desc">{{ r.body }}</span>{% endif %}
+          </th>
+          {%- for t in r.tiers %}
+          {%- if t == "yes" %}
+          <td class="is-yes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="visually-hidden">Included</span></td>
+          {%- elif t == "no" %}
+          <td class="is-no"><span aria-hidden="true">&ndash;</span><span class="visually-hidden">Not included</span></td>
+          {%- elif t == "Add-on" %}
+          <td><span class="plan-addon">Add-on</span></td>
+          {%- elif t.value %}
+          <td>{{ t.value }}<sup><a href="#compare-note-{{ t.note }}" aria-label="Note {{ t.note }}">{{ t.note }}</a></sup></td>
+          {%- else %}
+          <td>{{ t }}</td>
+          {%- endif %}
+          {%- endfor %}
+        </tr>
+        {%- endfor %}
+      </tbody>
+    </table>
+  </details>
+  {%- endfor %}
+  <div class="plan-notes">
+    {%- for n in pc.notes %}
+    <p id="compare-note-{{ loop.index }}"><sup>{{ loop.index }}</sup> {{ n }}</p>
+    {%- endfor %}
   </div>
 </div>

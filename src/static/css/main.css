@@ -829,46 +829,67 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .dark-band strong { color: var(--color-on-fill); }
 .dark-band .stat, .section--dark .stat { color: var(--color-amber); }
 
-/* Capability comparison (/pricing, partials/pricing-compare.html), after Stripe's pricing page: the groups in a
-   side menu, sticky beside them from 64rem and a wrapping row of links above them below that. Each group is a
-   heading and intro over an ice panel of white cards; each card has the capability as its title and its note as
-   the body, and the three tiers in a light gray column on the right (under the text on phones). compare.js marks
-   the group in view (aria-current) in the menu. */
-.compare { display: grid; gap: var(--space-4); }
-@media (min-width: 64rem) { .compare { grid-template-columns: 13rem minmax(0, 1fr); gap: var(--space-5); align-items: start; } }
-.compare-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.compare-nav a { display: block; padding: 0.35rem 0.75rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); font-size: var(--text-small); color: var(--color-body); text-decoration: none; transition: color 0.2s var(--ease), border-color 0.2s var(--ease); }
-.compare-nav a:hover { color: var(--color-accent-text); }
-.compare-nav a[aria-current="true"] { color: var(--color-accent-text); border-color: var(--color-accent); }
-@media (min-width: 64rem) {
-  .compare-nav { position: sticky; top: 7rem; }
-  .compare-nav ul { display: grid; gap: var(--space-1); border-left: 1px solid var(--color-border); }
-  .compare-nav a { margin-left: -1px; padding: 0.2rem 0 0.2rem var(--space-2); border: 0; border-left: 2px solid transparent; border-radius: 0; font-size: var(--text-body); }
-  .compare-nav a[aria-current="true"] { border-left-color: var(--color-accent); }
+/* Feature comparison (/pricing, partials/pricing-compare.html): one compact table. A head sticks under the site
+   header with each tier's name; each Platform section is a <details> (a summary row with its name, its
+   count and a chevron) holding a table of features: the name over a one-line description, then a check, a dash,
+   an "Add-on" tag or a value per tier, centered. Rows tint on hover. Below 48rem, compare.js's switcher shows one
+   tier column at a time (data-show on .plan-table); without JS, all three narrow columns show. */
+.plan-table { --plan-tier: 17%; }
+.plan-table-head { position: sticky; top: 4.5rem; z-index: 5; display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, var(--plan-tier)); align-items: end; gap: 0; padding-block: var(--space-2); border-bottom: 1px solid var(--color-rule); background: var(--color-bg); }  /* under the 4.5rem site header */
+.plan-table-corner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); padding-right: var(--space-2); }
+.plan-table-corner p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.plan-table-tier { text-align: center; }
+.plan-table-tier b { display: block; font-size: var(--text-h4); color: var(--color-text); }
+.plan-expand { padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); cursor: pointer; }
+.plan-expand:hover { text-decoration: underline; }
+.plan-switch { display: none; }
+.plan-group { border-bottom: 1px solid var(--color-border); scroll-margin-top: 10rem; }
+.plan-group > summary { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-3) 0 var(--space-2); cursor: pointer; list-style: none; }
+.plan-group > summary::-webkit-details-marker { display: none; }
+.plan-group > summary::after { content: ""; align-self: center; margin-left: auto; width: 0.6rem; height: 0.6rem; border-right: 2px solid var(--color-body); border-bottom: 2px solid var(--color-body); transform: rotate(45deg) translateY(-25%); transition: transform 0.2s var(--ease); }
+.plan-group[open] > summary::after { transform: rotate(225deg) translateY(-25%); }
+.plan-group > summary:hover .plan-group-name { color: var(--color-accent-text); }
+.plan-group-name { font-size: var(--text-h4); font-weight: 600; color: var(--color-text); transition: color 0.2s var(--ease); }
+.plan-group-count { font-size: var(--text-small); color: var(--color-muted); }
+.plan-group table { width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: var(--space-2); }
+.plan-col-tier { width: var(--plan-tier); }
+.plan-group :is(tbody th, td) { padding: 0.65rem 0; border-top: 1px solid var(--color-border); vertical-align: middle; }
+.plan-group tbody th { padding-right: var(--space-3); text-align: left; font-weight: 400; }
+.plan-group tbody tr:hover :is(th, td) { background: var(--color-section-alt); }
+.plan-group tbody tr:hover th { box-shadow: -0.75rem 0 0 var(--color-section-alt); }  /* the tint runs a little past the text */
+.plan-feature { display: block; font-size: var(--text-small); font-weight: 600; color: var(--color-text); }
+.plan-feature a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-input); text-underline-offset: 0.2em; }
+.plan-feature a:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
+.plan-desc { display: block; margin-top: 0.1rem; font-size: var(--text-label); line-height: 1.4; color: var(--color-muted); }
+.plan-group td { text-align: center; font-size: var(--text-small); font-weight: 500; color: var(--color-text); }
+.plan-group td.is-yes svg { width: 1.15rem; height: 1.15rem; vertical-align: -0.2em; fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.plan-group td.is-no { color: var(--color-muted); }
+.plan-addon { display: inline-block; padding: 0.05rem 0.55rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); font-size: var(--text-label); color: var(--color-body); }
+.plan-group sup, .plan-notes sup { line-height: 0; }
+.plan-group sup a { margin-left: 2px; color: var(--color-accent-text); text-decoration: none; }
+.plan-notes { padding-top: var(--space-3); }
+.plan-notes p { margin: 0 0 var(--space-1); font-size: var(--text-small); color: var(--color-body); }
+@media (max-width: 47.99rem) {
+  .plan-table { --plan-tier: 21%; }
+  .plan-table-tier b { font-size: var(--text-small); }
+  .plan-group td { font-size: var(--text-label); }
+  /* With the switcher: one tier column, the one in data-show */
+  .plan-table.is-switchable { --plan-tier: 36%; }
+  .plan-table.is-switchable .plan-table-head { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-1); }  /* the switcher names the tier; the price is on the cards above */
+  .plan-table.is-switchable .plan-table-corner { padding: 0; }
+  .plan-table.is-switchable .plan-table-corner p { display: none; }
+  .plan-table.is-switchable .plan-switch { display: flex; flex: 1 1 100%; padding: 3px; border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); }
+  .plan-switch button { flex: 1; padding: 0.4rem 0.25rem; border: 0; border-radius: var(--radius-pill); background: none; font: inherit; font-size: var(--text-small); color: var(--color-body); cursor: pointer; }
+  .plan-switch button[aria-pressed="true"] { background: var(--color-dark); color: var(--color-on-fill); }
+  .plan-table.is-switchable .plan-table-tier,
+  .plan-table.is-switchable tbody td { display: none; }
+  .plan-table.is-switchable[data-show="1"] tbody td:nth-child(2),
+  .plan-table.is-switchable[data-show="2"] tbody td:nth-child(3),
+  .plan-table.is-switchable[data-show="3"] tbody td:nth-child(4) { display: table-cell; }
+  .plan-table.is-switchable .plan-group table { table-layout: auto; }
+  .plan-table.is-switchable .plan-col-tier { width: auto; }
+  .plan-table.is-switchable .plan-group tbody th { width: 64%; }
 }
-.compare-groups { display: grid; gap: var(--space-5); min-width: 0; }
-.compare-group { scroll-margin-top: 7rem; }
-.compare-group-head { margin-bottom: var(--space-3); max-width: 44rem; }
-.compare-group-head h3 { margin: 0 0 var(--space-1); font-size: var(--text-h3); color: var(--color-text); }
-.compare-group-head p { margin: 0; color: var(--color-body); }
-.compare-rows { list-style: none; margin: 0; padding: var(--space-2); display: grid; gap: var(--space-2); border-radius: var(--radius-lg); background: var(--color-surface); }
-.compare-row { display: grid; overflow: hidden; border: 1px solid var(--color-rule); border-radius: var(--radius-lg); background: var(--color-bg); }  /* a hairline around each card, so the white text side and the gray tier column read as one card on the ice panel */
-@media (min-width: 48rem) { .compare-row { grid-template-columns: minmax(0, 1fr) 18rem; } }
-.compare-cap { padding: var(--space-3); }
-.compare-cap h4 { margin: 0 0 var(--space-1); font-size: var(--text-h4); color: var(--color-text); }
-.compare-cap h4 a { color: inherit; text-decoration: underline; text-decoration-color: var(--color-border-input); text-underline-offset: 0.2em; }
-.compare-cap h4 a:hover { color: var(--color-accent-text); text-decoration-color: currentColor; }
-.compare-cap p { margin: 0; max-width: 40rem; font-size: var(--text-small); line-height: 1.55; color: var(--color-body); }
-.compare-tiers { margin: 0; padding: var(--space-3); display: grid; gap: var(--space-1); align-content: center; background: var(--color-section-alt); font-size: var(--text-small); }
-.compare-tiers > div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-2); }
-.compare-tiers dt { color: var(--color-body); }
-.compare-tiers dd { margin: 0; font-weight: 600; color: var(--color-text); text-align: right; white-space: nowrap; }
-.compare-tiers dd.is-yes svg { width: 1.1rem; height: 1.1rem; vertical-align: -0.2em; fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-.compare-tiers dd.is-no { font-weight: 400; color: var(--color-muted); }
-.compare-tiers sup, .compare-notes sup { line-height: 0; }
-.compare-tiers sup a { margin-left: 2px; color: var(--color-accent-text); text-decoration: none; }
-.compare-tiers sup a:hover { text-decoration: underline; }
-.compare-notes p { margin: 0 0 var(--space-1); font-size: var(--text-small); color: var(--color-body); }
 
 /* Rule table (/ldar-rule-map): one row per rule, a dot per segment it reaches, a status pill and sources.
    Scrolls sideways inside its frame on narrow screens. */
@@ -1079,15 +1100,18 @@ main > .cta-band--grid:last-child::after {
 
 /* Arrival: guides, then an amber pen traces the mark and it inks in; the trace runs; the columns rise */
 .site-footer.is-armed .footer-trace { animation: footer-trace 3s cubic-bezier(0.3, 0, 0.3, 1) 0.2s both var(--footer-play); }
-.site-footer.is-armed .alpha-logo { animation: footer-settle 4.6s var(--ease) both var(--footer-play); }
-.site-footer.is-armed .alpha-logo-guides path { animation: footer-guide 2.4s var(--ease) both var(--footer-play); }
-.site-footer.is-armed .alpha-logo-guides path:nth-child(2) { animation-delay: 0.15s; }
-.site-footer.is-armed .alpha-logo-guides path:nth-child(3) { animation-delay: 0.3s; }
-.site-footer.is-armed .alpha-logo-guides path:nth-child(4) { animation-delay: 0.45s; }
-.site-footer.is-armed .alpha-logo-swirl { animation: footer-pen 2.8s cubic-bezier(0.5, 0, 0.3, 1) 0.6s both var(--footer-play); }
-.site-footer.is-armed .alpha-logo-bar { animation: footer-pen 2.2s cubic-bezier(0.5, 0, 0.3, 1) 1s both var(--footer-play); }
-.site-footer.is-armed .alpha-logo-stem { animation: footer-pen 2.2s cubic-bezier(0.5, 0, 0.3, 1) 1.2s both var(--footer-play); }
-.site-footer.is-armed .alpha-logo-pointer { animation: footer-pen 2.3s cubic-bezier(0.5, 0, 0.3, 1) 1.4s both var(--footer-play); }
+/* The same arrival for a logo outside the footer (.alpha-logo[data-play-once], the /pricing hero): menu.js arms it and plays it once in view */
+.alpha-logo[data-play-once] { --footer-play: paused; }
+.alpha-logo.is-in { --footer-play: running; }
+:is(.site-footer.is-armed .alpha-logo, .alpha-logo.is-armed) { animation: footer-settle 4.6s var(--ease) both var(--footer-play); }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-guides path { animation: footer-guide 2.4s var(--ease) both var(--footer-play); }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-guides path:nth-child(2) { animation-delay: 0.15s; }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-guides path:nth-child(3) { animation-delay: 0.3s; }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-guides path:nth-child(4) { animation-delay: 0.45s; }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-swirl { animation: footer-pen 2.8s cubic-bezier(0.5, 0, 0.3, 1) 0.6s both var(--footer-play); }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-bar { animation: footer-pen 2.2s cubic-bezier(0.5, 0, 0.3, 1) 1s both var(--footer-play); }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-stem { animation: footer-pen 2.2s cubic-bezier(0.5, 0, 0.3, 1) 1.2s both var(--footer-play); }
+:is(.site-footer.is-armed, .alpha-logo.is-armed) .alpha-logo-pointer { animation: footer-pen 2.3s cubic-bezier(0.5, 0, 0.3, 1) 1.4s both var(--footer-play); }
 .site-footer.is-armed .footer-brand,
 .site-footer.is-armed .footer-columns > div,
 .site-footer.is-armed .footer-legal { animation: footer-rise 0.8s var(--ease) both var(--footer-play); }
@@ -1927,9 +1951,9 @@ main > .cta-band--grid:last-child::after {
    then rests, and only inside the grid's pool on the right, away from the headline).
    It runs only once menu.js adds the pause button (data-loop), so without JS or with reduced motion the grid is
    still; it pauses on .is-paused and .is-offscreen. */
-.hero--run { display: grid; grid-template-rows: 6fr auto 1fr; min-height: 42rem; }
-.hero--run > .container { grid-row: 2; }
-@media (max-width: 47.99rem) { .hero--run { min-height: 32rem; } }
+.hero--run { display: grid; grid-template-rows: 6fr auto 1fr; min-height: 34rem; }
+.hero--run > .container { grid-row: 2; position: relative; z-index: 2; }  /* above the alpha logo where they meet on phones */
+@media (max-width: 47.99rem) { .hero--run { min-height: 26rem; } }
 @media (min-width: 48rem) { .hero--run .hero-statement { max-width: 60%; } }
 .hero--run::after, .cta-band--grid::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
@@ -1942,7 +1966,25 @@ main > .cta-band--grid:last-child::after {
 }
 .hero--run:has(> .loop-toggle)::after, .cta-band--grid:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
 .hero--run:is(.is-paused, .is-offscreen)::after, .cta-band--grid:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
-.hero--run .loop-toggle, .cta-band--grid .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
+/* The alpha logo in the run hero (.alpha-logo--hero): the footer's mark at the same size and right edge, set so a
+   third of it hangs below the hero into the next section (the hero clips only sideways for it). Drawn in brand blue,
+   which reads on the navy and on the white below. The hero's grid is laid on the logo's frame, as the closing band
+   lays its grid: four major and sixteen minor cells across the frame, measured from the hero's bottom right, with a
+   second pool of grid around the logo. */
+.hero--run { overflow-x: clip; overflow-y: visible; }
+.hero--run .alpha-logo--hero { z-index: 1; top: auto; right: var(--alpha-right); bottom: calc(var(--alpha-w) / -3); opacity: 0.85; }
+.alpha-logo--hero .alpha-logo-guides path { stroke: var(--color-sketch-guide-blue); }
+.alpha-logo--hero :is(.alpha-logo-swirl, .alpha-logo-bar) { stroke: var(--color-brand); fill: var(--color-sketch-fill-blue); }
+.hero--run::before {
+  --at: right var(--alpha-frame-right) bottom calc(var(--alpha-frame-top) * -1);
+  background-size: calc(var(--alpha-frame) / 4) calc(var(--alpha-frame) / 4), calc(var(--alpha-frame) / 4) calc(var(--alpha-frame) / 4), calc(var(--alpha-frame) / 16) calc(var(--alpha-frame) / 16), calc(var(--alpha-frame) / 16) calc(var(--alpha-frame) / 16);
+  background-position: var(--at), var(--at), var(--at), var(--at);
+  -webkit-mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% - var(--alpha-w) / 6), #000 25%, transparent 100%);
+  mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% - var(--alpha-w) / 6), #000 25%, transparent 100%);
+}
+.hero--run::after { background-size: calc(var(--alpha-frame) / 4) calc(var(--alpha-frame) / 4); background-position: right var(--alpha-frame-right) bottom calc(var(--alpha-frame-top) * -1); }
+.cta-band--grid .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
+.hero--run .loop-toggle { top: var(--space-3); bottom: auto; right: var(--space-3); z-index: 2; }  /* top right: the alpha logo holds the bottom right */
 @keyframes hero-run-sweep {
   0% { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
   70%, 100% { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }  /* crosses in 8.4 s, then rests off the left edge */

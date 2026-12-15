@@ -17,15 +17,19 @@ cta:
 ---
 {#- Pricing (Home system), for operations, EHS, and procurement leads pricing a rollout.
     Order: navy run hero (.hero--run: the pricing model as one two-voice statement, as home's, with a light sweep
-    across the grid and its pause button); the three tiers
-    (.price-cards with a gray foot, on white, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the capability comparison (grouped cards with a side menu); the questions buyers and
+    across the grid and its pause button, and the footer's animated alpha logo in brand blue, a third of it below the
+    hero, with the grid laid on the logo's frame); the three tiers
+    (.price-cards with a gray foot, on white, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the feature comparison (a compact table: a sticky tier head, a collapsible group per Platform section); the questions buyers and
     procurement ask (.faq, as /security); closing band.
     Every figure and line here comes from _data/pricingCompare.json. The tier cards are partials/price-cards.njk,
     shared with home's pricing teaser; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
 <section class="hero hero--navy hero--run" data-loop>
   <div class="container">
-    <h1 class="hero-statement">Priced per user, <em>never per asset, site, or record.</em> Every tier, <em>the free one included,</em> keeps the same data model and audit trail.</h1>
+    <h1 class="hero-statement">Scalable from small teams to large enterprises. <em>Per-user pricing, with one data model and audit trail on every tier.</em></h1>
   </div>
+  <svg class="alpha-logo alpha-logo--hero" viewBox="1590 -41 520 520" aria-hidden="true" focusable="false" data-play-once>
+    {%- include "partials/alpha-logo-paths.njk" %}
+  </svg>
 </section>
 
 <section class="section">

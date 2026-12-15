@@ -1,18 +1,24 @@
 {
   "tiers": [
-    "Standard",
-    "Professional",
-    "Enterprise"
+    {
+      "name": "Standard"
+    },
+    {
+      "name": "Professional"
+    },
+    {
+      "name": "Enterprise"
+    }
   ],
   "groups": [
     {
-      "id": "compare-data",
-      "name": "Data foundation",
-      "intro": "Search, import, export, and change history, the same on every tier.",
+      "id": "compare-assets",
+      "name": "Assets",
+      "link": "/assets",
       "rows": [
         {
-          "title": "Unify data on one asset model",
-          "body": "The Data Model module: assets, documents, telemetry, work orders, emissions, and compliance requirements share one asset-based schema and identifier space, so every record connects to the equipment it describes.",
+          "title": "Asset registry",
+          "body": "Hierarchy, condition, location, and depreciation, with barcode, QR, and RFID tags.",
           "tiers": [
             "yes",
             "yes",
@@ -20,8 +26,8 @@
           ]
         },
         {
-          "title": "Search everywhere",
-          "body": "Global search across every record, with tags, semantic filters, and sorting.",
+          "title": "Attributes & linked assets",
+          "body": "Ready-made attributes per asset class, and links between related assets.",
           "tiers": [
             "yes",
             "yes",
@@ -29,8 +35,8 @@
           ]
         },
         {
-          "title": "Audit every action",
-          "body": "A complete audit trail on every record: creates, edits, syncs, and sign-offs logged with the user, timestamp, and prior value. Immutable and exportable.",
+          "title": "One data model",
+          "body": "Every record links to the asset it describes, on one schema.",
           "tiers": [
             "yes",
             "yes",
@@ -38,8 +44,8 @@
           ]
         },
         {
-          "title": "Export everything, anytime",
-          "body": "Full export of your records in open formats, on every tier and at any time, not only at renewal. Your operational history stays yours.",
+          "title": "Global search",
+          "body": "Every record, with tags, semantic filters, and sorting.",
           "tiers": [
             "yes",
             "yes",
@@ -47,8 +53,8 @@
           ]
         },
         {
-          "title": "Bulk-import existing records",
-          "body": "Bring your asset registry in from an existing CMMS, ERP, or spreadsheet, or build it directly in Assetas.",
+          "title": "Documents",
+          "body": "Drawings, permits, photos, and manuals filed on the asset and versioned.",
           "tiers": [
             "yes",
             "yes",
@@ -56,8 +62,8 @@
           ]
         },
         {
-          "title": "Manage contacts & companies",
-          "body": "The Contacts module: employees, crews, and vendors tied to the assets, work, and correspondence they're involved in.",
+          "title": "Contacts & companies",
+          "body": "Employees, crews, and vendors linked to their assets and work.",
           "tiers": [
             "yes",
             "yes",
@@ -65,8 +71,105 @@
           ]
         },
         {
-          "title": "Centralize documents",
-          "body": "The Documents module: drawings, permits, photos, and maintenance manuals stored against the asset or record they belong to, searchable and versioned.",
+          "title": "Bulk import",
+          "body": "Load your registry from a CMMS, ERP, or spreadsheet.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Open-format export",
+          "body": "Every record, at any time, not only at renewal.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Criticality & condition scoring",
+          "body": "Safety, operational, and regulatory impact set inspection frequency and priority.",
+          "tiers": [
+            "no",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Field inventory & evaluations",
+          "body": "Team field audits for acquisitions and periodic registry updates.",
+          "tiers": [
+            "no",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-forms",
+      "name": "Smart Forms",
+      "link": "/forms",
+      "rows": [
+        {
+          "title": "Custom forms",
+          "body": "Inspections and checklists with photos, GPS, signatures, and asset pick lists.",
+          "tiers": [
+            "1 form",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Conditional logic",
+          "body": "Follow-up questions appear only when an answer calls for them.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Validation rules",
+          "body": "Required fields and allowed ranges checked as entries are made.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Versions pushed to the field",
+          "body": "Each change saves a version and reaches every device.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "AI form builder",
+          "body": "Upload today's PDF, image, or spreadsheet and get a digital form.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Translated forms",
+          "body": "Forms in many languages, with answers translated back for reports.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Public forms",
+          "body": "Opened from a QR code or link, with no login.",
           "tiers": [
             "yes",
             "yes",
@@ -76,13 +179,13 @@
       ]
     },
     {
-      "id": "compare-field",
-      "name": "Field operations",
-      "intro": "The asset registry, forms, tasks, and work orders crews use in the field.",
+      "id": "compare-tasks",
+      "name": "Tasks & Work Orders",
+      "link": "/tasks",
       "rows": [
         {
-          "title": "Track every asset",
-          "body": "The Assets module: the registry of everything you own (hierarchy, condition, location, status, and depreciation schedule), with barcode, QR, and RFID identification.",
+          "title": "Tasks",
+          "body": "Inspections, maintenance, and compliance actions, assigned and tracked to close.",
           "tiers": [
             "yes",
             "yes",
@@ -90,62 +193,80 @@
           ]
         },
         {
-          "title": "Score criticality & lifecycle",
-          "body": "Assets scored by safety, operational, and regulatory impact, feeding inspection frequency and workflow priority automatically.",
+          "title": "Task types",
+          "body": "Each type with its own fields and closing form.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Recurring schedules",
+          "body": "Preventive work by calendar, runtime hours, or mileage.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Pre-filled dispatch",
+          "body": "Issue a task with its form partly filled in.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Multi-asset tasks",
+          "body": "One task linked to every asset it touches.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Contractor tasks",
+          "body": "Contractors close assigned tasks on the same record.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Reviewer sign-off",
+          "body": "A named reviewer's sign-off on the form closes the task.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Task calendar",
+          "body": "Tasks and work orders by due date.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Work orders",
+          "body": "Schedule, assign, and close out work with parts, labor, and photos.",
           "tiers": [
             "no",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Smart field forms",
-          "body": "The Forms module: build inspections, audits, checklists, and walk-down forms that capture photos, GPS coordinates, an equipment pick list, signatures, and structured answers.",
-          "tiers": [
-            "1 custom form",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Offline work with Trek",
-          "body": "Assetas Trek, the mobile app for iOS, Android, and Windows: view tasks, evaluations, and documents, submit forms, and scan or locate assets with or without connectivity. Work syncs when signal returns.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "Add-on"
-          ]
-        },
-        {
-          "title": "Coordinate task assignments",
-          "body": "The Tasks module: execute maintenance plans and track broader work activities, including inspections, corrective and preventive maintenance, and regulatory compliance actions.",
-          "tiers": [
-            "yes",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Dispatch work orders",
-          "body": "The Tasks and Work Orders module: create, assign, schedule, and close out work, with parts, labor, photos, and completion history retained against each asset.",
-          "tiers": [
-            "no",
             "no",
             "yes"
           ]
         },
         {
-          "title": "Field inventory & evaluations",
-          "body": "The Evaluations module: conduct detailed field inventory, audit and data updates of assets. Purpose-built for post-acquisition and periodic evergreening work. Work offline and in teams.",
-          "tiers": [
-            "no",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Manage parts & inventory",
-          "body": "The Parts module: track parts, materials, and inventory quantity at storage locations and work orders that consume them.",
+          "title": "Parts & inventory",
+          "body": "Stock by storage location, drawn down by the work orders that use it.",
           "tiers": [
             "no",
             "no",
@@ -156,12 +277,12 @@
     },
     {
       "id": "compare-compliance",
-      "name": "Compliance & emissions",
-      "intro": "Obligations, permit limits, and emissions calculated from the same record.",
+      "name": "Compliance",
+      "link": "/compliance",
       "rows": [
         {
-          "title": "Track compliance obligations",
-          "body": "The Compliance module: regulatory and permit requirements mapped to sites and assets, with action intervals, emissions limits, and due dates.",
+          "title": "Compliance obligations",
+          "body": "Permit and rule requirements mapped to sites, assets, and the exact citation.",
           "tiers": [
             "yes",
             "yes",
@@ -169,8 +290,8 @@
           ]
         },
         {
-          "title": "Track permit limits & deviations",
-          "body": "Title V and minor-source conditions held as live limits, with rolling 12-month totals and deviations captured with cause, duration, and corrective action.",
+          "title": "Permit limits & deviations",
+          "body": "Title V and minor-source limits, rolling 12-month totals, and deviation records.",
           "tiers": [
             "yes",
             "yes",
@@ -178,8 +299,8 @@
           ]
         },
         {
-          "title": "Emission factors & properties",
-          "body": "Emission Factors: track emission factors by asset to speciate AP-42, GHG, criteria, and HAPs pollutants and asset-specific properties, like site-rated horsepower and fuel specific heat for combustion.",
+          "title": "Sector requirement libraries",
+          "body": "Swap the rule set by sector on the same engine.",
           "tiers": [
             "yes",
             "yes",
@@ -187,8 +308,49 @@
           ]
         },
         {
-          "title": "Calculate emissions",
-          "body": "The Emissions module: real-time criteria, HAP, and GHG emissions tracked by source against authorized limits to support environmental reporting to shareholders and regulators. Automatically generate draft emissions based on telemetry, field events, and other data feeds.",
+          "title": "Electronic reporting",
+          "body": "Agency formats for EPA eGGRT, state inventories, and other portals.",
+          "tiers": [
+            "no",
+            "yes",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-telemetry",
+      "name": "Telemetry",
+      "link": "/telemetry",
+      "rows": [
+        {
+          "title": "Telemetry",
+          "body": "Sensor and instrument readings on the asset, for meter-based PMs and emissions.",
+          "tiers": [
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "title": "Reading quality flags",
+          "body": "Mark a reading estimated, an error, or overridden; the original stays.",
+          "tiers": [
+            "no",
+            "no",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-emissions",
+      "name": "Emissions",
+      "link": "/emissions",
+      "rows": [
+        {
+          "title": "Emissions calculations",
+          "body": "Criteria, HAP, and GHG by source, rolled up from unit to site.",
           "tiers": [
             "yes",
             "yes",
@@ -196,8 +358,26 @@
           ]
         },
         {
-          "title": "Calculation methodologies",
-          "body": "The Calculations module: no-code calculation engines for emissions, throughput, and other derived values, computed from source data with traceable inputs. Start from our default AP-42, emissions inventory, and GHG libraries.",
+          "title": "Emission factors",
+          "body": "AP-42, GHG, criteria, and HAP factors and properties per asset.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Calculation library",
+          "body": "No-code calculations with traceable inputs, from AP-42 and GHG libraries.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Point-in-time limits",
+          "body": "The limit in force on the date the work was done.",
           "tiers": [
             "yes",
             "yes",
@@ -206,64 +386,10 @@
         },
         {
           "title": "Gas & liquid analyses",
-          "body": "The Analyses module: track liquid and gas compositional data and chemistry of your production, fuel, and sales points to support speciated emissions. Sync analysis records automatically from instrumentation and laboratories with full documentation.",
+          "body": "Compositional analyses from labs and instruments, for speciated emissions.",
           "tiers": [
             "no",
             "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Submit electronic reports",
-          "body": "The same record delivered in the format each destination requires: EPA eGGRT, state emission inventory systems, and other agency portals.",
-          "tiers": [
-            "no",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Run LDAR programs",
-          "link": "/ldar",
-          "body": "The LDAR program: survey schedules, linked repair tasks with owners and due dates, closed-loop repairs and verifications, and standardized delays and extensions.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "Add-on"
-          ]
-        },
-        {
-          "title": "Keep SPCC plans current",
-          "link": "/spcc",
-          "body": "The SPCC program: capture berm and tank dimensions online or offline, get instant pass/fail and capacity, and generate a PE-ready draft plan on your company template.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "Add-on"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "compare-automation",
-      "name": "Automation & monitoring",
-      "intro": "Rules that route work, and the telemetry that drives them.",
-      "rows": [
-        {
-          "title": "Automate workflows",
-          "body": "The Workflows module: no-code rules that route work, send email and SMS notifications, and trigger actions and escalation automatically from your data, with no manual hand-offs.",
-          "tiers": [
-            "no",
-            "no",
-            "yes"
-          ]
-        },
-        {
-          "title": "Incorporate telemetry",
-          "body": "The Telemetry module: subscribe to readings from sensors and instruments stored against the asset for meter-based maintenance, emission calculation, and process modeling.",
-          "tiers": [
-            "no",
-            "no",
             "yes"
           ]
         }
@@ -271,12 +397,12 @@
     },
     {
       "id": "compare-ai",
-      "name": "Industrial AI",
-      "intro": "Models that read your documents, sensors, and permits, most with a monthly allowance.",
+      "name": "AI Assistants",
+      "link": "/ai",
       "rows": [
         {
-          "title": "Ask the AI Assistant",
-          "body": "The AI Assistant: ask questions in plain language and get answers grounded in your own data and records.",
+          "title": "AI Assistant",
+          "body": "Plain-language questions answered from your own records.",
           "tiers": [
             "no",
             "no",
@@ -284,123 +410,71 @@
           ]
         },
         {
-          "title": "Document analysis & deep search",
-          "body": "Document analysis: automatically extract, classify, and interpret information from documents at upload to support deep search.",
+          "title": "Document analysis",
+          "body": "Documents extracted and classified at upload, for deep search.",
           "tiers": [
-            "10/user/month",
-            "250/user/month",
-            "500/user/month"
+            "10 per user/mo",
+            "250 per user/mo",
+            "500 per user/mo"
           ]
         },
         {
-          "title": "Map compliance requirements with AI",
-          "body": "The Requirements Assistant: AI-supported deconstruction of complex regulation or Title V permit for actionable requirements, limit monitoring, and association to your asset sources. Speeds up framework setup and review.",
+          "title": "Anomaly detection",
+          "body": "Drift and upsets flagged on every sensor, around the clock.",
+          "tiers": [
+            "1k tags/mo",
+            {
+              "value": "50k tags/mo",
+              "note": 2
+            },
+            {
+              "value": "100k tags/mo",
+              "note": 2
+            }
+          ]
+        },
+        {
+          "title": "Requirements Assistant",
+          "body": "A permit or rule broken into requirements and linked to assets.",
           "tiers": [
             "no",
             "Add-on",
             {
-              "value": "100k tokens/month",
+              "value": "100k tokens/mo",
               "note": 1
             }
           ]
         },
         {
-          "title": "24/7 instrument anomaly agent",
-          "body": "Anomaly detection: monitor every sensor and instrument to identify drift, upsets, and issues with global or specific models of single or multi-variable anomalies.",
-          "tiers": [
-            "1k tags/month",
-            {
-              "value": "50k tags/month",
-              "note": 2
-            },
-            {
-              "value": "100k tags/month",
-              "note": 2
-            }
-          ]
-        },
-        {
           "title": "Sentiment analysis",
-          "body": "Sentiment Analysis: analyze inspections, maintenance, and natural language texts to identify and categorize the emotional tone behind them.",
+          "body": "Inspection and maintenance notes read for tone and concern.",
           "tiers": [
             "no",
             "Add-on",
             {
-              "value": "100k tokens/month",
+              "value": "100k tokens/mo",
               "note": 1
             }
           ]
         },
         {
           "title": "Reality capture",
-          "body": "Reality Capture: analyze and convert photos, drawing markups, and annotations into tagged, georeferenced, and digital data. Identify asset identifiers, class type, and counts to aid field inventory and management of change.",
+          "body": "Photos and markups turned into tagged, georeferenced asset data.",
           "tiers": [
             "no",
             "Add-on",
             {
-              "value": "100k tokens/month",
+              "value": "100k tokens/mo",
               "note": 1
             }
           ]
-        }
-      ]
-    },
-    {
-      "id": "compare-integrations",
-      "name": "Integrations & data",
-      "intro": "Connections to the SCADA, ERP, GIS, and Microsoft systems you already run.",
-      "rows": [
-        {
-          "title": "Connect with Microsoft Graph",
-          "body": "Microsoft Graph integration: connect users, documents, calendars, and enterprise workflows in your Microsoft 365 environment.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "yes"
-          ]
         },
         {
-          "title": "Ingest SCADA & historian data",
-          "body": "Connectors for sensor and instrument readings, pulling historical trends in alongside live reads to drive downstream processes.",
+          "title": "AI controls",
+          "body": "AI runs only where you turn it on and never trains shared models.",
           "tiers": [
-            "no",
-            "Add-on",
-            "yes"
-          ]
-        },
-        {
-          "title": "Sync ERP & production",
-          "body": "One- or two-way synchronization with ERP and production accounting systems, keeping master asset tags, cost, procurement, and allocation data consistent across platforms.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "yes"
-          ]
-        },
-        {
-          "title": "Spatial sync with GIS",
-          "body": "GIS integration: combine and render spatial assets and data on a map and bring geographic context into the Assetas asset record.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "yes"
-          ]
-        },
-        {
-          "title": "Feed your warehouse or lake",
-          "body": "Publish platform data to your data warehouse or data lake, so enterprise analytics and BI teams work from the same record.",
-          "tiers": [
-            "no",
-            "Add-on",
-            "yes"
-          ]
-        },
-        {
-          "title": "Integrate via API & webhooks",
-          "body": "Bi-directional integration through a documented API, webhooks, and other protocols. Build against the platform or push events into your stack.",
-          "tiers": [
-            "no",
-            "Add-on",
+            "yes",
+            "yes",
             "yes"
           ]
         }
@@ -408,12 +482,12 @@
     },
     {
       "id": "compare-reporting",
-      "name": "Reporting & insights",
-      "intro": "Reports and dashboards built from source data.",
+      "name": "Reporting",
+      "link": "/reporting",
       "rows": [
         {
-          "title": "Generate interactive reports",
-          "body": "The Reports module: build, schedule, and distribute no-code reports generated from source data, including regulator-ready formats, and schedule them for email delivery.",
+          "title": "Reports",
+          "body": "No-code reports from source data, in tables, pivots, maps, calendars, and charts.",
           "tiers": [
             "5 reports",
             "yes",
@@ -421,10 +495,55 @@
           ]
         },
         {
-          "title": "Monitor interactive dashboards",
-          "body": "Interactive Dashboards: configurable, real-time views per role, from field technicians to compliance specialists to corporate leads, tracking measures of safety, uptime, compliance, and other KPIs.",
+          "title": "Dashboards",
+          "body": "Live views by role, from field technician to corporate lead.",
           "tiers": [
             "2 dashboards",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Plain-English report builder",
+          "body": "Type the report as a sentence; AI sets the source, filters, and sort.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Word & Excel templates",
+          "body": "Report fields mapped once into your own filing templates.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Scheduled delivery",
+          "body": "Reports emailed on a schedule.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Public report links",
+          "body": "Chosen reports shared without login, limited to an IP allow list.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Report run log",
+          "body": "Who ran each report, and which runs failed.",
+          "tiers": [
+            "yes",
             "yes",
             "yes"
           ]
@@ -432,40 +551,47 @@
       ]
     },
     {
-      "id": "compare-security",
-      "name": "Security & administration",
-      "intro": "Encryption, backups, access, audit retention, and where your data lives.",
+      "id": "compare-workflows",
+      "name": "Workflow Automation",
+      "link": "/workflows",
       "rows": [
         {
-          "title": "Encrypt data in transit & at rest",
-          "body": "Your data is encrypted while moving over the network and while stored. Standard on every tier, not an add-on.",
-          "tiers": [
-            "yes",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Back up offsite, across regions",
-          "body": "Point-in-time recovery plus rolling weekly and monthly offsite backups, replicated across paired Azure regions, with a recovery point of 15 minutes or less and recovery in 4 hours or less.",
-          "tiers": [
-            "yes",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Keep data in your region",
-          "body": "Production data stored in local and regional Azure centers, with defined continuity rollover.",
+          "title": "Workflow rules",
+          "body": "No-code rules that route work, notify by email and SMS, and escalate.",
           "tiers": [
             "no",
             "no",
-            "Add-on"
+            "yes"
           ]
         },
         {
-          "title": "Recover deleted records",
-          "body": "Soft deletes: deleted records are retained and recoverable rather than destroyed, protecting against accidental loss.",
+          "title": "Data quality checks",
+          "body": "Values that fail a check go to their owner before any report.",
+          "tiers": [
+            "no",
+            "no",
+            "yes"
+          ]
+        },
+        {
+          "title": "Asset transfers",
+          "body": "A transfer request starts dispatch, permitting, and sign-off.",
+          "tiers": [
+            "no",
+            "no",
+            "yes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-security",
+      "name": "Security",
+      "link": "/security",
+      "rows": [
+        {
+          "title": "Encryption",
+          "body": "AES-256 at rest and TLS 1.2+ in transit.",
           "tiers": [
             "yes",
             "yes",
@@ -473,8 +599,26 @@
           ]
         },
         {
-          "title": "See who changed what",
-          "body": "Data change tracking: field-level history showing prior and new values on every change, attributed to a user and timestamp.",
+          "title": "Customer-managed keys",
+          "body": "Your own encryption keys, held in an HSM-backed vault.",
+          "tiers": [
+            "On request",
+            "On request",
+            "On request"
+          ]
+        },
+        {
+          "title": "Multi-factor sign-in",
+          "body": "Enforced on privileged roles, with Entra ID conditional access.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Audit trail",
+          "body": "Every create, edit, sync, and sign-off, with user, time, and prior value.",
           "tiers": [
             "yes",
             "yes",
@@ -483,7 +627,7 @@
         },
         {
           "title": "Audit log retention",
-          "body": "How long audit logs are kept: one year by default, configurable to multi-year windows.",
+          "body": "How long the audit trail is kept.",
           "tiers": [
             "1 year",
             "1 year",
@@ -491,17 +635,35 @@
           ]
         },
         {
-          "title": "Export logs to your SIEM",
-          "body": "Audit logs exported to your own SIEM, so the evidence for a NIST, ISO, or SOC 2 assessment lives in your environment too.",
+          "title": "Recoverable deletes",
+          "body": "Deleted records are kept and can be restored.",
           "tiers": [
-            "no",
-            "no",
+            "yes",
+            "yes",
             "yes"
           ]
         },
         {
-          "title": "Control access by role",
-          "body": "Role-based permissions scoped by site and function, so technicians, reviewers, and auditors each see only what they should.",
+          "title": "Backups across regions",
+          "body": "Paired Azure regions: 15-minute recovery point, 4-hour recovery time.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "24/7 monitoring",
+          "body": "Continuous threat detection, and notice within 1 hour of a SEV-1 incident.",
+          "tiers": [
+            "yes",
+            "yes",
+            "yes"
+          ]
+        },
+        {
+          "title": "Role-based access",
+          "body": "Permissions by site and function, down to record and field.",
           "tiers": [
             "no",
             "yes",
@@ -509,8 +671,18 @@
           ]
         },
         {
-          "title": "Sign in once (SSO)",
-          "body": "Single sign-on through your existing identity provider: one set of credentials across your environment.",
+          "title": "Security documentation",
+          "body": "Controls mapped to NIST SP 800-171 and 800-53, for vendor review.",
+          "tiers": [
+            "no",
+            "yes",
+            "yes"
+          ],
+          "link": "/security"
+        },
+        {
+          "title": "Single sign-on",
+          "body": "Through your existing identity provider.",
           "tiers": [
             "no",
             "Add-on",
@@ -518,17 +690,17 @@
           ]
         },
         {
-          "title": "Require multi-factor sign-in",
-          "body": "Multi-factor authentication, enforced on privileged roles, with conditional access when you sign in through Entra ID.",
+          "title": "SIEM export",
+          "body": "Audit logs sent to your own SIEM.",
           "tiers": [
-            "yes",
-            "yes",
+            "no",
+            "no",
             "yes"
           ]
         },
         {
-          "title": "Custom hosting & deployment",
-          "body": "Separate staging, testing, and training environments; multi-region deployment for availability and data sovereignty; single-tenant hosting; and government and DoD deployments.",
+          "title": "Regional data residency",
+          "body": "Production data held in your Azure region.",
           "tiers": [
             "no",
             "no",
@@ -536,34 +708,143 @@
           ]
         },
         {
-          "title": "Security documentation",
-          "link": "/security",
-          "body": "Security documentation for your vendor review: Assetas's controls mapped to NIST SP 800-171 and 800-53, on Azure infrastructure with ISO/IEC 27001 certification and SOC 2 Type II reports.",
+          "title": "Custom hosting",
+          "body": "Single-tenant, multi-region, staging and training, government and DoD.",
           "tiers": [
             "no",
-            "yes",
+            "no",
+            "Add-on"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-trek",
+      "name": "Trek",
+      "link": "/trek",
+      "rows": [
+        {
+          "title": "Trek offline app",
+          "body": "Tasks, forms, and asset scans on iOS, Android, and Windows, without signal.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "Add-on"
+          ]
+        },
+        {
+          "title": "Device encryption & wipe",
+          "body": "Offline records encrypted on the device; lost devices wiped remotely.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "Add-on"
+          ]
+        },
+        {
+          "title": "MDM deployment",
+          "body": "Rolled out through Intune or your endpoint management tool.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "Add-on"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "compare-integrations",
+      "name": "Integrations",
+      "rows": [
+        {
+          "title": "SCADA & historian",
+          "body": "Live and historical readings from your control systems.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "yes"
+          ]
+        },
+        {
+          "title": "ERP & production accounting",
+          "body": "One- or two-way sync of asset tags, cost, and allocations.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "yes"
+          ]
+        },
+        {
+          "title": "GIS",
+          "body": "Spatial assets on a map, with geographic context on the record.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "yes"
+          ]
+        },
+        {
+          "title": "Microsoft Graph",
+          "body": "Users, documents, and calendars from Microsoft 365.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "yes"
+          ]
+        },
+        {
+          "title": "Data warehouse or lake",
+          "body": "Platform data published for your BI and analytics teams.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "yes"
+          ]
+        },
+        {
+          "title": "API & webhooks",
+          "body": "A documented API and webhooks for building on the record.",
+          "tiers": [
+            "no",
+            "Add-on",
             "yes"
           ]
         }
       ]
     },
     {
-      "id": "compare-plan",
-      "name": "Plan terms & quotas",
-      "intro": "Commitment, minimums, uptime, and the quotas each tier carries.",
+      "id": "compare-programs",
+      "name": "Program add-ons",
       "rows": [
         {
-          "title": "Uptime guarantee",
-          "body": "System uptime guarantee.",
+          "title": "LDAR",
+          "body": "Survey rounds, repair clocks, and Delay of Repair on one record.",
           "tiers": [
             "no",
-            "99%",
-            "99.9%"
-          ]
+            "Add-on",
+            "Add-on"
+          ],
+          "link": "/ldar"
         },
         {
-          "title": "Plan commitment",
-          "body": "The contract term for the plan. Standard has no commitment or end date; Professional and Enterprise are annual.",
+          "title": "SPCC",
+          "body": "Berm pass/fail, containment sizing, and PE-ready plans.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "Add-on"
+          ],
+          "link": "/spcc"
+        }
+      ]
+    },
+    {
+      "id": "compare-plan",
+      "name": "Plan terms & quotas",
+      "rows": [
+        {
+          "title": "Commitment",
+          "body": "",
           "tiers": [
             "None",
             "Annual",
@@ -572,44 +853,53 @@
         },
         {
           "title": "Minimum users",
-          "body": "The minimum number of licensed users on the plan.",
+          "body": "",
           "tiers": [
             "None",
             "None",
-            "25 users"
+            "25"
           ]
         },
         {
-          "title": "Data storage",
-          "body": "Pro-rated data storage by the number of licensed users.",
+          "title": "Uptime guarantee",
+          "body": "",
+          "tiers": [
+            "no",
+            "99%",
+            "99.9%"
+          ]
+        },
+        {
+          "title": "Storage",
+          "body": "",
           "tiers": [
             "100 MB",
             {
-              "value": "100 MB/user",
+              "value": "100 MB per user",
               "note": 2
             },
             {
-              "value": "200 MB/user",
+              "value": "200 MB per user",
               "note": 2
             }
           ]
         },
         {
-          "title": "Outbound email messages",
-          "body": "The number of outbound email messages sent from the system for task reminders, escalation, or notifications.",
+          "title": "Email messages",
+          "body": "Outbound reminders, escalations, and notifications.",
           "tiers": [
-            "1k/month",
-            "5k/month",
-            "50k/month"
+            "1k/mo",
+            "5k/mo",
+            "50k/mo"
           ]
         },
         {
           "title": "SMS messages",
-          "body": "The number of outbound SMS messages sent from the system for task reminders, escalation, or notifications.",
+          "body": "Outbound reminders, escalations, and notifications.",
           "tiers": [
-            "100/month",
-            "1k/month",
-            "5k/month"
+            "100/mo",
+            "1k/mo",
+            "5k/mo"
           ]
         }
       ]

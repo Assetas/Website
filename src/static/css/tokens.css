@@ -144,6 +144,7 @@
   --color-sketch-fill-blue: rgb(0 109 255 / 0.18);    /* fill of the blue strokes (outlined in --color-brand) */
   --color-sketch-guide: rgb(255 255 255 / 0.1);       /* construction lines at rest */
   --color-sketch-guide-live: rgb(255 255 255 / 0.35); /* construction lines while they draw */
+  --color-sketch-guide-blue: rgb(0 109 255 / 0.3);    /* construction lines of the blue mark (/pricing hero), read on navy and on white */
   --color-amber-glow: rgb(255 194 26 / 0.55);         /* glow around the telemetry trace */
   --color-ok: #1b7348;            /* status green, text and dots on white: 5.9:1, 5.3:1 on its tint (/security cards) */
   --color-ok-tint: #e5f2eb;       /* status pill behind --color-ok */
