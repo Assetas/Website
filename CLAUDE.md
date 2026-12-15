@@ -47,7 +47,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 | Key | Use |
 |---|---|
 | `layout`, `title`, `description`, `permalink` | Required. `layout: layouts/base.njk` |
-| `pageClass` | `page--spacious` on every page-system page. Add `page--no-pause` to hide pause buttons |
+| `pageClass` | `page--spacious` on every page-system page |
 | `cta` | Closing band: `{ heading, text, button, url, second: { button, url } }`, plus a background (`streams`, `ribbon`, `grid`) documented in `partials/cta-band.njk` |
 | `sitemap: false` | Leaves the page out of the sitemap and the 404 index |
 | `noindex: true` | Adds `robots` noindex in production |
@@ -75,7 +75,7 @@ In `src/static/js/`. `menu.js` loads on every page; each other script loads only
 
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` when the element scrolls into view. The component's CSS defines both states.
-- **`data-loop`:** adds a pause button and toggles `.is-paused` and `.is-offscreen`; the CSS pauses on both. Use it on any motion longer than 5 s (WCAG 2.2.2). `/ai`, `/trek` and the `/reporting` hero hide the button; don't extend that to other pages.
+- **`data-loop`:** adds a pause button and toggles `.is-paused` and `.is-offscreen`; the CSS pauses on both. Use it on any motion longer than 5 s (WCAG 2.2.2). Every such motion shows its button: none is hidden.
 - **Stat count-up:** `.stat` figures count up once. `data-count`, `data-count-ms` and `data-count-delay` tune or disable it; the header comment lists what counts.
 - Without JS, or with reduced motion, everything shows finished and still.
 
@@ -157,7 +157,7 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 | Description | 120–160 characters naming the record types or regulations; no call to action |
 | Alt text | What the image shows in its operational context; no "image of". Decorative images get `alt=""` |
 
-**Mechanics:** American English and the Oxford comma. A spaced em dash ( — ) for asides. "&" in titles, nav labels and headings; "and" in sentences. Numerals for stats. Straight apostrophes ('), curly quotation marks (“ ”). No all-caps headings, legal pages included. Write regulations, agencies and standards the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb, Zero Trust), with "subpart" lowercase in sentences (subpart W), and don't expand acronyms the sector uses daily. Capitalize Assetas, Trek and each Platform page's name as `nav.json` writes it (Assets, Smart Forms, Tasks & Work Orders, Compliance, Telemetry, Emissions, AI Assistants, Reporting, Workflow Automation). Features inside a module stay lowercase: anomaly detection, audit trail, repair clock.
+**Mechanics:** American English and the Oxford comma. No em dashes: set an aside off with a comma, colon, period or parentheses, and give a `.stat-source` no leading dash. "&" in titles, nav labels and headings; "and" in sentences. Numerals for stats. Straight apostrophes ('), curly quotation marks (“ ”). No all-caps headings, legal pages included. Write regulations, agencies and standards the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb, Zero Trust), with "subpart" lowercase in sentences (subpart W), and don't expand acronyms the sector uses daily. Capitalize Assetas, Trek and each Platform page's name as `nav.json` writes it (Assets, Smart Forms, Tasks & Work Orders, Compliance, Telemetry, Emissions, AI Assistants, Reporting, Workflow Automation). Features inside a module stay lowercase: anomaly detection, audit trail, repair clock.
 
 **Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and tell the user.
 

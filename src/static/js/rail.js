@@ -5,7 +5,8 @@
    as a click on the card's link). With data-rail-auto="<seconds>" on the .rail (/reporting views), the row also
    steps one card on by itself every few seconds and goes back to the start after the last; it holds while the
    pointer is over the rail, while anything in it has focus, while it's offscreen, and during a drag, and never runs
-   with reduced motion. A slide with data-rail-hold="<seconds>" (/ghg calc panel) stays that long instead before
+   with reduced motion. It also gets a pause button (.rail-btn.rail-pause, first in .rail-controls; WCAG 2.2.2), since
+   hover and focus don't reach touch screens: paused, the rail stays put until the visitor plays it again. A slide with data-rail-hold="<seconds>" (/ghg calc panel) stays that long instead before
    the next step. The slide in view carries .is-current, so its CSS can play something on arrival. data-rail-drag="off" on the .rail (/assets client stories) turns mouse dragging off and keeps
    the arrow cursor; arrows, keys, and touch swiping still work. */
 (function () {
@@ -113,7 +114,21 @@
     // Auto-advance (data-rail-auto): one card at a time, back to the start after the last
     var every = parseFloat(rail.getAttribute("data-rail-auto"));
     if (every > 0 && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      var hovered = false, focused = false, inView = false;
+      var hovered = false, focused = false, inView = false, paused = false;
+      if (controls) {
+        var pauseBtn = document.createElement("button");
+        pauseBtn.type = "button";
+        pauseBtn.className = "rail-btn rail-pause";
+        var label = function () {
+          pauseBtn.innerHTML = paused
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+          pauseBtn.setAttribute("aria-label", paused ? "Play the slides" : "Pause the slides");
+        };
+        pauseBtn.addEventListener("click", function () { paused = !paused; label(); if (!paused) restart(); });
+        label();
+        controls.insertBefore(pauseBtn, controls.firstChild);
+      }
       rail.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") hovered = true; });
       rail.addEventListener("pointerleave", function () { hovered = false; });
       rail.addEventListener("focusin", function () { focused = true; });
@@ -128,7 +143,7 @@
         var slide = track.children[Math.round(track.scrollLeft / step())];
         var wait = parseFloat(slide && slide.getAttribute("data-rail-hold")) || every;
         timer = setTimeout(function () {
-          if (hovered || focused || !inView || dragging || !track.classList.contains("is-draggable")) return tick();
+          if (paused || hovered || focused || !inView || dragging || !track.classList.contains("is-draggable")) return tick();
           var max = track.scrollWidth - track.clientWidth;
           if (track.scrollLeft >= max - 1) track.scrollTo({ left: 0, behavior: "smooth" });
           else go(1);

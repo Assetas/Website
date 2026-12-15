@@ -1171,6 +1171,7 @@ main > .cta-band--grid:last-child::after {
 .rail-btn:hover:not(:disabled) { background: var(--color-surface); border-color: var(--color-brand); }
 .rail-btn:disabled { opacity: 0.32; cursor: default; }
 .rail-btn svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rail-pause { margin-right: var(--space-2); }  /* the auto-advance pause button (rail.js), set apart from the arrows */
 
 /* Story rail (/assets "Follow the record deeper"): Stripe-style tall art cards, arrows above. Each tile is drawn in
    CSS: a deep field in the brand colors, a pattern layer (::before) that hints at the topic, film grain (::after),
@@ -1784,7 +1785,6 @@ main > .cta-band--grid:last-child::after {
 .hd-bars rect.is-amber { fill: var(--color-amber); fill-opacity: 0.22; }
 .hd-scan { position: absolute; inset: 0 auto 0 0; width: 28%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-hud-link) 9%, transparent), transparent); transform: translateX(-110%); }
 @media (min-width: 48rem) { .hero--data .headline-run { max-width: 75%; } }  /* 75% of the container, by request (Dec 3, 2026); full width on phones */
-.hero--data .loop-toggle { display: none; }  /* no pause button, by request (Dec 3, 2026), as on /ai: it stays in the DOM so the motion runs and still stops offscreen and under reduced motion. Motion over 5 s without a pause control falls short of WCAG 2.2.2. */
 .hero--data:has(> .loop-toggle) .hd-mesh--back { animation: hd-drift-back 120s ease-in-out infinite alternate; }
 .hero--data:has(> .loop-toggle) .hd-front { animation: hd-drift 80s ease-in-out infinite alternate; }
 .hero--data:has(> .loop-toggle) .hd-lit { animation: hd-breathe calc(var(--d) * 2) ease-in-out calc(var(--o) * 2) infinite; }
@@ -3753,11 +3753,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    figures in navy, small muted lines, no dividers, a hairline above and below the row). */
 .stat-row--formats { margin-top: var(--space-4); padding-block: var(--space-4); border-block: 1px solid var(--color-border); text-align: center; }
 .stat-row--formats li { padding: 0 var(--space-2); border-left: 0; }
-.stat-row--formats .stat { margin-bottom: var(--space-1); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; color: var(--color-text); }
-.stat-row.stat-row--formats p:not(.stat):not(.stat-source) { margin-inline: auto; max-width: 16rem; font-size: var(--text-small); line-height: 1.45; color: var(--color-muted); }
+.stat-row--formats .stat-word { margin-bottom: var(--space-1); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; line-height: 1; letter-spacing: -0.03em; color: var(--color-text); }  /* a word, not a figure (XML, Trigger): .stat-word, never .stat, so it isn't counted or set as a number */
+.stat-row.stat-row--formats p:not(.stat-word):not(.stat-source) { margin-inline: auto; max-width: 16rem; font-size: var(--text-small); line-height: 1.45; color: var(--color-muted); }
 .stat-row--formats.stat-row--start { text-align: start; }
 .stat-row--formats.stat-row--start li { padding-inline: 0 var(--space-3); }
-.stat-row.stat-row--formats.stat-row--start p:not(.stat):not(.stat-source) { margin-inline: 0; }  /* left-aligned words row (/workflows, Dec 3, 2026) */
+.stat-row.stat-row--formats.stat-row--start p:not(.stat-word):not(.stat-source) { margin-inline: 0; }  /* left-aligned words row (/workflows, Dec 3, 2026) */
 .burst { position: relative; margin: var(--space-4) 0 0; height: clamp(24rem, 18rem + 18vw, 36rem); overflow: hidden; border-radius: var(--radius-lg);
   background: radial-gradient(ellipse 30% 55% at 50% 100%, var(--color-amber-light), color-mix(in srgb, var(--color-amber-light) 55%, transparent) 45%, transparent 75%),
               radial-gradient(ellipse 70% 105% at 50% 100%, color-mix(in srgb, var(--color-chart-highlight) 55%, transparent), color-mix(in srgb, var(--color-chart-highlight) 20%, transparent) 60%, transparent 85%),
@@ -4234,11 +4234,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .button:hover, .card:hover, .footer-social a:is(:hover, :focus-visible) { transform: none; }
 }
 
-/* page--no-pause (/ai, /trek): hides the data-loop pause buttons. They stay in the DOM, so the
-   animations that run only beside one (:has(> .loop-toggle)) still play, and still stop offscreen and under reduced
-   motion. Note: motion over 5 s without a pause control falls short of WCAG 2.2.2. */
-.page--no-pause .loop-toggle { display: none; }
-
 /* Network hero (/workflows): the light hero over a drawing of linked nodes (img/workflows/hero-network.png), behind
    the centered headline, cleared under it; colored rings pulse out of its hubs at uneven intervals (each span sets
    --x, --y, --c, --r, --d, --t in the markup). data-loop gives the pause button; still with reduced motion. */
@@ -4369,7 +4364,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row--spectrum li:nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
 .stat-row--spectrum li:nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 .stat-row--spectrum li { container-type: inline-size; }
-.stat-row--spectrum .stat { font-size: min(var(--text-stat-row), 24cqi); }  /* a long word figure (Escalation, /industrial-hygiene) shrinks to its column instead of spilling past it; short figures keep the full size */
+.stat-row--spectrum .stat { font-size: min(var(--text-stat-row), 24cqi); }  /* a long figure shrinks to its column instead of spilling past it; short figures keep the full size */
 
 /* Promo cards (the why-Assetas section under the rule strip on the oil & gas Program pages, /health-safety to /pha): two to a row from 48rem, each a pale card with a headline
    run (bold title running into the muted line) and a link, and a flat light-gray panel (decorative ::after) filling

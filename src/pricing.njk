@@ -7,8 +7,8 @@ pageClass: page--spacious
 compare: true
 cta:
   grid: true
-  heading: "Get a quote scoped to your operation."
-  text: "Tell us your user count, your sites, and the rules you report to. We'll recommend a tier and the add-ons you need, and quote it."
+  heading: "See the tier and add-ons your operation needs."
+  text: "Tell us your user count, your sites, and the rules you report to, and we'll recommend a tier and add-ons and quote it."
   button: "Get a quote"
   url: "/contact"
   second:
@@ -31,7 +31,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Three tiers, one record.</h2>
+      <h2 class="headline-run">Three tiers, one record. <span>Standard is free. Professional and Enterprise add modules, integrations, and administration controls on the same data model.</span></h2>
     </div>
     {% include "partials/price-cards.njk" %}
   </div>
@@ -59,11 +59,11 @@ cta:
         (.statement-panel--band): the four things a quote is built from, as /telemetry's row of words,
         left-aligned (.stat-row--formats.stat-row--start), each from the comparison's commitment, minimum, add-on, and quota rows. -#}
       <h2 class="headline-run statement-panel-title">Four things set your price. <span>Bring these to the first call and we can quote it.</span></h2>
-      <ul class="stat-row stat-row--formats stat-row--start" data-count="off">
-        <li><p class="stat">Users</p><p>A monthly rate per licensed user. Enterprise starts at 25 users.</p></li>
-        <li><p class="stat">Tier</p><p>Which modules, integrations, and administration controls your teams need.</p></li>
-        <li><p class="stat">Add-ons</p><p>Trek and the LDAR and SPCC programs on either paid tier; SSO, integrations, and AI services on Professional; residency and custom hosting on Enterprise.</p></li>
-        <li><p class="stat">Usage</p><p>Each tier sets storage, AI token, anomaly tag, and message quotas. More storage, tokens, and tags are add-ons.</p></li>
+      <ul class="stat-row stat-row--formats stat-row--start">
+        <li><p class="stat-word">Users</p><p>A monthly rate per licensed user. Enterprise starts at 25 users.</p></li>
+        <li><p class="stat-word">Tier</p><p>Which modules, integrations, and administration controls your teams need.</p></li>
+        <li><p class="stat-word">Add-ons</p><p>Trek and the LDAR and SPCC programs on either paid tier; SSO, integrations, and AI services on Professional; residency and custom hosting on Enterprise.</p></li>
+        <li><p class="stat-word">Usage</p><p>Each tier sets storage, AI token, anomaly tag, and message quotas. More storage, tokens, and tags are add-ons.</p></li>
       </ul>
   </div>
 </section>
@@ -86,7 +86,7 @@ cta:
     <div class="faq">
       <details>
         <summary>Is Standard really free?</summary>
-        <div><p>Yes. Standard is $0 with no commitment and no end date. It runs on the same data model as the paid tiers, with compliance obligations, and emissions calculations, with 1 custom form, 5 reports, 2 dashboards, and 100 MB of storage.</p></div>
+        <div><p>Yes. Standard is $0 with no commitment and no end date. It runs on the same data model as the paid tiers, with compliance obligations and emissions calculations, 1 custom form, 5 reports, 2 dashboards, and 100 MB of storage.</p></div>
       </details>
       <details>
         <summary>What are the contract terms?</summary>
@@ -106,7 +106,7 @@ cta:
       </details>
       <details>
         <summary>Can we get security documentation for vendor review?</summary>
-        <div><p>Yes, on Professional and Enterprise. Assetas's controls are mapped to NIST SP 800-171 and 800-53, on Azure infrastructure that holds ISO/IEC 27001 certification and SOC 2 Type II reports. <a class="text-link" href="/security">See security</a></p></div>
+        <div><p>Yes, on Professional and Enterprise. Assetas's controls are mapped to NIST SP 800-171 and 800-53, on Azure infrastructure that holds ISO/IEC 27001 certification and SOC 2 Type II reports. <a class="text-link" href="/security">See Security</a></p></div>
       </details>
       <details>
         <summary>How is AI usage metered?</summary>
