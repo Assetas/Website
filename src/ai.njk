@@ -12,110 +12,147 @@ cta:
   second: { button: "Talk to an engineer", url: "/contact" }
   ribbon: true
 ---
-{#- Laid out after the finished Platform pages, varied: the light hero is a parade (.hero--parade in main.css), the
-    headline over a row of model cards moving right to left over a rising band; its cards are the drawn cards below
-    until real screens replace them. Under the hero, why Applied AI (#why): spreadsheet flags beside the Assistants,
-    and the outcome figures. Below the Assistants, the Hampel identifier figure (#hampel) shows the Anomaly
-    Assistant's first check at work. The page is Applied AI; its six models are AI Assistants, each named
+{#- Laid out after the finished Platform pages, varied: the light hero is the Assistants at work (.hero--assist in
+    main.css), the headline over a drawn relay, one Assistant at a time: a record on the left, wired to its
+    Assistant on a center spine of six and on to its finding for review on the right, the six lanes taking turns. Every input and finding
+    is sample data from this page's own cards (ENG-224, VIB-0412, the RV-22 note, permit TX-44921, the Colorado
+    engines report, pump P-08). Under the hero, why Applied AI (#why): spreadsheet flags against the Assistants. Below the Assistants, the Hampel identifier figure (#hampel) shows the Anomaly
+    Assistant's first check at work, then what a missed warning costs (#cost: three 2025 survey figures). The page is Applied AI; its six models are AI Assistants, each named
     "<Job> Assistant". They are stacking cards (.approach), each saying what the Assistant does, then what it
     reads and what it means for the user and for their company, with its drawn card or its video (the Report Assistant reuses /reporting's film; it has no parade card yet); the guardrails on the gray band; the safeguards from the AI policy as a rail of plain cards (#safeguards); the proof figures as a stat
     row; the closing band. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
     "editable before it runs" is read from building-a-report-with-ai.mp4 (the AI's picks, a confidence level,
     "Everything is editable"). -#}
-<section class="hero hero--light hero--parade" data-loop>
+<section class="hero hero--light hero--assist" data-loop>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Where field data meets a second set of eyes. <span>Applied AI puts six AI Assistants on your records. Each is trained on one kind of industrial data and tells your team what deserves a look, and why.</span></h1>
+      <h1 class="headline-run">Where field data meets a second set of eyes. <span>Applied AI puts six AI Assistants on your records.</span></h1>
     </div>
-  </div>
-  <div class="hero-parade" role="group" aria-label="The AI Assistants at work" tabindex="0">
-    <ul class="hero-parade-track">
-      <li class="hero-parade-card" style="--strip: var(--color-brand)">
-        <p class="hero-parade-name">AI activity</p>
-        <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" fetchpriority="high" alt="AI activity, live: 24/7 monitoring active across all connected feeds, with 3 anomalies flagged, 1 elevated sentiment and 12 IDs reconciled. A vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in WO-8823 notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry.">
-      </li>
-      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-amber)">
-        <p class="hero-parade-name">Anomaly Assistant</p>
-        <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag.">
-      </li>
-      <li class="hero-parade-card" style="--strip: var(--color-dark)">
-        <p class="hero-parade-name">Sentiment Assistant</p>
-        <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call.">
-      </li>
-      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-chart-highlight)">
-        <p class="hero-parade-name">Compliance Assistant</p>
-        <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b).">
-      </li>
-      <li class="hero-parade-card" style="--strip: var(--color-brand-muted)">
-        <p class="hero-parade-name">Assetas Assistant</p>
-        <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register.">
-      </li>
-      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-hud-link)">
-        <p class="hero-parade-name">Reality Capture Assistant</p>
-        <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry.">
-      </li>
-      <li class="hero-parade-card" style="--strip: var(--color-brand)" aria-hidden="true" inert>
-        <p class="hero-parade-name">AI activity</p>
-        <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" alt="">
-      </li>
-      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-amber)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Anomaly Assistant</p>
-        <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="">
-      </li>
-      <li class="hero-parade-card" style="--strip: var(--color-dark)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Sentiment Assistant</p>
-        <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="">
-      </li>
-      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-chart-highlight)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Compliance Assistant</p>
-        <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="">
-      </li>
-      <li class="hero-parade-card" style="--strip: var(--color-brand-muted)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Assetas Assistant</p>
-        <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="">
-      </li>
-      <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-hud-link)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Reality Capture Assistant</p>
-        <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="">
-      </li>
-    </ul>
+    <div class="assist" role="group" aria-label="Six AI Assistants at work, one at a time: a record goes in, a finding comes out for review">
+      <div class="assist-heads" aria-hidden="true">
+        <p>Your record</p>
+        <p>AI Assistants</p>
+        <p>For your review</p>
+      </div>
+      <div class="assist-stage">
+        <svg class="assist-wires" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <line class="assist-spine" x1="50" y1="4" x2="50" y2="96"/>
+          <path class="assist-wire" style="--i: 0" d="M34 50 C42 50, 41 15, 48.5 15"/>
+          <path class="assist-wire" style="--i: 0" d="M51.5 15 C59 15, 58 50, 66 50"/>
+          <path class="assist-comet assist-comet--in" style="--i: 0" pathLength="1" d="M34 50 C42 50, 41 15, 48.5 15"/>
+          <path class="assist-comet assist-comet--out" style="--i: 0" pathLength="1" d="M51.5 15 C59 15, 58 50, 66 50"/>
+          <path class="assist-wire" style="--i: 1" d="M34 50 C42 50, 41 29, 48.5 29"/>
+          <path class="assist-wire" style="--i: 1" d="M51.5 29 C59 29, 58 50, 66 50"/>
+          <path class="assist-comet assist-comet--in" style="--i: 1" pathLength="1" d="M34 50 C42 50, 41 29, 48.5 29"/>
+          <path class="assist-comet assist-comet--out" style="--i: 1" pathLength="1" d="M51.5 29 C59 29, 58 50, 66 50"/>
+          <path class="assist-wire" style="--i: 2" d="M34 50 C42 50, 41 43, 48.5 43"/>
+          <path class="assist-wire" style="--i: 2" d="M51.5 43 C59 43, 58 50, 66 50"/>
+          <path class="assist-comet assist-comet--in" style="--i: 2" pathLength="1" d="M34 50 C42 50, 41 43, 48.5 43"/>
+          <path class="assist-comet assist-comet--out" style="--i: 2" pathLength="1" d="M51.5 43 C59 43, 58 50, 66 50"/>
+          <path class="assist-wire" style="--i: 3" d="M34 50 C42 50, 41 57, 48.5 57"/>
+          <path class="assist-wire" style="--i: 3" d="M51.5 57 C59 57, 58 50, 66 50"/>
+          <path class="assist-comet assist-comet--in" style="--i: 3" pathLength="1" d="M34 50 C42 50, 41 57, 48.5 57"/>
+          <path class="assist-comet assist-comet--out" style="--i: 3" pathLength="1" d="M51.5 57 C59 57, 58 50, 66 50"/>
+          <path class="assist-wire" style="--i: 4" d="M34 50 C42 50, 41 71, 48.5 71"/>
+          <path class="assist-wire" style="--i: 4" d="M51.5 71 C59 71, 58 50, 66 50"/>
+          <path class="assist-comet assist-comet--in" style="--i: 4" pathLength="1" d="M34 50 C42 50, 41 71, 48.5 71"/>
+          <path class="assist-comet assist-comet--out" style="--i: 4" pathLength="1" d="M51.5 71 C59 71, 58 50, 66 50"/>
+          <path class="assist-wire" style="--i: 5" d="M34 50 C42 50, 41 85, 48.5 85"/>
+          <path class="assist-wire" style="--i: 5" d="M51.5 85 C59 85, 58 50, 66 50"/>
+          <path class="assist-comet assist-comet--in" style="--i: 5" pathLength="1" d="M34 50 C42 50, 41 85, 48.5 85"/>
+          <path class="assist-comet assist-comet--out" style="--i: 5" pathLength="1" d="M51.5 85 C59 85, 58 50, 66 50"/>
+        </svg>
+        <ol class="assist-sources">
+          <li style="--i: 0"><b>Question</b> Is ENG-224 subject to NSPS JJJJ?</li>
+          <li style="--i: 1"><b>SCADA tag</b> VIB-0412 reads 0.41 in/s</li>
+          <li style="--i: 2"><b>Field note</b> “Small leak at RV-22, strong gas smell”</li>
+          <li style="--i: 3"><b>Permit</b> Air permit TX-44921 uploaded</li>
+          <li style="--i: 4"><b>Request</b> “Active Colorado engines, 500 hp or more”</li>
+          <li style="--i: 5"><b>Photo</b> Nameplate photo, pump P-08</li>
+        </ol>
+        <ol class="assist-nodes" aria-hidden="true">
+          <li style="--i: 0; --y: 15%; --icon: url({{ '/static/img/icons/menu/ai.svg' | url }})"></li>
+          <li style="--i: 1; --y: 29%; --icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})"></li>
+          <li style="--i: 2; --y: 43%; --icon: url({{ '/static/img/icons/menu/forms.svg' | url }})"></li>
+          <li style="--i: 3; --y: 57%; --icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})"></li>
+          <li style="--i: 4; --y: 71%; --icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})"></li>
+          <li style="--i: 5; --y: 85%; --icon: url({{ '/static/img/icons/menu/trek.svg' | url }})"></li>
+        </ol>
+        <ol class="assist-findings">
+          <li style="--i: 0"><span class="assist-name">Assetas Assistant</span> <span class="assist-out">Answer from the engine record and permit, with sources</span> <b class="assist-pill">Answered</b></li>
+          <li style="--i: 1"><span class="assist-name">Anomaly Assistant</span> <span class="assist-out">Vibration on C-4, 128% above its baseline</span> <b class="assist-pill">Flagged</b></li>
+          <li style="--i: 2"><span class="assist-name">Sentiment Assistant</span> <span class="assist-out">Urgent tone, routed to a supervisor</span> <b class="assist-pill">Routed</b></li>
+          <li style="--i: 3"><span class="assist-name">Compliance Assistant</span> <span class="assist-out">VOC limit 12.3 tpy, cited to condition 14(b)</span> <b class="assist-pill">Cited</b></li>
+          <li style="--i: 4"><span class="assist-name">Report Assistant</span> <span class="assist-out">Report built, its filters written out</span> <b class="assist-pill">Built</b></li>
+          <li style="--i: 5"><span class="assist-name">Reality Capture Assistant</span> <span class="assist-out">Matched to P-08, serial SN-88213X</span> <b class="assist-pill">Matched</b></li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="section" id="why">
-  {#- Why Applied AI: the reader's problem, then what changes. A two-card text bento (.bento--split.bento--halves, as
-      /health-safety) sets min/max flags in a spreadsheet beside the AI Assistants, each a list (.bento-list); the
-      outcome figures follow as the spectrum stat row, worded and sourced exactly as on /telemetry. -#}
+  {#- Why Applied AI: the reader's problem, then what changes. A versus table (.versus in main.css) sets min/max flags
+      in a spreadsheet against the AI Assistants, point for point, each side headed by a mini-chart of the same sample
+      feed: the fixed limits raise a false alarm on a seasonal swing and miss a jump inside them, while the learned
+      band follows the swing and flags the jump. -#}
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Drowning in data, short on eyes. <span>Your SCADA tags, field notes, and permits produce more than anyone can read. Min and max flags in a spreadsheet catch the obvious and miss the rest.</span></h2>
     </div>
-    <ul class="bento bento--split bento--halves">
-      <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/manual-workflows.svg' | url }})" aria-hidden="true"></span>
-        <h3>Min/max flags in a spreadsheet</h3>
-        <ul class="bento-list">
-          <li>One fixed limit per tag, set once and rarely revisited.</li>
-          <li>Silent on drift that stays inside the limits, noisy on every normal swing.</li>
-          <li>Numbers only: field notes, permits, and photos go unread.</li>
-          <li>A flag waits until someone opens the file.</li>
-        </ul>
-      </li>
-      <li class="bento-card bento-card--text bento-card--tint">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
-        <h3>AI Assistants on the record</h3>
-        <ul class="bento-list">
-          <li>Each tag's normal learned from its own history, and kept current.</li>
-          <li>Flags what breaks the pattern, inside the limits or not, with the expected value beside it.</li>
-          <li>Reads the notes, permits, and photos, not only the numbers.</li>
-          <li>Each flag goes to the person who acts on it, filed on the asset.</li>
-        </ul>
-      </li>
-    </ul>
-    <ul class="stat-row stat-row--spectrum">
-      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">Steam Cogen Facility, California</p></li>
-      <li><p class="stat">2.9x</p><p>better precision, recall, and F1 with Assetas-tuned anomaly detection</p><p class="stat-source">Benchmark Study</p></li>
-    </ul>
+    <table class="versus">
+      <caption class="visually-hidden">Min/max flags in a spreadsheet versus AI Assistants on the record</caption>
+      <colgroup><col class="versus-col-a"><col class="versus-col-mid"><col class="versus-col-b"></colgroup>
+      <thead>
+        <tr>
+          <th scope="col" class="versus-a">
+            <svg class="versus-chart" viewBox="0 0 236 80" aria-hidden="true" focusable="false">
+              <line class="versus-limit" x1="6" x2="230" y1="20" y2="20"/><line class="versus-limit" x1="6" x2="230" y1="70" y2="70"/>
+              <text class="versus-axis" x="230" y="16">max</text><text class="versus-axis" x="230" y="78">min</text>
+              <path class="versus-line" d="M10 50 L19 52 L28 49 L37 51 L46 48 L55 44 L64 34 L73 22 L82 16 L91 20 L100 32 L109 44 L118 50 L127 51 L136 49 L145 52 L154 50 L163 49 L172 51 L181 34 L190 50 L199 51 L208 49 L217 50 L226 52"/>
+              <circle class="versus-ring versus-ring--false" cx="82" cy="16" r="7"/>
+              <text class="versus-note" x="93" y="11">False alarm</text>
+              <circle class="versus-ring versus-ring--miss" cx="181" cy="34" r="7"/>
+              <text class="versus-note" x="181" y="58" text-anchor="middle">Missed</text>
+            </svg>
+            <span class="versus-title">Min/max flags in a spreadsheet</span>
+          </th>
+          <td class="versus-mid"><span class="versus-vs">vs</span></td>
+          <th scope="col" class="versus-b">
+            <svg class="versus-chart" viewBox="0 0 236 80" aria-hidden="true" focusable="false">
+              <path class="versus-band" d="M10 42 L19 44 L28 41 L37 43 L46 40 L55 36 L64 26 L73 14 L82 8 L91 12 L100 24 L109 36 L118 42 L127 43 L136 41 L145 44 L154 42 L163 41 L172 43 L181 42 L190 42 L199 43 L208 41 L217 42 L226 44 L226 60 L217 58 L208 57 L199 59 L190 58 L181 58 L172 59 L163 57 L154 58 L145 60 L136 57 L127 59 L118 58 L109 52 L100 40 L91 28 L82 24 L73 30 L64 42 L55 52 L46 56 L37 59 L28 57 L19 60 L10 58 Z"/>
+              <path class="versus-line" d="M10 50 L19 52 L28 49 L37 51 L46 48 L55 44 L64 34 L73 22 L82 16 L91 20 L100 32 L109 44 L118 50 L127 51 L136 49 L145 52 L154 50 L163 49 L172 51 L181 34 L190 50 L199 51 L208 49 L217 50 L226 52"/>
+              <text class="versus-note" x="93" y="11">Normal swing</text>
+              <circle class="versus-ring versus-ring--flag" cx="181" cy="34" r="7"/>
+              <text class="versus-note versus-note--flag" x="181" y="20" text-anchor="middle">Flagged</text>
+            </svg>
+            <span class="versus-title">AI Assistants on the record</span>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="versus-a">One fixed limit per tag, set once and rarely revisited.</td>
+          <th scope="row" class="versus-mid"><span>Baseline</span></th>
+          <td class="versus-b">Each tag's normal learned from its own history, and kept current.</td>
+        </tr>
+        <tr>
+          <td class="versus-a">Silent on drift that stays inside the limits, noisy on every normal swing.</td>
+          <th scope="row" class="versus-mid"><span>What gets flagged</span></th>
+          <td class="versus-b">What breaks the pattern, inside the limits or not, with the expected value beside it.</td>
+        </tr>
+        <tr>
+          <td class="versus-a">Numbers only: field notes, permits, and photos go unread.</td>
+          <th scope="row" class="versus-mid"><span>What it reads</span></th>
+          <td class="versus-b">The notes, permits, and photos, not only the numbers.</td>
+        </tr>
+        <tr>
+          <td class="versus-a">A flag waits until someone opens the file.</td>
+          <th scope="row" class="versus-mid"><span>Who sees it</span></th>
+          <td class="versus-b">Each flag goes to the person who acts on it, filed on the asset.</td>
+        </tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
@@ -302,6 +339,30 @@ cta:
     <ul class="hampel-notes">
       <li><h3>Why the median, not the mean</h3><p>A spike drags a mean toward it and widens a standard deviation, which helps it hide. The median and the MAD hold until half the window is bad.</p></li>
       <li><h3>A real change isn't an outlier</h3><p>When the level shifts and stays, the median moves with it once most of the window sits at the new level, so the new normal isn't flagged.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="cost">
+  {#- What a missed warning costs, laid out after Stripe's enterprise band: the head split across the row
+      (.headline-run--split), a wide photo (.proof-photo: a crew on an unfinished bridge deck that stops in midair, supplied by Assetas),
+      then three figures from industry surveys published in October 2025, read from their primary pages, set as the
+      spectrum stat row, still (data-count="off"). They price the failures early detection is built to catch; none
+      is an Assetas outcome, so the head says so. Fluke: press release of Oct 30, 2025 ("At an average cost of $1.7M
+      per hour"; Censuswide, 600 manufacturers in the US, UK, and Germany across food and beverage, oil and gas,
+      life sciences, and automotive). ABB: "Modernization for resilience", press release of Oct 14, 2025 (Sapio
+      Research, 3,600 senior decision-makers): "44 percent of leaders experience equipment-related interruptions at
+      least monthly" and "83 percent ... agree that unplanned downtime costs a minimum of $10,000 per hour".
+      Recheck or replace them when newer editions come out. -#}
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 class="headline-run headline-run--split">What a missed warning costs. <span>Industry surveys from 2025 put a price on the failures early detection is built to catch.</span></h2>
+    </div>
+    <figure class="proof-photo"><img src="/static/img/ai/missed-warning-crew.webp" width="1200" height="675" loading="lazy" alt="Two engineers in hard hats and high-visibility vests on an unfinished steel bridge deck high in a limestone gorge, where the span stops short in midair; a third photographs it from the edge."></figure>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">$1.7M</p><p>average cost of one hour of unplanned downtime</p><p class="stat-source">Fluke Reliability survey of 600 manufacturers, 2025</p></li>
+      <li><p class="stat">44%</p><p>of industrial leaders face equipment-related interruptions at least monthly</p><p class="stat-source">ABB, Modernization for Resilience, 2025</p></li>
+      <li><p class="stat">83%</p><p>put the cost of unplanned downtime at $10,000 an hour or more</p><p class="stat-source">ABB, Modernization for Resilience, 2025</p></li>
     </ul>
   </div>
 </section>
