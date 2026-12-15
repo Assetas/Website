@@ -708,42 +708,64 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .split--top { align-items: start; }
 .small-print { font-size: var(--text-small); }
 
-/* Team hero (/about, over .hero--light): the headline run centered over the photo gallery, whose captions stay left. */
+/* Team hero (/about, over .hero--light): the headline run centered over the prints (.prints). */
 .hero--team { text-align: center; }
-.hero--team .container > .photo-gallery { margin-top: var(--space-5); }
 .hero--team .headline-run { margin-inline: auto; }
 /* Photo card (/about): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
-   on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide) or in the photo gallery. */
+   on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide). */
 .photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-float); }
 .split > .photo-card { width: 100%; max-width: 30rem; justify-self: center; }
 .photo-card img { width: 100%; height: 100%; object-fit: cover; }
 .photo-card figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
 
-/* Photo gallery (/about "Where we roam", in the hero): .photo-card prints on a three-column grid from 48rem, every row as tall as a
-   4:3 cell (the rows are sized from the gallery's width, so no item has to set them). A .photo-gallery-tall item
-   spans two rows (a portrait photo) and a .photo-gallery-wide item two columns (a panorama); order the items so each
-   row fills. On phones, two square thumbnails across with small captions, so the gallery stays short.
-   More photos (.photo-gallery-more, a <details>, no JavaScript): an outlined button under the first grid opens a
-   second .photo-gallery and then goes away. */
-.photo-gallery { list-style: none; margin: 0; padding: 0; text-align: start; display: grid; gap: var(--space-1); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.photo-gallery .photo-card { aspect-ratio: 1; }
+/* Prints (/about hero, prints.js): the team's photos as square prints with a white paper border and the caption
+   written on the paper below. Without JavaScript, the prints left visible sit in a loose overlapping row, each turned
+   a few degrees (--r, by position). prints.js deals a random hand of five to seven onto the table (.is-dealt): from
+   48rem the list becomes a stage, each print placed by --x, --y (percent of the stage), --r (degrees) and --z, so the
+   hand lands overlapping like prints dropped on a desk. Hover or focus lifts a print, straightens it and brings it to
+   the top. On phones the prints are a swipeable strip that snaps print by print. "Shuffle"
+   (.prints-actions) shows once the script runs; the count of prints dealt is for screen readers only. */
+.prints { margin-top: var(--space-5); }
+.prints.is-pending .prints-table { visibility: hidden; animation: prints-reveal 0s 2s forwards; }  /* until prints.js deals; shown anyway after 2 s if it never does */
+@keyframes prints-reveal { to { visibility: visible; } }
+.prints-table { list-style: none; margin: 0; padding: var(--space-3) var(--space-2); display: flex; justify-content: center; text-align: start; }
+.print { --r: -3deg; position: relative; flex: 1 1 0; min-width: 0; max-width: 15rem; margin-inline: calc(var(--space-3) * -0.5); transform: rotate(var(--r)); transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease); }
+.print[hidden] { display: none; }
+.print:nth-child(3n + 2) { --r: 2.5deg; }
+.print:nth-child(3n + 3) { --r: -1deg; }
+.print:nth-child(4n) { --r: 4deg; }
+.print figure { margin: 0; padding: 0.6rem 0.6rem 0; border-radius: var(--radius-print); background: var(--color-bg); box-shadow: var(--shadow-print); }
+.print img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.print figcaption { padding: 0.6rem 0.15rem 0.75rem; font-size: var(--text-label); line-height: 1.3; color: var(--color-text); }
+.print:hover, .print:focus-within { z-index: 50; transform: rotate(0deg) scale(1.06); }
+.prints-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0; }
+.prints-actions[hidden] { display: none; }
+.prints-shuffle { font: inherit; font-weight: 600; cursor: pointer; }  /* a <button> doesn't inherit the page font */
 @media (max-width: 47.99rem) {
-  .photo-gallery .photo-card figcaption { padding: var(--space-2) var(--space-1) var(--space-1); font-size: var(--text-label); line-height: 1.3; }
+  .prints-table { justify-content: flex-start; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-3) var(--space-2) var(--space-4); margin-inline: calc(var(--space-3) * -1); scrollbar-width: none; }
+  .print { flex: 0 0 68%; max-width: none; margin: 0; scroll-snap-align: center; }
 }
-.photo-gallery-more { margin-top: var(--space-4); text-align: center; }
-.photo-gallery-more > summary { list-style: none; cursor: pointer; }
-.photo-gallery-more > summary::-webkit-details-marker { display: none; }
-.photo-gallery-more[open] > summary { display: none; }
-.photo-gallery-more[open] { margin-top: var(--space-1); }
-:has(> .photo-gallery) { container-type: inline-size; }  /* the gallery's width, for its row height */
 @media (min-width: 48rem) {
-  .photo-gallery { gap: var(--space-3); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc((100cqi - 2 * var(--space-3)) / 4); grid-auto-flow: dense; }
-  .photo-gallery-more[open] { margin-top: var(--space-3); }
-  .photo-gallery-tall { grid-row: span 2; }
-  .photo-gallery-wide { grid-column: span 2; }
-  .photo-gallery .photo-card { aspect-ratio: auto; height: 100%; }
-  .photo-gallery .photo-card img { position: absolute; inset: 0; }
+  .prints-table.is-dealt { display: block; position: relative; padding: 0; aspect-ratio: 12 / 5; }
+  .prints-table.is-dealt .print { position: absolute; left: var(--x); top: var(--y); z-index: var(--z); width: 25%; max-width: none; margin: 0; }
+  .prints-table.is-dealt .print:hover, .prints-table.is-dealt .print:focus-within { z-index: 50; }
 }
+@media (prefers-reduced-motion: reduce) { .print { transition: none; } .print:hover, .print:focus-within { transform: rotate(var(--r)); } }
+
+/* Leak hunt (/about "Our idea of a break", leakhunt.js): a navy game panel, 16:9 (4:5 on phones), the canvas filling
+   it; the script draws the pad, the leaks and the bursts in the brand colors. .leak-hunt-panel lies over the canvas
+   with the title, one line of rules and the Start, Resume or Play again button; it goes away while a game runs
+   (.is-playing, which also turns the pointer into a crosshair). */
+.leak-hunt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-dark); box-shadow: var(--shadow-raised); }
+.leak-hunt-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+.leak-hunt.is-playing .leak-hunt-canvas { cursor: crosshair; }
+.leak-hunt-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-2); padding: var(--space-3); text-align: center; color: var(--color-on-dark); background: color-mix(in srgb, var(--color-dark) 72%, transparent); }
+.leak-hunt-panel[hidden] { display: none; }
+.leak-hunt-title { margin: 0; font-size: var(--text-h3); font-weight: 700; letter-spacing: -0.02em; color: var(--color-on-fill); }
+.leak-hunt-text { margin: 0; max-width: 34rem; font-size: var(--text-small); }
+.leak-hunt-start { font: inherit; font-weight: 600; cursor: pointer; }
+.leak-hunt :focus-visible { outline-color: var(--color-focus-on-dark); }
+@media (max-width: 47.99rem) { .leak-hunt { aspect-ratio: 4 / 5; } }
 
 /* Figures band (/about "Where we've been", after Atomic Object's team figures): a navy band with the headline run
    in white and a .stat-row in the light spectrum (.stat-row--spectrum-light), three across from 64rem. */

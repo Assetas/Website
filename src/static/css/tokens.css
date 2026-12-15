@@ -208,6 +208,7 @@
   --shadow-float: 0 40px 80px -30px rgb(2 27 78 / 0.6);
   --shadow-menu: 0 20px 50px rgb(2 27 78 / 0.3);
   --shadow-node: drop-shadow(0 6px 12px rgb(2 27 78 / 0.14));  /* a filter, for SVG shapes: the nodes in the /health-safety ways drawing */
+  --shadow-print: 0 1px 2px rgb(2 27 78 / 0.12), 0 18px 32px -14px rgb(2 27 78 / 0.4);  /* a photo print lying on the page: a tight contact shadow and a soft drop */
   --shadow-hover: 0 20px 40px -24px rgb(0 109 255 / 0.6);
   /* A filter, not a box-shadow: follows the alpha edge of a cut-out image such as a phone frame */
   --shadow-cutout: drop-shadow(0 24px 28px rgb(2 27 78 / 0.45)) drop-shadow(0 4px 8px rgb(2 27 78 / 0.25));
@@ -257,6 +258,7 @@
   --radius-lg: 1.75rem;           /* 28px: cards, panels, media */
   --radius-xl: 2rem;              /* 32px: testimonial card */
   --radius-pill: 999px;           /* buttons, tags */
+  --radius-print: 0.25rem;        /* 4px: the paper corners of a photo print (/about) */
   --sticky-top: 5rem;            /* height of the sticky site header (80px): where pinned parts stop */
   --step-strip: 7rem;           /* how much of a stacked step card stays showing: its number and two lines of its headline run */
   --step-strip-tight: 4.75rem;  /* ...its number and the first line only, for five or more steps (.approach--tight, /ai) */
@@ -285,12 +287,12 @@
   --spectrum-2: linear-gradient(90deg, color-mix(in oklab, var(--color-brand), var(--spectrum-shade)), color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)));
   --spectrum-3: linear-gradient(90deg, color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)), color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)));
   --spectrum-4: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)), color-mix(in oklab, var(--color-text), var(--spectrum-shade)));
-  /* Light spectrum, for figures on navy (.stat-row--spectrum-light): the same range lightened toward white by
-     --spectrum-tint, from light amber through light blue to the body text on navy. Every stop keeps 6:1 or more on
-     navy. */
-  --spectrum-tint: #fff 45%;
-  --spectrum-light-1: linear-gradient(90deg, var(--color-amber-light), color-mix(in oklab, var(--color-brand), var(--spectrum-tint)));
-  --spectrum-light-2: linear-gradient(90deg, color-mix(in oklab, var(--color-brand), var(--spectrum-tint)), color-mix(in oklab, var(--color-accent-hover), var(--spectrum-tint)));
-  --spectrum-light-3: linear-gradient(90deg, color-mix(in oklab, var(--color-accent-hover), var(--spectrum-tint)), color-mix(in oklab, var(--color-brand-muted), var(--spectrum-tint)));
-  --spectrum-light-4: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-muted), var(--spectrum-tint)), var(--color-on-dark));
+  /* Light spectrum, for figures on navy (.stat-row--spectrum-light): a warm range, from light amber through amber and
+     warm amber to peach and cream (the ambers lightened toward white by --spectrum-tint). Every stop keeps 8:1 or
+     more on navy. */
+  --spectrum-tint: #fff 40%;
+  --spectrum-light-1: linear-gradient(90deg, var(--color-amber-light), var(--color-amber));
+  --spectrum-light-2: linear-gradient(90deg, var(--color-amber), var(--color-amber-warm));
+  --spectrum-light-3: linear-gradient(90deg, var(--color-amber-warm), color-mix(in oklab, var(--color-amber-warm), var(--spectrum-tint)));
+  --spectrum-light-4: linear-gradient(90deg, color-mix(in oklab, var(--color-amber-warm), var(--spectrum-tint)), color-mix(in oklab, var(--color-amber-light), #fff 60%));
 }

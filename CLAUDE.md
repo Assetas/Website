@@ -71,6 +71,8 @@ In `src/static/js/`. `menu.js` loads on every page; each other script loads only
 | `compare.js` | `/pricing` | Marks the capability group in view |
 | `burst.js` | `/compliance` | Ray fan from the source asset to its destinations |
 | `beacon.js` | `/contact` | Magnetic orbit dots in the hero |
+| `leakhunt.js` | `/about` | Leak hunt: an aim-and-click game, repair bursts against rising leaks |
+| `prints.js` | `/about` | Deals a random hand of photo prints onto the hero's table; "Shuffle" deals again |
 | `wave.js` | `/security` | Line-ribbon wave in the hero and closing band |
 | `hampel.js` | `/ai` | Hampel identifier figure: a window steps along a sample feed (data from `_data/hampelChart.js`) |
 
@@ -104,7 +106,7 @@ All three systems:
 - `pageClass: page--spacious`, and headline-run section heads with no eyebrows.
 - White sections, with at most one light gray band.
 - No hero buttons: the call to action is in the header and the closing band.
-- The page ends with `partials/cta-band.njk`, with its own `cta.heading` and `cta.text`. `/contact` ends on its form and `/about` on its clients. Pages outside the systems end with the band too, except the 404, `/contact-thanks` and `/design-system`.
+- The page ends with `partials/cta-band.njk`, with its own `cta.heading` and `cta.text`. `/contact` ends on its form and `/about` on its game. Pages outside the systems end with the band too, except the 404, `/contact-thanks` and `/design-system`.
 - On a `.hero--film` page, the next section's `.film` video panel rises into the hero.
 
 ### Rules
