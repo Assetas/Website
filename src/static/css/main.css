@@ -708,58 +708,52 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .split--top { align-items: start; }
 .small-print { font-size: var(--text-small); }
 
-/* Team hero (/about, over .hero--light), after Atomic Object's team page: the headline run centered over a mosaic
-   of team photos, four across from 48rem (two on phones), every other photo set lower so the row reads as a loose
-   stack of prints. Each photo is cropped to 4:5 with its caption on a scrim at the foot. */
+/* Team hero (/about, over .hero--light): the headline run centered over the photo gallery, whose captions stay left. */
 .hero--team { text-align: center; }
+.hero--team .container > .photo-gallery { margin-top: var(--space-5); }
 .hero--team .headline-run { margin-inline: auto; }
-.team-mosaic { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.team-mosaic figure { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-float); }
-.team-mosaic img { width: 100%; height: 100%; object-fit: cover; }
-.team-mosaic figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
+/* Photo card (/about): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
+   on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide) or in the photo gallery. */
+.photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-float); }
+.split > .photo-card { width: 100%; max-width: 30rem; justify-self: center; }
+.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
+
+/* Photo gallery (/about "Where we roam", in the hero): .photo-card prints on a three-column grid from 48rem, every row as tall as a
+   4:3 cell (the rows are sized from the gallery's width, so no item has to set them). A .photo-gallery-tall item
+   spans two rows (a portrait photo) and a .photo-gallery-wide item two columns (a panorama); order the items so each
+   row fills. On phones, two square thumbnails across with small captions, so the gallery stays short.
+   More photos (.photo-gallery-more, a <details>, no JavaScript): an outlined button under the first grid opens a
+   second .photo-gallery and then goes away. */
+.photo-gallery { list-style: none; margin: 0; padding: 0; text-align: start; display: grid; gap: var(--space-1); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-gallery .photo-card { aspect-ratio: 1; }
+@media (max-width: 47.99rem) {
+  .photo-gallery .photo-card figcaption { padding: var(--space-2) var(--space-1) var(--space-1); font-size: var(--text-label); line-height: 1.3; }
+}
+.photo-gallery-more { margin-top: var(--space-4); text-align: center; }
+.photo-gallery-more > summary { list-style: none; cursor: pointer; }
+.photo-gallery-more > summary::-webkit-details-marker { display: none; }
+.photo-gallery-more[open] > summary { display: none; }
+.photo-gallery-more[open] { margin-top: var(--space-1); }
+:has(> .photo-gallery) { container-type: inline-size; }  /* the gallery's width, for its row height */
 @media (min-width: 48rem) {
-  .team-mosaic { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-3); padding-bottom: var(--space-4); }
-  .team-mosaic li:nth-child(even) { translate: 0 var(--space-4); }
+  .photo-gallery { gap: var(--space-3); grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: calc((100cqi - 2 * var(--space-3)) / 4); grid-auto-flow: dense; }
+  .photo-gallery-more[open] { margin-top: var(--space-3); }
+  .photo-gallery-tall { grid-row: span 2; }
+  .photo-gallery-wide { grid-column: span 2; }
+  .photo-gallery .photo-card { aspect-ratio: auto; height: 100%; }
+  .photo-gallery .photo-card img { position: absolute; inset: 0; }
 }
 
-/* Figures over a photo (/about "What we bring to your site", after Atomic Object's team figures): a field photo fills
-   the section under a deep navy scrim; the headline run and a .stat-row in white sit over it, three across from 64rem.
-   The photo is decorative (alt=""). */
-.photo-stats { position: relative; isolation: isolate; overflow: hidden; color: var(--color-on-fill); background: var(--color-dark); }
-.photo-stats-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.photo-stats::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(100deg, var(--color-scrim-deep) 30%, var(--color-scrim-mid) 100%); }
-.photo-stats .headline-run { max-width: 52rem; margin: 0 0 var(--space-5); color: var(--color-on-fill); }
-.photo-stats .headline-run span { color: var(--color-on-dark-muted); }
-.photo-stats .stat-row { margin: 0; row-gap: var(--space-5); }
-.photo-stats .stat-row li { border-left-color: var(--color-on-fill-line); }
-.photo-stats .stat-row .stat { color: var(--color-on-fill); }
-.photo-stats .stat-row p:not(.stat):not(.stat-source) { color: var(--color-on-dark); }  /* beats the later .stat-row text rule */
-@media (min-width: 64rem) { .photo-stats .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-
-/* Team grid (/about "Meet the team", after Atomic Object's "Meet the Atoms"; people and disciplines from
-   _data/team.js): one square tile per person, big initials over the name and role, filled with the color of their
-   discipline; the key above names each color. Field & compliance in brand blue, engineering in navy, client success
-   in steel blue, leadership in amber with navy text. The initials tilt when the tile is hovered. */
-.team-key { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-small); color: var(--color-muted); }
-.team-key li { display: flex; align-items: center; gap: 0.5rem; }
-.team-key li::before { content: ""; width: 0.9rem; height: 0.9rem; border-radius: 3px; background: var(--team-color); }
-.team-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
-.team-tile { display: flex; flex-direction: column; aspect-ratio: 1; padding: var(--space-2); border-radius: var(--radius); background: var(--team-color); color: var(--team-ink, var(--color-on-fill)); }
-.team-tile-initials { margin-bottom: auto; font-size: var(--text-h2); font-weight: 700; line-height: 1; letter-spacing: -0.03em; transition: transform 0.3s var(--ease); transform-origin: left bottom; }
-.team-tile:hover .team-tile-initials { transform: rotate(-8deg) scale(1.08); }
-.team-tile-name { font-weight: 600; line-height: 1.25; }
-.team-tile-role { font-size: var(--text-label); line-height: 1.3; }
-@media (prefers-reduced-motion: reduce) { .team-tile:hover .team-tile-initials { transform: none; } }
-@media (max-width: 47.99rem) {  /* phones: three across, smaller initials */
-  .team-grid { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
-  .team-tile { padding: var(--space-1); }
-  .team-tile-initials { font-size: var(--text-h3); }
-  .team-tile-name { font-size: var(--text-small); }
-}
-.team-key--field, .team-tile--field { --team-color: var(--color-brand); }
-.team-key--engineering, .team-tile--engineering { --team-color: var(--color-dark); }
-.team-key--clients, .team-tile--clients { --team-color: var(--color-brand-muted); }
-.team-key--leadership, .team-tile--leadership { --team-color: var(--color-amber); --team-ink: var(--color-dark); }
+/* Figures band (/about "Where we've been", after Atomic Object's team figures): a navy band with the headline run
+   in white and a .stat-row in the light spectrum (.stat-row--spectrum-light), three across from 64rem. */
+.figures-band { color: var(--color-on-fill); background: var(--color-dark); }
+.figures-band .headline-run { max-width: 52rem; margin: 0 0 var(--space-5); color: var(--color-on-fill); }
+.figures-band .headline-run span { color: var(--color-on-dark-muted); }
+.figures-band .stat-row { margin: 0; row-gap: var(--space-5); }
+.figures-band .stat-row li { border-left-color: var(--color-on-fill-line); }
+.figures-band .stat-row p:not(.stat):not(.stat-source) { color: var(--color-on-dark); }  /* beats the later .stat-row text rule */
+@media (min-width: 64rem) { .figures-band .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
 /* Design system reference page */
 .swatches { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); font-size: var(--text-small); }
@@ -3130,6 +3124,18 @@ main > .cta-band--grid:last-child::after {
 /* Band (/pricing): the panel as a whole section, edge to edge with square corners, its content in the .container
    inside it; it keeps the panel's taller padding top and bottom and counts as the page's one gray band. */
 .statement-panel--band, .statement-panel--band.section { border-radius: 0; padding-inline: 0; }
+/* Figure (/about): the statement and its facts in the left column, a picture in the right one with its citation
+   under it (.statement-panel-figure: a print with a soft shadow, the caption small and muted). The facts stack in
+   their narrower column; the alpha mark stays off so it doesn't sit behind the picture. One column on phones and
+   tablets, the picture after the text. The caption may open with a bold lead-in before the citation. */
+.statement-panel--figure::after { display: none; }
+.statement-panel--figure { display: grid; gap: var(--space-5); }
+.statement-panel--figure .statement-facts { grid-template-columns: minmax(0, 1fr); }
+.statement-panel-figure { margin: 0; max-width: 22rem; }
+.statement-panel-figure img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-float); }
+.statement-panel-figure figcaption { margin-top: var(--space-2); font-size: var(--text-label); line-height: 1.4; color: var(--color-muted); }
+.statement-panel-figure figcaption b { display: block; margin-bottom: 0.15rem; font-weight: 600; color: var(--color-dark); }  /* an optional lead-in: why the picture is here */
+@media (min-width: 64rem) { .statement-panel--figure { grid-template-columns: minmax(0, 1fr) 22rem; align-items: start; } }
 
 /* Price cards (partials/price-cards.njk: /pricing and home's pricing teaser): tall white cards, the price large in
    the top left with its term small in the top right (the price in spectrum gradient type), then the plan name and
@@ -4635,6 +4641,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row--spectrum li:nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 .stat-row--spectrum li { container-type: inline-size; }
 .stat-row--spectrum .stat { font-size: min(var(--text-stat-row), 24cqi); }  /* a long figure shrinks to its column instead of spilling past it; short figures keep the full size */
+/* On navy (/about's figures band), add .stat-row--spectrum-light: the light spectrum (tokens.css), stepping the same way. */
+.stat-row--spectrum-light .stat { color: var(--color-on-fill); }  /* fallback where text can't take a gradient fill */
+.stat-row--spectrum-light li { --spectrum: var(--spectrum-light-1); }
+.stat-row--spectrum-light li:nth-child(4n + 2) { --spectrum: var(--spectrum-light-2); }
+.stat-row--spectrum-light li:nth-child(4n + 3) { --spectrum: var(--spectrum-light-3); }
+.stat-row--spectrum-light li:nth-child(4n + 4) { --spectrum: var(--spectrum-light-4); }
 
 /* Promo cards (the why-Assetas section under the rule strip on the oil & gas Program pages, /health-safety to /pha): two to a row from 48rem, each a pale card with a headline
    run (bold title running into the muted line) and a link, and a flat light-gray panel (decorative ::after) filling

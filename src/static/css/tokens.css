@@ -285,4 +285,12 @@
   --spectrum-2: linear-gradient(90deg, color-mix(in oklab, var(--color-brand), var(--spectrum-shade)), color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)));
   --spectrum-3: linear-gradient(90deg, color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)), color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)));
   --spectrum-4: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)), color-mix(in oklab, var(--color-text), var(--spectrum-shade)));
+  /* Light spectrum, for figures on navy (.stat-row--spectrum-light): the same range lightened toward white by
+     --spectrum-tint, from light amber through light blue to the body text on navy. Every stop keeps 6:1 or more on
+     navy. */
+  --spectrum-tint: #fff 45%;
+  --spectrum-light-1: linear-gradient(90deg, var(--color-amber-light), color-mix(in oklab, var(--color-brand), var(--spectrum-tint)));
+  --spectrum-light-2: linear-gradient(90deg, color-mix(in oklab, var(--color-brand), var(--spectrum-tint)), color-mix(in oklab, var(--color-accent-hover), var(--spectrum-tint)));
+  --spectrum-light-3: linear-gradient(90deg, color-mix(in oklab, var(--color-accent-hover), var(--spectrum-tint)), color-mix(in oklab, var(--color-brand-muted), var(--spectrum-tint)));
+  --spectrum-light-4: linear-gradient(90deg, color-mix(in oklab, var(--color-brand-muted), var(--spectrum-tint)), var(--color-on-dark));
 }

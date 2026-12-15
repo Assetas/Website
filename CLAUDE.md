@@ -84,7 +84,6 @@ Shared behaviors in `menu.js`:
 
 - **Contact form:** posts to Web3Forms, which emails the access key's inbox and redirects to `/contact-thanks` (the free plan only redirects within the domain). Each field's `name` becomes its label in the email; `email` is required and becomes the reply-to. The `botcheck` honeypot is the spam control. Hidden `utm_*` and `landing_page` fields carry the campaign source: `menu.js` saves a landing page's UTMs for the session. `formAction: ""` disables the form.
 - **No redirects:** a moved or removed URL returns 404, and the 404 page (`src/404.njk`) forwards near misses and suggests the closest pages, even without JS. The old meta-refresh redirects are in git history.
-- **Team roster and quotes** (`/about`): from `_data/team.js`. Entries with `placeholder: true` show only in preview builds.
 - **Trek downloads:** the zips exceed git's 100 MB limit, so they live on a GitHub Release. For a new version, publish a release and update `site.trekRelease`.
 - **Hidden pages** (not in nav): `/design-system`, the visual reference, is noindex and out of the sitemap. `/ldar-rule-map` is in the sitemap, linked from `/ldar` and `/programs`; recheck every rule status whenever you change its as-of date.
 - **Kept in step by hand:** the tier cards (`partials/price-cards.njk`, on home and `/pricing`), the SoftwareApplication offers in `base.njk`, and the rest of `/pricing`, including the comparison rows in `_data/pricingCompare.json`.

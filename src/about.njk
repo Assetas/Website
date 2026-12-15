@@ -1,48 +1,67 @@
 ---
 layout: layouts/base.njk
 title: "About Us: Built by People Who Did the Work | Assetas"
-description: "Meet the team behind Assetas: operators and compliance practitioners who ran field and EPA reporting programs for 20 years before building the software."
+description: "Operators and compliance practitioners who ran field programs and EPA greenhouse gas reports for 20 years, then built Assetas: one record for field and filing."
 permalink: /about.html
 pageClass: page--spacious
-rail: true
 ---
 {#- About (Home system, Company menu): the people behind the software, for leads who want to know who they'd work with.
     A warmer voice than the product pages: practitioners, driven by hard problems, who like each other.
-    Order: white team hero (.hero--team: a centered headline run over a mosaic of team photos); our story, beside its
-    headline run; the figures it rests on, over a field photo (.photo-stats); meet the team (.team-grid) and the team's
-    own words (.rail--quotes), both from _data/team.js and each left out when it has no real entries; the problems
-    that drive us (.statement-panel); how we work (.feature-runs); clients, not customers (white, the NPS figure in
-    spectrum type). No closing band: the page ends on the clients section; the header keeps the call to action. -#}
-{%- set people = team.people | rejectattr("placeholder") if site.production else team.people -%}
-{%- set quotes = team.quotes | rejectattr("placeholder") if site.production else team.quotes -%}
+    Order: white hero (.hero--team: a centered headline run over "Where we roam", the .photo-gallery of work trips
+    and team days); our story, beside a field photo (.photo-card); by the numbers (.figures-band, navy, the figures in
+    the light spectrum); the problems that drive us
+    (.statement-panel--figure, beside the magazine cover that set us on them, cited under it); how we work (.feature-runs); clients, not customers, over the logo ticker of the operator sectors. The +86 NPS
+    figure stays off until it has a source. The "Meet the team" tile grid and the team quote rail are off until there
+    are a real roster and real quotes; both are in git history. No closing band: the page ends on the clients; the
+    header keeps the call to action. -#}
 <section class="hero hero--light hero--team">
   <div class="container">
-    <h1 class="headline-run">We did the work before we built the software. <span>Operators, compliance practitioners, and engineers who spent our careers in the field and on the filings, and who still like getting out of the office together.</span></h1>
-    <ul class="team-mosaic" role="list">
-      <li><figure><img fetchpriority="high" src="/static/img/about/travis-afb.webp" width="700" height="933" alt="The team standing in front of a U.S. Air Force cargo plane"><figcaption>Travis AFB, California</figcaption></figure></li>
-      <li><figure><img src="/static/img/about/sailing-day.webp" width="700" height="525" alt="View from a sailboat across a lake toward mountains"><figcaption>Assetas Sailing Day</figcaption></figure></li>
-      <li><figure><img src="/static/img/about/golf-tournament.webp" width="700" height="527" alt="Three people at an outdoor patio table"><figcaption>WSCOGA Golf Tournament</figcaption></figure></li>
-      <li><figure><img src="/static/img/about/annual-retreat.webp" width="700" height="933" alt="The team standing at a distillery tasting bar"><figcaption>2026 Annual Retreat</figcaption></figure></li>
+    <h1 class="headline-run">We did the work before we built the software. <span>Operators, compliance practitioners, and research engineers. Here is where we've roamed.</span></h1>
+    {#- Photo gallery: work trips captioned by site and place, team days by event; no company names. Seven photos show
+        (three full rows); the other nine open under "See all 16 photos", a second grid of four full rows. In each list
+        the order fills every row of the three-column grid: tall items span two rows, the wide one two columns. -#}
+    <ul class="photo-gallery" role="list" aria-label="Where we roam">
+      <li class="photo-gallery-tall"><figure class="photo-card"><img fetchpriority="high" src="/static/img/about/travis-afb.webp" width="700" height="933" alt="The team standing in front of a U.S. Air Force cargo plane"><figcaption>Travis AFB, California</figcaption></figure></li>
+      <li><figure class="photo-card"><img src="/static/img/about/roam/houston.webp" width="1200" height="900" alt="Three people smiling in front of an office sign in downtown Houston" loading="lazy"><figcaption>Houston, Texas</figcaption></figure></li>
+      <li><figure class="photo-card"><img src="/static/img/about/roam/abu-dhabi.webp" width="1152" height="864" alt="A man in blue coveralls holding a hard hat in the desert, camels grazing behind him" loading="lazy"><figcaption>Abu Dhabi, UAE</figcaption></figure></li>
+      <li><figure class="photo-card"><img src="/static/img/about/roam/gas-plant-meeker.webp" width="1200" height="801" alt="Piping, vessels, and a pipe rack over the gravel yard of a gas plant" loading="lazy"><figcaption>Gas Plant, Meeker, Colorado</figcaption></figure></li>
+      <li class="photo-gallery-tall"><figure class="photo-card"><img src="/static/img/about/roam/perth.webp" width="1200" height="1622" alt="An energy company's glass office tower against a blue sky" loading="lazy"><figcaption>Perth, Australia</figcaption></figure></li>
+      <li><figure class="photo-card"><img src="/static/img/about/golf-tournament.webp" width="700" height="527" alt="Three people at an outdoor patio table" loading="lazy"><figcaption>Golf Tournament, Grand Junction, Colorado</figcaption></figure></li>
+      <li><figure class="photo-card"><img src="/static/img/about/roam/rocky-mountain-express-ohio.webp" width="1200" height="798" alt="Coated pipeline sections on skids along an open trench through farmland" loading="lazy"><figcaption>Rocky Mountain Express, Ohio</figcaption></figure></li>
     </ul>
+    <details class="photo-gallery-more">
+      <summary class="button button--outline">See all 16 photos</summary>
+      <ul class="photo-gallery" role="list" aria-label="More places we've roamed">
+        <li class="photo-gallery-tall"><figure class="photo-card"><img src="/static/img/about/annual-retreat.webp" width="700" height="933" alt="The team standing at a distillery tasting bar" loading="lazy"><figcaption>Annual Retreat, Breckenridge, Colorado</figcaption></figure></li>
+        <li class="photo-gallery-wide"><figure class="photo-card"><img src="/static/img/about/roam/all-american-canal.webp" width="1200" height="675" alt="A concrete-lined canal running straight through the desert beside power lines" loading="lazy"><figcaption>All American Canal Project, Imperial Valley, California</figcaption></figure></li>
+        <li><figure class="photo-card"><img src="/static/img/about/sailing-day.webp" width="700" height="525" alt="View from a sailboat across a lake toward mountains" loading="lazy"><figcaption>Assetas Sailing Day</figcaption></figure></li>
+        <li><figure class="photo-card"><img src="/static/img/about/roam/algiers.webp" width="1200" height="800" alt="An energy company's sign and flag in front of a glass office building" loading="lazy"><figcaption>Algiers, Algeria</figcaption></figure></li>
+        <li class="photo-gallery-tall"><figure class="photo-card"><img src="/static/img/about/roam/the-bow-calgary.webp" width="960" height="1440" alt="The Bow tower's curved glass facade and diagonal steel bracing against a blue sky" loading="lazy"><figcaption>The Bow, Calgary, Alberta</figcaption></figure></li>
+        <li><figure class="photo-card"><img src="/static/img/about/roam/dutch-harbor-unalaska.webp" width="1200" height="900" alt="A harbor and its storage yard on a bay below green hills and mountains" loading="lazy"><figcaption>Dutch Harbor Naval Operation Base, Unalaska, Alaska</figcaption></figure></li>
+        <li><figure class="photo-card"><img src="/static/img/about/roam/napa-valley.webp" width="1200" height="675" alt="Four people smiling at a restaurant table on a garden patio" loading="lazy"><figcaption>Napa Valley, California</figcaption></figure></li>
+        <li><figure class="photo-card"><img src="/static/img/about/roam/loma-linda-hospital.webp" width="1200" height="800" alt="A hospital tower lit at dusk behind a landscaped drive" loading="lazy"><figcaption>Loma Linda Hospital, California</figcaption></figure></li>
+        <li><figure class="photo-card"><img src="/static/img/about/roam/jackfish-conklin.webp" width="1200" height="798" alt="A row of tall exhaust stacks and steam generator units at an oil sands plant" loading="lazy"><figcaption>Jackfish Oil Sands Project, Conklin, Alberta</figcaption></figure></li>
+      </ul>
+    </details>
   </div>
 </section>
 
 <section class="section">
-  <div class="container split split--top">
-    <h2 class="headline-run">20 years in the field and on the filings. <span>We built and ran environmental compliance programs for oil &amp; gas long before we wrote any software.</span></h2>
+  <div class="container split">
     <div>
-      <p>That work put us inside 40 of the top 100 U.S. oil &amp; gas companies. We submitted about one in five of the sector's greenhouse gas reports to EPA. And we kept running into the same wall: operations and compliance worked from different records, and the people in the field had tools made for a desk.</p>
-      <p>In 2017 we started building what we'd wanted all along: one record that the crew at the asset and the team writing the report both work from. We're still the same people, and we still think like practitioners.</p>
+      <h2 class="headline-run">20 years in the field and on the filings. <span>We built and ran environmental compliance programs for oil &amp; gas long before we wrote any software.</span></h2>
+      <p>Job after job, we hit the same wall: operations and compliance kept different records, and the people in the field got tools made for a desk.</p>
+      <p>In 2017 we started building what we'd wanted on every one of those jobs: one record that the crew at the asset and the team writing the report both work from. We're still the same people. We still get out to the sites, and we still think like practitioners.</p>
       <p class="chapter-links"><a class="text-action" href="/platform">See what we built</a></p>
     </div>
+    <figure class="photo-card"><img src="/static/img/about/field-work-vernal-utah.webp" width="528" height="704" alt="Three people in hard hats walking across the gravel yard of a gas facility" loading="lazy"><figcaption>Field work in Vernal, Utah</figcaption></figure>
   </div>
 </section>
 
-<section class="section photo-stats">
-  <img class="photo-stats-photo" src="/static/img/about/field-work-vernal-utah.webp" width="528" height="704" alt="" loading="lazy">
+<section class="section figures-band">
   <div class="container">
-    <h2 class="headline-run">What we bring to your site. <span>Two decades of field work, in figures.</span></h2>
-    <ul class="stat-row">
+    <h2 class="headline-run">By the numbers. <span>Two decades in the field, and what we've built since.</span></h2>
+    <ul class="stat-row stat-row--spectrum stat-row--spectrum-light">
       <li><p class="stat">20</p><p>years building compliance programs for oil &amp; gas before Assetas</p></li>
       <li><p class="stat">40</p><p>of the top 100 U.S. oil &amp; gas companies served</p></li>
       <li><p class="stat">1 in 5</p><p>of the sector's greenhouse gas reports to EPA submitted by our team</p></li>
@@ -53,71 +72,21 @@ rail: true
   </div>
 </section>
 
-{%- if people.length %}
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Meet the team. <span>We like each other, which helps when the work is hard.</span></h2>
-    </div>
-    {#- After Atomic Object's "Meet the Atoms": one tile per person, colored by discipline, with the key above. -#}
-    <ul class="team-key" aria-label="Disciplines">
-      {%- for d in team.disciplines %}
-      <li class="team-key--{{ d.key }}">{{ d.label }}</li>
-      {%- endfor %}
-    </ul>
-    <ul class="team-grid" role="list">
-      {%- for p in people %}
-      {%- set d = team.disciplines | selectattr("key", "equalto", p.discipline) | first %}
-      <li class="team-tile team-tile--{{ p.discipline }}"><span class="team-tile-initials" aria-hidden="true">{{ p.initials }}</span><span class="team-tile-name">{{ p.name }}</span><span class="team-tile-role">{{ p.role }}<span class="visually-hidden">, {{ d.label }}</span></span></li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-{%- endif %}
-
-{%- if quotes.length %}
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Why we're here. <span>In the team's own words.</span></h2>
-    </div>
-    {#- Home's quote rail, with team members in place of clients: the names are the tabs. -#}
-    <div class="rail rail--quotes" role="group" aria-label="Team quotes">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous quote">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Next quote">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
-      </div>
-      <div class="rail-track" tabindex="0">
-        {%- for q in quotes %}
-        <figure class="quote-slide" id="team-quote-{{ loop.index }}">
-          <blockquote>“{{ q.text | safe }}”</blockquote>
-          <figcaption><b>{{ q.name }},</b> {{ q.role }}</figcaption>
-        </figure>
-        {%- endfor %}
-      </div>
-      <ol class="quote-tabs" aria-label="Team members">
-        {%- for q in quotes %}
-        <li><a href="#team-quote-{{ loop.index }}" data-rail-to="{{ loop.index0 }}">{{ q.name }}</a></li>
-        {%- endfor %}
-      </ol>
-    </div>
-  </div>
-</section>
-{%- endif %}
-
-<section class="section">
-  <div class="container">
-    <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">We can't leave a hard problem alone. <span>The ones that drew us here are physical, regulated, and consequential: the kind where better records and better fieldwork change the outcome.</span></h2>
+    <div class="statement-panel statement-panel--figure">
+      <div>
+        <h2 class="headline-run statement-panel-title">Standing on the shoulders of giants. <span>And inspired by the technologists who took on big problems.</span></h2>
       <ul class="statement-facts">
-        <li><h3>Responsible energy production</h3><p>Energy has to be produced, moved, and accounted for. We want that accountability to hold at the asset, not only on paper.</p></li>
-        <li><h3>Pollution management</h3><p>Emissions are controlled at the tank, the engine, and the valve. We treat pollution as an operations problem, because it is one.</p></li>
-        <li><h3>The people in the field</h3><p>The crews who keep assets running generate the data everyone else depends on. They deserve tools built for where they work.</p></li>
+        <li><h3>Responsible energy production</h3><p>Decoupling economic growth from energy pollution is more than a reporting exercise. It takes direct oversight of the optimal production-pollution performance curve: the most each asset can produce for the least pollution.</p></li>
+        <li><h3>The tragedy of the commons</h3><p>Air pollution crosses fences and borders, and once it leaves the emitter, no one owns it. It's best controlled at the point source: the tank, the engine, the valve.</p></li>
+        <li><h3>The people in the field</h3><p>Operators in the plant and in the field keep assets running around the clock, in any weather. They deserve more than an Excel sheet: tools built for where they work.</p></li>
       </ul>
+      </div>
+      <figure class="statement-panel-figure">
+        <img src="/static/img/about/mit-technology-review-2012.webp" width="768" height="1024" alt="Magazine cover with a portrait of Buzz Aldrin and the headline “You Promised Me Mars Colonies. Instead, I Got Facebook.”" loading="lazy">
+        <figcaption><cite>MIT Technology Review</cite>, vol. 115, no. 6, November/December 2012. Cover: Buzz Aldrin.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -136,10 +105,12 @@ rail: true
 </section>
 
 <section class="section">
-  <div class="container split split--top">
-    <h2 class="headline-run">Clients, not customers. <span>A customer is a transaction. A client is a relationship we're accountable to, built on the same trust we keep with each other.</span></h2>
-    <ul class="stat-row stat-row--spectrum stat-row--stack">
-      <li><p class="stat">+86</p><p>Net Promoter Score, the highest of any portfolio company</p></li>
-    </ul>
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Clients, not customers. <span>A customer is a transaction. A client is a relationship we're accountable to, built on the same trust we keep with each other.</span></h2>
+    </div>
+    {#- The operator sectors, as on /platform. -#}
+    {%- set logoSectors = ["oil-gas", "energy", "government", "defense", "water", "infrastructure", "industrial"] %}
+    {% include "partials/logo-ticker.njk" %}
   </div>
 </section>
