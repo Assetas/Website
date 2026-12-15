@@ -729,7 +729,7 @@
           "tiers": [
             "no",
             "Add-on",
-            "Add-on"
+            "yes"
           ]
         },
         {
@@ -738,7 +738,7 @@
           "tiers": [
             "no",
             "Add-on",
-            "Add-on"
+            "yes"
           ]
         },
         {
@@ -747,7 +747,7 @@
           "tiers": [
             "no",
             "Add-on",
-            "Add-on"
+            "yes"
           ]
         }
       ]
