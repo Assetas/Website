@@ -14,100 +14,109 @@ cta:
     url: "/platform"
 ---
 <section class="hero hero--engine">
-  {#- Engine hero. img/assets/hero-engine.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
-      set, not a client asset or product screen: mirrored so the machine is on the left, watermark cropped, its own
-      dashboard panels painted out and its blue backdrop keyed out, so the CSS background shows through (a one-off
-      script, not in the repo; a faint blue haze remains at the seam). The SVG below draws our panels in the image's
-      1800 x 1215 coordinates; the script that wrote it isn't in the repo either, so edit the markup by hand.
-      Panel values: fuel use follows PGEN.FuelUse.MCF.Monthly from telemetry-and-anomaly-detection.mp4 (August to October shown, 280.09–327.82 band),
-      but September is 182.4 (60% of the others) instead of the demo's 9.66; the daily inspection is
-      illustrative; the 1,500 hp engine's actual / PTE figures are made up (78, 52 and 65% of a made-up PTE). The panel
-      is labeled as permit limits, not a NESHAP: tons a year against PTE are permit terms, and RICE NESHAP ZZZZ limits
-      are concentrations, not annual tons.
-      Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2).
-      It is the page's LCP, so phones get a smaller copy: hero-engine-850 and -1200 are resized from the 1500 with
-      `import-media.mjs --width <w> --alpha-quality 70`. Redo both whenever the 1500 changes. `sizes` follows
-      .engine-art (full width on phones, at most 54rem). -#}
+  {#- Engine hero. img/home/hero-genset.webp (1493 x 640) is a generated illustration, not a client site or product
+      screen: two field techs, one holding up a tablet, beside a generator set drawn half as the machine and half as a
+      blueprint wireframe, on a wide concrete floor that leaves the left side open for the headline. The image has no
+      dashboards; .engine-marks below draws them, so they can animate in (main.css, .engine-panel and the rules after
+      it). Each panel is the 300 x 230 glass panel of /emissions' HUD, placed by a matrix from its top-left, top-right
+      and bottom-left corners in the image's pixels, onto the floor plane: fuel use and the daily inspection, left of
+      the engine, run their width along the engine's short axis (screen slope -0.5), so they stand across it; actual
+      / PTE, right of the generator, runs along the long axis (slope 0.54). Their sides stand near vertical, as the
+      engine's do here. To move one, change its matrix's last two numbers (its top-left corner), and its callout.
+      Callouts (.engine-link-group, before the panels so they pass behind them): a line from a node on the engine to
+      its panel's edge, in image pixels: the wireframe's front end to the fuel panel, the top housing to the daily
+      inspection, the generator's end to actual / PTE. Each draws in from the engine just before its panel rises.
+      The panel values are illustrative: fuel use follows PGEN.FuelUse.MCF.Monthly from
+      telemetry-and-anomaly-detection.mp4 with September flagged; the daily inspection is illustrative; the 1,500 hp
+      engine's actual / PTE figures are made up and labeled as permit limits, not a NESHAP.
+      It is the page's LCP, so phones get hero-genset-1000, made with import-media.mjs --width 1000 from the same
+      original. Redo it whenever the 1493 changes. -#}
   <div class="engine-art">
-    <img fetchpriority="high" src="/static/img/assets/hero-engine.webp" srcset="/static/img/assets/hero-engine-850.webp 850w, /static/img/assets/hero-engine-1200.webp 1200w, /static/img/assets/hero-engine.webp 1500w" sizes="(min-width: 60rem) 54rem, 100vw" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with September flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
-    <svg class="engine-links" viewBox="0 0 1800 1215" preserveAspectRatio="xMidYMid meet" font-size="21" aria-hidden="true" focusable="false">
-      <g class="engine-link-group" style="--d: 0.2s; --i: 0">
-        <path class="engine-link" pathLength="1" d="M326 596 V250 H470"/>
-        <circle class="engine-node" cx="326" cy="596" r="8"/>
+    <img fetchpriority="high" src="/static/img/home/hero-genset.webp" srcset="/static/img/home/hero-genset-1000.webp 1000w, /static/img/home/hero-genset.webp 1493w" sizes="100vw" width="1493" height="640" alt="Two field techs in hard hats and high-visibility jackets beside a generator set, one holding up a tablet. The engine is drawn half as the machine and half as a blueprint wireframe, with panels around it: monthly fuel use with September flagged, a daily inspection of load and output, temperatures, and pressures, and cumulative NOx, SOx, and VOC against the 1,500 hp engine's permit limits.">
+    <svg class="engine-marks engine-links" viewBox="0 0 1493 640" preserveAspectRatio="xMaxYMax slice" font-size="21" aria-hidden="true" focusable="false">
+      <g class="engine-link-group" style="--d: 0.2s">
+        <path class="engine-link" pathLength="1" d="M872 248 L745 139"/>
+        <circle class="engine-node" cx="872" cy="248" r="2.5"/>
       </g>
-      <g class="engine-link-group" style="--d: 0.4s; --i: 1">
-        <path class="engine-link" pathLength="1" d="M940 640 V300"/>
-        <circle class="engine-node" cx="940" cy="640" r="8"/>
+      <g class="engine-link-group" style="--d: 0.45s">
+        <path class="engine-link" pathLength="1" d="M896 178 L891 151"/>
+        <circle class="engine-node" cx="896" cy="178" r="2.5"/>
       </g>
-      <g class="engine-link-group" style="--d: 0.8s; --i: 3">
-        <path class="engine-link" pathLength="1" d="M1240 425 V300"/>
-        <circle class="engine-node" cx="1240" cy="425" r="8"/>
+      <g class="engine-link-group" style="--d: 0.7s">
+        <path class="engine-link" pathLength="1" d="M1288 302 L1334 243"/>
+        <circle class="engine-node" cx="1288" cy="302" r="2.5"/>
       </g>
-      <g class="engine-panel" transform="translate(470 70)" style="--d: 0.5s">
-        <rect class="engine-panel-box" width="300" height="230" rx="10"/>
-        <text class="engine-panel-tag" x="18" y="32" font-size="17">PGEN.FuelUse.MCF.Monthly</text>
-        <rect class="engine-band" x="22" y="73.5" width="256" height="17.2"/>
-        <line class="engine-axis" x1="22" y1="192" x2="278" y2="192"/>
-        <rect class="engine-bar" style="--b: 0" x="45" y="83.7" width="40" height="108.3" rx="3"/>
-        <text class="engine-panel-label" x="65" y="216" text-anchor="middle">Aug</text>
-        <rect class="engine-bar engine-bar--flag" style="--b: 1" x="130" y="126.1" width="40" height="65.9" rx="3"/>
-        <text class="engine-panel-label" x="150" y="216" text-anchor="middle">Sep</text>
-        <rect class="engine-bar" style="--b: 2" x="215" y="80.7" width="40" height="111.3" rx="3"/>
-        <text class="engine-panel-label" x="235" y="216" text-anchor="middle">Oct</text>
-      </g>
-      <g class="engine-panel" transform="translate(835 70)" style="--d: 0.8s">
-        <rect class="engine-panel-box" width="300" height="230" rx="10"/>
-        <text class="engine-panel-tag" x="18" y="32" font-size="17">Daily inspection</text>
-        <g class="engine-check" style="--c: 0">
-          <circle class="engine-check-box" cx="34" cy="86.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 86.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="94">Load and output</text>
-        </g>
-        <g class="engine-check" style="--c: 1">
-          <circle class="engine-check-box" cx="34" cy="134.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 134.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="142">Temperatures</text>
-        </g>
-        <g class="engine-check" style="--c: 2">
-          <circle class="engine-check-box" cx="34" cy="182.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 182.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="190">Pressures</text>
+      <g transform="matrix(0.477 -0.238 0.016 0.522 600 150)">
+        <g class="engine-panel" style="--d: 0.5s">
+          <rect class="engine-panel-box" width="300" height="230" rx="10"/>
+          <text class="engine-panel-tag" x="18" y="32" font-size="17">PGEN.FuelUse.MCF.Monthly</text>
+          <rect class="engine-band" x="22" y="73.5" width="256" height="17.2"/>
+          <line class="engine-axis" x1="22" y1="192" x2="278" y2="192"/>
+          <rect class="engine-bar" style="--b: 0" x="45" y="83.7" width="40" height="108.3" rx="3"/>
+          <text class="engine-panel-label" x="65" y="216" text-anchor="middle">Aug</text>
+          <rect class="engine-bar engine-bar--flag" style="--b: 1" x="130" y="126.1" width="40" height="65.9" rx="3"/>
+          <text class="engine-panel-label" x="150" y="216" text-anchor="middle">Sep</text>
+          <rect class="engine-bar" style="--b: 2" x="215" y="80.7" width="40" height="111.3" rx="3"/>
+          <text class="engine-panel-label" x="235" y="216" text-anchor="middle">Oct</text>
         </g>
       </g>
-      <g class="engine-panel" transform="translate(1200 70)" style="--d: 1.1s">
-        <rect class="engine-panel-box" width="300" height="230" rx="10"/>
-        <text class="engine-panel-tag" x="18" y="32" font-size="17">Actual / PTE, cumulative</text>
-        <text class="engine-panel-label" x="18" y="56" font-size="16">Permit limits · 1,500 hp engine</text>
-        <g class="engine-limit" style="--c: 0">
-          <circle class="engine-check-box" cx="34" cy="86.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 86.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="94">NOx</text>
-          <text class="engine-panel-label" x="282" y="94" font-size="16" text-anchor="end">11.3 / 14.5 tpy</text>
-          <rect class="engine-track" x="58" y="104" width="224" height="10" rx="5"/>
-          <rect class="engine-fill" x="58" y="104" width="174.6" height="10" rx="5"/>
+      <g transform="matrix(0.327 -0.163 0.01 0.348 840 95)">
+        <g class="engine-panel" style="--d: 0.8s">
+          <rect class="engine-panel-box" width="300" height="230" rx="10"/>
+          <text class="engine-panel-tag" x="18" y="32" font-size="17">Daily inspection</text>
+          <g class="engine-check" style="--c: 0">
+            <circle class="engine-check-box" cx="34" cy="86.5" r="12"/>
+            <path class="engine-check-mark" pathLength="1" d="M28 86.5 l4.5 4.5 l8 -9"/>
+            <text class="engine-panel-text" x="58" y="94">Load and output</text>
+          </g>
+          <g class="engine-check" style="--c: 1">
+            <circle class="engine-check-box" cx="34" cy="134.5" r="12"/>
+            <path class="engine-check-mark" pathLength="1" d="M28 134.5 l4.5 4.5 l8 -9"/>
+            <text class="engine-panel-text" x="58" y="142">Temperatures</text>
+          </g>
+          <g class="engine-check" style="--c: 2">
+            <circle class="engine-check-box" cx="34" cy="182.5" r="12"/>
+            <path class="engine-check-mark" pathLength="1" d="M28 182.5 l4.5 4.5 l8 -9"/>
+            <text class="engine-panel-text" x="58" y="190">Pressures</text>
+          </g>
         </g>
-        <g class="engine-limit" style="--c: 1">
-          <circle class="engine-check-box" cx="34" cy="134.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 134.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="142">SOx</text>
-          <text class="engine-panel-label" x="282" y="142" font-size="16" text-anchor="end">0.21 / 0.40 tpy</text>
-          <rect class="engine-track" x="58" y="152" width="224" height="10" rx="5"/>
-          <rect class="engine-fill" x="58" y="152" width="117.6" height="10" rx="5"/>
-        </g>
-        <g class="engine-limit" style="--c: 2">
-          <circle class="engine-check-box" cx="34" cy="182.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 182.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="190">VOC</text>
-          <text class="engine-panel-label" x="282" y="190" font-size="16" text-anchor="end">4.7 / 7.2 tpy</text>
-          <rect class="engine-track" x="58" y="200" width="224" height="10" rx="5"/>
-          <rect class="engine-fill" x="58" y="200" width="146.2" height="10" rx="5"/>
+      </g>
+      <g transform="matrix(0.44 0.237 -0.05 0.5 1340 185)">
+        <g class="engine-panel" style="--d: 1.1s">
+          <rect class="engine-panel-box" width="300" height="230" rx="10"/>
+          <text class="engine-panel-tag" x="18" y="32" font-size="17">Actual / PTE, cumulative</text>
+          <text class="engine-panel-label" x="18" y="56" font-size="16">Permit limits · 1,500 hp engine</text>
+          <g class="engine-limit" style="--c: 0">
+            <circle class="engine-check-box" cx="34" cy="86.5" r="12"/>
+            <path class="engine-check-mark" pathLength="1" d="M28 86.5 l4.5 4.5 l8 -9"/>
+            <text class="engine-panel-text" x="58" y="94">NOx</text>
+            <text class="engine-panel-label" x="282" y="94" font-size="16" text-anchor="end">11.3 / 14.5 tpy</text>
+            <rect class="engine-track" x="58" y="104" width="224" height="10" rx="5"/>
+            <rect class="engine-fill" x="58" y="104" width="174.6" height="10" rx="5"/>
+          </g>
+          <g class="engine-limit" style="--c: 1">
+            <circle class="engine-check-box" cx="34" cy="134.5" r="12"/>
+            <path class="engine-check-mark" pathLength="1" d="M28 134.5 l4.5 4.5 l8 -9"/>
+            <text class="engine-panel-text" x="58" y="142">SOx</text>
+            <text class="engine-panel-label" x="282" y="142" font-size="16" text-anchor="end">0.21 / 0.40 tpy</text>
+            <rect class="engine-track" x="58" y="152" width="224" height="10" rx="5"/>
+            <rect class="engine-fill" x="58" y="152" width="117.6" height="10" rx="5"/>
+          </g>
+          <g class="engine-limit" style="--c: 2">
+            <circle class="engine-check-box" cx="34" cy="182.5" r="12"/>
+            <path class="engine-check-mark" pathLength="1" d="M28 182.5 l4.5 4.5 l8 -9"/>
+            <text class="engine-panel-text" x="58" y="190">VOC</text>
+            <text class="engine-panel-label" x="282" y="190" font-size="16" text-anchor="end">4.7 / 7.2 tpy</text>
+            <rect class="engine-track" x="58" y="200" width="224" height="10" rx="5"/>
+            <rect class="engine-fill" x="58" y="200" width="146.2" height="10" rx="5"/>
+          </g>
         </g>
       </g>
     </svg>
   </div>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="hero-statement">Everything starts with the asset. <em>Its data, its compliance, and its people, on one record. Operational excellence follows.</em></h1>
+      <h1 class="hero-statement">Operational excellence in the digital age. <em>Its data, its compliance, and its people, on one record.</em></h1>
     </div>
     <ul class="hero-industries">
       <li><a href="/oilandgas">Oil &amp; Gas</a></li>
