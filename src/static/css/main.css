@@ -2848,6 +2848,7 @@ main > .cta-band--grid:last-child::after {
 .top-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .top-card { min-width: 0; display: flex; flex-direction: column; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .top-card h3 { font-size: var(--text-h4); margin-bottom: var(--space-1); }
+.top-card > .rail-card-glyph { margin-bottom: var(--space-2); }  /* an icon leading a card (/ai data foundation) */
 .top-card p { margin: 0; color: var(--color-muted); max-width: 34rem; }
 .top-card > .text-action { margin-top: auto; padding-top: var(--space-2); }  /* links sit at the foot, so a row of cards lines them up */
 .top-card-panel { flex: 1; display: grid; align-content: center; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); padding: var(--space-4) var(--space-3) var(--space-3); border-bottom: 1px solid var(--color-border); background: var(--card-glow); }
