@@ -17,8 +17,9 @@ cta:
     Assistant on a center spine of six and on to its finding for review on the right, the six lanes taking turns. Every input and finding
     is sample data from this page's own cards (ENG-224, VIB-0412, the RV-22 note, permit TX-44921, the Colorado
     engines report, pump P-08). Under the hero, why Applied AI (#why): spreadsheet flags against the Assistants. Below the Assistants, the Hampel identifier figure (#hampel) shows the Anomaly
-    Assistant's first check at work, then what a missed warning costs (#cost: three 2025 survey figures) and the data foundation (#data-foundation: the DoD,
-    OSDU, and the CIM). The page is Applied AI; its six models are AI Assistants, each named
+    Assistant's first check at work. Order (from the Dec 2026 review): hero, why, what a missed warning costs (#cost), the
+    six Assistants, the data foundation (#data-foundation: the DoD, OSDU, and the CIM), the Hampel figure, the gray band,
+    the safeguards. The page is Applied AI; its six models are AI Assistants, each named
     "<Job> Assistant". They are stacking cards (.approach), each saying what the Assistant does, then what it
     reads and what it means for the user and for their company, with its drawn card or its video (the Report Assistant reuses /reporting's film; it has no parade card yet); the guardrails on the gray band; the safeguards from the AI policy as a rail of plain cards (#safeguards); the proof figures as a stat
     row; the closing band. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
@@ -99,7 +100,7 @@ cta:
       band follows the swing and flags the jump. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Drowning in data, short on eyes. <span>Human oversight is a gift, but it does not scale. Your SCADA tags, field notes, and permit requirements continue to accumulate.</span></h2>
+      <h2 class="headline-run">Drowning in data, short on eyes. <span>Human review is a gift, but no team can read every reading. Your SCADA tags, field notes, and permit requirements continue to accumulate.</span></h2>
     </div>
     <table class="versus">
       <caption class="visually-hidden">Min/max flags in a spreadsheet versus AI Assistants on the record</caption>
@@ -157,6 +158,36 @@ cta:
   </div>
 </section>
 
+<section class="section" id="cost">
+  {#- What a missed warning costs, laid out after Stripe's enterprise band: the head split across the row
+      (.headline-run--split), a wide photo (.proof-photo: a crew on an unfinished bridge deck that stops in midair, supplied by Assetas),
+      then three figures from industry surveys published in October 2025, read from their primary pages, set as the
+      spectrum stat row, still (data-count="off"). They price the failures early detection is built to catch; none
+      is an Assetas outcome, so the head says so. Fluke: press release of Oct 30, 2025 ("At an average cost of $1.7M
+      per hour"; Censuswide, 600 manufacturers in the US, UK, and Germany across food and beverage, oil and gas,
+      life sciences, and automotive). ABB: "Modernization for resilience", press release of Oct 14, 2025 (Sapio
+      Research, 3,600 senior decision-makers): "44 percent of leaders experience equipment-related interruptions at
+      least monthly" and "83 percent ... agree that unplanned downtime costs a minimum of $10,000 per hour".
+      Recheck or replace them when newer editions come out. Under them, "Caught early with Assetas": the two
+      anomaly detection figures worded and sourced exactly as on /telemetry. -#}
+  <div class="container">
+    <div class="section-head section-head--split">
+      <h2 class="headline-run headline-run--split">What a missed warning costs. <span>Industry surveys from 2025 put a price on the failures early detection is built to catch.</span></h2>
+    </div>
+    <figure class="proof-photo"><img src="/static/img/ai/missed-warning-crew.webp" width="1200" height="675" loading="lazy" alt="Two engineers in hard hats and high-visibility vests on an unfinished steel bridge deck high in a limestone gorge, where the span stops short in midair; a third photographs it from the edge."></figure>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">$1.7M</p><p>average cost of one hour of unplanned downtime</p><p class="stat-source">Fluke Reliability survey of 600 manufacturers, 2025</p></li>
+      <li><p class="stat">44%</p><p>of industrial leaders face equipment-related interruptions at least monthly</p><p class="stat-source">ABB, Modernization for Resilience, 2025</p></li>
+      <li><p class="stat">83%</p><p>put the cost of unplanned downtime at $10,000 an hour or more</p><p class="stat-source">ABB, Modernization for Resilience, 2025</p></li>
+    </ul>
+    <h3 class="stat-row-head">Caught early with Assetas</h3>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">Steam Cogen Facility, California</p></li>
+      <li><p class="stat">2.9x</p><p>better precision, recall, and F1 with Assetas-tuned anomaly detection</p><p class="stat-source">Benchmark Study</p></li>
+    </ul>
+  </div>
+</section>
+
 <section class="section" id="how-it-works">
   <div class="container">
     {#- Stacking cards (.approach, as on home and /workflows): the section head on the navy panel pinned on the left,
@@ -165,7 +196,7 @@ cta:
     <div class="approach approach--tight approach--wide-cards">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ai/lead-regression-chart.webp" width="2000" height="1290" loading="lazy" alt="">
-        <h2 class="headline-run">Six AI Assistants, one job each. <span>Narrow training is the point: an Assistant that only reads vibration tags learns what normal looks like for each one. Each hands its finding to the person who makes the call.</span></h2>
+        <h2 class="headline-run">Six AI Assistants, one job each. <span>Each does one job on your own records, shows its sources, and hands its finding to the person who makes the call.</span></h2>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
@@ -197,8 +228,8 @@ cta:
           <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/anomaly-expected-value.jpg" width="1280" height="722" aria-label="Natural Gas Withdrawal by State, monthly mcf from 1991: each month's reading in blue against its expected value in gray, a readout of both for a month, and a zoom into the 1994 to 1997 step."><source src="/static/video/anomaly-expected-value.mp4" type="video/mp4"></video>
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads what your crews write in inspection notes, work orders, and surveys, and picks up the urgency or frustration a checkbox never shows.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>For you</dt><dd>The worrying note in front of a supervisor the day it's written</dd><dt>For your company</dt><dd>Early warning on safety concerns and crew morale, from notes you already collect</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads what your crews write in inspection notes, work orders, and surveys, and picks up the urgency a checkbox never shows: a leak, a smell, a near miss.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>For you</dt><dd>The worrying note in front of a supervisor the day it's written</dd><dt>For your company</dt><dd>Early warning on safety concerns, from notes you already collect</dd></dl>
           <a class="text-action" href="/forms">See Smart Forms</a>
           <div class="approach-shot shot-pan" data-loop>
             <img src="/static/img/ai/sentiment-text-analysis.webp" width="1340" height="1554" loading="lazy" alt="A survey response record in Assetas, scrolled to its text analysis: sentiment positive at 98%, neutral 2%, negative 0%, with the key phrases coordinating and effort, and the entity Skill.">
@@ -241,6 +272,46 @@ cta:
 
       </ol>
     </div>
+    <p class="section-foot">Availability varies by plan. <a href="/pricing#compare-ai">See which plans include each Assistant</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="data-foundation">
+  {#- The data foundation: capable models are easy to come by, so results turn on the record they read. Three
+      examples of organizations that built the foundation first, as three narrow top cards, each read from its
+      primary source: the DoD Data Strategy (cleared Sep 30, 2020: guiding principle 1, "Data is a Strategic Asset -
+      DoD data is a high-interest commodity"; principle 6, data sets for A.I. training "will increasingly become the
+      DoD's most valuable digital assets"; the seven VAULTIS goals); The Open Group OSDU Forum page (190 member
+      organizations, 16 major oil operators; "The OSDU Standard; the data model and API-specification", the
+      foundation for "Advanced analytics, AI, and agentic workflows"); and PNNL-32679, March 2022, for the U.S.
+      Department of Energy ("The CIM is an information model for describing power system networks, asset
+      information, operational procedures, and market data in a consistent manner"; "a consistent set of object,
+      attributes, and unique identifiers across the utility"). Recheck the OSDU member counts when you edit. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Models are a commodity. Your data isn't. <span>Any team can license a capable model. Results turn on the record it reads, so the leaders build the data foundation first and treat data as an asset.</span></h2>
+    </div>
+    <ul class="top-cards">
+      <li class="top-card top-card--narrow">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
+        <h3>Department of Defense</h3>
+        <p>The 2020 DoD Data Strategy calls data a strategic asset and sets seven goals: visible, accessible, understandable, linked, trustworthy, interoperable, and secure. It expects AI training data to rank among its most valuable digital assets.</p>
+        <a class="text-action text-action--doc" href="https://media.defense.gov/2020/Oct/08/2002514180/-1/-1/0/DOD-DATA-STRATEGY.PDF" target="_blank" rel="noopener">Read the DoD Data Strategy ↗</a>
+      </li>
+      <li class="top-card top-card--narrow">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
+        <h3>Oil &amp; gas operators</h3>
+        <p>Through The Open Group OSDU Forum, 190 organizations, 16 major oil operators among them, build on one open data model and API standard, the foundation the Forum names for analytics and AI.</p>
+        <a class="text-action text-action--doc" href="https://www.opengroup.org/osdu-forum/" target="_blank" rel="noopener">See the OSDU Forum ↗</a>
+      </li>
+      <li class="top-card top-card--narrow">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/energy.svg' | url }})" aria-hidden="true"></span>
+        <h3>Electric utilities</h3>
+        <p>The Common Information Model describes grid networks, asset information, operating procedures, and market data in one consistent way, so planning, operations, and business systems share one set of identifiers.</p>
+        <a class="text-action text-action--doc" href="https://pnnldoc.pnnl.gov/main/publications/external/technical_reports/PNNL-32679.pdf" target="_blank" rel="noopener">Read the PNNL primer ↗</a>
+      </li>
+    </ul>
+    <p class="section-foot"><b>Assetas starts there.</b> One data model for assets, readings, inspections, and permits, with a full audit trail, before any Assistant reads it.</p>
   </div>
 </section>
 
@@ -252,7 +323,7 @@ cta:
       it shows finished: the whole band, all three flags, and the readout for the first outlier. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Outliers, judged by their neighbors. <span>How anomaly detection works.</span></h2>
+      <h2 class="headline-run">Outliers, judged by their neighbors. <span>How anomaly detection works, starting with a Hampel identifier.</span></h2>
     </div>
     {%- set ex = hampelChart.example %}
     <figure class="hampel" data-hampel data-loop>
@@ -344,76 +415,12 @@ cta:
   </div>
 </section>
 
-<section class="section" id="cost">
-  {#- What a missed warning costs, laid out after Stripe's enterprise band: the head split across the row
-      (.headline-run--split), a wide photo (.proof-photo: a crew on an unfinished bridge deck that stops in midair, supplied by Assetas),
-      then three figures from industry surveys published in October 2025, read from their primary pages, set as the
-      spectrum stat row, still (data-count="off"). They price the failures early detection is built to catch; none
-      is an Assetas outcome, so the head says so. Fluke: press release of Oct 30, 2025 ("At an average cost of $1.7M
-      per hour"; Censuswide, 600 manufacturers in the US, UK, and Germany across food and beverage, oil and gas,
-      life sciences, and automotive). ABB: "Modernization for resilience", press release of Oct 14, 2025 (Sapio
-      Research, 3,600 senior decision-makers): "44 percent of leaders experience equipment-related interruptions at
-      least monthly" and "83 percent ... agree that unplanned downtime costs a minimum of $10,000 per hour".
-      Recheck or replace them when newer editions come out. -#}
-  <div class="container">
-    <div class="section-head section-head--split">
-      <h2 class="headline-run headline-run--split">What a missed warning costs. <span>Industry surveys from 2025 put a price on the failures early detection is built to catch.</span></h2>
-    </div>
-    <figure class="proof-photo"><img src="/static/img/ai/missed-warning-crew.webp" width="1200" height="675" loading="lazy" alt="Two engineers in hard hats and high-visibility vests on an unfinished steel bridge deck high in a limestone gorge, where the span stops short in midair; a third photographs it from the edge."></figure>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">$1.7M</p><p>average cost of one hour of unplanned downtime</p><p class="stat-source">Fluke Reliability survey of 600 manufacturers, 2025</p></li>
-      <li><p class="stat">44%</p><p>of industrial leaders face equipment-related interruptions at least monthly</p><p class="stat-source">ABB, Modernization for Resilience, 2025</p></li>
-      <li><p class="stat">83%</p><p>put the cost of unplanned downtime at $10,000 an hour or more</p><p class="stat-source">ABB, Modernization for Resilience, 2025</p></li>
-    </ul>
-  </div>
-</section>
-
-<section class="section" id="data-foundation">
-  {#- The data foundation: capable models are easy to come by, so results turn on the record they read. Three
-      examples of organizations that built the foundation first, as three narrow top cards, each read from its
-      primary source: the DoD Data Strategy (cleared Sep 30, 2020: guiding principle 1, "Data is a Strategic Asset -
-      DoD data is a high-interest commodity"; principle 6, data sets for A.I. training "will increasingly become the
-      DoD's most valuable digital assets"; the seven VAULTIS goals); The Open Group OSDU Forum page (190 member
-      organizations, 16 major oil operators; "The OSDU Standard; the data model and API-specification", the
-      foundation for "Advanced analytics, AI, and agentic workflows"); and PNNL-32679, March 2022, for the U.S.
-      Department of Energy ("The CIM is an information model for describing power system networks, asset
-      information, operational procedures, and market data in a consistent manner"; "a consistent set of object,
-      attributes, and unique identifiers across the utility"). Recheck the OSDU member counts when you edit. -#}
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Models are a commodity. Your data isn't. <span>Any team can license a capable model. Results turn on the record it reads, so the leaders build the data foundation first and treat data as an asset.</span></h2>
-    </div>
-    <ul class="top-cards">
-      <li class="top-card top-card--narrow">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
-        <h3>Department of Defense</h3>
-        <p>The 2020 DoD Data Strategy calls data a strategic asset and sets seven goals: visible, accessible, understandable, linked, trustworthy, interoperable, and secure. It expects AI training data to become its most valuable digital asset.</p>
-        <a class="text-action text-action--doc" href="https://media.defense.gov/2020/Oct/08/2002514180/-1/-1/0/DOD-DATA-STRATEGY.PDF" target="_blank" rel="noopener">Read the DoD Data Strategy ↗</a>
-      </li>
-      <li class="top-card top-card--narrow">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
-        <h3>Oil &amp; gas operators</h3>
-        <p>Through The Open Group OSDU Forum, 190 organizations, 16 major oil operators among them, build on one open data model and API standard, the foundation the Forum names for analytics and AI.</p>
-        <a class="text-action text-action--doc" href="https://www.opengroup.org/osdu-forum/" target="_blank" rel="noopener">See the OSDU Forum ↗</a>
-      </li>
-      <li class="top-card top-card--narrow">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/energy.svg' | url }})" aria-hidden="true"></span>
-        <h3>Electric utilities</h3>
-        <p>The Common Information Model describes grid networks, asset information, operating procedures, and market data in one consistent way, so planning, operations, and business systems share one set of identifiers.</p>
-        <a class="text-action text-action--doc" href="https://pnnldoc.pnnl.gov/main/publications/external/technical_reports/PNNL-32679.pdf" target="_blank" rel="noopener">Read the PNNL primer ↗</a>
-      </li>
-    </ul>
-  </div>
-</section>
-
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">AI that works on the record. <span>Every Assistant shows its source, and nothing it touches loses its history.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Sourced answers</h3><p>Compliance and Assetas Assistant answers cite the document, page, and condition they came from.</p></li>
-      <li><h3>A person decides</h3><p>Anomaly and Sentiment Assistant flags route to the right reviewer. The Assistant prioritizes; it doesn't sign off.</p></li>
       <li><h3>Originals kept</h3><p>A flagged reading can be marked estimated, error, or overridden. The original value stays in the history.</p></li>
       <li><h3>Editable before it runs</h3><p>An AI-built report shows the data it picked, with a confidence level, and stays editable before it's saved.</p></li>
     </ul>
@@ -424,7 +431,8 @@ cta:
   {#- The safeguards, as the /oilandgas owners rail: the case rail (.rail--cases, full bleed with round arrows in the
       head) in the narrower copy-card track (.rail--uses), holding plain cards (.rail-card--plain) on dark tinted fills (.rail--tinted). A safeguard has no
       page, so no card links and each keeps its whole corner (no notch, no round arrow). Every card except opt-in is
-      read from the Responsible Use of AI policy (v1.2, NIST SP 800-171 Rev. 2); that policy is internal, so the page
+      read from the Responsible Use of AI policy. Opt-in is a product setting, not a policy item: AI is turned on in the
+      company account settings and in each user's settings (as the AI controls row on /pricing says) (v1.2, NIST SP 800-171 Rev. 2); that policy is internal, so the page
       states its commitments in its own words and names no owner. Recheck this rail whenever the policy is revised. -#}
   <div class="container">
     <div class="rail rail--cases rail--uses rail--plain rail--tinted" role="group" aria-label="AI safeguards">
@@ -445,7 +453,7 @@ cta:
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Opt-in only</h3>
-          <p>AI Assistants run only where you turn them on. No Assistant reads your records until you do.</p>
+          <p>AI Assistants run only where you turn them on, in your company account settings and in each user's settings. No Assistant reads your records until you do.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>

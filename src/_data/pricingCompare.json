@@ -419,7 +419,7 @@
           ]
         },
         {
-          "title": "Anomaly detection",
+          "title": "Anomaly Assistant",
           "body": "Drift and upsets flagged on every sensor, around the clock.",
           "tiers": [
             "1k tags/mo",
@@ -434,7 +434,7 @@
           ]
         },
         {
-          "title": "Requirements Assistant",
+          "title": "Compliance Assistant",
           "body": "A permit or rule broken into requirements and linked to assets.",
           "tiers": [
             "no",
@@ -446,7 +446,7 @@
           ]
         },
         {
-          "title": "Sentiment analysis",
+          "title": "Sentiment Assistant",
           "body": "Inspection and maintenance notes read for tone and concern.",
           "tiers": [
             "no",
@@ -458,7 +458,7 @@
           ]
         },
         {
-          "title": "Reality capture",
+          "title": "Reality Capture Assistant",
           "body": "Photos and markups turned into tagged, georeferenced asset data.",
           "tiers": [
             "no",
