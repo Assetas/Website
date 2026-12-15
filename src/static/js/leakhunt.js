@@ -1,11 +1,12 @@
-/* Leak hunt: the /about game ("Our idea of a break"). Loaded only on pages with `leakhunt: true`. An original
+/* Leak hunt: the /about game ("And have fun."). Loaded only on pages with `leakhunt: true`. An original
    aim-and-click game: methane leaks rise from the assets on a well pad toward the sky; each click (or tap) sends a
    repair burst from the launcher at the pad's center to that point (its tubes turn to follow the pointer), where it opens into a ring that repairs every leak it touches.
    A leak that reaches the sky counts against the permit; the tenth breaks it and ends the game.
    Markup (about.njk): <div class="leak-hunt" data-leak-hunt> holding <canvas class="leak-hunt-canvas"> and
    .leak-hunt-panel (.leak-hunt-title, .leak-hunt-text, and the .leak-hunt-start button, hidden until this runs).
    The canvas is drawn in game units 960 wide and as tall as the panel's shape (540 at 16:9, 1200 at 4:5 on phones),
-   sharp at the device's pixel ratio. Colors come from the tokens in tokens.css. Waves: each sends more leaks, faster
+   sharp at the device's pixel ratio, over a sky tinted from navy to brand blue and a warm amber horizon. Colors
+   come from the tokens in tokens.css. Waves: each sends more leaks, faster
    and closer together; clearing one scores a bonus. At most three bursts fly at once. The game pauses (panel with
    Resume) when the panel scrolls out of view, the tab is hidden, or the player presses P or Esc; the best score is
    kept in localStorage. Frames run only while a game is on. */
@@ -27,6 +28,15 @@
   var SOFT = token("--color-on-dark", "#b5c6e6");
   var MUTED = token("--color-on-dark-muted", "#8fa3c8");
   var FONT = token("--font-body", "Inter, system-ui, sans-serif");
+  var BLUE = token("--color-brand", "#006dff");
+  // A token's hex color at an opacity, for the sky's tint.
+  function tint(hex, a) {
+    var h = hex.replace("#", "");
+    if (h.length === 3) h = h.split("").map(function (c) { return c + c; }).join("");
+    var n = parseInt(h, 16);
+    return "rgba(" + (n >> 16 & 255) + "," + (n >> 8 & 255) + "," + (n & 255) + "," + a + ")";
+  }
+  var sky = null;
 
   var W = 960, H = 540, GROUND = 40, LIMIT = 10, MAX_BURSTS = 3;
   var BURST_R = 52, BURST_SPEED = 11;
@@ -195,6 +205,18 @@
   function draw() {
     ctx.fillStyle = NAVY;
     ctx.fillRect(0, 0, W, H);
+    // The sky: navy overhead, tinted toward brand blue lower down and a warm amber glow along the horizon, like
+    // the last light over a pad.
+    if (!sky || sky.h !== H) {
+      sky = ctx.createLinearGradient(0, 0, 0, H - GROUND);
+      sky.addColorStop(0, tint(BLUE, 0));
+      sky.addColorStop(0.55, tint(BLUE, 0.16));
+      sky.addColorStop(0.85, tint(BLUE, 0.24));
+      sky.addColorStop(1, tint(AMBER, 0.3));
+      sky.h = H;
+    }
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H - GROUND);
     // The sky line the leaks must not cross, warmer while a leak has just escaped.
     ctx.fillStyle = flash > 0 ? AMBER : MUTED;
     ctx.globalAlpha = flash > 0 ? 0.6 : 0.25;

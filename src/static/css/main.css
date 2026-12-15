@@ -752,7 +752,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 @media (prefers-reduced-motion: reduce) { .print { transition: none; } .print:hover, .print:focus-within { transform: rotate(var(--r)); } }
 
-/* Leak hunt (/about "Our idea of a break", leakhunt.js): a navy game panel, 16:9 (4:5 on phones), the canvas filling
+/* Leak hunt (/about "And have fun.", leakhunt.js): a navy game panel, 16:9 (4:5 on phones), the canvas filling
    it; the script draws the pad, the leaks and the bursts in the brand colors. .leak-hunt-panel lies over the canvas
    with the title, one line of rules and the Start, Resume or Play again button; it goes away while a game runs
    (.is-playing, which also turns the pointer into a crosshair). */
