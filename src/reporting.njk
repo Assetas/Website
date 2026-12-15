@@ -304,7 +304,7 @@ videos: ["building-a-report-with-ai"]
         <li style="--i:0"><div class="fan-out"><h3>Dashboard</h3><p>Pinned beside your other reports, filtered by date range, asset, contact, or selection list.</p></div></li>
         <li style="--i:1"><div class="fan-out"><h3>REST API</h3><p>The same rows, pulled into your own systems.</p></div></li>
         <li style="--i:2"><div class="fan-out"><h3>Email</h3><p>Sent on a schedule, with a CSV or Excel file attached.</p></div></li>
-        <li style="--i:3"><div class="fan-out"><h3>Public link</h3><p>Selected reports shared without a login, limited to an IP allow list.</p></div></li>
+        <li style="--i:3"><div class="fan-out"><h3>Public link</h3><p>Selected reports and dashboards shared without a login, limited to an IP allow list.</p></div></li>
       </ul>
     </div>
     <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/tasks">See Tasks &amp; Work Orders</a><a class="text-action" href="/telemetry">See Telemetry</a><a class="text-action" href="/compliance">See Compliance</a></p>
@@ -393,11 +393,12 @@ videos: ["building-a-report-with-ai"]
     account settings in the X-API-Key header, HTTPS only, GET list and by-ID endpoints for ten record types,
     created/changed-after filters and skip/max paging on every list, /Reports/{id} returning a report's rows (JSON)
     with contactId, parameters, timeZoneId, and paging, /Telemetry by asset, date, type, and unit, and
-    POST /Webhook/{id}, which runs a scheduled job from a form-encoded or raw body up to 1 MB. Keep in step with it. -#}
+    POST /Webhook/{id}, which runs a scheduled job from a form-encoded or raw body up to 1 MB. Keep in step with it.
+    Rate limits on keys, the ProntoForms webhook, and public dashboards come from the product repo, not that document. -#}
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your data, in your systems. <span>A read API and an inbound webhook, over HTTPS only, behind keys you generate in your account settings.</span></h2>
+      <h2 class="headline-run">Your data, in your systems. <span>A read API and an inbound webhook, over HTTPS only, behind rate-limited keys you generate in your account settings.</span></h2>
     </div>
     <ul class="bento bento--query">
       <li class="bento-card bento-card--wide">
@@ -419,7 +420,7 @@ videos: ["building-a-report-with-ai"]
           <p class="mock-label">Runs the scheduled job</p>
         </div>
         <h3 class="h4">Inbound webhook</h3>
-        <p>Another system posts to a webhook URL, and the scheduled job behind it runs right away instead of waiting for its time.</p>
+        <p>Another system posts to a webhook URL, and the scheduled job behind it runs right away. Forms captured in ProntoForms arrive through a webhook of their own.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">

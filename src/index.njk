@@ -536,6 +536,21 @@ cta:
   </div>
 </section>
 
+{#- Review-ready facts: the three lines from /security's "Government & defense" and "Inherited from Azure" rows, as
+    .statement-facts without the panel. Inherited SOC 2 is Azure's audit, never Assetas's own: keep the wording. -#}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Ready for your security review. <span>Audited infrastructure under the platform, our own controls on the application, and the identifiers your contracting officer asks for.</span></h2>
+    </div>
+    <ul class="statement-facts">
+      <li><h3>SOC 2</h3><p>Infrastructure controls inherited from Microsoft Azure's annual SOC 2 Type II audits. The application controls are ours, mapped to NIST SP 800-171 and 800-53.</p></li>
+      <li><h3>Azure Government</h3><p>Approved to deploy on Microsoft Azure Government for agencies and cities: a cloud isolated from commercial Azure and operated by screened US personnel.</p></li>
+      <li><h3>DoD sole source</h3><p>Approved for sole-source contracting with the Department of Defense, registered as <a class="text-link" href="https://cage.dla.mil/Search/Details?id=13121762">CAGE 8GBZ0 ↗</a> and UEI KTAML4LMLKV6.</p></li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="/security">See every security control</a></p>
+  </div>
+</section>
 
 {#- Pricing teaser: /pricing's own tier cards (partials/price-cards.njk), on white as there. -#}
 <section class="section">
@@ -544,7 +559,7 @@ cta:
       <h2 class="headline-run">The record is never the upsell. <span>Every plan runs on the same data model, with an audit trail and encryption. Your data stays exportable in open formats.</span></h2>
     </div>
     {% include "partials/price-cards.njk" %}
-    <p class="chapter-links"><a class="text-action" href="/pricing">See pricing</a><a class="text-action" href="/security">See security</a></p>
+    <p class="chapter-links"><a class="text-action" href="/pricing">See pricing</a></p>
   </div>
 </section>
 

@@ -7,18 +7,19 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See custody, condition, and location on every asset."
-  text: "Our defense program office knows ATO processes, procurement, and operational requirements, and responds within one business day."
+  text: "Our defense program office knows ATO processes, sole-source procurement, and operational requirements, and responds within one business day."
 videos: ["managing-assets"]
 ---
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), the installation
     (what you own), parts, readiness with the shadow board, the integration map (the page's one gray band), the
     obligations as a bento, the owners rail, then the Air Force story. The hero's credentials are the ones this page
-    has always published. -#}
+    has always published, plus the CAGE and UEI from /security. Inherited SOC 2 is Azure's audit of the
+    infrastructure, never Assetas's own: word it as /security does. -#}
 <section class="hero hero--navy hero--gears hero--defense" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
     <h1 class="headline-run">Where mission readiness meets audit readiness. <span>Custody, condition, and location on every asset, with who touched it, when, where, and against which requirement, online or off.</span></h1>
-    <ul class="tags tags--on-dark"><li>ITAR Compliant</li><li>Sole Source</li><li>SBIR Recipient</li><li>Azure Gov</li></ul>
+    <ul class="tags tags--on-dark"><li>ITAR Compliant</li><li>DoD Sole Source</li><li>SBIR Recipient</li><li>Azure Government</li><li>CAGE 8GBZ0</li><li>UEI KTAML4LMLKV6</li></ul>
   </div>
 </section>
 
@@ -187,7 +188,7 @@ videos: ["managing-assets"]
       <li class="bento-card bento-card--text">
         <span class="menu-tile" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
         <h3>Data security</h3>
-        <p>Zero Trust on Azure Government, with controls mapped to NIST 800-171. See <a class="text-link" href="/security">Security</a>.</p>
+        <p>Deployed on Microsoft Azure Government, isolated from commercial Azure. Infrastructure controls inherited from Azure's annual SOC 2 Type II audits; application controls mapped to NIST SP 800-171. See <a class="text-link" href="/security">Security</a>.</p>
         <ul class="tags" aria-label="Standards"><li>NIST 800-171</li><li>ITAR</li></ul>
       </li>
     </ul>
@@ -251,7 +252,7 @@ videos: ["managing-assets"]
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">IT &amp; cyber</h3>
-          <p>Zero Trust on Azure, mapped to NIST 800-171, with sign-on through the directory you already run.</p>
+          <p>Azure Government with inherited SOC 2 infrastructure controls, application controls mapped to NIST 800-171, and sign-on through your directory.</p>
           <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
       </ul>

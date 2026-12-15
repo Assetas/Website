@@ -12,7 +12,8 @@ videos: ["trek-overview"]
 ---
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), what you own,
     water, the integration map (the page's one gray band), the obligations as a bento, the fleet, then the owners rail.
-    The figures under "Start with what you own" are the ones this page has always published; they carry no client name. -#}
+    The figures under "Start with what you own" are the ones this page has always published; they carry no client name.
+    Inherited SOC 2 is Azure's audit of the infrastructure, never Assetas's own: word it as /security does. -#}
 <section class="hero hero--navy hero--gears hero--municipal" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
@@ -98,7 +99,7 @@ videos: ["trek-overview"]
     {#- Integration map (.arch, documented in main.css): the /oilandgas map with the municipal systems; every product
         named here is named on /oilandgas or home. -#}
     <div class="arch">
-      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>SAML / Okta</li></ul></div>
+      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
       <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
 
       <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Plant · OT</p><h3>SCADA &amp; historian</h3><ul class="tags"><li>OSIsoft PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li></ul></div>
@@ -239,7 +240,7 @@ videos: ["trek-overview"]
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">IT &amp; security</h3>
-          <p>Zero Trust on Azure, mapped to NIST 800-171, with sign-on through the directory you already run.</p>
+          <p>Azure or Azure Government, with inherited SOC 2 infrastructure controls, application controls mapped to NIST 800-171, and sign-on through your directory.</p>
           <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
       </ul>
