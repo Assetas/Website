@@ -410,6 +410,15 @@
           ]
         },
         {
+          "title": "Report Assistant",
+          "body": "Type the report as a sentence; AI sets the source, filters, and sort.",
+          "tiers": [
+            "no",
+            "Add-on",
+            "yes"
+          ]
+        },
+        {
           "title": "Document analysis",
           "body": "Documents extracted and classified at upload, for deep search.",
           "tiers": [
@@ -499,15 +508,6 @@
           "body": "Live views by role, from field technician to corporate lead.",
           "tiers": [
             "2 dashboards",
-            "yes",
-            "yes"
-          ]
-        },
-        {
-          "title": "Plain-English report builder",
-          "body": "Type the report as a sentence; AI sets the source, filters, and sort.",
-          "tiers": [
-            "yes",
             "yes",
             "yes"
           ]
