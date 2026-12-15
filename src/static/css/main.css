@@ -1022,7 +1022,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .footer-legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-2); margin-top: 0; padding-top: var(--space-1); font-size: var(--text-note); }  /* the pulse line above it is its rule */
 .footer-legal p { margin: 0; }
 .footer-legal ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); }
-@media (max-width: 47.99rem) {  /* phones: the copyright on its own line, then the three links on one line under it */
+@media (max-width: 47.99rem) {  /* phones: no menus (the header drawer holds every link), then the copyright on its own line and the three links on one line under it */
+  .footer-columns { display: none; }
   .footer-legal { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
   .footer-legal ul { gap: var(--space-3); }
 }
