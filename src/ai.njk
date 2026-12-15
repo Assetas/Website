@@ -1,52 +1,57 @@
 ---
 layout: layouts/base.njk
-title: "AI Assistants for Asset & Compliance Data | Assetas"
-description: "AI is only as good as the record beneath it. Assetas structures asset, telemetry, and inspection data so models run on governed, traceable history."
+title: "Applied AI for Asset & Compliance Data | Assetas"
+description: "AI Assistants for industrial records: SCADA anomaly detection, field note sentiment, permit conditions, record Q&A, plain-English reports, and photo matching."
 permalink: /ai.html
 pageClass: page--spacious
+rail: true
+hampel: true
 cta:
-  heading: "See the AI Assistants work with your data."
-  text: "Thirty minutes on your sensor tags, permits, and field notes, and what each model reads from them."
+  heading: "See the AI Assistants work on your data."
+  text: "Thirty minutes on your sensor tags, permits, and field notes, and what each Assistant reads from them."
   second: { button: "Talk to an engineer", url: "/contact" }
   ribbon: true
 ---
 {#- Laid out after the finished Platform pages, varied: the light hero is a parade (.hero--parade in main.css), the
     headline over a row of model cards moving right to left over a rising band; its cards are the drawn cards below
-    until real screens replace them. The five models are stacking cards (.approach), each naming what
-    the model reads and returns, with its drawn card; the guardrails on the gray band; the proof figures as a stat
+    until real screens replace them. Under the hero, why Applied AI (#why): spreadsheet flags beside the Assistants,
+    and the outcome figures. Below the Assistants, the Hampel identifier figure (#hampel) shows the Anomaly
+    Assistant's first check at work. The page is Applied AI; its six models are AI Assistants, each named
+    "<Job> Assistant". They are stacking cards (.approach), each saying what the Assistant does, then what it
+    reads and what it means for the user and for their company, with its drawn card or its video (the Report Assistant reuses /reporting's film; it has no parade card yet); the guardrails on the gray band; the safeguards from the AI policy as a rail of plain cards (#safeguards); the proof figures as a stat
     row; the closing band. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
     "editable before it runs" is read from building-a-report-with-ai.mp4 (the AI's picks, a confidence level,
     "Everything is editable"). -#}
 <section class="hero hero--light hero--parade" data-loop>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Where a pattern meets its proof. <span>Five models trained for industrial data, each reading one part of the record: sensor feeds, field notes, permit text, and equipment photos.</span></h1>
+      <h1 class="headline-run">Where field data meets a second set of eyes. <span>Applied AI puts six AI Assistants on your records. Each is trained on one kind of industrial data and tells your team what deserves a look, and why.</span></h1>
     </div>
   </div>
-  <div class="hero-parade" role="group" aria-label="The models at work" tabindex="0">
+  <div class="hero-parade" role="group" aria-label="The AI Assistants at work" tabindex="0">
     <ul class="hero-parade-track">
       <li class="hero-parade-card" style="--strip: var(--color-brand)">
         <p class="hero-parade-name">AI activity</p>
         <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" fetchpriority="high" alt="AI activity, live: 24/7 monitoring active across all connected feeds, with 3 anomalies flagged, 1 elevated sentiment and 12 IDs reconciled. A vibration anomaly on compressor C-4 at 128% above its 7-day baseline is flagged, elevated urgency in WO-8823 notes is escalated for supervisor review, and the nameplate for pump P-08 is matched to the asset registry.">
       </li>
       <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-amber)">
-        <p class="hero-parade-name">Anomaly detection</p>
+        <p class="hero-parade-name">Anomaly Assistant</p>
         <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="Anomaly on compressor C-4, vibration tag VIB-0412 from a live SCADA feed: baseline 0.18 in/s, current reading 0.41 in/s, a 128% deviation from the 7-day baseline. Flagged automatically with no manual threshold set for this tag.">
       </li>
       <li class="hero-parade-card" style="--strip: var(--color-dark)">
-        <p class="hero-parade-name">Sentiment analysis</p>
+        <p class="hero-parade-name">Sentiment Assistant</p>
         <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="Sentiment on work order WO-8823 notes for Skid A-114: elevated, with urgency and frustration detected at 78, three severity levels above typical entries. Routed to a supervisor for review; a person still makes the call.">
       </li>
       <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-chart-highlight)">
-        <p class="hero-parade-name">Permit retrieval</p>
+        <p class="hero-parade-name">Compliance Assistant</p>
         <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="Permit query on air permit TX-44921, condition 14(b): asked for the VOC limit for Skid A-114, answered 12.3 tons per year, cited from the permit document page 6, condition 14(b).">
       </li>
       <li class="hero-parade-card" style="--strip: var(--color-brand-muted)">
-        <p class="hero-parade-name">AI Assistant</p>
+        <p class="hero-parade-name">Assetas Assistant</p>
         <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="Assistant chat. Is Skid A-114 within its Title V limits? Yes, CO2 is at 72% of its permitted limit as of today, sourced from the Title V permit and emissions log. When's the next LDAR survey due? Oct 15, on a quarterly cycle per NSPS OOOOb, sourced from the requirement register.">
       </li>
       <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-hud-link)">
-        <p class="hero-parade-name">Object recognition</p>
+        <p class="hero-parade-name">Reality Capture Assistant</p>
         <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="Reality capture of pump P-08: a nameplate scan captured at 10:14 AM identifies a centrifugal pump, stencil ID P-08, serial number SN-88213X, and finds a matching make and model in the registry. Auto-matched to the existing asset record with no manual data entry.">
       </li>
       <li class="hero-parade-card" style="--strip: var(--color-brand)" aria-hidden="true" inert>
@@ -54,25 +59,62 @@ cta:
         <img src="/static/img/ai/hero-ai-activity.webp" width="671" height="605" alt="">
       </li>
       <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-amber)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Anomaly detection</p>
+        <p class="hero-parade-name">Anomaly Assistant</p>
         <img src="/static/img/ai/anomaly-detection.webp" width="455" height="279" alt="">
       </li>
       <li class="hero-parade-card" style="--strip: var(--color-dark)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Sentiment analysis</p>
+        <p class="hero-parade-name">Sentiment Assistant</p>
         <img src="/static/img/ai/sentiment-analysis.webp" width="455" height="266" alt="">
       </li>
       <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-chart-highlight)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Permit retrieval</p>
+        <p class="hero-parade-name">Compliance Assistant</p>
         <img src="/static/img/ai/permit-query.webp" width="455" height="237" alt="">
       </li>
       <li class="hero-parade-card" style="--strip: var(--color-brand-muted)" aria-hidden="true" inert>
-        <p class="hero-parade-name">AI Assistant</p>
+        <p class="hero-parade-name">Assetas Assistant</p>
         <img src="/static/img/ai/ai-assistant.webp" width="455" height="291" alt="">
       </li>
       <li class="hero-parade-card hero-parade-card--low" style="--strip: var(--color-hud-link)" aria-hidden="true" inert>
-        <p class="hero-parade-name">Object recognition</p>
+        <p class="hero-parade-name">Reality Capture Assistant</p>
         <img src="/static/img/ai/reality-capture.webp" width="455" height="313" alt="">
       </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="why">
+  {#- Why Applied AI: the reader's problem, then what changes. A two-card text bento (.bento--split.bento--halves, as
+      /health-safety) sets min/max flags in a spreadsheet beside the AI Assistants, each a list (.bento-list); the
+      outcome figures follow as the spectrum stat row, worded and sourced exactly as on /telemetry. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Drowning in data, short on eyes. <span>Your SCADA tags, field notes, and permits produce more than anyone can read. Min and max flags in a spreadsheet catch the obvious and miss the rest.</span></h2>
+    </div>
+    <ul class="bento bento--split bento--halves">
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/manual-workflows.svg' | url }})" aria-hidden="true"></span>
+        <h3>Min/max flags in a spreadsheet</h3>
+        <ul class="bento-list">
+          <li>One fixed limit per tag, set once and rarely revisited.</li>
+          <li>Silent on drift that stays inside the limits, noisy on every normal swing.</li>
+          <li>Numbers only: field notes, permits, and photos go unread.</li>
+          <li>A flag waits until someone opens the file.</li>
+        </ul>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
+        <h3>AI Assistants on the record</h3>
+        <ul class="bento-list">
+          <li>Each tag's normal learned from its own history, and kept current.</li>
+          <li>Flags what breaks the pattern, inside the limits or not, with the expected value beside it.</li>
+          <li>Reads the notes, permits, and photos, not only the numbers.</li>
+          <li>Each flag goes to the person who acts on it, filed on the asset.</li>
+        </ul>
+      </li>
+    </ul>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">2,488</p><p>flow-meter anomalies detected automatically</p><p class="stat-source">Steam Cogen Facility, California</p></li>
+      <li><p class="stat">2.9x</p><p>better precision, recall, and F1 with Assetas-tuned anomaly detection</p><p class="stat-source">Benchmark Study</p></li>
     </ul>
   </div>
 </section>
@@ -80,45 +122,18 @@ cta:
 <section class="section" id="how-it-works">
   <div class="container">
     {#- Stacking cards (.approach, as on home and /workflows): the section head on the navy panel pinned on the left,
-        one card per model on the right, each sliding over the one before. Each card names what the model reads and
-        returns, links to its module, and shows its drawn card (sample data). -#}
+        one card per Assistant on the right, each sliding over the one before. Each card says what the Assistant
+        does, what it reads, and what it means for you and for your company (.approach-io), links to its module, and shows its drawn card (sample data). -#}
     <div class="approach approach--tight approach--wide-cards">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ai/lead-regression-chart.webp" width="2000" height="1290" loading="lazy" alt="">
-        <h2 class="headline-run">Five fine-tuned AI assistants. <span>Each reads a different input and advises the person who makes the call.</span></h2>
+        <h2 class="headline-run">Six AI Assistants, one job each. <span>Narrow training is the point: an Assistant that only reads vibration tags learns what normal looks like for each one. Each hands its finding to the person who makes the call.</span></h2>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Anomaly detection. <span>Every tag on a sensor feed is watched around the clock against its own learned baseline, not a fixed threshold set once. A reading gets flagged when it behaves differently than it normally does.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>Returns</dt><dd>A flag with the expected value and range</dd></dl>
-          <a class="text-action" href="/telemetry">See Telemetry</a>
-          <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/anomaly-expected-value.jpg" width="1280" height="722" aria-label="Natural Gas Withdrawal by State, monthly mcf from 1991: each month's reading in blue against its expected value in gray, a readout of both for a month, and a zoom into the 1994 to 1997 step."><source src="/static/video/anomaly-expected-value.mp4" type="video/mp4"></video>
-        </li>
-        <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Sentiment analysis. <span>Field notes and survey responses reveal patterns, urgency, and dissatisfaction before a checkbox does.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>Returns</dt><dd>Tone and urgency, routed to a supervisor</dd></dl>
-          <a class="text-action" href="/forms">See Smart Forms</a>
-          <div class="approach-shot shot-pan" data-loop>
-            <img src="/static/img/ai/sentiment-text-analysis.webp" width="1340" height="1554" loading="lazy" alt="A survey response record in Assetas, scrolled to its text analysis: sentiment positive at 98%, neutral 2%, negative 0%, with the key phrases coordinating and effort, and the entity Skill.">
-            <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
-          </div>
-        </li>
-        <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Permit requirement deconstruction. <span>AI reads, extracts, and configures permit conditions with due dates, intervals, PTE limits, and compliance conditions. All conditions are cited.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Your uploaded permits and regulation text</dd><dt>Returns</dt><dd>A compliance calendar with automated checks and exceedance notifications</dd></dl>
-          <a class="text-action" href="/compliance">See Compliance</a>
-          <div class="approach-shot shot-pan shot-pan--click" data-loop>
-            <img class="shot-pan-a" src="/static/img/ai/permit-compliance-item.webp" width="1473" height="1547" loading="lazy" alt="The Elm Ridge Refinery general permit in Assetas: active, issued July 23, 2025, managed by Fred Logevall, with 80 requirements, starting with I.A.1, condensate tank batteries eligibility.">
-            <span class="shot-pan-click" aria-hidden="true"></span>
-            <img class="shot-pan-b" src="/static/img/ai/permit-requirement-limit.webp" width="1468" height="2758" loading="lazy" alt="Requirement I.A.1, condensate tank batteries eligibility: an operational limit on the rolling 12-month VOC total, 4.20 tons per year or less, on tanks 56 and A2, assigned to the air quality engineer, with Jack Del Verde as reviewer.">
-            <svg class="shot-pan-ring" viewBox="0 0 810 88" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 748 9 C 567 -2, 130 1, 36 29 C -19 52, 113 86, 405 84 C 700 82, 815 65, 800 39 C 789 19, 724 8, 622 6"/></svg>
-            <p class="shot-pan-note">Monitor emission limit and notify associated contacts before and at threshold.</p>
-          </div>
-        </li>
-        <li class="approach-step" style="--i: 3">
-          <div class="approach-step-head"><span class="approach-num">4</span><h3>AI Assistant. <span>The same retrieval layer behind a chat. Ask about a regulation, a permit condition, or an asset's status, and get an answer sourced from your records.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Permits, the requirement register, and asset records</dd><dt>Returns</dt><dd>A plain-language answer with its sources</dd></dl>
-          <a class="text-action" href="/reporting">See Reporting</a>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Assetas Assistant. <span>Ask it about anything in the system. It looks up a record, or works through a harder question, like whether ENG-224 at your facility falls under NSPS JJJJ, from the engine's record, your permits, and the rule.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Asset records, permits, the requirement register, and regulation text</dd><dt>For you</dt><dd>One answer from records you'd otherwise open one by one, with its sources and any missing data named</dd><dt>For your company</dt><dd>Regulatory know-how on hand for the whole team, not only your most senior engineer</dd></dl>
+          <a class="text-action" href="/platform">See the platform</a>
           <div class="approach-shot shot-seq" data-loop>
             <div class="shot-seq-screen shot-seq-1">
               <img src="/static/img/ai/assistant-step-1.webp" width="1487" height="1342" loading="lazy" alt="The Assetas Assistant, fine-tuned for oil and gas regulations, with suggested prompts and a question typed in: What is the stack testing requirement for Orcutt ENG224 under NSPS JJJJ?">
@@ -137,9 +152,42 @@ cta:
             </div>
           </div>
         </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Anomaly Assistant. <span>It learns each tag's normal from its own history and watches around the clock. When a reading breaks the pattern, it flags it, so nobody sets and resets fixed thresholds.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>For you</dt><dd>An early flag with the expected value beside the reading, while a drift is still a work order</dd><dt>For your company</dt><dd>Fewer surprise shutdowns, and sensor data your reports can stand on</dd></dl>
+          <a class="text-action" href="/telemetry">See Telemetry</a>
+          <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/anomaly-expected-value.jpg" width="1280" height="722" aria-label="Natural Gas Withdrawal by State, monthly mcf from 1991: each month's reading in blue against its expected value in gray, a readout of both for a month, and a zoom into the 1994 to 1997 step."><source src="/static/video/anomaly-expected-value.mp4" type="video/mp4"></video>
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads what your crews write in inspection notes, work orders, and surveys, and picks up the urgency or frustration a checkbox never shows.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>For you</dt><dd>The worrying note in front of a supervisor the day it's written</dd><dt>For your company</dt><dd>Early warning on safety concerns and crew morale, from notes you already collect</dd></dl>
+          <a class="text-action" href="/forms">See Smart Forms</a>
+          <div class="approach-shot shot-pan" data-loop>
+            <img src="/static/img/ai/sentiment-text-analysis.webp" width="1340" height="1554" loading="lazy" alt="A survey response record in Assetas, scrolled to its text analysis: sentiment positive at 98%, neutral 2%, negative 0%, with the key phrases coordinating and effort, and the entity Skill.">
+            <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
+          </div>
+        </li>
+        <li class="approach-step" style="--i: 3">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Compliance Assistant. <span>Upload a permit and it pulls out every condition: PTE limits, intervals, due dates, and monitoring duties. Each one cites its page and condition number, ready for your review.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Your uploaded permits and regulation text</dd><dt>For you</dt><dd>A compliance calendar with automated checks, without retyping 80 conditions by hand</dd><dt>For your company</dt><dd>Limits watched against live data, with notice before a threshold, not after an exceedance</dd></dl>
+          <a class="text-action" href="/compliance">See Compliance</a>
+          <div class="approach-shot shot-pan shot-pan--click" data-loop>
+            <img class="shot-pan-a" src="/static/img/ai/permit-compliance-item.webp" width="1473" height="1547" loading="lazy" alt="The Elm Ridge Refinery general permit in Assetas: active, issued July 23, 2025, managed by Fred Logevall, with 80 requirements, starting with I.A.1, condensate tank batteries eligibility.">
+            <span class="shot-pan-click" aria-hidden="true"></span>
+            <img class="shot-pan-b" src="/static/img/ai/permit-requirement-limit.webp" width="1468" height="2758" loading="lazy" alt="Requirement I.A.1, condensate tank batteries eligibility: an operational limit on the rolling 12-month VOC total, 4.20 tons per year or less, on tanks 56 and A2, assigned to the air quality engineer, with Jack Del Verde as reviewer.">
+            <svg class="shot-pan-ring" viewBox="0 0 810 88" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 748 9 C 567 -2, 130 1, 36 29 C -19 52, 113 86, 405 84 C 700 82, 815 65, 800 39 C 789 19, 724 8, 622 6"/></svg>
+            <p class="shot-pan-note">Monitor emission limit and notify associated contacts before and at threshold.</p>
+          </div>
+        </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>Reality capture with photos. <span>From field photos, the model identifies the equipment type, reads the stencil ID, serial number, make, model, and GPS position, and reconciles them to the asset list.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Text, equipment type, counts, and location in field photos</dd><dt>Returns</dt><dd>A match to an existing asset record, or a discrepancy for review</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Report Assistant. <span>Describe the report you want in a sentence. It picks the data source, columns, filters, and sort, shows its work, and builds the report for you to check, adjust, and save.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Your request in plain English, and the records it names</dd><dt>For you</dt><dd>The list you need, like active Colorado engines of 500 hp or more, without a query builder or a ticket to IT</dd><dt>For your company</dt><dd>Reports built by the people who need them, from the same record the auditor sees</dd></dl>
+          <a class="text-action" href="/reporting">See Reporting</a>
+          <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/building-a-report-with-ai.jpg" width="1280" height="720" aria-label="One typed sentence asks for active Colorado engines of 500 hp or more in service since 2008. The Report Assistant shows its data source, filters, and sort, previews the matching engines, and saves the report with a photo of each."><source src="/static/video/building-a-report-with-ai.mp4" type="video/mp4"></video>
+        </li>
+        <li class="approach-step approach-step--tall" style="--i: 5">
+          <div class="approach-step-head"><span class="approach-num">6</span><h3>Reality Capture Assistant. <span>Take a photo in the field. It identifies the equipment, reads the stencil ID, serial number, make, and model, notes the GPS position, and matches it to your asset list.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Text, equipment type, counts, and location in field photos</dd><dt>For you</dt><dd>Asset records filled in from a photo, with no typing on a tailgate</dd><dt>For your company</dt><dd>An asset inventory that matches the field, with every mismatch flagged for review</dd></dl>
           <a class="text-action" href="/assets">See the asset registry</a>
           <div class="approach-shot shot-seq shot-detect" data-loop>
             <div class="shot-seq-screen">
@@ -152,38 +200,190 @@ cta:
             </div>
           </div>
         </li>
+
       </ol>
     </div>
+  </div>
+</section>
+
+<section class="section" id="hampel">
+  {#- The Hampel identifier, drawn (.hampel in main.css, static/js/hampelChart.js): a sample vibration feed with a 9-reading
+      window sliding along it, the median and its band of three scaled MADs filling in behind the window, and each
+      outlier flagged as the window reaches it, while the readout under the chart shows that window's numbers. Every
+      number is computed at build by _data/hampelChart.js with the test the steps state. Without JS or with reduced motion
+      it shows finished: the whole band, all three flags, and the readout for the first outlier. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Outliers, judged by their neighbors. <span>How anomaly detection works.</span></h2>
+    </div>
+    {%- set ex = hampelChart.example %}
+    <figure class="hampel" data-hampel data-loop>
+      <div class="hampel-bar">
+        <p class="hampel-tag"><b>VIB-0412</b> Compressor C-4 <span>Sample data, in/s</span></p>
+        <ul class="hampel-legend" aria-hidden="true">
+          <li class="hampel-key hampel-key--reading">Reading</li>
+          <li class="hampel-key hampel-key--median">Median</li>
+          <li class="hampel-key hampel-key--band">&plusmn;3&thinsp;&sigma;&#770;</li>
+          <li class="hampel-key hampel-key--flag">Flagged</li>
+        </ul>
+      </div>
+      <div class="hampel-plot">
+        <svg class="hampel-svg" viewBox="0 0 {{ hampelChart.W }} {{ hampelChart.H }}" role="img" aria-labelledby="hampel-desc">
+          <desc id="hampel-desc">A sample vibration feed from compressor C-4: {{ hampelChart.N }} readings near 0.18 in/s that step up to about 0.235. A {{ hampelChart.window }}-reading window slides along it, and the median line and its band of three scaled MADs follow the readings. Three readings fall outside the band and are flagged: a spike to 0.410, a dip to 0.112, and a spike to 0.335. The step up is not flagged; the median moves with it.</desc>
+          <path class="hampel-band" d="{{ hampelChart.bandPath }}"/>
+          <path class="hampel-median" d="{{ hampelChart.medianPath }}"/>
+          <rect class="hampel-curtain" x="{{ hampelChart.plot.l }}" y="0" width="{{ hampelChart.W }}" height="{{ hampelChart.plot.b + 1 }}"/>
+          <g class="hampel-grid">
+            {%- for t in hampelChart.yTicks %}
+            <line x1="{{ hampelChart.plot.l }}" x2="{{ hampelChart.plot.r }}" y1="{{ t.y }}" y2="{{ t.y }}"/>
+            <text x="{{ hampelChart.plot.l - 10 }}" y="{{ t.y + 4 }}">{{ t.v }}</text>
+            {%- endfor %}
+          </g>
+          <rect class="hampel-window" x="{{ hampelChart.steps[0].left }}" y="{{ hampelChart.plot.t - 8 }}" width="{{ hampelChart.window * hampelChart.dx }}" height="{{ hampelChart.plot.b - hampelChart.plot.t + 16 }}" rx="8"/>
+          <path class="hampel-reading" d="{{ hampelChart.readingPath }}"/>
+          <g class="hampel-points">
+            {%- for p in hampelChart.points %}
+            <circle data-i="{{ p.i }}" cx="{{ p.cx }}" cy="{{ p.cy }}" r="3.5"{% if p.flag %} class="is-flagged"{% endif %}/>
+            {%- endfor %}
+          </g>
+          <g class="hampel-shift">
+            <path d="M{{ hampelChart.shift.x - 46 }} {{ hampelChart.shift.y - 62 }} C{{ hampelChart.shift.x - 20 }} {{ hampelChart.shift.y - 62 }}, {{ hampelChart.shift.x - 6 }} {{ hampelChart.shift.y - 40 }}, {{ hampelChart.shift.x - 2 }} {{ hampelChart.shift.y - 14 }}"/>
+            <text x="{{ hampelChart.shift.x - 52 }}" y="{{ hampelChart.shift.y - 74 }}">Level shift: the median follows</text>
+          </g>
+          <g class="hampel-flags">
+            {%- for p in hampelChart.points %}{% if p.flag %}
+            {%- set below = p.v < 0.15 %}
+            <g class="hampel-flag is-flagged" data-i="{{ p.i }}">
+              <circle cx="{{ p.cx }}" cy="{{ p.cy }}" r="11"/>
+              <text x="{{ p.cx }}" y="{{ p.cy + 34 if below else p.cy - 20 }}">Flagged {{ p.label }}</text>
+            </g>
+            {%- endif %}{% endfor %}
+          </g>
+        </svg>
+      </div>
+      <div class="hampel-readout">
+        <div class="hampel-win">
+          <p class="hampel-readout-label">Window <span data-hampel-at>at reading {{ ex.i }}</span></p>
+          <ol class="hampel-chips">
+            {%- for v in ex.text.win %}
+            <li{% if loop.index0 == hampelChart.K %} class="is-current{% if ex.flag %} is-flagged{% endif %}"{% endif %}>{{ v }}</li>
+            {%- endfor %}
+          </ol>
+        </div>
+        <dl class="hampel-stats">
+          <div><dt><var>x</var><sub><var>i</var></sub></dt><dd data-stat="x">{{ ex.text.x }}</dd></div>
+          <div><dt><var>m</var><sub><var>i</var></sub></dt><dd data-stat="m">{{ ex.text.m }}</dd></div>
+          <div><dt>MAD<sub><var>i</var></sub></dt><dd data-stat="mad">{{ ex.text.mad }}</dd></div>
+          <div><dt><var>&sigma;&#770;</var><sub><var>i</var></sub></dt><dd data-stat="sigma">{{ ex.text.sigma }}</dd></div>
+          <div class="hampel-score{% if ex.flag %} is-flagged{% endif %}"><dt>|<var>x</var> &minus; <var>m</var>| &divide; <var>&sigma;&#770;</var></dt><dd><span data-stat="score">{{ ex.text.score }}</span> <b data-stat="verdict">{{ "Flagged" if ex.flag else "Normal" }}</b></dd></div>
+        </dl>
+      </div>
+      <script type="application/json" class="hampel-data">{{ hampelChart.steps | dump | safe }}</script>
+    </figure>
+    <ol class="hampel-steps">
+      <li>
+        <h3>Take a window</h3>
+        <p class="hampel-formula"><var>W</var><sub><var>i</var></sub> = { <var>x</var><sub><var>i</var>&minus;4</sub>, &hellip;, <var>x</var><sub><var>i</var>+4</sub> }</p>
+        <p>Nine readings: the one on trial and four on each side. The window slides one reading at a time.</p>
+      </li>
+      <li>
+        <h3>Find the middle and the spread</h3>
+        <p class="hampel-formula"><var>m</var><sub><var>i</var></sub> = median(<var>W</var><sub><var>i</var></sub>)</p>
+        <p class="hampel-formula">MAD<sub><var>i</var></sub> = median(|<var>x</var><sub><var>j</var></sub> &minus; <var>m</var><sub><var>i</var></sub>|)</p>
+        <p class="hampel-formula"><var>&sigma;&#770;</var><sub><var>i</var></sub> = 1.4826 &times; MAD<sub><var>i</var></sub></p>
+        <p>The median absolute deviation (MAD) is a spread a spike can't inflate. The 1.4826 turns it into a standard deviation for normally distributed noise.</p>
+      </li>
+      <li>
+        <h3>Test the reading</h3>
+        <p class="hampel-formula">|<var>x</var><sub><var>i</var></sub> &minus; <var>m</var><sub><var>i</var></sub>| &gt; 3 <var>&sigma;&#770;</var><sub><var>i</var></sub> &rarr; flag</p>
+        <p>Past three scaled MADs, the reading is flagged for review. Its original value stays in the history.</p>
+      </li>
+    </ol>
+    <ul class="hampel-notes">
+      <li><h3>Why the median, not the mean</h3><p>A spike drags a mean toward it and widens a standard deviation, which helps it hide. The median and the MAD hold until half the window is bad.</p></li>
+      <li><h3>A real change isn't an outlier</h3><p>When the level shifts and stays, the median moves with it once most of the window sits at the new level, so the new normal isn't flagged.</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">AI that works on the record. <span>Every model shows its source, and nothing it touches loses its history.</span></h2>
+      <h2 class="headline-run">AI that works on the record. <span>Every Assistant shows its source, and nothing it touches loses its history.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Sourced answers</h3><p>Permit and assistant answers cite the document, page, and condition they came from.</p></li>
-      <li><h3>A person decides</h3><p>Anomaly and sentiment flags route to the right reviewer. The model prioritizes; it doesn't sign off.</p></li>
+      <li><h3>Sourced answers</h3><p>Compliance and Assetas Assistant answers cite the document, page, and condition they came from.</p></li>
+      <li><h3>A person decides</h3><p>Anomaly and Sentiment Assistant flags route to the right reviewer. The Assistant prioritizes; it doesn't sign off.</p></li>
       <li><h3>Originals kept</h3><p>A flagged reading can be marked estimated, error, or overridden. The original value stays in the history.</p></li>
       <li><h3>Editable before it runs</h3><p>An AI-built report shows the data it picked, with a confidence level, and stays editable before it's saved.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="safeguards">
+  {#- The safeguards, as the /oilandgas owners rail: the case rail (.rail--cases, full bleed with round arrows in the
+      head) in the narrower copy-card track (.rail--uses), holding plain cards (.rail-card--plain) on dark tinted fills (.rail--tinted). A safeguard has no
+      page, so no card links and each keeps its whole corner (no notch, no round arrow). Every card except opt-in is
+      read from the Responsible Use of AI policy (v1.2, NIST SP 800-171 Rev. 2); that policy is internal, so the page
+      states its commitments in its own words and names no owner. Recheck this rail whenever the policy is revised. -#}
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Your data stays yours. <span>The governance every model works under.</span></h2>
+    <div class="rail rail--cases rail--uses rail--plain rail--tinted" role="group" aria-label="AI safeguards">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Your data stays yours. <span>The safeguards every AI Assistant works under, set by our Responsible Use of AI policy.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Opt-in only</h3>
+          <p>AI Assistants run only where you turn them on. No Assistant reads your records until you do.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Data security</h3>
+          <p>Every model runs inside Assetas' isolated Azure environment, under the platform's role-based access. No client data goes to a model vendor or a public AI endpoint.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">No shared training</h3>
+          <p>Assistants read only your own data, under your agreement. It never trains a shared or base model and is never combined with another client's.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Human oversight</h3>
+          <p>Every Assistant advises; none decides. A person approves anything that affects compliance status, money, or a worker's safety or employment.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Model governance</h3>
+          <p>Only established models from U.S.-headquartered providers, each approved before production and changed through the same peer review as any release.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Accuracy &amp; fairness</h3>
+          <p>Models are validated before release and monitored after. Assistants that flag people's work get a yearly review for consistent treatment.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Transparency</h3>
+          <p>AI output is labeled where it isn't obvious. AI never monitors a person covertly or impersonates anyone.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Annual review</h3>
+          <p>The policy extends our NIST SP 800-171 controls to AI, and is reviewed every year and after any material change.</p>
+        </li>
+      </ul>
     </div>
-    <ul class="top-cards">
-      <li class="top-card top-card--narrow"><h3>Opt-in only</h3><p>AI features run only where you turn them on. No model reads your records until you do.</p></li>
-      <li class="top-card top-card--narrow"><h3>Advisory, never automatic</h3><p>Every model suggests, flags, or summarizes. A person reviews and approves anything that touches compliance status, money, or safety.</p></li>
-      <li class="top-card top-card--narrow"><h3>Data stays in our boundary</h3><p>Models run inside Assetas' isolated hosting environment. No client data goes to a model vendor or a public AI endpoint.</p></li>
-      <li class="top-card top-card--narrow"><h3>Never trains shared models</h3><p>Your records never train a shared or base model, and are never combined with another client's.</p></li>
-      <li class="top-card top-card--narrow"><h3>Vetted models only</h3><p>Established commercial models from U.S.-headquartered providers, each approved before it reaches production.</p></li>
-      <li class="top-card top-card--narrow"><h3>Validated and labeled</h3><p>Each model is validated before release and monitored after. AI output is labeled wherever it isn't obvious.</p></li>
-    </ul>
   </div>
 </section>
 

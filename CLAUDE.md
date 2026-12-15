@@ -72,6 +72,7 @@ In `src/static/js/`. `menu.js` loads on every page; each other script loads only
 | `burst.js` | `/compliance` | Ray fan from the source asset to its destinations |
 | `beacon.js` | `/contact` | Magnetic orbit dots in the hero |
 | `wave.js` | `/security` | Line-ribbon wave in the hero and closing band |
+| `hampel.js` | `/ai` | Hampel identifier figure: a window steps along a sample feed (data from `_data/hampelChart.js`) |
 
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` when the element scrolls into view. The component's CSS defines both states.
@@ -157,7 +158,7 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 | Description | 120–160 characters naming the record types or regulations; no call to action |
 | Alt text | What the image shows in its operational context; no "image of". Decorative images get `alt=""` |
 
-**Mechanics:** American English and the Oxford comma. No em dashes: set an aside off with a comma, colon, period or parentheses, and give a `.stat-source` no leading dash. "&" in titles, nav labels and headings; "and" in sentences. Numerals for stats. Straight apostrophes ('), curly quotation marks (“ ”). No all-caps headings, legal pages included. Write regulations, agencies and standards the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb, Zero Trust), with "subpart" lowercase in sentences (subpart W), and don't expand acronyms the sector uses daily. Capitalize Assetas, Trek and each Platform page's name as `nav.json` writes it (Assets, Smart Forms, Tasks & Work Orders, Compliance, Telemetry, Emissions, AI Assistants, Reporting, Workflow Automation). Features inside a module stay lowercase: anomaly detection, audit trail, repair clock.
+**Mechanics:** American English and the Oxford comma. No em dashes: set an aside off with a comma, colon, period or parentheses, and give a `.stat-source` no leading dash. "&" in titles, nav labels and headings; "and" in sentences. Numerals for stats. Straight apostrophes ('), curly quotation marks (“ ”). No all-caps headings, legal pages included. Write regulations, agencies and standards the way they write themselves (EPA, PHMSA, SPCC, LDAR, Title V, OOOOb, Zero Trust), with "subpart" lowercase in sentences (subpart W), and don't expand acronyms the sector uses daily. Capitalize Assetas, Trek and each Platform page's name as `nav.json` writes it (Assets, Smart Forms, Tasks & Work Orders, Compliance, Telemetry, Emissions, Applied AI, Reporting, Workflow Automation). Features inside a module stay lowercase: anomaly detection, audit trail, repair clock.
 
 **Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and tell the user.
 

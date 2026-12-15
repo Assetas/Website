@@ -52,7 +52,7 @@
         { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits and agency obligations mapped to the assets they govern" },
         { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset, with anomaly detection" },
         { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
-        { "label": "AI Assistants", "url": "/ai", "icon": "menu/ai.svg", "blurb": "Five models that read sensor feeds, field notes, permits, and photos" },
+        { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "Six AI Assistants that flag, read, answer, and report from your records" },
         { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports and dashboards from the record, built in plain English" },
         { "label": "Workflow Automation", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" },
         { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171" },

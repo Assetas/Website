@@ -1239,6 +1239,20 @@ main > .cta-band--grid:last-child::after {
   -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
   mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
+/* Tinted plain cards (.rail--tinted, /ai safeguards): the plain card on a dark drawn fill, after home's art tiles: navy
+   or deep blue with soft blooms kept to the top, where the icon sits, so the text at the foot always lies on the dark
+   end (white text, 16.5:1 on navy, 5.4:1 on --color-brand-deep at worst). Four tints step along the rail by position;
+   the same grain as the art tiles lies over each. The icon and text are white, as on every navy art card. */
+.rail--tinted .rail-card--plain::before { background: radial-gradient(70% 45% at 20% 10%, color-mix(in srgb, var(--color-amber) 40%, transparent), transparent 70%), radial-gradient(60% 50% at 95% 30%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%), linear-gradient(180deg, var(--color-dark), var(--color-dark-deep)); }
+.rail--tinted .rail-card--plain:nth-child(4n + 2)::before { background: radial-gradient(80% 35% at 50% 0%, color-mix(in srgb, var(--color-chart-highlight) 55%, transparent), transparent 70%), radial-gradient(80% 60% at 0% 100%, var(--color-brand-shade), transparent 70%), linear-gradient(180deg, var(--color-brand), var(--color-brand-deep)); }
+.rail--tinted .rail-card--plain:nth-child(4n + 3)::before { background: radial-gradient(75% 50% at 90% 5%, color-mix(in srgb, var(--color-brand) 70%, transparent), transparent 70%), linear-gradient(180deg, var(--color-dark-deep), var(--color-dark)); }
+.rail--tinted .rail-card--plain:nth-child(4n + 4)::before { background: radial-gradient(60% 40% at 30% 15%, color-mix(in srgb, var(--color-chart-highlight) 45%, transparent), transparent 70%), radial-gradient(55% 40% at 85% 5%, color-mix(in srgb, var(--color-amber) 30%, transparent), transparent 70%), linear-gradient(180deg, var(--color-dark), var(--color-dark-deep)); }
+.rail--tinted .rail-card--plain::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: var(--radius-lg); opacity: 0.22; mix-blend-mode: overlay;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.rail--tinted .rail-card--plain > .rail-card-glyph { background: var(--color-on-fill); }
+.rail--tinted .rail-card--plain :is(.rail-card-name, p) { color: var(--color-on-fill); }
 .rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
 /* In a plain card, one height for every icon (as home's art cards do), so wide and tall icons read the same size */
 .rail-card--plain > .rail-card-glyph { width: 100%; height: 3.5rem; -webkit-mask-size: auto 100%; mask-size: auto 100%; background-size: 3.5rem 100%; background-repeat: no-repeat; }  /* the gradient spans the icon, not the full-width box */
@@ -2341,6 +2355,10 @@ main > .cta-band--grid:last-child::after {
 .bento-card--text > p { margin: 0; color: var(--color-muted); max-width: 38rem; }
 .bento-card--text > .text-action { margin-top: auto; padding-top: var(--space-3); font-size: var(--text-small); }
 .bento-card--tint { border-color: transparent; background: var(--color-surface); }
+/* A list in a text card (/ai "Drowning in data"): the spec sheet's amber dashes, one point per line */
+.bento-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); align-content: start; color: var(--color-muted); }
+.bento-list > li { position: relative; padding-left: var(--space-3); }
+.bento-list > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: var(--space-2); height: 2px; border-radius: var(--radius-pill); background: var(--color-amber); }
 /* --split (/compliance, /health-safety): rows split 60/40 and 40/60 instead of thirds, on five columns (wide 3, the rest 2;
    a --full card still spans the row). Each text
    card spans four shared rows (subgrid: icon, name, line, link), so names, lines, and links start level across a row
@@ -2991,6 +3009,7 @@ main > .cta-band--grid:last-child::after {
 .story .stat-row .stat { color: var(--color-muted); }  /* numbers beside a quote card in the headline-run gray, not brand blue */
 .stat-row p:not(.stat):not(.stat-source) { color: var(--color-text); max-width: 16rem; }
 .stat-row .stat-source { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-muted); }
+.bento + .stat-row { margin-top: var(--space-4); }  /* figures under a bento (/ai "Drowning in data") stand clear of its cards */
 .stat-row--stack { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
 .stat-row--stack li { padding: var(--space-3) 0; border-left: 0; border-top: 1px solid var(--color-border); }
 .stat-row--stack li:first-child { padding-top: 0; border-top: 0; }
@@ -3287,8 +3306,8 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-lead > .text-action { align-self: start; color: var(--color-accent-on-dark); }  /* amber, the accent on navy */
 .approach-steps { list-style: none; margin: 0; padding: var(--space-3); display: grid; gap: var(--space-3); }
 .approach-step { --num-col: 2.25rem; --num-gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }  /* the number keeps its own column; the run and the screen share one left edge after it */
-.approach-step-head { display: flex; align-items: flex-start; gap: var(--num-gap); }
-.approach-num { flex: none; width: var(--num-col); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; line-height: 1; color: var(--color-amber-dark); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* spectrum fill, stepping with the card (see Spectrum icons); dark amber where text clipping is unsupported. Set like the rule-anatomy words (.stat-row--formats .stat), in dark amber (4.87:1 on white), with a period (Dec 3, 2026) */
+.approach-step-head { display: flex; align-items: baseline; gap: var(--num-gap); }  /* the number's foot on the baseline of the run's first line: the number's negative top margin (below) puts its baseline above the run's, so only the number moves, never the run */
+.approach-num { flex: none; width: var(--num-col); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; line-height: 1; margin-top: -0.5em; color: var(--color-amber-dark); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* spectrum fill, stepping with the card (see Spectrum icons); dark amber where text clipping is unsupported. Set like the rule-anatomy words (.stat-row--formats .stat), in dark amber (4.87:1 on white), with a period (Dec 3, 2026) */
 .approach-num::after { content: "."; }
 .approach-step h3 { margin: 0; font-size: var(--text-h4); line-height: 1.3; color: var(--color-dark); }  /* a headline run: the title, then its line in the softer voice */
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
@@ -3498,15 +3517,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach-steps { padding: var(--space-2); gap: var(--space-2); }
   .approach-step { --num-col: 0px; --num-gap: 0px; padding: var(--space-3); }
   .approach-step-head { flex-direction: column; gap: var(--space-1); }
-  .approach-num { width: auto; }
+  .approach-num { width: auto; margin-top: 0; }  /* stacked above the run here, so it takes its own place again */
 }
 /* Wide cards (/ai): the panel is a band across the top and the cards run full width under it, so each card's screen
    or recording runs from the run's left edge to the card's right edge, as large as the card allows. The cards grow
    to 48rem, but never past the bottom of the screen where they stick, so a stacked card always ends at the same
-   line and none shows beneath another. A stacked card shows only its top edge (--step-strip: a deck, not a list of
-   titles), so every card keeps almost the full height for its screen; each screen scales to the room left under
+   line and none shows beneath another. A stacked card keeps .approach--tight's strip, so it shows its number and the
+   first line of its run (the Assistant's name and the start of its line); each screen scales to the room left under
    the run (contain, top left). */
-.approach.approach--wide-cards { --step-strip: var(--space-2); }  /* over .approach--tight */
 .approach--wide-cards .approach-shot { width: calc(100% - var(--num-col) - var(--num-gap)); max-width: none; }
 .approach--wide-cards video.approach-shot { aspect-ratio: 1280 / 742; padding-bottom: 1.6%; background: var(--color-bg); }  /* a white band under the recording (in % of the width, so it scales), as deep as the gap above its title, so the axis dates clear the frame; the ratio counts the band, so the frame still hugs it */
 @media (min-width: 64rem) {
@@ -3518,6 +3536,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--wide-cards .approach-step:last-child { height: calc(min(48rem, 100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip)) + var(--space-4) * 2); }  /* taller by the strip that covers the cards behind when the stack unpins... */
   .approach--wide-cards .approach-step:last-child > .approach-shot { margin-bottom: calc(var(--space-4) * 2); }  /* ...and its screen ends above that strip, at the same line as the others, so it stays whole on screen while pinned */
   .approach--wide-cards .shot-seq.shot-detect { align-self: start; width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); aspect-ratio: 768 / 514; }  /* its height from the room left, its width from the photo's ratio, so the frame hugs it */
+  /* A tall card (.approach-step--tall, /ai's last card, the detection photo): it takes its content's height instead of
+     the stack's capped one, so its screen shows at up to 48rem (the photo's own 768 px, never upscaled) instead of
+     the sliver left under five strips. Only the last card may be tall: nothing stacks over it, so it runs past the
+     others and the stack unpins as it scrolls on. */
+  .approach--wide-cards .approach-step.approach-step--tall { height: auto; }
+  .approach--wide-cards .approach-step--tall > .approach-shot { flex: none; width: min(48rem, calc(100% - var(--num-col) - var(--num-gap))); max-width: none; height: auto; }
   .approach--wide-cards :is(.shot-pan, .shot-seq) { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
   .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }
@@ -3618,11 +3642,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--full-shots .mock.approach-shot { flex: none; }  /* a drawn panel keeps its own height */
 }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
-.approach--tight .approach-num { margin-top: -0.5rem; }  /* raised to the title's cap height, so the digit ends inside the strip */
 /* Optional, between the run and the screen (/ai): what the step reads and returns, then a link to its module */
 .approach-io { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.2rem var(--space-2); margin: var(--space-2) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
 .approach-io dt { font-weight: 600; color: var(--color-text); }
 .approach-io dd { margin: 0; color: var(--color-muted); }
+@media (max-width: 39.99rem) {  /* phones: each label over its value, so a long label ("For your company") never squeezes the values into a narrow column */
+  .approach-io { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .approach-io dd + dt { margin-top: var(--space-1); }
+}
 .approach-step > .text-action { align-self: start; margin: var(--space-1) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
@@ -3642,6 +3669,76 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
      section its bottom still covers the cards behind it */
   .approach-step:last-child { height: calc(var(--step-height) + var(--space-4) * 2); }
 }
+
+/* Hampel identifier (.hampel, /ai #hampel; static/js/hampel.js, data from _data/hampelChart.js): a drawn chart of a
+   sample sensor feed on a white card. A top bar names the tag and keys the marks; the chart holds the readings (gray
+   line, navy dots), the median (brand blue) and its band of three scaled MADs (ice, dashed edge), and a ring and label
+   in the detection red on each flagged reading; under it, the readout gives the current window's readings as chips and
+   its numbers, the verdict as a pill. Three numbered steps follow, each with its formula on an ice strip, then two notes
+   on an ice panel. While the script runs (.is-running) an amber window steps along the feed and a curtain in the card's
+   white hides the band and median ahead of it (the grid lies over the curtain, so it always shows); at the end (.is-done) the window lifts and the whole band shows. Without
+   the script everything shows finished. The pause button sits in the top bar's right end. */
+.hampel { position: relative; margin: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.hampel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-2); padding-right: 3.25rem; font-size: var(--text-small); }  /* clear of the pause button */
+.hampel-tag { margin: 0; color: var(--color-muted); }
+.hampel-tag b { margin-right: 0.35em; color: var(--color-text); }
+.hampel-tag span { margin-left: 0.5em; padding: 0.1em 0.6em; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); font-weight: 600; }
+.hampel-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; color: var(--color-muted); }
+.hampel-key::before { content: ""; display: inline-block; width: 1.1em; height: 0.7em; margin-right: 0.4em; vertical-align: -0.05em; border-radius: 2px; }
+.hampel-key--reading::before { height: 2px; vertical-align: 0.25em; background: var(--color-chart); }
+.hampel-key--median::before { height: 3px; vertical-align: 0.22em; background: var(--color-brand); }
+.hampel-key--band::before { box-sizing: border-box; border: 1px dashed var(--color-chart-highlight); background: var(--color-surface); }
+.hampel-key--flag::before { box-sizing: border-box; width: 0.8em; height: 0.8em; border: 2px solid var(--color-detect); border-radius: 50%; }
+.hampel-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+@media (max-width: 47.99rem) {  /* phones: the chart keeps a readable width and scrolls inside the card; hampel.js keeps the window in view */
+  .hampel-plot { margin-inline: calc(var(--space-3) * -1); padding-inline: var(--space-3); overflow-x: auto; scrollbar-width: thin; }
+  .hampel-svg { width: 44rem; max-width: none; }
+}
+.hampel-grid line { stroke: var(--color-border); stroke-width: 1; }
+.hampel-grid text { fill: var(--color-muted); font-size: 13px; text-anchor: end; font-variant-numeric: tabular-nums; }
+.hampel-band { fill: var(--color-surface); stroke: var(--color-chart-highlight); stroke-width: 1; stroke-dasharray: 4 4; }
+.hampel-median { fill: none; stroke: var(--color-brand); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.hampel-curtain, .hampel-window { display: none; }
+.hampel.is-running .hampel-curtain { display: inline; fill: var(--color-bg); }
+.hampel.is-running .hampel-window { display: inline; fill: color-mix(in srgb, var(--color-amber) 9%, transparent); stroke: var(--color-amber); stroke-width: 1.5; transition: opacity 0.4s var(--ease); }
+.hampel.is-done .hampel-window { opacity: 0; }
+.hampel-reading { fill: none; stroke: var(--color-chart); stroke-width: 1.5; stroke-linejoin: round; }
+.hampel-points circle { fill: var(--color-text); transition: r 0.2s var(--ease), fill 0.2s var(--ease); }
+.hampel-points circle.is-in { fill: var(--color-amber-dark); }
+.hampel-points circle.is-current { r: 6px; }
+.hampel-points circle.is-flagged { fill: var(--color-detect); r: 5px; }
+.hampel-shift path { fill: none; stroke: var(--color-muted); stroke-width: 1.25; stroke-dasharray: 3 3; }
+.hampel-shift text { fill: var(--color-muted); font-size: 13px; text-anchor: end; }
+.hampel-flag { opacity: 0; transition: opacity 0.35s var(--ease); }
+.hampel-flag.is-flagged { opacity: 1; }
+.hampel-flag circle { fill: none; stroke: var(--color-detect); stroke-width: 2.5; }
+.hampel-flag text { fill: var(--color-detect-label); font-size: 14px; font-weight: 700; text-anchor: middle; paint-order: stroke; stroke: var(--color-bg); stroke-width: 4px; stroke-linejoin: round; }
+.hampel-readout { display: grid; gap: var(--space-2) var(--space-4); margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--color-border); font-variant-numeric: tabular-nums; }
+@media (min-width: 64rem) { .hampel-readout { grid-template-columns: auto minmax(0, 1fr); align-items: end; } }
+.hampel-readout-label { margin: 0 0 0.4rem; font-size: var(--text-label); font-weight: 600; color: var(--color-text); }
+.hampel-readout-label span { font-weight: 400; color: var(--color-muted); }
+.hampel-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 0.3rem; margin: 0; padding: 0; font-size: var(--text-small); }
+.hampel-chips li { padding: 0.2em 0.5em; border-radius: 0.4rem; background: var(--color-section-alt); color: var(--color-text); }
+.hampel-chips li.is-current { background: color-mix(in srgb, var(--color-amber) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--color-amber); }
+.hampel-chips li.is-flagged { background: var(--color-detect-label); color: var(--color-on-fill); box-shadow: none; }
+.hampel-stats { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: 0; }
+.hampel-stats > div { display: grid; gap: 0.1rem; }
+.hampel-stats dt { font-size: var(--text-label); color: var(--color-muted); }
+.hampel-stats dd { margin: 0; font-weight: 600; color: var(--color-text); }
+.hampel-score b { margin-left: 0.4em; padding: 0.05em 0.6em; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); }
+.hampel-score.is-flagged b { background: var(--color-detect-label); color: var(--color-on-fill); }
+:is(.hampel, .hampel-steps) var { font-style: italic; }
+:is(.hampel, .hampel-steps) sub { font-size: 0.7em; }
+.hampel-steps { list-style: none; counter-reset: hampel; display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: 0; }
+@media (min-width: 48rem) { .hampel-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hampel-steps li { counter-increment: hampel; padding-top: var(--space-2); border-top: 2px solid var(--color-rule); }
+.hampel-steps h3, .hampel-notes h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.3; color: var(--color-dark); }
+.hampel-steps h3::before { content: counter(hampel) ". "; color: var(--color-amber-dark); }
+.hampel-formula { margin: 0 0 0.4rem; padding: 0.35em 0.7em; border-radius: var(--radius); background: var(--color-surface); color: var(--color-text); font-size: var(--text-lead); font-variant-numeric: tabular-nums; }
+.hampel-steps p:not(.hampel-formula) { margin: var(--space-1) 0 0; color: var(--color-muted); }
+.hampel-notes { list-style: none; display: grid; gap: var(--space-3); margin: var(--space-4) 0 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-surface); }
+@media (min-width: 48rem) { .hampel-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.hampel-notes p { margin: 0; color: var(--color-muted); }
 
 /* Horizontal stack (/forms "One form engine", /tasks "One finding, two teams"; static/js/hstack.js), after Stripe's "What's happening": arrows above,
    then one row of panels. The active one takes the room left over, with its caption (a headline run) under it; two

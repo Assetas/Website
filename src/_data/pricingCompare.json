@@ -397,11 +397,11 @@
     },
     {
       "id": "compare-ai",
-      "name": "AI Assistants",
+      "name": "Applied AI",
       "link": "/ai",
       "rows": [
         {
-          "title": "AI Assistant",
+          "title": "Assetas Assistant",
           "body": "Plain-language questions answered from your own records.",
           "tiers": [
             "no",
