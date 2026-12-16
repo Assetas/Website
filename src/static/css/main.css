@@ -918,6 +918,33 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rule-table tbody tr:last-child td { border-bottom: 0; }
 .rule-table thead th { background: var(--color-surface); color: var(--color-text); font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; white-space: nowrap; }
 .rule-table .rule-seg { text-align: center; }
+
+/* Strategy table (/work "Match the strategy to the asset's criticality"): corrective, preventive, and predictive
+   maintenance compared row by row, as a real table on a white panel. Each strategy's head carries a short bar in its
+   tone (gray, light blue, brand blue: rising care) and a one-line definition under its name; the predictive column sits
+   on ice, the strategy the page argues for. The criticality row (.strategy-table-rank) leads each cell with a round
+   rank badge: C on gray, B on steel blue, A on amber with navy text. Under 46rem the table scrolls sideways inside its
+   panel with the row labels pinned, so the page itself never widens. */
+.strategy-table { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.strategy-table table { width: 100%; min-width: 46rem; border-collapse: collapse; table-layout: fixed; font-size: var(--text-small); line-height: 1.5; }
+.strategy-table :is(th, td) { padding: var(--space-2) var(--space-3); text-align: left; vertical-align: top; border-bottom: 1px solid var(--color-border); color: var(--color-body); font-weight: 400; }
+.strategy-table tbody tr:last-child > * { border-bottom: 0; }
+.strategy-table thead th { position: relative; padding-top: var(--space-4); padding-bottom: var(--space-3); border-bottom: 2px solid var(--color-rule); font-size: var(--text-h4); font-weight: 700; line-height: 1.25; color: var(--color-text); }
+.strategy-table thead th:first-child { width: 11rem; }
+@media (max-width: 47.99rem) { .strategy-table :is(th, td) { padding-inline: var(--space-2); } .strategy-table thead th:first-child { width: 7.5rem; } .strategy-table thead th[class]::before { left: var(--space-2); } }  /* phones: a narrower pinned label column leaves room for the strategy in view */
+.strategy-table thead th > span:not(.visually-hidden) { display: block; margin-top: 0.3rem; font-size: var(--text-small); font-weight: 400; line-height: 1.4; color: var(--color-muted); }
+.strategy-table thead th[class]::before { content: ""; position: absolute; left: var(--space-3); top: var(--space-3); width: var(--space-4); height: 4px; border-radius: var(--radius-pill); background: var(--tone); }
+.strategy-table-c { --tone: var(--color-chart); }
+.strategy-table-b { --tone: var(--color-chart-highlight); }
+.strategy-table-a { --tone: var(--color-brand); }
+.strategy-table tbody th { font-weight: 600; color: var(--color-text); }
+.strategy-table :is(thead th, td):last-child { background: var(--color-surface); }
+.strategy-table :is(thead th:first-child, tbody th) { position: sticky; left: 0; z-index: 1; background: var(--color-bg); }
+.strategy-table-rank > * { padding-block: var(--space-3); }
+.strategy-table-rank td { color: var(--color-text); }
+.strategy-rank { display: grid; place-items: center; width: 2rem; height: 2rem; margin-bottom: var(--space-1); border-radius: 50%; font-weight: 800; line-height: 1; background: var(--color-chart); color: var(--color-text); }
+.strategy-table-rank td:nth-child(3) .strategy-rank { background: var(--color-brand-muted); color: var(--color-on-fill); }
+.strategy-table-rank td:nth-child(4) .strategy-rank { background: var(--color-amber); color: var(--color-text); }
 .rule-name { min-width: 11rem; }
 .rule-name strong { display: block; color: var(--color-text); font-weight: 600; }
 .rule-name code { font-size: var(--text-label); color: var(--color-muted); }
@@ -2328,6 +2355,8 @@ main > .cta-band--grid:last-child::after {
 .mock-fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem var(--space-2); align-items: center; width: 100%; margin-top: var(--space-1); color: var(--color-muted); }
 .mock-chip { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-weight: 600; white-space: nowrap; justify-self: start; }
 .mock-chip--amber { background: var(--color-amber); color: var(--color-text); }
+.mock-chip--muted { background: var(--color-section-alt); color: var(--color-muted); }  /* a low rank or an idle state (/work's C-ranked asset) */
+.capability-media > .mock + .mock { margin-top: var(--space-3); }  /* two cards stacked in one media column (/work criticality) */
 .mock-timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .mock-timeline li { position: relative; padding-left: var(--space-3); color: var(--color-muted); font-weight: 600; }
 .mock-timeline li::before { content: ""; position: absolute; left: 0; top: 0.1em; width: 0.8rem; height: 0.8rem; border-radius: 50%; border: 2px solid var(--color-border-input); background: var(--color-bg); }
@@ -2341,6 +2370,8 @@ main > .cta-band--grid:last-child::after {
 .mock-fields--filled dt { max-width: 10rem; color: var(--color-muted); }
 .mock-fields--filled dd { margin: 0; min-width: 0; color: var(--color-text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .mock-fields--filled .mock-chip { white-space: normal; }
+/* A label or timeline under the filled record starts a new block (/analysis, /data-integration, /work) */
+.mock-fields--filled + .mock-label, .mock-fields--filled + .mock-timeline { margin-top: var(--space-3); }
 @media (max-width: 40rem) {
   .mock-fields--filled { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
   .mock-fields--filled dt { max-width: none; }
@@ -2354,12 +2385,16 @@ main > .cta-band--grid:last-child::after {
 .mock-rules { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-1); }
 .mock-rules li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem var(--space-1); padding: 0.4rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-muted); font-weight: 500; }
 .mock-rules b { font-weight: 700; }
+.mock-rules--flush { margin-bottom: 0; }  /* the list ends the card (/work criticality ranking) */
 .mock-rules .is-match { border-color: var(--color-accent); background: var(--color-surface); color: var(--color-text); }
 .mock-rules .is-match b { color: var(--color-accent-text); }
 /* Every step gets the chip's height, so the gaps match and the dots and chip line up with the label. Labels and
-   dates sit in left-aligned columns shared by every step (subgrid), each on one line. */
-.mock-timeline--due { grid-template-columns: max-content max-content minmax(0, 1fr); column-gap: var(--space-2); }
+   dates sit in left-aligned columns shared by every step (subgrid), each on one line where the card has room.
+   On a phone a three-column step (/work's schedule: label, interval, chip) is wider than the card, so below
+   40rem the labels and dates wrap and their columns shrink to fit. The last column never drops below its chip. */
+.mock-timeline--due { grid-template-columns: auto auto minmax(max-content, 1fr); column-gap: var(--space-2); }
 .mock-timeline--due li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: center; justify-items: start; min-height: 2.1em; white-space: nowrap; }
+@media (max-width: 40rem) { .mock-timeline--due li { white-space: normal; } }
 .mock-timeline--due li::before { top: 50%; transform: translateY(-50%); }
 .mock-timeline--due li:not(:last-child)::after { top: calc(50% + 0.5rem); height: calc(100% + var(--space-2) - 1rem); }
 .mock-timeline--due li span { font-weight: 500; color: var(--color-muted); }
@@ -2710,6 +2745,7 @@ main > .cta-band--grid:last-child::after {
    and amber tick as plain runs. The linked runs (.feature-runs--linked, /oilandgas) have neither: a line drops from
    the stage into each icon instead. */
 @media (min-width: 64rem) { .feature-runs--icons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .feature-runs--fours { grid-template-columns: repeat(4, minmax(0, 1fr)); } }  /* one run per industry (/work) */
 .feature-runs--icons + :is(.stat-row, .story-stats-label) { margin-top: var(--space-5); }  /* the figures under "Start with what you own" (/oilandgas and the other industry pages) */
 /* Menu tile (/oilandgas): a page's icon drawn the way the header menu draws it (.panel-icon), its menu icon as a
    brand-blue mask on an ice tile. Hovering the card (or the tile) tilts the tile and turns it brand blue with a
@@ -3178,6 +3214,40 @@ main > .cta-band--grid:last-child::after {
 .stat-row .stat-source { margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-muted); }
 .stat-row--stack { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
 .stat-row--stack li { padding: var(--space-3) 0; border-left: 0; border-top: 1px solid var(--color-border); }
+
+/* ROI figures (/work "Every step up the maintenance ladder pays"): two drawn figures on white panels over the gray
+   band, side by side from 64rem, above the stat row. Both figures are real text, so they read without the bars.
+   .ladder: a descending bar per strategy, its width (--w, on the li) the cost as a share of the dearest, its value at
+   the bar's end; the bars step from chart gray through light blue and brand blue to navy as the cost falls.
+   .mix: one stacked bar per program, each segment's flex-grow (--w) its share, toned per strategy (--k, shared with
+   the key under it). Below 48rem a segment shows its figure only (.mix-word hides), and the key names the tones. */
+.roi-figures { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
+@media (min-width: 64rem) { .roi-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); } }
+.roi-figures figure { margin: 0; padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--color-bg); }
+.figure-title { display: block; margin-bottom: var(--space-3); font-weight: 600; line-height: 1.35; color: var(--color-text); }
+.ladder-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.ladder-bars li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: var(--space-2); }
+@media (min-width: 30rem) { .ladder-bars li { grid-template-columns: 10rem minmax(0, 1fr); } }
+.ladder-name { font-size: var(--text-small); line-height: 1.3; color: var(--color-muted); }
+.ladder-bar { display: flex; align-items: center; justify-content: flex-end; width: var(--w); min-width: 3.5rem; height: 2.5rem; padding-right: 0.75rem; border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-chart); color: var(--color-text); }
+.ladder-bar b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.ladder-bars li:nth-child(2) .ladder-bar { background: var(--color-chart-highlight); }
+.ladder-bars li:nth-child(3) .ladder-bar { background: var(--color-brand); color: var(--color-on-fill); }
+.ladder-bars li:nth-child(4) .ladder-bar { background: var(--color-dark); color: var(--color-on-fill); }
+.mix-c { --k: var(--color-chart); }
+.mix-b { --k: var(--color-chart-highlight); }
+.mix-a { --k: var(--color-brand); }
+.mix-o { --k: var(--color-dark); }
+.mix-row + .mix-row { margin-top: var(--space-3); }
+.mix-name { margin: 0 0 0.4rem; font-size: var(--text-small); color: var(--color-muted); }
+.mix-bar { display: flex; gap: 2px; margin: 0; height: 2.75rem; border-radius: var(--radius); overflow: hidden; }
+.mix-bar > span { flex: var(--w) 1 0%; min-width: 0; display: flex; align-items: center; gap: 0.3em; padding-inline: 0.6rem; overflow: hidden; white-space: nowrap; font-size: var(--text-label); background: var(--k); color: var(--color-text); }
+.mix-bar > :is(.mix-a, .mix-o) { color: var(--color-on-fill); }
+.mix-bar b { font-weight: 700; font-variant-numeric: tabular-nums; }
+.mix-bar > span:not(:empty) { min-width: fit-content; }  /* a narrow share still shows its whole figure */
+@media (max-width: 47.99rem) { .mix-bar > span { padding-inline: 0.35rem; } .mix-word { display: none; } }
+.mix-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; padding: 0; font-size: var(--text-label); color: var(--color-muted); }
+.mix-key li::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; background: var(--k); vertical-align: -0.1em; }
 .stat-row--stack li:first-child { padding-top: 0; border-top: 0; }
 /* Statement panel (home integrations, after the Lexington statement panel): a light rounded panel with one large
    statement, the connected systems in a row, each under a hairline with its name and one line, and the Assetas
@@ -4315,6 +4385,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    an ice chip, for the filters the report AI writes. .spec-card-prompt quotes a prompt on an ice strip with a
    blue rule (/reporting bento). */
 .spec-sheet { margin: 0; border-top: 2px solid var(--color-rule); }
+.spec-sheet + .feature-runs { margin-top: var(--space-5); }  /* the steps that follow a sheet (/work "Define the maintenance once") */
 .spec-row { display: grid; gap: var(--space-1) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--color-border); }
 @media (min-width: 48rem) { .spec-row { grid-template-columns: minmax(0, 0.36fr) minmax(0, 1fr); } }
 .spec-row dt { margin: 0; font-weight: 600; line-height: 1.35; color: var(--color-text); }
@@ -4764,6 +4835,61 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .cta-band.cta-band--wave { padding-block: calc(var(--space-section-lg) * 3.5) var(--space-section-lg); }  /* the band for the wave above the head, not under the buttons */
 .cta-band--wave .wave-canvas { inset: 0 0 auto; height: calc(var(--space-section-lg) * 3); }  /* stops half a section above the heading */
 
+/* P-F hero (/work; any .hero--light): a short headline run beside a drawn chart card (.pf-card, a .mock) in the
+   wide visual column (.hero-split--wide). The chart (.pf-chart, an inline SVG) plots an asset's condition on the
+   y-axis against time on the x-axis, from t = 0 at installation: flat, then falling ever faster to F, functional
+   failure, on a dashed line, with the P-F interval bracketed above. Inspections sit on the curve as dots (.pf-dot,
+   each a circle and its P1, P2 … label), sparse while the asset is healthy and closer together as condition falls.
+   A callout (.pf-callout) names the latest inspection's number and date. Beside the chart (under it below 40rem)
+   two metric tiles read MTBF and MTTR, each over a strip of run time and repair gaps: MTBF lights the runs in brand
+   blue, MTTR the repairs in amber.
+   pfcurve.js adds the inspections one at a time: the newest dot is amber and larger, the earlier ones turn hollow,
+   and the callout moves to the newest. It loops, so the visual (.pf-visual) takes data-loop: the pause button sits
+   under the card's bottom right corner. Without JS, or with reduced motion, every inspection shows, the last one
+   current. The curve draws in once on load, in 2.4 s. */
+.hero.hero--pf { padding-block: var(--space-section-lg); }
+.pf-visual { position: relative; }
+.hero-visual .pf-card { max-width: none; }
+.pf-visual:has(> .loop-toggle) { padding-bottom: calc(2.75rem + var(--space-2)); }
+.pf-visual .loop-toggle { top: auto; bottom: 0; right: 0; }
+.pf-body { display: grid; gap: var(--space-3); }
+@media (min-width: 40rem) { .pf-body { grid-template-columns: minmax(0, 1fr) 9rem; align-items: center; } }
+.pf-chart { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
+.pf-chart .pf-axis { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
+.pf-chart .pf-axis-head { fill: var(--color-text); }
+.pf-chart .pf-axis-title { font-size: 16px; font-weight: 700; fill: var(--color-text); }
+.pf-chart .pf-axis-note { font-size: 14px; font-weight: 600; fill: var(--color-muted); }
+.pf-chart .pf-axis-sub { font-size: 13px; fill: var(--color-muted); }
+.pf-chart .pf-fail { fill: none; stroke: var(--color-detect-label); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.pf-chart .pf-span { fill: none; stroke: var(--color-muted); stroke-width: 1.5; }
+.pf-chart .pf-curve { fill: none; stroke: var(--color-brand); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.pf-chart .pf-f { fill: var(--color-dark); }
+.pf-dot { transition: opacity 0.3s var(--ease); }
+.pf-dot circle { fill: var(--color-bg); stroke: var(--color-brand); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: transform 0.35s var(--ease-spring), fill 0.3s var(--ease), stroke 0.3s var(--ease); }
+.pf-dot text { font-size: 13px; font-weight: 600; fill: var(--color-muted); }
+.pf-dot.is-now circle { fill: var(--color-amber); stroke: var(--color-amber-warm); transform: scale(1.9); }
+.pf-dot.is-now text { font-weight: 700; fill: var(--color-text); }
+.pf-dot.is-hidden { opacity: 0; }
+.pf-callout { transition: transform 0.45s var(--ease), opacity 0.3s var(--ease); }
+.pf-callout rect { fill: var(--color-bg); stroke: var(--color-amber-warm); stroke-width: 1.5; }
+.pf-callout .pf-callout-n { font-size: 13px; font-weight: 700; fill: var(--color-text); }
+.pf-callout .pf-callout-date { font-size: 12px; fill: var(--color-muted); }
+.pf-callout.is-hidden { opacity: 0; }
+@media (max-width: 39.99rem) { .pf-chart .pf-axis-title { font-size: 22px; } .pf-chart :is(.pf-axis-note, .pf-axis-sub) { font-size: 18px; } .pf-dot text { font-size: 18px; } }  /* phones: the chart draws at about half size, so its labels grow to stay legible */
+.pf-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+@media (min-width: 40rem) { .pf-metrics { grid-template-columns: minmax(0, 1fr); } }
+.pf-metric { padding: var(--space-2); border-radius: var(--radius); background: var(--color-surface); }
+.pf-metric p { margin: 0; }
+.pf-metric-name { font-size: var(--text-mock); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
+.pf-metric-value { margin-top: 0.2rem; font-size: var(--text-h4); font-weight: 700; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--color-text); }
+.pf-metric-note { margin-top: 0.2rem; font-size: var(--text-mock); line-height: 1.35; color: var(--color-muted); }
+.pf-strip { display: block; width: 100%; height: auto; margin-top: var(--space-1); }
+.pf-strip rect { fill: var(--color-chart); }
+.pf-strip--mtbf .pf-run { fill: var(--color-brand); }
+.pf-strip--mttr .pf-repair { fill: var(--color-amber-warm); }
+@media (prefers-reduced-motion: no-preference) { .pf-chart .pf-curve { stroke-dasharray: 1; animation: pf-draw 2.4s var(--ease) both; } }
+@media (prefers-reduced-motion: reduce) { .pf-dot, .pf-dot circle, .pf-callout { transition: none; } }
+@keyframes pf-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* Bond hero (/analysis; any .hero--light): a white hero, its content high, with ball-and-stick molecules
    drifting behind its right side, meeting and reacting into new compounds (bonds.js draws them on .bonds-canvas;
    its header comment has the reactions and colors). The canvas fills the hero behind the content, which keeps its

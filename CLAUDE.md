@@ -76,6 +76,7 @@ In `src/static/js/`. `menu.js` loads on every page; each other script loads only
 | `wave.js` | `/security` | Line-ribbon wave in the hero and closing band |
 | `hampel.js` | `/ai` | Hampel identifier figure: a window steps along a sample feed (data from `_data/hampelChart.js`) |
 | `bonds.js` | `/analysis` | Molecules drift behind the hero, touch and react into new compounds |
+| `pfcurve.js` | `/work` | Adds inspections one at a time along the hero's P-F curve, the newest in amber |
 
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` when the element scrolls into view. The component's CSS defines both states.

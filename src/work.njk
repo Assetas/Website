@@ -1,39 +1,94 @@
 ---
 layout: layouts/base.njk
-title: "Asset Maintenance: Preventive to Predictive | Assetas"
-description: "Maintenance plans for every asset: parameters, frequency, estimated labor, and spare parts, run as preventive, condition-based, or predictive maintenance."
+title: "Asset Maintenance & Reliability Software | Assetas"
+description: "Maintenance plans by asset criticality: corrective, preventive, and predictive work, spare parts, KPIs, and the failure history reliability engineering runs on."
 permalink: /work.html
 pageClass: page--spacious
+pfcurve: true
 sitemap: false
 noindex: true
 cta:
-  heading: "See a compressor's maintenance plan from run hours to work order."
-  text: "Thirty minutes on one of your assets: its schedule, the readings that open condition-based work, and the history it builds."
+  heading: "See an asset's maintenance plan from criticality to work order."
+  text: "Thirty minutes on one of your assets: its criticality, its schedule, the readings that open work, and the history it builds."
   second: { button: "See the platform", url: "/platform" }
 ---
 {#- DRAFT, unpublished: not in nav.json, out of the sitemap, noindex. Before it goes live: add it to the Platform
-    menu with an icon (menu/work.svg), give it an art card on home's platform rail and the /assets story rail,
-    a hero variant of its own, and drop sitemap and noindex.
+    menu with an icon (menu/work.svg), give it an art card on home's platform rail and the /assets story rail, and
+    drop sitemap and noindex. Its hero variant is .hero--pf (main.css), animated by pfcurve.js.
     Maintenance: the plan for each asset (its parameters, frequency, estimated labor to repair, and the spare parts it
-    needs), run as preventive, condition-based, or predictive maintenance, plus spare parts management. /tasks is
-    where the work is issued: a task is generated to issue the work order for each maintenance, repair, or overhaul
-    (MRO). /workflows is the rules that open and route it. Keep the three from repeating.
-    Spare parts come from pricingCompare "Parts & inventory" (Enterprise) and the API's Part and PartAsset schemas:
-    SKU, manufacturer and manufacturer part number, unit of measure, cost, tracking code, and per storage location
-    the quantity on hand, a reserve quantity, and a reorder quantity. The parts card (BK-2210) is sample data. Facts come from the site (pricingCompare "Recurring schedules", "Criticality &
-    condition scoring", "Work orders", "Parts & inventory", "Telemetry", "Reading quality flags", "Anomaly Assistant";
-    /tasks' sensor alarms; /platform's P-F interval and its warning signs in order; /assets' failure history) and
-    from the v2 API's Task schema (https://api.assetas.com/swagger/v2/swagger.json): priority, status, start, due,
-    and close dates, labor by role with estimated and actual hours, parts with estimated and actual quantities, and
-    correspondence. Assetas makes no predictive-maintenance claim here: the page says it builds the history a
-    predictive model needs. The hero card is /workflows' drawn maintenance card (sample data). -#}
-<section class="hero hero--light">
-  <div class="container hero-split">
+    needs), set by the asset's criticality and run as corrective, preventive, or predictive maintenance, plus spare
+    parts management. Reliability engineering, operational excellence, and robust assets are the page's three drivers.
+    /tasks is where the work is issued: a task is generated to issue the work order for each maintenance, repair, or
+    overhaul (MRO). /workflows is the rules that open and route it. Keep the three from repeating.
+    Strategy names: corrective, preventive, predictive. Corrective is the failure-driven type in EN 13306 and ISO
+    14224 (DOE says "reactive"); condition-based work sits under predictive, as DOE's guide titles it "Predictive
+    Maintenance (Condition-Based Maintenance)". Keep the table, the FAQ, and the sections on those three names.
+    Industry figures, each credited where it appears:
+    - DOE FEMP, Operations & Maintenance Best Practices Guide, Release 3.0 (2010), chapter 5: preventive saves 12% to
+      18% over reactive (p. 5.3); predictive saves 8% to 12% over preventive, and a functional predictive program
+      returns 10 times its cost, 25% to 30% lower maintenance cost, 70% to 75% fewer breakdowns, 35% to 45% less
+      downtime (p. 5.4); the average facility runs >55% reactive, 31% preventive, 12% predictive, 2% other (p. 5.2),
+      top performers <10% reactive, 25% to 35% preventive, 45% to 55% predictive (p. 5.5); $18, $13, $9, and $6 per hp
+      per year for reactive, preventive, predictive, and RCM (pp. 5.6 to 5.9, citing Piotrowski 2001); Table 5.5.1
+      (NASA 2000) matches each strategy to the equipment it fits, the basis of the table's criticality row.
+    - Siemens, The True Cost of Downtime 2024: 11% of revenue, about $1.4 trillion a year, lost to unplanned downtime
+      at the world's 500 biggest companies; 27 hours a month at an average large plant; 81 minutes to restart, up from
+      49 in 2019 (pp. 3 and 11).
+    Product facts come from the site (pricingCompare "Recurring schedules", "Criticality & condition scoring", "Work
+    orders", "Parts & inventory" (Enterprise), "Telemetry", "Reading quality flags", "Anomaly Assistant"; /tasks'
+    sensor alarms; /platform's P-F interval and its warning signs in order; /assets' failure history; /defense's DoDI
+    4151.22 and PMCS lines) and from the v2 API's Task, Part, and PartAsset schemas
+    (https://api.assetas.com/swagger/v2/swagger.json). Assetas makes no predictive-maintenance claim: the page says it
+    builds the history a predictive model needs. Every asset, part, and number in the drawn cards is sample data. -#}
+<section class="hero hero--light hero--pf">
+  <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the maintenance plan meets the machine. <span>Define each asset's maintenance once: what to check, how often, the labor to repair it, and the spare parts it needs. Assetas issues the work when it comes due.</span></h1>
+      <h1 class="headline-run">Where reliability meets the record. <span>Rank each asset by its failure cost and run it on the strategy it earns.</span></h1>
     </div>
-    <div class="hero-visual">
-      <img fetchpriority="high" src="/static/img/workflows/case-maintenance.webp" width="622" height="432" alt="Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant, 2 open: runtime at 2,000 hours opened a preventive work order (done), a vibration alarm opened a condition-based work order (open), next interval at 4,000 hours (scheduled).">
+    <div class="hero-visual pf-visual" data-loop>
+      <div class="mock pf-card" role="img" aria-label="Condition of compressor K-101 since it was installed at time zero in January 2023: flat for a year, then falling ever faster toward functional failure. Eight inspections, P1 to P8, come closer together as condition drops, from July 11, 2023 to May 6, 2025, inside the P-F interval. Beside the chart: MTBF, mean time between failures, 21,900 hours; MTTR, mean time to repair, 9.5 hours.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>K-101 · Condition since installation</p>
+        <div class="mock-body pf-body" aria-hidden="true">
+          <svg class="pf-chart" viewBox="0 0 640 410" focusable="false">
+            <path class="pf-axis" d="M60 30V360H624"/>
+            <path class="pf-axis-head" d="M55 38L60 28L65 38ZM616 355L626 360L616 365Z"/>
+            <text class="pf-axis-title" transform="translate(34 200) rotate(-90)" text-anchor="middle">Condition</text>
+            <text class="pf-axis-title" x="624" y="384" text-anchor="end">Time</text>
+            <text class="pf-axis-note" x="60" y="384" text-anchor="middle">t = 0</text>
+            <text class="pf-axis-sub" x="60" y="402" text-anchor="middle">Installed</text>
+            <path class="pf-fail" d="M60 320H624"/>
+            <text class="pf-axis-sub" x="70" y="312">Functional failure</text>
+            <path class="pf-span" d="M366 34V22M600 34V22M366 28H600"/>
+            <text class="pf-axis-note" x="483" y="16" text-anchor="middle">P-F interval</text>
+            <path class="pf-curve" pathLength="1" d="M60 60L70 60.0L80 60.0L90 60.0L100 60.0L110 60.0L120 60.0L130 60.1L140 60.1L150 60.2L160 60.3L170 60.4L180 60.6L190 60.9L200 61.2L210 61.5L220 62.0L230 62.6L240 63.2L250 64.0L260 64.9L270 65.9L280 67.2L290 68.6L300 70.1L310 71.9L320 74.0L330 76.3L340 78.8L350 81.6L360 84.8L370 88.2L380 92.1L390 96.3L400 100.9L410 105.9L420 111.4L430 117.3L440 123.8L450 130.7L460 138.3L470 146.4L480 155.1L490 164.5L500 174.6L510 185.4L520 196.9L530 209.2L540 222.3L550 236.3L560 251.1L570 266.9L580 283.6L590 301.3L600 320.0"/>
+            <circle class="pf-f" cx="600" cy="320" r="7"/>
+            <text class="pf-axis-title" x="586" y="346" text-anchor="middle">F</text>
+          <g class="pf-dot is-past" data-x="168" data-y="60.4" data-n="1" data-date="Jul 11, 2023"><circle cx="168" cy="60.4" r="5"/><text x="178" y="51.4">P1</text></g>
+          <g class="pf-dot is-past" data-x="276" data-y="66.7" data-n="2" data-date="Jan 9, 2024"><circle cx="276" cy="66.7" r="5"/><text x="286" y="57.7">P2</text></g>
+          <g class="pf-dot is-past" data-x="366" data-y="86.8" data-n="3" data-date="Jun 4, 2024"><circle cx="366" cy="86.8" r="5"/><text x="376" y="77.8">P3</text></g>
+          <g class="pf-dot is-past" data-x="438" data-y="122.4" data-n="4" data-date="Oct 15, 2024"><circle cx="438" cy="122.4" r="5"/><text x="448" y="113.4">P4</text></g>
+          <g class="pf-dot is-past" data-x="492" data-y="166.5" data-n="5" data-date="Jan 14, 2025"><circle cx="492" cy="166.5" r="5"/><text x="502" y="157.5">P5</text></g>
+          <g class="pf-dot is-past" data-x="528" data-y="206.7" data-n="6" data-date="Mar 11, 2025"><circle cx="528" cy="206.7" r="5"/><text x="538" y="197.7">P6</text></g>
+          <g class="pf-dot is-past" data-x="546" data-y="230.6" data-n="7" data-date="Apr 8, 2025"><circle cx="546" cy="230.6" r="5"/><text x="556" y="221.6">P7</text></g>
+          <g class="pf-dot is-now" data-x="564" data-y="257.3" data-n="8" data-date="May 6, 2025"><circle cx="564" cy="257.3" r="5"/><text x="574" y="248.3">P8</text></g>
+            <g class="pf-callout" transform="translate(389 275.3)"><rect width="152" height="42" rx="6"/><text class="pf-callout-n" x="10" y="17">Inspection 8 · P8</text><text class="pf-callout-date" x="10" y="33">May 6, 2025</text></g>
+          </svg>
+          <div class="pf-metrics">
+            <div class="pf-metric">
+              <p class="pf-metric-name">MTBF</p>
+              <p class="pf-metric-value">21,900 h</p>
+              <p class="pf-metric-note">Mean time between failures</p>
+              <svg class="pf-strip pf-strip--mtbf" viewBox="0 0 120 14" focusable="false"><rect class="pf-run" x="0" y="2" width="50" height="10" rx="2"/><rect class="pf-repair" x="52" y="2" width="5" height="10" rx="1"/><rect class="pf-run" x="59" y="2" width="44" height="10" rx="2"/><rect class="pf-repair" x="105" y="2" width="5" height="10" rx="1"/><rect class="pf-run" x="112" y="2" width="8" height="10" rx="2"/></svg>
+            </div>
+            <div class="pf-metric">
+              <p class="pf-metric-name">MTTR</p>
+              <p class="pf-metric-value">9.5 h</p>
+              <p class="pf-metric-note">Mean time to repair</p>
+              <svg class="pf-strip pf-strip--mttr" viewBox="0 0 120 14" focusable="false"><rect class="pf-run" x="0" y="2" width="50" height="10" rx="2"/><rect class="pf-repair" x="52" y="2" width="5" height="10" rx="1"/><rect class="pf-run" x="59" y="2" width="44" height="10" rx="2"/><rect class="pf-repair" x="105" y="2" width="5" height="10" rx="1"/><rect class="pf-run" x="112" y="2" width="8" height="10" rx="2"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -41,7 +96,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Run to failure is still a plan. Just an expensive one. <span>Most maintenance programs mean to be preventive and end up reactive, because the schedule, the readings, and the history live in different places.</span></h2>
+      <h2 class="headline-run">Run to failure is still a plan. Just an expensive one. <span>Most programs mean to be preventive and end up reactive, because the schedule, the readings, and the history live in different places.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Schedules no one trusts</h3><p>A PM calendar in a spreadsheet drifts from the equipment it covers. Here the interval is set on the asset and the work order opens itself.</p></li>
@@ -54,7 +109,20 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Define the maintenance once. <span>Each asset, or each model in your fleet, carries its maintenance plan: what to check, how often, what the repair takes, and which parts it uses.</span></h2>
+      <h2 class="headline-run">Three drivers behind every reliable site. <span>Reliability engineering decides what each asset needs, operational excellence gets the work done on time, and robust assets are what you get for it.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Reliability engineering</h3><p>Rank assets by criticality, learn how each one fails, and choose the strategy it earns. Failure history and runtime on every asset make the analysis possible.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/work-orders.svg' | url }})" aria-hidden="true"></span><h3>Operational excellence</h3><p>Planned work on schedule, the same procedure on every job, and KPIs taken from the work orders themselves, so improvement starts from facts.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span><h3>Robust assets</h3><p>Machines that reach design life: maintained the way their designer intended, watched where failure is costly, and replaced on data, not on a guess.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Define the maintenance once. <span>Each asset, or each model in your fleet, carries its plan: the checks, the interval, the labor, and the parts.</span></h2>
     </div>
     <dl class="spec-sheet">
       <div class="spec-row"><dt>Parameters<span>What to check</span></dt><dd>The readings, inspections, and limits that say the asset needs work, from oil pressure to a vibration threshold.</dd></div>
@@ -63,9 +131,9 @@ cta:
       <div class="spec-row"><dt>Spare parts<span>What it uses</span></dt><dd>The parts and quantities each job needs, checked against what's in stock.</dd></div>
       <div class="spec-row"><dt>Procedure<span>How it's done</span></dt><dd>The manufacturer's procedure and drawings, filed as <a class="text-link" href="/documents">documents</a> on the job.</dd></div>
     </dl>
-    <ul class="feature-runs feature-runs--thirds" style="margin-top: var(--space-5)">
+    <ul class="feature-runs feature-runs--thirds">
       <li><h3>The plan comes due</h3><p>An interval passes, a meter reaches its hours, or a reading crosses its limit.</p></li>
-      <li><h3>A task issues the work order</h3><p>A <a class="text-link" href="/tasks">task</a> is generated to issue the work order for the maintenance, repair, or overhaul, with the plan's labor, parts, and procedure on it.</p></li>
+      <li><h3>The work order goes out</h3><p>A <a class="text-link" href="/tasks">task</a> issues it with the plan's labor, parts, and procedure attached.</p></li>
       <li><h3>Actuals come back</h3><p>Actual hours and parts used are recorded against the estimate, on the asset, so the next plan is closer.</p></li>
     </ul>
   </div>
@@ -74,13 +142,33 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Three strategies, one asset record. <span>Run each asset on the strategy its criticality calls for, and move it up as the data allows.</span></h2>
+      <h2 class="headline-run">Match the strategy to the asset's criticality. <span>Not every asset earns the same care. Run each one on the strategy its failure cost calls for, and move it up as the data allows.</span></h2>
     </div>
-    <ul class="stat-row stat-row--formats stat-row--start">
-      <li><p class="stat-word">Preventive</p><p>Work on a calendar, runtime-hour, or mileage interval, opened on its date with its due date.</p></li>
-      <li><p class="stat-word">Condition</p><p>Work opened when a reading, an alarm, or an inspection finding says the asset needs it.</p></li>
-      <li><p class="stat-word">Predictive</p><p>The failure, runtime, parts, and labor history a model needs to forecast the next failure.</p></li>
-    </ul>
+    {#- Rows from DOE FEMP's guide, chapter 5: the trigger and cost rows from its definitions and its cost per hp per year,
+        the criticality and fit rows from Table 5.5.1 (NASA 2000). The "In Assetas" row restates this page. -#}
+    <div class="strategy-table">
+      <table>
+        <caption class="visually-hidden">Corrective, preventive, and predictive maintenance compared by trigger, criticality, cost, downtime risk, fit, and how Assetas runs each</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="visually-hidden">Dimension</span></th>
+            <th scope="col" class="strategy-table-c">Corrective<span>Fix it when it fails</span></th>
+            <th scope="col" class="strategy-table-b">Preventive<span>Service it on a schedule</span></th>
+            <th scope="col" class="strategy-table-a">Predictive<span>Service it when its condition says so</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Trigger</th><td>A failure, or a defect found in the field</td><td>A calendar, runtime-hour, or mileage interval</td><td>A measured condition: a reading, an alarm, or a trend</td></tr>
+          <tr class="strategy-table-rank"><th scope="row">Criticality</th><td><span class="strategy-rank">C</span>Low impact, redundant, or cheap to replace</td><td><span class="strategy-rank">B</span>Wear parts, consumables, and work a manufacturer or permit requires</td><td><span class="strategy-rank">A</span>Safety, environmental, or mission critical, with random failure patterns</td></tr>
+          <tr><th scope="row">Upfront cost</th><td>Low</td><td>Moderate</td><td>High: sensors, diagnostics, and training</td></tr>
+          <tr><th scope="row">Downtime risk</th><td>High, and unplanned</td><td>Planned windows</td><td>Low: the repair is scheduled before the failure</td></tr>
+          <tr><th scope="row">Cost to run</th><td>$18 per hp per year</td><td>$13 per hp per year</td><td>$9 per hp per year</td></tr>
+          <tr><th scope="row">Across your sites</th><td>A standby pump with a spare on the shelf, yard lighting, hand tools</td><td>Fleet oil changes, hydrant flushing, generator load tests, PMCS on tactical vehicles</td><td>Compressors, booster pumps, transformers, and turbines with vibration, temperature, or oil data</td></tr>
+          <tr><th scope="row">In Assetas</th><td>A corrective work order from the failure, the finding, or the call, on the asset's history</td><td>The interval on the asset opens the work order when it comes due</td><td>An alarm, or a reading past its limit, opens condition-based work</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">Criticality and fit follow DOE's reliability-centered maintenance guidance (NASA, 2000). Cost per horsepower per year: DOE FEMP, Operations &amp; Maintenance Best Practices Guide, Release 3.0, 2010.</p>
   </div>
 </section>
 
@@ -88,27 +176,42 @@ cta:
   <div class="container split">
     <div>
       <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Preventive work that opens itself. <span>Set the interval once on the asset. When it comes due, a task issues the work order with its labor, parts, and procedure attached.</span></h2>
+        <h2 class="headline-run">Rank every asset by what its failure costs. <span>Safety, operational, and regulatory impact score each asset. The score sets its strategy, how often it's inspected, and how urgent its work is.</span></h2>
       </div>
       <ul class="feature-runs feature-runs--stack">
-        <li><h3>Calendar, runtime hours, or mileage</h3><p>Monthly lubrication, a 2,000-hour compressor service, a 5,000-mile fleet PM, each on the interval that fits the machine.</p></li>
-        <li><h3>Frequency by criticality</h3><p>Safety, operational, and regulatory impact score each asset and set how often it's inspected and how urgent its work is.</p></li>
-        <li><h3>Procedures on the job</h3><p>The manufacturer's procedure and drawings attached to the <a class="text-link" href="/tasks">work order</a>, opened offline in <a class="text-link" href="/trek">Trek</a>.</p></li>
+        <li><h3>Scored on three impacts</h3><p>Safety, operational, and regulatory impact, set per asset or per model, so every unit of the same pump ranks the same way.</p></li>
+        <li><h3>Strategy by rank</h3><p>A-ranked assets get condition monitoring and the tightest intervals. C-ranked assets run to failure, with a spare on the shelf.</p></li>
+        <li><h3>Priority on the work</h3><p>Work on a critical asset opens at a higher priority, so the planner sees it first.</p></li>
       </ul>
     </div>
     <div class="capability-media">
-      <div class="mock" role="img" aria-label="Preventive schedule for compressor K-101 at Elm Ridge Gas Plant, criticality high: oil and filter change every 2,000 runtime hours, done at 2,000; bearing lubrication monthly, due Dec 1; full overhaul every 4,000 hours, scheduled at 4,000.">
-        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>K-101 · Preventive schedule</p>
+      <div class="mock" role="img" aria-label="Maintenance plans ranked by criticality across five sites: compressor K-101 at Elm Ridge Gas Plant, criticality A, predictive; standby generator G-12 at Building 410, A, predictive; lift station 4 pump at the water utility, B, preventive; dump truck 214 in the Public Works fleet, B, preventive; yard light pole 17 at Substation 3, C, corrective.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Maintenance plans · By criticality</p>
+        <div class="mock-body" aria-hidden="true">
+          <ul class="mock-rules mock-rules--flush">
+            <li class="is-match"><b>Compressor K-101 · Elm Ridge Gas Plant</b><span><span class="mock-chip mock-chip--amber">A</span> Predictive</span></li>
+            <li><b>Standby generator G-12 · Building 410</b><span><span class="mock-chip mock-chip--amber">A</span> Predictive</span></li>
+            <li><b>Lift station 4 pump · Water utility</b><span><span class="mock-chip">B</span> Preventive</span></li>
+            <li><b>Dump truck 214 · Public Works fleet</b><span><span class="mock-chip">B</span> Preventive</span></li>
+            <li><b>Yard light pole 17 · Substation 3</b><span><span class="mock-chip mock-chip--muted">C</span> Corrective</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="mock" role="img" aria-label="Criticality of standby generator G-12 at Building 410, which serves life-safety and mission loads: safety impact high, operational impact high, regulatory impact medium for NFPA 110 testing. Result: criticality A, run as predictive with a monthly load test.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>G-12 · Criticality</p>
         <div class="mock-body" aria-hidden="true">
           <dl class="mock-fields mock-fields--filled">
-            <dt>Asset</dt><dd>Compressor K-101 · Elm Ridge Gas Plant</dd>
-            <dt>Criticality</dt><dd><span class="mock-chip mock-chip--amber">High</span></dd>
+            <dt>Asset</dt><dd>Standby generator G-12 · Building 410</dd>
+            <dt>Serves</dt><dd>Life-safety and mission loads</dd>
           </dl>
-          <ul class="mock-timeline mock-timeline--due" style="margin-top: var(--space-3)">
-            <li class="is-done">Oil &amp; filter change<span>Every 2,000 h</span><span class="mock-chip">Done at 2,000 h</span></li>
-            <li class="is-now">Bearing lubrication<span>Monthly</span><span class="mock-chip">Due Dec 1</span></li>
-            <li>Overhaul<span>Every 4,000 h</span><span class="mock-chip">At 4,000 h</span></li>
+          <p class="mock-label">Impact</p>
+          <ul class="mock-rules">
+            <li class="is-match"><b>Safety</b><span>High</span></li>
+            <li class="is-match"><b>Operational</b><span>High</span></li>
+            <li><b>Regulatory</b><span>Medium · NFPA 110 testing</span></li>
           </ul>
+          <p class="mock-label">Result</p>
+          <p><span class="mock-chip mock-chip--amber">Criticality A</span> <span class="mock-chip">Predictive · monthly load test</span></p>
         </div>
       </div>
     </div>
@@ -117,6 +220,47 @@ cta:
 
 <section class="section">
   <div class="container split">
+    <div class="capability-media">
+      <div class="mock" role="img" aria-label="Preventive schedule for dump truck 214 in the Public Works fleet, criticality B: PM A service every 5,000 miles, done at 45,000 miles; hydraulic hose replacement every 1,000 engine hours, due at 3,000 hours; annual DOT inspection, due January 12.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Truck 214 · Preventive schedule</p>
+        <div class="mock-body" aria-hidden="true">
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Asset</dt><dd>Dump truck 214 · Public Works fleet</dd>
+            <dt>Criticality</dt><dd><span class="mock-chip">B</span></dd>
+          </dl>
+          <ul class="mock-timeline mock-timeline--due">
+            <li class="is-done">PM A service<span>Every 5,000 mi</span><span class="mock-chip">Done at 45,000 mi</span></li>
+            <li class="is-now">Hydraulic hoses<span>Every 1,000 h</span><span class="mock-chip">Due at 3,000 h</span></li>
+            <li>DOT inspection<span>Yearly</span><span class="mock-chip">Due Jan 12</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Preventive work that opens itself. <span>Set the interval once on the asset. When it comes due, the work order goes out with its labor, parts, and procedure attached.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Calendar, runtime hours, or mileage</h3><p>Monthly lubrication on a compressor, a 5,000-mile PM on a plow truck, a monthly generator load test, each on the interval that fits the machine.</p></li>
+        <li><h3>Frequency by criticality</h3><p>The tighter interval goes to the asset whose failure costs the most, not to every asset alike.</p></li>
+        <li><h3>Procedures on the job</h3><p>The manufacturer's procedure and drawings attached to the <a class="text-link" href="/tasks">work order</a>, opened offline in <a class="text-link" href="/trek">Trek</a>.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Predictive work inside the P-F interval. <span>Condition drops long before a pump or compressor stops. Catch it at the first warning sign and the repair is planned work, not a breakdown.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Alarms open work</h3><p>A vibration alarm on a compressor or a high winding temperature on a transformer opens condition-based work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
+        <li><h3>Drift caught early</h3><p>The <a class="text-link" href="/ai">Anomaly Assistant</a> flags drift and upsets on every sensor, around the clock.</p></li>
+        <li><h3>Findings open work</h3><p>A failed answer on an inspection <a class="text-link" href="/forms">form</a> opens its corrective work order, with the form linked as its trigger.</p></li>
+      </ul>
+    </div>
     <div class="capability-media">
       <div class="mock" role="img" aria-label="Warning signs on a rotating asset, in the order they usually appear before functional failure: ultrasound, vibration, oil analysis, audible noise, then heat to touch. A vibration alarm on compressor K-101 opened a condition-based work order.">
         <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>K-101 · Warning signs before failure</p>
@@ -131,32 +275,11 @@ cta:
         </div>
       </div>
     </div>
-    <div>
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Condition-based work inside the P-F interval. <span>Condition drops long before a pump or compressor stops. Catch it at the first warning sign and the repair is planned work, not a breakdown.</span></h2>
-      </div>
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Alarms open work</h3><p>A vibration alarm or a sensor code opens condition-based work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
-        <li><h3>Drift caught early</h3><p>The <a class="text-link" href="/ai">Anomaly Assistant</a> flags drift and upsets on every sensor, around the clock.</p></li>
-        <li><h3>Findings open work</h3><p>A failed answer on an inspection <a class="text-link" href="/forms">form</a> opens its corrective work order, with the form linked as its trigger.</p></li>
-      </ul>
-    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container split">
-    <div>
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">The right part on the shelf. <span>Spare parts are stocked by storage location and drawn down by the work orders that use them, so a planned repair doesn't wait on a part no one reordered.</span></h2>
-      </div>
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Every part, identified</h3><p>SKU, manufacturer and manufacturer part number, unit of measure, cost, and a tracking code for barcode or QR scans.</p></li>
-        <li><h3>Stock by location</h3><p>On-hand, reserve, and reorder quantities for each warehouse, truck, or site that holds the part.</p></li>
-        <li><h3>Drawn down by the work</h3><p>Parts planned on the work order, then the actual quantity used, come off the stock of the location they came from.</p></li>
-        <li><h3>Spend on the asset</h3><p>Each part used stays in the asset's history with its cost, so what a machine consumes shows up beside its failures.</p></li>
-      </ul>
-    </div>
     <div class="capability-media">
       <div class="mock" role="img" aria-label="Spare part BK-2210, compressor bearing kit, each, 1,240 dollars. Stock by location: Elm Ridge warehouse 6 on hand, 2 reserve, reorder at 4; Truck 14, 1 on hand; Dry Creek yard 0 on hand, below its reorder quantity of 2. Planned on work order WO-34102 for compressor K-101, quantity 2.">
         <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Part · BK-2210</p>
@@ -165,7 +288,7 @@ cta:
             <dt>Part</dt><dd>Compressor bearing kit</dd>
             <dt>Unit · cost</dt><dd>Each · $1,240</dd>
           </dl>
-          <p class="mock-label" style="margin-top: var(--space-3)">Stock by location</p>
+          <p class="mock-label">Stock by location</p>
           <ul class="mock-rules">
             <li><b>Elm Ridge warehouse</b><span>6 on hand · 2 reserve · reorder at 4</span></li>
             <li><b>Truck 14</b><span>1 on hand</span></li>
@@ -176,10 +299,88 @@ cta:
         </div>
       </div>
     </div>
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">The right part on the shelf. <span>Spare parts are stocked by storage location and drawn down by the work orders that use them, so a planned repair doesn't wait on a part no one reordered.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Every part, identified</h3><p>SKU, manufacturer and manufacturer part number, unit of measure, cost, and a tracking code for barcode or QR scans.</p></li>
+        <li><h3>Stock by location</h3><p>On-hand, reserve, and reorder quantities for each warehouse, truck, or site that holds the part.</p></li>
+        <li><h3>Drawn down by the work</h3><p>Parts planned on the work order, then the actual quantity used, come off the stock of the location they came from.</p></li>
+        <li><h3>Spend on the asset</h3><p>Each part used stays in the asset's history with its cost, so what a machine consumes shows up beside its failures. Parts and inventory are on Enterprise.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Unplanned downtime is where the money goes. <span>An idle compressor station, a lift station overflow, a vehicle that isn't mission capable, a data hall on generator: the bill comes as lost output, overtime, and penalties.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">11%</p><p>of revenue lost to unplanned downtime at the world's 500 biggest companies, about $1.4 trillion a year</p><p class="stat-source">Siemens, The True Cost of Downtime 2024</p></li>
+      <li><p class="stat">27</p><p>hours a month of unplanned downtime at the average large plant</p><p class="stat-source">Siemens, The True Cost of Downtime 2024</p></li>
+      <li><p class="stat">81</p><p>minutes to get running again after a stop, up from 49 in 2019</p><p class="stat-source">Siemens, The True Cost of Downtime 2024</p></li>
+    </ul>
   </div>
 </section>
 
 <section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every step up the maintenance ladder pays. <span>DOE's O&amp;M guide prices each move, from run-to-failure through preventive and predictive to reliability-centered maintenance.</span></h2>
+    </div>
+    <div class="roi-figures">
+      <figure class="ladder">
+        <figcaption class="figure-title">Cost to maintain, per horsepower per year</figcaption>
+        <ol class="ladder-bars">
+          <li style="--w: 100%"><span class="ladder-name">Corrective</span><span class="ladder-bar"><b>$18</b></span></li>
+          <li style="--w: 72%"><span class="ladder-name">Preventive</span><span class="ladder-bar"><b>$13</b></span></li>
+          <li style="--w: 50%"><span class="ladder-name">Predictive</span><span class="ladder-bar"><b>$9</b></span></li>
+          <li style="--w: 33%"><span class="ladder-name">Reliability-centered</span><span class="ladder-bar"><b>$6</b></span></li>
+        </ol>
+      </figure>
+      <figure class="mix">
+        <figcaption class="figure-title">Where maintenance effort goes</figcaption>
+        <div class="mix-row">
+          <p class="mix-name">Average facility</p>
+          <p class="mix-bar"><span class="mix-c" style="--w: 55"><b>&gt;55%</b><span class="mix-word"> corrective</span></span><span class="mix-b" style="--w: 31"><b>31%</b><span class="mix-word"> preventive</span></span><span class="mix-a" style="--w: 12"><b>12%</b></span><span class="mix-o" style="--w: 2"></span></p>
+        </div>
+        <div class="mix-row">
+          <p class="mix-name">Top performers</p>
+          <p class="mix-bar"><span class="mix-c" style="--w: 10"><b>&lt;10%</b></span><span class="mix-b" style="--w: 30"><b>25–35%</b><span class="mix-word"> preventive</span></span><span class="mix-a" style="--w: 50"><b>45–55%</b><span class="mix-word"> predictive</span></span></p>
+        </div>
+        <ul class="mix-key" aria-hidden="true"><li class="mix-c">Corrective</li><li class="mix-b">Preventive</li><li class="mix-a">Predictive</li><li class="mix-o">Other</li></ul>
+      </figure>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">12–18%</p><p>lower maintenance cost from preventive work over run-to-failure</p><p class="stat-source">DOE FEMP, O&amp;M Best Practices Guide, Release 3.0, 2010</p></li>
+      <li><p class="stat">8–12%</p><p>more from a predictive program over preventive work alone</p><p class="stat-source">DOE FEMP, O&amp;M Best Practices Guide, Release 3.0, 2010</p></li>
+      <li><p class="stat">10×</p><p>return on investment from a functional predictive program</p><p class="stat-source">DOE FEMP, O&amp;M Best Practices Guide, Release 3.0, 2010</p></li>
+      <li><p class="stat">35–45%</p><p>less downtime, with 70% to 75% of breakdowns eliminated</p><p class="stat-source">DOE FEMP, O&amp;M Best Practices Guide, Release 3.0, 2010</p></li>
+    </ul>
+    <p class="note-ref">Cost per horsepower per year and the effort mix: DOE FEMP, Operations &amp; Maintenance Best Practices Guide, Release 3.0, 2010, chapter 5 (costs citing Piotrowski, 2001).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Operational excellence you can measure. <span>The KPIs reliability teams track come from fields every work order already carries: its type, dates, labor, and parts.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>PM compliance<span>Work done on time</span></dt><dd>Preventive work orders closed by their due date, against those that came due.</dd></div>
+      <div class="spec-row"><dt>Planned vs. corrective<span>Where the hours go</span></dt><dd>Hours on preventive and predictive work against hours on corrective work, from each work order's type and labor.</dd></div>
+      <div class="spec-row"><dt>MTBF<span>How long it runs</span></dt><dd>Mean time between failures, from the corrective work on the same asset or the same model across a fleet.</dd></div>
+      <div class="spec-row"><dt>MTTR<span>How fast it's back</span></dt><dd>Mean time to repair, from each corrective work order's start and close dates.</dd></div>
+      <div class="spec-row"><dt>Backlog<span>Work waiting</span></dt><dd>Open work in crew-weeks, from the estimated labor on every open work order.</dd></div>
+      <div class="spec-row"><dt>Estimate vs. actual<span>How good the plan is</span></dt><dd>Labor hours and parts used against what the plan said, so the next estimate is closer. Build each one in <a class="text-link" href="/reporting">Reporting</a>.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Predictive starts with a history you can count. <span>A model is only as good as the record it learns from. Every job in Assetas lands on the asset as structured data, so the history is ready when your reliability team is.</span></h2>
@@ -197,6 +398,20 @@ cta:
 
 <section class="section">
   <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The same discipline on every asset you own. <span>Compressors and water mains, generators and substations: one maintenance model, ranked and scheduled the same way.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--icons feature-runs--fours">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span><h3>Oil &amp; Gas</h3><p>Compressors, separators, and pumpjacks on runtime intervals, with vibration alarms opening work before a station goes down. <a class="text-link" href="/oilandgas">Explore oil &amp; gas</a></p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Municipalities</h3><p>Lift stations, hydrants, and fleets on calendar, mileage, and engine-hour PMs, ranked by the service each one keeps running. <a class="text-link" href="/municipality">Explore municipalities</a></p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense</h3><p>PMCS intervals by mileage, hours, and calendar, with maintenance records aligned to DoDI 4151.22. <a class="text-link" href="/defense">Explore defense</a></p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Infrastructure</h3><p>Transformers, switchgear, chillers, and UPS units ranked by what they serve, from a substation to a data hall. <a class="text-link" href="/infrastructure">Explore infrastructure</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
     {#- Outcome: the client time study figure also on /tasks, /industry and /oilandgas, credited the same way. -#}
     <div class="section-head section-head--run">
       <h2 class="headline-run">Fewer late work orders. <span>When every job has a schedule, an owner, and a due date on the asset, late work shows up early.</span></h2>
@@ -209,18 +424,27 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- FAQ for search depth: every answer restates this page, /tasks, /platform, /pricing or the API document. -#}
+    {#- FAQ for search depth: every answer restates this page, /tasks, /platform, /pricing, the API document, or the
+        DOE guide credited above. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What maintenance managers ask. <span>How schedules, condition-based work, and the history fit together.</span></h2>
+      <h2 class="headline-run">What maintenance and reliability managers ask. <span>How criticality, schedules, condition-based work, and the history fit together.</span></h2>
     </div>
     <div class="faq">
       <details>
         <summary>How is this different from Tasks &amp; Work Orders?</summary>
-        <div><p>This page is the maintenance plan: each asset's parameters, frequency, estimated labor, and spare parts. <a class="text-link" href="/tasks">Tasks &amp; Work Orders</a> is how the work is issued: a task is generated to issue the work order for each maintenance, repair, or overhaul, with its owner, due date, and the form that closes it.</p></div>
+        <div><p>This page is the maintenance plan: each asset's criticality, parameters, frequency, estimated labor, and spare parts. <a class="text-link" href="/tasks">Tasks &amp; Work Orders</a> is how the work is issued, with its owner, due date, and the form that closes it.</p></div>
+      </details>
+      <details>
+        <summary>Where does condition-based maintenance fit?</summary>
+        <div><p>Under predictive. Condition-based work is opened by a measured condition, and DOE's O&amp;M guide treats predictive and condition-based maintenance as one strategy. Corrective is the work that follows a failure.</p></div>
       </details>
       <details>
         <summary>Can preventive work run on runtime hours?</summary>
         <div><p>Yes. Set the interval by calendar, runtime hours, or mileage, and each work order is created on its date with its due date.</p></div>
+      </details>
+      <details>
+        <summary>What return should we expect?</summary>
+        <div><p>It depends on where you start. DOE's O&amp;M guide estimates preventive maintenance saves 12% to 18% over run-to-failure, and a working predictive program 8% to 12% more. Your baseline is your own work order history, which Assetas keeps.</p></div>
       </details>
       <details>
         <summary>Do you predict failures?</summary>
@@ -232,7 +456,7 @@ cta:
       </details>
       <details>
         <summary>Does it replace our CMMS?</summary>
-        <div><p>Either way works. Bring your registry in from an existing CMMS, ERP, or spreadsheet, or keep your ERP and sync with it one way or both ways, so asset tags, cost, and procurement data match.</p></div>
+        <div><p>It can. Bring your registry in from an existing CMMS, ERP, or spreadsheet. Or keep your ERP and sync with it one way or both ways, so asset tags, cost, and procurement data match.</p></div>
       </details>
     </div>
   </div>
