@@ -3231,6 +3231,7 @@ main > .cta-band--grid:last-child::after {
 .story-quote blockquote em { font-style: normal; font-weight: 700; color: var(--color-amber); }
 .story-quote figcaption { font-size: var(--text-small); color: var(--color-on-dark); }
 .story-quote-label { margin: 0 0 calc(-1 * var(--space-1)); font-size: var(--text-small); font-weight: 600; color: var(--color-on-dark); }  /* what the quote is about, over the quote mark (/spcc: the plan the regulator reviewed) */
+.story-quote--wide blockquote { max-width: 46rem; }  /* a quote card alone across the container (/spcc EPA review): a longer measure, so the quote runs to fewer lines */
 .story-quote--plain .story-quote-label { color: var(--color-accent-text); }
 .story-quote figcaption::before { content: "\2014\00a0"; }
 /* --plain (/assets): no card. No navy field, glows, alpha marks or glass; the quote sits on the white page in navy,
