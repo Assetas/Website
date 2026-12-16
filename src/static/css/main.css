@@ -256,11 +256,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero h1, .hero h2, .hero h3, .hero p, .hero .lead, .hero .section-head .lead { color: var(--color-on-fill); }
 .hero .eyebrow { color: var(--color-on-fill); }
 .hero .eyebrow::before { content: none; }
-/* Amber underline in a hero headline (the home page's "meets"): a background band, not text-decoration, so it
-   can draw left to right once on load. With reduced motion it is simply there. */
-.hero h1 u { text-decoration: none; background: linear-gradient(var(--color-amber), var(--color-amber)) no-repeat 0 calc(100% - 0.05em) / 100% 0.09em; }
-@media (prefers-reduced-motion: no-preference) { .hero h1 u { animation: underline-draw 0.75s 0.35s var(--ease) both; } }
-@keyframes underline-draw { from { background-size: 0 0.09em; } }
 .hero .button--outline { background: transparent; color: var(--color-on-fill); border-color: var(--color-on-fill); }
 .hero .button--outline:hover { background: var(--color-on-fill); color: var(--color-text); }
 .hero .text-link, .hero a:not(.button) { color: var(--color-on-fill); }
@@ -473,9 +468,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .capability h3 { color: var(--color-body); font-weight: 500; }
 .capability h3.headline-run, .capability h2.headline-run { color: var(--color-text); font-weight: 700; }  /* a headline run keeps its own two voices in a capability row */
 .capability .headline-run span { color: var(--color-muted); font-weight: 600; }
-/* Split run (/ai "What a missed warning costs", after Stripe's enterprise band): still one headline run, but from 48rem
-   its bold statement takes the left half of the row and its explanation the right, set smaller as a lead, so a wide
-   photo can follow under a head that spans the container (.section-head--split lifts the 60% head width). */
+/* Split run (/ai "What a missed warning costs", the "Start with what you own" stages on the industry pages): still one
+   headline run, but from 48rem its bold statement takes the left half of the row and its explanation the right, set
+   smaller as a lead, so a wide photo or a stage can follow under a head that spans the container (.section-head--split lifts the 60% head width). */
 .section-head.section-head--split { max-width: none; }
 @media (min-width: 48rem) {
   .headline-run.headline-run--split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2) var(--space-5); align-items: start; max-width: none; }
@@ -630,7 +625,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Plain link list (downloads) */
 .download-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-2); }
-.download-list a { color: var(--color-link); }
+.download-list a { color: var(--color-on-fill); text-decoration: underline; text-underline-offset: 0.2em; }  /* white on the blue hero: link blue would vanish into it */
 
 /* Single-message page */
 .empty-state { min-height: 24rem; display: grid; place-items: center; text-align: center; }
@@ -1176,19 +1171,11 @@ main > .cta-band--grid:last-child::after {
   .hero--poster::after { background: var(--poster-top), linear-gradient(100deg, var(--color-scrim-deep) 0%, var(--color-scrim-mid) 42%, var(--color-scrim-edge) 100%); }
 }
 @media (min-width: 48rem) { .hero--poster .hero-copy { max-width: calc(200% / 3); } }  /* two thirds of the container; the scrim's mid stop sits under its right edge */
-/* Sized so the longer line ("Shorten the cycle time.", about 10.5 × the font size) fits the two-thirds copy column from 48rem up */
-.hero--poster h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 0.98; letter-spacing: -0.015em; font-weight: 800; margin-bottom: var(--space-2); }
-.hero--poster h1 span { display: block; color: var(--color-amber-light); }
-.hero--poster h1.headline-run span { display: inline; }  /* a headline run: the explanation runs on after the statement, in the softer voice */
-.hero--poster h1.hero-statement { font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 0; }  /* home's two-voice statement (/ldar): upright white, <em> phrases in the gray italic, at the hero-run size beside the shots */
-.hero--poster .hero-statement + .lead { margin-top: var(--space-3); }  /* a lead under the statement (the oil & gas Program pages, /health-safety to /pha) */
-.hero--poster .lead { font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem); max-width: 40rem; }
 /* Blue photo (.hero--blue-photo, /ghg): a black-and-white photo washed in brand blue (multiply) in place of the
    navy scrim, so the machinery shows through: navy behind the headline on the left, lighter blue to the right. The top
    fades into the menu bar's navy, so header and hero read as one block. */
 .hero--blue-photo .hero-bg img { filter: grayscale(1) contrast(1.1); }
 .page--spacious .hero--poster.hero--blue-photo.hero--product { padding-block: var(--space-section); }  /* a section's padding, not the hero's larger one: the screen sets the height, so it needs less room above and below */
-@media (min-width: 64rem) { .hero--blue-photo h1.hero-statement { font-size: var(--text-run); } }  /* home's two-voice statement in the narrow copy column beside the screen: the section-head size, as .hero--navy beside a visual; stacked, it keeps the hero size */
 .hero--blue-photo .hero-bg::after { content: ""; position: absolute; inset: 0; background: var(--color-brand); mix-blend-mode: multiply; }
 .hero--blue-photo::after {
   background:
@@ -1466,10 +1453,19 @@ main > .cta-band--grid:last-child::after {
 .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; text-wrap: pretty; max-width: 52rem; }
 .headline-run span { color: var(--color-muted); font-weight: 600; }
 .section-head--run { max-width: 52rem; }
-.hero .headline-run { font-size: var(--text-run-hero); line-height: 1.05; letter-spacing: -0.03em; max-width: 40rem; margin-bottom: var(--space-4); }
+/* Hero run: every hero's H1, on every page system, is one headline run with one type: the same size, weight, line
+   height and measure whatever the hero's background or layout. The statement takes the hero's loud color and the
+   explanation its softer one: white and --color-on-dark on blue and navy heroes, navy and muted on white and gray ones
+   (.hero--light, .hero--sign). Program heroes put their second parallel claim in the span ("Every BMP inspected.
+   <span>Every fix closed before the next storm.</span>"). There is no separate eyebrow or lead. Beside a visual
+   (.hero-split) the run fills its column. A hero variant may place the run (center it, narrow its column) but never
+   resizes or recolors it. */
+.hero .headline-run { font-size: var(--text-run-hero); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; max-width: 44rem; margin: 0 0 var(--space-4); color: var(--color-on-fill); }
 .hero .headline-run:last-child { margin-bottom: 0; }
-.hero .headline-run em { font-style: normal; color: var(--color-amber-light); }
-.hero .headline-run span { color: var(--color-on-dark); }
+.hero .headline-run span { color: var(--color-on-dark); font-weight: 600; }
+.hero-split .headline-run { max-width: none; }
+:is(.hero--light, .hero--sign) .headline-run { color: var(--color-text); }
+:is(.hero--light, .hero--sign) .headline-run span { color: var(--color-muted); }
 
 /* Product hero (/ldar): the poster hero with copy on the left and product placeholders on the right */
 .hero--poster.hero--product { min-height: 0; padding-block: var(--space-5); grid-template-rows: none; }
@@ -1485,9 +1481,6 @@ main > .cta-band--grid:last-child::after {
    gradient so the white disappears and the sign stands on the gray; stacked below the copy under 64rem. */
 .hero--poster.hero--sign { background: linear-gradient(100deg, var(--color-bg) 0%, var(--color-section-alt) 50%, var(--color-mist) 100%); color: var(--color-text); }
 .hero--sign::before, .hero--sign::after { content: none; }
-.hero--sign .hero-statement { color: var(--color-text); }
-.hero--sign .hero-statement em { color: var(--color-muted); }
-.hero--sign .lead { color: var(--color-body); }
 .hero-sign { margin: 0; justify-self: center; width: min(70%, 18rem); }  /* stacked: a smaller sign under the copy */
 @media (min-width: 64rem) { .hero-sign { width: min(100%, 32rem); } }
 .hero-sign img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
@@ -1519,9 +1512,6 @@ main > .cta-band--grid:last-child::after {
    at a shallow angle so it runs across the whole section, low on the left and rising under the screen on the right.
    Hard stops, no motion. */
 .hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(162deg, transparent 63%, var(--color-surface) 63% 66.5%, transparent 66.5% 67.3%, var(--color-dark) 67.3% 68.1%, var(--color-brand) 68.1% 73.6%, var(--color-amber) 73.6% 74.1%, transparent 74.1% 75%, var(--color-brand-muted) 75% 77%, var(--color-accent-hover) 77% 77.4%, transparent 77.4% 78.6%, var(--color-surface) 78.6% 86%, transparent 86%); }
-.hero--light h1, .hero--light .headline-run { color: var(--color-text); }
-.hero--light .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; }  /* the section-head run size: statement in navy, the rest in muted */
-.hero--light .headline-run span { color: var(--color-muted); }
 /* Anything else in a light hero reads as it would on a white section (the .hero rules are written for blue) */
 .hero--light p, .hero--light .lead { color: var(--color-body); }
 .hero--light a:not(.button) { color: var(--color-link); }
@@ -1590,7 +1580,7 @@ main > .cta-band--grid:last-child::after {
 .hero--desk .loop-toggle { top: var(--space-3); right: var(--space-3); z-index: 3; }  /* the empty corner above the headline */
 @media (min-width: 64rem) { .hero--desk .loop-toggle { top: auto; bottom: var(--space-3); } }  /* bottom right, clear of the callouts */
 @keyframes desk-ribbon { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
-.hero--desk .headline-run { font-size: var(--text-run-hero); line-height: 1.05; letter-spacing: -0.03em; max-width: 34rem; }
+.hero--desk .headline-run { max-width: 34rem; }  /* placement: a narrower column, clear of the screens to its right */
 .hero-desk { position: relative; aspect-ratio: 1; margin: var(--space-4) 0 calc(-1 * var(--space-section-lg)); pointer-events: none; --gx: 15%; --gy: 0px; --gw: 107.5%; }
 .hero-desk-group { position: absolute; left: var(--gx); top: var(--gy); width: min(var(--gw), 58rem); aspect-ratio: 1480 / 1770; transform: rotate(var(--desk-turn)); container-type: inline-size; }  /* the tags scale with the group */
 .hero-desk-item { position: absolute; margin: 0; }
@@ -1795,8 +1785,6 @@ main > .cta-band--grid:last-child::after {
    white, then the muted gray-blue for its explanation. */
 .hero.hero--night { padding-block: var(--space-section-lg); background: var(--color-dark-night); }
 .hero--night::before { content: none; }
-.hero--night .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 52rem; color: var(--color-on-fill); }
-.hero--night .headline-run span { color: var(--color-on-dark-muted); }
 .hero-photo { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
 .hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
 @media (min-width: 64rem) { .hero-photo img { transform: scale(1.18); transform-origin: 0 40%; } }  /* the pump jack right of center, clear of most of the headline */
@@ -1894,7 +1882,6 @@ main > .cta-band--grid:last-child::after {
 .hd-bars rect { fill: var(--color-on-fill); fill-opacity: 0.1; transform-box: fill-box; transform-origin: 50% 100%; }
 .hd-bars rect.is-amber { fill: var(--color-amber); fill-opacity: 0.22; }
 .hd-scan { position: absolute; inset: 0 auto 0 0; width: 28%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-hud-link) 9%, transparent), transparent); transform: translateX(-110%); }
-@media (min-width: 48rem) { .hero--data .headline-run { max-width: 75%; } }  /* 75% of the container, by request (Dec 3, 2026); full width on phones */
 .hero--data:has(> .loop-toggle) .hd-mesh--back { animation: hd-drift-back 120s ease-in-out infinite alternate; }
 .hero--data:has(> .loop-toggle) .hd-front { animation: hd-drift 80s ease-in-out infinite alternate; }
 .hero--data:has(> .loop-toggle) .hd-lit { animation: hd-breathe calc(var(--d) * 2) ease-in-out calc(var(--o) * 2) infinite; }
@@ -1959,10 +1946,6 @@ main > .cta-band--grid:last-child::after {
    from flow.js; --space-overlap until then). Overflow is clip, not hidden: hidden makes the hero a scroll container,
    and the parallax view() timeline would track it instead of the page. */
 .hero--engine > .container { position: relative; z-index: 1; margin-top: var(--space-3); }
-/* The headline as one statement in two voices (after a studio's intro line): upright medium in white, with
-   phrases in Inter's true italic, regular weight, in the softer blue-gray */
-.hero-statement { max-width: 64rem; margin: 0; font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; color: var(--color-on-fill); }
-.hero-statement em { font-style: italic; font-weight: 400; color: var(--color-on-dark-gray); padding-right: 0.04em; }
 @media (max-width: 47.99rem) { .engine-links text { display: none; } }
 /* From 64rem up, two columns: the headline and the industry links (on one row) in a column 40% of the page wide,
    starting at the container's left edge, centered on the art's height; the art in the right two thirds, smaller (at most 44rem,
@@ -2040,8 +2023,8 @@ main > .cta-band--grid:last-child::after {
 /* Navy hero (the home-style pages other than home: /industry, the four industry pages, /pricing): home's
    engine-hero field without the engine. Deep navy falling to near-black, a brand-blue spotlight behind the visual
    on the right, a cyan haze above it and a deep glow under the headline, and the drafting grid faded to a pool
-   around the visual. The H1 is a two-voice .hero-statement (upright white, then <em> phrases in the gray italic);
-   the lead and buttons follow; an optional .hero-visual sits beside it in the usual .split. The grid band
+   around the visual. The H1 is the shared hero run (.hero .headline-run); an optional .hero-visual sits beside it in
+   the usual .split. The grid band
    (.cta-band--grid, cta.grid on /pricing) takes the same field, pool and sweep, so the page ends as it opens. */
 .hero--navy, .cta-band.cta-band--grid {
   background:
@@ -2055,12 +2038,8 @@ main > .cta-band--grid:last-child::after {
   -webkit-mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
   mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%);
 }
-.hero--navy .hero-statement { font-size: var(--text-run); }  /* beside a visual: the section-head size, not home's full width */
-.hero--navy .container:not(.split) .hero-statement { font-size: var(--text-run-hero); }
-.hero--navy .lead { max-width: 36rem; color: var(--color-on-dark); }
-.hero--navy .hero-statement + .lead { margin-top: var(--space-3); }
-/* Run hero (/pricing, over .hero--navy): no lead and no visual, only home's one-paragraph two-voice statement,
-   60% of the container from 48rem, in a tall band with the statement's middle about two-thirds of the way down
+/* Run hero (/pricing, over .hero--navy): no visual, only the hero run,
+   in a tall band with the statement's middle about two-thirds of the way down
    (rows 6fr, the statement, 1fr: the hero's own padding takes part of the space). A slow, dim sweep of cyan light crosses the drafting grid's major lines (::after: the
    same lines as .hero::before, a little brighter, seen only through a soft diagonal band that slides left to right,
    and only inside the grid's pool on the right, away from the headline).
@@ -2070,7 +2049,6 @@ main > .cta-band--grid:last-child::after {
 .hero--run { display: grid; grid-template-rows: 6fr auto 1fr; min-height: 34rem; }
 .hero--run > .container { grid-row: 2; position: relative; z-index: 2; }  /* above the alpha logo where they meet on phones */
 @media (max-width: 47.99rem) { .hero--run { min-height: 26rem; } }
-@media (min-width: 48rem) { .hero--run .hero-statement { max-width: 60%; } }
 .hero--run::after, .cta-band--grid::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
   background-image: linear-gradient(var(--color-grid-glow) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-glow) 1px, transparent 1px);
@@ -2121,7 +2099,6 @@ main > .cta-band--grid:last-child::after {
   background-size: var(--grid-major) var(--grid-major), var(--grid-major) var(--grid-major), var(--grid-minor) var(--grid-minor), var(--grid-minor) var(--grid-minor);
   -webkit-mask-image: radial-gradient(ellipse 38% 58% at 74% 46%, #000, transparent 75%); mask-image: radial-gradient(ellipse 38% 58% at 74% 46%, #000, transparent 75%);
 }
-.hero--light.hero--beacon .headline-run { font-size: var(--text-run-hero); line-height: 1.05; letter-spacing: -0.03em; max-width: 34rem; }
 .hero-beacon { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 @media (max-width: 63.99rem) { .hero-beacon { opacity: 0.35; } }
 .hero-beacon .bc-orbit circle { fill: var(--color-brand-muted); opacity: 0.55; }
@@ -2193,8 +2170,6 @@ main > .cta-band--grid:last-child::after {
 @keyframes gx-flow { to { stroke-dashoffset: -176; } }
 @keyframes gx-ruler { to { transform: translateX(-40px); } }
 @keyframes gx-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
-.hero--gears .headline-run { font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; max-width: 46rem; color: var(--color-on-fill); }  /* the platform heroes' run: white statement, softer explanation */
-.hero--gears .headline-run span { color: var(--color-on-dark); }
 .hero-credit { position: absolute; left: 0; right: 0; bottom: var(--space-3); margin-inline: auto; }  /* the photo credit, lower left (like .stat-wave-credit) */
 .hero-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
 .hero--gears .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
@@ -2718,13 +2693,8 @@ main > .cta-band--grid:last-child::after {
 :is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step, .price-card):nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
 :is(.rail-card, .program-tile, .bento-card, .feature-runs > li, .panel-grid > li, .card, .approach-step, .price-card):nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 
-/* Stage (/oilandgas, as the base of .stage--linked): the statement on the left and its explanation on the right in the softer voice
-   (.stage-head), then a product screen centered on a brand-color panel, running off its foot, with callout cards
+/* Stage (/oilandgas, as the base of .stage--linked): under a split headline run (.headline-run--split), a product screen centered on a brand-color panel, running off its foot, with callout cards
    (title, line, and a tag strip) overlapping the panel's edges; the variant places them. Below 64rem the callouts stack under the screen. */
-.stage-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
-.stage-head h2 { margin: 0; font-size: var(--text-run); line-height: 1.12; letter-spacing: -0.02em; color: var(--color-text); }
-.stage-head p { margin: 0; max-width: 34rem; font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); }
-@media (min-width: 48rem) { .stage-head { grid-template-columns: 1.2fr 1fr; align-items: start; } .stage-head p { justify-self: end; } }
 .stage { position: relative; display: grid; gap: var(--space-3); padding: var(--space-5) var(--space-3) 0; margin-bottom: var(--space-5); overflow: hidden; border-radius: var(--radius-lg);
   background: radial-gradient(40rem 26rem at 92% 8%, color-mix(in srgb, var(--color-amber) 55%, transparent), transparent 65%),
               radial-gradient(36rem 26rem at 0% 100%, color-mix(in srgb, var(--color-hud-link) 45%, transparent), transparent 70%),

@@ -146,8 +146,8 @@ Applies to all new or rewritten copy: page text, headings, buttons, `nav.json`, 
 
 | Element | Pattern |
 |---|---|
-| H1 | Home and Platform systems: "Where X meets Y." (X operational, Y accountability, both concrete), or a two-voice headline run. Program system: two parallel claims, "Every X. *Every Y.*" ("Every BMP inspected. *Every fix closed before the next storm.*") |
-| Headline run (H1, H2, section heads) | A bold sentence-case statement ending in a period, then its explanation in the softer voice (`<span>`, or `<em>` in the hero statement). It replaces a separate eyebrow and lead. Every section head is one, the rules and FAQ sections included: "Built on the permits your sites hold." The FAQ head names who asks ("What security reviewers ask."), never "FAQ" |
+| H1 | Home and Platform systems: "Where X meets Y." (X operational, Y accountability, both concrete), or a two-voice headline run. Program system: two parallel claims, the second in the `<span>` ("Every BMP inspected. <span>Every fix closed before the next storm.</span>"). Every hero H1, on every system, is a `.headline-run` in the one hero type: no eyebrow or lead beside it, and no per-page size or color |
+| Headline run (H1, H2, section heads) | A bold sentence-case statement ending in a period, then its explanation in the softer voice (`<span>`). It replaces a separate eyebrow and lead. Every section head is one, the rules and FAQ sections included: "Built on the permits your sites hold." The FAQ head names who asks ("What security reviewers ask."), never "FAQ" |
 | Closing band | Heading: a "See …" sentence naming what the reader will see in the demo, ending in a period ("See a PHA from setup to sign-off."). Text: one sentence |
 | Menu intro (`nav.json`) | Title: sentence-case statement, no period. Text: one sentence |
 | H3, card title | Sentence-case noun phrase, no period |

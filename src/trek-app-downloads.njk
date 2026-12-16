@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Trek App Downloads | Assetas"
-description: "Download Trek, the Assetas field app, for Android, iOS, and Windows."
+title: "Download Trek for Android, iOS & Windows | Assetas"
+description: "Download Trek, the Assetas field app for offline inspections, tasks, and work orders: Android (aab), iOS (ipa), and Windows (msixupload) builds."
 permalink: /trek-app-downloads.html
 cta:
   heading: "See Trek on your own rounds."
@@ -10,13 +10,12 @@ cta:
 ---
 <section class="hero">
   <div class="container">
-    <h1>Trek App Downloads</h1>
     {#- Files are attached to the GitHub Release named in site.trekRelease; site.trekVersion is read from its tag. -#}
-    <p>Version {{ site.trekVersion }}</p>
+    <h1 class="headline-run">Download Trek. <span>Version {{ site.trekVersion }} of the Assetas field app, for Android, iOS, and Windows.</span></h1>
     <ul class="download-list">
       <li><a href="{{ site.trekRelease }}/Trek_Android.zip">Android (aab)</a></li>
       <li><a href="{{ site.trekRelease }}/Trek_iOS.zip">iOS (ipa)</a></li>
-      <li><a href="{{ site.trekRelease }}/Trek_x64.zip">Microsoft (msixupload)</a></li>
+      <li><a href="{{ site.trekRelease }}/Trek_x64.zip">Windows (msixupload)</a></li>
     </ul>
   </div>
 </section>

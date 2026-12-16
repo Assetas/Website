@@ -6,9 +6,10 @@
 //   (home is "index"). Rerun it when a page's H1 changes, then commit the images.
 //
 // Each card: brand blue with the drafting grid, the white logo, the page's place in the menus (from
-// nav.json, as in its breadcrumb data), and the H1's statement (a headline run's <span> is dropped; a
-// hero statement keeps its <em>, set lighter). base.njk uses the card when the file exists (filter
-// ogImageFor in eleventy.config.js); a page's `ogImage` front matter still wins.
+// nav.json, as in its breadcrumb data), and the H1's headline run: a short run (100 characters or fewer, such
+// as a Program hero's two parallel claims) keeps its <span>, set lighter; a longer one keeps only its bold
+// statement. base.njk uses the card when the file exists (filter ogImageFor in eleventy.config.js); a page's
+// `ogImage` front matter still wins.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -39,7 +40,6 @@ function trail(slug) {
 
 const css = `
   @font-face { font-family: Inter; font-style: normal; font-weight: 300 800; src: url(${font("inter-latin.woff2")}) format("woff2"); }
-  @font-face { font-family: Inter; font-style: italic; font-weight: 400 800; src: url(${font("inter-latin-italic.woff2")}) format("woff2"); }
   * { margin: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; font-family: Inter, sans-serif; color: #fff; background: #006dff; overflow: hidden; }
   .card { position: relative; width: 100%; height: 100%; padding: 64px 80px; display: flex; flex-direction: column;
@@ -55,7 +55,7 @@ const css = `
   .trail::before { content: ""; width: 48px; height: 6px; border-radius: 3px; background: #ffc21a; }
   .trail span + span::before { content: "/"; margin-right: 16px; opacity: 0.6; font-weight: 400; }
   h1 { margin-top: 28px; font-size: var(--size); line-height: 1.08; font-weight: 750; letter-spacing: -0.02em; max-width: 1040px; text-wrap: balance; }
-  h1 em { font-weight: 400; }
+  h1 em { font-style: normal; font-weight: 500; opacity: 0.8; }  /* the run's softer voice */
 `;
 
 const browser = await chromium.launch();
@@ -69,7 +69,9 @@ for (const slug of slugs) {
     const h1 = document.querySelector("main h1") || document.querySelector("h1");
     if (!h1) return "";
     const c = h1.cloneNode(true);
-    c.querySelectorAll("span, br, svg").forEach((n) => n.remove());
+    c.querySelectorAll("br, svg").forEach((n) => n.remove());
+    const short = c.textContent.replace(/\s+/g, " ").trim().length <= 100;
+    c.querySelectorAll("span").forEach((n) => (short ? n.replaceWith(Object.assign(document.createElement("em"), { innerHTML: n.innerHTML })) : n.remove()));
     return c.innerHTML.replace(/\s+/g, " ").trim();
   });
   const t = trail(slug);

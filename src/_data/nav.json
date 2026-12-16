@@ -109,6 +109,6 @@
   ],
   "legal": [
     { "label": "Privacy Policy", "url": "/privacy" },
-    { "label": "Terms of Use", "url": "/terms" }
+    { "label": "Terms of Service", "url": "/terms" }
   ]
 }
