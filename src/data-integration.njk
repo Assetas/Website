@@ -1,0 +1,195 @@
+---
+layout: layouts/base.njk
+title: "Data Integration: Two-Way Sync, API & Webhooks | Assetas"
+description: "Two-way sync with SAP, Maximo, PI, ArcGIS, and Microsoft 365, an open REST API over ten record types, inbound webhooks, and your own IDs kept on every record."
+permalink: /data-integration.html
+pageClass: page--spacious
+sitemap: false
+noindex: true
+cta:
+  heading: "See your ERP and Assetas on one asset record."
+  text: "Thirty minutes with an engineer on the systems you run: what syncs, which way, and on what schedule."
+  button: "Talk to an engineer"
+  second: { button: "See the platform", url: "/platform" }
+  streams: true
+---
+{#- DRAFT, unpublished: not in nav.json, out of the sitemap, noindex. Before it goes live: add it to the Platform
+    menu with an icon (menu/data-integration.svg), give it an art card on home's platform rail and the /assets story
+    rail, a hero variant of its own (it borrows /compliance's streams for now), and drop sitemap and noindex.
+    Data Integration: how data moves in and out of Assetas, both ways. The belief (interoperability: your data moves
+    as freely as your work, your IDs travel with it, and you can take it all at any time); the integration map
+    (.arch, the systems the industry pages name, across sectors); native integrations (to come, from the user); the
+    API; the FAQ; the closing band.
+    Facts: pricingCompare's Integrations group (SCADA & historian, ERP & production accounting one- or two-way, GIS,
+    Microsoft Graph, data warehouse or lake, API & webhooks: add-ons on Professional, included on Enterprise) and
+    "Open-format export" and "Bulk import" (every tier); /reporting's API section; and the v2 OpenAPI document at
+    https://api.assetas.com/swagger/v2/swagger.json (reference: https://api.assetas.com/scalar/): keys from account
+    settings in the X-API-Key header, an apiKey query parameter accepted for callers that can't set headers, HTTPS
+    only (a plain-HTTP request is refused with a 400, not redirected), GET list and by-ID endpoints for ten record
+    types with their child rows, created/changed-after filters and skip/max paging on every list, an externalId on
+    every record and child row, and POST /Webhook/{id}, which runs a scheduled job from a form-encoded or raw body up
+    to 1 MB. Keep in step with it. -#}
+<section class="hero hero--light hero--streams" data-loop>
+  {% include "partials/hero-streams.njk" %}
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where your systems meet one record. <span>Two-way integrations with the ERP, historian, GIS, and identity systems you already run, and an open API for everything else.</span></h1>
+    </div>
+    <div class="hero-visual">
+      <div class="mock" role="img" aria-label="One asset in two systems: compressor K-101 at Elm Ridge Gas Plant, with its SAP equipment number 10004521 kept as its external ID. Asset tag and cost sync from SAP to Assetas, the work order and its parts and labor sync from Assetas back to SAP, and run hours arrive from the PI historian. Last sync 6:00 AM, 3 changes.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>K-101 · Sync</p>
+        <div class="mock-body" aria-hidden="true">
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Asset</dt><dd>Compressor K-101 · Elm Ridge Gas Plant</dd>
+            <dt>External ID</dt><dd>SAP 10004521</dd>
+          </dl>
+          <p class="mock-label" style="margin-top: var(--space-3)">Last sync 6:00 AM · 3 changes</p>
+          <ul class="mock-rules">
+            <li><b>SAP → Assetas</b><span>Asset tag, cost center</span></li>
+            <li class="is-match"><b>Assetas → SAP</b><span>WO-33915, parts, labor</span></li>
+            <li><b>PI → Assetas</b><span>Run hours, 2,014 h</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Your data should move as freely as your work. <span>An operation runs on a dozen systems, and none of them should hold your records hostage, Assetas included. So data moves both ways, keeps your IDs, and leaves whenever you want it.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Both ways, not one</h3><p>The ERP keeps cost and procurement; Assetas keeps the field record. Asset tags, work orders, and costs sync one way or both, so each system holds what it's best at.</p></li>
+      <li><h3>Your IDs travel with the record</h3><p>Every record and every child row carries an external ID, so the SAP equipment number or the PI tag stays the key in both systems.</p></li>
+      <li><h3>Yours to take, any time</h3><p>Bulk-import your registry from a CMMS, ERP, or spreadsheet, and export every record in open formats at any time, not only at renewal.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Connected to the systems you already run. <span>Field and control systems feed the record, enterprise systems sync with it both ways, and identity runs across all of it.</span></h2>
+    </div>
+    {#- Integration map (.arch, documented in main.css): the industry pages' map, across sectors. Each system named
+        here is already named on /oilandgas, /municipality, /defense or /infrastructure; keep them in step. -#}
+    <div class="arch">
+      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
+      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
+
+      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Field · OT</p><h3>SCADA &amp; historian</h3><ul class="tags"><li>OSIsoft PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
+      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
+      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field · Production</p><h3>Well data &amp; production</h3><ul class="tags"><li>WellView</li><li>P2 Merrick</li><li>Enertia</li><li>Quorum WellEz</li><li>Production accounting</li></ul></div>
+      <div class="arch-link arch-link--two" style="grid-area: l2"><span>Wells, volumes, allocations</span></div>
+
+      <div class="arch-hub" style="grid-area: hub">
+        <p class="arch-tier">Assetas</p>
+        <h3>One unifying record</h3>
+        <ul class="tags tags--on-dark"><li>Assets</li><li>Analyses</li><li>Documents</li><li>Tasks &amp; Work Orders</li><li>Smart Forms</li><li>Telemetry</li><li>Compliance</li></ul>
+      </div>
+
+      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Assets, work orders, parts, costs</span></div>
+      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>Oracle EAM</li><li>Infor EAM</li><li>SiteView</li></ul></div>
+      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Locations and files</span></div>
+      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Engineering</p><h3>GIS &amp; documents</h3><ul class="tags"><li>Esri ArcGIS</li><li>SharePoint</li><li>Microsoft 365</li></ul></div>
+
+      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Published data</span></div>
+      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Analytics</p><h3>Data warehouse &amp; BI</h3><ul class="tags"><li>Data warehouse or lake</li><li>BI tools</li><li>REST API</li></ul></div>
+    </div>
+  </div>
+</section>
+
+{#- PLACEHOLDER: native integrations. The user is writing this section: what each native connector does, which way
+    it syncs, and on what schedule. Put it here, between the map and the API, as a headline-run section. -#}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">An open API for everything else. <span>Every core record over REST, documented in OpenAPI, behind keys you generate in your account settings.</span></h2>
+    </div>
+    <ul class="bento bento--query">
+      <li class="bento-card bento-card--wide">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="mock-label">Request</p>
+          <p class="spec-sheet--code"><code>GET https://api.assetas.com/Tasks?changedAfterDate=2026-12-15</code> <code>X-API-Key: ••••••••</code></p>
+          <p class="mock-label">Returns</p>
+          <p class="spec-sheet--code"><code>id</code> <code>externalId</code> <code>status</code> <code>dueDate</code> <code>assets[]</code> <code>labor[]</code> <code>parts[]</code></p>
+        </div>
+        <h3 class="h4">Sync only what changed</h3>
+        <p>Every list filters by created or changed date and pages through results, so a nightly sync pulls yesterday's changes, not the whole registry.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <ul class="mock-sources"><li>Assets</li><li>Analyses</li><li>Contacts</li><li>Documents</li><li>Evaluations</li><li>Forms</li><li>Parts</li><li>Reports</li><li>Tasks</li><li>Telemetry</li></ul>
+        </div>
+        <h3 class="h4">Ten record types, with their children</h3>
+        <p>An asset with its parents, children, and attributes; a task with its parts, labor, and correspondence; an analysis with every result.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-sheet--code"><code>POST /Webhook/{id}</code></p>
+          <ul class="mock-sources"><li>Form-encoded or raw body</li><li>Up to 1 MB</li></ul>
+          <p class="mock-label">Runs the scheduled job</p>
+        </div>
+        <h3 class="h4">Inbound webhooks</h3>
+        <p>Another system posts to a webhook URL, and the scheduled job behind it runs right away, so data arrives when it changes, not on the next pull.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-sheet--code"><code>externalId</code></p>
+          <p class="mock-label">On every record and child row</p>
+        </div>
+        <h3 class="h4">Your keys, on our records</h3>
+        <p>The ID from the system a record came from stays on it, down to each work order's parts and each analysis's results.</p>
+      </li>
+      <li class="bento-card">
+        <div class="mock mock--panel" aria-hidden="true">
+          <p class="spec-sheet--code"><code>X-API-Key</code> <code>HTTPS only</code></p>
+          <p class="mock-label">Plain HTTP refused, not redirected</p>
+        </div>
+        <h3 class="h4">Keys you control</h3>
+        <p>Generate and manage keys in your account settings. A request over plain HTTP is refused with an error rather than redirected, so a mistake shows up at once.</p>
+      </li>
+    </ul>
+    <p class="chapter-links"><a class="text-action text-action--doc" href="https://api.assetas.com/scalar/">Read the API reference&nbsp;↗</a><a class="text-action" href="/reporting">See Reporting</a><a class="text-action" href="/security">See Security</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- FAQ for search depth: every answer restates this page, /pricing, /tasks or the API document. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What IT and data teams ask. <span>How data moves in, moves out, and stays matched.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Do integrations run both ways?</summary>
+        <div><p>Yes, where it makes sense. ERP and production accounting sync one way or both ways, so asset tags, cost, and allocations match. Readings come in from SCADA and historians, and platform data goes out to your data warehouse or lake.</p></div>
+      </details>
+      <details>
+        <summary>How do records stay matched across systems?</summary>
+        <div><p>By your own IDs. Every record and child row carries an external ID, so the equipment number or tag from the source system stays the key on both sides.</p></div>
+      </details>
+      <details>
+        <summary>Can we sync only the changes?</summary>
+        <div><p>Yes. Every API list filters by created or changed date and pages through results, so a scheduled sync pulls only what changed since the last run.</p></div>
+      </details>
+      <details>
+        <summary>Can another system push data into Assetas?</summary>
+        <div><p>Yes. It posts to an inbound webhook, form-encoded or raw up to 1 MB, and the scheduled job behind that webhook runs right away.</p></div>
+      </details>
+      <details>
+        <summary>Can we take all our data with us?</summary>
+        <div><p>Yes, on every plan. Export every record in open formats at any time, not only at renewal.</p></div>
+      </details>
+      <details>
+        <summary>Which plans include integrations?</summary>
+        <div><p>SCADA, ERP, GIS, Microsoft Graph, the data warehouse, and the API and webhooks are add-ons on Professional and included on Enterprise. Bulk import and open-format export are on every plan. See <a class="text-link" href="/pricing">pricing</a>.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

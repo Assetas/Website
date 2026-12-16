@@ -1,0 +1,241 @@
+---
+layout: layouts/base.njk
+title: "Asset Maintenance: Preventive to Predictive | Assetas"
+description: "Maintenance plans for every asset: parameters, frequency, estimated labor, and spare parts, run as preventive, condition-based, or predictive maintenance."
+permalink: /work.html
+pageClass: page--spacious
+sitemap: false
+noindex: true
+cta:
+  heading: "See a compressor's maintenance plan from run hours to work order."
+  text: "Thirty minutes on one of your assets: its schedule, the readings that open condition-based work, and the history it builds."
+  second: { button: "See the platform", url: "/platform" }
+---
+{#- DRAFT, unpublished: not in nav.json, out of the sitemap, noindex. Before it goes live: add it to the Platform
+    menu with an icon (menu/work.svg), give it an art card on home's platform rail and the /assets story rail,
+    a hero variant of its own, and drop sitemap and noindex.
+    Maintenance: the plan for each asset (its parameters, frequency, estimated labor to repair, and the spare parts it
+    needs), run as preventive, condition-based, or predictive maintenance, plus spare parts management. /tasks is
+    where the work is issued: a task is generated to issue the work order for each maintenance, repair, or overhaul
+    (MRO). /workflows is the rules that open and route it. Keep the three from repeating.
+    Spare parts come from pricingCompare "Parts & inventory" (Enterprise) and the API's Part and PartAsset schemas:
+    SKU, manufacturer and manufacturer part number, unit of measure, cost, tracking code, and per storage location
+    the quantity on hand, a reserve quantity, and a reorder quantity. The parts card (BK-2210) is sample data. Facts come from the site (pricingCompare "Recurring schedules", "Criticality &
+    condition scoring", "Work orders", "Parts & inventory", "Telemetry", "Reading quality flags", "Anomaly Assistant";
+    /tasks' sensor alarms; /platform's P-F interval and its warning signs in order; /assets' failure history) and
+    from the v2 API's Task schema (https://api.assetas.com/swagger/v2/swagger.json): priority, status, start, due,
+    and close dates, labor by role with estimated and actual hours, parts with estimated and actual quantities, and
+    correspondence. Assetas makes no predictive-maintenance claim here: the page says it builds the history a
+    predictive model needs. The hero card is /workflows' drawn maintenance card (sample data). -#}
+<section class="hero hero--light">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where the maintenance plan meets the machine. <span>Define each asset's maintenance once: what to check, how often, the labor to repair it, and the spare parts it needs. Assetas issues the work when it comes due.</span></h1>
+    </div>
+    <div class="hero-visual">
+      <img fetchpriority="high" src="/static/img/workflows/case-maintenance.webp" width="622" height="432" alt="Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant, 2 open: runtime at 2,000 hours opened a preventive work order (done), a vibration alarm opened a condition-based work order (open), next interval at 4,000 hours (scheduled).">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Run to failure is still a plan. Just an expensive one. <span>Most maintenance programs mean to be preventive and end up reactive, because the schedule, the readings, and the history live in different places.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Schedules no one trusts</h3><p>A PM calendar in a spreadsheet drifts from the equipment it covers. Here the interval is set on the asset and the work order opens itself.</p></li>
+      <li><h3>Readings no one acts on</h3><p>A vibration trend in the historian doesn't open a work order. Here an alarm on the asset does.</p></li>
+      <li><h3>History no one can use</h3><p>“Replaced bearing” in a free-text note can't be counted. Here each job keeps its asset, parts, labor, and dates as data.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Define the maintenance once. <span>Each asset, or each model in your fleet, carries its maintenance plan: what to check, how often, what the repair takes, and which parts it uses.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>Parameters<span>What to check</span></dt><dd>The readings, inspections, and limits that say the asset needs work, from oil pressure to a vibration threshold.</dd></div>
+      <div class="spec-row"><dt>Frequency<span>How often</span></dt><dd>By calendar, runtime hours, or mileage, or when a condition calls for it, set by the asset's criticality.</dd></div>
+      <div class="spec-row"><dt>Estimated labor<span>What the repair takes</span></dt><dd>Hours by role for each job, so the planner knows the crew a week of work needs before it starts.</dd></div>
+      <div class="spec-row"><dt>Spare parts<span>What it uses</span></dt><dd>The parts and quantities each job needs, checked against what's in stock.</dd></div>
+      <div class="spec-row"><dt>Procedure<span>How it's done</span></dt><dd>The manufacturer's procedure and drawings, filed as <a class="text-link" href="/documents">documents</a> on the job.</dd></div>
+    </dl>
+    <ul class="feature-runs feature-runs--thirds" style="margin-top: var(--space-5)">
+      <li><h3>The plan comes due</h3><p>An interval passes, a meter reaches its hours, or a reading crosses its limit.</p></li>
+      <li><h3>A task issues the work order</h3><p>A <a class="text-link" href="/tasks">task</a> is generated to issue the work order for the maintenance, repair, or overhaul, with the plan's labor, parts, and procedure on it.</p></li>
+      <li><h3>Actuals come back</h3><p>Actual hours and parts used are recorded against the estimate, on the asset, so the next plan is closer.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Three strategies, one asset record. <span>Run each asset on the strategy its criticality calls for, and move it up as the data allows.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--formats stat-row--start">
+      <li><p class="stat-word">Preventive</p><p>Work on a calendar, runtime-hour, or mileage interval, opened on its date with its due date.</p></li>
+      <li><p class="stat-word">Condition</p><p>Work opened when a reading, an alarm, or an inspection finding says the asset needs it.</p></li>
+      <li><p class="stat-word">Predictive</p><p>The failure, runtime, parts, and labor history a model needs to forecast the next failure.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Preventive work that opens itself. <span>Set the interval once on the asset. When it comes due, a task issues the work order with its labor, parts, and procedure attached.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Calendar, runtime hours, or mileage</h3><p>Monthly lubrication, a 2,000-hour compressor service, a 5,000-mile fleet PM, each on the interval that fits the machine.</p></li>
+        <li><h3>Frequency by criticality</h3><p>Safety, operational, and regulatory impact score each asset and set how often it's inspected and how urgent its work is.</p></li>
+        <li><h3>Procedures on the job</h3><p>The manufacturer's procedure and drawings attached to the <a class="text-link" href="/tasks">work order</a>, opened offline in <a class="text-link" href="/trek">Trek</a>.</p></li>
+      </ul>
+    </div>
+    <div class="capability-media">
+      <div class="mock" role="img" aria-label="Preventive schedule for compressor K-101 at Elm Ridge Gas Plant, criticality high: oil and filter change every 2,000 runtime hours, done at 2,000; bearing lubrication monthly, due Dec 1; full overhaul every 4,000 hours, scheduled at 4,000.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>K-101 · Preventive schedule</p>
+        <div class="mock-body" aria-hidden="true">
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Asset</dt><dd>Compressor K-101 · Elm Ridge Gas Plant</dd>
+            <dt>Criticality</dt><dd><span class="mock-chip mock-chip--amber">High</span></dd>
+          </dl>
+          <ul class="mock-timeline mock-timeline--due" style="margin-top: var(--space-3)">
+            <li class="is-done">Oil &amp; filter change<span>Every 2,000 h</span><span class="mock-chip">Done at 2,000 h</span></li>
+            <li class="is-now">Bearing lubrication<span>Monthly</span><span class="mock-chip">Due Dec 1</span></li>
+            <li>Overhaul<span>Every 4,000 h</span><span class="mock-chip">At 4,000 h</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="capability-media">
+      <div class="mock" role="img" aria-label="Warning signs on a rotating asset, in the order they usually appear before functional failure: ultrasound, vibration, oil analysis, audible noise, then heat to touch. A vibration alarm on compressor K-101 opened a condition-based work order.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>K-101 · Warning signs before failure</p>
+        <div class="mock-body" aria-hidden="true">
+          <ul class="mock-timeline">
+            <li class="is-done">Ultrasound</li>
+            <li class="is-now">Vibration alarm · work order opened</li>
+            <li>Oil analysis</li>
+            <li>Audible noise</li>
+            <li>Heat to touch</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Condition-based work inside the P-F interval. <span>Condition drops long before a pump or compressor stops. Catch it at the first warning sign and the repair is planned work, not a breakdown.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Alarms open work</h3><p>A vibration alarm or a sensor code opens condition-based work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
+        <li><h3>Drift caught early</h3><p>The <a class="text-link" href="/ai">Anomaly Assistant</a> flags drift and upsets on every sensor, around the clock.</p></li>
+        <li><h3>Findings open work</h3><p>A failed answer on an inspection <a class="text-link" href="/forms">form</a> opens its corrective work order, with the form linked as its trigger.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">The right part on the shelf. <span>Spare parts are stocked by storage location and drawn down by the work orders that use them, so a planned repair doesn't wait on a part no one reordered.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Every part, identified</h3><p>SKU, manufacturer and manufacturer part number, unit of measure, cost, and a tracking code for barcode or QR scans.</p></li>
+        <li><h3>Stock by location</h3><p>On-hand, reserve, and reorder quantities for each warehouse, truck, or site that holds the part.</p></li>
+        <li><h3>Drawn down by the work</h3><p>Parts planned on the work order, then the actual quantity used, come off the stock of the location they came from.</p></li>
+        <li><h3>Spend on the asset</h3><p>Each part used stays in the asset's history with its cost, so what a machine consumes shows up beside its failures.</p></li>
+      </ul>
+    </div>
+    <div class="capability-media">
+      <div class="mock" role="img" aria-label="Spare part BK-2210, compressor bearing kit, each, 1,240 dollars. Stock by location: Elm Ridge warehouse 6 on hand, 2 reserve, reorder at 4; Truck 14, 1 on hand; Dry Creek yard 0 on hand, below its reorder quantity of 2. Planned on work order WO-34102 for compressor K-101, quantity 2.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Part · BK-2210</p>
+        <div class="mock-body" aria-hidden="true">
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Part</dt><dd>Compressor bearing kit</dd>
+            <dt>Unit · cost</dt><dd>Each · $1,240</dd>
+          </dl>
+          <p class="mock-label" style="margin-top: var(--space-3)">Stock by location</p>
+          <ul class="mock-rules">
+            <li><b>Elm Ridge warehouse</b><span>6 on hand · 2 reserve · reorder at 4</span></li>
+            <li><b>Truck 14</b><span>1 on hand</span></li>
+            <li class="is-match"><b>Dry Creek yard</b><span>0 on hand · reorder at 2</span></li>
+          </ul>
+          <p class="mock-label">Planned</p>
+          <p><span class="mock-chip">WO-34102 · K-101 · qty 2</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Predictive starts with a history you can count. <span>A model is only as good as the record it learns from. Every job in Assetas lands on the asset as structured data, so the history is ready when your reliability team is.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>The asset<span>What failed</span></dt><dd>Type, manufacturer, model, serial number, in-service date, and its place in the <a class="text-link" href="/assets">asset hierarchy</a>, so failures compare across a fleet of the same model.</dd></div>
+      <div class="spec-row"><dt>Runtime &amp; readings<span>How it ran</span></dt><dd>Run hours and sensor readings on the asset, each flagged when it's estimated, an error, or overridden, with the original kept.</dd></div>
+      <div class="spec-row"><dt>The work<span>What was done, and when</span></dt><dd>Type, priority, status, and start, due, and close dates on every work order, preventive or corrective.</dd></div>
+      <div class="spec-row"><dt>Parts &amp; labor<span>What it cost</span></dt><dd>Parts with estimated and actual quantities, and labor by role with estimated and actual hours.</dd></div>
+      <div class="spec-row"><dt>Condition &amp; criticality<span>Why it matters</span></dt><dd>Condition and criticality scores from inspections, and the findings that changed them.</dd></div>
+      <div class="spec-row"><dt>Out to your models<span>Your data, your tools</span></dt><dd>Every task, asset, and reading through the <a class="text-link" href="/data-integration">API</a> or your data warehouse, changes only, for the tools your reliability and data teams already use.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Outcome: the client time study figure also on /tasks, /industry and /oilandgas, credited the same way. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Fewer late work orders. <span>When every job has a schedule, an owner, and a due date on the asset, late work shows up early.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- FAQ for search depth: every answer restates this page, /tasks, /platform, /pricing or the API document. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What maintenance managers ask. <span>How schedules, condition-based work, and the history fit together.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>How is this different from Tasks &amp; Work Orders?</summary>
+        <div><p>This page is the maintenance plan: each asset's parameters, frequency, estimated labor, and spare parts. <a class="text-link" href="/tasks">Tasks &amp; Work Orders</a> is how the work is issued: a task is generated to issue the work order for each maintenance, repair, or overhaul, with its owner, due date, and the form that closes it.</p></div>
+      </details>
+      <details>
+        <summary>Can preventive work run on runtime hours?</summary>
+        <div><p>Yes. Set the interval by calendar, runtime hours, or mileage, and each work order is created on its date with its due date.</p></div>
+      </details>
+      <details>
+        <summary>Do you predict failures?</summary>
+        <div><p>Assetas builds the record prediction depends on: failures, runtime, readings, parts, and labor on each asset as structured data. The Anomaly Assistant flags drift on every sensor today, and the full history is yours to model through the API or your data warehouse.</p></div>
+      </details>
+      <details>
+        <summary>Are spare parts and labor tracked?</summary>
+        <div><p>On Enterprise, spare parts are stocked by location with reorder quantities, and parts and labor go on the work order, estimated and actual, drawing stock down as they're used. See <a class="text-link" href="/pricing">pricing</a>.</p></div>
+      </details>
+      <details>
+        <summary>Does it replace our CMMS?</summary>
+        <div><p>Either way works. Bring your registry in from an existing CMMS, ERP, or spreadsheet, or keep your ERP and sync with it one way or both ways, so asset tags, cost, and procurement data match.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}
