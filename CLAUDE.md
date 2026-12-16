@@ -27,7 +27,7 @@ node tools/og-images.mjs [slug ...]  # share cards from each page's H1; build fi
 
 - **`check`** reports broken internal links and assets, pages wider than 390 px, and a broken 404 page. There are no unit tests. CI runs it on every push and PR to `main`, and a failure blocks the deploy.
 - **Ports:** `check` and `audit` default to `localhost:8080`. The `site` server in `.claude/launch.json` runs on 8090: `npm run check -- --base http://localhost:8090/Website/`.
-- `check` and `audit` crawl `sitemap.xml`, so check `sitemap: false` pages (`/design-system`, `/contact-thanks`) by hand.
+- `check` and `audit` crawl `sitemap.xml`, so check `sitemap: false` pages (`/design-system`, `/contact-thanks`, `/trek-app-downloads`) by hand.
 - `import-media` makes images WebP (`--sharpen` for UI screenshots) and videos an H.264 mp4 plus a jpg poster. Import every image and video with it.
 - Rerun `og-images` for any page whose H1 changes, and commit the cards.
 - **Skills:** `github-pages-usage` (size against the Pages limits) and `review-seo` (ranks SEO fixes; reports only).

@@ -52,7 +52,7 @@ Score each suggestion as **Impact × Reach ÷ Effort**, rounded to one decimal. 
 - **Reach:** 3 the template (every page), the home page, or 5+ money pages · 2 one to four money pages · 1 supporting or legal pages only.
 - **Effort:** 1 a front-matter or template line, or one sentence on one page · 2 a section of copy, the same edit across several pages, a component, or new structured data · 3 new content or media, or it waits on facts or a decision from someone else.
 
-Money pages are the home page, `/pricing`, and every page in the Industries, Programs and Platform menus of `src/_data/nav.json`, each menu's own page included (`/industry`, `/programs`, `/platform`). Legal pages are `/privacy` and `/terms`. Every other public page is a supporting page (`/about`, `/contact`, `/ldar-rule-map`, `/trek-app-downloads`). When one fix touches pages of different kinds, set Reach from the money pages it touches.
+Money pages are the home page, `/pricing`, and every page in the Industries, Programs and Platform menus of `src/_data/nav.json`, each menu's own page included (`/industry`, `/programs`, `/platform`). Legal pages are `/privacy` and `/terms`. Every other public page is a supporting page (`/about`, `/contact`, `/ldar-rule-map`). When one fix touches pages of different kinds, set Reach from the money pages it touches.
 
 The formula is meant to put cheap fixes first: a one-line template change at impact 2 can outrank a copy rewrite at impact 4. That is the "value" in impact and value. When it happens high in the list, say so, so the reader doesn't take the order for a mistake.
 
