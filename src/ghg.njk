@@ -10,14 +10,21 @@ cta:
   text: "Thirty minutes on your sources, methods, and field events, with one of your blowdowns or unloadings worked through on the record."
 ---
 {#- The GHG reporting program page (Program system), for environmental leads, engineers, and executives. Order: the
-    poster hero with a calculation screen; the methods strip; the problem (regulatory figures over the workload curve);
-    calculated monthly (bento: the monthly chart, then one well blowdown's calculation card); every number shown with its work (calc rail: one
-    blowdown worked through, then the product screens); the hard field events as engineering drawings; every source with its rule and method (spec sheet); the outcome (two sourced client figures, as on /emissions); the
-    onboarding steps (approach); FAQ; the closing band.
+    poster hero with a calculation screen; the oil & gas logo ticker; the methods strip; the problem (regulatory
+    figures over the workload curve); calculated monthly (bento: the monthly chart, one liquids unloading's calculation
+    card, the reporting threshold, and the filing timeline); the outcome (two sourced client figures, as on /emissions),
+    as early proof; every number shown with its work (calc rail: one compressor blowdown worked through, then the
+    product screens); the hard field events as engineering drawings; every source with its rule and method (spec
+    sheet); the onboarding steps (approach); FAQ, which backs the strip's ESRS, SECR, and ISSB tags; the closing band.
+    The chart, the threshold card, and the timeline read as of mid-December: the year is still being calculated
+    (Jan to Dec is the current step), and review and submission come next.
     Regulatory facts were checked against the eCFR text of 40 CFR 98 as of Dec 4, 2026, and the Federal Register
     through Dec 7, 2026; recheck the deadline FAQ whenever EPA acts on the September 2025 reconsideration proposal.
+    Deadlines (rechecked Dec 16, 2026): RY2025 on March 10, 2027 (interim final rule, 91 FR 65112, Oct 14, 2026, which
+    covers RY2025 only); RY2026 on the usual March 31, 2027 under 98.3(b). The bento's filing timeline (RY2026,
+    submitted Mar 15) and the onboarding mock (RY2026) sit inside it; keep them in step with the FAQ.
     The blowdown figures are illustrative but computed exactly, with Table A-1 GWPs: the compressor blowdown BD-1187 on
-    the calc sheet by W-14A, then W-35 and W-36; the well blowdown BD-1214 in the bento by W-8, then the same two (its
+    the calc sheet by W-14A, then W-35 and W-36; the liquids unloading LU-1214 in the bento by W-8, then the same two (its
     own comment shows the working). If an input changes, recompute that event's figures. -#}
 <section class="hero hero--poster hero--product hero--blue-photo">
   <div class="hero-bg" aria-hidden="true">
@@ -30,6 +37,15 @@ cta:
     <div class="event-hero">
       <img class="event-hero-shot" src="/static/img/ghg/hero-blowdown-calc.webp" width="1600" height="795" alt="A compressor blowdown calculation in Assetas: ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, with the Eq. W-14A volume formula converted to tons of ethane, shown as entered and formatted with units.">
     </div>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    {#- The oil & gas logo ticker, as on /ldar: proof straight under the hero. -#}
+    <p class="logo-strip-title">Trusted by leading operators</p>
+    {%- set logoSectors = ["oil-gas"] %}
+    {% include "partials/logo-ticker.njk" %}
   </div>
 </section>
 
@@ -85,15 +101,15 @@ cta:
     <ul class="bento bento--top">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
-          <h3 class="h4">Month by month, source by source</h3>
-          <p>Calculations run as data arrives: fuel use, throughput, upset flaring, and blowdowns, every month.</p>
+          <h3 class="h4">A running total, month by month</h3>
+          <p>Fuel use, throughput, flaring, and unloadings are calculated as the data arrives, so each month closes with its own total.</p>
         </div>
         {#- Drawn monthly chart (.month-bars), the same basin and year as the threshold card below: the twelve months
-            sum to its 38,400 tCO₂e (December is month to date). November, the highest, holds BD-1214's 12.3 tCO₂e
+            sum to its 38,400 tCO₂e (December is month to date). November, the highest, includes LU-1214's 12.3 tCO₂e
             (3,800 + 12.3). Change a month and rebalance December so the total still matches; keep the aria-label in step. -#}
         <figure class="bento-card-shot month-bars" data-play-once style="--max: 5000">
           <figcaption class="month-bars-head"><span class="mock-label">595 - Piceance Basin · RY2026, tCO₂e by month</span><b class="month-bars-total">38,400 tCO₂e to date</b></figcaption>
-          <div class="month-bars-plot" role="img" aria-label="Monthly emissions for the 595 Piceance Basin facility in reporting year 2026, in metric tons CO2e: January 3,180, February 2,960, March 3,240, April 3,050, May 3,310, June 3,420, July 3,560, August 3,490, September 3,330, October 3,600, November 3,812.3, the highest, including 12.3 from the BD-1214 well blowdown on November 18, and December 1,447.7 to date. 38,400 in all.">
+          <div class="month-bars-plot" role="img" aria-label="Monthly emissions for the 595 Piceance Basin facility in reporting year 2026, in metric tons CO2e: January 3,180, February 2,960, March 3,240, April 3,050, May 3,310, June 3,420, July 3,560, August 3,490, September 3,330, October 3,600, November 3,812.3, the highest, including 12.3 from the LU-1214 liquids unloading on November 18, and December 1,447.7 to date. 38,400 in all.">
             <span class="month-bars-grid" style="--t: 0"><b>0</b></span>
             <span class="month-bars-grid" style="--t: 1000"><b>1,000</b></span>
             <span class="month-bars-grid" style="--t: 2000"><b>2,000</b></span>
@@ -109,20 +125,20 @@ cta:
             <div class="month-bars-col" style="--v: 3490; --i: 7"><span class="month-bars-val">3,490</span><span class="month-bars-bar"></span><small>Aug</small></div>
             <div class="month-bars-col" style="--v: 3330; --i: 8"><span class="month-bars-val">3,330</span><span class="month-bars-bar"></span><small>Sep</small></div>
             <div class="month-bars-col" style="--v: 3600; --i: 9"><span class="month-bars-val">3,600</span><span class="month-bars-bar"></span><small>Oct</small></div>
-            <div class="month-bars-col is-peak" style="--v: 3812.3; --i: 10"><span class="month-bars-note">+12.3 tCO₂e · BD-1214 well blowdown, Nov 18</span><span class="month-bars-val">3,812.3</span><span class="month-bars-bar"></span><small>Nov</small></div>
+            <div class="month-bars-col is-peak" style="--v: 3812.3; --i: 10"><span class="month-bars-note">Includes LU-1214, 12.3 tCO₂e</span><span class="month-bars-val">3,812.3</span><span class="month-bars-bar"></span><small>Nov</small></div>
             <div class="month-bars-col is-partial" style="--v: 1447.7; --i: 11"><span class="month-bars-val">1,447.7</span><span class="month-bars-bar"></span><small>Dec</small></div>
           </div>
         </figure>
       </li>
       <li class="bento-card">
-        {#- One well blowdown's calculation card (.event-card), floating on the panel's glow: the illustrative BD-1214,
+        {#- One liquids unloading's calculation (.event-card), set on the panel's glow like the cards beside it: the illustrative LU-1214,
             liquids unloading on a well without a plunger lift, dated when it was logged. Its 12.3 tCO₂e is the November
             callout in the monthly chart above. Computed exactly: W-8 gives 25,000.2 + 2,175 = 27,175 scf; at the basin
             average gas analysis (CH₄ 0.841, CO₂ 0.012, as the calc sheet below), W-35 and W-36 give 0.439 t CH₄ and
             0.017 t CO₂; × GWP 28 + CO₂ = 12.3 tCO₂e. Change an input and recompute the card and the chart. -#}
         <div class="mock mock--panel">
-          <div class="mock event-card">
-            <p class="mock-label">Well blowdown · BD-1214 · Nov 18, 2026</p>
+          <div class="event-card">
+            <p class="mock-label">Liquids unloading · LU-1214 · Nov 18, 2026</p>
             <p class="event-card-title">Well PB 12-4, no plunger lift</p>
             <dl class="mock-fields mock-fields--filled">
               <dt>Casing diameter, CD</dt><dd>4.0 in</dd>
@@ -138,35 +154,59 @@ cta:
           </div>
         </div>
         <h3 class="h4">Calculated as it happens</h3>
-        <p>A well blowdown is calculated and recorded the day it's logged, not rebuilt from field notes at year-end.</p>
+        <p>Each liquids unloading is calculated and recorded the day it's logged, not rebuilt from field notes at year-end.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
           <div class="mock-stack">
             <p class="mock-label">595 - Piceance Basin · RY2026 to date</p>
-            {#- The bar's scale runs to 50,000 tCO₂e: 38,400 is 76.8%, the 25,000 threshold 50%. 38,400 − 25,000 = 13,400
-                over. Change one figure and recompute the rest. -#}
-            <p class="mock-chip-row"><span class="mock-chip">38,400 tCO₂e</span><span class="mock-chip mock-chip--amber">13,400 over</span></p>
-            <div class="mock-limit" style="--w: 76.8%; --limit: 50%">
+            {#- The bar's scale runs to 50,000 tCO₂e: 38,400 is 76.8%, the 25,000 reporting threshold (98.231(a)) 50%.
+                Past the threshold means the facility reports under subpart W, not an exceedance, so nothing calls it
+                "over". The total's chip sits above the bar where the fill ends. Change one figure and recompute the rest. -#}
+            <div class="mock-limit mock-limit--value" style="--w: 76.8%; --limit: 50%">
+              <span class="mock-chip mock-limit-value">38,400 tCO₂e</span>
               <span class="mock-track"><span></span><span class="mock-track-over"></span></span>
               <i class="mock-limit-line"></i>
-              <span class="mock-limit-label">25,000 threshold</span>
+              <span class="mock-limit-label">25,000 reporting threshold</span>
             </div>
+            {#- The facility's subpart W attributes, as on its record in Assetas (the onboarding step 1 screen). -#}
+            <dl class="mock-fields mock-fields--filled">
+              <dt>Industry segment</dt><dd>Onshore petroleum and natural gas production [98.230(a)(2)]</dd>
+              <dt>Basin</dt><dd>595 - Piceance Basin</dd>
+              <dt>Sub-basin</dt><dd>Garfield, CO (45)</dd>
+              <dt>Formation type</dt><dd>Other tight reservoir rock</dd>
+              <dt>Owner/operator</dt><dd>Assetas Exploration</dd>
+            </dl>
           </div>
         </div>
         <h3 class="h4">Threshold in view</h3>
-        <p>Each facility's running total against 25,000 metric tons CO₂e, long before year-end decides it for you.</p>
+        <p>Each facility's running total against the 25,000 metric ton CO₂e reporting threshold, long before year-end decides it for you.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
           <div class="mock-stack">
             <p class="mock-label">595 - Piceance Basin · RY2026 filing</p>
-            <ol class="mock-timeline mock-timeline--due"><li class="is-done">Jan–Dec <span>Calculated monthly</span></li><li class="is-now">Feb <span class="mock-chip mock-chip--amber">Under review</span></li><li>Feb 28 <span>Certification</span></li><li>Mar 15 <span>e-GGRT upload</span></li></ol>
+            <ol class="mock-timeline mock-timeline--due"><li class="is-now">Jan–Dec <span class="mock-chip mock-chip--amber">Calculated monthly</span></li><li>Feb <span>Review</span></li><li>Feb 28 <span>Designated representative sign-off</span></li><li>Mar 15 <span>Certified and submitted in e-GGRT</span></li></ol>
           </div>
         </div>
         <h3 class="h4">Filing season is review</h3>
         <p>December closes like every other month. What's left is review, certification, and submission.</p>
       </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  {#- Outcome: the two sourced client figures also on /emissions, credited the same way. The nine months are from
+      static/files/smart-forms-case-study.pdf (Feb 2025), whose month 9 moved emissions metrics to automated
+      calculations and reporting to the state regulator. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Off paper, onto the record. <span>What changed for operators who moved their emissions work onto the asset record.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">9 months</p><p>from paper inspections to automated emissions calculations and state reporting</p><p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p></li>
+      <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
     </ul>
   </div>
 </section>
@@ -381,21 +421,6 @@ cta:
   </div>
 </section>
 
-<section class="section">
-  {#- Outcome: the two sourced client figures also on /emissions, credited the same way. The nine months are from
-      static/files/smart-forms-case-study.pdf (Feb 2025), whose month 9 moved emissions metrics to automated
-      calculations and reporting to the state regulator. -#}
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Calculated as it happens, filed without the rebuild. <span>What changed for operators who moved their emissions work onto the asset record.</span></h2>
-    </div>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">9 months</p><p>from paper inspections to automated emissions calculations and state reporting</p><p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p></li>
-      <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
-    </ul>
-  </div>
-</section>
-
 <section class="section" id="onboarding">
   <div class="container">
     {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. -#}
@@ -428,7 +453,7 @@ cta:
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Review, certify, and submit. <span>Exception reports clear data gaps and errors first; your designated representative certifies in e-GGRT.</span></h3></div>
           <div class="approach-shot mock">
-            <p class="mock-label">Reporting year 2025 · Ready to certify</p>
+            <p class="mock-label">Reporting year 2026 · Ready to certify</p>
             <ul class="mock-rules">
               <li>Open exceptions <b>0</b></li>
               <li>Invalid results <b>0</b></li>
@@ -450,7 +475,7 @@ cta:
     <div class="faq">
       <details>
         <summary>EPA proposed suspending subpart W. Why calculate monthly now?</summary>
-        <div><p>The September 2025 reconsideration proposal is not final, so the program stays in effect, and reporting year 2025 reports are due March 10, 2027 under 98.3(b)(6). State inventories, permits, and buyers read the same equipment either way.</p></div>
+        <div><p>The September 2025 reconsideration proposal is not final, so the program stays in effect. Reporting year 2025 reports are due March 10, 2027 under 98.3(b)(6), and reporting year 2026 reports by the usual March 31, 2027. State inventories, permits, and buyers read the same equipment either way.</p></div>
       </details>
       <details>
         <summary>Which calculation methods do you support?</summary>
@@ -467,6 +492,11 @@ cta:
       <details>
         <summary>Who certifies the report?</summary>
         <div><p>Your designated representative, in e-GGRT. We prepare the calculations and the record behind every figure, so the review before certification is a check, not a rebuild.</p></div>
+      </details>
+      <details>
+        {#- Backs the ESRS, SECR, and ISSB tags in the strip; the claim is /emissions' "ESG disclosure" output. -#}
+        <summary>Do the same figures serve ESRS, SECR, or ISSB disclosure?</summary>
+        <div><p>Yes. Scope 1 and 2 come from the same operational record as your GHG report, not estimated from spend, plus the Scope 3 categories you can substantiate. Your sustainability disclosure and your regulatory filing start from the same numbers. <a href="/emissions">See Emissions</a>.</p></div>
       </details>
       <details>
         <summary>Can we start from last year's filed inventory?</summary>
