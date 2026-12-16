@@ -13,9 +13,10 @@ cta:
   streams: topo
 videos: ["trek-overview"]
 ---
-{#- Laid out after /assets, varied: the dark topo hero (headline only); why Trek (three runs); a field round as stacking cards (.approach, Dec 3, 2026); the overview video becomes a tour (.tour, tour.js)
-    with its chapters beside it; the field spec as a spec sheet (.spec-sheet) on the gray band; the download codes;
-    the closing band. Chapter times (data-t, data-tour-end) were read from the cuts in trek-overview.mp4 (104 s);
+{#- Laid out after /assets, varied: the dark topo hero (headline only); why Trek (three runs); a field round as stacking cards (.approach); the
+    overview video as a tour (.tour, tour.js) with its chapters beside it, so the two how-it-works sections sit together;
+    the use cases; the outcome (Laramie Energy's figures); the field spec as a spec sheet (.spec-sheet) on the gray
+    band; the download codes; the FAQ; the closing band. Chapter times (data-t, data-tour-end) were read from the cuts in trek-overview.mp4 (104 s);
     re-time them if the video changes. The spec rows come from the video (tasks, evaluations, data types, documents)
     and from /forms (offline sync, versions, field-level security); keep them in step. -#}
 <section class="hero hero--night hero--topo" data-loop>
@@ -48,7 +49,7 @@ videos: ["trek-overview"]
       work, and the corrective action and escalation Workflow Automation runs on what crews file (as on /workflows). -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Built for the crew that's never at a desk. <span>Wellsites, pipeline right-of-way, remote pump stations, and hangars. Trek puts the task, the form, and the next step in the crew's hand, signal or not.</span></h2>
+      <h2 class="headline-run">Built for the crew that's never at a desk. <span>Wellsites, pipeline right-of-way, remote pump stations, and hangars: no desk, and often no signal. Trek puts the task, the form, and the next step in the crew's hand anyway.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Digital from the first reading</h3><p>Readings, photos, and signatures go in at the asset, timestamped and geotagged. Nothing to re-key at the office.</p></li>
@@ -130,6 +131,36 @@ videos: ["trek-overview"]
 </section>
 
 <section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A field shift in Trek. <span>Pick a chapter to jump the tour.</span></h2>
+    </div>
+    <div class="tour" data-tour data-tour-end="94">
+      <div class="tour-stage">
+        <div class="media media--video">
+          <video autoplay muted loop playsinline controls poster="/static/video/trek-overview.jpg" width="1280" height="720">
+            <source src="/static/video/trek-overview.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+      <ol class="tour-chapters">
+        <li data-t="6"><span class="tour-step"><span class="tour-time">0:06</span><span class="tour-topic">Home</span><span class="tour-title">Tasks, evaluations, drafts, and documents</span></span></li>
+        <li data-t="11"><span class="tour-step"><span class="tour-time">0:11</span><span class="tour-topic">Offline</span><span class="tour-title">Keeps working with no signal</span></span></li>
+        <li data-t="16"><span class="tour-step"><span class="tour-time">0:16</span><span class="tour-topic">Platforms</span><span class="tour-title">Android, iOS, and Windows</span></span></li>
+        <li data-t="20.5"><span class="tour-step"><span class="tour-time">0:21</span><span class="tour-topic">My tasks</span><span class="tour-title">Overdue and upcoming, at a glance</span></span></li>
+        <li data-t="30"><span class="tour-step"><span class="tour-time">0:30</span><span class="tour-topic">Task details</span><span class="tour-title">Due date, priority, assets, and photos</span></span></li>
+        <li data-t="40"><span class="tour-step"><span class="tour-time">0:40</span><span class="tour-topic">Evaluations</span><span class="tour-title">Asset records reviewed in the field</span></span></li>
+        <li data-t="50"><span class="tour-step"><span class="tour-time">0:50</span><span class="tour-topic">Asset review</span><span class="tour-title">Each field marked correct or not</span></span></li>
+        <li data-t="60"><span class="tour-step"><span class="tour-time">1:00</span><span class="tour-topic">Forms</span><span class="tour-title">On demand or on schedule</span></span></li>
+        <li data-t="70"><span class="tour-step"><span class="tour-time">1:10</span><span class="tour-topic">Smart Forms</span><span class="tour-title">Pre-filled, reacting as you answer</span></span></li>
+        <li data-t="77.5"><span class="tour-step"><span class="tour-time">1:18</span><span class="tour-topic">Data types</span><span class="tour-title">Photos, signatures, and location</span></span></li>
+        <li data-t="82"><span class="tour-step"><span class="tour-time">1:22</span><span class="tour-topic">Documents</span><span class="tour-title">Drawings and files shared with the crew</span></span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   {#- Use cases: the case rail (.rail--cases, as on /workflows) without tabs or art, in narrower cards
       (.rail--uses), each with a small line icon over left-aligned copy (rail.js). -#}
   <div class="container">
@@ -178,32 +209,19 @@ videos: ["trek-overview"]
 </section>
 
 <section class="section">
+  {#- Outcome: Laramie Energy, from static/files/smart-forms-case-study.pdf (Feb 2025): iPads running forms, tasks, and
+      documents offline; 100% field user adoption, 33% less field inspection time, and 24,800 inspections in its last
+      365 days (/platform's "digital, offline inspections"). -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A field shift in Trek. <span>Pick a chapter to jump the tour.</span></h2>
+      <h2 class="headline-run">Every crew member, every inspection, no paper. <span>What changed when Laramie Energy put its Colorado field crews on Trek: inspections, maintenance tickets, and incident reports, run offline.</span></h2>
     </div>
-    <div class="tour" data-tour data-tour-end="94">
-      <div class="tour-stage">
-        <div class="media media--video">
-          <video autoplay muted loop playsinline controls poster="/static/video/trek-overview.jpg" width="1280" height="720">
-            <source src="/static/video/trek-overview.mp4" type="video/mp4">
-          </video>
-        </div>
-      </div>
-      <ol class="tour-chapters">
-        <li data-t="6"><span class="tour-step"><span class="tour-time">0:06</span><span class="tour-topic">Home</span><span class="tour-title">Tasks, evaluations, drafts, and documents</span></span></li>
-        <li data-t="11"><span class="tour-step"><span class="tour-time">0:11</span><span class="tour-topic">Offline</span><span class="tour-title">Keeps working with no signal</span></span></li>
-        <li data-t="16"><span class="tour-step"><span class="tour-time">0:16</span><span class="tour-topic">Platforms</span><span class="tour-title">Android, iOS, and Windows</span></span></li>
-        <li data-t="20.5"><span class="tour-step"><span class="tour-time">0:21</span><span class="tour-topic">My tasks</span><span class="tour-title">Overdue and upcoming, at a glance</span></span></li>
-        <li data-t="30"><span class="tour-step"><span class="tour-time">0:30</span><span class="tour-topic">Task details</span><span class="tour-title">Due date, priority, assets, and photos</span></span></li>
-        <li data-t="40"><span class="tour-step"><span class="tour-time">0:40</span><span class="tour-topic">Evaluations</span><span class="tour-title">Asset records reviewed in the field</span></span></li>
-        <li data-t="50"><span class="tour-step"><span class="tour-time">0:50</span><span class="tour-topic">Asset review</span><span class="tour-title">Each field marked correct or not</span></span></li>
-        <li data-t="60"><span class="tour-step"><span class="tour-time">1:00</span><span class="tour-topic">Forms</span><span class="tour-title">On demand or on schedule</span></span></li>
-        <li data-t="70"><span class="tour-step"><span class="tour-time">1:10</span><span class="tour-topic">Smart Forms</span><span class="tour-title">Pre-filled, reacting as you answer</span></span></li>
-        <li data-t="77.5"><span class="tour-step"><span class="tour-time">1:18</span><span class="tour-topic">Data types</span><span class="tour-title">Photos, signatures, and location</span></span></li>
-        <li data-t="82"><span class="tour-step"><span class="tour-time">1:22</span><span class="tour-topic">Documents</span><span class="tour-title">Drawings and files shared with the crew</span></span></li>
-      </ol>
-    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">100%</p><p>field user adoption</p><p class="stat-source">Laramie Energy</p></li>
+      <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">Laramie Energy</p></li>
+      <li><p class="stat">24,800</p><p>digital, offline inspections in one year</p><p class="stat-source">Laramie Energy</p></li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="/static/files/smart-forms-case-study.pdf">Read the Laramie Energy case study ↗</a></p>
   </div>
 </section>
 

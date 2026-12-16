@@ -14,10 +14,11 @@ cta:
     url: "/platform"
 videos: ["importing-compliance-regulations"]
 ---
-{#- Laid out like /forms: hero, the regulations film rising into it, the registry stage, capability glide, sectors,
-    submissions, program grid, closing band. Every image is a drawn card (sample data), not a product screen. Waiting on
-    material: real screens for a horizontal stack (.hstack, as on /forms) after the registry
-    section, and a compliance client story (.proof-story) before the program grid. Backgrounds as on /forms: the program grid on the gray band, everything else white. -#}
+{#- Laid out like /forms, in a buyer's order (why, how, outcome, scope): hero, the regulations film rising into it,
+    why (the three places the record breaks), the registry stage, capability glide, submissions, outcome (Laramie
+    Energy's figures), sectors, program grid, closing band. Every image is a drawn card (sample data), not a product
+    screen. Waiting on material: real screens for a horizontal stack (.hstack, as on /forms) after the registry
+    section. Backgrounds as on /forms: the program grid on the gray band, everything else white. -#}
 <section class="hero hero--light hero--streams hero--film" data-loop>
   {% include "partials/hero-streams.njk" %}
   <div class="container hero-split">
@@ -47,6 +48,20 @@ videos: ["importing-compliance-regulations"]
 </section>
 
 <section class="section">
+  {#- Why: the three places a compliance record breaks before an audit, each with what Assetas does about it. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">An inspection done isn't an inspection proven. <span>The audit reads the record, and the record breaks in the same three places. Assetas closes each one.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>A condition no one owns</h3><p>Permit conditions sit in a PDF, not on the equipment they govern. In Assetas each one is on its asset, with an owner and a due date.</p></li>
+      <li><h3>Evidence no one can find</h3><p>The inspection happened, but the photo is on a phone and the form is in a binder. Here both are filed against the citation they satisfy.</p></li>
+      <li><h3>Numbers that don't match</h3><p>A figure re-keyed into three filings can drift three ways. Here every filing reads the same record.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">One registry for every obligation. <span>Permits, plans, and inventories in one register, each linked to the asset it covers.</span></h2>
@@ -71,7 +86,7 @@ videos: ["importing-compliance-regulations"]
             <ul class="registry-rows">
               <li><span>VOC</span><span class="registry-bar"><span style="--v: 0.76"></span></span><span><b class="stat">38</b> / 50 tpy</span></li>
               <li><span>BTEX</span><span class="registry-bar"><span style="--v: 0.65"></span></span><span><b class="stat" data-count="decimal">6.5</b> / 10 tpy</span></li>
-              <li><span>CO<sub>2</sub></span><span class="registry-bar"><span style="--v: 0.79"></span></span><span><b class="stat" data-count="decimal">47.6</b> / 60 tpy</span></li>
+              <li><span>NO<sub>x</sub></span><span class="registry-bar"><span style="--v: 0.79"></span></span><span><b class="stat" data-count="decimal">47.6</b> / 60 tpy</span></li>
             </ul>
           </li>
           <li class="registry-group" style="--d: 0.65s">
@@ -79,7 +94,7 @@ videos: ["importing-compliance-regulations"]
             <ul class="registry-rows registry-rows--chips">
               <li><span>VOC</span><span><b class="stat">38</b> tpy</span></li>
               <li><span>BTEX</span><span><b class="stat" data-count="decimal">6.5</b> tpy</span></li>
-              <li><span>CO<sub>2</sub></span><span><b class="stat" data-count="decimal">47.6</b> tpy</span></li>
+              <li><span>NO<sub>x</sub></span><span><b class="stat" data-count="decimal">47.6</b> tpy</span></li>
             </ul>
           </li>
           <li class="registry-group" style="--d: 0.85s">
@@ -161,6 +176,52 @@ videos: ["importing-compliance-regulations"]
 
 <section class="section">
   <div class="container">
+    <div class="section-head section-head--run section-head--center">
+      <h2 class="headline-run">Captured once. Delivered everywhere it's owed. <span>Every agency has its own portal and its own schema. Assetas sends the same record to each, as the file it requires: machine-readable, not a PDF to retype.</span></h2>
+    </div>
+    {#- The formats, as a stat row of words (data-count="off"), then the burst (.burst in main.css, static/js/burst.js):
+        the source asset at the bottom, rays out to where its data goes, five of them labeled. Keep the labels to
+        destinations the page names. -#}
+    <ul class="stat-row stat-row--formats">
+      <li><p class="stat-word">XML</p><p>Built to the agency's published schema, as EPA's eGGRT expects.</p></li>
+      <li><p class="stat-word">JSON</p><p>Structured feeds for agency and partner systems.</p></li>
+      <li><p class="stat-word">EDD</p><p>Electronic data deliverables in the format each agency publishes.</p></li>
+      <li><p class="stat-word">XLS</p><p>Agency-mapped templates, for the reviewer who still wants a spreadsheet.</p></li>
+    </ul>
+    <figure class="burst" data-loop>
+      <canvas class="burst-canvas" aria-hidden="true"></canvas>
+      <ul class="burst-ends" aria-label="Where the record goes">
+        <li data-angle="-158">EPA eGGRT</li>
+        <li data-angle="-124">State emissions inventory</li>
+        <li data-angle="-90">Title V certification</li>
+        <li data-angle="-56">Agency data feed</li>
+        <li data-angle="-22">Auditor</li>
+      </ul>
+      <p class="burst-source"><span class="burst-source-dot" aria-hidden="true"></span>Cedar Ridge tank battery</p>
+      <figcaption class="visually-hidden">One source asset record, sent as the file each destination requires: EPA eGGRT, the state emissions inventory, the Title V compliance certification, agency data feeds, and auditors.</figcaption>
+    </figure>
+    <p class="burst-link"><a class="text-action" href="/emissions">See emissions reporting<span class="visually-hidden"> for GHG, state inventories and permits</span></a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Outcome: Laramie Energy, from static/files/smart-forms-case-study.pdf (Feb 2025): 24,800 inspections in its last
+        365 days (well integrity, leak detection, blowdowns, stormwater, staking), 33% less field inspection time,
+        and automated reporting to the state regulator by month 9. Its "zero compliance violations" stays off the page. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Audit-ready by default, not rebuilt when the auditor calls. <span>Laramie Energy files every inspection on the asset it covers and reports to its state regulator from the same record.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">24,800</p><p>inspections in one year, from well integrity and leak detection to stormwater</p><p class="stat-source">Laramie Energy</p></li>
+      <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">Laramie Energy</p></li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="/static/files/smart-forms-case-study.pdf">Read the Laramie Energy case study ↗</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Compliance by sector. <span>Swap the requirement library, not the platform.</span></h2>
     </div>
@@ -191,36 +252,6 @@ videos: ["importing-compliance-regulations"]
         <a class="text-action" href="/infrastructure">Explore infrastructure</a>
       </li>
     </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run section-head--center">
-      <h2 class="headline-run">Captured once. Delivered everywhere it's owed. <span>Every agency has its own portal and its own schema. Assetas sends the same record to each, as the file it requires: machine-readable, not a PDF to retype.</span></h2>
-    </div>
-    {#- The formats, as a stat row of words (data-count="off"), then the burst (.burst in main.css, static/js/burst.js):
-        the source asset at the bottom, rays out to where its data goes, five of them labeled. Keep the labels to
-        destinations the page names. -#}
-    <ul class="stat-row stat-row--formats">
-      <li><p class="stat-word">XML</p><p>Built to the agency's published schema, as EPA's eGGRT expects.</p></li>
-      <li><p class="stat-word">JSON</p><p>Structured feeds for agency and partner systems.</p></li>
-      <li><p class="stat-word">EDD</p><p>Electronic data deliverables in the format each agency publishes.</p></li>
-      <li><p class="stat-word">XLS</p><p>Agency-mapped templates, for the reviewer who still wants a spreadsheet.</p></li>
-    </ul>
-    <figure class="burst" data-loop>
-      <canvas class="burst-canvas" aria-hidden="true"></canvas>
-      <ul class="burst-ends" aria-label="Where the record goes">
-        <li data-angle="-158">EPA eGGRT</li>
-        <li data-angle="-124">State emissions inventory</li>
-        <li data-angle="-90">FERC eTariff</li>
-        <li data-angle="-56">Agency data feed</li>
-        <li data-angle="-22">Auditor</li>
-      </ul>
-      <p class="burst-source"><span class="burst-source-dot" aria-hidden="true"></span>Cedar Ridge tank battery</p>
-      <figcaption class="visually-hidden">One source asset record, sent as the file each destination requires: EPA eGGRT, the state emissions inventory, FERC eTariff, agency data feeds, and auditors.</figcaption>
-    </figure>
-    <p class="burst-link"><a class="text-action" href="/emissions">See emissions reporting<span class="visually-hidden"> for GHG, state inventories and permits</span></a></p>
   </div>
 </section>
 
