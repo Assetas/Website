@@ -14,11 +14,19 @@ cta:
   <div class="container">
     {#- Files are attached to the GitHub Release named in site.trekRelease; site.trekVersion is read from its tag. -#}
     <h1 class="headline-run">Download Trek. <span>Version {{ site.trekVersion }} of the Assetas field app, for Android, iOS, and Windows.</span></h1>
-    <ul class="download-list">
-      <li><a href="{{ site.trekRelease }}/Trek_Android.zip">Android (aab)</a></li>
-      <li><a href="{{ site.trekRelease }}/Trek_iOS.zip">iOS (ipa)</a></li>
-      <li><a href="{{ site.trekRelease }}/Trek_x64.zip">Windows (msixupload)</a></li>
-    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One build per platform. <span>Each download is a zip of the app package from the Trek release.</span></h2>
+    </div>
+    <div class="button-row">
+      <a class="button" href="{{ site.trekRelease }}/Trek_Android.zip">Android (aab)</a>
+      <a class="button" href="{{ site.trekRelease }}/Trek_iOS.zip">iOS (ipa)</a>
+      <a class="button" href="{{ site.trekRelease }}/Trek_x64.zip">Windows (msixupload)</a>
+    </div>
   </div>
 </section>
 
