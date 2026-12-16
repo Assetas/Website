@@ -2055,9 +2055,10 @@ main > .cta-band--grid:last-child::after {
    60% of the container from 48rem, in a tall band with the statement's middle about two-thirds of the way down
    (rows 6fr, the statement, 1fr: the hero's own padding takes part of the space). A slow, dim sweep of cyan light crosses the drafting grid's major lines (::after: the
    same lines as .hero::before, a little brighter, seen only through a soft diagonal band that slides left to right,
-   then rests, and only inside the grid's pool on the right, away from the headline).
-   It runs only once menu.js adds the pause button (data-loop), so without JS or with reduced motion the grid is
-   still; it pauses on .is-paused and .is-offscreen. */
+   and only inside the grid's pool on the right, away from the headline).
+   It crosses once, in 4.5 s, when the hero comes into view (data-play-once: .is-in), so it needs no pause button
+   (WCAG 2.2.2 covers motion over 5 s); without JS or with reduced motion the grid is still. The closing band
+   (.cta-band--grid) keeps the looping sweep with its pause button (data-loop). */
 .hero--run { display: grid; grid-template-rows: 6fr auto 1fr; min-height: 34rem; }
 .hero--run > .container { grid-row: 2; position: relative; z-index: 2; }  /* above the alpha logo where they meet on phones */
 @media (max-width: 47.99rem) { .hero--run { min-height: 26rem; } }
@@ -2071,8 +2072,9 @@ main > .cta-band--grid:last-child::after {
   -webkit-mask-size: 300% 100%, 100% 100%; mask-size: 300% 100%, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in; mask-composite: intersect;  /* lit only where the band and .hero--navy's grid pool overlap, so it stays behind the headline */
 }
-.hero--run:has(> .loop-toggle)::after, .cta-band--grid:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
-.hero--run:is(.is-paused, .is-offscreen)::after, .cta-band--grid:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
+.hero--run.is-in::after { opacity: 1; animation: hero-run-sweep-once 4.5s ease-in-out forwards; }
+.cta-band--grid:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
+.cta-band--grid:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
 /* The alpha logo in the run hero (.alpha-logo--hero): the footer's mark at the same size and right edge, set so a
    third of it hangs below the hero into the next section (the hero clips only sideways for it). Drawn in brand blue,
    which reads on the navy and on the white below. The hero's grid is laid on the logo's frame, as the closing band
@@ -2091,10 +2093,13 @@ main > .cta-band--grid:last-child::after {
 }
 .hero--run::after { background-size: calc(var(--alpha-frame) / 4) calc(var(--alpha-frame) / 4); background-position: right var(--alpha-frame-right) bottom calc(var(--alpha-frame-top) * -1); }
 .cta-band--grid .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
-.hero--run .loop-toggle { top: var(--space-3); bottom: auto; right: var(--space-3); z-index: 2; }  /* top right: the alpha logo holds the bottom right */
 @keyframes hero-run-sweep {
   0% { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
   70%, 100% { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }  /* crosses in 8.4 s, then rests off the left edge */
+}
+@keyframes hero-run-sweep-once {  /* the run hero's single pass: crosses, then stays off the left edge */
+  from { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
+  to { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }
 }
 /* Beacon hero (/contact, over .hero--light): a tall white band with a headline run on the left, at the hero size, and
    partials/hero-beacon.njk on the right: field nodes joined by faint blue curves to one navy node, over an irregular

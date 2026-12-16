@@ -16,14 +16,14 @@ cta:
     url: "https://app.assetas.com/Identity/Account/Register"
 ---
 {#- Pricing (Home system), for operations, EHS, and procurement leads pricing a rollout.
-    Order: navy run hero (.hero--run: the pricing model as one two-voice statement, as home's, with a light sweep
-    across the grid and its pause button, and the footer's animated alpha logo in brand blue, a third of it below the
+    Order: navy run hero (.hero--run: the pricing model as one two-voice statement, as home's, with one light sweep
+    across the grid as it comes into view (no pause button: it lasts under 5 s), and the footer's animated alpha logo in brand blue, a third of it below the
     hero, with the grid laid on the logo's frame); the three tiers
     (.price-cards with a gray foot, on white, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the feature comparison (a compact table: a sticky tier head, a collapsible group per Platform section); the questions buyers and
     procurement ask (.faq, as /security); closing band.
     Every figure and line here comes from _data/pricingCompare.json. The tier cards are partials/price-cards.njk,
     shared with home's pricing teaser; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
-<section class="hero hero--navy hero--run" data-loop>
+<section class="hero hero--navy hero--run" data-play-once>
   <div class="container">
     <h1 class="hero-statement">Scalable from small teams to large enterprises. <em>Per-user pricing, with one data model and audit trail on every tier.</em></h1>
   </div>
