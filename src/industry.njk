@@ -119,7 +119,7 @@ cta:
     <div class="approach">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" loading="lazy" alt="">
-        <h2>Capture once, report from the same record.</h2>
+        <h2 class="headline-run">Capture once, report from the same record. <span>The field, the asset, and the filing, in three steps.</span></h2>
         <a class="text-action" href="/platform">See the platform</a>
       </div>
       <ol class="approach-steps">
@@ -144,13 +144,14 @@ cta:
   <div class="container">
     {#- Sector by sector (.rail--cases, as on /workflows): each slide sums up its industry page, the problem first, then
         what Assetas puts on the record, with that page's client figures in the gray panel (.case-art--outcomes) and a
-        link to the page. The figures and their sources are the industry pages' own; keep them in step. The
-        municipality and infrastructure pages publish their figures without a named client or source, so their
-        slides carry none either. -#}
+        link to the page. The figures and their sources are the industry pages' own, each figure with its own source
+        (the 33% is Laramie Energy's case study, the 45% and 53% the client time study); keep them in step. The
+        municipality and infrastructure figures have no named client or source, so under the stat rule their slides
+        show the sector's rules as tags (as in the sector bento) until a sourced figure exists. -#}
     <div class="rail rail--cases" role="group" aria-label="Outcomes by sector">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">What changed, sector by sector. <span>The problem each sector brought us, what Assetas put on the record, and the results our clients report.</span></h2>
+          <h2 class="headline-run">What changed, sector by sector. <span>The problem each sector brought us, what Assetas put on the record, and the results clients measured.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous sector">
@@ -163,9 +164,9 @@ cta:
       </div>
       <ol class="case-tabs">
         <li><a href="#sector-oil-gas" data-rail-to="0"><b>Oil &amp; Gas</b> <span>53% fewer late work orders</span></a></li>
-        <li><a href="#sector-municipalities" data-rail-to="1"><b>Municipalities</b> <span>18% smaller service backlog</span></a></li>
+        <li><a href="#sector-municipalities" data-rail-to="1"><b>Municipalities</b> <span>Condition to capital plan</span></a></li>
         <li><a href="#sector-defense" data-rail-to="2"><b>Defense</b> <span>80% less lost-tool search time</span></a></li>
-        <li><a href="#sector-infrastructure" data-rail-to="3"><b>Infrastructure</b> <span>28% fewer unplanned failures</span></a></li>
+        <li><a href="#sector-infrastructure" data-rail-to="3"><b>Infrastructure</b> <span>One asset model across sites</span></a></li>
       </ol>
       <ul class="rail-track" tabindex="0">
         <li class="case-slide" id="sector-oil-gas">
@@ -176,11 +177,10 @@ cta:
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
-              <li><p class="stat">33%</p><p>less field inspection time</p></li>
-              <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p></li>
-              <li><p class="stat">53%</p><p>reduction in late work orders</p></li>
+              <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p></li>
+              <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+              <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
             </ul>
-            <p class="stat-source">Independent producer in the Rockies. Source: Assetas client time study, 2025.</p>
             <a class="text-action" href="/oilandgas">Explore oil &amp; gas</a>
           </div>
         </li>
@@ -191,11 +191,7 @@ cta:
             <p>Assetas scores every road segment, main, and structure from digital inspections, puts crews' work orders on their phones, and ties each capital project to the assets it touches, for the CIP and GASB 34.</p>
           </div>
           <div class="case-art case-art--outcomes">
-            <ul class="stat-row stat-row--spectrum" data-count="off">
-              <li><p class="stat">18%</p><p>reduction in service backlog</p></li>
-              <li><p class="stat">60%</p><p>faster budget reconciliation</p></li>
-              <li><p class="stat">12k</p><p>assets tracked per deployment</p></li>
-            </ul>
+            <ul class="tags" aria-label="Regulations"><li>SDWA</li><li>NPDES</li><li>GASB 34</li></ul>
             <a class="text-action" href="/municipality">Explore municipalities</a>
           </div>
         </li>
@@ -210,7 +206,7 @@ cta:
               <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p></li>
               <li><p class="stat">80%</p><p>reduction in lost tool search time</p></li>
             </ul>
-            <p class="stat-source">437th Maintenance Squadron, US Air Force.</p>
+            <p class="stat-source">437th Maintenance Squadron, US Air Force</p>
             <a class="text-action" href="/defense">Explore defense</a>
           </div>
         </li>
@@ -221,11 +217,7 @@ cta:
             <p>Assetas runs one asset model across sites: telemetry in, inspections mapped, work orders dispatched, and requirements tracked per jurisdiction, from FHWA to NPDES and NERC CIP.</p>
           </div>
           <div class="case-art case-art--outcomes">
-            <ul class="stat-row stat-row--spectrum" data-count="off">
-              <li><p class="stat">28%</p><p>reduction in unplanned asset failures</p></li>
-              <li><p class="stat">35%</p><p>reduction in CIP overspend</p></li>
-              <li><p class="stat">60%</p><p>faster federal grant compliance reporting</p></li>
-            </ul>
+            <ul class="tags" aria-label="Regulations"><li>FHWA</li><li>NBI bridges</li><li>NERC CIP</li><li>PFAS MCL</li></ul>
             <a class="text-action" href="/infrastructure">Explore infrastructure</a>
           </div>
         </li>
