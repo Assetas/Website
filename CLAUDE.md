@@ -75,6 +75,7 @@ In `src/static/js/`. `menu.js` loads on every page; each other script loads only
 | `prints.js` | `/about` | Deals a random hand of photo prints onto the hero's table; "Shuffle" deals again |
 | `wave.js` | `/security` | Line-ribbon wave in the hero and closing band |
 | `hampel.js` | `/ai` | Hampel identifier figure: a window steps along a sample feed (data from `_data/hampelChart.js`) |
+| `bonds.js` | `/analysis` | Molecules drift behind the hero, touch and react into new compounds |
 
 Shared behaviors in `menu.js`:
 - **`data-play-once`:** adds `.is-armed`, then `.is-in` when the element scrolls into view. The component's CSS defines both states.

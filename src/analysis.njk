@@ -1,11 +1,12 @@
 ---
 layout: layouts/base.njk
 title: "Lab Analysis Data: Gas, Soil, Water & Waste | Assetas"
-description: "Gas composition, soil, water, and waste sample results filed on the asset or site, with method, reporting limit, and qualifier kept for subpart W and closure."
+description: "Gas, soil, water, and waste lab results filed on the asset or site, read by sales gas quality checks, subpart W emissions, process safety, and permit limits."
 permalink: /analysis.html
 pageClass: page--spacious
 sitemap: false
 noindex: true
+bonds: true
 cta:
   heading: "See a gas analysis go from the lab to the GHG report."
   text: "Thirty minutes on one of your samples: where it was taken, what the lab found, and every calculation and limit that reads it."
@@ -13,7 +14,7 @@ cta:
 ---
 {#- DRAFT, unpublished: not in nav.json, out of the sitemap, noindex. Before it goes live: add it to the Platform
     menu with an icon (menu/analysis.svg), give it an art card on home's platform rail and the /assets story rail,
-    a hero variant of its own, and drop sitemap and noindex.
+    and drop sitemap and noindex.
     Analyses: lab and instrument results for gas, soil, water, and waste samples, on the asset or site they describe.
     Facts come from the site (pricingCompare "Gas & liquid analyses", Professional and Enterprise; /ghg's 98.233(u)
     and basin gas analysis; /remediation's results against Table 915-1 and Table I; /infrastructure's water
@@ -21,12 +22,18 @@ cta:
     sample number and identifier, collection date and collector, the lab and its ID, the received date; each result's
     operator, value, reporting limit, method, method limit, dilution factor, batch, preparation and analysis dates,
     and analyst; linked assets and documents; a locked flag. Keep the anatomy in step with that document.
+    The uses the hero names (process simulation, emission modeling, limit checks) and "Sampled once" names (sales gas
+    quality before the pipeline, emissions calculations, process safety, water and soil limit checks), the instrument applications (GC analyses for custody transfer, pipeline
+    leak detection, and environmental monitoring), and the liquids uses (API gravity, Reid vapor pressure for process
+    modeling, Vasquez-Beggs flash emissions) are the ones Assetas gave for this page. The air card is the non-oil-and-gas
+    medium; its OSHA standards are silica (1910.1053), lead (1910.1025), and asbestos (1910.1001).
     The drawn cards are sample data: the hero's basin average matches /ghg (CH4 0.841, CO2 0.012); the lab ID,
     dates, and remaining components are illustrative. -#}
-<section class="hero hero--light">
+<section class="hero hero--light hero--bonds" data-loop>
+  <canvas class="bonds-canvas" aria-hidden="true"></canvas>
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the lab result meets the asset. <span>Gas, soil, water, and waste analyses filed on the equipment or site they describe, with every result's method, reporting limit, and qualifier intact.</span></h1>
+      <h1 class="headline-run">Where the lab result meets the asset. <span>Gas, soil, water, and waste analyses filed on the equipment or site, and accessible for process simulation, emission modeling, and limit checks.</span></h1>
     </div>
     <div class="hero-visual">
       <div class="mock" role="img" aria-label="A gas analysis in Assetas, sample GA-2611 from the Elm Ridge Gas Plant inlet separator, collected Nov 3 by M. Ortega and received by the lab Nov 5: methane 84.10 mol percent, ethane 7.85, propane 3.10, carbon dioxide 1.20, nitrogen 0.96, and hydrogen sulfide below the 0.0004 reporting limit, by GPA 2261. Used by the subpart W basin average and the plant's speciated emissions.">
@@ -58,12 +65,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A lab result lives in a PDF until someone needs it. <span>Then it gets re-keyed, rounded, and stripped of the qualifier that made it defensible. Assetas keeps the result as the lab reported it, on the record that uses it.</span></h2>
+      <h2 class="headline-run">A result lives in a lab PDF or an analyzer log until someone needs it. <span>Then it gets re-keyed, rounded, and stripped of the qualifier that made it defensible. Assetas keeps lab and instrument results as reported, on the record that uses them.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Re-keyed into every calculation</h3><p>The same mole fractions typed into the GHG workbook, the permit spreadsheet, and the consultant's model drift three ways. Here each calculation reads the one analysis.</p></li>
+      <li><h3>Re-keyed into every calculation</h3><p>The same mole fractions typed into the custody transfer statement, the GHG workbook, and the consultant's model drift three ways. Here each calculation reads the one analysis.</p></li>
       <li><h3>Non-detects that lose their limit</h3><p>A “&lt; 0.5” copied as 0.5, or as zero, changes the answer. Each result keeps its operator, reporting limit, and dilution factor.</p></li>
-      <li><h3>Samples that lose their place</h3><p>A sample number with no wellhead, boring, or outfall behind it proves nothing. Every analysis links to the assets it was taken from.</p></li>
+      <li><h3>Results that lose their place</h3><p>A lab sample with no wellhead or boring behind it, or a gas chromatograph (GC) run with no meter, proves nothing. Every analysis links to the assets it measured.</p></li>
     </ul>
   </div>
 </section>
@@ -71,20 +78,20 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Four media, one analysis record. <span>Gas composition, soil, water, and waste samples share the same sample, result, and qualifier fields, so every lab's deliverable lands the same way.</span></h2>
+      <h2 class="headline-run">Six media, one analysis record. <span>Lab samples and instrument runs share the same sample, result, and qualifier fields, so every lab's deliverable and every analyzer's output lands the same way.</span></h2>
     </div>
     <ul class="bento bento--pair" role="list">
       <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/emissions.svg' | url }})" aria-hidden="true"></span>
-        <h3>Gas composition</h3>
-        <p>Extended and routine gas analyses by sub-basin or facility. Mole fractions feed the <a class="text-link" href="/ghg">subpart W</a> calculations and speciated emissions that read them.</p>
-        <ul class="tags" aria-label="Regulations"><li>40 CFR 98 subpart W</li><li>98.233(u)</li><li>AP-42</li></ul>
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/liquids.svg' | url }})" aria-hidden="true"></span>
+        <h3>Oil & condensate</h3>
+        <p>API gravity and Reid vapor pressure from each liquids sample, read by the process model and by the tank flash estimate that uses the Vasquez-Beggs correlation.</p>
+        <ul class="tags" aria-label="Methods"><li>ASTM D287</li><li>ASTM D323</li><li>Vasquez-Beggs</li></ul>
       </li>
       <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/remediation.svg' | url }})" aria-hidden="true"></span>
-        <h3>Soil</h3>
-        <p>Benzene, TPH, chlorides, and the rest of the lab's deliverable per sample and depth, checked against the <a class="text-link" href="/remediation">cleanup standard</a> for the site.</p>
-        <ul class="tags" aria-label="Regulations"><li>Table 915-1</li><li>Table I</li><li>Site-specific levels</li></ul>
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/emissions.svg' | url }})" aria-hidden="true"></span>
+        <h3>Gas composition</h3>
+        <p>Lab and online GC analyses by sub-basin, facility, or meter. Mole fractions feed custody transfer, the pipeline quality check, <a class="text-link" href="/ghg">subpart W</a> calculations, and process safety data.</p>
+        <ul class="tags" aria-label="Regulations"><li>40 CFR 98 subpart W</li><li>98.233(u)</li><li>AP-42</li></ul>
       </li>
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span>
@@ -93,10 +100,22 @@ cta:
         <ul class="tags" aria-label="Regulations"><li>NPDES</li><li>SDWA</li><li>Lead &amp; Copper</li><li>PFAS</li></ul>
       </li>
       <li class="bento-card bento-card--text">
-        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span>
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/waste.svg' | url }})" aria-hidden="true"></span>
         <h3>Waste</h3>
         <p>Characterization results for each waste stream, filed on the site and the stream they describe, so the disposal decision has its lab result behind it.</p>
         <ul class="tags" aria-label="Regulations"><li>RCRA</li><li>TCLP</li><li>State waste rules</li></ul>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/remediation.svg' | url }})" aria-hidden="true"></span>
+        <h3>Soil</h3>
+        <p>Benzene, TPH, chlorides, and the rest of the lab's deliverable per sample and depth, checked against the <a class="text-link" href="/remediation">cleanup standard</a> for the site.</p>
+        <ul class="tags" aria-label="Regulations"><li>Table 915-1</li><li>Table I</li><li>Site-specific levels</li></ul>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/air.svg' | url }})" aria-hidden="true"></span>
+        <h3>Air & exposure</h3>
+        <p>Personal and area air samples for silica, lead, and asbestos at water plants, maintenance shops, and base facilities, filed on the facility and the job they cover, beside the lab report.</p>
+        <ul class="tags" aria-label="Regulations"><li>29 CFR 1910.1053</li><li>29 CFR 1910.1025</li><li>29 CFR 1910.1001</li></ul>
       </li>
     </ul>
   </div>
@@ -107,25 +126,63 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every result, as the lab reported it. <span>The sample, its chain from the field to the bench, and each result with the qualifiers an auditor or a regulator will check.</span></h2>
     </div>
-    <dl class="spec-sheet">
-      <div class="spec-row"><dt>Sample<span>Who, where, when</span></dt><dd>Sample number and identifier, collection date, the person who collected it, and the assets it was taken from.</dd></div>
-      <div class="spec-row"><dt>Lab<span>From the field to the bench</span></dt><dd>The lab, its own sample ID, and the date it received the sample, so the hold time is on the record.</dd></div>
-      <div class="spec-row"><dt>Result<span>One row per analyte</span></dt><dd>The analyte, its value or text result, and its operator, so “&lt;” and “&gt;” survive the trip from the lab report.</dd></div>
-      <div class="spec-row"><dt>Qualifiers<span>What makes it defensible</span></dt><dd>Reporting limit, method and method limit, dilution factor, batch, preparation and analysis dates, and the analyst.</dd></div>
-      <div class="spec-row"><dt>Evidence<span>The lab's own report</span></dt><dd>The lab report and chain of custody filed as <a class="text-link" href="/documents">documents</a> on the analysis, beside the results they carry.</dd></div>
-      <div class="spec-row"><dt>Review<span>Locked once checked</span></dt><dd>Lock a reviewed analysis so the numbers a filing used are the numbers on the record.</dd></div>
-    </dl>
+    <div class="split split--top">
+      <dl class="spec-sheet">
+        <div class="spec-row"><dt>Sample<span>Who, where, when</span></dt><dd>Sample number and identifier, collection date, the person who collected it, and the assets it was taken from.</dd></div>
+        <div class="spec-row"><dt>Lab<span>From the field to the bench</span></dt><dd>The lab, its own sample ID, and the date it received the sample, so the hold time is on the record.</dd></div>
+        <div class="spec-row"><dt>Result<span>One row per analyte</span></dt><dd>The analyte, its value or text result, and its operator, so “&lt;” and “&gt;” survive the trip from the lab report.</dd></div>
+        <div class="spec-row"><dt>Qualifiers<span>What makes it defensible</span></dt><dd>Reporting limit, method and method limit, dilution factor, batch, preparation and analysis dates, and the analyst.</dd></div>
+        <div class="spec-row"><dt>Evidence<span>The lab's own report</span></dt><dd>The lab report and chain of custody filed as <a class="text-link" href="/documents">documents</a> on the analysis, beside the results they carry.</dd></div>
+        <div class="spec-row"><dt>Review<span>Locked once checked</span></dt><dd>Lock a reviewed analysis so the numbers a filing used are the numbers on the record.</dd></div>
+      </dl>
+      <div class="shot-pan shot-pan--record" data-loop>
+        <img src="/static/img/analysis/gas-analysis-record.webp" width="660" height="2000" loading="lazy" alt="A gas analysis record in Assetas, Inlet Fuel Gas, LACT 37957-38: sample number 5664825-B2 and identifier LACT-37957-38-5664825-B2, collected 2026-12-03 at 3:30 AM by John Haas for Erthwrks Emission Testing Co., with 19 properties including methane 87.99 mol %, ethane 7.29 mol %, a heating value of 1145.37 Btu/scf, and specific gravity 0.6489, linked to the Elm-02 Fuel Meter.">
+        <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Sampling workflow, in the approach block (as /pha and /ghg) as text-only steps (.approach--text), with no lead photo yet. The steps are the workflow
+        Assetas gave for this page: pre-drill surface water sampling from the requirement to the lab result. -#}
+    <div class="approach approach--tight approach--text">
+      <div class="approach-lead">
+        <h2 class="headline-run">From the requirement to the lab report. <span>Surface water sampling before a well is drilled, as one workflow: the sample ID joins the field reading and the lab's result into one record.</span></h2>
+        <a class="text-action" href="/workflows">See Workflow Automation</a>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>The requirement goes on the calendar. <span>The pre-drill sampling requirement sits on the <a class="text-link" href="/compliance">compliance calendar</a> against the pad and the water it names, so the window opens before the rig arrives.</span></h3></div>
+        </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>A task goes to the sampler. <span>A <a class="text-link" href="/tasks">task</a> for each sampling point, assigned to a named sampler with a due date and the location on the map.</span></h3></div>
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>The field data goes on the task. <span>The task's form records the location, date, and time of each grab, with pH and turbidity read at the bank, in <a class="text-link" href="/trek">Trek</a>, offline if there is no signal.</span></h3></div>
+        </li>
+        <li class="approach-step" style="--i: 3">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Every grab gets its sample ID. <span>Trek labels each grab with its sample identifier and keeps its chain of custody: who took it, who held it, and when the lab received it.</span></h3></div>
+        </li>
+        <li class="approach-step" style="--i: 4">
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>The lab result joins the field record. <span>The lab's results arrive with the same sample ID, which links them to the field reading, the task, and the requirement on one record.</span></h3></div>
+        </li>
+      </ol>
+    </div>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Sampled once, read everywhere. <span>The analysis sits on the record, so every calculation, limit, and report that needs it reads the same numbers.</span></h2>
+      <h2 class="headline-run">Sampled once, read everywhere. <span>The analysis sits on the record, so the custody transfer meter, the emissions calculation, the safety review, and the monitoring limit all read the same numbers.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/pipeline-integrity.svg' | url }})" aria-hidden="true"></span><h3>Custody transfer and leak detection</h3><p>GC compositions behind a meter's heating value and the line's leak detection, checked against the pipeline's quality spec (H2S, CO2, inerts) before gas enters the line.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/emissions.svg' | url }})" aria-hidden="true"></span><h3>Emissions calculations</h3><p>Mole fractions from the applicable gas analysis go into each <a class="text-link" href="/emissions">emissions</a> calculation, traceable to the sample behind them.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Permit and cleanup limits</h3><p>Results checked against the <a class="text-link" href="/compliance">permit limit</a> or cleanup standard as they arrive, with the exceedance on the asset.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/pha.svg' | url }})" aria-hidden="true"></span><h3>Process safety</h3><p>Stream composition and H2S content behind a unit's process safety information, the numbers a <a class="text-link" href="/pha">PHA</a> and its toxic-release review read.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Environmental monitoring</h3><p>Water, soil, and air results checked against the <a class="text-link" href="/compliance">permit limit</a> or cleanup standard as they arrive, with the exceedance on the asset.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/tasks.svg' | url }})" aria-hidden="true"></span><h3>Follow-up work</h3><p>An exceedance opens a <a class="text-link" href="/tasks">task</a> for the resample or the corrective action, linked to the result that started it.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span><h3>Reports and the API</h3><p>Trend a constituent by well, outfall, or boring in <a class="text-link" href="/reporting">Reporting</a>, or pull every analysis over the <a class="text-link" href="/data-integration">API</a>.</p></li>
     </ul>
@@ -141,7 +198,7 @@ cta:
     <div class="faq">
       <details>
         <summary>Where do results come from?</summary>
-        <div><p>From your labs and your instruments. Each analysis keeps the lab, its sample ID, and the date it received the sample, with the lab's own report filed beside the results.</p></div>
+        <div><p>From your labs and your instruments, such as an online gas chromatograph. A lab analysis keeps the lab, its sample ID, and the date it received the sample, with the lab's own report beside the results. An instrument analysis lands on the meter or line it measured.</p></div>
       </details>
       <details>
         <summary>How are non-detects kept?</summary>

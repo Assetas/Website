@@ -1284,14 +1284,16 @@ main > .cta-band--grid:last-child::after {
 .rail-card--plain > .rail-card-glyph { transform-origin: 1.75rem 50%; transition: transform 0.35s var(--ease-spring); }
 .rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
 @media (prefers-reduced-motion: reduce) { .rail-card--plain:is(:hover, :focus-within) > .rail-card-glyph { transform: none; } }
-/* Menu icons (icons/menu/, also the header's) are line drawings on a 24-unit square with a 3-unit margin, where the
-   other page icons are cropped to their art. Drawn 4/3 larger and centered, the line art fills the same box, so the
-   two kinds read the same size. Not .menu-tile, which draws them the menu's way, margin included.
+/* Menu icons (icons/menu/, also the header's) are line drawings on a 24-unit square with a margin, where the other
+   page icons are cropped to their art. Drawn 7/6 larger and centered, the box shows units 1.7 to 22.3, so the line
+   art nearly fills it and the two kinds read about the same size. Keep a menu icon's art, stroke included, inside
+   that window (2 to 22 is safe), or its edges are cut off. Not .menu-tile, which draws them the menu's way, margin
+   included.
    On a navy art card (.rail-card-icon) a menu icon keeps its margin, so it reads smaller there, and its src ends in
    #thin: each menu icon's own style (#thin:target) then draws its lines at 1.1 units instead of 1.5, which suits the
    card's large size. */
-.rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: 133.333%; mask-size: 133.333%; -webkit-mask-position: center; mask-position: center; }
-.rail-card--plain > .rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: auto 133.333%; mask-size: auto 133.333%; -webkit-mask-position: calc(3.5rem / -6) center; mask-position: calc(3.5rem / -6) center; }
+.rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: 116.667%; mask-size: 116.667%; -webkit-mask-position: center; mask-position: center; }
+.rail-card--plain > .rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: auto 116.667%; mask-size: auto 116.667%; -webkit-mask-position: calc(3.5rem / -12) center; mask-position: calc(3.5rem / -12) center; }
 .rail-card-name { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
 .rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
 .rail-card--plain p { margin: 0; max-width: 17rem; line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow */
@@ -3482,12 +3484,12 @@ button.tour-step:hover { background: var(--color-section-alt); }
 video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); aspect-ratio: 1280 / 722; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); }  /* a screen recording (white on the white card) gets the frame the drawn cards carry in their art, sized from its own ratio so the frame hugs it when the card squeezes its height (/ai) */
 /* A screen that scrolls and circles (/ai sentiment): a tall product screen in a frame that pans from its top down
    to one field, draws a hand-drawn amber ring around it, holds, then pans back up (data-loop: 10 s, with a pause
-   button). Positions are in the image's own pixels (1340 wide) through cqw, so they track the image at any width:
+   button). Positions are in the image's own pixels (--pan-w, 1340 by default) through cqw, so they track the image at any width:
    at the end the field's center line (--pan-to) sits at --pan-at of the frame's height, whatever that height is,
    and the ring is placed from the same line. Without JS or with reduced motion it shows the end with the ring
    drawn. */
-.shot-pan, .shot-seq { --pan-to: 1214; --pan-at: 35%; position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
-.shot-pan img { position: absolute; left: 0; top: var(--pan-at); width: 100%; height: auto; max-width: none; transform: translateY(calc(var(--pan-to) / 1340 * -100cqw)); }
+.shot-pan, .shot-seq { --pan-w: 1340; --pan-to: 1214; --pan-at: 35%; position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-soft); background: var(--color-bg); }
+.shot-pan img { position: absolute; left: 0; top: var(--pan-at); width: 100%; height: auto; max-width: none; transform: translateY(calc(var(--pan-to) / var(--pan-w) * -100cqw)); }
 .shot-pan-ring { position: absolute; left: calc(300 / 1340 * 100cqw); top: calc(var(--pan-at) - 48 / 1340 * 100cqw); width: calc(500 / 1340 * 100cqw); height: calc(95 / 1340 * 100cqw); overflow: visible; }
 .shot-pan-ring path { fill: none; stroke: var(--color-amber); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
 .shot-pan:has(> .loop-toggle) img { animation: shot-pan-scroll 10s var(--ease-in-out) infinite; }
@@ -3496,7 +3498,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .shot-pan .loop-toggle, .shot-seq .loop-toggle { top: auto; bottom: var(--space-2); z-index: 1; }
 @keyframes shot-pan-scroll {
   0%, 10% { top: 0%; transform: translateY(0); }
-  38%, 86% { top: var(--pan-at); transform: translateY(calc(var(--pan-to) / 1340 * -100cqw)); }
+  38%, 86% { top: var(--pan-at); transform: translateY(calc(var(--pan-to) / var(--pan-w) * -100cqw)); }
   100% { top: 0%; transform: translateY(0); }
 }
 @keyframes shot-pan-ring {
@@ -3509,6 +3511,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    the title sits lower in the frame (--pan-at). */
 .shot-pan--props { --pan-to: 1256; --pan-at: 55%; }
 .shot-pan--props .shot-pan-ring { left: calc(90 / 1340 * 100cqw); top: calc(var(--pan-at) - 40 / 1340 * 100cqw); width: calc(150 / 1340 * 100cqw); height: calc(80 / 1340 * 100cqw); }
+/* Gas analysis (.shot-pan--record, /analysis): a phone-width analysis record (660 wide) in a taller frame, panned
+   from its details down its Properties table to the heating value row, ringed. In a .split from 48rem the frame
+   takes the row's height, so it ends with the spec sheet beside it; stacked, it keeps a 4:5 ratio. */
+.shot-pan--record { --pan-w: 660; --pan-to: 993; --pan-at: 50%; aspect-ratio: 4 / 5; }
+@media (min-width: 48rem) { .split > .shot-pan--record { aspect-ratio: auto; align-self: stretch; } }  /* beside the spec sheet: as tall as the sheet, not its own ratio */
+.shot-pan--record .shot-pan-ring { left: calc(24 / 660 * 100cqw); top: calc(var(--pan-at) - 30 / 660 * 100cqw); width: calc(420 / 660 * 100cqw); height: calc(60 / 660 * 100cqw); }
 /* Click-through (.shot-pan--click, /ai permit card): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
    link, which takes a click (.shot-pan-click); the second (.shot-pan-b, 1468 wide) loads over it, pans down to one
    row, and the ring and a note (.shot-pan-note, real text) mark it; then it fades back to the first. 14 s loop.
@@ -3830,6 +3838,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
      phones aren't cut shorter */
   .approach { --step-height: 32rem; }
   .approach:has(.approach-shot--phone) { --step-height: 36rem; }
+  .approach--text { --step-height: 15rem; }  /* steps with no screens (/analysis sampling workflow): a card holds its run only */
   .approach-step { position: sticky; top: calc(var(--sticky-top) + var(--space-3) + var(--i) * var(--step-strip)); display: flex; flex-direction: column; height: var(--step-height); }
   .approach-shot { flex: 1 1 auto; min-height: 0; object-fit: contain; object-position: left top; }
   /* The last card is taller by the room the others leave below it, so when the stack unpins at the end of the
@@ -4712,6 +4721,15 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .cta-band--wave::after { display: none; }  /* the wave replaces the ribbon's color band */
 .cta-band.cta-band--wave { padding-block: calc(var(--space-section-lg) * 3.5) var(--space-section-lg); }  /* the band for the wave above the head, not under the buttons */
 .cta-band--wave .wave-canvas { inset: 0 0 auto; height: calc(var(--space-section-lg) * 3); }  /* stops half a section above the heading */
+
+/* Bond hero (/analysis; any .hero--light): a white hero, its content high, with ball-and-stick molecules
+   drifting behind its right side, meeting and reacting into new compounds (bonds.js draws them on .bonds-canvas;
+   its header comment has the reactions and colors). The canvas fills the hero behind the content, which keeps its
+   own white card. The hero takes data-loop for the pause button. Without JS the hero is plain white. */
+.hero.hero--bonds { padding-block: var(--space-section-lg) calc(var(--space-section-lg) + 3rem); }  /* the content sits high, with a band of the field under it */
+@media (min-width: 64rem) { .hero.hero--bonds { padding-bottom: calc(var(--space-section-lg) + 4rem); } }
+.bonds-canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.hero--bonds .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
 
 /* Spectrum stat row (.stat-row--spectrum, /security, stacked beside the /assets quotes, the home proof band, and the /industrial-hygiene proof and rule rows): lighter, tighter figures, each filled with its own gradient
    along the brand range, amber-dark through brand blue to navy, after Stripe's scale figures. Every stop keeps 3:1 or
