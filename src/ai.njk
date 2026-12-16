@@ -18,11 +18,11 @@ cta:
     is sample data from this page's own cards (ENG-224, VIB-0412, the RV-22 note, permit TX-44921, the Colorado
     engines report, pump P-08). Under the hero, why Applied AI (#why): spreadsheet flags against the Assistants. Below the Assistants, the Hampel identifier figure (#hampel) shows the Anomaly
     Assistant's first check at work. Order (from the Dec 2026 review): hero, why, what a missed warning costs (#cost), the
-    six Assistants, the data foundation (#data-foundation: the DoD, OSDU, and the CIM), the Hampel figure, the gray band,
+    six Assistants, the data foundation (#data-foundation: the DoD, OSDU, and the CIM), the Hampel figure,
     the safeguards. The page is Applied AI; its six models are AI Assistants, each named
     "<Job> Assistant". They are stacking cards (.approach), each saying what the Assistant does, then what it
-    reads and what it means for the user and for their company, with its drawn card or its video (the Report Assistant reuses /reporting's film; it has no parade card yet); the guardrails on the gray band; the safeguards from the AI policy as a rail of plain cards (#safeguards); the proof figures as a stat
-    row; the closing band. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
+    reads and what it means for the user and for their company, with its drawn card or its video (the Report Assistant reuses /reporting's film; it has no parade card yet); the safeguards (from the AI policy and the product) as a rail of plain cards (#safeguards); the closing band. The proof
+    figures ("Caught early with Assetas") sit in #cost, under the industry figures they answer. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
     "editable before it runs" is read from building-a-report-with-ai.mp4 (the AI's picks, a confidence level,
     "Everything is editable"). -#}
 <section class="hero hero--light hero--assist" data-loop>
@@ -100,7 +100,7 @@ cta:
       band follows the swing and flags the jump. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Drowning in data, short on eyes. <span>Human review is a gift, but no team can read every reading. Your SCADA tags, field notes, and permit requirements continue to accumulate.</span></h2>
+      <h2 class="headline-run">Drowning in data, short on eyes. <span>Your SCADA tags, field notes, and permit conditions pile up faster than any team can read them. Fixed limits in a spreadsheet catch some of it and miss the rest.</span></h2>
     </div>
     <table class="versus">
       <caption class="visually-hidden">Min/max flags in a spreadsheet versus AI Assistants on the record</caption>
@@ -415,30 +415,19 @@ cta:
   </div>
 </section>
 
-<section class="section section--surface">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">AI that works on the record. <span>Every Assistant shows its source, and nothing it touches loses its history.</span></h2>
-    </div>
-    <ul class="feature-runs">
-      <li><h3>Originals kept</h3><p>A flagged reading can be marked estimated, error, or overridden. The original value stays in the history.</p></li>
-      <li><h3>Editable before it runs</h3><p>An AI-built report shows the data it picked, with a confidence level, and stays editable before it's saved.</p></li>
-    </ul>
-  </div>
-</section>
-
 <section class="section" id="safeguards">
   {#- The safeguards, as the /oilandgas owners rail: the case rail (.rail--cases, full bleed with round arrows in the
       head) in the narrower copy-card track (.rail--uses), holding plain cards (.rail-card--plain) on dark tinted fills (.rail--tinted). A safeguard has no
-      page, so no card links and each keeps its whole corner (no notch, no round arrow). Every card except opt-in is
-      read from the Responsible Use of AI policy. Opt-in is a product setting, not a policy item: AI is turned on in the
+      page, so no card links and each keeps its whole corner (no notch, no round arrow). Every card except opt-in, originals
+      kept, and editable before it runs is read from the Responsible Use of AI policy; those three are product
+      behavior (the last two were a gray band of their own until it was folded in here). Opt-in is a product setting, not a policy item: AI is turned on in the
       company account settings and in each user's settings (as the AI controls row on /pricing says) (v1.2, NIST SP 800-171 Rev. 2); that policy is internal, so the page
       states its commitments in its own words and names no owner. Recheck this rail whenever the policy is revised. -#}
   <div class="container">
     <div class="rail rail--cases rail--uses rail--plain rail--tinted" role="group" aria-label="AI safeguards">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Your data stays yours. <span>The safeguards every AI Assistant works under, set by our Responsible Use of AI policy.</span></h2>
+          <h2 class="headline-run">Your data stays yours. <span>The safeguards every AI Assistant works under, built into the product and set by our Responsible Use of AI policy.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
@@ -469,6 +458,16 @@ cta:
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Human oversight</h3>
           <p>Every Assistant advises; none decides. A person approves anything that affects compliance status, money, or a worker's safety or employment.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Originals kept</h3>
+          <p>A flagged reading can be marked estimated, error, or overridden. The original value stays in the history.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/submit.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Editable before it runs</h3>
+          <p>An AI-built report shows the data it picked, with a confidence level, and stays editable before it's saved.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>

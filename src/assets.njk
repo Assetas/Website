@@ -13,6 +13,9 @@ cta:
   second: { button: "See the platform", url: "/platform" }
 videos: ["managing-assets"]
 ---
+{#- In a buyer's order (why, how, outcome, what else the record carries): the hero with the record and its panels; the
+    logo band; why (three owners of one asset list) and the statement that sums it up; the 90-second tour; the outcome
+    (the Air Force tool figures) over the client stories; the Platform cards; the closing band. -#}
 <section class="hero hero--light hero--stripes">
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
@@ -37,6 +40,27 @@ videos: ["managing-assets"]
     <p class="logo-strip-title">Trusted by leading operators</p>
     {%- set logoSectors = ["oil-gas", "energy", "government", "defense", "water", "infrastructure", "industrial"] %}
     {% include "partials/logo-ticker.njk" %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Three owners, one asset list. <span>Finance, operations, and EHS each work from the asset list. When each keeps its own copy, none of them agree.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>The balance sheet</h3><p>PP&amp;E is where your capital sits. Book value and depreciation should come from the record the field keeps, not a year-end spreadsheet.</p></li>
+      <li><h3>Reliability &amp; performance</h3><p>Reliability engineering starts with the registry. Failure history, runtime, and work orders on each asset show what underperforms and what to stock.</p></li>
+      <li><h3>Permits &amp; inspections</h3><p>Regulators cite the asset: the tank, the engine, the outfall. If it isn't in the registry, its inspections aren't scheduled and its emissions aren't counted.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="statement statement--photo">
+  <img class="statement-photo" src="/static/img/assets/statement-turbine.webp" width="1920" height="1080" loading="lazy" alt="">
+  <div class="container">
+    <p>No asset without a <em>record</em>.</p>
+    <p>An inspection, work order, or permit is only as good as the asset it's filed against.</p>
   </div>
 </section>
 
@@ -73,27 +97,15 @@ videos: ["managing-assets"]
 
 <section class="section">
   <div class="container">
+    {#- Outcome: the 437th Maintenance Squadron's tool tracking figures, worded and credited as on /defense and /platform;
+        its tools are assets on the registry, checked in and out against it. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Operational excellence, three owners. <span>Finance, operations, and EHS each work from the asset list. When each keeps its own copy, none of them agree.</span></h2>
+      <h2 class="headline-run">Every asset accounted for. <span>What changed when the US Air Force's 437th Maintenance Squadron tracked its tools on the registry.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>The balance sheet</h3><p>PP&amp;E is where your capital sits. Book value and depreciation should come from the record the field keeps, not a year-end spreadsheet.</p></li>
-      <li><h3>Reliability &amp; performance</h3><p>Reliability engineering starts with the registry. Failure history, runtime, and work orders on each asset show what underperforms and what to stock.</p></li>
-      <li><h3>Permits &amp; inspections</h3><p>Regulators cite the asset: the tank, the engine, the outfall. If it isn't in the registry, its inspections aren't scheduled and its emissions aren't counted.</p></li>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p><p class="stat-source">437th Maintenance Squadron, US Air Force</p></li>
+      <li><p class="stat">80%</p><p>reduction in lost tool search time</p><p class="stat-source">437th Maintenance Squadron, US Air Force</p></li>
     </ul>
-  </div>
-</section>
-
-<section class="statement statement--photo">
-  <img class="statement-photo" src="/static/img/assets/statement-turbine.webp" width="1920" height="1080" loading="lazy" alt="">
-  <div class="container">
-    <p>No asset without a <em>record</em>.</p>
-    <p>An inspection, work order, or permit is only as good as the asset it's filed against.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
     {#- Story carousel (.rail--stories): one client per slide, each a quote beside that client's figures (rail.js). It steps on
         every 4 s and holds on hover or focus; arrows only, no mouse drag. -#}
     <div class="rail rail--stories" role="group" aria-label="Client stories" data-rail-auto="4" data-rail-drag="off">
