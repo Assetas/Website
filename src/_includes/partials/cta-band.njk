@@ -10,8 +10,8 @@
     `ribbon: true` (/ai) puts a drifting band of brand color behind a white band, taller, with a pause button;
     `ribbon: wave` (/security) draws the wave hero's line ribbon there instead, mirrored (needs `wave: true`).
     `grid: true` (/pricing) gives it the navy run hero's field: the navy spotlights, the drafting grid in a pool on
-    the right, and the same dim sweep across it, with a pause button. -#}
-<section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}{% if cta.ribbon == "wave" %} cta-band--wave{% endif %}{% if cta.grid %} cta-band--grid{% endif %}"{% if cta.ribbon or cta.grid %} data-loop{% endif %}>
+    the right, and the same dim sweep across it, played once as the band comes into view (data-play-once), so no pause button. -#}
+<section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}{% if cta.ribbon == "wave" %} cta-band--wave{% endif %}{% if cta.grid %} cta-band--grid{% endif %}"{% if cta.ribbon %} data-loop{% elif cta.grid %} data-play-once{% endif %}>
   {%- if cta.streams %}{% set streamsId = "cta-streams" %}{% if cta.streams == "topo" %}<div class="topo-map" aria-hidden="true"><div class="topo-lines"></div></div>{% elif cta.streams == "data" %}{% include "partials/hero-data.njk" %}{% elif cta.streams == "mesh" %}{% include "partials/hero-mesh.njk" %}{% else %}{% include "partials/hero-streams.njk" %}{% endif %}{% endif %}
   {%- if cta.ribbon == "wave" %}<canvas class="wave-canvas" data-wave="mirror" aria-hidden="true"></canvas>{% endif %}
   {%- set ctaUrl = cta.url or ('/contact' if (cta.button and cta.button != "Book a demo") else '/contact?topic=demo#contact') %}

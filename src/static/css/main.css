@@ -2058,7 +2058,7 @@ main > .cta-band--grid:last-child::after {
    and only inside the grid's pool on the right, away from the headline).
    It crosses once, in 4.5 s, when the hero comes into view (data-play-once: .is-in), so it needs no pause button
    (WCAG 2.2.2 covers motion over 5 s); without JS or with reduced motion the grid is still. The closing band
-   (.cta-band--grid) keeps the looping sweep with its pause button (data-loop). */
+   (.cta-band--grid) plays the same single sweep when it comes into view. */
 .hero--run { display: grid; grid-template-rows: 6fr auto 1fr; min-height: 34rem; }
 .hero--run > .container { grid-row: 2; position: relative; z-index: 2; }  /* above the alpha logo where they meet on phones */
 @media (max-width: 47.99rem) { .hero--run { min-height: 26rem; } }
@@ -2072,9 +2072,7 @@ main > .cta-band--grid:last-child::after {
   -webkit-mask-size: 300% 100%, 100% 100%; mask-size: 300% 100%, 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
   -webkit-mask-composite: source-in; mask-composite: intersect;  /* lit only where the band and .hero--navy's grid pool overlap, so it stays behind the headline */
 }
-.hero--run.is-in::after { opacity: 1; animation: hero-run-sweep-once 4.5s ease-in-out forwards; }
-.cta-band--grid:has(> .loop-toggle)::after { opacity: 1; animation: hero-run-sweep 12s ease-in-out infinite; }
-.cta-band--grid:is(.is-paused, .is-offscreen)::after { animation-play-state: paused; }
+:is(.hero--run, .cta-band--grid).is-in::after { opacity: 1; animation: hero-run-sweep 4.5s ease-in-out forwards; }
 /* The alpha logo in the run hero (.alpha-logo--hero): the footer's mark at the same size and right edge, set so a
    third of it hangs below the hero into the next section (the hero clips only sideways for it). Drawn in brand blue,
    which reads on the navy and on the white below. The hero's grid is laid on the logo's frame, as the closing band
@@ -2092,12 +2090,7 @@ main > .cta-band--grid:last-child::after {
   mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% - var(--alpha-w) / 6), #000 25%, transparent 100%);
 }
 .hero--run::after { background-size: calc(var(--alpha-frame) / 4) calc(var(--alpha-frame) / 4); background-position: right var(--alpha-frame-right) bottom calc(var(--alpha-frame-top) * -1); }
-.cta-band--grid .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }  /* bottom right, clear of the statement */
-@keyframes hero-run-sweep {
-  0% { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
-  70%, 100% { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }  /* crosses in 8.4 s, then rests off the left edge */
-}
-@keyframes hero-run-sweep-once {  /* the run hero's single pass: crosses, then stays off the left edge */
+@keyframes hero-run-sweep {  /* one pass: crosses, then stays off the left edge */
   from { -webkit-mask-position: 100% 0, 0 0; mask-position: 100% 0, 0 0; }
   to { -webkit-mask-position: 0% 0, 0 0; mask-position: 0% 0, 0 0; }
 }
