@@ -1176,7 +1176,7 @@ main > .cta-band--grid:last-child::after {
 /* Sized so the longer line ("Shorten the cycle time.", about 10.5 × the font size) fits the two-thirds copy column from 48rem up */
 .hero--poster h1 { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 0.98; letter-spacing: -0.015em; font-weight: 800; margin-bottom: var(--space-2); }
 .hero--poster h1 span { display: block; color: var(--color-amber-light); }
-.hero--poster h1.headline-run span { display: inline; }  /* a headline run (/ghg): the explanation runs on after the statement, in the softer voice */
+.hero--poster h1.headline-run span { display: inline; }  /* a headline run: the explanation runs on after the statement, in the softer voice */
 .hero--poster h1.hero-statement { font-size: var(--text-run-hero); font-weight: 500; line-height: 1.12; letter-spacing: -0.025em; margin-bottom: 0; }  /* home's two-voice statement (/ldar): upright white, <em> phrases in the gray italic, at the hero-run size beside the shots */
 .hero--poster .hero-statement + .lead { margin-top: var(--space-3); }  /* a lead under the statement (the oil & gas Program pages, /health-safety to /pha) */
 .hero--poster .lead { font-size: clamp(1.1rem, 1vw + 0.9rem, 1.4rem); max-width: 40rem; }
@@ -1184,6 +1184,8 @@ main > .cta-band--grid:last-child::after {
    navy scrim, so the machinery shows through: navy behind the headline on the left, lighter blue to the right. The top
    fades into the menu bar's navy, so header and hero read as one block. */
 .hero--blue-photo .hero-bg img { filter: grayscale(1) contrast(1.1); }
+.page--spacious .hero--poster.hero--blue-photo.hero--product { padding-block: var(--space-section); }  /* a section's padding, not the hero's larger one: the screen sets the height, so it needs less room above and below */
+@media (min-width: 64rem) { .hero--blue-photo h1.hero-statement { font-size: var(--text-run); } }  /* home's two-voice statement in the narrow copy column beside the screen: the section-head size, as .hero--navy beside a visual; stacked, it keeps the hero size */
 .hero--blue-photo .hero-bg::after { content: ""; position: absolute; inset: 0; background: var(--color-brand); mix-blend-mode: multiply; }
 .hero--blue-photo::after {
   background:
@@ -2350,6 +2352,15 @@ main > .cta-band--grid:last-child::after {
 .mock-timeline--due li span.mock-chip { color: var(--color-text); font-weight: 600; }
 .mock-track { display: block; width: 100%; height: 0.5rem; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
 .mock-track span { display: block; width: var(--w); height: 100%; background: var(--color-amber); }
+/* Threshold bar (.mock-limit, /ghg "Threshold in view"): a running total on the track against a limit. --w (the
+   total) and --limit are shares of the track's scale, set on .mock-limit. A navy cross line marks the limit, its
+   label sits under it, and the part of the fill past the limit (.mock-track-over) turns dark amber. */
+.mock-limit { position: relative; width: 100%; padding-bottom: 1.5rem; }
+.mock-limit .mock-track { position: relative; }
+.mock-limit .mock-track-over { position: absolute; top: 0; left: var(--limit); width: calc(var(--w) - var(--limit)); background: var(--color-amber-dark); }
+.mock-limit-line { position: absolute; top: -0.4rem; left: var(--limit); width: 2px; height: 1.3rem; margin-left: -1px; border-radius: 1px; background: var(--color-text); }
+.mock-limit-label { position: absolute; top: 1.1rem; left: var(--limit); transform: translateX(-50%); font-size: var(--text-mock); font-weight: 600; color: var(--color-text); white-space: nowrap; }
+.mock-chip-row { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; }  /* chips side by side, such as a total and its overage */
 .mock-tree { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
 .mock-tree li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-weight: 600; color: var(--color-muted); }
 .mock-tree li:nth-child(2) { margin-left: var(--space-2); }
@@ -2410,6 +2421,10 @@ main > .cta-band--grid:last-child::after {
 .bento-card { min-width: 0; display: flex; flex-direction: column; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .bento-card .mock--panel { flex: 1; min-height: 11rem; padding: var(--space-4) var(--space-3) var(--space-3); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); display: grid; align-content: center; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: var(--card-glow); }
 .bento-card h3 { margin-bottom: var(--space-1); }
+/* --top (/ghg "The year closes as it goes"): each drawing sits at its panel's top left, not centered, so the panels in
+   a row start level whatever their height. */
+.bento--top .bento-card .mock--panel { align-content: start; }
+.bento--top .event-card { justify-self: start; }
 /* --text (/compliance "Compliance by sector"): no drawing. The sector icon (its menu icon as a brand-blue mask), name,
    line, and a small link at the foot. --tint fills a card with ice. */
 .bento-card--text { padding: var(--space-4); }
@@ -2513,7 +2528,35 @@ main > .cta-band--grid:last-child::after {
 .bento-card-text { padding: var(--space-3); align-self: start; }  /* top-aligned beside its screen */
 .bento-card-text p { margin: 0; }
 .bento-card-shot { display: block; width: 100%; height: auto; border-top: 1px solid var(--color-border); padding: var(--space-3); }  /* plain white: the screenshot has its own white canvas */
-.bento-card-shot--fade { -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); mask-image: linear-gradient(180deg, #000 70%, transparent calc(100% - var(--space-3))); }  /* a screen cut off mid-table (/ghg): its foot fades out instead of ending on a sliced row */
+/* Monthly bars (.month-bars, /ghg "Month by month, source by source"): a drawn January to December chart of one
+   facility's tCO₂e, in a split card's screen slot (.bento-card-shot). A head with its label and total; each
+   .month-bars-col's --v sits on a 0 to --max scale, with gridlines (.month-bars-grid) at --t and --i ordering the
+   months. .is-peak (the highest month) is brand blue with a callout (.month-bars-note) over its value; .is-partial
+   (the month to date) is hatched. Values show once the chart is 36rem wide (container query); narrower, the bars,
+   the callout, and the aria-label carry them. With data-play-once (menu.js) the months rise one after another from
+   January, each value appearing as its bar tops out, then the callout: under 4 s, plays once, so no pause control.
+   Without JS or with reduced motion it shows finished. */
+.month-bars { margin: 0; container-type: inline-size; }
+.month-bars-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-4); }
+.month-bars-head .mock-label { margin: 0; }
+.month-bars-total { font-size: var(--text-small); font-weight: 800; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.month-bars-plot { position: relative; height: 13rem; margin: 0 0 1.5rem 2.4rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0.35rem; }
+.month-bars-grid { position: absolute; left: 0; right: 0; bottom: calc(var(--t) / var(--max) * 100%); border-top: 1px solid var(--color-border); }
+.month-bars-grid b { position: absolute; right: calc(100% + 0.4rem); top: 0; transform: translateY(-50%); font-size: var(--text-micro); font-weight: 500; color: var(--color-muted); white-space: nowrap; }
+.month-bars-col { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.month-bars-val { display: none; margin-bottom: 0.2rem; font-size: var(--text-micro); font-weight: 700; color: var(--color-text); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@container (min-width: 36rem) { .month-bars-val { display: block; } }
+.month-bars-bar { display: block; width: 76%; height: calc(var(--v) / var(--max) * 100%); border-radius: 0.25rem 0.25rem 0 0; background: var(--color-chart); transform-origin: bottom; }
+.month-bars-col.is-peak .month-bars-bar { background: linear-gradient(180deg, var(--color-accent), var(--color-accent-hover)); }
+.month-bars-col.is-peak .month-bars-val { color: var(--color-accent-text); }
+.month-bars-col.is-partial .month-bars-bar { background: repeating-linear-gradient(135deg, var(--color-chart) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--color-chart); }
+.month-bars-col small { position: absolute; top: calc(100% + 0.35rem); left: 50%; transform: translateX(-50%); font-size: var(--text-micro); color: var(--color-muted); white-space: nowrap; }
+.month-bars-note { position: absolute; right: 50%; bottom: calc(var(--v) / var(--max) * 100% + 1.6rem); padding: 0.15rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-surface); font-size: var(--text-micro); font-weight: 600; color: var(--color-accent-text); white-space: nowrap; }
+.month-bars.is-armed .month-bars-bar { transition: transform 0.5s var(--ease) calc(0.2s + var(--i) * 0.25s); }
+.month-bars.is-armed:not(.is-in) .month-bars-bar { transform: scaleY(0); }
+.month-bars.is-armed :is(.month-bars-val, .month-bars-note) { transition: opacity 0.3s var(--ease) calc(0.6s + var(--i) * 0.25s); }
+.month-bars.is-armed:not(.is-in) :is(.month-bars-val, .month-bars-note) { opacity: 0; }
+
 /* Click-through screen (.shot-scroll, /health-safety Create Form): two tall screenshots in a 4:3 browser frame, up to 40rem
    wide, at the top left of its panel. Played once, 14 s, when it comes into view: the first screen (.shot-scroll-a, the
    Create Form list) scrolls down to its foot; a cursor (.shot-scroll-cursor) moves in and clicks a row, with a ring
@@ -2999,30 +3042,25 @@ main > .cta-band--grid:last-child::after {
 .dash.is-armed .dash-cases i { transition: transform 0.45s var(--ease-spring) calc(0.9s + var(--i) * 0.45s); }
 .dash.is-armed:not(.is-in) .dash-cases i { transform: scale(0); }
 
-/* Event hero (/ghg): a product screen (a blowdown calculation's inputs and formula) with one field event's calculation card
-   standing over its lower left, as the Trek phone stands over the /ldar record. Both are white cards with a hairline
-   border and the float shadow. Side by side (64rem up) the screen is wider than its column and runs off the right edge
-   (the hero clips it), and the card reaches into the gap beside the copy; on phones the card drops under the screen. */
-.event-hero { position: relative; padding-bottom: 11rem; }  /* the card covers only the screen's lower third */
+/* Event hero (/ghg): a product screen (a blowdown calculation's inputs and formula), a white card with a hairline border
+   and the float shadow. Side by side (64rem up, in the wide split's 1.2 column) the screen starts at its column's left
+   edge and runs a little past the right edge (the hero clips it). */
 .event-hero-shot { display: block; width: 92%; max-width: none; height: auto; margin-left: auto; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-float); }
-.event-card { position: absolute; left: 0; bottom: 0; width: min(56%, 19rem); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-float); font-size: var(--text-small); }
-.hero .event-card p { color: var(--color-muted); }  /* over the .hero p white */
-.hero .event-card .event-card-title { color: var(--color-text); }
-@media (min-width: 64rem) {
-  .event-hero { padding-bottom: 14rem; }  /* the card drops lower, clear of most of the wide screen's formula */
-  .event-hero-shot { width: 165%; margin-left: 4%; }
-  .event-card { left: -12%; width: 25rem; }
-}
-@media (max-width: 40rem) {
-  .event-hero { padding-bottom: 0; }
-  .event-hero-shot { width: 100%; }
-  .event-card { position: relative; width: auto; margin: calc(-1 * var(--space-4)) var(--space-2) 0; }
-}
+@media (min-width: 64rem) { .event-hero-shot { width: 112%; margin-left: 0; } }
+@media (max-width: 40rem) { .event-hero-shot { width: 100%; } }
+/* Event card (/ghg "Calculated as it happens"): one field event's calculation, a white card floating on a bento
+   .mock--panel's glow, with its inputs, the rule and equation, and the result. */
+.event-card { width: 100%; max-width: 25rem; justify-self: center; padding: var(--space-3); text-align: left; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: var(--shadow-float); font-size: var(--text-small); }
+.event-card p { color: var(--color-muted); }
+.event-card .event-card-title { color: var(--color-text); }
 .event-card .mock-label { margin-bottom: 0.2rem; }
 .event-card-title { margin: 0 0 var(--space-2); font-weight: 700; color: var(--color-text); }
 .event-card .mock-fields--filled { margin-bottom: var(--space-2); }
 .event-card-rule { display: flex; justify-content: space-between; gap: var(--space-1); margin: 0; padding: var(--space-1) 0; border-top: 1px solid var(--color-border); font-size: var(--text-label); color: var(--color-muted); }
 .event-card-rule b { color: var(--color-accent-text); }
+/* The equation under its rule, as the calc sheet's .calc-eq: an accent rule on ice, its working in a muted line under it. */
+.event-card .event-card-eq { margin: 0 0 var(--space-2); padding: 0.4rem 0.6rem; border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); font-size: var(--text-label); line-height: 1.5; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.event-card-eq span { display: block; color: var(--color-muted); }
 .event-card-result { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--space-1); margin: 0; padding-top: var(--space-1); border-top: 1px solid var(--color-border); }
 .event-card-result b { font-size: var(--text-h4); font-weight: 800; letter-spacing: -0.01em; color: var(--color-text); font-variant-numeric: tabular-nums; }
 .event-card-result span { font-size: var(--text-label); color: var(--color-muted); }

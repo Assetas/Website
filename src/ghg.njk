@@ -10,36 +10,25 @@ cta:
   text: "Thirty minutes on your sources, methods, and field events, with one of your blowdowns or unloadings worked through on the record."
 ---
 {#- The GHG reporting program page (Program system), for environmental leads, engineers, and executives. Order: the
-    poster hero with one blowdown's calculation card over a calculation screen; the methods strip; the problem (regulatory
-    figures over the workload curve); calculated monthly (bento); every number shown with its work (calc rail: one
-    blowdown worked through, then the product screens); the hard field events as engineering drawings; every source with its rule and method (spec sheet); the onboarding steps
-    (approach); FAQ; the closing band.
+    poster hero with a calculation screen; the methods strip; the problem (regulatory figures over the workload curve);
+    calculated monthly (bento: the monthly chart, then one well blowdown's calculation card); every number shown with its work (calc rail: one
+    blowdown worked through, then the product screens); the hard field events as engineering drawings; every source with its rule and method (spec sheet); the outcome (two sourced client figures, as on /emissions); the
+    onboarding steps (approach); FAQ; the closing band.
     Regulatory facts were checked against the eCFR text of 40 CFR 98 as of Dec 4, 2026, and the Federal Register
     through Dec 7, 2026; recheck the deadline FAQ whenever EPA acts on the September 2025 reconsideration proposal.
-    The blowdown figures (BD-1187) are illustrative but computed exactly: W-14A, then W-35 and W-36, with
-    Table A-1 GWPs. If any input changes, recompute every figure in the hero card and the calc sheet. -#}
+    The blowdown figures are illustrative but computed exactly, with Table A-1 GWPs: the compressor blowdown BD-1187 on
+    the calc sheet by W-14A, then W-35 and W-36; the well blowdown BD-1214 in the bento by W-8, then the same two (its
+    own comment shows the working). If an input changes, recompute that event's figures. -#}
 <section class="hero hero--poster hero--product hero--blue-photo">
   <div class="hero-bg" aria-hidden="true">
     <img fetchpriority="high" src="/static/img/ghg/hero-compressor-engine.webp" width="1280" height="960" alt="">
   </div>
-  <div class="container hero-split">
+  <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">Every event calculated as it happens. <em>Every number traced to its inputs.</em></h1>
-      <p class="lead">Each source on the method its rule requires, tracked monthly, and reported in each regulator's format.</p>
+      <h1 class="hero-statement">Emissions calculated as they happen. <em>Every number traced to its inputs and ready for reporting.</em></h1>
     </div>
     <div class="event-hero">
       <img class="event-hero-shot" src="/static/img/ghg/hero-blowdown-calc.webp" width="1600" height="795" alt="A compressor blowdown calculation in Assetas: ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, with the Eq. W-14A volume formula converted to tons of ethane, shown as entered and formatted with units.">
-      <div class="mock event-card">
-        <p class="mock-label">Blowdown · BD-1187</p>
-        <p class="event-card-title">Compressor station 7, unit 2</p>
-        <dl class="mock-fields mock-fields--filled">
-          <dt>Unique physical volume</dt><dd>412 ft³</dd>
-          <dt>Pressure at isolation</dt><dd>875 psig · 68 °F</dd>
-          <dt>Gas analysis</dt><dd>Basin average · 84.1% CH₄</dd>
-        </dl>
-        <p class="event-card-rule"><span>40 CFR 98.233(i)</span><b>Eq. W-14A</b></p>
-        <p class="event-card-result"><b>12.3 tCO₂e</b><span>Calculated when the event was logged</span></p>
-      </div>
     </div>
   </div>
 </section>
@@ -92,32 +81,77 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">The year closes as it goes. <span>Each event writes its emissions the month it's recorded, not in a year-end rebuild.</span></h2>
     </div>
-    <ul class="bento">
+    {#- .bento--top: the three drawings sit at their panels' top left. -#}
+    <ul class="bento bento--top">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">Month by month, source by source</h3>
           <p>Calculations run as data arrives: fuel use, throughput, upset flaring, and blowdowns, every month.</p>
         </div>
-        <img class="bento-card-shot bento-card-shot--fade" src="/static/img/ghg/monthly-emissions-by-unit.webp" width="1200" height="501" loading="lazy" alt="Orcutt GP detailed emissions, rolling 12 months: engine ORCUTT GCS-ENG-K5, month by month from January 2026, with carbon dioxide in metric tons, carbon monoxide in tons, and ethane in metric tons per month, beside acetaldehyde and acrolein in pounds.">
+        {#- Drawn monthly chart (.month-bars), the same basin and year as the threshold card below: the twelve months
+            sum to its 38,400 tCO₂e (December is month to date). November, the highest, holds BD-1214's 12.3 tCO₂e
+            (3,800 + 12.3). Change a month and rebalance December so the total still matches; keep the aria-label in step. -#}
+        <figure class="bento-card-shot month-bars" data-play-once style="--max: 5000">
+          <figcaption class="month-bars-head"><span class="mock-label">595 - Piceance Basin · RY2026, tCO₂e by month</span><b class="month-bars-total">38,400 tCO₂e to date</b></figcaption>
+          <div class="month-bars-plot" role="img" aria-label="Monthly emissions for the 595 Piceance Basin facility in reporting year 2026, in metric tons CO2e: January 3,180, February 2,960, March 3,240, April 3,050, May 3,310, June 3,420, July 3,560, August 3,490, September 3,330, October 3,600, November 3,812.3, the highest, including 12.3 from the BD-1214 well blowdown on November 18, and December 1,447.7 to date. 38,400 in all.">
+            <span class="month-bars-grid" style="--t: 0"><b>0</b></span>
+            <span class="month-bars-grid" style="--t: 1000"><b>1,000</b></span>
+            <span class="month-bars-grid" style="--t: 2000"><b>2,000</b></span>
+            <span class="month-bars-grid" style="--t: 3000"><b>3,000</b></span>
+            <span class="month-bars-grid" style="--t: 4000"><b>4,000</b></span>
+            <div class="month-bars-col" style="--v: 3180; --i: 0"><span class="month-bars-val">3,180</span><span class="month-bars-bar"></span><small>Jan</small></div>
+            <div class="month-bars-col" style="--v: 2960; --i: 1"><span class="month-bars-val">2,960</span><span class="month-bars-bar"></span><small>Feb</small></div>
+            <div class="month-bars-col" style="--v: 3240; --i: 2"><span class="month-bars-val">3,240</span><span class="month-bars-bar"></span><small>Mar</small></div>
+            <div class="month-bars-col" style="--v: 3050; --i: 3"><span class="month-bars-val">3,050</span><span class="month-bars-bar"></span><small>Apr</small></div>
+            <div class="month-bars-col" style="--v: 3310; --i: 4"><span class="month-bars-val">3,310</span><span class="month-bars-bar"></span><small>May</small></div>
+            <div class="month-bars-col" style="--v: 3420; --i: 5"><span class="month-bars-val">3,420</span><span class="month-bars-bar"></span><small>Jun</small></div>
+            <div class="month-bars-col" style="--v: 3560; --i: 6"><span class="month-bars-val">3,560</span><span class="month-bars-bar"></span><small>Jul</small></div>
+            <div class="month-bars-col" style="--v: 3490; --i: 7"><span class="month-bars-val">3,490</span><span class="month-bars-bar"></span><small>Aug</small></div>
+            <div class="month-bars-col" style="--v: 3330; --i: 8"><span class="month-bars-val">3,330</span><span class="month-bars-bar"></span><small>Sep</small></div>
+            <div class="month-bars-col" style="--v: 3600; --i: 9"><span class="month-bars-val">3,600</span><span class="month-bars-bar"></span><small>Oct</small></div>
+            <div class="month-bars-col is-peak" style="--v: 3812.3; --i: 10"><span class="month-bars-note">+12.3 tCO₂e · BD-1214 well blowdown, Nov 18</span><span class="month-bars-val">3,812.3</span><span class="month-bars-bar"></span><small>Nov</small></div>
+            <div class="month-bars-col is-partial" style="--v: 1447.7; --i: 11"><span class="month-bars-val">1,447.7</span><span class="month-bars-bar"></span><small>Dec</small></div>
+          </div>
+        </figure>
       </li>
       <li class="bento-card">
-        <div class="mock mock--panel" aria-hidden="true">
-          <p class="mock-label">Table A-1 · CH₄ GWP</p>
-          <ul class="mock-rules">
-            <li>RY2024, as filed <b>25 · held</b></li>
-            <li class="is-match">RY2025 onward <b>28</b></li>
-            <li>Emission factors <b>Stored per result</b></li>
-          </ul>
+        {#- One well blowdown's calculation card (.event-card), floating on the panel's glow: the illustrative BD-1214,
+            liquids unloading on a well without a plunger lift, dated when it was logged. Its 12.3 tCO₂e is the November
+            callout in the monthly chart above. Computed exactly: W-8 gives 25,000.2 + 2,175 = 27,175 scf; at the basin
+            average gas analysis (CH₄ 0.841, CO₂ 0.012, as the calc sheet below), W-35 and W-36 give 0.439 t CH₄ and
+            0.017 t CO₂; × GWP 28 + CO₂ = 12.3 tCO₂e. Change an input and recompute the card and the chart. -#}
+        <div class="mock mock--panel">
+          <div class="mock event-card">
+            <p class="mock-label">Well blowdown · BD-1214 · Nov 18, 2026</p>
+            <p class="event-card-title">Well PB 12-4, no plunger lift</p>
+            <dl class="mock-fields mock-fields--filled">
+              <dt>Casing diameter, CD</dt><dd>4.0 in</dd>
+              <dt>Well depth, WD</dt><dd>8,200 ft</dd>
+              <dt>Shut-in pressure, SP</dt><dd>515 psia</dd>
+              <dt>Sales flow rate, SFR</dt><dd>1,450 scf/hr</dd>
+              <dt>Hours vented, HR</dt><dd>2.5 hr</dd>
+              <dt>Gas analysis</dt><dd>Basin average · 84.1% CH₄</dd>
+            </dl>
+            <p class="event-card-rule"><span>40 CFR 98.233(f)</span><b>Eq. W-8</b></p>
+            <p class="event-card-eq"><var>E</var> = 0.37×10⁻³ × <var>CD</var>² × <var>WD</var> × <var>SP</var> + <var>SFR</var> × (<var>HR</var> − 1)<span>= 27,175 scf vented, then W-35 and W-36 to mass</span></p>
+            <p class="event-card-result"><b>12.3 tCO₂e</b></p>
+          </div>
         </div>
-        <h3 class="h4">Factor versions held</h3>
-        <p>GWPs and emission factors are stored with each result, so a Table A-1 change never rewrites a year you already filed.</p>
+        <h3 class="h4">Calculated as it happens</h3>
+        <p>A well blowdown is calculated and recorded the day it's logged, not rebuilt from field notes at year-end.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
           <div class="mock-stack">
-            <p class="mock-label">Basin facility · RY2026 to date</p>
-            <span class="mock-chip">18,400 of 25,000 tCO₂e</span>
-            <span class="mock-track"><span style="--w:74%"></span></span>
+            <p class="mock-label">595 - Piceance Basin · RY2026 to date</p>
+            {#- The bar's scale runs to 50,000 tCO₂e: 38,400 is 76.8%, the 25,000 threshold 50%. 38,400 − 25,000 = 13,400
+                over. Change one figure and recompute the rest. -#}
+            <p class="mock-chip-row"><span class="mock-chip">38,400 tCO₂e</span><span class="mock-chip mock-chip--amber">13,400 over</span></p>
+            <div class="mock-limit" style="--w: 76.8%; --limit: 50%">
+              <span class="mock-track"><span></span><span class="mock-track-over"></span></span>
+              <i class="mock-limit-line"></i>
+              <span class="mock-limit-label">25,000 threshold</span>
+            </div>
           </div>
         </div>
         <h3 class="h4">Threshold in view</h3>
@@ -125,7 +159,10 @@ cta:
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
-          <ol class="mock-timeline mock-timeline--due"><li class="is-done">Jan–Dec <span>Calculated monthly</span></li><li class="is-now">Review <span class="mock-chip mock-chip--amber">In progress</span></li><li>Certify <span>Designated representative</span></li><li>Submit <span>e-GGRT</span></li></ol>
+          <div class="mock-stack">
+            <p class="mock-label">595 - Piceance Basin · RY2026 filing</p>
+            <ol class="mock-timeline mock-timeline--due"><li class="is-done">Jan–Dec <span>Calculated monthly</span></li><li class="is-now">Feb <span class="mock-chip mock-chip--amber">Under review</span></li><li>Feb 28 <span>Certification</span></li><li>Mar 15 <span>e-GGRT upload</span></li></ol>
+          </div>
         </div>
         <h3 class="h4">Filing season is review</h3>
         <p>December closes like every other month. What's left is review, certification, and submission.</p>
@@ -341,6 +378,21 @@ cta:
         </ul>
       </dd></div>
     </dl>
+  </div>
+</section>
+
+<section class="section">
+  {#- Outcome: the two sourced client figures also on /emissions, credited the same way. The nine months are from
+      static/files/smart-forms-case-study.pdf (Feb 2025), whose month 9 moved emissions metrics to automated
+      calculations and reporting to the state regulator. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Calculated as it happens, filed without the rebuild. <span>What changed for operators who moved their emissions work onto the asset record.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">9 months</p><p>from paper inspections to automated emissions calculations and state reporting</p><p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p></li>
+      <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+    </ul>
   </div>
 </section>
 
