@@ -4769,6 +4769,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    shares (subgrid, as the plain rail cards do), so a two-line title never pushes its text below its neighbors'. */
 .rail--uses .rail-track { grid-template-rows: auto auto 1fr; grid-auto-columns: min(22rem, 78vw); padding-inline-end: max(var(--bleed), calc(100vw - var(--bleed) - min(22rem, 78vw))); margin-top: var(--space-4); }
 .rail--uses .case-slide { grid-row: span 3; padding: var(--space-4) var(--space-4) var(--space-3); text-align: left; }
+.rail--uses .rail-track > .rail-card { grid-row: span 3; }  /* home's art cards in the same track take all three rows, so they run in one line */
 .rail--uses .case-copy { display: contents; }
 .case-icon { display: block; width: 1.75rem; height: 1.75rem; margin-bottom: var(--space-3); fill: none; stroke: var(--color-accent-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 /* Section head width (Dec 3, 2026, by request): every section head spans 60% of its container from 48rem up,

@@ -47,14 +47,18 @@
       },
       "children": [
         { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry" },
+        { "label": "Documents", "url": "/documents", "icon": "menu/documents.svg", "blurb": "Drawings, permits, and manuals filed on the asset they belong to" },
         { "label": "Smart Forms", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos, GPS, and signatures, filed on the asset" },
         { "label": "Tasks & Work Orders", "url": "/tasks", "icon": "menu/tasks.svg", "blurb": "Scheduled, assigned, and closed out on the asset they're for" },
+        { "label": "Maintenance", "url": "/work", "icon": "menu/work.svg", "blurb": "Maintenance plans by criticality, from preventive to predictive" },
         { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits and agency obligations mapped to the assets they govern" },
+        { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Gas, soil, water, and waste lab results on the sampled asset" },
         { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset, with anomaly detection" },
         { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
         { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "Six AI Assistants that flag, read, answer, and report from your records" },
         { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports and dashboards from the record, built in plain English" },
         { "label": "Workflow Automation", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" },
+        { "label": "Data Integration", "url": "/data-integration", "icon": "menu/data-integration.svg", "blurb": "Two-way sync with your ERP and historian, plus an open API" },
         { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171" },
         { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "The offline field app for iOS, Android, and Windows" }
       ]

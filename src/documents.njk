@@ -1,19 +1,16 @@
 ---
 layout: layouts/base.njk
 title: "Asset Document Management: Drawings & Permits | Assetas"
-description: "Drawings, manufacturer specifications, permits, photos, and lab reports filed on the asset, task, and form they belong to, read at upload and opened offline in Trek."
+description: "Drawings, specifications, permits, photos, and lab reports filed on the asset, task, and form they belong to, read at upload and opened offline in Trek."
 permalink: /documents.html
 pageClass: page--spacious
-sitemap: false
-noindex: true
 cta:
   heading: "See a P&ID go from the drawing set to the crew's phone."
   text: "Thirty minutes on your own files: where each one is filed, who can open it, and what Assetas reads from it."
   second: { button: "See the platform", url: "/platform" }
 ---
-{#- DRAFT, unpublished: not in nav.json, out of the sitemap, noindex. Before it goes live: add it to the Platform
-    menu with an icon (menu/documents.svg), give it an art card on home's platform rail and the /assets story rail,
-    and drop sitemap and noindex. Its hero variant is .hero--tint (main.css).
+{#- In the Platform menu as Documents (menu/documents.svg), with an art card on home's platform rail and the /assets
+    story rail and a plain card on /platform. Its hero variant is .hero--tint (main.css).
     Documents: any file uploaded to Assetas, filed on the records it belongs to. Facts come from the site
     (pricingCompare "Documents", every tier, and "Document analysis" with its monthly allowance; /tasks' Documents
     card; /trek's offline documents; /compliance's permit import; /forms' AI form builder; /ai's Reality Capture
