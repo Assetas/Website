@@ -3052,6 +3052,7 @@ main > .cta-band--grid:last-child::after {
 .eng.is-armed.is-in .eng-gas--fill { opacity: 1; transition: opacity 0.8s 0.2s; }
 .event-cite { margin: 0 0 0.2rem; font-size: var(--text-small); font-weight: 700; color: var(--color-accent-text); }  /* no uppercase: CFR paragraph letters are lowercase */
 .bento + .feature-runs { margin-top: var(--space-5); }
+.rail--cases + .feature-runs { margin-top: var(--space-5); }  /* the other starts under the case rail (/workflows) */
 
 /* Workload curve (/ghg "The deadline isn't the hard part", under the stat row in a .survey-panel): team hours on the
    inventory across the reporting year and the filing season after it, drawn, not measured. Gray: assembled at
@@ -4381,6 +4382,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .rail--quotes .rail-track { grid-auto-columns: 100%; }
 /* Story carousel (/assets): the same full-width slides, each a .story (quote beside the client's figures). */
 .rail--stories .rail-track { grid-auto-columns: 100%; }
+.stat-row + .rail--stories { margin-top: var(--space-5); }  /* clear of an outcome figure above it (/tasks), so the arrows read as the carousel's */
 .story-slide { min-width: 0; }
 .quote-slide { margin: 0; display: grid; justify-items: center; align-content: start; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-4); text-align: center; }
 .quote-slide blockquote { margin: 0; max-width: 46rem; font-size: var(--text-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-muted); }

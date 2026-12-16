@@ -14,7 +14,9 @@ cta:
     url: "/platform"
 videos: ["creating-a-new-form"]
 ---
-{#- Hero, then the form film rising into it (as on home), the horizontal stack, the same forms in other sectors, capability cards and module links, feature rail, client story, QR codes. The
+{#- In a buyer's order (why, what, benefits, scope, outcome): hero, then the form film rising into it (as on home), why
+    (three runs), the horizontal stack, capability cards and module links, feature rail, the same forms in other
+    sectors, client story, QR codes. The
     hero and capability images are drawn cards (sample data), not product screens. Backgrounds as on /platform: the
     capability cards on the faint wash, the QR codes on the gray band, everything else white. -#}
 {#- The brush behind the visual: .hero--brush; the room for the film: .hero--film (both in main.css). -#}
@@ -41,6 +43,20 @@ videos: ["creating-a-new-form"]
       </div>
       <p class="film-caption">From your PDF to a field-ready form in under a minute.</p>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  {#- Why: what paper costs between the field and the record, each run ending in what Smart Forms does about it. -#}
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The answer is in the field. The record is at the office. <span>Paper rounds get retyped days later by someone who wasn't there, and the finding waits with them. Smart Forms files each answer on its asset when it syncs.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Retyped at the office</h3><p>Each answer goes in once, at the asset, with its photo, GPS, and timestamp. Nothing to re-key, nothing to misread.</p></li>
+      <li><h3>Findings left in a binder</h3><p>A failed answer opens its corrective action the moment the form is submitted, and reaches the person who owns the fix.</p></li>
+      <li><h3>Old copies in the truck</h3><p>A change to the form pushes to every device, and each record keeps the version it was filled on.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -87,25 +103,6 @@ videos: ["creating-a-new-form"]
         </li>
       </ol>
     </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">The clipboard looks the same everywhere. <span>Paper inspections get typed in late, if at all. Stormwater crews, installation DPWs, transit agencies, and safety leads capture theirs once, on the asset.</span></h2>
-    </div>
-    {#- One example per sector beyond oil & gas (the stack above and the client story below are already oil & gas), each in
-        the words its own page uses: /stormwater, /municipality, /defense, /infrastructure, /industrial-hygiene,
-        /health-safety. The lead's first sentence is /industry's. Keep them in step; /tasks has the same section for work orders. -#}
-    <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p>A 0.25-inch storm recorded in the form opens the <a class="text-link" href="/stormwater">post-storm inspection</a>, due within 24 hours. Each deficiency goes out as a corrective action with a due date.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works &amp; utilities</h3><p><a class="text-link" href="/municipality">Backflow and facility checklists</a> built from the PDFs you file today, each saved to its asset.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">Facility inspections and service orders</a> built from your own checklists, each saved to the building or system.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Bridges, substations &amp; transit</h3><p>Every bridge, substation, and plant asset <a class="text-link" href="/infrastructure">scored the same way from field inspections</a>, with DOT inspection reports beside each transit unit's maintenance records.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>Monthly extinguisher inspections, <a class="text-link" href="/industrial-hygiene">bump tests, and fit tests</a> captured in Trek. A unit that fails its bump test is marked out of service.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/health-safety.svg' | url }})" aria-hidden="true"></span><h3>Incident reports</h3><p>The form captures the 1904.7 facts, so your safety lead makes the recordability call once. <a class="text-link" href="/health-safety">Forms 300, 300A, and 301</a> build from the same case records.</p></li>
-    </ul>
   </div>
 </section>
 
@@ -212,6 +209,25 @@ videos: ["creating-a-new-form"]
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The clipboard looks the same everywhere. <span>Stormwater crews, installation DPWs, transit agencies, and safety leads capture theirs once, on the asset.</span></h2>
+    </div>
+    {#- One example per sector beyond oil & gas (the stack above and the client story below are already oil & gas), each in
+        the words its own page uses: /stormwater, /municipality, /defense, /infrastructure, /industrial-hygiene,
+        /health-safety. Keep them in step; /tasks has the same section for work orders. -#}
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p>A 0.25-inch storm recorded in the form opens the <a class="text-link" href="/stormwater">post-storm inspection</a>, due within 24 hours. Each deficiency goes out as a corrective action with a due date.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works &amp; utilities</h3><p><a class="text-link" href="/municipality">Backflow and facility checklists</a> built from the PDFs you file today, each saved to its asset.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">Facility inspections and service orders</a> built from your own checklists, each saved to the building or system.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Bridges, substations &amp; transit</h3><p>Every bridge, substation, and plant asset <a class="text-link" href="/infrastructure">scored the same way from field inspections</a>, with DOT inspection reports beside each transit unit's maintenance records.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>Monthly extinguisher inspections, <a class="text-link" href="/industrial-hygiene">bump tests, and fit tests</a> captured in Trek. A unit that fails its bump test is marked out of service.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/health-safety.svg' | url }})" aria-hidden="true"></span><h3>Incident reports</h3><p>The form captures the 1904.7 facts, so your safety lead makes the recordability call once. <a class="text-link" href="/health-safety">Forms 300, 300A, and 301</a> build from the same case records.</p></li>
+    </ul>
   </div>
 </section>
 

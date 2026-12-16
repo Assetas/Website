@@ -10,9 +10,12 @@ cta:
   text: "Thirty minutes on one finding from your field: its rule, its owner, and its escalation path."
   second: { button: "See the platform", url: "/platform" }
 ---
-{#- Theme (Dec 3, 2026): assets, data, and people joined by rules. The light network hero, headline centered, no visual; the anatomy of a
-    rule as a stat row of words (centered); one LDAR inspection (Elm Ridge Gas Plant, four findings) followed through the four parts of the rule (Trigger, Condition, Action, Escalation, Dec 3, 2026) in home's sticky
-    approach cards (.approach), each with its drawn card; the old navy lead panel as a navy statement under the steps, over the arc drawing; the escalation card (the old hero visual) in a split row; where workflows run, on the gray band; the closing band.
+{#- Theme: assets, data, and people joined by rules, in a buyer's order (why, how, scope, outcome). The light network
+    hero, headline centered, no visual; why (work stalls in the handoff) with three benefit runs; the anatomy of a rule
+    as a stat row of words; one LDAR inspection (Elm Ridge Gas Plant, four findings) followed through the four parts of
+    the rule (Trigger, Condition, Action, Escalation) in home's sticky approach cards (.approach), each with its drawn
+    card; any record can start a workflow (case rail, then the other starts as points, and the module links); the navy
+    statement over the arc drawing; the outcome (two sourced client figures); the closing band. No gray band.
     Every drawn card is sample data (Elm Ridge Gas Plant, tags LDR-1042 to LDR-1078, WO-33915, M. Ortega, Nov 17 to 18). -#}
 <section class="hero hero--light hero--network" data-loop>
   {#- The network drawing (supplied Dec 3, 2026) behind the hero; each span pulses one colored hub, its color, place
@@ -49,7 +52,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Clear handoffs, owned work, fewer steps. <span>From a one-person fix to a corrective and preventive action that runs across operations, EHS, and a contractor, the same rules carry it through.</span></h2>
+      <h2 class="headline-run">Work stalls in the handoff. <span>A finding passed along by email or radio waits on whoever reads it. Rules carry it instead, from a one-person fix to a corrective action across operations, EHS, and a contractor.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Communication that reaches the crew</h3><p>Each notice goes to the person the rule names, with the asset, the reading, and the photo attached. No forwarded emails, no lost threads.</p></li>
@@ -100,7 +103,7 @@ cta:
     <div class="rail rail--cases" role="group" aria-label="Where workflows run">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Any record can start a workflow. <span>Platform data, digital forms, and maintenance signals run on the same rules.</span></h2>
+          <h2 class="headline-run">Any record can start a workflow. <span>Platform data, digital forms, maintenance signals, deadlines, and transfers run on the same rules.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
@@ -131,6 +134,15 @@ cta:
         </li>
       </ul>
     </div>
+    {#- The starts the three slides don't show (findings and form close-out are slide 2 and the steps above). This took
+        in the old gray "Wherever the work starts" band, which repeated the rail. -#}
+    <ul class="feature-runs">
+      <li><h3>Overdue work orders</h3><p>The assignee is notified as the due date nears; the work order escalates if it slips.</p></li>
+      <li><h3>Regulatory deadlines</h3><p>Submissions route for review and sign-off as their due dates approach.</p></li>
+      <li><h3>Asset transfers</h3><p>A transfer request starts dispatch, permitting, and sign-off from the same event.</p></li>
+      <li><h3>Compliance close-out</h3><p>The escalation and close-out history becomes the audit trail a submission relies on.</p></li>
+    </ul>
+    <p class="chapter-links"><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/tasks">See Tasks &amp; Work Orders</a><a class="text-action" href="/compliance">See Compliance</a><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/trek">See Trek</a></p>
   </div>
 </section>
 
@@ -142,20 +154,17 @@ cta:
   </div>
 </section>
 
-<section class="section section--surface">
+<section class="section">
+  {#- Outcome: the client time study figures also on /industry and /oilandgas, credited the same way. The 53% is also on
+      /tasks. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Wherever the work starts. <span>Inspections, work orders, deadlines, forms, transfers, and close-out run on the same rules.</span></h2>
+      <h2 class="headline-run">Findings fixed, not forwarded. <span>What an independent producer in the Rockies measured with its leak repairs and work orders on Assetas.</span></h2>
     </div>
-    <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Inspection findings</h3><p>A finding becomes an assigned repair work order the moment the inspection is submitted.</p></li>
-      <li><h3>Overdue work orders</h3><p>The assignee is notified as the due date nears; the work order escalates if it slips.</p></li>
-      <li><h3>Regulatory deadlines</h3><p>Submissions route for review and sign-off as their due dates approach.</p></li>
-      <li><h3>Form submissions</h3><p>A submitted form sends its notifications, files its documentation, and resets the next due date.</p></li>
-      <li><h3>Asset transfers</h3><p>A transfer request starts dispatch, permitting, and sign-off from the same event.</p></li>
-      <li><h3>Compliance close-out</h3><p>The escalation and close-out history becomes the audit trail a submission relies on.</p></li>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+      <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
     </ul>
-    <p class="chapter-links"><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/tasks">See Tasks &amp; Work Orders</a><a class="text-action" href="/compliance">See Compliance</a><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/trek">See Trek</a></p>
   </div>
 </section>
 

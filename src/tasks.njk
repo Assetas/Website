@@ -15,9 +15,9 @@ cta:
     closes with and /workflows the rules that open, route and escalate tasks. Keep the three from repeating.
     The schedule hero (headline beside the My Tasks screen, over a planner's board that keeps drawing itself in, with a pause button); what a
     task carries, led by the problem (three runs, on the page's one gray band); six kinds of task (the /forms
-    horizontal stack, .hstack); the same task in other sectors, each linked to its page; where
-    tasks come from, linked to each source's page; the planner's features (plain rail); two client stories (the /assets
-    carousel); FAQ; the closing band. The product screens are from the demo account, shared with home's film (img/home/flow);
+    horizontal stack, .hstack); where tasks come from, linked to each source's page; the planner's features (plain
+    rail); the same task in other sectors, each linked to its page; the outcome (a sourced client figure) over two
+    client stories (the /assets carousel); FAQ; the closing band. The product screens are from the demo account, shared with home's film (img/home/flow);
     re-export them together. The escalation and handoff cards are /workflows' drawn cards (img/workflows). -#}
 <section class="hero hero--light hero--schedule" data-loop>
   {% include "partials/hero-schedule.njk" %}
@@ -119,23 +119,6 @@ cta:
     <p class="chapter-links"><a class="text-action" href="/workflows">See Workflow Automation</a></p>
   </div>
 </section>
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">The same task on every kind of asset. <span>Public works fleets, installations, treatment plants, and safety gear run their work orders the way the wellsite does.</span></h2>
-    </div>
-    {#- One example per sector, each in the words its own page uses: /municipality, /defense, /infrastructure,
-        /stormwater, /industrial-hygiene, /spcc. Keep them in step. Oil & gas last: the story above is already its. -#}
-    <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works fleets</h3><p>Mileage, engine hours, and alarms open <a class="text-link" href="/municipality">fleet work orders</a> at the right interval. Crews close them in Trek, and supervisors see status without a radio call.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">DPW service orders</a> from routine PM to emergency repair, with contractor performance tracked against IDIQ and MATOC task orders.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Treatment plants &amp; substations</h3><p>Run hours open the <a class="text-link" href="/infrastructure">preventive work order</a>; an alarm opens a condition-based one. Contractors and agency reviewers close deficiencies on the same record.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p><a class="text-link" href="/stormwater">Deficiencies</a> go to the crew or contractor that owns the site, due by the next business day or within 7 days for a new control.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>A <a class="text-link" href="/industrial-hygiene">failed bump test</a> or an expired AED pad takes the unit out of service and assigns its repair to an owner.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span><h3>Wellsites</h3><p>LDAR leak repairs and <a class="text-link" href="/spcc">SPCC berm repairs</a>, dispatched to the field straight from the inspection result.</p></li>
-    </ul>
-  </div>
-</section>
 
 <section class="section">
   <div class="container">
@@ -224,6 +207,31 @@ cta:
 
 <section class="section">
   <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The same task on every kind of asset. <span>Public works fleets, installations, treatment plants, and safety gear run their work orders the way the wellsite does.</span></h2>
+    </div>
+    {#- One example per sector, each in the words its own page uses: /municipality, /defense, /infrastructure,
+        /stormwater, /industrial-hygiene, /spcc. Keep them in step. Oil & gas last: the outcome and first story below are already its. -#}
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works fleets</h3><p>Mileage, engine hours, and alarms open <a class="text-link" href="/municipality">fleet work orders</a> at the right interval. Crews close them in Trek, and supervisors see status without a radio call.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">DPW service orders</a> from routine PM to emergency repair, with contractor performance tracked against IDIQ and MATOC task orders.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Treatment plants &amp; substations</h3><p>Run hours open the <a class="text-link" href="/infrastructure">preventive work order</a>; an alarm opens a condition-based one. Contractors and agency reviewers close deficiencies on the same record.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p><a class="text-link" href="/stormwater">Deficiencies</a> go to the crew or contractor that owns the site, due by the next business day or within 7 days for a new control.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>A <a class="text-link" href="/industrial-hygiene">failed bump test</a> or an expired AED pad takes the unit out of service and assigns its repair to an owner.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span><h3>Wellsites</h3><p>LDAR leak repairs and <a class="text-link" href="/spcc">SPCC berm repairs</a>, dispatched to the field straight from the inspection result.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Outcome: the client time study figure also on /industry and /oilandgas, credited the same way. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Fewer late work orders, and a history that proves the work. <span>When every task has a named owner, a due date, and an escalation path, late work shows up early.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+    </ul>
     {#- Two client stories in the /assets story carousel (.rail--stories, rail.js), copied word for word: the quote that names
         tracking tasks, and a water client for the sectors beyond oil & gas. Keep each in step with /assets. -#}
     <div class="rail rail--stories" role="group" aria-label="Client stories" data-rail-auto="4" data-rail-drag="off">
