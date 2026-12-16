@@ -1,11 +1,11 @@
 ---
 layout: layouts/base.njk
 title: "Emissions Reporting & GHG Inventory Software | Assetas"
-description: "Track emissions against permitted limits: GHG inventory under 40 CFR 98, state inventories, and eGGRT submissions generated from your field records."
+description: "Emissions software for subpart W, state inventories, and Title V limits: rolling 12-month totals, versioned factors, and eGGRT files from field records."
 permalink: /emissions.html
 pageClass: page--spacious
 cta:
-  heading: "See where your emissions stand before a regulator does."
+  heading: "See one blowdown traced from the meter to the filing."
   text: "Thirty minutes on your emission units, factors, and filings, traced from one reading to the report."
   second:
     button: "See the platform"
@@ -21,8 +21,8 @@ cta:
   {#- Station hero: a compressor station photo (img/emissions/hero-compressor-station.webp, supplied Dec 2, 2026)
       fills the hero edge to edge under a navy gradient, its top fading into the menu bar (.hero-photo, as on
       /telemetry). Beside the headline, home's glass dashboard panels (.engine-* marks, in .hud-panels): NOx as a
-      rolling 12-month total against its PTE (89.0 tpy), Sep to Oct with quarterly labels, rising but staying under
-      it, its latest value (83.3 tpy) under the dot; methane by source; three permit statuses, two checked and the Texas PBR amendment marked with an exclamation point in the same style on amber (.hud-status--warn). All
+      rolling 12-month total against its permit limit (89.0 tpy, a synthetic minor cap), Sep to Oct with quarterly labels, rising but staying under
+      it, its latest value (83.3 tpy) under the dot; methane by source; three permit statuses, two checked and a Colorado APEN revision coming due marked with an exclamation point in the same style on amber (.hud-status--warn). All
       values are illustrative. The panels and tiles stand still; on load (once, about 3 s, so no pause button) the
       line draws, the bars grow and the checks tick. -#}
   <div class="hero-photo hero-photo--station">
@@ -30,15 +30,15 @@ cta:
   </div>
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the asset meets its emissions. <span>Equipment, operations, and emissions on one record, each informing the other.</span></h1>
+      <h1 class="headline-run">Where the asset meets its permit. <span>Each reading on its asset, counted against every limit and filing it touches.</span></h1>
     </div>
     <div class="hud-panels">
       <svg class="engine-links" viewBox="0 0 760 384" role="img" aria-labelledby="hud-title">
-        <title id="hud-title">Dashboards over a compressor station: a rolling 12-month NOx total from September to October rising toward its 89.0 tpy potential to emit and staying under it, at 83.3 tpy; methane by source across compressors, pneumatics, tanks, dehydrators, and the flare; and permit statuses for Title V within its limit, subpart W on track, and a Texas PBR amendment filed in August.</title>
+        <title id="hud-title">Dashboards over a compressor station: a rolling 12-month NOx total from September to October rising toward its 89.0 tpy permit limit and staying under it, at 83.3 tpy; methane by source across compressors, pneumatics, tanks, dehydrators, and the flare; and permit statuses for Title V within its limit, subpart W on track, and a Colorado APEN revision due in August.</title>
         <g class="engine-panel" style="--d: 0.2s">
           <rect class="engine-panel-box" width="440" height="218" rx="12"/>
-          <text class="engine-panel-tag" x="20" y="30" font-size="17">NOₓ vs PTE · rolling 12-month, tpy</text>
-          <text class="engine-panel-label" x="24" y="72" font-size="14">PTE 89.0 tpy</text>
+          <text class="engine-panel-tag" x="20" y="30" font-size="17">NOₓ vs limit · rolling 12-month, tpy</text>
+          <text class="engine-panel-label" x="24" y="72" font-size="14">Permit limit 89.0 tpy</text>
           <line class="hud-limit" x1="24" y1="80" x2="416" y2="80"/>
           <line class="engine-axis" x1="24" y1="182" x2="416" y2="182"/>
           <path class="hud-trace" pathLength="1" d="M24 168 L54.2 164 L84.3 166 L114.5 157 L144.6 152 L174.8 146 L204.9 141 L235.1 133 L265.2 127 L295.4 119 L325.5 112 L355.7 104 L385.8 99 L416 95"/>
@@ -86,8 +86,8 @@ cta:
             <rect class="hud-status-box" x="510" y="44" width="232" height="92" rx="10"/>
             <circle class="engine-check-box" cx="536" cy="70" r="11"/>
             <path class="engine-check-mark" pathLength="1" d="M536 63.5 V71 M536 76 V76.1"/>
-            <text class="engine-panel-text" x="526" y="100" font-size="16">Texas PBR</text>
-            <text class="engine-panel-label" x="526" y="120" font-size="14">Amendment filed Aug</text>
+            <text class="engine-panel-text" x="526" y="100" font-size="16">Colorado APEN</text>
+            <text class="engine-panel-label" x="526" y="120" font-size="14">Revision due Aug</text>
           </g>
         </g>
       </svg>
@@ -122,7 +122,7 @@ cta:
       <ul class="fan-outputs" aria-label="Six outputs from the same event">
         <li style="--i:0"><div class="fan-out"><h3>GHG inventory</h3><p>40 CFR 98: subpart W for oil and gas systems, subpart C for combustion. Each figure keeps the readings, run hours, and counts behind it.</p></div></li>
         <li style="--i:1"><div class="fan-out"><h3>State inventories</h3><p>Throughput, control efficiency, schedule, and source classification held per unit, so a change at one site updates the inventory instead of forcing a rebuild.</p></div></li>
-        <li style="--i:2"><div class="fan-out"><h3>Criteria pollutants</h3><p>NOₓ, SO₂, CO, PM₁₀, PM₂.₅, VOC, and lead per unit, with potential to emit beside actuals, since PTE decides major-source status.</p></div></li>
+        <li style="--i:2"><div class="fan-out"><h3>Criteria pollutants &amp; VOC</h3><p>NOₓ, SO₂, CO, PM₁₀, PM₂.₅, VOC, and lead per unit, with potential to emit beside actuals, since PTE decides major-source status.</p></div></li>
         <li style="--i:3"><div class="fan-out"><h3>Hazardous air pollutants</h3><p>CAA section 112 HAPs against 10 tpy single and 25 tpy aggregate, with NESHAP subparts on the equipment they govern.</p></div></li>
         <li style="--i:4"><div class="fan-out"><h3>Permit conditions</h3><p>Title V and minor-source limits as live rolling 12-month totals. Deviations logged with cause, duration, corrective action, and the clock they started.</p></div></li>
         <li style="--i:5"><div class="fan-out"><h3>ESG disclosure</h3><p>Scope 1 and 2 from the operational record, not estimated from spend, plus the Scope 3 categories you can substantiate.</p></div></li>
@@ -191,13 +191,13 @@ cta:
       monthly figure with the formula that produced it. -#}
   <img class="statement-screen" src="/static/img/emissions/statement-preview-emissions.webp" width="1600" height="1211" alt="" loading="lazy">
   <div class="container">
-    <p>Emissions that move with the operation, governed by <em>Workflow Automation</em>.</p>
+    <p>Emissions that move with the operation, <em>routed by Workflow Automation</em>.</p>
     <p>Every leak, gas analysis, and run hour feeds the calculation.</p>
   </div>
 </section>
 
 <section class="section">
-  {#- Outcome: two sourced client figures. The 45% is the client time study also on /industry and /oilandgas; the
+  {#- Outcome: two sourced client figures, then Laramie's quote (worded as on home, from the same case study). The 45% is the client time study also on /industry and /oilandgas; the
       nine months are from static/files/smart-forms-case-study.pdf (Feb 2025), whose month 9 moved emissions metrics
       to automated calculations and reporting to the state regulator. -#}
   <div class="container">
@@ -208,6 +208,10 @@ cta:
       <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
       <li><p class="stat">9 months</p><p>from paper inspections to automated emissions calculations and state reporting</p><p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p></li>
     </ul>
+    <figure class="pull-figure">
+      <blockquote class="pull-quote">“[Assetas] has … made it much easier to stay ahead of ever-changing regulations.”</blockquote>
+      <cite>Laramie Energy, Colorado</cite>
+    </figure>
   </div>
 </section>
 
@@ -223,11 +227,11 @@ cta:
       </details>
       <details>
         <summary>What does measurement-informed reporting change for us?</summary>
-        <div><p>A conventional inventory multiplies equipment counts and activity data by published factors. A measurement-informed one reconciles that estimate against continuous monitors, aerial surveys, and direct quantification. Under the 2024 subpart W amendments, measurement data must be used when available, including data collected for other programs. You defend a reconciliation, not one method, so the audit trail matters as much as the arithmetic.</p></div>
+        <div><p>A conventional inventory multiplies equipment counts and activity data by published factors. A measurement-informed one reconciles that estimate against continuous monitors, aerial surveys, and direct quantification. The 2024 subpart W amendments moved more sources to direct measurement and pulled in data collected for other programs, such as OOOOb leak surveys. You defend a reconciliation, not one method, so the audit trail matters as much as the arithmetic.</p></div>
       </details>
       <details>
         <summary>US rules are loosening. Why invest in more measurement now?</summary>
-        <div><p>Federal requirements softened; states moved the other way, and your binding obligation is the strictest state you operate in. Investors and lenders still ask for emission intensity, and from January 2027 EU importers must show MRV equivalence, with reconciliation and independent verification. Measure to what binds you, and build the record once.</p></div>
+        <div><p>Federal requirements softened; states moved the other way, and your binding obligation is the strictest state you operate in. Investors and lenders still ask for emission intensity, and EU buyers of US gas will still need MRV equivalence, with reconciliation and independent verification, once the delayed import requirement takes effect. Measure to what binds you, and build the record once.</p></div>
       </details>
       <details>
         <summary>Why does the annual inventory take three months when the math takes an afternoon?</summary>
@@ -239,7 +243,7 @@ cta:
       </details>
       <details>
         <summary>We already run aerial surveys. Isn't that enough?</summary>
-        <div><p>Surveys catch the dramatic, not the large in aggregate. The IEA's 2026 Global Methane Tracker cites a study of 940 US upstream facilities where 80–90% of estimated methane came from sources under 100 kg/hr. A defensible inventory covers that long tail with unit-level data collected continuously, not campaign results alone.</p></div>
+        <div><p>Surveys catch the big plumes. Most of the volume is small: a 2025 study in <i>Atmospheric Chemistry and Physics</i> attributed about 70% of US oil and gas methane to facilities emitting under 100 kg/hr. A defensible inventory covers that long tail with unit-level data collected continuously, not campaign results alone.</p></div>
       </details>
     </div>
   </div>
