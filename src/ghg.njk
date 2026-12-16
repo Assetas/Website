@@ -423,42 +423,47 @@ cta:
 
 <section class="section" id="onboarding">
   <div class="container">
-    {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. -#}
+    {#- The onboarding framework as the home approach block: the lead panel stays pinned while the steps stack. Each
+        step holds for any reporting framework (EPA, a state inventory, a permit, a corporate disclosure) and names the
+        framework's own requirement as the example, such as basin grouping under subpart W. The submission formats in
+        step 5 are the ones /ldar's export card lists. -#}
     <div class="approach approach--tight approach--narrow-lead approach--full-shots">
       <div class="approach-lead">
         <img class="approach-photo approach-photo--right" src="/static/img/ghg/gas-plant-stacks.webp" width="1200" height="627" loading="lazy" alt="">
-        <h2 class="headline-run">From kickoff to first submission. <span>We do the engineering; your team reviews it.</span></h2>
+        <h2 class="headline-run">From kickoff to first submission. <span>Under any framework you report to: we do the engineering, your team reviews it.</span></h2>
         <a class="text-action" href="/emissions">See the Emissions module</a>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Map facilities to the rule. <span>Your operations sorted into subpart W segments and basins, each checked against the 25,000 metric ton CO₂e threshold.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Define each reporting boundary. <span>Facilities grouped the way each framework counts them: by segment and basin under EPA subpart W, by permit for a state inventory, by operational control for a disclosure. Each is checked against its threshold.</span></h3></div>
           <img class="approach-shot" src="/static/img/ghg/facility-ghg-attributes.webp" width="1200" height="746" loading="lazy" alt="GHG attributes on a facility record in Assetas: industry segment onshore petroleum and natural gas production, 98.230(a)(2); basin 595, Piceance Basin; sub-basin Garfield, CO (45); formation type other tight reservoir rock; owner and operator Assetas Exploration.">
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Load every source as an asset. <span>Pneumatics, tanks, compressors, dehydrators, and wells, each with the attributes its equation reads.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Load every source as an asset. <span>Engines, compressors, tanks, pneumatics, dehydrators, flares, and wells, each with the attributes its calculations read, entered once for every framework that counts it.</span></h3></div>
           <div class="approach-shot shot-pan shot-pan--props" data-loop>
             <img src="/static/img/ghg/engine-calculation-groups.webp" width="1340" height="1704" loading="lazy" alt="An engine record in Assetas, Orcutt AGC-ENG224, a Caterpillar CAT-3508 at Orcutt Hill Compressor Station, scrolled past its details to its Properties card, the 16 inputs its calculations read.">
             <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
           </div>
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Choose each method. <span>Methods set per source type and per source, so federal, state, permit, and ESG protocols run side by side.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Assign each method. <span>Each source carries the method every framework it reports under requires: a subpart W or subpart C equation for EPA, AP-42 factors for a permit or state inventory, your stated methodology for a disclosure.</span></h3></div>
           <img class="approach-shot" src="/static/img/ghg/engine-calc-groups-list.webp" width="824" height="856" loading="lazy" alt="Calculation groups on engine asset Orcutt AGC-ENG224 in Assetas: Colorado Emission Inventory natural gas combustion and Combustion engines, both active 2006-01-15, and 40 CFR Part 98 subpart C general stationary fuel combustion, active 2026-01-01.">
         </li>
         <li class="approach-step" style="--i: 3">
-          <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA and historian tags, production accounting, gas analyses, and <a class="text-link" href="/trek">Trek</a> field event data, mapped to each equation's variables.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA and historian tags, production accounting, gas analyses, and <a class="text-link" href="/trek">Trek</a> field events, mapped once to every calculation that reads them.</span></h3></div>
           <img class="approach-shot" src="/static/img/ghg/engine-telemetry-tags.webp" width="1200" height="1024" loading="lazy" alt="Telemetry tags on engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in degrees Fahrenheit, and a digital sensor count in four-hour blocks, all on Mountain Standard Time.">
         </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>Review, certify, and submit. <span>Exception reports clear data gaps and errors first; your designated representative certifies in e-GGRT.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Review, sign off, and submit. <span>Exception reports clear data gaps and errors first. Each report goes out in its own format: under subpart W, your designated representative certifies in e-GGRT.</span></h3></div>
           <div class="approach-shot mock">
-            <p class="mock-label">Reporting year 2026 · Ready to certify</p>
+            <p class="mock-label">Reporting year 2026 · Ready to submit</p>
             <ul class="mock-rules">
               <li>Open exceptions <b>0</b></li>
               <li>Invalid results <b>0</b></li>
-              <li>Data gaps substituted under 98.235 <b>Kept with each result</b></li>
-              <li class="is-match">Certify and submit <b>e-GGRT</b></li>
+              <li>Data gaps substituted per framework <b>Kept with each result</b></li>
+              <li class="is-match">EPA subpart W <b>e-GGRT</b></li>
+              <li>Colorado emission inventory <b>ONGAEIR</b></li>
+              <li>Texas emissions inventory <b>STARS</b></li>
             </ul>
           </div>
         </li>
