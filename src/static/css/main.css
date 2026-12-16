@@ -377,7 +377,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes fan-hit { 0%, 12% { border-color: color-mix(in srgb, #fff 70%, transparent); box-shadow: none; } 15% { border-color: var(--color-amber); box-shadow: 0 0 22px 2px color-mix(in srgb, var(--color-amber) 55%, transparent); } 28%, 100% { border-color: color-mix(in srgb, #fff 70%, transparent); box-shadow: none; } }
 @keyframes fan-stamp { 0%, 13% { opacity: 0; transform: scale(0.6); } 16% { opacity: 1; transform: scale(1.1); } 18%, 26% { opacity: 1; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1); } }
 
-/* Berm check (/spcc, "three problems at once"): the largest tank drains into its containment, the level stops
+/* Berm check (/spcc, "Containment has one question to answer."): the largest tank drains into its containment, the level stops
    below the required line (largest tank plus freeboard), and the result pill appears. data-play-once plays it
    once on scroll-in; at rest it shows the drained, passing state. */
 .berm-check { margin: 0 auto var(--space-4); max-width: 46rem; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
@@ -400,7 +400,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .berm-check.is-armed.is-in .berm-check-pool { transform: none; transition: transform 2s 0.3s var(--ease); }
 .berm-check.is-armed.is-in .berm-check-result { opacity: 1; transform: none; transition: opacity 0.3s 2.3s, transform 0.4s 2.3s var(--ease-spring); }
 
-/* Plan sheet with a PE stamp (/spcc, "Where the tape measure meets the PE stamp."): the stamp comes down once on
+/* Plan sheet with a PE stamp (/spcc bento, "Calc sheets the PE can check"): the stamp comes down once on
    scroll-in (data-play-once) and the sheet takes the hit; at rest it is stamped. */
 .plan-stage { display: grid; place-items: center; padding: var(--space-4) var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .plan-sheet { position: relative; width: min(100%, 24rem); padding: var(--space-3) var(--space-3) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
@@ -614,17 +614,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-stats .stat { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.3rem; }
 .hero-stats p:not(.stat) { font-size: var(--text-small); color: var(--color-text); max-width: 9rem; }
 
-/* Two-part card: white top ("with Assetas"), ice bottom ("the reality today") */
-.split-card { display: flex; flex-direction: column; border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg); }
-.split-card > div { padding: var(--space-3); }
-.split-card > div:first-child { flex: 1; }
-.split-card > div + div { background: var(--color-surface); font-size: var(--text-small); }
-.split-card .label { font-family: var(--font-heading); font-size: var(--text-label); font-weight: 600; text-transform: uppercase; color: var(--color-accent-text); margin-bottom: var(--space-1); }
-.split-card > div + div .label { color: var(--color-text); }
-
 /* Short label + white tiles row (frameworks strip) */
 .strip { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); align-items: center; }  /* one shrinkable column on phones, so the tiles never push past the screen */
-@media (min-width: 48rem) { .strip { grid-template-columns: 12rem 1fr; } }
+@media (min-width: 48rem) { .strip { grid-template-columns: 16rem 1fr; } }  /* room for a heading such as /spcc's on two lines */
 .strip h2 { font-size: var(--text-h4); margin: 0; }
 .tile-tags { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); max-width: 46rem; }  /* three tiles a row, wide enough for a two-part label on one line */
 @media (max-width: 47.99rem) { .tile-tags { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* two tiles a row on phones (a 13rem minimum fits only one) */
@@ -1282,6 +1274,17 @@ main > .cta-band--grid:last-child::after {
 }
 .rail--tinted .rail-card--plain > .rail-card-glyph { background: var(--color-on-fill); }
 .rail--tinted .rail-card--plain :is(.rail-card-name, p) { color: var(--color-on-fill); }
+/* Drawn tinted cards (.rail--tinted.rail--drawn, /spcc): the grain gives way to a line drawing, one per position as
+   the tints step, after the art tiles' styles: a dot lattice, a checklist grid, diagonal ruling, and contour rings.
+   Each fades out by 60% of the card's height, so it sits behind the icon and never under the text. */
+.rail--drawn .rail-card--plain::after {
+  opacity: 1; mix-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(180deg, #000 10%, transparent 60%); mask-image: linear-gradient(180deg, #000 10%, transparent 60%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--color-on-fill) 40%, transparent) 1.2px, transparent 1.8px) 0 0 / 20px 20px;
+}
+.rail--drawn .rail-card--plain:nth-child(4n + 2)::after { background: linear-gradient(var(--color-on-fill-line) 1px, transparent 1px) 0 0 / 100% 28px, linear-gradient(90deg, var(--color-on-fill-line) 1px, transparent 1px) 0 0 / 28px 100%; }
+.rail--drawn .rail-card--plain:nth-child(4n + 3)::after { background: repeating-linear-gradient(135deg, var(--color-on-fill-line) 0 1px, transparent 1px 14px); }
+.rail--drawn .rail-card--plain:nth-child(4n + 4)::after { background: repeating-radial-gradient(ellipse 120% 90% at 85% 0%, transparent 0 15px, var(--color-on-fill-line) 15px 16px); }
 .rail-card-glyph { display: block; width: 3rem; height: 3rem; background: var(--spectrum, var(--spectrum-1)); -webkit-mask: var(--icon) left top / contain no-repeat; mask: var(--icon) left top / contain no-repeat; }
 /* In a plain card, one height for every icon (as home's art cards do), so wide and tall icons read the same size */
 .rail-card--plain > .rail-card-glyph { width: 100%; height: 3.5rem; -webkit-mask-size: auto 100%; mask-size: auto 100%; background-size: 3.5rem 100%; background-repeat: no-repeat; }  /* the gradient spans the icon, not the full-width box */
@@ -2561,6 +2564,9 @@ main > .cta-band--grid:last-child::after {
 .shot-frame--crop { aspect-ratio: 16 / 10; }  /* a tall screen: cropped to the 16:10 of the other frames, showing the part at --crop-y (top, center, bottom or a %) */
 .shot-frame--crop > img { height: 100%; object-fit: cover; object-position: center var(--crop-y, top); }
 .shot-frame--tall { width: min(100%, 28rem); margin-inline: auto; }  /* a screen about as tall as wide (/industrial-hygiene registry): shown whole, at a narrower width, so its card stays short */
+.shot-caption { margin: var(--space-1) 0 0; font-size: var(--text-label); line-height: 1.4; color: var(--color-muted); }  /* where a framed photo was taken, small under the frame (/spcc evidence packet); the frame and caption share a wrapper <div> so they fill one bento row */
+.shot-frame--phone { aspect-ratio: 16 / 10; display: grid; justify-items: center; padding-top: var(--space-3); border-color: transparent; background: var(--color-surface); box-shadow: none; }  /* a phone screen (/spcc Trek card): the phone at a modest size on an ice panel, cut off by the frame below its first fields, so it reads at the same height as a 16:10 frame beside it */
+.shot-frame--phone > img { width: min(55%, 17rem); }
 /* Captioned screens (.shot-steps, /health-safety investigation card): two screenshots (.shot-steps-step) take turns
    in a 16:10 frame, 5 s each on a 10 s loop. Each fades in at its top, pans down by its --pan (in cqw: the image's
    px x 100 / its width) and crossfades into the next; an optional caption (figcaption) sits over the top-left, where
@@ -3139,6 +3145,27 @@ main > .cta-band--grid:last-child::after {
 .statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
 .statement-facts p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .statement-panel-link { margin: var(--space-4) 0 0; }
+/* Rule flow (/spcc rule map, in a .statement-panel): a rule's obligations as numbered steps, three to a row from
+   64rem. Each step sits under a hairline with the amber tick (drawn here, not by the shared tick rule, so both can
+   move), then its number and citation, its name, and one line. data-play-once: the hairlines draw left to right and
+   the ticks follow, then the text rises in, step by step along --i (about 2.5 s for nine). At rest, everything shows. */
+.rule-flow { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+@media (min-width: 64rem) { .rule-flow { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.rule-flow li { position: relative; min-width: 0; padding-top: var(--space-3); }
+.rule-flow li::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: var(--color-border-input); transform-origin: left; }
+.rule-flow li::after { content: ""; position: absolute; top: -1px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); transform-origin: left; }
+.rule-flow-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0 0 var(--space-1); font-size: var(--text-label); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-accent-text); }
+.rule-flow-meta span:first-child { color: var(--color-dark); }
+.rule-flow h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
+.rule-flow li > p:last-child { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.rule-flow + .button-row { margin-top: var(--space-5); }
+.rule-flow.is-armed li::before, .rule-flow.is-armed li::after { transform: scaleX(0); }
+.rule-flow.is-armed li > * { opacity: 0; transform: translateY(0.6rem); }
+.rule-flow.is-armed.is-in li::before { transform: none; transition: transform 0.9s var(--ease) calc(var(--i, 0) * 150ms); }
+.rule-flow.is-armed.is-in li::after { transform: none; transition: transform 0.4s var(--ease) calc(var(--i, 0) * 150ms + 0.5s); }
+.rule-flow.is-armed.is-in li > * { opacity: 1; transform: none; transition: opacity 0.6s var(--ease) calc(var(--i, 0) * 150ms + 0.3s), transform 0.6s var(--ease) calc(var(--i, 0) * 150ms + 0.3s); }
+.rule-flow.is-armed.is-in li > h3 { transition-delay: calc(var(--i, 0) * 150ms + 0.4s); }
+.rule-flow.is-armed.is-in li > p:last-child { transition-delay: calc(var(--i, 0) * 150ms + 0.5s); }
 @media (min-width: 48rem) { .statement-panel { padding: calc(var(--space-5) * 1.5) var(--space-5); } }
 @media (max-width: 47.99rem) { .statement-panel::after { right: -4rem; bottom: -5rem; width: 18rem; } }  /* smaller on phones, clear of most of the text */
 /* Band (/pricing): the panel as a whole section, edge to edge with square corners, its content in the .container
@@ -3203,6 +3230,8 @@ main > .cta-band--grid:last-child::after {
 .story-quote blockquote::before { content: ""; display: block; width: 2.5rem; aspect-ratio: 31 / 22; margin: 0 0 var(--space-2); background: var(--color-amber); -webkit-mask: var(--quote-mark) center / contain no-repeat; mask: var(--quote-mark) center / contain no-repeat; --quote-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 31 22'%3E%3Cpath d='M0 15C0 7 5 1.5 12.5 0l.5 1.6C9 2.8 6.6 5.3 6.2 8.05A7 7 0 1 1 0 15zM17 15c0-8 5-13.5 12.5-15l.5 1.6c-4 1.2-6.4 3.7-6.8 6.45A7 7 0 1 1 17 15z'/%3E%3C/svg%3E"); }
 .story-quote blockquote em { font-style: normal; font-weight: 700; color: var(--color-amber); }
 .story-quote figcaption { font-size: var(--text-small); color: var(--color-on-dark); }
+.story-quote-label { margin: 0 0 calc(-1 * var(--space-1)); font-size: var(--text-small); font-weight: 600; color: var(--color-on-dark); }  /* what the quote is about, over the quote mark (/spcc: the plan the regulator reviewed) */
+.story-quote--plain .story-quote-label { color: var(--color-accent-text); }
 .story-quote figcaption::before { content: "\2014\00a0"; }
 /* --plain (/assets): no card. No navy field, glows, alpha marks or glass; the quote sits on the white page in navy,
    its <em> phrase and quote mark in brand blue (amber is never text on white). */
@@ -4320,6 +4349,17 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .qr-card h3 { margin: 0; font-size: var(--text-h3); letter-spacing: -0.02em; color: var(--color-dark); }
 .qr-card img { width: min(100%, 13rem); height: auto; margin-top: var(--space-3); }
 @media (min-width: 48rem) { .qr-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Statement band with a QR code (.statement--qr, /spcc): the band's two lines set left, with a note in the body size
+   and a link to the form under them, beside a white .qr-card holding the form's QR code. Side by side from 48rem;
+   on phones the card sits under the text, centered. */
+.statement--qr .container { display: grid; gap: var(--space-5); align-items: center; text-align: left; }
+@media (min-width: 48rem) { .statement--qr .container { grid-template-columns: minmax(0, 1fr) 15rem; } }
+.statement--qr .statement-qr-note { max-width: 52ch; margin-top: var(--space-4); font-family: var(--font-body); font-size: var(--text-body); font-weight: 400; line-height: 1.55; color: var(--color-on-dark); }
+.statement--qr .statement-qr-note a { display: inline-block; margin-top: var(--space-2); font-weight: 600; color: var(--color-on-fill); text-decoration: underline; text-underline-offset: 0.2em; }
+.statement--qr .qr-card { justify-self: center; width: min(100%, 15rem); padding: var(--space-3); border-color: transparent; }
+.statement--qr .qr-card img { margin-top: var(--space-1); }
+.qr-card-label { margin: 0; font-size: var(--text-small); font-weight: 600; color: var(--color-dark); }
+.statement--qr .qr-card-label { font-size: var(--text-small); line-height: 1.4; color: var(--color-dark); }  /* over the band's own .statement p size and color */
 
 /* A row of module links under a home section (the security band) */
 /* Section foot (/ai): one closing statement under a section's content, a bold lead then its line, at lead size */

@@ -1,33 +1,47 @@
 ---
 layout: layouts/base.njk
 title: "SPCC Plan Software: Inspections & Containment | Assetas"
-description: "SPCC inspections captured offline, secondary containment sized under 40 CFR 112 from berm dimensions, and draft SPCC Plans on your template for PE review."
+description: "SPCC inspections captured offline, containment sized under 40 CFR 112, and draft SPCC Plans for PE review, at hospitals, data centers, bases, and utilities."
 permalink: /spcc.html
 pageClass: page--spacious
+rail: true
 cta:
-  heading: "See a berm measurement become a PE-ready plan."
+  heading: "See a containment check become a PE-ready plan."
   text: "Thirty minutes on your tanks, your sites, and your template, from pass/fail to dispatched repairs to the draft plan."
   second:
     button: "Talk to an engineer"
     url: /contact
 ---
+{#- SPCC program page (Program system), for facility, environmental, and operations leads at any site that stores
+    oil above the threshold: hospitals, data centers, military installations, utilities, public works, and oil & gas.
+    Order: poster hero; rule strip; why Assetas (tinted plain-card rail, auto-advancing); the proof, the EPA Region 8
+    review (quote card); where the rule applies (six facility types as feature runs, thirds); what the rule asks (the
+    rule map: statement panel, nine steps, PDF); the containment question (the berm check figure and three runs);
+    the statement band; how it works (bento, 50/50 rows: the draft plan, the Trek inspection, the evidence packet,
+    and the PE stamp sheet); FAQ; closing band. The rule's figures live once, in the rule map: no clocks stat row.
+    Every rule in the strip is cited below it. The figures (112.1(d)(2), 112.3(d), (e) and (g), 112.4, 112.5,
+    112.6, 112.7(b), (c), (e), (f) and (k), 112.8(c)(2) and (6), 112.9(c)(2), 112.20) checked against 40 CFR part
+    112 on Dec 15, 2026. -#}
 <section class="hero hero--poster hero--product">
+  <div class="hero-bg" aria-hidden="true">
+    <img fetchpriority="high" src="/static/img/spcc/berm-inspection.webp" width="1200" height="899" alt="">
+  </div>
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Every berm inspected. <em>Every plan ready for the PE.</em></h1>
-      <p class="lead">Capture inspections offline, verify secondary containment sizing, and generate updated SPCC Plans with one click.</p>
+      <h1 class="hero-statement">Every tank inspected. <em>Every spill contained before it spreads.</em></h1>
+      <p class="lead">Generator tanks, base fuel farms, substation transformers, and tank batteries: each container inspected offline in Trek, checked against its containment, and on the plan the PE certifies.</p>
     </div>
     <div class="hero-visual">
-      <img fetchpriority="high" src="/static/img/spcc/berm-inspection.webp" width="1200" height="899" alt="Field inspection at a tank battery">
+      <img src="/static/img/spcc/tank-containment.webp" width="1600" height="897" fetchpriority="high" alt="Three horizontal aboveground fuel tanks on a concrete pad behind a chain-link fence and yellow bollards, with a catwalk and piping across their tops.">
     </div>
   </div>
 </section>
 
 <section class="section section--flush-top">
   <div class="container strip">
-    <h2>Built on regulatory frameworks, refined by operators.</h2>
+    <h2>Built on the rule your tanks answer to.</h2>
     <ul class="tile-tags">
-      <li>EPA ● 40 CFR 112</li><li>Clean Water Act</li><li>PE certification</li><li>Containment sizing</li><li>Visual inspection</li><li>Tier I/II facilities</li>
+      <li>EPA ● 40 CFR 112</li><li>Oil-filled equipment ● §112.7(k)</li><li>Containment ● §112.8, §112.9</li><li>Plan reviews ● §112.5</li><li>PE certification ● §112.3(d)</li><li>Tier I &amp; II ● §112.6</li>
     </ul>
   </div>
 </section>
@@ -35,7 +49,119 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A berm that can't hold the tank is three problems at once. <span>Secondary containment is where a tank problem stays a maintenance item instead of becoming a release.</span></h2>
+      <h2 class="headline-run">Every container measured, every plan current. <span>Inspections, containment, repairs, and the plan on one site record.</span></h2>
+    </div>
+    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag.
+        Tinted and drawn (.rail--tinted.rail--drawn); each card carries the menu icon of the Platform page it links to, except two drawn for their line in the same style: the tank-to-berm link (icons/associate.svg) and the Trek card's check box (icons/check-box.svg). -#}
+    <div class="rail rail--plain rail--tinted rail--drawn" role="group" aria-label="Why Assetas for SPCC" data-rail-auto="4">
+      <div class="rail-controls">
+        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+        </button>
+        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Every container as an asset</h3>
+          <p>Each tank, generator, transformer, and berm has its own record, with capacity, containment, and inspection history.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">Explore Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/associate.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Tanks linked to their berms</h3>
+          <p>Link each tank to the berm that holds it, so shared berms and multi-tank sites check against the right largest container.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">See asset associations in Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/check-box.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Pass or fail at capture</h3>
+          <p>Containment is calculated from the measurements taken in Trek, not rebuilt in Excel.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/tasks.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Repairs with a number</h3>
+          <p>Containment that falls short goes to maintenance or the field crew as a task, with the height it needs.</p>
+          <a class="rail-card-go" href="/tasks"><span class="visually-hidden">See Tasks &amp; Work Orders</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">A plan from the record</h3>
+          <p>Site descriptions and calc sheets assemble on your template, current as of the last inspection.</p>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">EPA Region 8 reviewed a plan prepared in and by Assetas. <span>The reviewer checked it against the general requirements of §112.7 and the onshore facility requirements of §112.8.</span></h2>
+    </div>
+    {#- Regulator review: the quote on the navy card (.story-quote, as on /ldar), word for word from EPA Region 8's
+        review (Nov 2026), across the container. No outcome stats: the review is the proof. -#}
+    <figure class="story-quote">
+      <div class="story-glass">
+        <p class="story-quote-label">SPCC Plan for a Colorado ski resort</p>
+        <blockquote>“I have reviewed the plan and it satisfies all the requirements of CFR 40 Part 112.7 and 112.8. <em>In plain English, this is a great plan.</em>”</blockquote>
+        <figcaption>Enforcement and Compliance Assurance Division, US EPA Region 8. November 2026</figcaption>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Wherever oil is stored, the rule follows. <span>Above the threshold, a hospital, a data center, a base, or a substation needs a plan as surely as a tank battery does.</span></h2>
+    </div>
+    {#- Where SPCC applies: six facility types, two rows of three. Each names its containers and links to its industry page where one exists. -#}
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Hospitals &amp; campuses</h3><p>Emergency generator tanks and boiler fuel oil, inspected on schedule so a leak at the loading dock stops at the containment, not the storm drain.</p></li>
+      <li><h3>Data centers</h3><p>Belly tanks under every generator and bulk diesel kept for outage runtime, each container sized, inspected, and listed on the plan. <a class="text-link" href="/infrastructure">Explore infrastructure</a></p></li>
+      <li><h3>Military installations</h3><p>Fuel farms, motor pools, and mobile refuelers across one installation, each container's inspections on the record the environmental office answers for. <a class="text-link" href="/defense">Explore defense</a></p></li>
+      <li><h3>Utilities &amp; substations</h3><p>Oil-filled transformers and breakers count toward capacity. Track their containment, or for qualified equipment the inspections §112.7(k) allows in its place, on the substation's record.</p></li>
+      <li><h3>Water &amp; public works</h3><p>Generators at treatment plants and lift stations, fleet fueling at the yard, and used oil at the shop, on one plan per facility. <a class="text-link" href="/municipality">Explore municipalities</a></p></li>
+      <li><h3>Oil &amp; gas</h3><p>Tank batteries, separation and treating equipment, and flowlines, under the production rules of §112.9. <a class="text-link" href="/oilandgas">Explore oil &amp; gas</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="rule-map">
+  <div class="container">
+    {#- The SPCC rule map: 40 CFR 112 in nine steps (.rule-flow: the hairlines draw and the text rises once, on scroll-in),
+        and its PDF (static/files/spcc-rule-map.pdf, made by tools/spcc-rule-map-pdf.mjs from these steps and this
+        title; the PDF's four clocks are set in the tool). After any change to a step or the as-of month, build, rerun the tool, and
+        commit the PDF. Steps checked against 40 CFR part 112 on Dec 15, 2026. -#}
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Know what the rule asks, step by step. <span>Our SPCC rule map walks 40 CFR 112 from applicability to the five-year review, with the citation for each step, as of December 2026.</span></h2>
+      <ol class="rule-flow" data-play-once>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>§112.1</span></p><h3>Applicability</h3><p>More than 1,320 gallons aboveground or 42,000 gallons completely buried, counting containers of 55 gallons or more, where a discharge could reach navigable waters.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>§112.3, §112.7</span></p><h3>Written plan</h3><p>Prepared in writing and implemented: the facility diagram with each container and its contents, and the direction, rate, and quantity of a predicted discharge.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>§112.3(d), §112.6</span></p><h3>PE certification</h3><p>A Professional Engineer certifies the plan. A qualified facility, 10,000 gallons or less aboveground with no discharge over the limits in three years, may self-certify.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.7(c), §112.8, §112.9</span></p><h3>Secondary containment</h3><p>Containment wherever oil could escape, and bulk storage sized for the largest container plus freeboard. Qualified oil-filled equipment may use §112.7(k) inspections instead.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>§112.7(e), §112.8(c)(6)</span></p><h3>Inspections &amp; tests</h3><p>Each aboveground container tested or inspected for integrity on a regular schedule and after material repairs, with records signed and kept for three years.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>§112.7(f)</span></p><h3>Training</h3><p>Oil-handling personnel trained on the equipment that prevents discharges, and a discharge prevention briefing at least once a year.</p></li>
+        <li style="--i: 6"><p class="rule-flow-meta"><span>07</span><span>§112.5(a), (c)</span></p><h3>Amendments</h3><p>A change that materially affects the potential for a discharge: the amendment prepared within six months and implemented within six more, technical ones PE-certified.</p></li>
+        <li style="--i: 7"><p class="rule-flow-meta"><span>08</span><span>§112.5(b)</span></p><h3>Five-year review</h3><p>The plan reviewed and evaluated at least once every five years, documented and signed, whether or not it changes.</p></li>
+        <li style="--i: 8"><p class="rule-flow-meta"><span>09</span><span>§112.3(e), §112.4</span></p><h3>On site and reported</h3><p>A complete copy at a facility attended four hours a day. A discharge over 1,000 gallons, or two over 42 gallons in a year, reported to EPA within 60 days.</p></li>
+      </ol>
+      <div class="button-row">
+        <a class="button button--accent" href="/static/files/spcc-rule-map.pdf">Download the SPCC rule map &#8599;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Containment has one question to answer. <span>Will it hold the largest container, with freeboard for rain? §112.8(c)&#8288;(2) asks it of bulk storage, from a base fuel farm to a hospital's diesel tanks, and §112.9(c)&#8288;(2) of tank batteries.</span></h2>
     </div>
     <figure class="berm-check" data-play-once>
       <svg viewBox="0 0 480 210" role="img" aria-labelledby="berm-check-title">
@@ -55,31 +181,26 @@ cta:
       </figcaption>
     </figure>
     <ul class="feature-runs">
-      <li><h3>Risk controls</h3><p>A missed inspection or an undersized berm can mean oil on the ground and in the water, then remediation, reporting, and reputational cost that dwarfs the price of two more inches of berm.</p></li>
-      <li><h3>Operational &amp; insurance</h3><p>Auditors, insurers, and buyers all ask the same question: can you prove your containment works? A current, exportable evidence packet answers in minutes instead of weeks of scramble.</p></li>
-      <li><h3>Regulatory</h3><p>40 CFR Part 112 expects containment sized for the largest tank plus freeboard, an up-to-date plan, and inspection records you can produce. Stale documentation turns a site visit into findings.</p></li>
+      <li><h3>The largest tank</h3><p>The check starts from the biggest container inside the berm, dike, or containment area, read from the asset record, so a tank or generator swapped last spring changes the answer.</p></li>
+      <li><h3>Freeboard for rain</h3><p>A precipitation allowance is added to every check, so containment is sized for a full tank in a storm, not on a dry day.</p></li>
+      <li><h3>The height to pass</h3><p>A berm that falls short shows the height it needs, so the repair goes out with a number on it.</p></li>
     </ul>
   </div>
 </section>
 
-<section class="section">
+{#- Statement band with a live form (.statement--qr): the two lines and a note on the left, and the QR code of the SPCC
+    inspection form in Assetas on a white card (.qr-card, as on /forms) on the right. The link and the code open the
+    same form. -#}
+<section class="statement statement--qr">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Stop burning hours chasing SPCC data. <span>Your time is better spent on inspections, dirt work, and fixes, not chasing photos and recalculating berms.</span></h2>
+    <div>
+      <p>The PE certifies the plan.</p>
+      <p>The record has to back the stamp.</p>
+      <p class="statement-qr-note">Try the inspection that builds that record. Scan the code to open the SPCC inspection form on your phone, offline and without a login. <a href="https://app.assetas.com/Form/CreateType/9160a943-123e-4076-bea8-d04831a25ff6">Open the SPCC inspection form &#8599;</a></p>
     </div>
-    <div class="grid">
-      <div class="split-card">
-        <div><h3 class="h4">Berm pass/fail at capture</h3><p class="label">With Assetas</p><p>Capture dimensions once, online or offline, and get BMP pass/fail, capacity, and the required height from the record.</p></div>
-        <div><p class="label">The reality today</p><p>Measurements get captured, but pass/fail and capacity gaps are still calculated by hand in Excel.</p></div>
-      </div>
-      <div class="split-card">
-        <div><h3 class="h4">One-click, PE-ready draft</h3><p class="label">With Assetas</p><p>Auto-generate draft SPCC Plans with standardized calcs on your company template. PE-ready in one click.</p></div>
-        <div><p class="label">The reality today</p><p>Site descriptions, tank and containment details, release history, and calcs are rebuilt every cycle, which wastes time and creates inconsistencies.</p></div>
-      </div>
-      <div class="split-card">
-        <div><h3 class="h4">Organized, exportable</h3><p class="label">With Assetas</p><p>SPCC proof centralized by site, with the full documentation packet exportable fast when anyone asks.</p></div>
-        <div><p class="label">The reality today</p><p>Photos, measurements, and site specifics are scattered across phones, folders, and email threads.</p></div>
-      </div>
+    <div class="qr-card">
+      <p class="qr-card-label">Scan to try it</p>
+      <img src="/static/img/forms/qr-spcc.webp" width="395" height="395" loading="lazy" alt="QR code that opens the SPCC inspection form in Assetas.">
     </div>
   </div>
 </section>
@@ -87,97 +208,91 @@ cta:
 <section class="section" id="how-it-works">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Where the tape measure meets the PE stamp. <span>One measurement in the field becomes a defensible calculation, a dispatched fix if it's short, and a submission-ready document, without anyone re-keying a number.</span></h2>
+      <h2 class="headline-run">Where the tape measure meets the PE stamp. <span>One measurement becomes the calculation, the repair if it falls short, and the plan, with no number keyed twice.</span></h2>
     </div>
-    <div class="split">
-      <div>
-        <p>Field inputs land on the containment record; the calculation engine turns them into auditable results; the publisher assembles site descriptions and standardized calc sheets from the same stored attributes.</p>
-        <ul class="feature-runs feature-runs--stack">
-          <li><h3>Capture once</h3><p>Berm dimensions, photos, and site details in one Trek form, standardized automatically.</p></li>
-          <li><h3>Calculate from the record</h3><p>BMP pass/fail, current vs. required capacity, and the exact height to reach compliance.</p></li>
-          <li><h3>Fix what fails</h3><p>Approve and dispatch berm repair tasks to the field straight from the result.</p></li>
-          <li><h3>Publish on demand</h3><p>PE-ready site descriptions and calc sheets, exportable in your company template.</p></li>
-        </ul>
-      </div>
-      <div class="plan-stage" data-play-once>
-        <div class="plan-sheet">
-          <p class="plan-sheet-kicker">SPCC Plan</p>
-          <p class="plan-sheet-title">Secondary containment calc sheet</p>
-          <dl>
-            <div><dt>Berm dimensions</dt><dd>Captured in Trek</dd></div>
-            <div><dt>Required capacity</dt><dd>Largest tank plus freeboard</dd></div>
-            <div><dt>Current capacity</dt><dd>Calculated from the record</dd></div>
-            <div><dt>Result</dt><dd>Pass</dd></div>
-          </dl>
-          <span class="plan-sheet-line"></span><span class="plan-sheet-line"></span><span class="plan-sheet-line"></span>
-          <svg class="pe-stamp" viewBox="0 0 100 100" aria-hidden="true">
-            <defs><path id="pe-stamp-ring" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>
-            <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>
-            <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            <text font-size="9" font-weight="800" fill="currentColor"><textPath href="#pe-stamp-ring" textLength="210">PROFESSIONAL ENGINEER · PE ·</textPath></text>
-            <text x="50" y="56" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">PE</text>
-          </svg>
+    <ul class="bento bento--split bento--halves">
+      <li class="bento-card bento-card--full bento-card--split">
+        <div class="bento-card-text">
+          <h3 class="h4">A draft plan on your template</h3>
+          <p>Site descriptions, container tables, and standardized calc sheets assemble from the record in one click. When a tank is added or a berm rebuilt, the next draft follows, so amendments and five-year reviews start from current data.</p>
         </div>
-      </div>
-    </div>
+        <img class="bento-card-shot" src="/static/img/spcc/spcc-plan-draft.webp" width="672" height="417" loading="lazy" alt="A generated SPCC plan document for the Birch site open in Assetas, showing Table G-2 of oil storage containers with their type of oil and shell capacity in gallons.">
+      </li>
+      <li class="bento-card">
+        <h3 class="h4">Monthly and annual inspection tasks</h3>
+        <p>Inspector, date, and site set at the start, then each tank and berm rated with photos and GPS, online or offline.</p>
+        <figure class="shot-frame shot-frame--phone"><img src="/static/img/ldar/trek-spcc-inspection.webp" width="417" height="640" loading="lazy" alt="Trek mobile app creating an SPCC annual inspection form: inspector name, inspection date and start time, and the A100 tank battery site."></figure>
+      </li>
+      <li class="bento-card">
+        <h3 class="h4">One evidence packet</h3>
+        <p>Photos, measurements, calculations, and inspection history export together by site, ready when an inspector, insurer, or buyer asks.</p>
+        <div><figure class="shot-frame shot-frame--crop" style="--crop-y: center"><img src="/static/img/spcc/fort-belvoir-fuel-tanks.webp" width="1600" height="1076" loading="lazy" alt="Aboveground fuel storage tanks with white piping and valves in the foreground, beside a concrete-lined containment area."></figure><p class="shot-caption">Fuel tanks at Fort Belvoir, Virginia</p></div>
+      </li>
+      <li class="bento-card bento-card--full bento-card--split">
+        <div class="bento-card-text">
+          <h3 class="h4">Calc sheets the PE can check</h3>
+          <p>Each calc sheet shows the dimensions, the required and current capacity, and the result, each traced to the measurement and photo behind it, so the PE checks the numbers instead of rebuilding them.</p>
+        </div>
+        <div class="bento-card-shot">
+          <div class="plan-stage" data-play-once>
+            <div class="plan-sheet">
+              <p class="plan-sheet-kicker">SPCC Plan</p>
+              <p class="plan-sheet-title">Secondary containment calc sheet</p>
+              <dl>
+                <div><dt>Berm dimensions</dt><dd>Captured in Trek</dd></div>
+                <div><dt>Required capacity</dt><dd>Largest tank plus freeboard</dd></div>
+                <div><dt>Current capacity</dt><dd>Calculated from the record</dd></div>
+                <div><dt>Result</dt><dd>Pass</dd></div>
+              </dl>
+              <span class="plan-sheet-line"></span><span class="plan-sheet-line"></span><span class="plan-sheet-line"></span>
+              <svg class="pe-stamp" viewBox="0 0 100 100" aria-hidden="true">
+                <defs><path id="pe-stamp-ring" d="M50,50 m-34,0 a34,34 0 1,1 68,0 a34,34 0 1,1 -68,0"/></defs>
+                <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="50" cy="50" r="24" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <text font-size="9" font-weight="800" fill="currentColor"><textPath href="#pe-stamp-ring" textLength="210">PROFESSIONAL ENGINEER · PE ·</textPath></text>
+                <text x="50" y="56" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">PE</text>
+              </svg>
+            </div>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
 <section class="section">
-  <div class="container split split--top">
-    <div>
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Capture. <span>Everything captured at the berm, standardized on arrival.</span></h2>
-      </div>
-      <p>Field teams record berm dimensions, photos, and site details in one <a class="text-link" href="/trek">Trek form</a>, online or offline, so everything stays in one place.</p>
-      <p>Facility location, berm dimensions, tank capacities, and precipitation context are standardized automatically as they're captured, not buried in old documents and someone's phone.</p>
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Berm asset</h3><p>Treat your berm as an asset. Standardize fields, units, sizing calcs.</p></li>
-        <li><h3>Works offline</h3><p>Capture all data at the battery; syncs with original timestamps and coordinates.</p></li>
-        <li><h3>Photos and geotags</h3><p>Attached to the tank and containment record at capture.</p></li>
-      </ul>
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What facility and environmental managers ask. <span>The short answers, before the demo.</span></h2>
     </div>
-    <img class="cover-image" src="/static/img/spcc/field-capture.webp" width="672" height="672" alt="Technician in a hard hat using a tablet beside tanks and valves" loading="lazy">
-  </div>
-</section>
-
-<section class="section">
-  <div class="container split split--top">
-    <div>
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Calculate. <span>From dimensions to a defensible answer, with no spreadsheet in between.</span></h2>
-      </div>
-      <p>Inputs convert automatically into auditable results: BMP-based pass/fail, current capacity, required capacity, and the exact height needed to reach compliance.</p>
-      <p>Every result traces back to its inputs on the record. When a berm fails, approve and dispatch the repair task to the field in the same motion: the gap becomes work, not a note.</p>
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Traceable</h3><p>Every result links back to the measurement, photo, and timestamp behind it.</p></li>
-        <li><h3>Freeboard included</h3><p>Largest-tank volume plus precipitation allowance, applied automatically.</p></li>
-        <li><h3>No Excel</h3><p>Capacity and pass/fail stop living in a spreadsheet.</p></li>
-      </ul>
-    </div>
-    <div class="capability-media">
-      <img src="/static/img/ldar/trek-spcc-inspection.webp" width="417" height="640" alt="Trek mobile app creating an SPCC annual inspection form: inspector name, inspection date and start time, and the A100 tank battery site." loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container split split--top">
-    <div>
-      <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Publish. <span>Draft SPCC Plans in one click.</span></h2>
-      </div>
-      <p>Site descriptions, tank and containment tables, and standardized calc sheets assemble from the attributes already on the record. One click produces a draft SPCC Plan on your company template, formatted for PE review.</p>
-      <p>When a tank is added, a berm is rebuilt, or a capacity changes, the document follows. Amendments and five-year reviews start from current data instead of last cycle's file, and the same record answers an inspector, an insurer, or a buyer in minutes.</p>
-      <ul class="feature-runs feature-runs--stack">
-        <li><h3>Your template</h3><p>Plans generate on your company template, formatted the way your PE expects to review it.</p></li>
-        <li><h3>Always current</h3><p>Site descriptions and calc sheets rebuild from the live record, so the plan reflects the facility as it stands today.</p></li>
-        <li><h3>One evidence packet</h3><p>Photos, measurements, calculations, and inspection history export together, not gathered from four places.</p></li>
-      </ul>
-      <p class="chapter-links"><a class="text-action" href="/programs">See LDAR and SPCC programs</a></p>
-    </div>
-    <div class="capability-media">
-      <img src="/static/img/spcc/spcc-plan-draft.webp" width="672" height="417" alt="A generated SPCC plan document for the Birch site open in Assetas, showing Table G-2 of oil storage containers with their type of oil and shell capacity in gallons." loading="lazy">
+    <div class="faq">
+      <details>
+        <summary>Do our generators and transformers count?</summary>
+        <div><p>Yes, toward the 1,320-gallon threshold: generator fuel tanks and oil-filled equipment such as transformers are both counted. Qualified oil-filled equipment can use an inspection program and contingency plan in place of secondary containment under §112.7(k).</p></div>
+      </details>
+      <details>
+        <summary>Does a PE still certify the plan?</summary>
+        <div><p>Yes. Assetas drafts the plan and the calc sheets; a licensed Professional Engineer reviews and certifies it under §112.3(d), unless the facility qualifies to self-certify.</p></div>
+      </details>
+      <details>
+        <summary>What about Tier I and Tier II qualified facilities?</summary>
+        <div><p>A facility with 10,000 gallons or less of aboveground storage and no discharge over the rule's limits in the past three years can self-certify under §112.6. The record holds the capacities that set the tier, and the plan generates on whichever template you use.</p></div>
+      </details>
+      <details>
+        <summary>How is containment capacity calculated?</summary>
+        <div><p>From the containment dimensions captured in Trek and the largest tank's capacity on the asset record, plus a precipitation allowance. Each result links to the measurements, photos, and timestamps behind it.</p></div>
+      </details>
+      <details>
+        <summary>What happens when containment falls short?</summary>
+        <div><p>The result shows the height the berm needs. Approve it and the repair goes to maintenance, the field crew, or a contractor as a task, closed in Trek with a photo.</p></div>
+      </details>
+      <details>
+        <summary>Does the plan follow changes at the facility?</summary>
+        <div><p>Yes. A new tank, a swapped generator, or a rebuilt berm updates the record, and the next draft builds from it, so amendments and five-year reviews start from the facility as it stands.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero Trust controls: TLS 1.2+ in transit and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
+      </details>
     </div>
   </div>
 </section>
