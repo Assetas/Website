@@ -13,7 +13,7 @@ cta:
 ---
 {#- DRAFT, unpublished: not in nav.json, out of the sitemap, noindex. Before it goes live: add it to the Platform
     menu with an icon (menu/documents.svg), give it an art card on home's platform rail and the /assets story rail,
-    a hero variant of its own, and drop sitemap and noindex.
+    and drop sitemap and noindex. Its hero variant is .hero--tint (main.css).
     Documents: any file uploaded to Assetas, filed on the records it belongs to. Facts come from the site
     (pricingCompare "Documents", every tier, and "Document analysis" with its monthly allowance; /tasks' Documents
     card; /trek's offline documents; /compliance's permit import; /forms' AI form builder; /ai's Reality Capture
@@ -25,10 +25,10 @@ cta:
     Assetas is not personal or company file storage: it holds the documents assets, work, and filings depend on,
     and shares controlled documents through its Microsoft SharePoint integration. Keep every page saying so.
     The hero screen is /assets' documents panel (img/assets/hero-panel-documents.webp), a real screen. -#}
-<section class="hero hero--light">
+<section class="hero hero--light hero--tint" data-loop>
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the drawing meets the asset. <span>Drawings, manufacturer specifications, permits, photos, and lab reports, uploaded once and filed on every asset, task, and form they belong to.</span></h1>
+      <h1 class="headline-run">Where the documents meet the asset. <span>Drawings, manufacturer specifications, permits, photos, and lab reports, uploaded once and filed on every asset, task, and form they belong to.</span></h1>
     </div>
     <div class="hero-screen">
       <img fetchpriority="high" src="/static/img/assets/hero-panel-documents.webp" width="1400" height="953" alt="Associated documents filed on the asset: manufacturer diagrams, parts catalogs, operation and maintenance manuals, and photos.">
@@ -39,7 +39,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The file exists. Finding it is the problem. <span>The manual is in a folder, the permit in someone's inbox, the photo on a phone. Assetas files the documents your assets and work depend on against the record each one describes.</span></h2>
+      <h2 class="headline-run">The file exists. Finding it is the problem. <span>Assetas files the documents your assets and work depend on against the record each one describes.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Filed by asset, not only by folder</h3><p>A network share keeps the file; it doesn't know which compressor the manual covers. Here the O&amp;M manual opens from the compressor itself.</p></li>
@@ -50,9 +50,22 @@ cta:
 </section>
 
 <section class="section">
+  <div class="container split split--third">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One click from the asset to its manual.</h2>
+    </div>
+    <div class="shot-pan shot-pan--click shot-pan--doc" data-loop>
+      <img class="shot-pan-a" src="/static/img/documents/asset-documents.webp" width="1386" height="2124" loading="lazy" alt="An air compressor's asset record in Assetas: a Vanair 85 UDSM at Aurora East, Colfax, with its photo and QR code, and two associated documents, a name plate photo and the Vanair 85 service manual.">
+      <span class="shot-pan-click" aria-hidden="true"></span>
+      <img class="shot-pan-b" src="/static/img/documents/service-manual-viewer.webp" width="1386" height="805" loading="lazy" alt="The Vanair 85 service manual open in the Assetas document viewer at page 1 of 66: the Series 85 PTO air compressor operators and maintenance manual.">
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every file an operation runs on. <span>Each document has a type and a status, so a drawing, a permit, and a photo are each found and handled the way they should be.</span></h2>
+      <h2 class="headline-run">Every file an operation runs on.</h2>
     </div>
     <ul class="program-grid program-grid--three">
       <li class="program-tile">
@@ -115,15 +128,19 @@ cta:
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/ai.svg' | url }})" aria-hidden="true"></span><h3>Search inside the file</h3><p>Document analysis extracts the text and classifies the file, so global search finds the page, not only the file name.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Permits into requirements</h3><p>Upload a permit or rule, and the <a class="text-link" href="/compliance">Compliance Assistant</a> extracts each requirement with its type, interval, and start date.</p></li>
       <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span><h3>Paper forms into Smart Forms</h3><p>Upload today's PDF, image, or spreadsheet, and the AI form builder turns it into a <a class="text-link" href="/forms">digital form</a>.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span><h3>Photos into asset data</h3><p>The <a class="text-link" href="/ai">Reality Capture Assistant</a> turns photos and markups into tagged, georeferenced asset data.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span><h3>Photos into asset data</h3><p>The <a class="text-link" href="/ai">Reality Capture Assistant</a> turns photos and markups into tagged, georeferenced asset data.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span><h3>GPS from photos</h3><p>Upload a photo, and its GPS coordinates are read from the file and saved on the document, so it shows where it was taken.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">In the crew's hands, signal or not. <span>Choose which documents reach <a class="text-link" href="/trek">Trek</a>. The drawing and the procedure open on the phone at the wellsite, with no coverage.</span></h2>
+    <div class="split">
+      <div class="section-head section-head--run">
+        <h2 class="headline-run">In the crew's hands, signal or not. <span>Choose which documents reach <a class="text-link" href="/trek">Trek</a>. The drawing and the procedure open on the phone at the wellsite, with no coverage.</span></h2>
+      </div>
+      <figure class="shot-frame shot-frame--phone"><img src="/static/img/documents/trek-phone.webp" width="556" height="1125" loading="lazy" alt="Trek's home screen on a phone, synchronized: 10 tasks, 1 evaluation, 2 draft forms, and 1 document, with New Form, Lookup, and Outbox below."></figure>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Offline in Trek</h3><p>Tasks, forms, and documents work with no signal, and data captured offline stays encrypted on the device.</p></li>

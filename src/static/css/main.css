@@ -694,6 +694,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Top-aligned split and small print */
 .split--top { align-items: start; }
+@media (min-width: 48rem) { .split--third { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }  /* a third for the head, two thirds for a screen (/documents click-through) */
 .small-print { font-size: var(--text-small); }
 
 /* Team hero (/about, over .hero--light): the headline run centered over the prints (.prints). */
@@ -1622,6 +1623,36 @@ main > .cta-band--grid:last-child::after {
 }
 .hero.hero--brush::after { background-position: 100% 100%; }  /* the resting state, also without motion */
 @media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 4.5s ease-out 1 both; } }
+/* Tint hero (/documents; any .hero--light): a soft band tinted from the spectrum runs the full width of the hero
+   behind the screen. Its depth varies across the page: a sliver at the left edge under the headline, swelling to most
+   of the hero's height at the right, behind the screen. On a 20 s loop the band breathes (its edges morph between two
+   profiles with the same point count, so clip-path interpolates) while its gradient drifts sideways. Tints only: the
+   spectrum's stops (amber dark, brand blue, deep blue, steel blue, as in --spectrum-1 to -3) mixed into white at 22
+   to 34%, with ice between amber and the blues so they never blend to gray-green. The headline is large text, so its
+   navy and muted voice keep 3:1 and more over the band.
+   The hero takes data-loop for the pause button (bottom right); paused offscreen. Still with reduced motion. */
+.hero.hero--tint { padding-block: var(--space-section-lg); }
+.hero.hero--tint::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  clip-path: polygon(0 64%, 18% 60%, 36% 52%, 54% 40%, 72% 26%, 86% 16%, 100% 10%, 100% 92%, 86% 90%, 72% 86%, 54% 80%, 36% 74%, 18% 70%, 0 67%);
+  --tint: var(--color-bg);
+  background: linear-gradient(90deg, var(--color-surface), color-mix(in oklab, var(--color-brand) 26%, var(--tint)), color-mix(in oklab, var(--color-accent-hover) 22%, var(--tint)), color-mix(in oklab, var(--color-brand-muted) 30%, var(--tint)), var(--color-surface), color-mix(in oklab, var(--color-amber-dark) 34%, var(--tint)), var(--color-surface), color-mix(in oklab, var(--color-brand) 30%, var(--tint)), color-mix(in oklab, var(--color-accent-hover) 22%, var(--tint)), var(--color-surface));
+  background-size: 300% 100%;
+}
+@media (max-width: 63.99rem) {  /* stacked: the band runs low, behind the screen under the headline */
+  .hero.hero--tint::after { clip-path: polygon(0 74%, 18% 71%, 36% 66%, 54% 60%, 72% 52%, 86% 46%, 100% 42%, 100% 96%, 86% 95%, 72% 93%, 54% 90%, 36% 86%, 18% 83%, 0 80%); }
+}
+@media (prefers-reduced-motion: no-preference) { .hero.hero--tint::after { animation: tint-band 20s ease-in-out infinite alternate; } }
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) { .hero.hero--tint::after { animation-name: tint-band-wide; } }
+.hero--tint.is-paused::after, .hero--tint.is-offscreen::after { animation-play-state: paused; }
+.hero--tint .container { position: relative; z-index: 1; }
+.hero--tint .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+@keyframes tint-band-wide {  /* the second profile swells in the middle and narrows at the right */
+  to { clip-path: polygon(0 58%, 18% 50%, 36% 36%, 54% 24%, 72% 18%, 86% 20%, 100% 26%, 100% 80%, 86% 86%, 72% 90%, 54% 88%, 36% 80%, 18% 72%, 0 66%); background-position: 100% 50%; }
+}
+@keyframes tint-band {
+  to { clip-path: polygon(0 70%, 18% 64%, 36% 56%, 54% 50%, 72% 48%, 86% 50%, 100% 54%, 100% 90%, 86% 94%, 72% 96%, 54% 94%, 36% 89%, 18% 84%, 0 79%); background-position: 100% 50%; }
+}
 /* Schedule hero (/tasks; any .hero--light): a planner's board behind the hero screen (partials/hero-schedule.njk).
    Faint day columns, ten rows of rounded task bars in the brand blues and steel blue, and an amber "today" line.
    Each bar ends in a round marker (::after): a check for closed work, or on .is-late an exclamation mark for work
@@ -2595,6 +2626,8 @@ main > .cta-band--grid:last-child::after {
 .shot-caption { margin: var(--space-1) 0 0; font-size: var(--text-label); line-height: 1.4; color: var(--color-muted); }  /* where a framed photo was taken, small under the frame (/spcc evidence packet); the frame and caption share a wrapper <div> so they fill one bento row */
 .shot-frame--phone { aspect-ratio: 16 / 10; display: grid; justify-items: center; padding-top: var(--space-3); border-color: transparent; background: var(--color-surface); box-shadow: none; }  /* a phone screen (/spcc Trek card): the phone at a modest size on an ice panel, cut off by the frame below its first fields, so it reads at the same height as a 16:10 frame beside it */
 .shot-frame--phone > img { width: min(55%, 17rem); }
+.split > .shot-frame--phone { aspect-ratio: auto; padding-block: 0; background: none; }  /* beside a section head (/documents Trek): a phone-framed screenshot (transparent outside the frame), shown whole on the white section, no ice panel */
+.split + .feature-runs { margin-top: var(--space-5); }  /* points under a head and its screen */
 /* Captioned screens (.shot-steps, /health-safety investigation card): two screenshots (.shot-steps-step) take turns
    in a 16:10 frame, 5 s each on a 10 s loop. Each fades in at its top, pans down by its --pan (in cqw: the image's
    px x 100 / its width) and crossfades into the next; an optional caption (figcaption) sits over the top-left, where
@@ -2664,7 +2697,7 @@ main > .cta-band--grid:last-child::after {
 .feature-runs--stack { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
 @media (min-width: 64rem) { .feature-runs--thirds { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six items as two even rows of three */
 .feature-runs > li { min-width: 0; line-height: 1.5; }
-.feature-runs:not(.feature-runs--icons) > li { padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }  /* a hairline over each point, with the amber tick on it (see "Amber tick on a hairline") */
+.feature-runs:not(.feature-runs--linked) > li { padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }  /* a hairline over each point, with the amber tick on it (see "Amber tick on a hairline") */
 .section--dark .feature-runs > li { border-top-color: var(--color-on-fill-line); }
 .feature-runs > li > :is(h3, h4), .feature-runs > li > p { display: inline; margin: 0; font-size: var(--text-body); line-height: inherit; }
 .feature-runs > li > :is(h3, h4) { font-family: var(--font-body); font-weight: 600; color: var(--color-text); }
@@ -2673,9 +2706,9 @@ main > .cta-band--grid:last-child::after {
 .section--dark .feature-runs h3 { color: var(--color-on-fill); }
 .section--dark .feature-runs p { color: var(--color-on-dark); }
 
-/* Feature runs with icons (/oilandgas): the row of points under a stage, each led by a .menu-tile instead of
-   the amber tick. */
-.feature-runs--icons > li::before { display: none; }
+/* Feature runs with icons (/documents, the industry pages, ...): each point led by a .menu-tile, under the same hairline
+   and amber tick as plain runs. The linked runs (.feature-runs--linked, /oilandgas) have neither: a line drops from
+   the stage into each icon instead. */
 @media (min-width: 64rem) { .feature-runs--icons { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .feature-runs--icons + :is(.stat-row, .story-stats-label) { margin-top: var(--space-5); }  /* the figures under "Start with what you own" (/oilandgas and the other industry pages) */
 /* Menu tile (/oilandgas): a page's icon drawn the way the header menu draws it (.panel-icon), its menu icon as a
@@ -3157,10 +3190,10 @@ main > .cta-band--grid:last-child::after {
 /* Amber tick on a hairline: wherever a hairline rule sits above a block of text, a short amber tick sits on its left
    end, an accent only. The statement facts here, the stacked stats (.stat-row--stack),
    home's program stories, the hero stats (/municipality), and
-   the feature runs (not --icons).
+   the feature runs, with or without icons (not --linked).
    Not the spec sheet rows (a table's rules), nor the rules inside product mockups, tabs, or the footer. Add a new ruled text list to this selector. */
-:is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--icons) > li) { position: relative; }
-:is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--icons) > li)::before { content: ""; position: absolute; top: -2px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); }
+:is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--linked) > li) { position: relative; }
+:is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--linked) > li)::before { content: ""; position: absolute; top: -2px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); }
 .statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
 .statement-facts p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .statement-panel-link { margin: var(--space-4) 0 0; }
@@ -3523,10 +3556,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    Each image's own pixels set where the link and the row sit (--a-to, --b-to: their center lines), and --a-at and
    --pan-at where those lines end in the frame. Without JS or with reduced motion it shows the second screen with
    the ring and the note. */
-.shot-pan--click { --a-to: 1222; --a-at: 60%; --b-to: 1280; }
-.shot-pan--click .shot-pan-a { top: var(--a-at); transform: translateY(calc(var(--a-to) / 1473 * -100cqw)); }
-.shot-pan--click .shot-pan-b { top: var(--pan-at); transform: translateY(calc(var(--b-to) / 1468 * -100cqw)); }
-.shot-pan-click { position: absolute; left: calc(300 / 1473 * 100cqw); top: var(--a-at); width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
+.shot-pan--click { --a-w: 1473; --b-w: 1468; --click-x: 300; --a-to: 1222; --a-at: 60%; --b-to: 1280; }
+.shot-pan--click .shot-pan-a { top: var(--a-at); transform: translateY(calc(var(--a-to) / var(--a-w) * -100cqw)); }
+.shot-pan--click .shot-pan-b { top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
+.shot-pan-click { position: absolute; left: calc(var(--click-x, 300) / var(--a-w, 1473) * 100cqw); top: var(--a-at); width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
 .shot-pan--click .shot-pan-ring { left: calc(30 / 1468 * 100cqw); top: calc(var(--pan-at) - 44 / 1468 * 100cqw); width: calc(810 / 1468 * 100cqw); height: calc(88 / 1468 * 100cqw); }
 .shot-pan-note { position: absolute; left: calc(50 / 1468 * 100cqw); top: calc(var(--pan-at) + 72 / 1468 * 100cqw); max-width: min(30rem, calc(100% - 2 * var(--space-2))); margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); font-size: var(--text-small); line-height: 1.4; box-shadow: var(--shadow-soft); }
 @container (max-width: 30rem) { .shot-pan-note { max-width: calc(100% - var(--space-4)); padding: 0.25rem var(--space-1); font-size: var(--text-mock); line-height: 1.3; } }  /* a phone-sized frame: the note shrinks with the screen, clear of the pause button */
@@ -3538,7 +3571,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .shot-pan--click:is(.is-paused, .is-offscreen) :is(.shot-pan-a, .shot-pan-b, .shot-pan-click, .shot-pan-note) { animation-play-state: paused; }
 @keyframes shot-click-a {
   0%, 6% { top: 0%; transform: translateY(0); }
-  20%, 90% { top: var(--a-at); transform: translateY(calc(var(--a-to) / 1473 * -100cqw)); }
+  20%, 90% { top: var(--a-at); transform: translateY(calc(var(--a-to) / var(--a-w) * -100cqw)); }
   91%, 100% { top: 0%; transform: translateY(0); }
 }
 @keyframes shot-click-tap {
@@ -3549,8 +3582,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes shot-click-b {
   0%, 29% { opacity: 0; top: 0%; transform: translateY(0); }
   33%, 36% { opacity: 1; top: 0%; transform: translateY(0); }
-  52%, 90% { opacity: 1; top: var(--pan-at); transform: translateY(calc(var(--b-to) / 1468 * -100cqw)); }
-  100% { opacity: 0; top: var(--pan-at); transform: translateY(calc(var(--b-to) / 1468 * -100cqw)); }
+  52%, 90% { opacity: 1; top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
+  100% { opacity: 0; top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
 }
 @keyframes shot-click-ring {
   0%, 54% { stroke-dashoffset: 1; opacity: 1; }
@@ -3562,6 +3595,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   65%, 86% { opacity: 1; transform: none; }
   90%, 100% { opacity: 0; transform: none; }
 }
+/* Document click-through (.shot-pan--doc, /documents): the click-through's timing on two screens of one width (1386, twice the widest frame shown, so they stay sharp):
+   an asset record pans down to its Associated Documents and the service manual's link takes the click; the document
+   viewer then loads over it and holds at its top, with no pan, ring, or note. The frame takes the viewer's ratio, so
+   the viewer fills it whole. Without JS or with reduced motion it shows the viewer. */
+.shot-pan--click.shot-pan--doc { --a-w: 1386; --b-w: 1386; --click-x: 248; --a-to: 1336; --a-at: 60%; --b-to: 0; --pan-at: 0%; aspect-ratio: 1386 / 805; }
 /* Screen sequence (.shot-seq, /ai AI Assistant card): the frame of .shot-pan holding screens (.shot-seq-screen, each
    an image with its overlays) stacked in one frame and played in order on a 20 s loop with a pause button: the
    question types into the first screen's prompt (a white mask, .shot-seq-mask, wiped off the screenshot's own text
@@ -4239,8 +4277,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .program-story[open] .program-story-body { animation: program-story-in 0.45s var(--ease); }
 }
 @keyframes program-story-in { from { opacity: 0; translate: 0 0.5rem; } }
-.program-tile { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
-.program-tile .rail-card-glyph { width: var(--space-4); height: var(--space-4); margin-bottom: var(--space-2); }
+.program-tile { padding: var(--space-4) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.program-tile .rail-card-glyph { width: var(--space-4); height: var(--space-4); margin-bottom: var(--space-3); }
+/* Hovering or focusing the tile tilts its icon, as the plain rail cards' icons do */
+.program-tile .rail-card-glyph { transition: transform 0.35s var(--ease-spring); }
+.program-tile:is(:hover, :focus-within) .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) { .program-tile:is(:hover, :focus-within) .rail-card-glyph { transform: none; } }
 .program-tile h3 { margin: 0 0 var(--space-1); font-size: var(--text-lead); line-height: 1.3; }
 .program-tile p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 /* View rail (/reporting "One definition, eight views"; a .rail of .program-tile cards, so rail.js adds the arrows, arrow
