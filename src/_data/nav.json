@@ -9,8 +9,8 @@
         "more": "All industries"
       },
       "children": [
-        { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, compressors, tanks, and pipelines, tracked to PHMSA and EPA rules" },
-        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, bridges, water mains, and fleets, from condition to capital plan" },
+        { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, tanks, and pipelines to PHMSA and EPA rules" },
+        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, mains, and fleets, from condition to capital plan" },
         { "label": "Defense", "url": "/defense", "image": "/static/img/menu/defense.webp", "blurb": "Custody, condition, and location on every asset" },
         { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers on one asset model" }
       ]
@@ -24,17 +24,17 @@
         "more": "All programs"
       },
       "children": [
-        { "label": "LDAR", "url": "/ldar", "icon": "menu/ldar.svg", "blurb": "Survey rounds, repair clocks, and Delay of Repair on one record" },
-        { "label": "SPCC", "url": "/spcc", "icon": "menu/spcc.svg", "blurb": "Berm pass/fail, containment sizing, and PE-ready plans" },
-        { "label": "GHG Reporting", "url": "/ghg", "icon": "menu/ghg.svg", "blurb": "Subpart W and AP-42 calculated as field events happen" },
-        { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Personnel, vehicle, and property incidents under OSHA 1904" },
-        { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers, AEDs, gas detectors, and respirators on schedule" },
-        { "label": "Remediation", "url": "/remediation", "icon": "menu/remediation.svg", "blurb": "Release sites from lab results to final reclamation" },
-        { "label": "Bradenhead", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "ECMC Rule 419 tests on a calendar, ready for Form 17" },
-        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "menu/pipeline-integrity.svg", "blurb": "Valves, crossings, and anodes to 49 CFR 192 and 195" },
-        { "label": "Stormwater", "url": "/stormwater", "icon": "menu/stormwater.svg", "blurb": "BMP inspections and corrective actions per permit" },
-        { "label": "MOC", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Change requests routed, approved, and locked under PSM" },
-        { "label": "PHA", "url": "/pha", "icon": "menu/pha.svg", "blurb": "Checklist sessions to closed recommendations and revalidation" }
+        { "label": "LDAR", "url": "/ldar", "icon": "menu/ldar.svg", "blurb": "Survey rounds and repair clocks" },
+        { "label": "SPCC", "url": "/spcc", "icon": "menu/spcc.svg", "blurb": "Berm checks and PE-ready plans" },
+        { "label": "GHG Reporting", "url": "/ghg", "icon": "menu/ghg.svg", "blurb": "Subpart W and AP-42 from field events" },
+        { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Incidents recorded under OSHA 1904" },
+        { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers and AEDs on schedule" },
+        { "label": "Remediation", "url": "/remediation", "icon": "menu/remediation.svg", "blurb": "Release sites, from lab to reclamation" },
+        { "label": "Bradenhead", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "ECMC Rule 419 tests, ready for Form 17" },
+        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "menu/pipeline-integrity.svg", "blurb": "Valves and anodes to 49 CFR 192 and 195" },
+        { "label": "Stormwater", "url": "/stormwater", "icon": "menu/stormwater.svg", "blurb": "BMP inspections and fixes per permit" },
+        { "label": "MOC", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Changes routed and approved under PSM" },
+        { "label": "PHA", "url": "/pha", "icon": "menu/pha.svg", "blurb": "From session to closed recommendations" }
       ]
     },
     {
@@ -46,21 +46,21 @@
         "more": "Platform overview"
       },
       "children": [
+        { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Lab results filed on the sampled asset" },
+        { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "AI Assistants that work on the record" },
         { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry" },
-        { "label": "Documents", "url": "/documents", "icon": "menu/documents.svg", "blurb": "Drawings, permits, and manuals filed on the asset they belong to" },
-        { "label": "Smart Forms", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos, GPS, and signatures, filed on the asset" },
-        { "label": "Tasks & Work Orders", "url": "/tasks", "icon": "menu/tasks.svg", "blurb": "Scheduled, assigned, and closed out on the asset they're for" },
-        { "label": "Work", "url": "/work", "icon": "menu/work.svg", "blurb": "Maintenance plans by criticality, from preventive to predictive" },
-        { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits and agency obligations mapped to the assets they govern" },
-        { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Gas, soil, water, and waste lab results on the sampled asset" },
-        { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset, with anomaly detection" },
-        { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG inventory and permit limits from field records" },
-        { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "Six AI Assistants that flag, read, answer, and report from your records" },
-        { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports and dashboards from the record, built in plain English" },
-        { "label": "Workflow Automation", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" },
-        { "label": "Data Integration", "url": "/data-integration", "icon": "menu/data-integration.svg", "blurb": "Two-way sync with your ERP and historian, plus an open API" },
+        { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits mapped to the assets they govern" },
+        { "label": "Data Integration", "url": "/data-integration", "icon": "menu/data-integration.svg", "blurb": "Two-way ERP sync and an open API" },
+        { "label": "Documents", "url": "/documents", "icon": "menu/documents.svg", "blurb": "Drawings and permits filed on the asset" },
+        { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG and permit limits from field records" },
+        { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports from the record, in plain English" },
         { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171" },
-        { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "The offline field app for iOS, Android, and Windows" }
+        { "label": "Smart Forms", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos and GPS" },
+        { "label": "Tasks", "url": "/tasks", "icon": "menu/tasks.svg", "blurb": "Work scheduled and closed on the asset" },
+        { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset" },
+        { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "Offline field app: iOS, Android, Windows" },
+        { "label": "Work", "url": "/work", "icon": "menu/work.svg", "blurb": "Maintenance plans, preventive to predictive" },
+        { "label": "Workflows", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" }
       ]
     },
     { "label": "Pricing", "url": "/pricing" },
@@ -92,7 +92,7 @@
       "links": [
         { "label": "Assets", "url": "/assets" },
         { "label": "Smart Forms", "url": "/forms" },
-        { "label": "Tasks & Work Orders", "url": "/tasks" },
+        { "label": "Tasks", "url": "/tasks" },
         { "label": "Compliance", "url": "/compliance" },
         { "label": "See the platform", "url": "/platform", "more": true }
       ]

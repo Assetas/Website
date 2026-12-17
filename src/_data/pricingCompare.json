@@ -180,7 +180,7 @@
     },
     {
       "id": "compare-tasks",
-      "name": "Tasks & Work Orders",
+      "name": "Tasks",
       "link": "/tasks",
       "rows": [
         {
@@ -552,7 +552,7 @@
     },
     {
       "id": "compare-workflows",
-      "name": "Workflow Automation",
+      "name": "Workflows",
       "link": "/workflows",
       "rows": [
         {
