@@ -81,10 +81,10 @@
       "heading": "Programs",
       "links": [
         { "label": "LDAR", "url": "/ldar" },
-        { "label": "SPCC", "url": "/spcc" },
+        { "label": "Pipeline Integrity", "url": "/pipeline-integrity" },
         { "label": "GHG Reporting", "url": "/ghg" },
         { "label": "Health & Safety", "url": "/health-safety" },
-        { "label": "See all programs", "url": "/programs", "more": true }
+        { "label": "More", "url": "/programs", "more": true }
       ]
     },
     {
@@ -94,7 +94,7 @@
         { "label": "Smart Forms", "url": "/forms" },
         { "label": "Tasks", "url": "/tasks" },
         { "label": "Compliance", "url": "/compliance" },
-        { "label": "See the platform", "url": "/platform", "more": true }
+        { "label": "More", "url": "/platform", "more": true }
       ]
     },
     {

@@ -19,7 +19,7 @@
         <h2 class="footer-heading">{{ group.heading }}</h2>
         <ul>
           {%- for item in group.links %}
-          <li><a href="{{ item.url }}"{% if item.more %} class="footer-more"{% endif %}>{{ item.label }}</a></li>
+          <li><a href="{{ item.url }}"{% if item.more %} class="footer-more"{% endif %}>{{ item.label }}{% if item.more %}<span class="visually-hidden"> {{ group.heading }}</span>{% endif %}</a></li>
           {%- endfor %}
         </ul>
       </div>

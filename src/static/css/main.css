@@ -1073,7 +1073,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .site-footer.is-in { --footer-play: running; }
 .site-footer > .container { position: relative; z-index: 1; }
 .site-footer a { color: var(--color-on-fill); text-decoration: none; }
-.footer-inner { display: grid; gap: var(--space-4); --footer-logo: 2.4375rem; }  /* the logo's height: 160px wide at the SVG's 160:39 */
+.footer-inner { position: relative; z-index: 1; display: grid; gap: var(--space-4); --footer-logo: 2.4375rem; }  /* above the alpha logo (z-index 0), so the menus paint over its lines; --footer-logo is the logo's height: 160px wide at the SVG's 160:39 */
 .footer-brand .logo { padding-bottom: 0; }  /* not the header's baseline padding */
 .footer-brand .logo img { width: 160px; }
 .footer-brand p { max-width: 20rem; margin: var(--space-2) 0 0; }
