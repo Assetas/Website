@@ -50,7 +50,7 @@
         { "label": "Documents", "url": "/documents", "icon": "menu/documents.svg", "blurb": "Drawings, permits, and manuals filed on the asset they belong to" },
         { "label": "Smart Forms", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos, GPS, and signatures, filed on the asset" },
         { "label": "Tasks & Work Orders", "url": "/tasks", "icon": "menu/tasks.svg", "blurb": "Scheduled, assigned, and closed out on the asset they're for" },
-        { "label": "Maintenance", "url": "/work", "icon": "menu/work.svg", "blurb": "Maintenance plans by criticality, from preventive to predictive" },
+        { "label": "Work", "url": "/work", "icon": "menu/work.svg", "blurb": "Maintenance plans by criticality, from preventive to predictive" },
         { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits and agency obligations mapped to the assets they govern" },
         { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Gas, soil, water, and waste lab results on the sampled asset" },
         { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset, with anomaly detection" },

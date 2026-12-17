@@ -4847,8 +4847,33 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    pfcurve.js adds the inspections one at a time: the newest dot is amber and larger, the earlier ones turn hollow,
    and the callout moves to the newest. It loops, so the visual (.pf-visual) takes data-loop: the pause button sits
    under the card's bottom right corner. Without JS, or with reduced motion, every inspection shows, the last one
-   current. The curve draws in once on load, in 2.4 s. */
+   current. The curve draws in once on load, in 2.4 s.
+   Behind it all, a static tinted mesh (::before) reads like the chart: soft brand blue and ice at the top left, where
+   an asset starts healthy, light blue across the top, steel blue low under the headline, and a warm amber glow at the
+   bottom right, where condition runs out toward failure. Faint graph paper (::after, the light drafting grid) shows
+   through behind the card and fades out toward the headline, and the mesh fades to white at the hero's foot, so the
+   next section starts clean. Tints only, mixed at 10 to 20%, so the headline's navy and muted voice keep their
+   contrast. Nothing moves. */
 .hero.hero--pf { padding-block: var(--space-section-lg); }
+.hero.hero--pf::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    linear-gradient(var(--color-grid-light) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(90deg, var(--color-grid-light) 1px, transparent 1px) 0 0 / 4rem 4rem,
+    linear-gradient(var(--color-grid-light-fine) 1px, transparent 1px) 0 0 / 1rem 1rem,
+    linear-gradient(90deg, var(--color-grid-light-fine) 1px, transparent 1px) 0 0 / 1rem 1rem;
+  -webkit-mask: radial-gradient(60% 75% at 72% 48%, #000 20%, transparent 75%); mask: radial-gradient(60% 75% at 72% 48%, #000 20%, transparent 75%);
+}
+.hero.hero--pf::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(46rem 32rem at 6% 8%, color-mix(in oklab, var(--color-brand) 12%, transparent), transparent 70%),
+    radial-gradient(40rem 26rem at 55% 4%, color-mix(in oklab, var(--color-chart-highlight) 14%, transparent), transparent 70%),
+    radial-gradient(36rem 26rem at 22% 96%, color-mix(in oklab, var(--color-brand-muted) 10%, transparent), transparent 70%),
+    radial-gradient(40rem 30rem at 86% 82%, color-mix(in oklab, var(--color-amber) 20%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 80% 40%, color-mix(in oklab, var(--color-surface) 80%, transparent), transparent 70%);
+  -webkit-mask: linear-gradient(#000 82%, transparent); mask: linear-gradient(#000 82%, transparent);
+}
 .pf-visual { position: relative; }
 .hero-visual .pf-card { max-width: none; }
 .pf-visual:has(> .loop-toggle) { padding-bottom: calc(2.75rem + var(--space-2)); }
