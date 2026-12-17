@@ -16,7 +16,8 @@ cta:
     Data Integration: how data moves in and out of Assetas, both ways. The belief (interoperability: your data moves
     as freely as your work, your IDs travel with it, and you can take it all at any time); the integration map
     (.arch, the systems the industry pages name, across sectors); native integrations (to come, from the user); the
-    API; the FAQ; the closing band.
+    web APIs and webhooks both ways (scheduled jobs that pull from APIs and files, with field mappings; inbound
+    webhooks; the REST API; and every integration type); the FAQ; the closing band.
     Facts: pricingCompare's Integrations group (SCADA & historian, ERP & production accounting one- or two-way, GIS,
     Microsoft Graph, data warehouse or lake, API & webhooks: add-ons on Professional, included on Enterprise) and
     "Open-format export" and "Bulk import" (every tier); /reporting's API section; and the v2 OpenAPI document at
@@ -104,50 +105,41 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">An open API for everything else. <span>Every core record over REST, documented in OpenAPI, behind keys you generate in your account settings.</span></h2>
+      <h2 class="headline-run">Web APIs and webhooks, both ways. <span>Scheduled jobs pull from outside APIs, databases, and files and map each field onto the record. Other systems push in by webhook or read out through the Assetas REST API.</span></h2>
+      <ul class="tags"><li>Assets</li><li>Analyses</li><li>Contacts</li><li>Documents</li><li>Evaluations</li><li>Forms</li><li>Parts</li><li>Reports</li><li>Tasks</li><li>Telemetry</li></ul>
     </div>
-    <ul class="bento bento--query">
-      <li class="bento-card bento-card--wide">
-        <div class="mock mock--panel" aria-hidden="true">
-          <p class="mock-label">Request</p>
-          <p class="spec-sheet--code"><code>GET https://api.assetas.com/Tasks?changedAfterDate=2026-12-15</code> <code>X-API-Key: ••••••••</code></p>
-          <p class="mock-label">Returns</p>
-          <p class="spec-sheet--code"><code>id</code> <code>externalId</code> <code>status</code> <code>dueDate</code> <code>assets[]</code> <code>labor[]</code> <code>parts[]</code></p>
-        </div>
-        <h3 class="h4">Sync only what changed</h3>
-        <p>Every list filters by created or changed date and pages through results, so a nightly sync pulls yesterday's changes, not the whole registry.</p>
+    {#- Bento, in three rows: data in (a web API call and its field mappings), push in and read out (webhook and the
+        REST API), both split 50-50; then flat-file import, full width. The screenshots are scheduled jobs in
+        the app: Open-Meteo's weather archive into telemetry, and a tank throughput spreadsheet. -#}
+    <ul class="bento bento--query bento--halves">
+      <li class="bento-card bento-card--half">
+        <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/open-meteo-api-call.webp" width="1100" height="754" loading="lazy" alt="A scheduled job in Assetas, Open-Meteo API Call: its API properties pull telemetry with a GET request from the Open-Meteo weather archive, with no authorization and a JSON body, and telemetry outside an asset's service dates not allowed."></figure></div>
+        <h3 class="h4">Pull from any web API</h3>
+        <p>A scheduled job calls the outside API, here Open-Meteo's weather archive, and writes what comes back as telemetry on the asset.</p>
       </li>
-      <li class="bento-card">
-        <div class="mock mock--panel" aria-hidden="true">
-          <ul class="mock-sources"><li>Assets</li><li>Analyses</li><li>Contacts</li><li>Documents</li><li>Evaluations</li><li>Forms</li><li>Parts</li><li>Reports</li><li>Tasks</li><li>Telemetry</li></ul>
-        </div>
-        <h3 class="h4">Ten record types, with their children</h3>
-        <p>An asset with its parents, children, and attributes; a task with its parts, labor, and correspondence; an analysis with every result.</p>
+      <li class="bento-card bento-card--half">
+        <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/open-meteo-mappings.webp" width="1027" height="704" loading="lazy" alt="The Open-Meteo job's five mappings: fixed values for telemetry type Windspeed, unit mph, and the asset ID, the response's time field to the active date, and windspeed_10m_max to the numeric value."></figure></div>
+        <h3 class="h4">Map each field onto the record</h3>
+        <p>Point each response field at a record field, or set a fixed value: wind speed, in mph, on one asset, at the reading's time.</p>
       </li>
-      <li class="bento-card">
+      <li class="bento-card bento-card--half">
         <div class="mock mock--panel" aria-hidden="true">
-          <p class="spec-sheet--code"><code>POST /Webhook/{id}</code></p>
-          <ul class="mock-sources"><li>Form-encoded or raw body</li><li>Up to 1 MB</li></ul>
+          <p class="spec-sheet--code"><code>https://api.assetas.com/Webhook/74dd8277-fffe-40da-b19b-08ddab592746</code></p>
+          <ul class="mock-sources"><li>Form-encoded or raw body</li><li>Execution logs</li></ul>
           <p class="mock-label">Runs the scheduled job</p>
         </div>
-        <h3 class="h4">Inbound webhooks</h3>
+        <h3 class="h4">Push in by webhook</h3>
         <p>Another system posts to a webhook URL, and the scheduled job behind it runs right away, so data arrives when it changes, not on the next pull.</p>
       </li>
-      <li class="bento-card">
-        <div class="mock mock--panel" aria-hidden="true">
-          <p class="spec-sheet--code"><code>externalId</code></p>
-          <p class="mock-label">On every record and child row</p>
-        </div>
-        <h3 class="h4">Your keys, on our records</h3>
-        <p>The ID from the system a record came from stays on it, down to each work order's parts and each analysis's results.</p>
+      <li class="bento-card bento-card--half">
+        <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/assetas-api-call.webp" width="898" height="516" loading="lazy" alt="A scheduled job's API properties in Assetas: data type Asset, a GET request to the Assetas API's assets endpoint, authorized with an API key."></figure></div>
+        <h3 class="h4">Read out through the Assetas API</h3>
+        <p>Ten record types over REST, with their child rows, filtered by created or changed date, so a nightly sync pulls only yesterday's changes.</p>
       </li>
-      <li class="bento-card">
-        <div class="mock mock--panel" aria-hidden="true">
-          <p class="spec-sheet--code"><code>X-API-Key</code> <code>HTTPS only</code></p>
-          <p class="mock-label">Plain HTTP refused, not redirected</p>
-        </div>
-        <h3 class="h4">Keys you control</h3>
-        <p>Generate and manage keys in your account settings. A request over plain HTTP is refused with an error rather than redirected, so a mistake shows up at once.</p>
+      <li class="bento-card bento-card--full">
+        <div class="mock mock--panel"><figure class="shot-frame shot-frame--sized" style="--shot-w: calc(71.32% - 51px)"><img src="/static/img/data-integration/tank-throughput-file-import.webp" width="1569" height="754" loading="lazy" alt="A scheduled job in Assetas importing Tank Throughput.xlsx: five mappings from the spreadsheet's columns to the asset ID, telemetry type, date and time, value, and unit of measure, with Trim Spaces, Ignore if Blank, Ignore if Contains End, and Process Array rules."></figure></div>
+        <h3 class="h4">Import flat files with the same mappings</h3>
+        <p>Map a spreadsheet's columns onto the record, with rules such as Trim Spaces and Ignore if Blank. Tank throughput lands as telemetry on each tank.</p>
       </li>
     </ul>
     <p class="chapter-links"><a class="text-action text-action--doc" href="https://api.assetas.com/scalar/">Read the API reference&nbsp;↗</a><a class="text-action" href="/reporting">See Reporting</a><a class="text-action" href="/security">See Security</a></p>

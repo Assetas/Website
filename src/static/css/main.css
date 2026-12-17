@@ -2467,6 +2467,17 @@ main > .cta-band--grid:last-child::after {
   .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .bento-card--wide { grid-column: span 2; }
 }
+@media (min-width: 64rem) {  /* --halves (/data-integration API): six tracks, so .bento-card--half cards split a row 50-50 beside the usual thirds and wide cards */
+  .bento.bento--halves { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .bento--halves > .bento-card { grid-column: span 2; }
+  .bento--halves > .bento-card--wide { grid-column: span 4; }
+  .bento--halves > .bento-card--half { grid-column: span 3; }
+  .bento--halves > .bento-card--full { grid-column: 1 / -1; }
+  /* Each card spans three subgrid rows (drawing, title, text), so the panels, titles and texts of one row line up
+     whatever their length; a screenshot sits at the top of its panel. */
+  .bento--halves > .bento-card { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+  .bento--halves > .bento-card > .mock--panel { align-content: start; }
+}
 @media (min-width: 48rem) { .bento.bento--pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }  /* --pair (/contact): two equal cards side by side at every width from 48rem */
 /* Outlined like .survey-panel: a white card with a hairline border; the drawing fills the top edge to edge on
    the same soft gray glow as the survey diagram, split from the text by one rule. No nested boxes or shadows. */
@@ -2655,6 +2666,7 @@ main > .cta-band--grid:last-child::after {
    .shot-scroll and .shot-mark, at the image's own ratio. */
 .shot-frame { overflow: hidden; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); box-shadow: var(--shadow-soft); }
 .shot-frame > img { display: block; width: 100%; height: auto; }
+.shot-frame--sized { width: var(--shot-w); }  /* screens shot at one pixel scale but of different widths (/data-integration API): --shot-w is the image's width over the widest one's, so their text reads at one size */
 .shot-frame--crop { aspect-ratio: 16 / 10; }  /* a tall screen: cropped to the 16:10 of the other frames, showing the part at --crop-y (top, center, bottom or a %) */
 .shot-frame--crop > img { height: 100%; object-fit: cover; object-position: center var(--crop-y, top); }
 .shot-frame--tall { width: min(100%, 28rem); margin-inline: auto; }  /* a screen about as tall as wide (/industrial-hygiene registry): shown whole, at a narrower width, so its card stays short */
