@@ -29,7 +29,7 @@ h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading); color: var(--color-te
 h1 { font-size: var(--text-h1); line-height: 1.02; font-weight: 750; letter-spacing: -0.045em; }
 h2 { font-size: var(--text-h2); line-height: 1.08; font-weight: 750; letter-spacing: -0.035em; }
 h3 { font-size: var(--text-h3); font-weight: 700; }
-h4 { font-size: var(--text-h4); line-height: 1.5; }
+h4 { font-size: var(--text-h4); line-height: 1.25; }
 p { margin: 0 0 var(--space-2); }
 /* Line breaks: headings balance their lines, so a short head never ends on one word; running text, list items,
    quotes and captions avoid a one-word last line. A component that sets its own text-wrap (.headline-run) keeps it.
@@ -213,14 +213,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .section { padding-block: var(--space-5); }
 .section--surface { background: var(--color-section-alt); }
 .section--flush-top { padding-top: 0; }
-.h4 { font-size: var(--text-h4); line-height: 1.5; font-weight: 700; letter-spacing: -0.025em; }
+.h4 { font-size: var(--text-h4); line-height: 1.25; font-weight: 700; letter-spacing: -0.025em; }
 .h3-size { font-size: var(--text-h3); letter-spacing: -0.025em; }
 .section--dark { background: var(--color-dark); color: var(--color-on-dark); }
 .section--dark h1, .section--dark h2, .section--dark h3, .section--dark h4 { color: var(--color-on-fill); }
 /* Eyebrow: blue label with an amber tick */
 .eyebrow { font-family: var(--font-heading); text-transform: uppercase; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; color: var(--color-accent-text); margin-bottom: var(--space-2); }
 .eyebrow::before { content: ""; display: inline-block; width: 0.9em; height: 0.3em; margin-right: 0.55em; border-radius: 2px; background: var(--color-amber); vertical-align: 0.2em; }
-.lead { font-size: var(--text-lead); line-height: 1.55; max-width: 46rem; }
+.lead { font-size: var(--text-lead); line-height: 1.5; max-width: 46rem; }
 .display { font-family: var(--font-display); font-weight: 400; }
 .stat { font-family: var(--font-display); font-weight: 800; font-size: clamp(3rem, 6vw, 5.5rem); line-height: 1; letter-spacing: -0.045em; font-feature-settings: "tnum"; color: var(--color-accent); }
 .grid { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
@@ -243,6 +243,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .section-head { max-width: 58rem; margin-bottom: var(--space-4); }
 .section-head--flush { margin-bottom: 0; }
 .section-head--center { margin-inline: auto; text-align: center; }
+@media (max-width: 39.99rem) { .section-head--center { text-align: left; } }  /* phones: a centered run of five or more lines reads poorly, so it starts flush left like every other head */
 .section-head .lead { margin-inline: inherit; }
 
 /* Hero: a block of brand blue with a drafting grid, continuing the header */
@@ -438,7 +439,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .measure { max-width: 52rem; }
 
 /* Logo band title (/platform, /assets, /ldar): a small centered label over the logo ticker (.proof-logos) under the hero */
-.logo-strip-title { text-transform: uppercase; font-size: var(--text-small); font-weight: 600; letter-spacing: 0.12em; color: var(--color-text); text-align: center; margin-bottom: var(--space-4); }
+.logo-strip-title { font-size: var(--text-small); font-weight: 600; color: var(--color-text); text-align: center; margin-bottom: var(--space-4); }  /* sentence case, as written: no all-caps headings or labels */
 
 /* Icon tile: a line icon in a light circle */
 .icon-tile { display: grid; place-items: center; width: 62px; height: 62px; border-radius: 50%; background: var(--color-surface); margin-bottom: var(--space-2); }
@@ -521,7 +522,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   background: color-mix(in srgb, var(--color-surface) calc(var(--i) * 30%), var(--color-bg)); }
 .faq-card::before { content: counter(faq, decimal-leading-zero); display: block; margin-bottom: var(--space-3); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent-text); }  /* shows in the strip above the next card */
 .faq-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; color: var(--color-text); }
-.faq-card p { margin: 0; max-width: 40rem; color: var(--color-body); }
+.faq-card p { margin: 0; max-width: 40rem; line-height: 1.5; color: var(--color-body); }
 /* A card with a product screen (/emissions, the calculation chain): the screen fills a frame under the text,
    cropped from its top unless the figure sets --focus (an object-position). Phones keep the cards in a plain column,
    since cards of different heights would show the taller ones under the shorter. From 64rem every card is one height,
@@ -577,7 +578,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .arch-group .tags li { font-size: var(--text-label); }  /* real integration names, not placeholder labels: the readable small size */
 .arch-hub { display: flex; flex-direction: column; min-width: 0; padding: var(--space-4) var(--space-3) var(--space-3); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); box-shadow: var(--shadow-raised); }
 .arch-hub .arch-tier { color: var(--color-amber); }
-.arch-hub h3 { font-size: var(--text-h4); color: var(--color-on-fill); }
+.arch-hub h3 { font-size: var(--text-h4); line-height: 1.25; color: var(--color-on-fill); }
 .arch-hub .tags { margin: var(--space-2) 0 0; }
 .arch-hub .tags li { font-size: var(--text-mock); }
 @media (min-width: 48rem) {
@@ -774,12 +775,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Long legal text */
 .legal { max-width: 52rem; }
+.legal h1 { font-size: var(--text-run-hero); line-height: 1.08; letter-spacing: -0.025em; font-weight: 700; margin-bottom: var(--space-3); }  /* the hero run's size, so no page's H1 outsizes the heroes */
 .legal h2 { font-size: var(--text-h4); margin-top: var(--space-4); }
 .legal h3 { font-size: var(--text-body); margin-top: var(--space-3); }
-.legal p, .legal li { font-size: var(--text-small); color: var(--color-text); }
+.legal p, .legal li { font-size: var(--text-small); line-height: 1.6; color: var(--color-text); }  /* long reading: looser than the body */
+.legal li + li { margin-top: var(--space-1); }
 
 /* Big statement on a navy band */
-.statement { background: var(--color-dark); text-align: center; padding-block: clamp(4rem, 10vw, 9rem); }
+.statement { background: var(--color-dark); text-align: center; padding-block: var(--space-section-lg); }  /* the dark-band rhythm, as .section--dark and the closing band */
 .statement p { margin: 0; font-family: var(--font-heading); font-weight: 600; font-size: var(--text-h2); line-height: 1.2; color: var(--color-on-fill); }
 .statement p + p { color: var(--color-on-dark-muted); }
 @media (min-width: 48rem) { .statement:not(.statement--fan) p { max-width: 66.667vw; margin-inline: auto; } }  /* two-thirds of the page wide, so the line breaks shorter */
@@ -858,7 +861,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .plan-table-corner p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .plan-table-tier { text-align: center; }
 .plan-table-tier b { display: block; font-size: var(--text-h4); color: var(--color-text); }
-.plan-expand { padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); cursor: pointer; }
+.plan-expand { min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); cursor: pointer; }
 .plan-expand:hover { text-decoration: underline; }
 .plan-switch { display: none; }
 .plan-group { border-bottom: 1px solid var(--color-border); scroll-margin-top: 10rem; }
@@ -1063,7 +1066,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .cta-band .button--ghost:hover { background: var(--color-on-fill); color: var(--color-text); }
 .cta-band .button-row { justify-content: center; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; }
 .cta-band .button-row .button { margin-top: 0; }  /* the row spaces them: no margin on top of its gap, so stacked buttons sit one gap apart */
-@media (max-width: 47.99rem) { .cta-band .button-row { flex-direction: column; align-items: center; } .cta-band .button-row .button { width: min(100%, 22rem); min-width: 0; } }  /* phones: stacked at one width */
+@media (max-width: 47.99rem) { .cta-band .button-row { flex-direction: column; align-items: center; } .cta-band .button-row .button, .cta-band .container > .button { width: min(100%, 22rem); min-width: 0; } }  /* phones: stacked at one width, a lone button too */
+@media (max-width: 39.99rem) { .button-row .button { width: min(100%, 22rem); min-width: 0; } }  /* phones: every button in a row at the closing band's width, so buttons match from page to page */
 
 /* Footer: navy, with a telemetry trace across the top and the alpha mark drawn over construction lines
    (markup: partials/footer-art.njk). static/js/menu.js adds .is-armed, which holds every effect at its
@@ -1081,7 +1085,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .footer-social a { display: inline-flex; padding: 0.6rem; border: 1px solid var(--color-on-fill-line); border-radius: 50%; color: var(--color-on-dark); transition: transform 0.3s var(--ease-spring), color 0.2s var(--ease), border-color 0.2s var(--ease); }  /* each icon in a faint ring, 42px round */
 .footer-social a:is(:hover, :focus-visible) { transform: translateY(-3px); color: var(--color-amber); border-color: var(--color-amber); }
 .footer-columns { display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
-.footer-heading { font-family: var(--font-body); font-size: var(--text-small); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-on-fill); margin: 0 0 var(--space-1); }  /* white, like the links under them */
+.footer-heading { font-family: var(--font-body); font-size: var(--text-small); font-weight: 700; color: var(--color-on-fill); margin: 0 0 var(--space-1); }  /* white, like the links under them; sentence case, as written in nav.json */
 .footer-columns ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .footer-columns a.footer-more { display: inline-flex; align-items: center; gap: 0.45em; margin-top: 0.3rem; font-weight: 600; }  /* a column's "See all" link: white like the others, set apart by its weight and the site's chevron */
 .footer-more::after { content: ""; width: 0.38em; height: 0.38em; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); }
@@ -1322,7 +1326,7 @@ main > .cta-band--grid:last-child::after {
    card's large size. */
 .rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: 116.667%; mask-size: 116.667%; -webkit-mask-position: center; mask-position: center; }
 .rail-card--plain > .rail-card-glyph[style*="icons/menu/"] { -webkit-mask-size: auto 116.667%; mask-size: auto 116.667%; -webkit-mask-position: calc(3.5rem / -12) center; mask-position: calc(3.5rem / -12) center; }
-.rail-card-name { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-h4); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-dark); }
+.rail-card-name { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; letter-spacing: -0.01em; color: var(--color-dark); }
 .rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
 .rail-card--plain p { margin: 0; max-width: 17rem; line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow */
 .rail-card-go { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--color-dark); color: var(--color-on-fill); transition: background 0.2s var(--ease), transform 0.2s var(--ease); }
@@ -2484,7 +2488,8 @@ main > .cta-band--grid:last-child::after {
    the same soft gray glow as the survey diagram, split from the text by one rule. No nested boxes or shadows. */
 .bento-card { min-width: 0; display: flex; flex-direction: column; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .bento-card .mock--panel { flex: 1; min-height: 11rem; padding: var(--space-4) var(--space-3) var(--space-3); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); display: grid; align-content: center; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: var(--card-glow); }
-.bento-card h3 { margin-bottom: var(--space-1); }
+.bento-card h3 { margin-bottom: var(--space-1); font-size: var(--text-h4); line-height: 1.25; }  /* the shared card title, on every bento card */
+.bento-card > p, .bento-card-text p { line-height: 1.5; }  /* the shared card text */
 /* --top (/ghg "The year closes as it goes"): each drawing sits at its panel's top left, not centered, so the panels in
    a row start level whatever their height. */
 .bento--top .bento-card .mock--panel { align-content: start; }
@@ -2913,9 +2918,9 @@ main > .cta-band--grid:last-child::after {
 .ways-icon { display: block; width: 3rem; height: 3rem; margin-bottom: var(--space-2); overflow: visible; }
 .ways-duo-bg { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg)); }
 .ways-duo-fg { fill: none; stroke: var(--color-accent-hover); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
-.ways-list h3 { position: relative; margin: 0 0 var(--space-1); font-size: var(--text-h4); }
+.ways-list h3 { position: relative; margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; }
 .ways-list h3::before { content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.2em; width: 3px; height: 1em; border-radius: var(--radius-pill); background: var(--color-amber); }  /* amber: a mark, never text, on white */
-.ways-list p { margin: 0; max-width: 30rem; color: var(--color-muted); }
+.ways-list p { margin: 0; max-width: 30rem; line-height: 1.5; color: var(--color-muted); }
 .ways-art { position: relative; width: 100%; max-width: 30rem; justify-self: center; }
 .ways-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
 .ways-art .loop-toggle { top: auto; bottom: 0; right: 0; }
@@ -2970,9 +2975,9 @@ main > .cta-band--grid:last-child::after {
    that know the asset": wide-narrow, then three narrow); plain cards span three. One column on narrow screens. */
 .top-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .top-card { min-width: 0; display: flex; flex-direction: column; padding: var(--space-3); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
-.top-card h3 { font-size: var(--text-h4); margin-bottom: var(--space-1); }
+.top-card h3 { font-size: var(--text-h4); line-height: 1.25; margin-bottom: var(--space-1); }
 .top-card > .rail-card-glyph { margin-bottom: var(--space-2); }  /* an icon leading a card (/ai data foundation) */
-.top-card p { margin: 0; color: var(--color-muted); max-width: 34rem; }
+.top-card p { margin: 0; line-height: 1.5; color: var(--color-muted); max-width: 34rem; }
 .top-card > .text-action { margin-top: auto; padding-top: var(--space-2); }  /* links sit at the foot, so a row of cards lines them up */
 .top-card-panel { flex: 1; display: grid; align-content: center; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); padding: var(--space-4) var(--space-3) var(--space-3); border-bottom: 1px solid var(--color-border); background: var(--card-glow); }
 .top-card-panel > img { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }  /* a drawn card, centered, at most its file's comfortable size */
@@ -3277,8 +3282,8 @@ main > .cta-band--grid:last-child::after {
    Not the spec sheet rows (a table's rules), nor the rules inside product mockups, tabs, or the footer. Add a new ruled text list to this selector. */
 :is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--linked) > li) { position: relative; }
 :is(.statement-facts li, .stat-row--stack li + li, .program-story + .program-story, .hero-stats, .feature-runs:not(.feature-runs--linked) > li)::before { content: ""; position: absolute; top: -2px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); }
-.statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
-.statement-facts p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.statement-facts h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; color: var(--color-dark); }
+.statement-facts p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 .statement-panel-link { margin: var(--space-4) 0 0; }
 /* Rule flow (/spcc rule map, in a .statement-panel): a rule's obligations as numbered steps, three to a row from
    64rem. Each step sits under a hairline with the amber tick (drawn here, not by the shared tick rule, so both can
@@ -3291,8 +3296,8 @@ main > .cta-band--grid:last-child::after {
 .rule-flow li::after { content: ""; position: absolute; top: -1px; left: 0; width: var(--space-4); height: 3px; border-radius: 2px; background: var(--color-amber); transform-origin: left; }
 .rule-flow-meta { display: flex; flex-wrap: wrap; gap: 0 var(--space-2); margin: 0 0 var(--space-1); font-size: var(--text-label); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--color-accent-text); }
 .rule-flow-meta span:first-child { color: var(--color-dark); }
-.rule-flow h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); font-weight: 600; color: var(--color-dark); }
-.rule-flow li > p:last-child { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.rule-flow h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; color: var(--color-dark); }
+.rule-flow li > p:last-child { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 .rule-flow + .button-row { margin-top: var(--space-5); }
 .rule-flow.is-armed li::before, .rule-flow.is-armed li::after { transform: scaleX(0); }
 .rule-flow.is-armed li > * { opacity: 0; transform: translateY(0.6rem); }
@@ -3328,7 +3333,7 @@ main > .cta-band--grid:last-child::after {
 .price-card-top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); margin-bottom: auto; padding-bottom: var(--space-5); }
 .price-card .price-card-figure { margin: 0; padding-bottom: 0.06em; font-size: var(--text-h1); font-weight: 400; line-height: 1; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* set like the spectrum stat row (.stat-row--spectrum .stat), at the H1 size, the gradient stepping card by card (see Spectrum icons) */
 .price-card .price-card-term { margin: 0; font-size: var(--text-small); color: var(--color-muted); text-align: right; }
-.price-card-name { margin: 0 0 var(--space-1); font-size: var(--text-h4); }
+.price-card-name { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; }
 .price-card p:last-child { margin: 0; line-height: 1.5; color: var(--color-muted); }
 /* Full tier cards (/pricing, on a white section): a hairline outline, as the comparison cards, and a light gray foot
    (.price-card-foot) running to the card's edges with a short list of what the tier adds, then its button. The top
@@ -3443,7 +3448,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .infographic-panel:nth-child(3) { --d: 12s; --wash-angle: 200deg; --wash-at: 100% 0%; }
 .infographic-panel:nth-child(4) { --d: 18s; --wash-angle: 135deg; --wash-at: 0% 0%; }
 .infographic-panel:nth-child(5) { --d: 24s; --wash-angle: 220deg; --wash-at: 100% 0%; }
-.infographic-title { margin: 0; padding: var(--space-4) var(--space-4) var(--space-3); max-width: 34rem; font-size: var(--text-h4); font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-text); }
+.infographic-title { margin: 0; padding: var(--space-4) var(--space-4) var(--space-3); max-width: 34rem; font-size: var(--text-h4); font-weight: 700; line-height: 1.25; letter-spacing: -0.015em; color: var(--color-text); }
 .infographic-title span { font-weight: 500; color: var(--color-muted); }
 .infographic-stage { flex: 1; display: grid; place-items: center; padding: var(--space-4) var(--space-3);
   background: radial-gradient(70% 90% at var(--wash-at, 0% 0%), color-mix(in srgb, var(--color-amber) 45%, transparent), transparent 70%),  /* amber at the ice end, never over the blue */
@@ -3586,11 +3591,11 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-lead::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, transparent 30%, var(--color-dark-deep)); }
 .approach-lead .eyebrow { margin: 0; color: var(--color-amber); }
 .approach-lead .eyebrow::before { content: none; }
-.approach-lead h2 { margin: 0; font-size: var(--text-run); line-height: 1.1; color: var(--color-on-fill); }
+.approach-lead h2 { margin: 0; font-size: var(--text-run); line-height: 1.12; color: var(--color-on-fill); }
 .approach-lead p:not(.eyebrow) { margin: 0; max-width: 32rem; font-size: var(--text-lead); color: var(--color-on-dark); }
 .approach-lead > .text-action { align-self: start; color: var(--color-accent-on-dark); }  /* amber, the accent on navy */
 .approach-steps { list-style: none; margin: 0; padding: var(--space-3); display: grid; gap: var(--space-3); }
-.approach-step { --num-col: 2.25rem; --num-gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }  /* the number keeps its own column; the run and the screen share one left edge after it */
+.approach-step { --num-col: 2.25rem; --num-gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }  /* the number keeps its own column; the run and the screen share one left edge after it */
 .approach-step-head { display: flex; align-items: baseline; gap: var(--num-gap); }  /* the number's foot on the baseline of the run's first line: the number's negative top margin (below) puts its baseline above the run's, so only the number moves, never the run */
 .approach-num { flex: none; width: var(--num-col); font-family: var(--font-body); font-size: var(--text-h2); font-weight: 300; letter-spacing: -0.03em; line-height: 1; margin-top: -0.5em; color: var(--color-amber-dark); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* spectrum fill, stepping with the card (see Spectrum icons); dark amber where text clipping is unsupported. Set like the rule-anatomy words (.stat-row--formats .stat), in dark amber (4.87:1 on white), with a period (Dec 3, 2026) */
 .approach-num::after { content: "."; }
@@ -4088,7 +4093,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hstack-slide:is(.is-paused, .is-offscreen) .hstack-seq-next { animation-play-state: paused; }
 @keyframes seq-form-pan { 0%, 44% { translate: 0 0; } 70%, 86% { translate: 0 var(--pan); } 100% { translate: 0 var(--pan); } }
 @keyframes hstack-pan { 0%, 12% { translate: 0 0; } 48%, 62% { translate: 0 var(--pan); } 96%, 100% { translate: 0 0; } }
-.hstack-caption { margin: var(--space-3) 0 0; max-width: 44rem; font-size: var(--text-lead); line-height: 1.4; color: var(--color-muted); }
+.hstack-caption { margin: var(--space-3) 0 0; max-width: 44rem; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); }
 .hstack-caption b { font-weight: 600; color: var(--color-text); }
 .hstack.is-live .rail-controls { margin-bottom: var(--space-3); }
 .hstack.is-live .hstack-track { gap: 0; overflow: hidden; scroll-snap-type: none; }
@@ -4319,7 +4324,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    highlights (a bold lead, then the softer rest). Works without JS; the opening fades in unless motion is reduced. */
 .program-stories-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
 .program-stories-head h2 { margin: 0; }
-.program-stories-head p { margin: 0 0 var(--space-3); max-width: 40rem; font-size: var(--text-lead); color: var(--color-muted); }
+.program-stories-head p { margin: 0 0 var(--space-3); max-width: 40rem; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); }
 @media (min-width: 48rem) { .program-stories-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; } .program-stories-head p { padding-top: 0.4rem; } }
 .program-story { position: relative; border-top: 1px solid var(--color-border); }
 .program-story:first-child { border-top: 0; }
@@ -4367,7 +4372,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .program-tile:is(:hover, :focus-within) .rail-card-glyph { transform: rotate(-8deg) scale(1.08); }
 @media (prefers-reduced-motion: reduce) { .program-tile:is(:hover, :focus-within) .rail-card-glyph { transform: none; } }
 .program-tile h3 { margin: 0 0 var(--space-1); font-size: var(--text-lead); line-height: 1.3; }
-.program-tile p { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
+.program-tile p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 /* View rail (/reporting "One definition, eight views"; a .rail of .program-tile cards, so rail.js adds the arrows, arrow
    keys, and mouse drag): each tile led by a drawing of its view in place of the icon, an inline SVG on one 160 x 90
    grid (a white sheet on an ice ground), sample shapes only. The .va-* classes color its parts from the tokens: rules
@@ -4457,8 +4462,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .glide-card::after { content: ""; position: absolute; z-index: -1; right: -12%; bottom: -14%; width: 62%; aspect-ratio: 1; background: var(--color-text); opacity: 0.045; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 .glide-card-art { display: grid; align-content: start; aspect-ratio: 3 / 2; margin-bottom: var(--space-3); }  /* one frame for every drawing (each under 0.66 of its width tall), pinned to its top, so the drawings and the names line up */
 .glide-card-art img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-float); }
-.glide-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); }
-.glide-card p { margin: 0; max-width: 26rem; color: var(--color-muted); }
+.glide-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; }
+.glide-card p { margin: 0; max-width: 26rem; line-height: 1.5; color: var(--color-muted); }
 .glide-track > [aria-hidden="true"] { display: none; }
 /* Moving: the duplicates show, the row stops scrolling by hand, and the edges fade so cards glide in and out */
 .glide-viewport:has(> .loop-toggle) { overflow: hidden; padding-bottom: calc(var(--space-4) + var(--space-3)); -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); mask: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent); }
@@ -4519,7 +4524,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .section-foot { max-width: 48rem; margin: var(--space-4) 0 0; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); }
 .section-foot b { color: var(--color-text); }
 /* A second stat row's head (/ai "Caught early with Assetas"): a small heading that splits two rows of figures */
-.stat-row-head { margin: var(--space-5) 0 var(--space-3); font-size: var(--text-h4); color: var(--color-dark); }
+.stat-row-head { margin: var(--space-5) 0 var(--space-3); font-size: var(--text-h4); line-height: 1.25; color: var(--color-dark); }
 @media (min-width: 48rem) { .stat-row-head + .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* on the row above's three columns, so the figures line up */
 .chapter-links { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; }
 /* --spread (/forms, under the bento): the links spaced evenly across the row, in the small size */
@@ -4715,7 +4720,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .proof-photo > .proof-photo-device { position: absolute; bottom: 0; right: 8%; height: 88%; width: auto; object-fit: contain; filter: var(--shadow-cutout); }
 /* Client numbers in one quiet row, Stripe-style: the figure bold in navy running into its label, the client under it */
 .proof-stats { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-5); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.proof-stats p { margin: 0; font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); }
+.proof-stats p { margin: 0; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); }
 .proof-stats .stat { display: block; margin-bottom: var(--space-1); font-family: inherit; font-size: clamp(2.5rem, 4.5vw, 3.75rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.03em; color: var(--color-text); }  /* the figure large on its own line, the claim under it; with .stat-row--spectrum (home) in gradient type */
 .proof-stats .proof-source { margin-top: var(--space-1); font-size: var(--text-small); }
 
@@ -4766,7 +4771,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-slide { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); overflow: hidden; }
 .case-copy { padding: var(--space-4) var(--space-4) var(--space-3); }
 .case-copy h3 { margin: 0 0 var(--space-1); }
-.case-copy p { margin: 0; color: var(--color-muted); }
+.case-copy p { margin: 0; line-height: 1.5; color: var(--color-muted); }
 .case-art { display: grid; place-items: start center; min-height: 18rem; padding: var(--space-4); background: var(--color-section-alt); }
 .case-art img { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
 .case-copy p + p { margin-top: var(--space-2); }  /* the problem, then what Assetas does about it (/industry) */
@@ -4961,9 +4966,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    and the text takes the full width under it. */
 .promo-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 @media (min-width: 48rem) { .promo-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.promo-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); min-height: 13rem; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-section-alt); }
+.promo-card { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2); min-height: 13rem; padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-section-alt); }
 @media (min-width: 48rem) { .promo-card > * { max-width: 60%; } }
-.promo-card p { margin: 0; font-size: var(--text-lead); line-height: 1.45; color: var(--color-muted); }
+.promo-card p { margin: 0; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); }
 .promo-card p b { font-weight: 600; color: var(--color-text); }
 .promo-card .text-action { align-self: flex-start; }
 .promo-card::after {
@@ -4974,3 +4979,221 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .promo-card { padding-top: calc(var(--space-4) + 5rem); }
   .promo-card::after { left: 0; width: auto; bottom: auto; height: 5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%); -webkit-mask-image: none; mask-image: none; }
 }
+
+/* Resources (the Resources menu: /resources and each guide under it). A guide page is the full reference, readable on
+   screen, and tools/resource-pdf.mjs prints the same page as its PDF (Letter, with a cover band and running footer),
+   so every component below also has to read on paper: no content that only shows on hover, and motion that rests
+   finished. Order: the hero's document cover, the download panel and disclaimer, then the infographics in the order
+   the guides use them. */
+
+/* Resource hero (.hero--light.hero--resource, every guide): the headline run beside a drawn cover of the guide's PDF
+   (.doc-stack), two sheets fanned behind it, on a faint drafting grid that fades out to the left. The cover is
+   decorative (aria-hidden): the title and date repeat in the download panel under the hero. */
+.hero.hero--light.hero--resource::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--color-grid-light) 1px, transparent 1px) 0 0 / 3rem 3rem, linear-gradient(90deg, var(--color-grid-light) 1px, transparent 1px) 0 0 / 3rem 3rem;
+  -webkit-mask-image: linear-gradient(90deg, transparent 35%, #000 75%); mask-image: linear-gradient(90deg, transparent 35%, #000 75%); }
+@media (min-width: 64rem) { .hero--resource .hero-split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } }
+.doc-stack { position: relative; width: min(100%, 22rem); margin-inline: auto; aspect-ratio: 8.5 / 11; }
+.doc-stack::before, .doc-stack::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-border); border-radius: 0.6rem; background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.doc-stack::before { transform: rotate(6deg) translate(1.2rem, 0.4rem); }
+.doc-stack::after { transform: rotate(3deg) translate(0.6rem, 0.2rem); }
+.doc-cover { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: 0.6rem; background: var(--color-bg); box-shadow: var(--shadow-raised); font-size: clamp(0.62rem, 0.4rem + 0.5vw, 0.78rem); }
+.doc-cover-band { padding: 1.4em 1.4em 1.6em; color: var(--color-on-fill);
+  background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 2.5em 2.5em, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 2.5em 2.5em,
+    radial-gradient(18em 10em at 85% 20%, var(--color-brand-glow), transparent 70%), linear-gradient(170deg, var(--color-dark), var(--color-dark-deep)); }
+.doc-cover-band img { display: block; width: 6.5em; height: auto; }
+.doc-cover-kicker { display: flex; align-items: center; gap: 0.6em; margin: 1.6em 0 0; font-weight: 600; color: var(--color-on-dark); }
+.doc-cover-kicker::before { content: ""; width: 1.8em; height: 0.25em; border-radius: 2px; background: var(--color-amber); }
+.doc-cover-title { margin: 0.6em 0 0; font-size: 1.75em; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
+.doc-cover-body { flex: 1; display: grid; align-content: start; gap: 0.7em; padding: 1.4em; }
+.doc-cover-body span { display: block; height: 0.45em; border-radius: 1em; background: var(--color-surface); }
+.doc-cover-body span:nth-child(3n + 1) { width: 92%; } .doc-cover-body span:nth-child(3n + 2) { width: 78%; } .doc-cover-body span:nth-child(3n) { width: 64%; }
+.doc-cover-body span.is-head { width: 45%; height: 0.7em; margin-top: 0.5em; background: var(--color-border); }
+.doc-cover-foot { margin: 0; padding: 0.9em 1.4em; border-top: 1px solid var(--color-border); color: var(--color-muted); font-size: 0.85em; }
+
+/* Download panel (partials/resource-get.njk, the band under every guide's hero): what the guide is, as a short
+   definition list (format, coverage, as of), beside the download buttons, then the disclaimer. Every guide and its
+   PDF carry the same disclaimer text, from this partial and from tools/resource-pdf.mjs. */
+.resource-get { display: grid; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+@media (min-width: 64rem) { .resource-get { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; } }
+.resource-meta { display: grid; gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 0; }
+.resource-meta div { min-width: 0; padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
+.resource-meta dt { font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); }
+.resource-meta dd { margin: 0.3rem 0 0; color: var(--color-text); font-size: var(--text-small); line-height: 1.45; }
+.resource-get .button-row { margin: 0; flex-direction: column; align-items: stretch; }
+@media (min-width: 64rem) { .resource-get .button-row { align-items: flex-end; } }
+.resource-get .disclaimer { grid-column: 1 / -1; margin: 0; }
+.disclaimer { max-width: none; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-amber); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); color: var(--color-body); font-size: var(--text-note); line-height: 1.55; }
+.disclaimer strong { color: var(--color-text); font-weight: 650; }
+/* In this guide: the page's sections as numbered links, two or three columns from 48rem. */
+.toc { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0 var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); counter-reset: toc; }
+.toc li { counter-increment: toc; border-top: 1px solid var(--color-border); }
+.toc a { display: flex; gap: var(--space-2); padding: 0.7rem 0; color: var(--color-text); font-size: var(--text-small); font-weight: 500; text-decoration: none; }
+.toc a::before { content: counter(toc, decimal-leading-zero); color: var(--color-accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.toc a:hover { color: var(--color-link); }
+
+/* Resource cards (/resources): one card per guide, a small drawn cover at the top (the hero's .doc-cover at card size,
+   its band tinted per kind with --tone), then the kind, the title as a link over the whole card, one line, and the
+   formats. Three to a row from 64rem. */
+.resource-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.resource-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); overflow: hidden; transition: box-shadow 0.2s var(--ease), transform 0.2s var(--ease); }
+.resource-card:hover, .resource-card:focus-within { box-shadow: var(--shadow-hover); transform: translateY(-2px); }
+.resource-card-art { position: relative; height: 10rem; overflow: hidden; background: var(--card-glow); border-bottom: 1px solid var(--color-border); }
+.resource-card-art .doc-cover { inset: 1.5rem 22% -3rem; font-size: 0.5rem; box-shadow: var(--shadow-soft); transition: transform 0.3s var(--ease); }
+.resource-card:hover .doc-cover { transform: translateY(-0.4rem) rotate(-1.5deg); }
+.resource-card-art .doc-cover-band { background: linear-gradient(170deg, var(--tone, var(--color-dark)), var(--color-dark-deep)); }
+.resource-card--map { --tone: var(--color-brand-muted); }
+.resource-card--register { --tone: var(--color-brand-deep); }
+.resource-card-body { flex: 1; display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3); }
+.resource-card-kind { margin: 0; font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); }
+.resource-card h3 { margin: 0; font-size: var(--text-h4); line-height: 1.25; }
+.resource-card h3 a { color: var(--color-text); text-decoration: none; }
+.resource-card h3 a::after { content: ""; position: absolute; inset: 0; }  /* the whole card is the link */
+.resource-card-body p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
+.resource-card-formats { margin-top: auto !important; padding-top: var(--space-2); color: var(--color-text) !important; font-weight: 500; }
+
+/* Checklist (/digital-inspection-program readiness, /reliability-engineering "What good looks like"): items with a
+   drawn check box (icons/check-box.svg as a mask, in the accent), two columns from 48rem. Not interactive. */
+.checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.checklist li { position: relative; padding-left: 2.1rem; line-height: 1.5; color: var(--color-body); }
+.checklist li::before { content: ""; position: absolute; left: 0; top: 0.1rem; width: 1.4rem; height: 1.4rem; background: var(--color-accent); -webkit-mask: url("../img/icons/check-box.svg") center / contain no-repeat; mask: url("../img/icons/check-box.svg") center / contain no-repeat; }
+.checklist strong { color: var(--color-text); font-weight: 600; }
+
+/* Roadmap (.gantt: /reliability-engineering phases in weeks, /digital-inspection-program phases in days): one row per
+   phase, its name on the left and a bar across a shared scale (--span units, ticks every --tick) from --from to --to.
+   .is-key marks the keystone phase in amber. On phones the name sits over its bar. With data-play-once the bars grow
+   from their start, one after another; at rest they show whole. */
+.gantt { margin: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.gantt ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; }
+.gantt li, .gantt-scale { display: grid; gap: 0.3rem var(--space-2); align-items: center; }
+@media (min-width: 48rem) { .gantt li, .gantt-scale { grid-template-columns: 15rem minmax(0, 1fr); } }
+.gantt-name { font-size: var(--text-small); font-weight: 600; color: var(--color-text); line-height: 1.3; }
+.gantt-track { position: relative; height: 1.9rem; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px calc(100% * var(--tick) / var(--span))); }
+.gantt-bar { position: absolute; top: 0.2rem; bottom: 0.2rem; left: calc(100% * var(--from) / var(--span)); width: calc(100% * (var(--to) - var(--from)) / var(--span)); min-width: 2.5rem; display: flex; align-items: center; padding-inline: 0.6rem; border-radius: var(--radius-pill); background: var(--color-brand-muted); color: var(--color-on-fill); font-size: var(--text-label); font-weight: 600; white-space: nowrap; transform-origin: left; }
+.gantt li.is-key .gantt-bar { background: var(--color-amber); color: var(--color-text); }
+.gantt li.is-ongoing .gantt-bar { background: repeating-linear-gradient(135deg, var(--color-brand-muted) 0 8px, var(--color-dark) 8px 16px); }
+.gantt-bar.is-end { justify-content: flex-end; }  /* a bar near the right edge: its label inside, at its end */
+.gantt-scale { margin-top: var(--space-2); }
+.gantt-scale > span:last-child { display: flex; justify-content: space-between; font-size: var(--text-label); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 47.99rem) { .gantt-scale > span:first-child { display: none; } }
+.gantt figcaption { margin-top: var(--space-2); font-size: var(--text-note); color: var(--color-muted); }
+.gantt.is-armed .gantt-bar { transform: scaleX(0); }
+.gantt.is-armed.is-in .gantt-bar { transform: none; transition: transform 0.7s var(--ease) calc(var(--i, 0) * 120ms); }
+
+/* Downtime bar (.mdt, /reliability-engineering and /water-reliability): one outage split into its delay terms, each
+   segment as wide as its hours (--h), labelled in it and keyed below with the owner of that term. The repair term is
+   the brand blue so the eye finds how small it is. data-play-once: the segments fill left to right. */
+.mdt { margin: 0; }
+.mdt-bar { display: flex; height: 4.5rem; border-radius: var(--radius); overflow: hidden; background: var(--color-surface); }
+.mdt-seg { flex: var(--h) 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: center; padding-inline: 0.6rem; border-right: 2px solid var(--color-bg); color: var(--color-on-fill); font-size: var(--text-label); line-height: 1.25; overflow: hidden; }
+.mdt-seg:last-child { border-right: 0; }
+.mdt-seg b { font-size: var(--text-small); }
+.mdt-seg--detect { background: var(--color-dark); }
+.mdt-seg--admin { background: var(--color-brand-muted); }
+.mdt-seg--logistics { background: var(--color-amber); color: var(--color-text); }
+.mdt-seg--repair { background: var(--color-brand); }
+.mdt-key { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+.mdt-key li { position: relative; padding-left: 1.4rem; font-size: var(--text-small); line-height: 1.45; color: var(--color-muted); }
+.mdt-key li::before { content: ""; position: absolute; left: 0; top: 0.3rem; width: 0.8rem; height: 0.8rem; border-radius: 3px; background: var(--key); }
+.mdt-key b { display: block; color: var(--color-text); font-weight: 600; }
+.mdt-total { display: flex; justify-content: space-between; gap: var(--space-2); margin-top: 0.5rem; font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
+.mdt.is-armed .mdt-seg { opacity: 0; transform: translateX(-0.5rem); }
+.mdt.is-armed.is-in .mdt-seg { opacity: 1; transform: none; transition: opacity 0.5s var(--ease) calc(var(--i, 0) * 250ms), transform 0.5s var(--ease) calc(var(--i, 0) * 250ms); }
+
+/* Interval chart (.ci, /reliability-engineering "Why pooling"): the 90% confidence interval on MTBF as a bar on a scale
+   of 0.5x to 2x the point estimate (--lo, --hi), one row per sample size, the point estimate as a line at 1x. */
+.ci { margin: 0; display: grid; gap: var(--space-3); }
+.ci-row { display: grid; gap: 0.4rem; }
+.ci-row p { margin: 0; display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-small); color: var(--color-muted); }
+.ci-row p b { color: var(--color-text); font-weight: 600; }
+.ci-track { position: relative; height: 2.2rem; border-radius: var(--radius-pill); background: var(--color-surface); }
+.ci-track::after { content: ""; position: absolute; top: -0.35rem; bottom: -0.35rem; left: calc(100% * (1 - 0.5) / 1.5); width: 2px; background: var(--color-text); }  /* the point estimate, 1x */
+.ci-span { position: absolute; top: 0.45rem; bottom: 0.45rem; left: calc(100% * (var(--lo) - 0.5) / 1.5); width: calc(100% * (var(--hi) - var(--lo)) / 1.5); border-radius: var(--radius-pill); background: var(--tone, var(--color-brand)); }
+.ci-scale { display: flex; justify-content: space-between; font-size: var(--text-label); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+/* Formulas (.formulas): one card per formula, its name, the equation set in HTML (a fraction is .frac: numerator over a
+   rule over denominator), and the decision it drives. Two to a row from 48rem. */
+.formulas { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+.formulas > li { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.formulas h3 { margin: 0; font-size: var(--text-body); color: var(--color-text); }
+.formula-eq { margin: 0; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); color: var(--color-text); font-size: 1.15rem; line-height: 1.6; overflow-x: auto; white-space: nowrap; }
+.formula-eq i { font-family: Georgia, "Times New Roman", serif; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; margin-inline: 0.15em; line-height: 1.3; }
+.frac > span + span { border-top: 1.5px solid currentColor; padding-top: 0.1em; }
+.formulas p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
+.formulas p b { color: var(--color-text); font-weight: 600; }
+
+/* Tier tags (.tier, operating envelopes on the reliability guides): the API RP 584 tier as a pill, critical in the
+   error red's tint, standard in the warning amber's, informational in gray. */
+.tier { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+.tier--critical { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 10%, var(--color-bg)); }
+.tier--standard { color: var(--color-status-warn); background: var(--color-status-warn-bg); }
+.tier--info { color: var(--color-status-off); background: var(--color-status-off-bg); }
+
+/* RACI (/digital-inspection-program): the rule table's frame with a letter chip per cell. A: navy, R: brand blue,
+   C: outlined, I: muted text. */
+.raci td:not(:first-child), .raci th:not(:first-child) { text-align: center; }
+.raci-chip { display: inline-grid; place-items: center; min-width: 1.9rem; height: 1.9rem; padding-inline: 0.3rem; border-radius: 0.45rem; font-size: var(--text-label); font-weight: 700; }
+.raci-a { background: var(--color-dark); color: var(--color-on-fill); }
+.raci-r { background: var(--color-brand); color: var(--color-on-fill); }
+.raci-ar { background: linear-gradient(135deg, var(--color-dark) 50%, var(--color-brand) 50%); color: var(--color-on-fill); }
+.raci-c { border: 1.5px solid var(--color-border-input); color: var(--color-text); }
+.raci-i { color: var(--color-muted); font-weight: 500; }
+
+/* Levels (.levels: the registry hierarchy on /ghg-asset-registry, ISO 14224 on /reliability-engineering): one row per
+   level, stepped in by --l, joined by an elbow line from the level above, each with its number, name, and example. */
+.levels { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; }
+.levels li { position: relative; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem var(--space-2); margin-left: calc(var(--l, 0) * clamp(0.75rem, 3vw, 2.25rem)); padding: 0.8rem var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.levels li + li::before { content: ""; position: absolute; left: calc(clamp(0.75rem, 3vw, 2.25rem) * -0.6); top: -0.65rem; width: calc(clamp(0.75rem, 3vw, 2.25rem) * 0.6); height: calc(50% + 0.65rem); border-left: 1.5px solid var(--color-border-input); border-bottom: 1.5px solid var(--color-border-input); border-bottom-left-radius: 0.4rem; }
+.levels b { color: var(--color-text); font-weight: 650; }
+.levels-n { color: var(--color-accent-text); font-size: var(--text-label); font-weight: 700; font-variant-numeric: tabular-nums; }
+.levels span:last-child { color: var(--color-muted); font-size: var(--text-small); }
+.levels li.is-key { border-color: var(--color-accent); box-shadow: inset 3px 0 0 var(--color-accent); }
+
+/* Type bars (.type-bars, /ghg-asset-registry inputs by subpart): one bar per subpart, split into its inputs by data
+   type (--n each), the count printed in each part, keyed underneath. */
+.type-bars { margin: 0; display: grid; gap: 0.7rem; }
+.type-bar { display: grid; gap: 0.3rem var(--space-2); align-items: center; }
+@media (min-width: 48rem) { .type-bar { grid-template-columns: 9rem minmax(0, 1fr) 3rem; } }
+.type-bar > span:first-child { font-weight: 600; color: var(--color-text); font-size: var(--text-small); }
+.type-bar > span:last-child { font-size: var(--text-small); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.type-track { display: flex; height: 2rem; width: calc(100% * var(--total) / var(--max)); min-width: 6rem; border-radius: 0.45rem; overflow: hidden; }
+.type-track > span { flex: var(--n) 1 0; display: grid; place-items: center; min-width: 1.4rem; border-right: 2px solid var(--color-bg); font-size: var(--text-label); font-weight: 700; }
+.type-track > span:last-child { border-right: 0; }
+.t-op { background: var(--color-brand); color: var(--color-on-fill); }
+.t-static { background: var(--color-dark); color: var(--color-on-fill); }
+.t-factor { background: var(--color-amber); color: var(--color-text); }
+.t-reg { background: var(--color-chart); color: var(--color-text); }
+.type-key { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem var(--space-3); font-size: var(--text-small); color: var(--color-muted); }
+.type-key li::before { content: ""; display: inline-block; width: 0.8rem; height: 0.8rem; margin-right: 0.4rem; vertical-align: -0.05rem; border-radius: 3px; background: var(--key); }
+
+/* Tile map (partials/tile-map.njk, /emissions-inventory-requirements and /pipeline-integrity-register): the 50 states
+   and DC as equal tiles on an 11 by 8 grid (positions in _data/stateTiles.json), each a link to its row, filled by
+   --tone from its group, with a key. Square tiles shrink with the container down to phone width. */
+.tile-map { margin: 0; }
+.tile-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: clamp(2px, 0.5vw, 6px); max-width: 44rem; }
+.tile-grid a { grid-column: var(--c); grid-row: var(--r); display: grid; place-items: center; aspect-ratio: 1; border-radius: clamp(3px, 0.6vw, 8px); background: var(--tone, var(--color-surface)); color: var(--ink, var(--color-text)); font-size: clamp(0.55rem, 1.3vw, 0.85rem); font-weight: 650; text-decoration: none; transition: transform 0.15s var(--ease); }
+.tile-grid a:hover, .tile-grid a:focus-visible { transform: scale(1.12); position: relative; z-index: 1; }
+.tile-grid a[data-tone="1"] { --tone: var(--color-dark); --ink: var(--color-on-fill); }
+.tile-grid a[data-tone="2"] { --tone: var(--color-brand); --ink: var(--color-on-fill); }
+.tile-grid a[data-tone="3"] { --tone: var(--color-chart-highlight); --ink: var(--color-text); }
+.tile-grid a[data-tone="4"] { --tone: var(--color-amber); --ink: var(--color-text); }
+.tile-grid a[data-tone="5"] { --tone: var(--color-border); --ink: var(--color-text); }
+.tile-key { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem var(--space-3); font-size: var(--text-small); color: var(--color-muted); }
+.tile-key li::before { content: ""; display: inline-block; width: 0.9rem; height: 0.9rem; margin-right: 0.45rem; vertical-align: -0.1rem; border-radius: 3px; background: var(--key); }
+
+/* Register (/pipeline-integrity-register, /emissions-inventory-requirements, /ghg-asset-registry): long tables in
+   groups, each a <details> with its name and count in the summary and a .rule-table inside. Closed on screen except
+   the first; tools/resource-pdf.mjs opens them all. */
+.register { display: grid; gap: 0.5rem; }
+.register > details { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.register > details > summary { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; list-style: none; color: var(--color-text); font-weight: 600; }
+.register > details > summary::-webkit-details-marker { display: none; }
+.register > details > summary::after { content: "+"; margin-left: auto; color: var(--color-body); font-weight: 400; }
+.register > details[open] > summary::after { content: "\2212"; }
+.register > details > summary small { color: var(--color-muted); font-size: var(--text-small); font-weight: 500; }
+.register > details > .rule-table { margin: 0 var(--space-2) var(--space-2); }
+.register .rule-table table { min-width: 52rem; }
+.register td code, .rule-table td code.cite { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--color-muted); white-space: nowrap; }
+.rule-table .rule-id { font-variant-numeric: tabular-nums; color: var(--color-accent-text); font-weight: 600; white-space: nowrap; }
+.rule-table td a { color: var(--color-link); }
