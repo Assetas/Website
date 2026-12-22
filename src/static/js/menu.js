@@ -1,6 +1,8 @@
 // Header menu and footer effects, plus the shared behaviors every page can use (play once, loop, stat count-up).
-// Desktop: the Industry, Programs and Platform panels open on hover or keyboard focus in CSS alone; this adds
-// the amber bar that slides under the item you point at (and rests under the current section).
+// Desktop: the Industries, Programs, Platform and Resources panels open on hover or keyboard focus in CSS alone;
+// this adds the amber bar that slides under the item or Sign in link you point at (and rests under the
+// current section).
+// Every width: the bar's shadow once the page scrolls (is-scrolled).
 // Phones and tablets: opens and closes the drawer and its expandable sections.
 const header = document.querySelector(".site-header");
 const nav = document.getElementById("site-nav");
@@ -69,14 +71,28 @@ if (header && nav && toggle) {
     item.addEventListener("mouseenter", () => inkTo(link));
     item.addEventListener("focusin", () => inkTo(link));
   });
-  list.addEventListener("mouseleave", () => inkTo(rest));
-  list.addEventListener("focusout", (event) => {
-    if (!list.contains(event.relatedTarget)) inkTo(rest);
+  // Sign in takes the bar too, in place of an underline
+  const signin = nav.querySelector(".nav-actions .link-signin");
+  const targets = [list, signin].filter(Boolean);
+  if (signin) {
+    signin.addEventListener("mouseenter", () => inkTo(signin));
+    signin.addEventListener("focusin", () => inkTo(signin));
+  }
+  targets.forEach((target) => {
+    target.addEventListener("mouseleave", () => inkTo(rest));
+    target.addEventListener("focusout", (event) => {
+      if (!targets.some((t) => t.contains(event.relatedTarget))) inkTo(rest);
+    });
   });
   window.addEventListener("resize", () => inkTo(rest));
   document.fonts.ready.then(() => inkTo(rest));
   header.classList.add("has-ink");
   inkTo(rest);
+
+  // The bar's shadow once the page leaves the top, so it stays apart from a navy hero scrolling under it
+  const markScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 0);
+  window.addEventListener("scroll", markScrolled, { passive: true });
+  markScrolled();
 }
 
 // Footer: the telemetry trace runs and the alpha mark draws itself once, when the footer scrolls into

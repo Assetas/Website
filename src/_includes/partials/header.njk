@@ -1,10 +1,22 @@
-{#- Site header. Desktop: Industries, Programs, Platform and Resources open a full-width panel on hover or focus (CSS only);
-    phones and tablets: a drawer from the right with expandable sections. Content comes from
-    nav.json (each menu's intro, and each page's icon or image and one-liner); behaviour from
-    static/js/menu.js.
+{#- Site header. Desktop: a compact logo with the menu beside it on the left, Sign in and Book a demo on the right.
+    Industries, Programs, Platform and Resources open a full-width panel on hover or focus (CSS only): the menu's
+    pages on the left, and its summary card (the intro) in a light gray box on the right, after the pages in
+    the markup so it reads and tabs in the order it shows. A menu with `groups` in nav.json (Programs, Platform)
+    shows one labeled column per group, each page placed by its `group`; the pages keep their order in
+    nav.json, which the Platform card rails follow. Phones and tablets: a drawer from the right with expandable
+    sections. Content comes from nav.json (each menu's intro and groups, and each page's icon or image and
+    one-liner); behaviour from static/js/menu.js (the sliding amber bar, the drawer, and the bar's shadow
+    once the page scrolls).
     Below 64rem the drawer hides the nav's Book a demo, so .header-demo repeats it in the bar beside the
     menu button: the sticky header keeps it in view on every page. Desktop hides it. -#}
 {%- set current = canonicalPath or (page.url | cleanUrl) -%}
+{%- macro panelLink(child, i, current) %}
+                <li style="--i: {{ i }}"><a href="{{ child.url }}"{% if current == child.url %} aria-current="page"{% endif %}>
+                  {%- if child.image %}<span class="panel-photo"><img src="{{ child.image }}" alt="" width="432" height="288" loading="lazy"></span>
+                  {%- else %}<span class="panel-icon" style="--icon: url({{ ('/static/img/icons/' + child.icon) | url }})"></span>{% endif %}
+                  <span class="panel-label"><strong>{{ child.label }}</strong><small>{{ child.blurb }}</small></span>
+                </a></li>
+{%- endmacro %}
 <header class="site-header">
   <div class="container header-inner">
     <a class="logo" href="/"><img src="/static/img/brand/assetas_logo_dark-bg.svg" alt="Assetas home" width="160" height="39"></a>
@@ -24,20 +36,28 @@
           <button class="nav-acc" type="button" aria-expanded="{{ 'true' if inSection else 'false' }}" aria-controls="nav-panel-{{ loop.index }}">{{ item.label }}<span class="chev" aria-hidden="true"></span></button>
           <div class="nav-panel" id="nav-panel-{{ loop.index }}">
             <div class="container panel-inner">
+              {%- if item.groups %}
+              <div class="panel-groups" style="--groups: {{ item.groups | length }}">
+                {%- set menuIndex = loop.index %}
+                {%- for group in item.groups %}
+                <div class="panel-group">
+                  <p class="panel-group-label" id="nav-group-{{ menuIndex }}-{{ loop.index }}">{{ group }}</p>
+                  <ul class="panel-grid" aria-labelledby="nav-group-{{ menuIndex }}-{{ loop.index }}">
+                    {%- for child in item.children %}{% if child.group == group %}{{ panelLink(child, loop.index0, current) }}{% endif %}{% endfor %}
+                  </ul>
+                </div>
+                {%- endfor %}
+              </div>
+              {%- else %}
+              <ul class="panel-grid{% if item.children[0].image %} panel-grid--photos{% endif %}">
+                {%- for child in item.children %}{{ panelLink(child, loop.index0, current) }}{% endfor %}
+              </ul>
+              {%- endif %}
               <a class="panel-intro" href="{{ item.url }}">
                 <strong>{{ item.intro.title }}</strong>
                 <span class="panel-text">{{ item.intro.text }}</span>
                 <span class="panel-more">{{ item.intro.more }} <span aria-hidden="true">→</span></span>
               </a>
-              <ul class="panel-grid{% if item.children[0].image %} panel-grid--photos{% endif %}">
-                {%- for child in item.children %}
-                <li style="--i: {{ loop.index0 }}"><a href="{{ child.url }}"{% if current == child.url %} aria-current="page"{% endif %}>
-                  {%- if child.image %}<span class="panel-photo"><img src="{{ child.image }}" alt="" width="432" height="288" loading="lazy"></span>
-                  {%- else %}<span class="panel-icon" style="--icon: url({{ ('/static/img/icons/' + child.icon) | url }})"></span>{% endif %}
-                  <span class="panel-label"><strong>{{ child.label }}</strong><small>{{ child.blurb }}</small></span>
-                </a></li>
-                {%- endfor %}
-              </ul>
             </div>
           </div>
           {%- endif %}
