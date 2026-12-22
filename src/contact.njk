@@ -94,6 +94,8 @@ beacon: true
       <p class="form-note" role="note">This preview doesn't send messages. Email <a href="mailto:sales@assetas.com">sales@assetas.com</a> instead.</p>
       {%- endif %}
       <button class="button button--submit" type="submit"{% if not site.formAction %} disabled{% endif %}>Send message</button>
+      {#- The privacy line: the one link to /privacy from page content, beside the form that collects the details. -#}
+      <p class="form-privacy">We handle your details under our <a href="/privacy">privacy policy</a>.</p>
     </form>
     {#- A link can preselect the topic: ?topic=demo, sales or support (the header's and footer's "Book a demo" use demo).
         On send, the same slug goes on the thank-you URL (/contact-thanks?topic=demo), so the LinkedIn conversion

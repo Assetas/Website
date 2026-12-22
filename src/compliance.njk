@@ -51,7 +51,7 @@ videos: ["importing-compliance-regulations"]
   {#- Why: the three places a compliance record breaks before an audit, each with what Assetas does about it. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">An inspection done isn't an inspection proven. <span>The audit reads the record, and the record breaks in the same three places. Assetas closes each one.</span></h2>
+      <h2 class="headline-run">An inspection done isn't an inspection proven. <span>The audit reads the record, and the record breaks in the same three places. Assetas is regulatory compliance software that closes each one.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>A condition no one owns</h3><p>Permit conditions sit in a PDF, not on the equipment they govern. In Assetas each one is on its asset, with an owner and a due date.</p></li>
@@ -263,7 +263,7 @@ videos: ["importing-compliance-regulations"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Compliance work we've done. <span>Twelve programs our clients run on Assetas, from the site permit to the annual inventory.</span></h2>
     </div>
-    {#- Program grid (.program-grid in main.css). The list of programs was confirmed Dec 4, 2026. -#}
+    {#- Program grid (.program-grid in main.css). The list of programs was confirmed Dec 4, 2026. A tile whose program has its own page links to it with the round arrow. -#}
     <ul class="program-grid">
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true"></span>
@@ -279,16 +279,19 @@ videos: ["importing-compliance-regulations"]
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span>
         <h3>GHG reporting</h3>
         <p>40 CFR 98 inventories, subpart W included, calculated from field records.</p>
+        <a class="rail-card-go" href="/ghg"><span class="visually-hidden">See GHG reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
         <h3>State emissions inventories</h3>
         <p>Annual point-source inventories for every state you operate in.</p>
+        <a class="rail-card-go" href="/emissions-inventory-requirements"><span class="visually-hidden">See the state inventory register</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ldar-capture.svg' | url }})" aria-hidden="true"></span>
         <h3>Methane: OOOO through OOOOb</h3>
         <p>Fugitive surveys, repair clocks, and annual reports under each NSPS subpart.</p>
+        <a class="rail-card-go" href="/ldar"><span class="visually-hidden">See LDAR programs</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true"></span>
@@ -314,6 +317,7 @@ videos: ["importing-compliance-regulations"]
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
         <h3>Pipeline safety</h3>
         <p>PHMSA 49 CFR 192 and 195 patrols, inspections, and integrity records.</p>
+        <a class="rail-card-go" href="/pipeline-integrity"><span class="visually-hidden">Explore pipeline integrity</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span>
@@ -324,8 +328,11 @@ videos: ["importing-compliance-regulations"]
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
         <h3>Industrial hygiene</h3>
         <p>Exposure monitoring, sampling, and OSHA recordkeeping by site and worker.</p>
+        <a class="rail-card-go" href="/industrial-hygiene"><span class="visually-hidden">Explore safety equipment</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </li>
     </ul>
+    {#- Section foot: links /programs, which only home linked from its content (SEO review, Dec 2026). -#}
+    <p class="section-foot"><a class="text-link" href="/programs">See all compliance programs</a></p>
   </div>
 </section>
 
