@@ -15,7 +15,7 @@ pageClass: page--spacious
     - /terms, which incorporates it: roles (11.2), export and backups (8.2, 8.6, 8.7), client name and logo
       (10.8), AI training (10.4), and breach notice (12.3). Change both pages together.
     - /security (Azure hosting, encryption, the data-processing addendum).
-    - The trackers base.njk loads (GA4, LinkedIn Insight Tag) and the contact form's processor
+    - The trackers static/js/consent.js loads (GA4, LinkedIn Insight Tag), when and where it asks first, and the contact form's processor
       (Web3Forms) and opt-in checkbox. Add a tool here before it goes live on the site.
     Have counsel review any change before it is published. -#}
 <section class="hero hero--light">
@@ -42,6 +42,7 @@ pageClass: page--spacious
 
 <section class="section section--flush-top">
   <div class="container">
+    <h2 class="visually-hidden">In short</h2>
     <ul class="bento">
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
@@ -107,7 +108,8 @@ pageClass: page--spacious
 <li><strong>Analytics:</strong> Google Analytics 4 on our website and Microsoft Azure Application Insights in the Services.</li>
 <li><strong>Advertising:</strong> the LinkedIn Insight Tag, which measures our LinkedIn campaigns and lets us show ads to past visitors.</li>
 </ul>
-<p>You can block or delete cookies in your browser (sign-in needs the necessary ones), use the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on&nbsp;↗</a>, and manage your <a href="https://www.linkedin.com/psettings/advertising">LinkedIn ad settings&nbsp;↗</a>. We do not currently respond to “Do Not Track” signals.</p>
+<p>In the European Economic Area, the UK, and Switzerland, our website loads Google Analytics and the LinkedIn Insight Tag only after you accept them; we judge that by your device’s time zone. Elsewhere they load when you visit. “Cookie choices” at the foot of any page changes your answer at any time.</p>
+<p>You can block or delete cookies in your browser (sign-in needs the necessary ones), use the <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out add-on&nbsp;↗</a>, and manage your <a href="https://www.linkedin.com/psettings/advertising">LinkedIn ad settings&nbsp;↗</a>. We honor Global Privacy Control by not loading the LinkedIn Insight Tag. We do not currently respond to “Do Not Track” signals.</p>
 </div>
 </div>
 

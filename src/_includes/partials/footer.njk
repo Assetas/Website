@@ -46,6 +46,9 @@
       <li><a href="{{ item.url }}">{{ item.label }}</a></li>
       {%- endfor %}
       <li><a href="{{ site.statusUrl }}">System Status</a></li>
+      {%- if site.gaId or site.linkedinPartnerId %}
+      <li hidden><button class="consent-open" type="button" data-consent-open>Cookie choices</button></li>
+      {%- endif %}
     </ul>
   </div>
 </footer>
