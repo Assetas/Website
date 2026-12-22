@@ -8,6 +8,8 @@
      video.flow-video data-rate="0.5" data-start="s"   plays from its data-at at that rate (and from data-start
                                                     seconds into the clip), once, then holds until its scene ends
      .flow data-hold="ms" data-cycle="ms"           everything fades out at hold, and the loop restarts at cycle
+     img.flow-shot data-src="url"                   a screen outside the poster scene waits (its src is an empty SVG of the same
+                                                    size) and loads shortly before its scene, so the page opens light
    The chapter buttons ([data-chapter], the index of the chapter's first .flow-scene; a chapter can span several
    scenes) mark the playing chapter and jump to its start. The
    panel carries data-loop, so menu.js adds the pause button (WCAG 2.2.2) and .is-paused / .is-offscreen; the
@@ -26,7 +28,7 @@
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  var TICK = 100;
+  var TICK = 100, AHEAD = 8000;  // AHEAD: how long before its scene a screen starts to load
 
   [].forEach.call(document.querySelectorAll(".flow"), function (root) {
     var all = function (sel) { return [].slice.call(root.querySelectorAll(sel)); };
@@ -35,6 +37,7 @@
     var row = root.querySelector(".flow-chapters");
     var hold = +root.getAttribute("data-hold"), cycle = +root.getAttribute("data-cycle");
     var t = 0, prev = 0, shown = -1;
+    var waiting = all("img[data-src]");
 
     var pointers = all(".flow-pointer").map(function (el) {
       var stops = el.getAttribute("data-path").trim().split(/\s+/).map(function (stop) {
@@ -47,7 +50,16 @@
     function sceneOf(el) { return el.closest(".flow-scene"); }
     function running() { return !(document.hidden || root.classList.contains("is-paused") || root.classList.contains("is-offscreen")); }
 
+    function load() {
+      waiting = waiting.filter(function (img) {
+        if (t < +sceneOf(img).getAttribute("data-at") - AHEAD) return true;
+        img.src = img.getAttribute("data-src");
+        return false;
+      });
+    }
+
     function render() {
+      load();
       on.forEach(function (el) { el.classList.toggle("is-on", t >= +el.getAttribute("data-at")); });
       off.forEach(function (el) { el.classList.toggle("is-off", t >= +el.getAttribute("data-off")); });
       shifts.forEach(function (el) { el.classList.toggle("is-shifted", t >= +el.getAttribute("data-shift-at")); });

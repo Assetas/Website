@@ -10,6 +10,7 @@ cta:
   text: "Thirty minutes on your sites, from roads and substations to water plants and data centers, and the inspections and work orders that keep them running."
 videos: ["telemetry-and-anomaly-detection"]
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), what you own,
     the three segments, the integration map (the page's one gray band), the obligations as a bento, the owners rail,
     then Water Mission (its figures and quote as published on /platform; keep them in step). The figures under
@@ -50,11 +51,11 @@ videos: ["telemetry-and-anomaly-detection"]
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Work that opens itself. <span>Run hours open the preventive work order. An alarm opens a condition-based one. The next interval is already scheduled.</span></h3></div>
-          <img class="approach-shot" src="/static/img/workflows/case-maintenance.webp" srcset="/static/img/workflows/case-maintenance-800.webp 800w, /static/img/workflows/case-maintenance.webp 1244w" sizes="(max-width: 47.99rem) 90vw, 472px" width="622" height="432" loading="lazy" alt="Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant, 2 open: runtime at 2,000 hours opened a preventive work order (done), a vibration alarm opened a condition-based work order (open), next interval at 4,000 hours (scheduled).">
+          {{ shot(shots.caseMaintenance, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Requirements per jurisdiction. <span>Each site runs the rules it answers to, from FERC to the state commission, and every record maps to the requirement it satisfies.</span></h3></div>
-          <img class="approach-shot" src="/static/img/compliance/sector-configuration.webp" width="531" height="242" loading="lazy" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC, and GHG; municipalities run NPDES, SDWA, and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.">
+          {{ shot(shots.jurisdictionRules, "approach-shot") }}
         </li>
       </ol>
     </div>

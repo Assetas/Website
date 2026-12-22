@@ -1,0 +1,56 @@
+{#- A drawn product card (.mock.drawn) in real text, so it stays readable at any width: sample data only, never a
+    real client's. The cards live in _data/shots.json, one entry each, shared by every page that shows one; a page
+    imports this macro and calls {{ shot(shots.<key>, "<classes of the place it sits>") }}.
+    An entry: alt (read in place of the card), bar, and any of title, sub, pill [text, tone]; feeds [names] (inputs
+    into the record); steps [title, sub, pill, tone]; rows [label, value, tone]; maps [record, sub, rule, note];
+    note; stats [figure, label]; bars [name, percent, tone, text]. Tones: ok (green), now (amber), idle (gray), alert (red, bars only). data-nosnippet keeps search from quoting the sample data. -#}
+{% macro shot(card, class) -%}
+<div class="mock drawn{% if class %} {{ class }}{% endif %}" role="img" aria-label="{{ card.alt }}" data-nosnippet>
+  <p class="mock-bar"><span class="mock-dots"></span>{{ card.bar }}</p>
+  <div class="drawn-body">
+    {%- if card.title %}
+    <div class="drawn-head">
+      <div><p class="drawn-title">{{ card.title }}</p>{% if card.sub %}<p class="drawn-sub">{{ card.sub }}</p>{% endif %}</div>
+      {%- if card.pill %}<span class="drawn-pill drawn-pill--{{ card.pill[1] }}">{{ card.pill[0] }}</span>{% endif %}
+    </div>
+    {%- endif %}
+    {%- if card.feeds %}
+    <ul class="drawn-feeds">{% for feed in card.feeds %}<li>{{ feed }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if card.steps %}
+    <ul class="drawn-steps">
+      {%- for step in card.steps %}
+      <li class="drawn-step drawn-step--{{ step[3] }}"><div><p class="drawn-strong">{{ step[0] }}</p><p class="drawn-sub">{{ step[1] }}</p></div><span class="drawn-pill drawn-pill--{{ step[3] }}">{{ step[2] }}</span></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if card.rows %}
+    <dl class="drawn-rows">
+      {%- for row in card.rows %}
+      <div><dt>{{ row[0] }}</dt><dd{% if row[2] %} class="drawn-{{ row[2] }}"{% endif %}>{{ row[1] }}</dd></div>
+      {%- endfor %}
+    </dl>
+    {%- endif %}
+    {%- if card.maps %}
+    <ul class="drawn-maps">
+      {%- for map in card.maps %}
+      <li><div><p class="drawn-strong">{{ map[0] }}</p><p class="drawn-sub">{{ map[1] }}</p></div><div><p class="drawn-rule">{{ map[2] }}</p><p class="drawn-sub">{{ map[3] }}</p></div></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if card.stats %}
+    <ul class="drawn-stats">{% for stat in card.stats %}<li><b>{{ stat[0] }}</b> {{ stat[1] }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if card.bars %}
+    <ul class="drawn-bars">
+      {%- for bar in card.bars %}
+      <li class="drawn-bar--{{ bar[2] }}"><span>{{ bar[0] }}</span><b>{{ bar[3] }}</b><i style="--v: {{ bar[1] }}%"></i></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+    {%- if card.note %}
+    <p class="drawn-note">{{ card.note }}</p>
+    {%- endif %}
+  </div>
+</div>
+{%- endmacro %}

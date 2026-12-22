@@ -9,6 +9,7 @@ cta:
   heading: "See a leak go from survey to verified repair."
   text: "Thirty minutes on your survey management, field operations, and emissions reporting."
 ---
+{% from "partials/shot.njk" import shot %}
 {#- LDAR program page (Program system, the model page), for LDAR coordinators and environmental leads at oil & gas
     operators. Order: poster hero (a leak record over the Trek form); the oil & gas logo ticker; the exposure (spectrum
     stat row beside the survey canvas, survey.js); how it works (bento); what survey frequency is worth (leak clock,
@@ -25,7 +26,7 @@ cta:
       <h1 class="headline-run">Every survey on schedule. <span>Every leak repaired on the clock.</span></h1>
     </div>
     <div class="hero-shots">
-      <img class="hero-shot-record" src="/static/img/ldar/hero-leak-record.webp" width="1640" height="840" alt="Leak finding LF-2187 on a connector at Tank battery 3, N Vega 2A, Wattenberg Field: detected in an OGI survey on July 21, screened at 1,240 ppm by Method 21, fitting tightened July 23 and remonitored at 180 ppm. The trail runs from finding to work order WO-5521 to repair, with subpart W reporting next. Survey status: 2,418 components surveyed, 14 leaks found, 3 repairs open.">
+      {{ shot(shots.leakFinding, "hero-shot-record") }}
       <img class="hero-shot-phone" src="/static/img/ldar/hero-trek-ldar-form.webp" width="542" height="1097" alt="Trek on a phone, a new LDAR Inspection form: inspector Jane Roberts, inspection date 12/9/2026, facility N Vega 2A, a site photo, and camera GX 320, with Submit, Save as draft, and Delete draft.">
     </div>
   </div>

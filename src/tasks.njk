@@ -11,6 +11,7 @@ cta:
   text: "Thirty minutes on one of your findings: who owns the fix, how it escalates, and the record that closes it."
   second: { button: "See the platform", url: "/platform" }
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Tasks: the work itself (the schedule, the owner, the close-out), where /forms is the record a task
     closes with and /workflows the rules that open, route and escalate tasks. Keep the three from repeating.
     The schedule hero (headline beside the My Tasks screen, over a planner's board that keeps drawing itself in, with a pause button); what a
@@ -104,7 +105,7 @@ cta:
         </li>
         <li class="hstack-slide" style="--tone-a: var(--color-amber-light); --tone-b: var(--color-amber)">
           <button class="hstack-stage" type="button" aria-label="Show escalation">
-            <img class="hstack-shot hstack-shot--card" src="/static/img/workflows/escalation-paths.webp" srcset="/static/img/workflows/escalation-paths-800.webp 800w, /static/img/workflows/escalation-paths.webp 1244w" sizes="(max-width: 47.99rem) 90vw, 474px" width="622" height="420" loading="lazy" alt="LDAR inspection with finding, work order WO-33915: assigned to M. Ortega Nov 17 at 7:15 AM, repairs partially completed Nov 20 at 9:33 AM (2 of 4 tags), PSM priority, escalated to the ops manager at 9:37 AM, air quality engineer notified at 9:37 AM for a delay of repair review.">
+            {{ shot(shots.escalationPaths, "hstack-shot hstack-shot--card") }}
           </button>
           <p class="hstack-caption"><b>Escalation.</b> Two of four repairs are done on a PSM-covered unit, so the task goes up to the operations manager and brings in the air quality engineer for a delay of repair review.</p>
         </li>

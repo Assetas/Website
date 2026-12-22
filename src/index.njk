@@ -13,6 +13,7 @@ cta:
     button: "See the platform"
     url: "/platform"
 ---
+{% from "partials/shot.njk" import shot %}
 <section class="hero hero--engine">
   {#- Engine hero. img/assets/hero-engine.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
       set, not a client asset or product screen: mirrored so the machine is on the left, watermark cropped, its own
@@ -107,7 +108,7 @@ cta:
   </div>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Operational excellence in the digital age. <span>Align data, compliance, and people.</span></h1>
+      <h1 class="headline-run">Where asset operations meet compliance. <span>Maintenance, inspections, and environmental reporting on one record.</span></h1>
     </div>
     <ul class="hero-industries">
       <li><a href="/oilandgas">Oil &amp; Gas</a></li>
@@ -154,7 +155,7 @@ cta:
           <div class="flow-window flow-window--chart">
             <p class="flow-bar"><span class="flow-dots" aria-hidden="true"></span>Assetas · Dashboard</p>
             <div class="flow-view">
-              <video class="flow-video" data-at="3100" data-start="1.15" muted playsinline preload="auto" width="1774" height="978" aria-label="The Natural Gas Withdrawal chart loads monthly volumes since 1991 against their expected values; a reading's tooltip shows its expected value, and a drag zooms in on 2007 to 2011.">
+              <video class="flow-video" poster="/static/video/realtime-chart.jpg" data-at="3100" data-start="1.15" muted playsinline preload="auto" width="1774" height="978" aria-label="The Natural Gas Withdrawal chart loads monthly volumes since 1991 against their expected values; a reading's tooltip shows its expected value, and a drag zooms in on 2007 to 2011.">
                 <source src="/static/video/realtime-chart.mp4" type="video/mp4">
               </video>
             </div>
@@ -165,13 +166,13 @@ cta:
           <div class="flow-window">
             <p class="flow-bar"><span class="flow-dots" aria-hidden="true"></span>Assetas · Compliance</p>
             <div class="flow-view">
-              <img class="flow-shot flow-doc" data-at="11600" data-shift-at="13600" src="/static/img/home/flow/permit-title-v.webp" width="1504" height="940" alt="The first page of an EPA Region 8 Title V permit to operate under 40 CFR part 71, for Elm Ridge Refinery in the Piceance Basin, Meeker County, Colorado.">
+              <img class="flow-shot flow-doc" data-at="11600" data-shift-at="13600" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='940'/%3E" data-src="{{ '/static/img/home/flow/permit-title-v.webp' | url }}" width="1504" height="940" alt="The first page of an EPA Region 8 Title V permit to operate under 40 CFR part 71, for Elm Ridge Refinery in the Piceance Basin, Meeker County, Colorado.">
               <div class="flow-split" data-at="13600">
                 <div class="flow-page" data-shift-at="15200" style="--shift: -35.48%">
-                  <img class="flow-shot" src="/static/img/home/flow/compliance-item.webp" width="1504" height="1457" alt="The Elm Ridge Refinery compliance item: a general permit, active, issued 2025-07-23, managed by Logevall, Fred, with 80 requirements listed as operational limits, starting with I.A.1. Condensate tank batteries eligibility.">
+                  <img class="flow-shot" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='1457'/%3E" data-src="{{ '/static/img/home/flow/compliance-item.webp' | url }}" width="1504" height="1457" alt="The Elm Ridge Refinery compliance item: a general permit, active, issued 2025-07-23, managed by Logevall, Fred, with 80 requirements listed as operational limits, starting with I.A.1. Condensate tank batteries eligibility.">
                 </div>
                 <div class="flow-page" data-at="18600" data-shift-at="20200" style="--shift: -37.29%">
-                  <img class="flow-shot" src="/static/img/home/flow/compliance-requirement.webp" width="1504" height="1499" alt="Requirement I.A.1. Condensate tank batteries eligibility: an operational limit from 2025-07-23, with one limit, a rolling 12-month VOC total of at most 4.20 tons a year that opens a corrective action task, and two associated assets.">
+                  <img class="flow-shot" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='1499'/%3E" data-src="{{ '/static/img/home/flow/compliance-requirement.webp' | url }}" width="1504" height="1499" alt="Requirement I.A.1. Condensate tank batteries eligibility: an operational limit from 2025-07-23, with one limit, a rolling 12-month VOC total of at most 4.20 tons a year that opens a corrective action task, and two associated assets.">
                 </div>
               </div>
               <span class="flow-pointer" data-at="14800" data-off="24200" data-path="14800:90,88 17200:54.6,63.9 18400:54.6,63.9! 19600:90,88" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>
@@ -185,8 +186,8 @@ cta:
               <div class="flow-window">
                 <p class="flow-bar"><span class="flow-dots" aria-hidden="true"></span>Assetas · My Tasks</p>
                 <div class="flow-view">
-                  <img class="flow-shot" data-at="24700" data-off="28400" src="/static/img/home/flow/my-tasks.webp" width="1504" height="940" alt="My Tasks, filtered to open tasks for Roberts, Jane: a winter maintenance program, an LDAR work order for Elm-02, a compressor start-up maintenance task, and a critical corrective action for a potential leak, each with its due date, priority, and status.">
-                  <img class="flow-shot" data-at="28100" src="/static/img/home/flow/task-ldar.webp" width="1504" height="940" alt="The LDAR work order for Elm-02, tag ID 12345, separator connector: normal priority, in progress, triggered by the LDAR inspection of the Elm-02 Production Facility on 2025-04-08, with a Leak Repair Form, due 2026-11-25.">
+                  <img class="flow-shot" data-at="24700" data-off="28400" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='940'/%3E" data-src="{{ '/static/img/home/flow/my-tasks.webp' | url }}" width="1504" height="940" alt="My Tasks, filtered to open tasks for Roberts, Jane: a winter maintenance program, an LDAR work order for Elm-02, a compressor start-up maintenance task, and a critical corrective action for a potential leak, each with its due date, priority, and status.">
+                  <img class="flow-shot" data-at="28100" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='940'/%3E" data-src="{{ '/static/img/home/flow/task-ldar.webp' | url }}" width="1504" height="940" alt="The LDAR work order for Elm-02, tag ID 12345, separator connector: normal priority, in progress, triggered by the LDAR inspection of the Elm-02 Production Facility on 2025-04-08, with a Leak Repair Form, due 2026-11-25.">
                   <span class="flow-pointer" data-at="25200" data-off="28500" data-path="25200:80,80 26800:39.9,69.9 27300:39.9,69.9!" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>
                 </div>
               </div>
@@ -221,9 +222,9 @@ cta:
           <div class="flow-window">
             <p class="flow-bar"><span class="flow-dots" aria-hidden="true"></span>Assetas · Forms</p>
             <div class="flow-view">
-              <img class="flow-shot" data-at="52000" data-off="54700" src="/static/img/home/flow/form-types.webp" width="1504" height="940" alt="Create Form: the Environmental category open, with AVO inspection, COGCC Bradenhead Form 17, fugitive emissions inspection, spill prevention, and stormwater corrective action forms.">
-              <img class="flow-shot" data-at="54400" data-off="56900" src="/static/img/home/flow/form-types-inspections.webp" width="1504" height="940" alt="Create Form with the Inspections category open: backflow device, Bradenhead pressure testing, compressor, daily compressor, daily crane, and equipment maintenance forms.">
-              <img class="flow-shot" data-at="56600" src="/static/img/home/flow/form-compressor-daily.webp" width="1504" height="940" alt="A new Compressor Inspection - Daily form: compressor tag ID, inspector Coll, Steve, start time 2026-11-23 2:14 PM, and checks for fluid levels, operating temperature, inlet filters, coolers, and belts and couplers.">
+              <img class="flow-shot" data-at="52000" data-off="54700" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='940'/%3E" data-src="{{ '/static/img/home/flow/form-types.webp' | url }}" width="1504" height="940" alt="Create Form: the Environmental category open, with AVO inspection, COGCC Bradenhead Form 17, fugitive emissions inspection, spill prevention, and stormwater corrective action forms.">
+              <img class="flow-shot" data-at="54400" data-off="56900" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='940'/%3E" data-src="{{ '/static/img/home/flow/form-types-inspections.webp' | url }}" width="1504" height="940" alt="Create Form with the Inspections category open: backflow device, Bradenhead pressure testing, compressor, daily compressor, daily crane, and equipment maintenance forms.">
+              <img class="flow-shot" data-at="56600" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1504' height='940'/%3E" data-src="{{ '/static/img/home/flow/form-compressor-daily.webp' | url }}" width="1504" height="940" alt="A new Compressor Inspection - Daily form: compressor tag ID, inspector Coll, Steve, start time 2026-11-23 2:14 PM, and checks for fluid levels, operating temperature, inlet filters, coolers, and belts and couplers.">
               <span class="flow-pointer" data-at="52400" data-off="56800" data-path="52400:75,32 53600:20.3,83.7 54100:20.3,83.7! 55800:10,70.6 56300:10,70.6!" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z"/></svg></span>
             </div>
           </div>
@@ -242,6 +243,21 @@ cta:
 </section>
 
 {% include "partials/proof-band.njk" %}
+
+<section class="section">
+  <div class="container">
+    {#- The team's record before Assetas, the figures worded as /about's "By the numbers": change both together. -#}
+    <div class="section-head">
+      <h2 class="headline-run">We did the work before we built the software. <span>Our people ran compliance programs for oil &amp; gas for two decades.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">20</p><p>years building compliance programs for oil &amp; gas before Assetas</p></li>
+      <li><p class="stat">40</p><p>of the top 100 U.S. oil &amp; gas companies served</p></li>
+      <li><p class="stat">1 in 5</p><p>of the sector's greenhouse gas reports to EPA submitted by our team</p></li>
+    </ul>
+    <p><a class="text-action" href="/about">Meet Assetas</a></p>
+  </div>
+</section>
 
 <section class="section">
   <div class="container">
@@ -551,19 +567,19 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Leak logged at the relief valve. <span>Started offline at 9:42 AM. The leak-rate field appears only after a Yes.</span></h3></div>
-          <img class="approach-shot" src="/static/img/forms/hero-form-in-progress.webp" width="639" height="407" loading="lazy" alt="Leak inspection form FORM-2281 in progress for Skid A-114, relief valve RV-22, started offline at 9:42 AM: leak observed yes, estimated leak rate 42 SCFH, component auto-filled from the registry. The leak-rate field appeared automatically after answering Yes.">
+          {{ shot(shots.formInProgress, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Escalated, then dispatched. <span>Above threshold, so it goes to the supervisor and a work order queues behind it.</span></h3></div>
-          <img class="approach-shot" src="/static/img/forms/dispatch-workflow.webp" width="531" height="266" loading="lazy" alt="Workflow for FORM-2281: form submitted offline at 9:47 AM (done), escalated to supervisor because the leak rate is above threshold (in progress), work order dispatched (queued, waiting on escalation).">
+          {{ shot(shots.dispatchWorkflow, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>On the skid's one record. <span>Telemetry, inspections, work orders, and the asset itself in one record. No re-keying.</span></h3></div>
-          <img class="approach-shot" src="/static/img/platform/one-data-model.webp" width="611" height="556" loading="lazy" alt="One data model: Skid A-114 at Cedar Ridge Plant. Telemetry, inspections, work orders, and assets feed one unified record, mapped to Title V, current, last synced 4 minutes ago. Capture once, prove anywhere: no re-keying. Requirement mapping: 100% of records.">
+          {{ shot(shots.oneDataModel, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Tied to the rule it satisfies. <span>The Method 21 survey maps to NSPS OOOOb, with the citation on the record.</span></h3></div>
-          <img class="approach-shot" src="/static/img/compliance/hero-requirement-mapping.webp" width="569" height="406" loading="lazy" alt="Requirement mapping: an LDAR Method 21 survey on Skid A-114 maps to the NSPS OOOOb methane rule, a berm inspection at Dry Creek Pad maps to SPCC 40 CFR 112 spill prevention, and a Title V annual report auto-drafted from readings maps to the EPA Title V operating permit. Every field record links to the exact citation it satisfies.">
+          {{ shot(shots.requirementMapping, "approach-shot") }}
         </li>
       </ol>
     </div>

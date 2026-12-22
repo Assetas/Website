@@ -14,6 +14,7 @@ cta:
     url: "/platform"
 videos: ["importing-compliance-regulations"]
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Laid out like /forms, in a buyer's order (why, how, outcome, scope): hero, the regulations film rising into it,
     why (the three places the record breaks), the registry stage, capability glide, submissions, outcome (Laramie
     Energy's figures), sectors, program grid, closing band. Every image is a drawn card (sample data), not a product
@@ -26,7 +27,7 @@ videos: ["importing-compliance-regulations"]
       <h1 class="headline-run">Where your data meets its requirements. <span>Regulatory compliance by asset: every permit, standard, and agency obligation, mapped to the assets it governs.</span></h1>
     </div>
     <div class="hero-visual">
-      <img src="/static/img/compliance/hero-requirement-mapping.webp" width="569" height="406" fetchpriority="high" alt="Requirement mapping: an LDAR Method 21 survey on Skid A-114 maps to the NSPS OOOOb methane rule, a berm inspection at Dry Creek Pad maps to SPCC 40 CFR 112 spill prevention, and a Title V annual report auto-drafted from readings maps to the EPA Title V operating permit. Every field record links to the exact citation it satisfies.">
+      {{ shot(shots.requirementMapping, "") }}
     </div>
   </div>
 </section>
@@ -130,42 +131,42 @@ videos: ["importing-compliance-regulations"]
       <div class="glide-viewport" data-loop role="group" aria-label="Compliance capabilities" tabindex="0">
         <ul class="glide-track">
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/link-compliance.svg' | url }})">
-          <div class="glide-card-art"><img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="Requirements for Skid A-114, mapped: 3 active requirements. Quarterly LDAR next due Oct 15, SPCC inspection current, Title V monitoring continuous and on track." loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.skidRequirements, "") }}</div>
           <h3>Requirement mapping</h3>
           <p>Every record tied to the exact citation it satisfies.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})">
-          <div class="glide-card-art"><img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="Filing status for Q3 across three authorities: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle." loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.filingStatus, "") }}</div>
           <h3>Permit register</h3>
           <p>Every permit and obligation, with its assets, owner, and next deadline.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})">
-          <div class="glide-card-art"><img src="/static/img/compliance/audit-trail.webp" width="564" height="360" alt="Audit trail for Valve V-114: M. Ortega captures the inspection, geotagged in the field; Device 7A syncs it from offline with the original time preserved; L. Park reviews it, adds a corrosion note, and signs off, mapped to PHMSA 192.739." loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.auditLog, "") }}</div>
           <h3>Evidence &amp; audit trail</h3>
           <p>Readings, repairs, and sign-offs, timestamped and geotagged on the obligation.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})">
-          <div class="glide-card-art"><img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC and GHG; municipalities run NPDES, SDWA and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions." loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.sectors, "") }}</div>
           <h3>Cross-sector rules</h3>
           <p>Each sector's rule set on the same engine.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/link-compliance.svg' | url }})" aria-hidden="true" inert>
-          <div class="glide-card-art"><img src="/static/img/compliance/requirement-mapping.webp" width="512" height="256" alt="" loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.skidRequirements, "") }}</div>
           <h3>Requirement mapping</h3>
           <p>Every record tied to the exact citation it satisfies.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true" inert>
-          <div class="glide-card-art"><img src="/static/img/compliance/filing-status.webp" width="512" height="302" alt="" loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.filingStatus, "") }}</div>
           <h3>Permit register</h3>
           <p>Every permit and obligation, with its assets, owner, and next deadline.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true" inert>
-          <div class="glide-card-art"><img src="/static/img/compliance/audit-trail.webp" width="564" height="360" alt="" loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.auditLog, "") }}</div>
           <h3>Evidence &amp; audit trail</h3>
           <p>Readings, repairs, and sign-offs, timestamped and geotagged on the obligation.</p>
         </li>
         <li class="glide-card" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true" inert>
-          <div class="glide-card-art"><img src="/static/img/compliance/sector-configuration.webp" width="531" height="242" alt="" loading="lazy"></div>
+          <div class="glide-card-art">{{ shot(shots.sectors, "") }}</div>
           <h3>Cross-sector rules</h3>
           <p>Each sector's rule set on the same engine.</p>
         </li>

@@ -10,13 +10,14 @@ cta:
   text: "30 minutes on your assets, your crews and sensors, and the rules you report to."
 videos: ["oil-and-gas-explainer"]
 ---
+{% from "partials/shot.njk" import shot %}
 {#- The page follows the asset model: what you own (the registry), one production pad drawn as linked records (route to tank battery),
     and the rules it answers to, then the rule maps and registers (a Resources panel), then what each owner gets (a rail of owners, each linked to its platform page). The client
     figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages. -#}
 <section class="hero hero--navy hero--gears hero--oilgas" data-loop>
   <div class="nosnippet" data-nosnippet>{% include "partials/hero-twin.njk" %}</div>
   <div class="container">
-    <h1 class="headline-run">Operational excellence starts with what you own. <span>Oil &amp; gas asset management on one record: operations, data, and staff aligned on every well, compressor, tank, and pipeline, from the field to the filing.</span></h1>
+    <h1 class="headline-run">Operational excellence starts with what you own. <span>Oil &amp; gas asset management on one record for every well, compressor, tank, and pipeline.</span></h1>
   </div>
 </section>
 
@@ -42,15 +43,15 @@ videos: ["oil-and-gas-explainer"]
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>What you own. <span>Every well, compressor, tank, and pipeline segment in one registry, with its location, custody, and history.</span></h3></div>
-          <img class="approach-shot" src="/static/img/assets/hero-asset-record.webp" srcset="/static/img/assets/hero-asset-record-800.webp 800w, /static/img/assets/hero-asset-record.webp 1240w" sizes="(max-width: 47.99rem) 90vw, 472px" width="639" height="520" loading="lazy" alt="Asset record CMP-4412 for Compressor Station 12 in Wattenberg Field: 18,420 run hours, telemetry at 742 psi and 168°F, last LDAR survey with no leak, quarterly OGI due Oct 15, an integrity inspection mapped to PHMSA 49 CFR 192 and emissions readings mapped to NSPS OOOOb.">
+          {{ shot(shots.assetRecord, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>How you run it. <span>Sensor tags, crew inspections, and work orders land on the asset they describe. No re-keying.</span></h3></div>
-          <img class="approach-shot" src="/static/img/platform/one-data-model.webp" width="611" height="556" loading="lazy" alt="One data model: Skid A-114 at Cedar Ridge Plant. Telemetry, inspections, work orders, and assets feed one unified record, mapped to Title V, last synced 4 minutes ago.">
+          {{ shot(shots.oneDataModel, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Compliance assurance. <span>Every inspection and reading maps to the citation it satisfies, so the evidence behind each filing is already on the record.</span></h3></div>
-          <img class="approach-shot" src="/static/img/oilandgas/requirement-mapping.webp" width="569" height="406" loading="lazy" alt="Requirement mapping: an LDAR Method 21 survey on Skid A-114 maps to NSPS OOOOb, a berm inspection at the tank farm maps to SPCC 40 CFR 112, and a Title V annual report drafted from readings maps to the Title V operating permit.">
+          {{ shot(shots.requirementMapping, "approach-shot") }}
         </li>
       </ol>
     </div>
@@ -137,7 +138,7 @@ videos: ["oil-and-gas-explainer"]
         each card with the rules it answers to as tags. -#}
     <ul class="bento" role="list">
       <li class="bento-card bento-card--wide">
-        <img class="bento-card-media bento-card-media--crop" src="/static/img/oilandgas/emissions-vs-limits.webp" width="610" height="342" alt="Emissions against permitted limits, year to date: methane at 78% of PTE (approaching threshold), NOx 41%, VOC 92% (alert raised), CO 33%, GHG 56%." loading="lazy">
+        {{ shot(shots.emissionsLimits, "drawn--inset") }}
         <h3>Emissions</h3>
         <p>Calculated from readings, run hours, and field events, with rolling 12-month totals against each permit limit. Every figure traces back to the reading behind it.</p>
         <ul class="tags" aria-label="Regulations"><li>40 CFR 98 subpart W</li><li>Title V</li><li>State emission inventory</li></ul>

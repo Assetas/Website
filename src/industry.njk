@@ -9,6 +9,7 @@ cta:
   heading: "See Assetas on assets like yours."
   text: "A 30-minute briefing built around your sector, the rules you report to, and the records you file today."
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Industry hub (Home system), for operations and EHS leads choosing their sector.
     Order: navy gear hero; the gaps every sector shares, the problem first (plain-card rail, auto-advancing, each card
     linked to the module that closes it); the four sectors (bento, each linked to its page); proof band; the record in three
@@ -125,15 +126,15 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>Offline, timestamped, geotagged field capture on a phone or tablet, synced when signal returns.</span></h3></div>
-          <img class="approach-shot" src="/static/img/forms/offline-capture.webp" width="531" height="318" loading="lazy" alt="Field tablet 04, offline since 8:52 AM with 3 forms pending sync: 2 inspections and 1 work order captured. They will sync automatically when signal returns, with no re-entry required.">
+          {{ shot(shots.offlineCapture, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits land on the asset they describe. One data model, no re-keying.</span></h3></div>
-          <img class="approach-shot" src="/static/img/platform/one-data-model.webp" width="611" height="556" loading="lazy" alt="One data model: Skid A-114 at Cedar Ridge Plant. Telemetry, inspections, work orders, and assets feed one unified record, mapped to Title V, last synced 4 minutes ago.">
+          {{ shot(shots.oneDataModel, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector runs its own rule set on the same record, from the field to the filing.</span></h3></div>
-          <img class="approach-shot" src="/static/img/compliance/sector-configuration.webp" width="531" height="242" loading="lazy" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC, and GHG; municipalities run NPDES, SDWA, and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.">
+          {{ shot(shots.sectors, "approach-shot") }}
         </li>
       </ol>
     </div>

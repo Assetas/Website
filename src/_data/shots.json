@@ -1,0 +1,712 @@
+{
+  "formInProgress": {
+    "alt": "Leak inspection form FORM-2281 in progress for Skid A-114, relief valve RV-22, started offline at 9:42 AM: leak observed yes, estimated leak rate 42 SCFH, component auto-filled from the registry. The leak-rate field appeared automatically after answering Yes.",
+    "bar": "Form · Leak Inspection FORM-2281",
+    "title": "Skid A-114 · Relief Valve RV-22",
+    "sub": "Started 9:42 AM · offline",
+    "pill": [
+      "In progress",
+      "now"
+    ],
+    "rows": [
+      [
+        "Leak observed?",
+        "Yes",
+        "ok"
+      ],
+      [
+        "Estimated leak rate",
+        "42 SCFH"
+      ],
+      [
+        "Component",
+        "Auto-filled from registry"
+      ]
+    ],
+    "note": "The leak-rate field appeared after \"Yes\". Otherwise it stays hidden."
+  },
+  "dispatchWorkflow": {
+    "alt": "Workflow for FORM-2281: form submitted offline at 9:47 AM (done), escalated to supervisor because the leak rate is above threshold (in progress), work order dispatched (queued, waiting on escalation).",
+    "bar": "Workflow · FORM-2281",
+    "steps": [
+      [
+        "Form submitted",
+        "9:47 AM · offline",
+        "Done",
+        "ok"
+      ],
+      [
+        "Escalated to supervisor",
+        "Leak rate above threshold",
+        "In progress",
+        "now"
+      ],
+      [
+        "Work order dispatched",
+        "Waiting on escalation",
+        "Queued",
+        "idle"
+      ]
+    ]
+  },
+  "offlineCapture": {
+    "alt": "Field tablet 04, offline since 8:52 AM with 3 forms pending sync: 2 inspections and 1 work order captured. They will sync automatically when signal returns, with no re-entry required.",
+    "bar": "Device · Field tablet 04",
+    "title": "3 forms pending sync",
+    "sub": "No connection since 8:52 AM",
+    "pill": [
+      "Offline",
+      "idle"
+    ],
+    "rows": [
+      [
+        "Inspections captured",
+        "2"
+      ],
+      [
+        "Work orders captured",
+        "1"
+      ]
+    ],
+    "note": "Syncs when signal returns. No re-entry."
+  },
+  "oneDataModel": {
+    "alt": "One data model: Skid A-114 at Cedar Ridge Plant. Telemetry, inspections, work orders, and assets feed one unified record, mapped to Title V, current, last synced 4 minutes ago. Capture once, prove anywhere: no re-keying. Requirement mapping: 100% of records.",
+    "bar": "One data model",
+    "title": "Skid A-114",
+    "sub": "Cedar Ridge Plant · one record",
+    "pill": [
+      "Audit-ready",
+      "ok"
+    ],
+    "feeds": [
+      "Telemetry",
+      "Inspections",
+      "Work orders",
+      "Assets"
+    ],
+    "rows": [
+      [
+        "Mapped to",
+        "Title V"
+      ],
+      [
+        "Last sync",
+        "4 min"
+      ],
+      [
+        "Capture once, prove anywhere",
+        "No re-keying",
+        "ok"
+      ],
+      [
+        "Requirement mapping",
+        "100% of records",
+        "ok"
+      ]
+    ]
+  },
+  "requirementMapping": {
+    "alt": "Requirement mapping: an LDAR Method 21 survey on Skid A-114 maps to the NSPS OOOOb methane rule, a berm inspection at Dry Creek Pad maps to SPCC 40 CFR 112 spill prevention, and a Title V annual report auto-drafted from readings maps to the EPA Title V operating permit. Every field record links to the exact citation it satisfies.",
+    "bar": "Requirement mapping",
+    "maps": [
+      [
+        "LDAR survey, Method 21",
+        "Skid A-114 · Jul 21",
+        "NSPS OOOOb",
+        "Methane rule"
+      ],
+      [
+        "Berm inspection",
+        "Dry Creek Pad",
+        "SPCC · 40 CFR 112",
+        "Spill prevention"
+      ],
+      [
+        "Title V annual report",
+        "Auto-drafted from readings",
+        "EPA Title V permit",
+        "Operating permit"
+      ]
+    ],
+    "note": "Every field record links to the citation it satisfies."
+  },
+  "skidRequirements": {
+    "alt": "Requirements for Skid A-114, mapped: 3 active requirements. Quarterly LDAR next due Oct 15, SPCC inspection current, Title V monitoring continuous and on track.",
+    "bar": "Requirement · Skid A-114",
+    "title": "Skid A-114",
+    "sub": "3 active requirements",
+    "pill": [
+      "Mapped",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Quarterly LDAR",
+        "Next due Oct 15",
+        "ok"
+      ],
+      [
+        "SPCC inspection",
+        "Current",
+        "ok"
+      ],
+      [
+        "Title V monitoring",
+        "Continuous · on track",
+        "ok"
+      ]
+    ]
+  },
+  "filingStatus": {
+    "alt": "Filing status for Q3 across three authorities: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle.",
+    "bar": "Filing status · Q3",
+    "steps": [
+      [
+        "OSHA PSM Annual Review",
+        "Filed May 15 · accepted",
+        "Filed",
+        "ok"
+      ],
+      [
+        "DOT Pipeline Integrity Report",
+        "Due in 6 days",
+        "Draft",
+        "now"
+      ],
+      [
+        "AFI Self-Inspection Checklist",
+        "Scheduled next cycle",
+        "Upcoming",
+        "idle"
+      ]
+    ]
+  },
+  "defenseStatus": {
+    "alt": "Inspection status for Q3: AFI self-inspection checklist filed May 15 and reviewed, custody inventory in draft and due in 6 days, condition evaluation scheduled for next cycle.",
+    "bar": "Inspection status · Q3",
+    "steps": [
+      [
+        "AFI Self-Inspection Checklist",
+        "Filed May 15 · reviewed",
+        "Filed",
+        "ok"
+      ],
+      [
+        "Custody inventory",
+        "Due in 6 days",
+        "Draft",
+        "now"
+      ],
+      [
+        "Condition evaluation",
+        "Scheduled next cycle",
+        "Upcoming",
+        "idle"
+      ]
+    ]
+  },
+  "sectors": {
+    "alt": "Sector configuration: oil and gas runs Title V, LDAR, SPCC, and GHG; municipalities run NPDES, SDWA, and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.",
+    "bar": "Sector configuration",
+    "rows": [
+      [
+        "Oil & Gas",
+        "Title V, LDAR, SPCC, GHG"
+      ],
+      [
+        "Municipalities",
+        "NPDES, SDWA, state agency"
+      ],
+      [
+        "Defense",
+        "Air Force AFI, DoD audit"
+      ],
+      [
+        "Infrastructure",
+        "FERC, state commissions"
+      ]
+    ]
+  },
+  "defenseRules": {
+    "alt": "Installation configuration: Air Force AFI self-inspection and DoD audit requirements set once, then applied to every record for custody, condition, and location.",
+    "bar": "Installation configuration",
+    "rows": [
+      [
+        "Air Force AFI",
+        "Self-inspection checklists"
+      ],
+      [
+        "DoD audit",
+        "Reviews and reports"
+      ],
+      [
+        "Applied to",
+        "Every record"
+      ],
+      [
+        "Tracked",
+        "Custody, condition, location"
+      ]
+    ]
+  },
+  "municipalRules": {
+    "alt": "Municipal configuration: NPDES, SDWA, and state agency rules, each applied to the records it covers and tracked by due date.",
+    "bar": "Municipal configuration",
+    "rows": [
+      [
+        "NPDES",
+        "Outfall and storm inspections"
+      ],
+      [
+        "SDWA",
+        "Water system records"
+      ],
+      [
+        "State agency",
+        "Reports by due date"
+      ]
+    ]
+  },
+  "jurisdictionRules": {
+    "alt": "Jurisdiction configuration: each site runs FERC or state commission rules, and every record maps to the requirement it satisfies.",
+    "bar": "Jurisdiction configuration",
+    "rows": [
+      [
+        "FERC",
+        "Sites under federal rules"
+      ],
+      [
+        "State commission",
+        "Sites under state rules"
+      ],
+      [
+        "Every record",
+        "Mapped to its requirement"
+      ]
+    ]
+  },
+  "assetRecord": {
+    "alt": "Asset record CMP-4412 for Compressor Station 12 in Wattenberg Field: 18,420 run hours, telemetry at 742 psi and 168°F, last LDAR survey with no leak, quarterly OGI due Oct 15, an integrity inspection mapped to PHMSA 49 CFR 192 and emissions readings mapped to NSPS OOOOb.",
+    "bar": "Asset record · CMP-4412",
+    "title": "Compressor · Station 12",
+    "sub": "Wattenberg Field · Route 4 · in service since 2019",
+    "rows": [
+      [
+        "Run hours",
+        "18,420 since overhaul"
+      ],
+      [
+        "Telemetry",
+        "742 psi · 168 °F"
+      ],
+      [
+        "Last LDAR survey",
+        "Jul 21 · no leak",
+        "ok"
+      ],
+      [
+        "Next requirement",
+        "Quarterly OGI · Oct 15"
+      ]
+    ],
+    "maps": [
+      [
+        "Integrity inspection",
+        "Signed · M. Ortega",
+        "PHMSA 49 CFR 192",
+        "Pipeline integrity"
+      ],
+      [
+        "Emissions reading",
+        "Continuous · from SCADA",
+        "NSPS OOOOb",
+        "Methane rules"
+      ]
+    ]
+  },
+  "rulesTriggers": {
+    "alt": "Rule for the LDAR inspection at Elm Ridge Gas Plant, marked Finding, applies to an LDAR inspection with 4 findings: LDAR finding to repair. Trigger: inspection result is Finding. Condition: tags LDR-1042, LDR-1057, LDR-1063, and LDR-1078. Action: create a work order and notify the supervisor. Due date: Nov 24 (7 days).",
+    "bar": "Rule · LDAR inspection at Elm Ridge Gas Plant",
+    "title": "LDAR finding → repair",
+    "sub": "Applies to: LDAR inspection · 4 findings",
+    "pill": [
+      "Finding",
+      "now"
+    ],
+    "rows": [
+      [
+        "Trigger",
+        "Inspection result = Finding"
+      ],
+      [
+        "Condition",
+        "Tags LDR-1042, 1057, 1063, 1078"
+      ],
+      [
+        "Action",
+        "Create work order + notify supervisor"
+      ],
+      [
+        "Due date",
+        "Nov 24 (7 days)"
+      ]
+    ]
+  },
+  "assignmentRouting": {
+    "alt": "LDAR inspection with finding, work order WO-33915: repair four leaks at Elm Ridge Gas Plant (tags LDR-1042, LDR-1057, LDR-1063, LDR-1078), auto-routed by location and role to M. Ortega, field technician, matched to Elm Ridge Gas Plant, assigned Nov 17 at 7:15 AM, due Nov 24 (7 days).",
+    "bar": "LDAR inspection with finding · WO-33915",
+    "title": "Repair 4 leaks",
+    "sub": "Auto-routed by location + role",
+    "pill": [
+      "Assigned",
+      "now"
+    ],
+    "rows": [
+      [
+        "Assignee",
+        "M. Ortega, Field Technician",
+        "ok"
+      ],
+      [
+        "Location match",
+        "Elm Ridge Gas Plant",
+        "ok"
+      ],
+      [
+        "Tags",
+        "LDR-1042, 1057, 1063, 1078"
+      ],
+      [
+        "Assigned",
+        "Nov 17 · 7:15 AM"
+      ],
+      [
+        "Due",
+        "Nov 24 (7 days)"
+      ]
+    ]
+  },
+  "auditTrail": {
+    "alt": "LDAR inspection with finding, work order WO-33915, audit log: work order created automatically Nov 17 at 7:14 AM, assigned to M. Ortega at 7:15 AM, supervisor notified at 7:15 AM, due Nov 24 (7 days). Every entry logged automatically.",
+    "bar": "LDAR inspection with finding · WO-33915",
+    "rows": [
+      [
+        "Nov 17 · 7:14 AM",
+        "Work order created (auto)"
+      ],
+      [
+        "Nov 17 · 7:15 AM",
+        "Assigned to M. Ortega"
+      ],
+      [
+        "Nov 17 · 7:15 AM",
+        "Supervisor notified"
+      ],
+      [
+        "Nov 17 · 7:15 AM",
+        "Due Nov 24 (7 days)",
+        "now"
+      ]
+    ],
+    "note": "Every entry logged automatically. Nothing added by hand."
+  },
+  "escalationPaths": {
+    "alt": "LDAR inspection with finding, work order WO-33915: assigned to M. Ortega Nov 17 at 7:15 AM, repairs partially completed Nov 20 at 9:33 AM (2 of 4 tags), PSM priority, escalated to the ops manager at 9:37 AM, air quality engineer notified at 9:37 AM for a delay of repair review.",
+    "bar": "LDAR inspection with finding · WO-33915",
+    "steps": [
+      [
+        "Assigned",
+        "Nov 17 · 7:15 AM · M. Ortega",
+        "Done",
+        "ok"
+      ],
+      [
+        "Repairs partially completed",
+        "Nov 20 · 9:33 AM · 2 of 4 tags",
+        "Partial",
+        "now"
+      ],
+      [
+        "PSM priority, escalated",
+        "Nov 20 · 9:37 AM · to Ops Manager",
+        "Escalated",
+        "now"
+      ],
+      [
+        "Air quality engineer notified",
+        "Nov 20 · 9:37 AM · delay of repair review",
+        "Pending",
+        "idle"
+      ]
+    ]
+  },
+  "caseDataCheck": {
+    "alt": "Data check workflow for daily gas volumes at Elm Ridge Gas Plant, 1,284 readings: transformed, units converted to mcf/day (done); processed, rolled up by meter and day (done); 3 values out of range, routed to the data owner (review).",
+    "bar": "Workflow · Data check",
+    "title": "Daily gas volumes",
+    "sub": "Elm Ridge Gas Plant · 1,284 readings",
+    "pill": [
+      "QA",
+      "now"
+    ],
+    "steps": [
+      [
+        "Transformed",
+        "Units converted to mcf/day",
+        "Done",
+        "ok"
+      ],
+      [
+        "Processed",
+        "Rolled up by meter and day",
+        "Done",
+        "ok"
+      ],
+      [
+        "3 values out of range",
+        "Routed to the data owner",
+        "Review",
+        "now"
+      ]
+    ]
+  },
+  "caseLdarFinding": {
+    "alt": "LDAR finding workflow for tag LDR-1042 at Elm Ridge Gas Plant, a leak with photo and OGI reading: environmental logs the finding (done), operations repairs it on work order WO-33915 (done), environmental verifies by re-monitoring, then closes it (pending).",
+    "bar": "Workflow · LDAR finding",
+    "title": "Tag LDR-1042",
+    "sub": "Elm Ridge Gas Plant · Photo + OGI reading",
+    "pill": [
+      "Leak",
+      "now"
+    ],
+    "steps": [
+      [
+        "Environmental logs it",
+        "Finding from the LDAR inspection",
+        "Done",
+        "ok"
+      ],
+      [
+        "Operations repairs it",
+        "Work order WO-33915",
+        "Done",
+        "ok"
+      ],
+      [
+        "Environmental verifies",
+        "Re-monitor, then close",
+        "Pending",
+        "now"
+      ]
+    ]
+  },
+  "caseMaintenance": {
+    "alt": "Maintenance workflow for compressor K-101 at Elm Ridge Gas Plant, 2 open: runtime at 2,000 hours opened a preventive work order (done), a vibration alarm opened a condition-based work order (open), next interval at 4,000 hours (scheduled).",
+    "bar": "Workflow · Maintenance",
+    "title": "Compressor K-101",
+    "sub": "Elm Ridge Gas Plant · Runtime + sensors",
+    "pill": [
+      "2 open",
+      "now"
+    ],
+    "steps": [
+      [
+        "Runtime 2,000 hrs",
+        "Preventive work order opened",
+        "Done",
+        "ok"
+      ],
+      [
+        "Vibration alarm",
+        "Condition-based work order opened",
+        "Open",
+        "now"
+      ],
+      [
+        "Next interval",
+        "4,000 hrs",
+        "Scheduled",
+        "idle"
+      ]
+    ]
+  },
+  "auditLog": {
+    "alt": "Audit trail for Valve V-114: M. Ortega captures the inspection, geotagged in the field; Device 7A syncs it from offline with the original time preserved; L. Park reviews it, adds a corrosion note, and signs off, mapped to PHMSA 192.739.",
+    "bar": "Audit trail · Valve V-114 · Jul 22",
+    "steps": [
+      [
+        "M. Ortega",
+        "14:22 · captured, geotagged",
+        "Capture",
+        "idle"
+      ],
+      [
+        "Device 7A",
+        "15:04 · synced, time preserved",
+        "Sync",
+        "now"
+      ],
+      [
+        "L. Park",
+        "15:19 · added corrosion note",
+        "Edit",
+        "idle"
+      ],
+      [
+        "L. Park",
+        "15:22 · signed off, PHMSA 192.739",
+        "Sign-off",
+        "ok"
+      ]
+    ]
+  },
+  "conditionalLogic": {
+    "alt": "Leak inspection logic: Leak observed? answered Yes and shown; Estimated leak rate revealed by Yes and required; Repair already attempted? hidden until a leak is confirmed.",
+    "bar": "Logic · Leak Inspection",
+    "steps": [
+      [
+        "Leak observed?",
+        "Answered: Yes",
+        "Shown",
+        "ok"
+      ],
+      [
+        "Estimated leak rate",
+        "Revealed by \"Yes\"",
+        "Required",
+        "now"
+      ],
+      [
+        "Repair already attempted?",
+        "Hidden until leak confirmed",
+        "Hidden",
+        "idle"
+      ]
+    ]
+  },
+  "assetLookup": {
+    "alt": "Asset lookup for Skid A-114, auto-filled from the registry: location Cedar Ridge Plant, last inspection Jul 29, 2026, criticality High.",
+    "bar": "Asset lookup · Skid A-114",
+    "title": "Skid A-114",
+    "sub": "Selected from registry",
+    "pill": [
+      "Auto-filled",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Location",
+        "Cedar Ridge Plant"
+      ],
+      [
+        "Last inspection",
+        "Jul 29, 2026"
+      ],
+      [
+        "Criticality",
+        "High"
+      ]
+    ]
+  },
+  "noteLanguages": {
+    "alt": "AI on an inspection note for Skid A-114: entered in Spanish, translated to English as “Small leak at RV-22, strong gas smell,” and read as a concerned tone with urgency flagged for review.",
+    "bar": "AI · Inspection note, Skid A-114",
+    "steps": [
+      [
+        "Entered in Spanish",
+        "“Fuga pequeña en RV-22, olor fuerte a gas.”",
+        "Original",
+        "idle"
+      ],
+      [
+        "Translated to English",
+        "“Small leak at RV-22, strong gas smell.”",
+        "Translated",
+        "ok"
+      ],
+      [
+        "Sentiment",
+        "Concerned tone, flagged for review",
+        "Concerned",
+        "now"
+      ]
+    ]
+  },
+  "leakFinding": {
+    "alt": "Leak finding LF-2187 on a connector at Tank battery 3, N Vega 2A, Wattenberg Field: detected in an OGI survey on July 21, screened at 1,240 ppm by Method 21, fitting tightened July 23 and remonitored at 180 ppm. The trail runs from finding to work order WO-5521 to repair, with subpart W reporting next. Survey status: 2,418 components surveyed, 14 leaks found, 3 repairs open.",
+    "bar": "Leak finding · LF-2187",
+    "title": "Connector · Tank battery 3",
+    "sub": "N Vega 2A · Wattenberg Field · tag C-0417",
+    "rows": [
+      [
+        "Detected",
+        "Jul 21 · OGI survey"
+      ],
+      [
+        "Screening value",
+        "1,240 ppm · Method 21"
+      ],
+      [
+        "First repair attempt",
+        "Jul 23 · fitting tightened"
+      ],
+      [
+        "Remonitor",
+        "Jul 23 · 180 ppm · repaired",
+        "ok"
+      ]
+    ],
+    "stats": [
+      [
+        "2,418",
+        "components surveyed"
+      ],
+      [
+        "14",
+        "leaks found"
+      ],
+      [
+        "3",
+        "repairs open"
+      ]
+    ]
+  },
+  "emissionsLimits": {
+    "alt": "Emissions against permitted limits, year to date: methane at 78% of PTE (approaching threshold), NOx 41%, VOC 92% (alert raised), CO 33%, GHG 56%.",
+    "bar": "Emissions vs. permitted limits · YTD",
+    "bars": [
+      [
+        "Methane (CH₄)",
+        78,
+        "now",
+        "78% of PTE"
+      ],
+      [
+        "NOx",
+        41,
+        "ok",
+        "41% of PTE"
+      ],
+      [
+        "VOC",
+        92,
+        "alert",
+        "92% · alert"
+      ],
+      [
+        "CO",
+        33,
+        "ok",
+        "33% of PTE"
+      ],
+      [
+        "GHG (CO₂e)",
+        56,
+        "ok",
+        "56% of PTE"
+      ]
+    ],
+    "note": "Tracked from SCADA streams and field events as they arrive, not at reporting time."
+  }
+}

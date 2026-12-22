@@ -231,7 +231,7 @@
   --text-menu: 0.875rem;          /* 14px: every word in the header menu and its panels; weight, not size, tells a title from its text */
   --text-label: 0.8rem;           /* eyebrows and small uppercase labels */
   --text-note: 0.85rem;           /* source notes under a section (.note-ref) */
-  --text-run: clamp(1.6rem, 2.2vw + 0.8rem, 2.75rem);      /* headline runs: a bold statement that continues in a softer color (/ldar section heads) */
+  --text-run: clamp(1.5rem, 1.5vw + 0.85rem, 2.25rem);     /* headline runs: a bold statement that continues in a softer color (/ldar section heads); a clear step under the hero's */
   --text-run-hero: clamp(2rem, 2vw + 1.1rem, 3.25rem); /* ...and in every hero's H1 (the hero run), one size on every page system */
   --text-mock: 0.72rem;           /* labels inside product placeholders */
   --text-shot: 0.8125rem;        /* drawn product cards in real text (.shot): 13px, readable on a phone */

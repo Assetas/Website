@@ -10,6 +10,7 @@ cta:
   text: "We match you with a public-sector specialist who knows your department and your procurement rules."
 videos: ["trek-overview"]
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), what you own,
     water, the water reliability guide panel (Resources), the integration map (the page's one gray band), the obligations as a bento, the fleet, then the owners rail.
     The figures under "Start with what you own" are the ones this page has always published; they carry no client name.
@@ -52,7 +53,7 @@ videos: ["trek-overview"]
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>The permit it satisfies. <span>Municipal records map to NPDES, SDWA, and the state agency rules you answer to, so the evidence is on file before the report is due.</span></h3></div>
-          <img class="approach-shot" src="/static/img/compliance/sector-configuration.webp" width="531" height="242" loading="lazy" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC, and GHG; municipalities run NPDES, SDWA, and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.">
+          {{ shot(shots.municipalRules, "approach-shot") }}
         </li>
       </ol>
     </div>

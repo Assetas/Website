@@ -1578,24 +1578,22 @@ main > .cta-band--grid:last-child::after {
 .hero-sign { margin: 0; justify-self: center; width: min(70%, 18rem); }  /* stacked: a smaller sign under the copy */
 @media (min-width: 64rem) { .hero-sign { width: min(100%, 32rem); } }
 .hero-sign img { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
-/* Product shots: a record card (styled like the /assets hero image) with the Trek phone standing over its
-   left side, 38% of the width and about 1.5 times the card's height; the padding centers the card on the
-   phone. Side by side (64rem and up) the phone reaches past the card's left edge into the gap beside the
-   copy; stacked, it stays inside the screen. Percentages keep it in proportion (card height 0.512 of its
-   width, phone height 2.047 of its own). On phones only the Trek phone shows, centered. The phone image
-   has transparent corners, so its shadow is a filter that follows the frame. */
-.hero-shots { position: relative; padding: 13.3% 0; }  /* (phone 0.778 of the width - card 0.512) / 2 */
-.hero-shot-record { display: block; width: 100%; height: auto; background: var(--color-bg); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
-.hero-shot-phone { position: absolute; left: 0; top: 0; width: 38%; height: auto; filter: var(--shadow-cutout); }
-@media (min-width: 64rem) { .hero-shot-phone { left: -13%; } }  /* side by side, the phone reaches into the space beside the copy */
+/* Product shots (/ldar): a drawn record card (partials/shot.njk) with the Trek phone standing over its left
+   side. Both sit in one grid cell, so the section is as tall as the taller of the two. Side by side (64rem and
+   up) the phone reaches past the cell's left edge into the gap beside the copy, clear of the card's labels;
+   stacked, it stays inside the screen. On phones only the Trek phone shows, centered. The phone image has
+   transparent corners, so its shadow is a filter that follows the frame. */
+.hero-shots { display: grid; align-items: center; }
+.hero-shots > * { grid-area: 1 / 1; min-width: 0; }
+.hero-shots > .hero-shot-record { width: 74%; margin-left: auto; border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
+.hero-shot-phone { position: relative; z-index: 1; justify-self: start; width: 38%; height: auto; filter: var(--shadow-cutout); }
+@media (min-width: 64rem) { .hero-shot-phone { margin-left: -13%; } }  /* side by side, the phone reaches into the space beside the copy */
 @media (min-width: 40.01rem) and (max-width: 63.99rem) {  /* stacked: the card steps right so the phone leaves its labels clear */
-  .hero-shots { padding: 18% 0; }  /* (0.778 - 0.8 x 0.512) / 2 */
-  .hero-shot-record { width: 80%; margin-left: auto; }
+  .hero-shots > .hero-shot-record { width: 60%; }
 }
 @media (max-width: 40rem) {
-  .hero-shots { padding: 0; }
-  .hero-shot-record { display: none; }
-  .hero-shot-phone { position: static; display: block; width: min(72%, 18rem); margin-inline: auto; }
+  .hero-shots > .hero-shot-record { display: none; }
+  .hero-shot-phone { justify-self: center; width: min(72%, 18rem); }
 }
 
 /* Light hero (/assets): white, no drafting grid, dark text. The headline run sits beside a product
@@ -2140,6 +2138,11 @@ main > .cta-band--grid:last-child::after {
     width: min(100% + var(--space-5), 52rem, (100svh - var(--sticky-top) - var(--space-5)) * 1800 / 1215);
   }
 }
+/* Short laptop screens (1280 x 680, 1366 x 768): less room above and below, so the headline and the whole engine
+   show on the first screen */
+@media (min-width: 64rem) and (max-height: 52rem) {
+  .hero--engine { padding-block: var(--space-4) calc(var(--space-5) + var(--flow-overlap, var(--space-overlap))); }
+}
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .engine-art { animation: engine-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
@@ -2467,6 +2470,49 @@ main > .cta-band--grid:last-child::after {
 .mock-timeline .is-done::before { background: var(--color-accent); border-color: var(--color-accent); }
 .mock-timeline .is-now { color: var(--color-text); }
 .mock-timeline .is-now::before { background: var(--color-amber); border-color: var(--color-amber); }
+/* Drawn product cards in real text (partials/shot.njk, _data/shots.json). Type stays at --text-shot whatever the
+   card's width, and rows wrap rather than shrink. */
+.drawn { width: 100%; font-size: var(--text-shot); line-height: 1.4; text-align: left; box-shadow: var(--shadow-soft); }
+.drawn-body :where(p, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }  /* :where, so each part below sets its own */
+.drawn .mock-bar { margin: 0; }
+.hero .drawn p { color: inherit; }  /* over the .hero p white */
+.hero .drawn :is(.mock-bar, .drawn-sub, .drawn-note) { color: var(--color-muted); }
+.drawn-body { display: grid; gap: var(--space-2); padding: var(--space-2); }
+.drawn-head, .drawn-step { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-1) var(--space-2); }
+.drawn-title { font-size: var(--text-small); font-weight: 700; }
+.drawn-strong { font-weight: 700; }
+.drawn-sub, .drawn-note, .drawn-rows dt { color: var(--color-muted); }
+.drawn-note { border-top: 1px solid var(--color-border); padding-top: var(--space-1); }
+.drawn-pill { flex: none; padding: 0.1em 0.7em; border-radius: var(--radius-pill); font-weight: 700; white-space: nowrap; }
+.drawn-pill--ok { background: var(--color-ok-tint); color: var(--color-ok); }
+.drawn-pill--now { background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); }
+.drawn-pill--idle { background: var(--color-section-alt); color: var(--color-muted); }
+.drawn .drawn-steps { display: grid; gap: var(--space-2); }
+.drawn-step > div { position: relative; flex: 1; min-width: 0; padding-left: var(--space-3); }
+.drawn-step > div::before { content: ""; position: absolute; left: 0; top: 0.3em; width: 0.75rem; height: 0.75rem; border: 2px solid var(--color-border-input); border-radius: 50%; }
+.drawn-step--ok > div::before { border-color: var(--color-ok); background: var(--color-ok); }
+.drawn-step--now > div::before { border-color: var(--color-amber-warm); background: var(--color-amber-warm); }
+.drawn-rows > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); padding-block: 0.35rem; border-bottom: 1px solid var(--color-border); }
+.drawn-rows > div:last-child { border-bottom: 0; }
+.drawn-rows dd { margin-left: auto; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.drawn-rows .drawn-ok { color: var(--color-ok); }
+.drawn-rows .drawn-now { color: var(--color-amber-deep); }
+.drawn .drawn-maps { display: grid; gap: var(--space-2); }
+.drawn-maps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
+.drawn-rule { justify-self: start; width: fit-content; padding: 0.1em 0.6em; border-radius: var(--radius); background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); font-weight: 700; }
+.drawn .drawn-feeds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+.drawn-feeds li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-section-alt); font-weight: 600; }
+.drawn .drawn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
+.drawn-stats li { padding: var(--space-1); border-radius: var(--radius); background: var(--color-section-alt); color: var(--color-muted); }
+.drawn-stats b { display: block; color: var(--color-text); font-size: var(--text-small); }
+.drawn .drawn-bars { display: grid; gap: var(--space-1); }
+.drawn-bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem var(--space-1); --bar: var(--color-ok); }
+.drawn-bars i { grid-column: 1 / -1; height: 0.5rem; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--bar) var(--v), var(--color-section-alt) var(--v)); }
+.drawn-bars .drawn-bar--now { --bar: var(--color-amber-warm); }
+.drawn-bars .drawn-bar--alert { --bar: var(--color-error); }
+.drawn-bars .drawn-bar--alert b { color: var(--color-error); }
+.drawn--inset { margin-bottom: var(--space-3); }  /* above a bento card's title (/oilandgas) */
+.approach-shot.drawn { flex: none; box-shadow: var(--shadow-soft); }
 /* A filled-in record (label and value pairs) beside a field photo, cropped square on the finding */
 .mock-fields--filled { margin: 0; gap: var(--space-1) var(--space-2); align-items: baseline; font-size: var(--text-label); }
 .mock-fields--filled dt { max-width: 10rem; color: var(--color-muted); }
@@ -3077,19 +3123,17 @@ main > .cta-band--grid:last-child::after {
 .top-card p { margin: 0; line-height: 1.5; color: var(--color-muted); max-width: 34rem; }
 .top-card > .text-action { margin-top: auto; padding-top: var(--space-2); }  /* links sit at the foot, so a row of cards lines them up */
 .top-card-panel { flex: 1; display: grid; align-content: center; margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); padding: var(--space-4) var(--space-3) var(--space-3); border-bottom: 1px solid var(--color-border); background: var(--card-glow); }
-.top-card-panel > img { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }  /* a drawn card, centered, at most its file's comfortable size */
-/* --matched (/forms): drawings made at one scale (960 px files) show at one width, so their type matches from card to
-   card (from 64rem, the inside of a two-column --narrow panel, measured off the grid's width), pinned top left. Every
-   panel takes the height of the tallest drawing (about 0.66 of its width) and every .top-card-text one minimum height,
-   so the cards line up and their text areas match from row to row. */
+.top-card-panel > :is(img, .drawn) { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }  /* a drawn card, centered, at most its file's comfortable size */
+/* --matched (/forms): the drawn cards show at one width (from 64rem, the inside of a two-column --narrow panel, measured
+   off the grid's width), pinned top left. Their text wraps, so a panel has no set height: it takes what its row leaves
+   above the text, and every .top-card-text has one minimum height, so the text areas line up along a row. */
 .top-cards--matched { container-type: inline-size; }
 .top-cards--matched .top-card-panel { align-content: start; }
-.top-cards--matched .top-card-panel > img { margin-inline: 0; }
+.top-cards--matched .top-card-panel > :is(img, .drawn) { margin-inline: 0; }
 @media (min-width: 64rem) {
   .top-cards--matched { --img-w: calc((100cqw - 5 * var(--space-3)) / 3 - var(--space-3) - 2px); }
-  .top-cards--matched .top-card-panel { flex: none; height: calc(var(--img-w) * 0.66 + var(--space-4) + var(--space-3)); }
-  .top-cards--matched .top-card-panel > img { width: var(--img-w); max-width: none; }
-  .top-cards--matched .top-card-text { flex: 1; min-height: 12rem; }  /* fits the narrow cards' longest text down to 64rem */
+  .top-cards--matched .top-card-panel > :is(img, .drawn) { width: var(--img-w); max-width: 100%; }
+  .top-cards--matched .top-card-text { flex: none; min-height: 13rem; }  /* fits the narrow cards' longest text down to 64rem */
   /* Six columns: a wide-narrow pair splits the row in halves (3 + 3), and a row of narrow cards in thirds (2 each), so
      --img-w above (two of six columns) still fits every drawing */
   .top-cards.top-cards--matched > .top-card--wide, .top-cards.top-cards--matched > .top-card--wide + .top-card--narrow { grid-column: span 3; }
@@ -4572,6 +4616,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .glide-card::after { content: ""; position: absolute; z-index: -1; right: -12%; bottom: -14%; width: 62%; aspect-ratio: 1; background: var(--color-text); opacity: 0.045; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 .glide-card-art { display: grid; align-content: start; aspect-ratio: 3 / 2; margin-bottom: var(--space-3); }  /* one frame for every drawing (each under 0.66 of its width tall), pinned to its top, so the drawings and the names line up */
 .glide-card-art img { display: block; width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow-float); }
+.glide-card-art:has(> .drawn) { aspect-ratio: auto; min-height: 16rem; }  /* a card in real text sets its own height */
 .glide-card h3 { margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; }
 .glide-card p { margin: 0; max-width: 26rem; line-height: 1.5; color: var(--color-muted); }
 .glide-track > [aria-hidden="true"] { display: none; }
@@ -4812,6 +4857,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .proof-logos-set li { display: flex; flex: none; padding-inline-end: var(--logo-gap); }
 .proof-logos img { height: 1.75rem; width: auto; object-fit: contain; mix-blend-mode: multiply; transition: opacity 0.25s var(--ease), filter 0.25s var(--ease); }
 @media (min-width: 48rem) { .proof-logos { --logo-gap: var(--space-6); margin-bottom: var(--space-4); } .proof-logos img { height: 2.25rem; } }
+.proof-logos img.is-seal { height: 2.75rem; }
+@media (min-width: 48rem) { .proof-logos img.is-seal { height: 3.5rem; } }
 .proof-logos-window:hover .proof-logos-track, .proof-logos:is(.is-paused, .is-offscreen) .proof-logos-track { animation-play-state: paused; }
 .proof-logos-window:has(li:hover) img { filter: grayscale(1); opacity: 0.45; }
 .proof-logos-window li:hover img { filter: none; opacity: 1; }
@@ -4883,7 +4930,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-copy h3 { margin: 0 0 var(--space-1); }
 .case-copy p { margin: 0; line-height: 1.5; color: var(--color-muted); }
 .case-art { display: grid; place-items: start center; min-height: 18rem; padding: var(--space-4); background: var(--color-section-alt); }
-.case-art img { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
+.case-art :is(img, .drawn) { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
 .case-copy p + p { margin-top: var(--space-2); }  /* the problem, then what Assetas does about it (/industry) */
 /* Outcomes panel (/industry sectors): the client figures in place of the art, in a row (stacked on phones), then their
    source and the link to the sector's page, top-aligned in the gray panel so every slide's figures start level. */
@@ -5146,6 +5193,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .disclaimer { max-width: none; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-amber); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); color: var(--color-body); font-size: var(--text-note); line-height: 1.55; }
 .disclaimer strong { color: var(--color-text); font-weight: 650; }
 /* In this guide: the page's sections as numbered links, two or three columns from 48rem. */
+/* Register filter (register-filter.js): a pill fixed to the foot of the screen. */
+.register-filter { position: fixed; inset: auto var(--space-2) var(--space-2) auto; z-index: 40; display: flex; align-items: center; gap: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); font-size: var(--text-small); }
+.register-filter[hidden] { display: none; }
+.register-filter input { flex: 1; min-width: 0; width: 14rem; padding: 0.4rem 0.75rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); font: inherit; font-size: 1rem; color: var(--color-text); background: var(--color-bg); }  /* 1rem: iOS zooms smaller fields */
+.register-filter p { margin: 0; white-space: nowrap; color: var(--color-muted); }
+.register-filter p:empty { display: none; }
+.register-filter a { color: var(--color-accent-text); font-weight: 600; }
+.register > details { scroll-margin-top: 6rem; }
 .toc { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0 var(--space-4); grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); counter-reset: toc; }
 .toc li { counter-increment: toc; border-top: 1px solid var(--color-border); }
 .toc a { display: flex; gap: var(--space-2); padding: 0.7rem 0; color: var(--color-text); font-size: var(--text-small); font-weight: 500; text-decoration: none; }

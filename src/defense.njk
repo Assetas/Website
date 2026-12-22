@@ -10,6 +10,7 @@ cta:
   text: "Our defense program office knows ATO processes, sole-source procurement, and operational requirements, and responds within one business day."
 videos: ["managing-assets"]
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), the installation
     (what you own), parts, readiness with the shadow board, the integration map (the page's one gray band), the
     obligations as a bento, the owners rail, then the Air Force story. The hero's credentials are the ones this page
@@ -18,7 +19,7 @@ videos: ["managing-assets"]
 <section class="hero hero--navy hero--gears hero--defense" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
-    <h1 class="headline-run">Where mission readiness meets audit readiness. <span>Property accountability for every DoD asset: custody, condition, and location, with who touched it, when, where, and against which requirement, online or off.</span></h1>
+    <h1 class="headline-run">Where mission readiness meets audit readiness. <span>Custody, condition, and location for every DoD asset, online or off.</span></h1>
     <ul class="tags tags--on-dark"><li>ITAR Compliant</li><li>DoD Sole Source</li><li>SBIR Recipient</li><li>Azure Government</li><li>CAGE 8GBZ0</li><li>UEI KTAML4LMLKV6</li></ul>
   </div>
 </section>
@@ -46,15 +47,15 @@ videos: ["managing-assets"]
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Captured with no signal. <span>Inspections and work orders filed on a field device in a hardened facility, then synced with their original time when the network returns.</span></h3></div>
-          <img class="approach-shot" src="/static/img/forms/offline-capture.webp" width="531" height="318" loading="lazy" alt="Field tablet 04, offline since 8:52 AM with 3 forms pending sync: 2 inspections and 1 work order captured. They will sync automatically when signal returns, with no re-entry required.">
+          {{ shot(shots.offlineCapture, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Mapped to your standard. <span>Air Force AFI and DoD audit requirements configured once for the installation, then applied to every record.</span></h3></div>
-          <img class="approach-shot" src="/static/img/compliance/sector-configuration.webp" width="531" height="242" loading="lazy" alt="Sector configuration: oil and gas runs Title V, LDAR, SPCC, and GHG; municipalities run NPDES, SDWA, and state agency rules; defense runs Air Force AFI and DoD audit; infrastructure runs FERC and state commissions.">
+          {{ shot(shots.defenseRules, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Ready for inspection. <span>Self-inspection checklists, reviews, and reports tracked by due date and status, so the evidence is on file before the inspector asks.</span></h3></div>
-          <img class="approach-shot" src="/static/img/compliance/filing-status.webp" width="512" height="302" loading="lazy" alt="Filing status for Q3 across three authorities: OSHA PSM annual review filed May 15 and accepted, DOT pipeline integrity report in draft and due in 6 days, AFI self-inspection checklist scheduled for next cycle.">
+          {{ shot(shots.defenseStatus, "approach-shot") }}
         </li>
       </ol>
     </div>
