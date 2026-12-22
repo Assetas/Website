@@ -57,7 +57,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 - **Contact form:** posts to Web3Forms, whose key in `site.js` is public by design. Each field's `name` is its label in the email. Keep `email` (the reply-to), `botcheck` (the spam control), and the `?topic=` on the `/contact-thanks` redirect (LinkedIn counts demo requests by it).
 - **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and suggests pages. Keep URLs stable.
 - **Pages outside the menus:** `/design-system` is the visual reference (noindex).
-- **Resources:** each guide sets a `resource` block in its front matter (kind, cover, asOf, format, covers, pdf, optional xlsx, landscape, toc); `partials/resource-get.njk` documents it. The page is the full guide and its PDF is the page printed (`tools/resource-pdf.mjs`), so write nothing for screen only that the reader would miss on paper. Every guide and download carries the same disclaimer: for information only, not advice, use at your own discretion.
+- **Resources:** each guide sets a `resource` block in its front matter (kind, cover, asOf, format, covers, pdf, optional xlsx, landscape, toc, related); `base.njk` turns it into Article markup, plus Dataset when there's an xlsx; `partials/resource-get.njk` documents it. The page is the full guide and its PDF is the page printed (`tools/resource-pdf.mjs`), so write nothing for screen only that the reader would miss on paper. Every guide and download carries the same disclaimer: for information only, not advice, use at your own discretion.
 
 ## Design rules
 

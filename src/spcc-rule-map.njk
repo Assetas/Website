@@ -11,6 +11,7 @@ resource:
   format: "PDF, 1 page"
   covers: "Any facility storing oil above the threshold: tank batteries, bases, hospitals, data centers, utilities"
   pdf: /static/files/spcc-rule-map.pdf
+  related: ["/ldar-rule-map", "/pipeline-integrity-register", "/emissions-inventory-requirements"]
   toc:
     - ["clocks", "The four clocks"]
     - ["rule-map", "The rule in nine steps"]
@@ -157,5 +158,7 @@ cta:
     </div>
   </div>
 </section>
+
+{% include "partials/resource-related.njk" %}
 
 {% include "partials/cta-band.njk" %}

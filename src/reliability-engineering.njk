@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Reliability Engineering for Oil & Gas Fleets | Assetas"
-description: "A ten-phase reliability program for upstream and midstream fleets: ISO 14224 failure coding, API RP 584 envelopes, mean downtime, Weibull, and spares."
+description: "Reliability engineering for upstream and midstream oil & gas fleets in ten phases: ISO 14224 failure coding, API RP 584 envelopes, downtime, and Weibull."
 permalink: /reliability-engineering.html
 pageClass: page--spacious
 resource:
@@ -11,6 +11,7 @@ resource:
   format: "PDF, 13 pages"
   covers: "Midsize E&P and midstream fleets: wells, compressors, pumps, and gas plants"
   pdf: /static/files/reliability-engineering-guide.pdf
+  related: ["/water-reliability", "/digital-inspection-program", "/pipeline-integrity-register"]
   toc:
     - ["principles", "Five principles"]
     - ["ceiling", "Design sets the ceiling"]
@@ -48,7 +49,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the work order meets the Weibull plot. <span>A ten-phase reliability program for upstream and midstream fleets, from the first failure code to the first decision it changes.</span></h1>
+      <h1 class="headline-run">Where the work order meets the Weibull plot. <span>A ten-phase reliability engineering program for upstream and midstream oil &amp; gas fleets, from the first failure code to the first decision it changes.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -519,5 +520,7 @@ cta:
     <p class="note-ref">Standards referenced: ISO 14224 (reliability and maintenance data), ISO 20815 (production assurance), ISO 55000 and 55001 (asset management), API RP 584 (integrity operating windows), API 610 (centrifugal pumps), SAE JA1011 and JA1012 (reliability-centered maintenance), and the OREDA handbook. Regulatory context: EPA NSPS subpart OOOOb, PHMSA 49 CFR 192 and 195, and OSHA PSM (29 CFR 1910.119). The standards themselves are not reproduced; buy the current editions to apply them.</p>
   </div>
 </section>
+
+{% include "partials/resource-related.njk" %}
 
 {% include "partials/cta-band.njk" %}

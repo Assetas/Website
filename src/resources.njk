@@ -19,11 +19,11 @@ cta:
     front matter above. The cards are built from nav.json (the Resources menu's children, in menu order) and each
     page's own `resource` front matter (kind, asOf, format, xlsx), so a new guide only needs its menu entry and
     its page: a page whose kind is "Field guide" lands in the guides group, any other kind in the rule maps and
-    registers group. Card art is the page's drawn cover (partials/doc-cover.njk), tinted by kind. -#}
+    registers group. Each card is partials/resource-card.njk: the page's drawn cover tinted by kind, then its kind, label, line, and formats. -#}
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the rulebook meets the field record. <span>Free rule maps, registers, and field guides for operations, maintenance, and EHS teams, each with a PDF to keep.</span></h1>
+      <h1 class="headline-run">Where the rulebook meets the field record. <span>Free compliance rule maps, registers, and reliability field guides for operations, maintenance, and EHS teams, each with a PDF to keep.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -37,15 +37,7 @@ cta:
   {%- set r = p.data.resource %}
   {%- set isGuide = r.kind == "Field guide" %}
   {%- if isGuide == guides %}
-  <li class="resource-card{% if r.kind == 'Rule map' %} resource-card--map{% elif r.kind == 'Register' %} resource-card--register{% endif %}">
-    <div class="resource-card-art">{% set resource = r %}{% include "partials/doc-cover.njk" %}</div>
-    <div class="resource-card-body">
-      <p class="resource-card-kind">{{ r.kind }}</p>
-      <h3><a href="{{ child.url }}">{{ child.label }}</a></h3>
-      <p>{{ r.covers }}</p>
-      <p class="resource-card-formats">PDF{% if r.xlsx %} and Excel{% endif %} · Checked {{ r.asOf }}</p>
-    </div>
-  </li>
+  {% include "partials/resource-card.njk" %}
   {%- endif %}
   {%- endif %}{% endfor %}
   {%- endfor %}

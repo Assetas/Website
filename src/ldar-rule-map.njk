@@ -11,6 +11,7 @@ resource:
   format: "PDF, 6 pages"
   covers: "Upstream, midstream, and downstream: NSPS, NESHAP, BLM, PHMSA, and 14 state programs"
   pdf: /static/files/ldar-rule-map.pdf
+  related: ["/spcc-rule-map", "/ghg-asset-registry", "/emissions-inventory-requirements"]
   toc:
     - ["segments", "Rules by segment"]
     - ["federal", "Federal rules"]
@@ -428,5 +429,7 @@ cta:
     <p class="note-ref">A reference, not legal advice. Check the rule text and your permits for each site.</p>
   </div>
 </section>
+
+{% include "partials/resource-related.njk" %}
 
 {% include "partials/cta-band.njk" %}

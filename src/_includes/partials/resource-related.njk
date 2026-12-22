@@ -1,0 +1,24 @@
+{#- Related resources (every guide in the Resources menu, before its closing band): the guides named in the page's
+    `resource.related` front matter, in that order, as /resources cards (partials/resource-card.njk), each found by its
+    URL in nav.json and its page's own `resource` data. Pick two or three that a reader of this guide works on next.
+    Left out of the PDF (.no-pdf): its links are the site's, not the document's. -#}
+{%- if resource.related %}
+{%- set guide = resource %}
+<section class="section no-pdf" id="related">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Related resources. <span>Rule maps, registers, and field guides for the work around this one, each with a PDF.</span></h2>
+    </div>
+    <ul class="resource-cards">
+      {%- for url in guide.related %}
+      {%- for item in nav.header %}{% if item.url == "/resources" %}{% for child in item.children %}{% if child.url == url %}
+      {%- for p in collections.all %}{% if (p.url | cleanUrl) == url and p.data.resource %}
+      {%- set r = p.data.resource %}
+      {% include "partials/resource-card.njk" %}
+      {%- endif %}{% endfor %}
+      {%- endif %}{% endfor %}{% endif %}{% endfor %}
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}

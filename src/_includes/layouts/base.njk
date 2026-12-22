@@ -84,6 +84,50 @@
   }
   </script>
   {%- endif %}
+  {%- if resource and resource.pdf %}
+  {#- A guide in the Resources menu (front matter `resource`, partials/resource-get.njk): an Article with the cover title,
+      the page's description and share card, and the date its source file last changed in git. A guide with an Excel
+      register (`resource.xlsx`) is also a Dataset, its PDF and workbook as the downloads. Only what the page shows:
+      no ratings, no license the page doesn't state. -#}
+  {%- set modified = page.inputPath | lastmod %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": {{ resource.cover | dump | safe }},
+    "description": {{ description | dump | safe }},
+    "url": "{{ canonical }}",
+    "mainEntityOfPage": "{{ canonical }}",
+    "image": "{{ ogImage }}",
+    {%- if modified %}
+    "dateModified": "{{ modified }}",
+    {%- endif %}
+    "inLanguage": "en-US",
+    "author": { "@type": "Organization", "name": "Assetas Inc.", "url": "{{ '/' | absoluteUrl }}" },
+    "publisher": { "@type": "Organization", "name": "Assetas Inc.", "url": "{{ '/' | absoluteUrl }}", "logo": { "@type": "ImageObject", "url": "{{ '/static/img/brand/assetas-logo.png' | absoluteUrl }}" } }
+  }
+  </script>
+  {%- if resource.xlsx %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": {{ resource.cover | dump | safe }},
+    "description": {{ description | dump | safe }},
+    "url": "{{ canonical }}",
+    {%- if modified %}
+    "dateModified": "{{ modified }}",
+    {%- endif %}
+    "isAccessibleForFree": true,
+    "creator": { "@type": "Organization", "name": "Assetas Inc.", "url": "{{ '/' | absoluteUrl }}" },
+    "distribution": [
+      { "@type": "DataDownload", "encodingFormat": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "contentUrl": "{{ resource.xlsx | absoluteUrl }}" },
+      { "@type": "DataDownload", "encodingFormat": "application/pdf", "contentUrl": "{{ resource.pdf | absoluteUrl }}" }
+    ]
+  }
+  </script>
+  {%- endif %}
+  {%- endif %}
   {%- set crumbs = page.url | breadcrumbs(nav) %}
   {%- if crumbs.length %}
   {#- Where the page sits in the menus (Home, menu, page), for the trail Google shows above the result. -#}

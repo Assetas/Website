@@ -11,6 +11,7 @@ resource:
   format: "PDF, 14 pages"
   covers: "Annual emissions inventories and emission statements in all 50 states, with oil & gas programs"
   pdf: /static/files/emissions-inventory-requirements.pdf
+  related: ["/ghg-asset-registry", "/ldar-rule-map", "/spcc-rule-map"]
   xlsx: /static/files/emissions-inventory-requirements.xlsx
   landscape: true
   toc:
@@ -223,5 +224,7 @@ cta:
     <p class="note-ref">Federal references: Air Emissions Reporting Requirements (40 CFR 51 subpart A), Clean Air Act section 182(a)(3)(B), Title V operating permits (40 CFR 70), and the Greenhouse Gas Reporting Program (40 CFR 98). State citations are in the register. Rules and dates change: check the agency's current page and your permit before you file.</p>
   </div>
 </section>
+
+{% include "partials/resource-related.njk" %}
 
 {% include "partials/cta-band.njk" %}

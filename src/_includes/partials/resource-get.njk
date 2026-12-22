@@ -9,6 +9,8 @@
       xlsx     optional path of the Excel workbook
       landscape  true to print the PDF landscape (wide tables)
       toc      optional [[anchor, label], ...]: the "In this guide" links
+      related  optional [url, ...]: two or three other guides, drawn as cards before the closing band
+               (partials/resource-related.njk, included by each guide)
     The disclaimer is the same on every guide; tools/resource-pdf.mjs prints this panel (without its buttons) as the
     PDF's first block, so the page and the PDF carry the same words. -#}
 <section class="section section--flush-top">

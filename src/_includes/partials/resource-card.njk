@@ -1,0 +1,12 @@
+{#- One guide as a card (.resource-card, main.css "Resources"): its drawn cover tinted by kind, the kind, the menu label
+    as the link, its `covers` line, and the formats. Set before including: `child` (the guide's nav.json entry) and `r`
+    (its page's `resource` front matter). Used by /resources and partials/resource-related.njk. -#}
+<li class="resource-card{% if r.kind == 'Rule map' %} resource-card--map{% elif r.kind == 'Register' %} resource-card--register{% endif %}">
+  <div class="resource-card-art">{% set resource = r %}{% include "partials/doc-cover.njk" %}</div>
+  <div class="resource-card-body">
+    <p class="resource-card-kind">{{ r.kind }}</p>
+    <h3><a href="{{ child.url }}">{{ child.label }}</a></h3>
+    <p>{{ r.covers }}</p>
+    <p class="resource-card-formats">PDF{% if r.xlsx %} and Excel{% endif %} · Checked {{ r.asOf }}</p>
+  </div>
+</li>
