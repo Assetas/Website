@@ -1,26 +1,45 @@
 ---
 name: github-pages-usage
-description: Check how much of the GitHub Pages limits this site uses: published site size, repo size, largest file in git history, deploy duration, and the Trek release assets. Use when asked about Pages usage, limits, quotas, site size or bandwidth, or before adding large media.
+description: Measures how much of GitHub's limits this site uses, covering published site size, repo size, largest file in git history, deploy time, an estimate of monthly bandwidth, and the Trek release files. Use whenever the user asks about GitHub Pages usage, limits, quotas, bandwidth, hosting capacity, or the size of the site or repo, asks whether a video, PDF, or other large file is safe to add or commit, or hits a push or deploy that fails on size or time. Not for page weight or speed, which review-seo covers.
 ---
 
-# GitHub Pages usage check
+# GitHub Pages usage
 
-The limits themselves are listed under "Hosting" in `CLAUDE.md`. If they change, update that list and the numbers in `usage.sh` together.
+Measure the site against GitHub's limits and say how close it is. This is a check: change and commit nothing unless the user asks.
 
-## Steps
+## Measure
 
-1. From the repo root, run the measurement script in the Bash tool (Git Bash). It does a fresh preview build into `_site/` and calls `gh`, so allow it about two minutes:
-   ```bash
-   bash .claude/skills/github-pages-usage/usage.sh
-   ```
-2. Show the user the table it prints, followed by a few short notes:
-   - Anything over 50% of a limit, or a file in git over 50 MB, is worth flagging. Suggest a fix: compress with `tools/import-media.mjs`, or move the file to a GitHub Release.
-   - What makes up the size. So far that has been the videos, at about 85% of the site.
-   - The deploy time covers the whole workflow (build, `npm run check`, deploy), so the margin on the 10-minute limit for the deploy itself is larger than the table shows.
-   - **Bandwidth can't be measured:** GitHub doesn't report it. Give the rough estimate instead: each autoplaying video downloads in full, so a page view with a video is about the size of that video, and 100 GB a month is about 100 GB divided by the average video size in page views. Where GA4 has the data, use real video page views from it.
-3. If `gh` isn't signed in or a call fails, the script prints the row as failed. Report the rows that did work and say which ones are missing.
+From the repo root:
 
-## Notes
+```bash
+node .claude/skills/github-pages-usage/usage.mjs
+```
 
-- The script reads the Trek release tag from `site.trekRelease` in `src/_data/site.js`, so a new Trek release is picked up without any changes.
-- Don't commit anything. This check only reads. `_site/` is gitignored.
+It takes a few seconds and leaves `_site/` and any running dev server alone. It prints a table, then what drives the numbers.
+
+Uncommitted files count. To judge a file the user wants to add, bring it in with `tools/import-media.mjs`, then run the script. Do this before the commit: git keeps every version, so a file that is committed and later deleted or compressed still counts toward the repo.
+
+## Report
+
+The user doesn't see the script's output, so put what matters in your answer:
+
+1. The answer to their question, in a sentence or two. For a general check, that is whether anything is over half of its limit, and which limit is closest.
+2. The table, as printed.
+3. For each **over half** row, what drives it and one fix. If there are none, suggest nothing.
+4. Any failed row, with its reason and what would fix it (`npm ci`, `gh auth login`).
+
+Take percentages and estimates from the script. If you need another figure, calculate it with `node -e`.
+
+## What the numbers mean
+
+- **Hard limits:** a push with a file over 100 MiB is rejected, a deploy that runs past 10 minutes fails, and a published site can't be larger than 1 GB.
+- **Soft limits:** the repo's 1 GB is a recommendation. Past 100 GB of bandwidth in a month, GitHub may email or stop serving the site.
+- **Bandwidth is an estimate.** It assumes every view downloads the page's videos in full and leaves out images, PDFs, and repeat visits served from cache. For a better one, multiply each page's monthly GA4 views, if the user can supply them, by its figure on the "Video per page view" line.
+- **Not limits here:** Pages' 10 builds an hour, because the site deploys through its own workflow, and downloads of release files, which don't count toward bandwidth or repo size.
+
+## Fixes
+
+- **Site or bandwidth:** import the largest videos again from the originals with a higher `--crf` (the default is 28).
+- **A file too large for git:** publish it on a GitHub Release and link to it, as the Trek apps do.
+- **Repo:** only rewriting history shrinks it, and that needs a force-push, which CLAUDE.md rules out. Present it as the user's decision.
+- **Deploy:** look at the slow run's log first. The build job is separate and has its own timeout in `deploy.yml`.
