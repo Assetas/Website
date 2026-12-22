@@ -26,8 +26,8 @@ cta:
     methods (a .spec-sheet--code), an API key's settings, and the panel that links to the API reference, which the hero
     and the closing band link too; the FAQ; the closing band.
     SCREENS: real Assetas captures from the user (Dec 22, 2026), in img/api/ with 800w copies, each in a .shot-frame.
-    Names that aren't ours to publish are blurred before import (server names in the run log, the facility on the
-    overridden reading). Never show an API key.
+    Names that aren't ours to publish are blurred before import (the facility on the overridden reading);
+    Myriota is approved to show. Never show an API key.
     Facts: the v2 OpenAPI document at https://api.assetas.com/swagger/v2/swagger.json (reference:
     https://api.assetas.com/scalar/): keys generated on the account settings page and sent in the X-API-Key header, an
     apiKey query parameter for callers that can't set headers (the document advises the header, since URLs are
@@ -132,7 +132,6 @@ cta:
         <div class="mock mock--panel">
           <p class="mock-label">Step 4: Alert on error</p>
           <p class="spec-sheet--code"><code>Email alerts</code> <code>System logs</code> <code>Error tracking</code> <code>Packaged logs</code></p>
-          {#- Real screen; the server names in its Run From column are blurred. -#}
           <figure class="shot-frame"><img src="/static/img/api/job-execution-log.webp" srcset="/static/img/api/job-execution-log-800.webp 800w, /static/img/api/job-execution-log.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="452" loading="lazy" alt="Recent executions of a scheduled job in Assetas: five runs, each with its start and end time, a duration under a second, the status Successfully Completed, and seven log entries."></figure>
         </div>
         <h3 class="h4">Errors arrive with the details</h3>
