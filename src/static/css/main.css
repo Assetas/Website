@@ -731,11 +731,12 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Team hero (/about, over .hero--light): the headline run centered over the prints (.prints). */
 .hero--team { text-align: center; }
 .hero.hero--team .headline-run { margin-inline: auto; }  /* more specific than the shared hero run, which sets margin */
-/* Photo card (/about): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
+/* Photo card (/about, case studies): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
    on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide). */
 .photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; box-shadow: var(--shadow-float); }
 .split > .photo-card { width: 100%; max-width: 30rem; justify-self: center; }
-.photo-card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-card--wide { aspect-ratio: 4 / 3; }  /* a landscape photo whose subjects span its width (/laramie-energy-case-study) */
+.photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }  /* the figure sets --focus to move the crop */
 .photo-card figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
 
 /* Prints (/about hero, prints.js): the team's photos as square prints with a white paper border and the caption
