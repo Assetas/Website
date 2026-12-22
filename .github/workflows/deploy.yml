@@ -62,6 +62,7 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          include-hidden-files: true # publishes /.well-known/security.txt
 
   deploy:
     if: github.event_name != 'pull_request'

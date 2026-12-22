@@ -1,0 +1,6 @@
+# Published at /.well-known/security.txt (RFC 9116). Renew "Expires" before it passes: it must stay
+# less than a year ahead.
+Contact: mailto:support@assetas.com
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en
+Canonical: https://www.assetas.com/.well-known/security.txt

@@ -14,6 +14,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addPassthroughCopy({ "src/static": "static" });
   // Browsers and crawlers request /favicon.ico whatever the <link rel="icon"> says.
+  eleventyConfig.addPassthroughCopy({ "src/static/security.txt": ".well-known/security.txt" });  // RFC 9116; deploy.yml includes hidden files for it
   eleventyConfig.addPassthroughCopy({ "src/static/img/brand/favicon.ico": "favicon.ico" });
 
   // The published CSS drops its comments and spare whitespace (tools/minify-css.mjs); the source keeps them. Under
