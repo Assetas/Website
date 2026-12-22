@@ -786,6 +786,23 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .legal h3 { font-size: var(--text-body); margin-top: var(--space-3); }
 .legal p, .legal li { font-size: var(--text-small); line-height: 1.6; color: var(--color-text); }  /* long reading: looser than the body */
 .legal li + li { margin-top: var(--space-1); }
+/* Legal rows (/privacy, /terms): a long policy laid out like the other pages. Each clause is a row: its numbered title in a
+   third (sticky beside the text from 48rem), the clause in the other two thirds, read at .legal's size and spacing.
+   Rows are ruled like the .toc above them, whose numbers they match. */
+.legal-rows { counter-reset: clause; }
+.legal-row { counter-increment: clause; display: grid; gap: var(--space-2) var(--space-4); padding-block: var(--space-4); border-top: 1px solid var(--color-border); scroll-margin-top: 6rem; }
+.legal-row:last-child { padding-bottom: 0; }
+.legal-row > h2 { margin: 0; font-size: var(--text-h4); line-height: 1.25; }
+.legal-row > h2::before { content: counter(clause, decimal-leading-zero); display: block; margin-bottom: var(--space-1); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.06em; color: var(--color-accent-text); }
+.legal-row > div { max-width: 46rem; }
+.legal-row > div > :first-child { margin-top: 0; }
+.legal-row > div > :last-child { margin-bottom: 0; }
+.legal-row p, .legal-row li { font-size: var(--text-small); line-height: 1.6; color: var(--color-text); }
+.legal-row li + li { margin-top: var(--space-1); }
+@media (min-width: 48rem) {
+  .legal-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .legal-row > h2 { position: sticky; top: 6.5rem; align-self: start; }
+}
 
 /* Big statement on a navy band */
 .statement { background: var(--color-dark); text-align: center; padding-block: var(--space-section-lg); }  /* the dark-band rhythm, as .section--dark and the closing band */
@@ -5052,7 +5069,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .toc li { counter-increment: toc; border-top: 1px solid var(--color-border); }
 .toc a { display: flex; gap: var(--space-2); padding: 0.7rem 0; color: var(--color-text); font-size: var(--text-small); font-weight: 500; text-decoration: none; }
 .toc a::before { content: counter(toc, decimal-leading-zero); color: var(--color-accent-text); font-weight: 600; font-variant-numeric: tabular-nums; }
-.toc a:hover { color: var(--color-link); }
+.toc a:hover, .hero--light .toc a:hover { color: var(--color-link); }
+.hero--light .toc a { color: var(--color-text); }  /* a contents list in a light hero (/privacy) keeps its dark text, not the hero's link blue */
 
 /* Resource cards (/resources): one card per guide, a small drawn cover at the top (the hero's .doc-cover at card size,
    its band tinted per kind with --tone), then the kind, the title as a link over the whole card, one line, and the
