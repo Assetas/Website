@@ -4986,6 +4986,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .promo-card::after { left: 0; width: auto; bottom: auto; height: 5rem; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 55%); -webkit-mask-image: none; mask-image: none; }
 }
 
+/* Snippet guard: Google never quotes text inside data-nosnippet (allowed on div, span, and section). Hero mock-ups full
+   of sample data carry it, so a search result never shows "97 82 64" under the title. An SVG can't take it, so an SVG
+   hero art is wrapped in a .nosnippet div that drops out of layout (/oilandgas, partials/hero-twin.njk). */
+.nosnippet { display: contents; }
+
 /* Resources (the Resources menu: /resources and each guide under it). A guide page is the full reference, readable on
    screen, and tools/resource-pdf.mjs prints the same page as its PDF (Letter, with a cover band and running footer),
    so every component below also has to read on paper: no content that only shows on hover, and motion that rests

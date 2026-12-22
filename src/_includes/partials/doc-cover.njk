@@ -1,8 +1,9 @@
 {#- A drawn cover of a guide's PDF (.doc-cover, main.css "Resources"): the navy band with the white logo, the kind and
     as-of month, and the cover title, over ruled lines standing in for the text. Decorative: the resource hero
-    (.doc-stack) and the /resources cards hide it from screen readers, since the title and date repeat beside it.
+    (.doc-stack) and the /resources cards hide it from screen readers, since the title and date repeat beside it, and
+    data-nosnippet keeps its text out of search result snippets.
     Reads a `resource` object: { kind, cover, asOf } (a guide's front matter, or a card's data on /resources). -#}
-<div class="doc-cover" aria-hidden="true">
+<div class="doc-cover" aria-hidden="true" data-nosnippet>
   <div class="doc-cover-band">
     <img src="/static/img/brand/assetas_logo_dark-bg.svg" alt="" width="160" height="39">
     <p class="doc-cover-kicker">{{ resource.kind }} · {{ resource.asOf }}</p>

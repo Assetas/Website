@@ -54,6 +54,8 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 ### Features
 
 - **Motion:** `data-play-once` plays an element when it scrolls into view. `data-loop` adds a pause button; use it on any motion longer than 5 s (WCAG 2.2.2), and never hide the button while something moves. Without JS or with reduced motion, everything shows finished and still.
+- **Phone images:** a raster image shown well below its width on phones gets copies at 800w (and 1200w when the original is 1500w or wider), made from the original with sharp at quality 80, and a `srcset` with `sizes` set to how wide it really shows: `(max-width: 47.99rem) <phone width>, <desktop px>`.
+- **Snippets:** hero mock-ups full of sample data carry `data-nosnippet`, so search results never quote them; wrap SVG art in a `.nosnippet` div.
 - **Contact form:** posts to Web3Forms, whose key in `site.js` is public by design. Each field's `name` is its label in the email. Keep `email` (the reply-to), `botcheck` (the spam control), and the `?topic=` on the `/contact-thanks` redirect (LinkedIn counts demo requests by it).
 - **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and suggests pages. Keep URLs stable.
 - **Pages outside the menus:** `/design-system` is the visual reference (noindex).
