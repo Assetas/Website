@@ -1,6 +1,7 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { join } from "node:path";
 import site from "./src/_data/site.js";
 import { minifyDir } from "./tools/minify-css.mjs";
 
@@ -13,14 +14,15 @@ export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
 
   eleventyConfig.addPassthroughCopy({ "src/static": "static" });
-  // Browsers and crawlers request /favicon.ico whatever the <link rel="icon"> says.
   eleventyConfig.addPassthroughCopy({ "src/static/security.txt": ".well-known/security.txt" });  // RFC 9116; deploy.yml includes hidden files for it
+  // Browsers and crawlers request /favicon.ico whatever the <link rel="icon"> says.
   eleventyConfig.addPassthroughCopy({ "src/static/img/brand/favicon.ico": "favicon.ico" });
 
-  // The published CSS drops its comments and spare whitespace (tools/minify-css.mjs); the source keeps them. Under
-  // --serve, Eleventy serves src/static directly, so the dev server shows the commented source, and the copy that
-  // `npm run build` left in _site (what CI uploads) is minified again, which changes nothing.
-  eleventyConfig.on("eleventy.after", () => { minifyDir("_site/static/css"); });
+  // The published CSS drops its comments and spare whitespace (tools/minify-css.mjs); the source keeps them. Every
+  // build does this, --serve included, because CI uploads what its dev server rebuilt. Each run minifies only its own
+  // output folder: a second server started with --output would otherwise rewrite _site's CSS while the first is still
+  // copying it, which leaves a corrupt file that browsers stop reading partway through.
+  eleventyConfig.on("eleventy.after", ({ directories }) => { minifyDir(join(directories.output, "static/css")); });
 
   // Sitemap <lastmod>: the date of the last commit that touched the page's template (YYYY-MM-DD), or ""
   // for a file not yet committed. Needs full history: deploy.yml checks out with fetch-depth: 0, else

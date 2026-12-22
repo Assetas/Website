@@ -1,4 +1,4 @@
-// Minifies the published stylesheets in _site/static/css after each build (eleventy.config.js runs it).
+// Minifies the published stylesheets in a build's static/css after it finishes (eleventy.config.js runs it).
 // The source CSS keeps its comments, which document the components; visitors don't need them. This removes the
 // comments and collapses whitespace only, never touching what a rule says: strings stay as they are, and spaces
 // are dropped only beside { } ; and at line starts, so selectors like "a :is(b)" and calc(1px - 2px) keep theirs.
