@@ -1,5 +1,5 @@
 // Measures proposed copy against the house rules before it goes in an SEO report: exact lengths, the
-// title pattern, calls to action in descriptions, and the words CLAUDE.md's Voice and tone rules out.
+// title pattern, calls to action in descriptions, and the words and punctuation CLAUDE.md's Voice and tone rules out.
 // Counting characters by eye is unreliable, so measure every proposed title and description here.
 //
 //   node .claude/skills/review-seo/measure.mjs <<'EOF'
@@ -17,8 +17,9 @@ if (process.stdin.isTTY) {
   console.error("Pipe the lines in, one \"<kind>: <text>\" per line (see the header comment).");
   process.exit(2);
 }
-// CLAUDE.md names these hype words and asks for the real thing instead of "solutions" or "seamless".
-const HYPE = /\b(best-in-class|cutting-edge|revolutionary|unlock\w*|empower\w*|leverag\w*|game-?changer\w*|seamless\w*|solutions?|world-class|state-of-the-art|next-gen\w*)\b/i;
+// CLAUDE.md's hype words, plus "solutions" (it asks for the real thing instead) and a few of the same kind.
+// "elevated" stays legal: an elevated reading is a real thing.
+const HYPE = /\b(best-in-class|cutting-edge|revolutionary|unlock\w*|empower\w*|leverag\w*|game-?changer\w*|seamless\w*|solutions?|streamlin\w*|elevat(?:e|es|ing)|easily|world-class|state-of-the-art|next-gen\w*)\b/i;
 const CTA = /\b((book|request|schedule) a demo|(contact|call) us|learn more|get started|sign up|start (free|now|today)|try (it|assetas))\b/i;
 
 let broken = 0;
@@ -31,7 +32,7 @@ for (const line of readFileSync(0, "utf8").split(/\r?\n/)) {
   const length = [...text].length;
   const issues = [];
   if (kind === "title") {
-    if (length > 60) issues.push("over 60");
+    if (length >= 60) issues.push("not under 60");
     if (!/\S \| Assetas$/.test(text)) issues.push('not "<what it is> | Assetas"');
   }
   if (kind === "description") {
@@ -42,6 +43,10 @@ for (const line of readFileSync(0, "utf8").split(/\r?\n/)) {
   const hype = text.match(HYPE);
   if (hype) issues.push(`"${hype[0]}"`);
   if (text.includes("!")) issues.push("exclamation mark");
+  if (text.includes("\u2014")) issues.push("em dash");
+  if (text.includes("\u2019")) issues.push("curly apostrophe (use ')");
+  if (text.includes('"')) issues.push("straight quotation marks (use \u201c \u201d)");
+  if (kind === "alt" && /^(an? )?(image|photo|picture|screenshot) of\b/i.test(text)) issues.push('starts "image of"');
   if (issues.length) broken++;
   console.log(`${String(length).padStart(3)}  ${issues.length ? "FIX " + issues.join("; ") : "ok"}  ${kind}: ${text}`);
 }

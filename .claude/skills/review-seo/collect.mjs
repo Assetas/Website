@@ -4,12 +4,12 @@
 //
 // Builds the site with SITE_ENV=production into <out>/site (the repo's _site/ is left alone), serves
 // it the way GitHub Pages does (extensionless URLs, 404.html with a 404 status), and loads every built
-// page in a phone viewport with every other host blocked, analytics included. Writes <out>/report.md
-// (site-level findings, then one block per page), <out>/pages.json (everything collected) and
-// <out>/text/<slug>.txt (each page's visible main text). <out> must be outside the repo, which is
+// page in a phone viewport, a few at a time, with every other host blocked, analytics included. Writes
+// <out>/report.md (site-level findings, then one block per page), <out>/pages.json (everything collected)
+// and <out>/text/<slug>.txt (each page's visible main text). <out> must be outside the repo, which is
 // public. Unless --no-domain, it also reads the live https://www.assetas.com/sitemap.xml and lists the
-// URLs this build would 404, so a deploy of it would remove them.
-import { spawnSync } from "node:child_process";
+// URLs a deploy of this build would add, and those it would 404.
+import { execFileSync, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
@@ -28,6 +28,8 @@ if (within(out, root)) { console.error(`--out ${out} is inside the repo, which i
 const only = opt("--pages") ? new Set(opt("--pages").split(",").map((p) => (/^(home|\/)$/i.test(p.trim()) ? "/" : norm(p.trim())))) : null;
 const checkDomain = !args.includes("--no-domain");
 const DOMAIN = "https://www.assetas.com/";
+const TABS = 4; // pages crawled at once: about three times faster than one, with the same LCP and CLS
+const OVERSIZED_MIN = 30 * 1024; // below this, a phone-sized copy saves too little to report (client logos)
 
 function norm(p) {
   // "/contact.html", "/contact/", "contact" -> "/contact"; "/" stays "/".
@@ -109,19 +111,18 @@ const browser = await chromium.launch();
 const ctx = await browser.newContext({ ...devices["Pixel 7"], reducedMotion: "reduce" });
 // Keep the crawl on the local server, out of GA4. The site self-hosts its fonts and images, so layout and CLS stay real.
 await ctx.route(/^https?:\/\//, (route) => (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()));
-const page = await ctx.newPage();
-const pages = [];
+const recs = new Map();
 
-while (queue.length) {
-  const path = queue.shift();
+async function crawl(page, path) {
   const url = origin + (path === "/" ? "/" : path);
   const res = await fetch(url);
   const html = await res.text();
   const rec = { path, status: res.status, htmlBytes: Buffer.byteLength(html), inSitemap: sitemap.has(path), group: group.get(path) || null };
-  if (path === "/404") { rec.kind = "404"; pages.push(rec); continue; }
+  recs.set(path, rec);
+  if (path === "/404") { rec.kind = "404"; return; }
   const refresh = html.match(/http-equiv=["']refresh["'][^>]*content=["'][^"']*url=([^"']+)["']/i);
-  if (refresh) { rec.kind = "redirect"; rec.to = norm(refresh[1]); pages.push(rec); continue; }
-  if (res.status !== 200) { rec.kind = "missing"; pages.push(rec); continue; }
+  if (refresh) { rec.kind = "redirect"; rec.to = norm(refresh[1]); return; }
+  if (res.status !== 200) { rec.kind = "missing"; return; }
   rec.kind = "page";
 
   await page.goto(url, { waitUntil: "load" });
@@ -130,6 +131,8 @@ while (queue.length) {
     const meta = (sel) => document.querySelector(sel)?.getAttribute("content") ?? null;
     const main = document.querySelector("main") || document.body;
     const text = main.innerText.replace(/\n{3,}/g, "\n\n").trim();
+    const count = (s) => (s.match(/[A-Za-z0-9][\w'’&.-]*/g) || []).length;
+    const mocks = [...main.querySelectorAll("[data-nosnippet]")];
     const where = (el) => el.closest("main") ? "main" : el.closest("header, footer, nav") ? "nav" : "other";
     const anchor = (a) => (a.innerText || a.textContent.trim() || a.getAttribute("aria-label") || a.querySelector("img")?.alt || a.title || "").replace(/\s+/g, " ").trim();
     const headings = [...main.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => ({ level: +h.tagName[1], text: h.innerText.replace(/\s+/g, " ").trim() }));
@@ -163,7 +166,11 @@ while (queue.length) {
       }),
       headings,
       text,
-      words: (text.match(/[A-Za-z0-9][\w'’&.-]*/g) || []).length,
+      words: count(text),
+      // Sample data in drawn mock-ups (CLAUDE.md, Snippets). Google honors the attribute on these three elements only.
+      mockWords: mocks.filter((m) => !m.parentElement.closest("[data-nosnippet]")).reduce((n, m) => n + count(m.innerText || ""), 0),
+      badNosnippet: mocks.filter((m) => !/^(div|span|section)$/i.test(m.tagName)).length,
+      resources: performance.getEntriesByType("resource").map((r) => r.name),
       links: [...document.querySelectorAll("a[href]")].map((a) => ({ href: a.href, text: anchor(a), where: where(a), rel: a.rel || null })),
       images: [...document.querySelectorAll("img")].map((img) => ({
         src: img.currentSrc || img.src, alt: img.getAttribute("alt"), where: where(img),
@@ -186,10 +193,12 @@ while (queue.length) {
   for (const img of rec.images) img.bytes = bytesOf(img.src);
   for (const v of rec.videos) v.bytes = v.src ? bytesOf(v.src) : 0;
   if (rec.lcp?.url) rec.lcp.bytes = bytesOf(rec.lcp.url);
-  const imgBytes = [...new Set(rec.images.map((i) => i.src))].reduce((s, src) => s + bytesOf(src), 0);
-  const vidBytes = [...new Set(rec.videos.map((v) => v.src).filter(Boolean))].reduce((s, src) => s + bytesOf(src), 0);
-  const assetBytes = [...rec.css, ...walkScripts(html)].reduce((s, u) => s + bytesOf(u), 0);
-  rec.weight = { html: rec.htmlBytes, images: imgBytes, videos: vidBytes, cssJs: assetBytes };
+  for (const img of rec.images) img.oversized &&= img.bytes >= OVERSIZED_MIN;
+  // Everything the page loaded (CSS backgrounds, posters and fonts included), plus the lazy images and videos it would.
+  const assets = new Set([...rec.resources, ...rec.images.map((i) => i.src), ...rec.videos.map((v) => v.src).filter(Boolean)]);
+  delete rec.resources;
+  rec.weight = { html: rec.htmlBytes, images: 0, videos: 0, other: 0 };
+  for (const u of assets) rec.weight[/\.(webp|png|jpe?g|gif|svg|ico)$/i.test(u) ? "images" : /\.(mp4|webm)$/i.test(u) ? "videos" : "other"] += bytesOf(u);
   for (const l of rec.links) {
     try {
       const u = new URL(l.href);
@@ -202,20 +211,28 @@ while (queue.length) {
     } catch {}
   }
   writeFileSync(join(out, "text", (path === "/" ? "home" : path.slice(1).replace(/\//g, "__")) + ".txt"), rec.text);
-  pages.push(rec);
   process.stdout.write(".");
 }
+
+// A page can add links to the queue while other tabs are idle, so a tab stops only when every tab is done.
+let active = 0;
+await Promise.all(Array.from({ length: TABS }, async () => {
+  const page = await ctx.newPage();
+  while (queue.length || active) {
+    const path = queue.shift();
+    if (!path) { await new Promise((r) => setTimeout(r, 50)); continue; }
+    active++;
+    try { await crawl(page, path); } finally { active--; }
+  }
+}));
 console.log("");
 await browser.close();
-
-function walkScripts(html) {
-  return [...html.matchAll(/<script[^>]+src=["']([^"']+)["']/g)].map((m) => new URL(m[1], origin).href);
-}
+const pages = [...seen].map((p) => recs.get(p)); // in the order found, whichever tab finished first
 
 // ---- 5. The domain's current URLs --------------------------------------------------------------
 let domain = null;
 if (checkDomain) {
-  domain = { checked: [], missing: [], error: null };
+  domain = { checked: [], missing: [], added: [], error: null };
   try {
     const locs = [];
     const read = async (url, depth) => {
@@ -237,6 +254,8 @@ if (checkDomain) {
         domain.missing.push({ path: p, hint: ci ? `case differs from ${ci.path}` : null });
       }
     }
+    const live = new Set(domain.checked.map(norm));
+    domain.added = [...sitemap].filter((p) => !live.has(p));
   } catch (e) { domain.error = String(e.message || e); }
 }
 server.close();
@@ -299,8 +318,13 @@ const file = (u) => { try { return decodeURIComponent(new URL(u).pathname.split(
 const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
 const redirectPages = pages.filter((p) => p.kind === "redirect");
+// Which commit was built, and how it differs from origin/main (what CI deploys), as of the last fetch.
+const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
+const [behind, ahead] = git("rev-list", "--left-right", "--count", "origin/main...HEAD").split(/\s+/);
+const dirty = git("status", "--porcelain", "--", "src", "eleventy.config.js").split("\n").filter(Boolean).length;
 const L = [];
 L.push(`# SEO facts: production build (${today})`, "");
+L.push(`Built from ${git("rev-parse", "--short", "HEAD") || "an unknown commit"} · uncommitted site files: ${dirty} · commits ahead of origin/main: ${ahead || "?"}, behind: ${behind || "?"}`, "");
 L.push(`Pages built: ${real.length} · public (indexable and in the sitemap or linked): ${publicPages.length} · in sitemap: ${sitemap.size} · linked but not in the sitemap: ${hiddenLinked.length}${redirectPages.length ? ` · redirect pages: ${redirectPages.length}` : ""}`, "");
 L.push("## Site level", "");
 L.push("**robots.txt**", "```", robots, "```", "");
@@ -315,6 +339,7 @@ list("Sitemap pages linked from menus only, never from another page's main conte
 const outMain = (p) => [...new Set(p.links.filter((l) => l.where === "main" && l.internal && !l.file && l.internal !== p.path).map((l) => l.internal))];
 list("Dead ends: public pages whose main content links nowhere but /contact", publicPages.filter((p) => outMain(p).every((t) => t === "/contact")).map((p) => p.path));
 const lcpImg = publicPages.filter((p) => p.lcp?.tag === "img");
+list("LCP images set in CSS or an SVG (the browser finds these late; <img fetchpriority> or a preload fixes it)", publicPages.filter((p) => p.lcp?.url && p.lcp.tag !== "img").map((p) => `${p.path} (${file(p.lcp.url)} ${kb(p.lcp.bytes || 0)}, on <${p.lcp.tag}>)`));
 list("LCP images without fetchpriority=\"high\"", lcpImg.filter((p) => p.lcp.fetchpriority !== "high").map((p) => `${p.path} (${file(p.lcp.url)}${p.lcp.lazy ? ", loading=lazy" : ""})`));
 list("Duplicate titles", dupes((p) => p.title).map(([v, ps]) => `"${v}": ${ps.join(", ")}`));
 list("Duplicate descriptions", dupes((p) => p.description).map(([v, ps]) => `"${v.slice(0, 70)}…": ${ps.join(", ")}`));
@@ -325,21 +350,30 @@ if (redirectPages.length) list("Links to redirect pages", [...new Set(toRedirect
 list("Broken internal links", [...new Set(broken)]);
 if (domain) {
   if (domain.error) list("Live sitemap comparison (www.assetas.com)", [`not checked: ${domain.error}`]);
-  else list(`Live sitemap (www.assetas.com): URLs this build would 404 (of ${domain.checked.length} listed)`,
-    domain.missing.map((m) => m.path + (m.hint ? ` (${m.hint})` : "")));
+  else {
+    list(`Live sitemap (www.assetas.com): URLs this build would 404 (of ${domain.checked.length} listed)`,
+      domain.missing.map((m) => m.path + (m.hint ? ` (${m.hint})` : "")));
+    list("In this build's sitemap but not the live one (new pages, not deployed yet)", domain.added);
+  }
 }
 const tpl = real.find((p) => p.path === "/") || real[0];
 L.push(`**Template** (home): lang=${tpl.lang}, viewport=${tpl.viewport}, twitter:card=${tpl.twitter}, hreflang links=${tpl.hreflang}`);
 const navImgs = tpl.images.filter((i) => i.where !== "main");
 L.push(`Header and footer images (on every page, so counted here, not per page): ${navImgs.length}, ${navImgs.filter((i) => i.alt === null).length} without alt, ${navImgs.filter((i) => !i.sized).length} without width/height, ${navImgs.filter((i) => i.oversized).length} raster over 1.5x display size`);
 L.push(`Render-blocking stylesheets in <head>: ${tpl.css.map((c) => c.startsWith(origin) ? file(c) : new URL(c).hostname).join(", ")}; sync scripts: ${tpl.syncScripts.length}`);
-const ogDefault = publicPages.filter((p) => /og-default/.test(p.og.image || "")).length;
-L.push(`og:image is the default card on ${ogDefault} of ${publicPages.length} public pages. JSON-LD on: ${publicPages.filter((p) => p.jsonld.length).map((p) => `${p.path} (${p.jsonld.map((j) => j.types?.join("+") || "ERROR " + j.error).join(", ")})`).join("; ") || "none"}`, "");
+const ogDefault = publicPages.filter((p) => /og-default/.test(p.og.image || "")).map((p) => p.path);
+L.push(`Public pages on the default share card (${ogDefault.length}): ${ogDefault.join(", ") || "none"}`);
+const byType = new Map();
+for (const p of publicPages) for (const t of new Set(p.jsonld.flatMap((j) => j.types || ["PARSE ERROR"]))) (byType.get(t) || byType.set(t, []).get(t)).push(p.path);
+L.push(`JSON-LD by type: ${[...byType].map(([t, ps]) => `${t} ${ps.length > 12 ? `on ${ps.length} pages` : `(${ps.join(", ")})`}`).join("; ") || "none"}. No JSON-LD: ${publicPages.filter((p) => !p.jsonld.length).map((p) => p.path).join(", ") || "none"}`, "");
 
 L.push("## Pages", "");
-L.push("Order: home, then menu groups as in nav.json, then the rest. `in:` counts pages linking from main content, then menus. Lengths in characters. LCP is the element only: the crawl is local, so it gives no real timings. `title terms` lists title words and word pairs that never appear in the page's visible text.", "");
+L.push("Order: home, then menu groups as in nav.json, then the rest. `in:` counts pages linking from main content, then menus. Lengths in characters. `H2` gives each heading's bold statement, without its softer second voice. `lead` starts after the H1. `mock words` are sample data in drawn mock-ups (`data-nosnippet`), counted in `words` too. LCP is the element only: the crawl is local, so it gives no real timings. `title terms` lists title words and word pairs that never appear in the page's visible text.", "");
 const STOP = new Set(("a an and the for of to in on with your our every per what we by at from is one need today it its how all you " +
   "who did are was not but this that than into over under about has have can will").split(" "));
+// "Follow one leak through the record. From the field..." -> "Follow one leak through the record."
+const statement = (h) => (h.match(/^.+?[.?](?=\s|$)/) || [h])[0].slice(0, 80);
+const lead = (p, h1) => { const t = p.text.replace(/\s+/g, " "); return (h1 && t.startsWith(h1) ? t.slice(h1.length).trim() : t).slice(0, 280); };
 const flat = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
 const stem = (w) => (w.length > 4 ? w.replace(/(ies|es|s)$/, "") : w);
 const term = (w) => w.length > 2 && w !== "assetas" && !STOP.has(w);
@@ -371,32 +405,35 @@ for (const p of shown) {
   const heavy = [...imgs].sort((a, b) => b.bytes - a.bytes)[0];
   const status = !indexable(p) ? "NOINDEX" : p.inSitemap ? "sitemap" : linked(p) ? "not in sitemap, linked" : "not in sitemap, unlinked";
   const flags = [];
-  if (p.title.length > 60) flags.push(`title ${p.title.length}`);
+  if (p.title.length >= 60) flags.push(`title ${p.title.length}`);
   if (!/\| Assetas$/.test(p.title)) flags.push("title not '… | Assetas'");
+  if (/nosnippet|max-snippet:\s*0/i.test(p.robots || "")) flags.push(`robots "${p.robots}": no snippet, and no place in AI answers`);
   if (!p.description) flags.push("no description");
   else if (p.description.length < 120 || p.description.length > 160) flags.push(`description ${p.description.length}`);
   if (h1.length !== 1) flags.push(`${h1.length} H1`);
   if (skips) flags.push("heading level skipped");
   if (noAlt.length) flags.push(`${noAlt.length} img without alt`);
   if (imgs.some((i) => !i.sized)) flags.push(`${imgs.filter((i) => !i.sized).length} img without width/height`);
-  if (imgs.some((i) => i.oversized)) flags.push(`${imgs.filter((i) => i.oversized).length} img over 1.5x display size`);
+  if (imgs.some((i) => i.oversized)) flags.push(`${imgs.filter((i) => i.oversized).length} img of 30 KB+ over 1.5x display size`);
   if (p.lcp?.lazy) flags.push("LCP image is loading=lazy");
+  if (p.words - p.mockWords < 400 && indexable(p)) flags.push(`thin: ${p.words - p.mockWords} words outside mocks`);
+  if (p.badNosnippet) flags.push(`data-nosnippet on ${p.badNosnippet} element(s) other than div, span or section: Google ignores it there`);
   if (p.cls > 0.1) flags.push(`CLS ${p.cls}`);
   if (p.videos.some((v) => v.autoplay && !v.poster)) flags.push("autoplay video without poster");
   const miss = missingTerms(p);
   if (miss.length) flags.push(`title terms not in text: ${miss.join(", ")}`);
   if (p.jsonld.some((j) => j.error)) flags.push("JSON-LD parse error");
-  const total = p.weight.html + p.weight.images + p.weight.videos + p.weight.cssJs;
+  const total = p.weight.html + p.weight.images + p.weight.videos + p.weight.other;
   L.push(`### ${p.path}  [${status}${p.group ? " · " + p.group : ""}]`);
   L.push(`- title (${p.title.length}): ${p.title}`);
   L.push(`- description (${p.description?.length || 0}): ${p.description || "—"}`);
   L.push(`- H1: ${h1.join(" | ") || "—"}`);
-  L.push(`- H2: ${h2.length ? h2.map((x) => x.slice(0, 80)).join(" · ") : "—"}`);
-  L.push(`- lead: ${p.text.replace(/\s+/g, " ").slice(0, 280)}…`);
-  L.push(`- words ${p.words} · images in main ${imgs.length}${heavy ? ` (heaviest ${file(heavy.src)} ${kb(heavy.bytes)})` : ""} · videos ${p.videos.length}${p.videos.length ? ` (${kb(p.weight.videos)})` : ""} · weight ${kb(total)} · LCP ${p.lcp ? (p.lcp.url ? `${p.lcp.tag} ${file(p.lcp.url)} ${kb(p.lcp.bytes || 0)}` : `${p.lcp.tag} text "${p.lcp.text}"`) : "—"} · CLS ${p.cls}`);
+  L.push(`- H2: ${h2.length ? h2.map(statement).join(" · ") : "—"}`);
+  L.push(`- lead: ${lead(p, h1[0])}…`);
+  L.push(`- words ${p.words}${p.mockWords ? ` (${p.mockWords} mock words)` : ""} · images in main ${imgs.length}${heavy ? ` (heaviest ${file(heavy.src)} ${kb(heavy.bytes)})` : ""} · videos ${p.videos.length}${p.videos.length ? ` (${kb(p.weight.videos)})` : ""} · weight ${kb(total)} · LCP ${p.lcp ? (p.lcp.url ? `${p.lcp.tag} ${file(p.lcp.url)} ${kb(p.lcp.bytes || 0)}` : `${p.lcp.tag} text "${p.lcp.text}"`) : "—"} · CLS ${p.cls}`);
   L.push(`- in: ${t.main.size} main${t.main.size ? ` (${[...t.main.keys()].slice(0, 8).join(", ")}${t.main.size > 8 ? ", …" : ""})` : ""}, ${t.nav.size} menus · anchors: ${[...t.anchors].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a, n]) => `"${a.slice(0, 50)}"${n > 1 ? " ×" + n : ""}`).join(", ") || "—"}`);
   L.push(`- out (main content): ${outMain(p).join(", ") || "—"} · ${p.links.filter((l) => !l.internal && /^https?:/.test(l.href)).length} external links`);
-  L.push(`- schema: ${p.jsonld.map((j) => j.types?.join("+") || "error").join(", ") || "—"} · og:image ${/og-default/.test(p.og.image || "") ? "default" : file(p.og.image || "")} · canonical ${p.canonical ? new URL(p.canonical).pathname : "—"}`);
+  L.push(`- schema: ${p.jsonld.map((j) => j.types?.join("+") || "error").join(", ") || "—"}`);
   if (flags.length) L.push(`- flags: ${flags.join("; ")}`);
   L.push("");
 }
@@ -405,5 +442,5 @@ for (const p of pages.filter((x) => x.kind === "redirect")) L.push(`- redirect p
 writeFileSync(join(out, "report.md"), L.join("\n"));
 writeFileSync(join(out, "pages.json"), JSON.stringify({ origin, robots, sitemap: sitemapLocs, domain, pages }, null, 1));
 console.log(`${real.length} pages crawled, ${publicPages.length} public.`);
-console.log(`Report: ${join(out, "report.md")}`);
+console.log(`Report: ${join(out, "report.md")} (${L.join("\n").split("\n").length} lines, ${kb(Buffer.byteLength(L.join("\n")))})`);
 console.log(`Data:   ${join(out, "pages.json")}  Text: ${join(out, "text")}`);
