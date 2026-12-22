@@ -234,6 +234,7 @@
   --text-run: clamp(1.6rem, 2.2vw + 0.8rem, 2.75rem);      /* headline runs: a bold statement that continues in a softer color (/ldar section heads) */
   --text-run-hero: clamp(2rem, 2vw + 1.1rem, 3.25rem); /* ...and in every hero's H1 (the hero run), one size on every page system */
   --text-mock: 0.72rem;           /* labels inside product placeholders */
+  --text-shot: 0.8125rem;        /* drawn product cards in real text (.shot): 13px, readable on a phone */
   --text-micro: 0.66rem;          /* the smallest uppercase labels (/industry field stat cards) */
   --text-stat-row: clamp(2.5rem, 3vw + 1.25rem, 3.75rem); /* numbers in a divided stat row */
   --text-dash: clamp(1.6rem, 1vw + 1.1rem, 2.1rem); /* figures in a drawn dashboard tile (.dash, /health-safety hero) */

@@ -1,0 +1,272 @@
+---
+layout: layouts/base.njk
+title: "Reliability Engineering & RCM Software | Assetas"
+description: "Failure codes, criticality, RCM decisions, and MTBF by model on one asset record, for water utilities, power, defense, and data center equipment."
+permalink: /reliability.html
+pageClass: page--spacious
+cta:
+  heading: "See your worst actor, and why it keeps failing."
+  text: "Thirty minutes on one equipment class: its failures, their causes, and the maintenance each asset has earned."
+---
+{#- Reliability program page (Program system, Engineering group), for reliability and maintenance leads outside oil & gas:
+    water and power utilities, defense installations, data centers. The oil & gas program is the guide at
+    /reliability-engineering and the water utility method is /water-reliability; this page links both. /work is the
+    maintenance plan and the work order; this page is how a failure changes that plan. Keep the three from repeating.
+    Order: poster hero with the failure lanes (.lanes); why (the six failure patterns, .patterns); rule strip; the two
+    sides of one record (.twin); the strategy questions (.gates); the failure record; sectors; the guides panel; FAQ.
+    Sources, read Dec 22, 2026:
+    - Failure patterns: NASA, Reliability-Centered Maintenance Guide for Facilities and Collateral Equipment, Sept 2008,
+      Figure 4-5 and p. 4-7 (UAL 1968, Bromberg 1973, US Navy 1982). NASA counts types A, E and F as age-related (8% to
+      23%) and B, C and D as random (77% to 92%). The short names on the curves are ours; the shapes are NASA's.
+    - 29 CFR 1910.119(j)(4)(iii) and (iv) and 40 CFR 122.41(e): the eCFR as of Dec 18, 2026.
+    - DoDM 4151.25, Reliability-Centered Maintenance (Feb 16, 2024): RCM is the foundation of CBM+ under DoDI 4151.22.
+    Product facts: criticality scoring (Professional), work orders (Enterprise) and task types with their own fields and
+    closing form, from pricingCompare; KPIs built in Reporting, from /work. The pumps are sample data: 24 months is
+    17,520 hours, so 1, 2 and 6 failures give 17,520, 8,760 and 2,920 h, and the fleet's 12 give 7,300 h. -#}
+<section class="hero hero--poster hero--product">
+  <div class="hero-bg" aria-hidden="true">
+    <img fetchpriority="high" src="/static/img/industry/sector-municipalities.webp" width="1170" height="876" alt="">
+  </div>
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Every failure on the record. <span>Every maintenance task with a reason behind it.</span></h1>
+    </div>
+    <div class="hero-visual" data-nosnippet>
+      <div class="mock" role="img" aria-label="Failures of five identical lift station pumps over the same 24 months. LS-1 and LS-9 failed once each, a mean time between failures of 17,520 hours. LS-7 and LS-11 failed twice each, 8,760 hours. LS-4 failed six times, 2,920 hours, and five of the six were coded impeller, ragging. The fleet averages 7,300 hours.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Lift station pumps · One model · 24 months</p>
+        <div class="mock-body" aria-hidden="true">
+          <p class="lanes-head"><span>Pump</span><span>Failures</span><span>MTBF</span></p>
+          <ul class="lanes" data-play-once>
+            <li><b>LS-1</b><span class="lane"><i style="--at: 63%; --t: 0.63"></i></span><b>17,520 h</b></li>
+            <li class="is-bad"><b>LS-4</b><span class="lane"><i class="is-coded" style="--at: 9%; --t: 0.09"></i><i class="is-coded" style="--at: 26%; --t: 0.26"></i><i style="--at: 38%; --t: 0.38"></i><i class="is-coded" style="--at: 55%; --t: 0.55"></i><i class="is-coded" style="--at: 74%; --t: 0.74"></i><i class="is-coded" style="--at: 91%; --t: 0.91"></i></span><b>2,920 h</b></li>
+            <li><b>LS-7</b><span class="lane"><i style="--at: 31%; --t: 0.31"></i><i style="--at: 82%; --t: 0.82"></i></span><b>8,760 h</b></li>
+            <li><b>LS-9</b><span class="lane"><i style="--at: 47%; --t: 0.47"></i></span><b>17,520 h</b></li>
+            <li><b>LS-11</b><span class="lane"><i style="--at: 18%; --t: 0.18"></i><i style="--at: 69%; --t: 0.69"></i></span><b>8,760 h</b></li>
+          </ul>
+          <p class="lanes-axis"><span>Month 1</span><span>Month 24</span></p>
+          <p class="lanes-read"><b>LS-4: five of six coded Impeller, ragging.</b> Same pump, same schedule, different wet well. The fleet averages 7,300 h.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Why reliability? Most failures don't follow the calendar. <span>Across three studies in NASA's maintenance guide, 77% to 92% of failures were random. Overhauling on schedule can't prevent those. Prevention starts with how each asset fails.</span></h2>
+    </div>
+    <figure class="patterns" data-play-once>
+      <div class="patterns-groups">
+        <div class="patterns-group patterns-group--age">
+          <h3>Age-related: 8% to 23% <span>The chance of failure climbs with age. A schedule can help.</span></h3>
+          <ul>
+            <li class="pattern">
+              <svg viewBox="0 0 120 70" role="img" aria-label="High at first, flat, then rising sharply"><path class="axis" d="M4 2V66H118"/><path class="curve" pathLength="1" d="M8 14C14 42 20 50 34 50H76C92 50 102 38 112 10"/></svg>
+              <h4>Bathtub</h4>
+              <dl><div style="--v: 4%"><dt>1968</dt><dd>4%</dd></div><div style="--v: 3%"><dt>1973</dt><dd>3%</dd></div><div style="--v: 3%"><dt>1982</dt><dd>3%</dd></div></dl>
+            </li>
+            <li class="pattern">
+              <svg viewBox="0 0 120 70" role="img" aria-label="Flat or slowly rising, then rising sharply"><path class="axis" d="M4 2V66H118"/><path class="curve" pathLength="1" d="M8 52L76 48C92 46 102 34 112 10"/></svg>
+              <h4>Wear-out</h4>
+              <dl><div style="--v: 2%"><dt>1968</dt><dd>2%</dd></div><div style="--v: 1%"><dt>1973</dt><dd>1%</dd></div><div style="--v: 17%"><dt>1982</dt><dd>17%</dd></div></dl>
+            </li>
+            <li class="pattern">
+              <svg viewBox="0 0 120 70" role="img" aria-label="Rising steadily, with no clear wear-out age"><path class="axis" d="M4 2V66H118"/><path class="curve" pathLength="1" d="M8 56L112 26"/></svg>
+              <h4>Steady climb</h4>
+              <dl><div style="--v: 5%"><dt>1968</dt><dd>5%</dd></div><div style="--v: 4%"><dt>1973</dt><dd>4%</dd></div><div style="--v: 3%"><dt>1982</dt><dd>3%</dd></div></dl>
+            </li>
+          </ul>
+        </div>
+        <div class="patterns-group">
+          <h3>Random: 77% to 92% <span>Once it's run in, age tells you little. Watch the condition, change the design, or hold a spare.</span></h3>
+          <ul>
+            <li class="pattern">
+              <svg viewBox="0 0 120 70" role="img" aria-label="Low when new, then quickly level"><path class="axis" d="M4 2V66H118"/><path class="curve" pathLength="1" d="M8 60C14 44 22 40 36 40H112"/></svg>
+              <h4>Low, then level</h4>
+              <dl><div style="--v: 7%"><dt>1968</dt><dd>7%</dd></div><div style="--v: 11%"><dt>1973</dt><dd>11%</dd></div><div style="--v: 6%"><dt>1982</dt><dd>6%</dd></div></dl>
+            </li>
+            <li class="pattern">
+              <svg viewBox="0 0 120 70" role="img" aria-label="The same at every age"><path class="axis" d="M4 2V66H118"/><path class="curve" pathLength="1" d="M8 40H112"/></svg>
+              <h4>Constant</h4>
+              <dl><div style="--v: 14%"><dt>1968</dt><dd>14%</dd></div><div style="--v: 15%"><dt>1973</dt><dd>15%</dd></div><div style="--v: 42%"><dt>1982</dt><dd>42%</dd></div></dl>
+            </li>
+            <li class="pattern">
+              <svg viewBox="0 0 120 70" role="img" aria-label="High when new, then level"><path class="axis" d="M4 2V66H118"/><path class="curve" pathLength="1" d="M8 10C14 36 22 46 40 46H112"/></svg>
+              <h4>Early failures</h4>
+              <dl><div style="--v: 68%"><dt>1968</dt><dd>68%</dd></div><div style="--v: 66%"><dt>1973</dt><dd>66%</dd></div><div style="--v: 29%"><dt>1982</dt><dd>29%</dd></div></dl>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </figure>
+    <p class="note-ref">Conditional probability of failure over time, and the share of equipment that followed each pattern: United Airlines (1968), Bromberg (1973), and the US Navy (1982), in NASA's Reliability-Centered Maintenance Guide for Facilities and Collateral Equipment, September 2008, Figure 4-5.</p>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container strip">
+    <h2>Built on the standards reliability teams already use.</h2>
+    <ul class="tile-tags">
+      <li>SAE JA1011 ● RCM</li><li>IEC 60812 ● FMEA</li><li>DoDI 4151.22 ● CBM+</li><li>DoDM 4151.25 ● RCM</li><li>OSHA ● 1910.119(j)</li><li>EPA ● 40 CFR 122.41(e)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One record, two kinds of excellence. <span>The history that cuts repeat failures is the same history an inspector asks to see. Capture it once.</span></h2>
+    </div>
+    <p class="twin-head" aria-hidden="true"><span>Operational excellence</span><span>Compliance excellence</span></p>
+    <ul class="twin">
+      <li>
+        <h3>Criticality score</h3>
+        <p class="twin-ops"><b>Operational excellence</b>Crew hours go to the assets whose failure costs the most, not to whichever one was loudest this week.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>Every interval has a reason on file, for the auditor who asks why this pump is inspected monthly and that one yearly.</p>
+      </li>
+      <li>
+        <h3>Failure history</h3>
+        <p class="twin-ops"><b>Operational excellence</b>Repeats show up by model, component, and cause, so the fix goes to the cause and not to another seal kit.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>OSHA wants process equipment inspected more often when operating experience shows the need. The history is that experience. 29 CFR 1910.119(j)(4)</p>
+      </li>
+      <li>
+        <h3>Inspection &amp; test record</h3>
+        <p class="twin-ops"><b>Operational excellence</b>An interval that keeps finding nothing can stretch. One that finds failures gets shorter, on evidence.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>The date, the person, the equipment's identifier, the test, and the result, all on one entry, as 1910.119(j)(4)(iv) asks.</p>
+      </li>
+      <li>
+        <h3>Closed work order</h3>
+        <p class="twin-ops"><b>Operational excellence</b>Hours, parts, and downtime by asset show which machine is costing you a crew.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>NPDES permits require treatment systems to be properly operated and maintained at all times. Closed work is how you show it. 40 CFR 122.41(e)</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Five questions, one strategy. <span>Ask them of each failure mode that matters, in order. The first yes picks the maintenance, and the answer stays on the asset.</span></h2>
+    </div>
+    {#- A plain reading of RCM's task selection, in its usual order: on-condition, scheduled, failure-finding, redesign, run to failure. Not a full SAE JA1011 study, and the FAQ says so. -#}
+    <ol class="gates">
+      <li>
+        <div class="gate-ask"><h3>Does it give a warning you can measure?</h3><p>Vibration, winding temperature, oil, flow, or amps that move before the failure does.</p></div>
+        <div class="gate-out"><p><b><i>Yes</i>Condition-based</b>Inspect or monitor often enough to catch the warning. A <a class="text-link" href="/telemetry">reading past its limit</a> opens the work.</p></div>
+      </li>
+      <li>
+        <div class="gate-ask"><h3>Does it wear out at a known age?</h3><p>Belts, brake pads, filters, and other simple parts usually do. Complex machines usually don't.</p></div>
+        <div class="gate-out"><p><b><i>Yes</i>Scheduled</b>Replace it by calendar, run hours, or mileage, before the age where failures climb.</p></div>
+      </li>
+      <li>
+        <div class="gate-ask"><h3>Could it fail without anyone noticing?</h3><p>A standby generator, a relay, or a backup pump can be dead for months before you need it.</p></div>
+        <div class="gate-out"><p><b><i>Yes</i>Failure-finding</b>Test it on an interval and record the result, because the first real demand is a bad time to find out.</p></div>
+      </li>
+      <li>
+        <div class="gate-ask"><h3>Would failure hurt someone, breach a permit, or stop the mission?</h3><p>And nothing above brings the risk down far enough.</p></div>
+        <div class="gate-out"><p><b><i>Yes</i>Redesign</b>Change the equipment, the duty, or the procedure. No amount of maintenance fixes a wrong pump.</p></div>
+      </li>
+      <li>
+        <div class="gate-ask"><h3>None of the above?</h3><p>Low cost, no safety or permit effect, and a spare within reach.</p></div>
+        <div class="gate-out"><p><b><i>Then</i>Run to failure, on purpose</b>Hold the spare, set the restoration target, and spend the crew's time elsewhere.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">A failure you can count. <span>“Pump down, fixed it” ends the call and teaches you nothing. A closing form with set choices turns each repair into evidence.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Coded where it happened</h3><p>The crew picks the component, the failure, and the cause in <a class="text-link" href="/trek">Trek</a>, at the wet well, with a photo. Offline if it has to be.</p></li>
+        <li><h3>Your codes, not ours</h3><p>Each <a class="text-link" href="/tasks">task type</a> has its own fields and closing form, so the list matches your equipment and stays short enough to use.</p></li>
+        <li><h3>Counted across the fleet</h3><p>Failures roll up by model, site, and cause in <a class="text-link" href="/reporting">Reporting</a>, and the worst actor is at the top of the list.</p></li>
+      </ul>
+    </div>
+    <div class="capability-media" data-nosnippet>
+      <div class="mock" role="img" aria-label="Closing form for a corrective work order on lift station pump LS-4: component impeller, failure loss of flow, cause ragging, found by high wet well alarm. Down at 2:10 AM, back in service at 11:40 AM, 9.5 hours. Fifth failure with this cause in 24 months, so a strategy review is opened.">
+        <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>LS-4 · Corrective work, closing form</p>
+        <div class="mock-body" aria-hidden="true">
+          <dl class="mock-fields mock-fields--filled">
+            <dt>Component</dt><dd>Impeller</dd>
+            <dt>Failure</dt><dd>Loss of flow</dd>
+            <dt>Cause</dt><dd><span class="mock-chip mock-chip--amber">Ragging</span></dd>
+            <dt>Found by</dt><dd>High wet well alarm</dd>
+            <dt>Down</dt><dd>2:10 AM to 11:40 AM · 9.5 h</dd>
+          </dl>
+          <p class="mock-label">Pattern</p>
+          <ul class="mock-rules mock-rules--flush">
+            <li class="is-match"><b>5th with this cause in 24 months</b><span>Strategy review opened</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Different equipment, same method. <span>The failure that matters changes from site to site. How you record it and act on it doesn't.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Water &amp; wastewater</h3><p>Lift stations, high-service pumps, blowers, and chlorine feed, where a failure becomes an overflow or a permit exceedance. <a class="text-link" href="/municipality">Explore municipalities</a></p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Power &amp; data centers</h3><p>Transformers, breakers, relays, UPS units, and standby generators, most of them silent until the day they're called on. <a class="text-link" href="/infrastructure">Explore infrastructure</a></p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense</h3><p>Ground equipment and installation systems. DoD treats RCM as the foundation of condition-based maintenance under DoDM 4151.25. <a class="text-link" href="/defense">Explore defense</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- A resource panel, as on /ldar: the two reliability guides in the Resources menu. -#}
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Start with one equipment class. <span>Our guides cover the rest of the program: the math, the roles, the spares, and what to have working by month twelve.</span></h2>
+      <ul class="statement-facts">
+        <li><h3>Water system reliability</h3><p>Availability, downtime, and the maintenance mix for wells, pump stations, treatment, and storage.</p></li>
+        <li><h3>Reliability engineering</h3><p>Ten phases for a fleet of identical units, written for oil &amp; gas and useful wherever you run many of one machine.</p></li>
+        <li><h3>Capital planning</h3><p>When the fix is a replacement, <a class="text-link" href="/capital-planning">rank it</a> by condition, criticality, and book value.</p></li>
+      </ul>
+      <div class="button-row">
+        <a class="button button--accent" href="/water-reliability">Read the water utility guide</a>
+        <a class="button button--outline" href="/reliability-engineering">Read the reliability guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What reliability engineers ask. <span>The short answers, before the demo.</span></h2>
+    </div>
+    <ol class="faq-stack">
+      <li class="faq-card" style="--i: 0">
+        <h3>Do we need a full RCM study first?</h3>
+        <p>No. Start with the few assets whose failure costs the most. SAE JA1011 sets the bar for calling a process RCM. A short review of five questions doesn't meet it, and still beats an interval no one can explain.</p>
+      </li>
+      <li class="faq-card" style="--i: 1">
+        <h3>How is this different from Work?</h3>
+        <p><a href="/work">Work</a> is the maintenance plan and the jobs it opens. Reliability is what the closed jobs teach you, and how the plan changes because of it. Both run on the same asset record.</p>
+      </li>
+      <li class="faq-card" style="--i: 2">
+        <h3>Where does MTBF come from?</h3>
+        <p>From the dates on corrective work orders, by asset or by model. You build the report once in <a href="/reporting">Reporting</a>, and it reads the live record after that.</p>
+      </li>
+      <li class="faq-card" style="--i: 3">
+        <h3>Our failure history is free text. Is it any use?</h3>
+        <p>Some of it. Bring an export of closed work orders from your CMMS and we will show you what maps to an asset, a date, and a cause. New failures are coded from the first day.</p>
+      </li>
+      <li class="faq-card" style="--i: 4">
+        <h3>Which plan includes it?</h3>
+        <p>Criticality and condition scoring start on Professional. Work orders, parts, telemetry, and workflow rules are on Enterprise. See <a href="/pricing">pricing</a>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

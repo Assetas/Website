@@ -19,11 +19,11 @@
       "label": "Programs",
       "url": "/programs",
       "intro": {
-        "title": "Compliance programs with a clock on them",
-        "text": "Survey rounds, repair deadlines, and the evidence behind them, on the same record as your assets.",
+        "title": "Programs for compliance and engineering",
+        "text": "Survey rounds, repair clocks, failure history, and capital plans, on the same record as your assets.",
         "more": "All programs"
       },
-      "groups": ["Environmental", "Well & pipeline integrity", "Process safety & health"],
+      "groups": ["Environmental", "Engineering", "Process safety & health"],
       "children": [
         { "label": "LDAR", "url": "/ldar", "icon": "menu/ldar.svg", "blurb": "Survey rounds and repair clocks", "group": "Environmental" },
         { "label": "SPCC", "url": "/spcc", "icon": "menu/spcc.svg", "blurb": "Berm checks and PE-ready plans", "group": "Environmental" },
@@ -31,8 +31,11 @@
         { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Incidents recorded under OSHA 1904", "group": "Process safety & health" },
         { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers and AEDs on schedule", "group": "Process safety & health" },
         { "label": "Remediation", "url": "/remediation", "icon": "menu/remediation.svg", "blurb": "Release sites, from lab to reclamation", "group": "Environmental" },
-        { "label": "Bradenhead", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "ECMC Rule 419 tests, ready for Form 17", "group": "Well & pipeline integrity" },
-        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "menu/pipeline-integrity.svg", "blurb": "Valves and anodes to 49 CFR 192 and 195", "group": "Well & pipeline integrity" },
+        { "label": "Asset Data Standards", "url": "/asset-data-standards", "icon": "menu/data-standards.svg", "blurb": "One reference data library for every class", "group": "Engineering" },
+        { "label": "Bradenhead", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "ECMC Rule 419 tests, ready for Form 17", "group": "Engineering" },
+        { "label": "Capital Planning", "url": "/capital-planning", "icon": "menu/capital-planning.svg", "blurb": "Condition and book value, ranked", "group": "Engineering" },
+        { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "menu/pipeline-integrity.svg", "blurb": "Valves and anodes to 49 CFR 192 and 195", "group": "Engineering" },
+        { "label": "Reliability", "url": "/reliability", "icon": "menu/reliability.svg", "blurb": "Failure codes, RCM, and MTBF by model", "group": "Engineering" },
         { "label": "Stormwater", "url": "/stormwater", "icon": "menu/stormwater.svg", "blurb": "BMP inspections and fixes per permit", "group": "Environmental" },
         { "label": "MOC", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Changes routed and approved under PSM", "group": "Process safety & health" },
         { "label": "PHA", "url": "/pha", "icon": "menu/pha.svg", "blurb": "From session to closed recommendations", "group": "Process safety & health" }

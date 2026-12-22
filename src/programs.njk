@@ -11,7 +11,7 @@ cta:
 ---
 {#- Overview of the Programs menu, the problem first. Order: blue hero; the clocks the rules set (spectrum stat row, one
     regulatory fact each from /health-safety, /pipeline-integrity, /stormwater and /pha, with their citations); LDAR, SPCC
-    and GHG (top cards); the eight more programs as plain cards, each opening with its page's problem (rail, auto-advancing);
+    and GHG (top cards); the eleven more programs as plain cards, each opening with its page's problem (rail, auto-advancing);
     the loop every program runs; Laramie Energy's quote and the client figures, each with its source (.story, as on
     /ldar); FAQ; closing band. Keep each card, fact, and figure in step with its page: the SPCC card follows /spcc's
     scope (every site that stores oil, not only oil & gas). -#}
@@ -74,10 +74,10 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Eight more programs, same record. <span>Safety, process safety, pipeline, and site programs on the assets you already track. Each one starts from the problem its rule creates.</span></h2>
+      <h2 class="headline-run">Eleven more programs, same record. <span>Safety, process safety, engineering, and site programs on the assets you already track. Each one starts from the problem it solves.</span></h2>
     </div>
     {#- One plain card per program page, each line opening with that page's own problem, then what Assetas does. -#}
-    <div class="rail rail--plain" role="group" aria-label="Eight more programs" data-rail-auto="4">
+    <div class="rail rail--plain" role="group" aria-label="Eleven more programs" data-rail-auto="4">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
@@ -106,16 +106,34 @@ cta:
           <a class="rail-card-go" href="/remediation"><span class="visually-hidden">Explore remediation</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/data-standards.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Asset Data Standards</h3>
+          <p>Five systems, five names for one pump. One reference data library sets the class, attributes, and units, and incoming records are checked against it.</p>
+          <a class="rail-card-go" href="/asset-data-standards"><span class="visually-hidden">Explore asset data standards</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/bradenhead.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Bradenhead</h3>
           <p>Hundreds of wells, one deadline each. Rule 419 tests scheduled per well, captured offline, and prepared as Form 17 data instead of retyped from paper.</p>
           <a class="rail-card-go" href="/bradenhead"><span class="visually-hidden">Explore bradenhead testing</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/capital-planning.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Capital Planning</h3>
+          <p>There's never enough for every asset. Condition, criticality, and book value on one record, ranked into a plan with the reason beside each line.</p>
+          <a class="rail-card-go" href="/capital-planning"><span class="visually-hidden">Explore capital planning</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/pipeline-integrity.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Pipeline Integrity</h3>
           <p>PHMSA sets a calendar-year rule and a maximum interval on every component. Valves, crossings, and anodes scheduled to 49 CFR 192 and 195, and a low reading opens a work order.</p>
           <a class="rail-card-go" href="/pipeline-integrity"><span class="visually-hidden">Explore pipeline integrity</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/reliability.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Reliability</h3>
+          <p>Most failures don't follow the calendar. Failures coded in the field, counted by model and cause, and each asset on the maintenance it has earned.</p>
+          <a class="rail-card-go" href="/reliability"><span class="visually-hidden">Explore reliability</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span>
@@ -187,7 +205,7 @@ cta:
     <div class="faq">
       <details>
         <summary>Which programs run on Assetas?</summary>
-        <div><p>Eleven: LDAR, SPCC, GHG reporting, health and safety, safety equipment, remediation, bradenhead testing, pipeline integrity, stormwater, management of change, and process hazard analysis. Each keeps its own rules and clocks on the same asset record.</p></div>
+        <div><p>Fourteen: LDAR, SPCC, GHG reporting, health and safety, safety equipment, remediation, asset data standards, bradenhead testing, capital planning, pipeline integrity, reliability, stormwater, management of change, and process hazard analysis. Each keeps its own rules and clocks on the same asset record.</p></div>
       </details>
       <details>
         <summary>Do LDAR and SPCC need separate systems?</summary>
