@@ -4,6 +4,17 @@ title: "Federal & State LDAR Rule Map | Assetas"
 description: "Federal and state LDAR rules by segment: NSPS OOOOa, OOOOb, KKK, GGGa, NESHAP CC and R, BLM 3179, PHMSA Part 192, Colorado Reg 7, CARB, and 20.2.50 NMAC."
 permalink: /ldar-rule-map.html
 pageClass: page--spacious
+resource:
+  kind: "Rule map"
+  cover: "LDAR rule map: federal and state rules by segment"
+  asOf: "December 2026"
+  format: "PDF, 6 pages"
+  covers: "Upstream, midstream, and downstream: NSPS, NESHAP, BLM, PHMSA, and 14 state programs"
+  pdf: /static/files/ldar-rule-map.pdf
+  toc:
+    - ["segments", "Rules by segment"]
+    - ["federal", "Federal rules"]
+    - ["state", "State rules"]
 cta:
   heading: "See your sites matched to the rules that reach them."
   text: "Thirty minutes on your sites, the rules that apply to them, and your survey records."
@@ -11,21 +22,24 @@ cta:
     button: "See how LDAR works"
     url: /ldar
 ---
-{#- Hidden reference page: not in the navigation, but in the sitemap; linked from /ldar (its stat row and its rule map panel, which
+{#- Resources rule map (Resources system: the resource hero with the guide's cover, then the download panel). In the
+    Resources menu; also linked from /ldar (its stat row and its rule map panel, which
     repeats the as-of month) and /programs. Static content as of
     December 14, 2026 (the hero shows the month and year): edit the rows, counts and dates here by hand, and recheck every status when you do.
-    The "Rules by segment" button links static/files/ldar-rule-map.pdf, the same tables as an Assetas reference guide:
+    The download panel (partials/resource-get.njk) links static/files/ldar-rule-map.pdf, the same tables as an Assetas reference guide:
     after any change to the tables or the as-of month, build and rerun `node tools/rule-map-pdf.mjs`, and commit the PDF. -#}
-<section class="hero hero--poster hero--product">
-  <div class="hero-bg" aria-hidden="true">
-    <img fetchpriority="high" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" alt="">
-  </div>
-  <div class="container">
-    <h1 class="headline-run">Where the leak survey meets the rulebook. <span>Federal and state LDAR rules by segment, as of December 2026.</span></h1>
+<section class="hero hero--light hero--resource">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where the leak survey meets the rulebook. <span>Federal and state LDAR rules by segment, as of December 2026.</span></h1>
+    </div>
+    <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
 </section>
 
-<section class="section">
+{% include "partials/resource-get.njk" %}
+
+<section class="section" id="segments">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Rules by segment. <span>Federal rules in force or being revised, and the states on this map that write their own. Many other states adopt the federal rules by reference.</span></h2>
@@ -36,7 +50,6 @@ cta:
       <li><p class="stat">4</p><p>federal LDAR rules reach downstream refineries and petrochemical plants. 11 states add their own.</p></li>
     </ul>
     <p class="note-ref">Subpart W (40 CFR 98.233(q)) turns leak survey results into reported emissions. EPA proposed in September 2025 to suspend it until reporting year 2034; reporting year 2025 reports are due March 10, 2027.</p>
-    <div class="button-row"><a class="button button--outline" href="/static/files/ldar-rule-map.pdf">Download the rule map (PDF)&nbsp;&#8599;</a></div>
   </div>
 </section>
 

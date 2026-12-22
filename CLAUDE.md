@@ -35,7 +35,10 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 | A price or tier feature | `partials/price-cards.njk`, the offers in `base.njk`, `_data/pricingCompare.json`, and the text of `/pricing` |
 | A Platform page added, renamed or moved in the menu | The card rails on home, `/assets` and `/platform`, which follow the menu's order |
 | `/ldar-rule-map`: a row or the as-of date | Recheck every rule's status, update the date on `/ldar`, build, and run `node tools/rule-map-pdf.mjs` |
-| `/spcc`: a rule map step or the as-of date | Build, and run `node tools/spcc-rule-map-pdf.mjs` |
+| `/spcc-rule-map`: a step, a clock or the as-of date | Update the date on `/spcc`, build, and run `node tools/spcc-rule-map-pdf.mjs` |
+| Any other Resources guide | Build, run `node tools/resource-pdf.mjs <slug>`, set the page count in its `resource.format`, and commit the PDF |
+| A register's data file (`_data/part98Inputs.json`, `emissionsInventory.json`, `pipelineRegister.json`) | Run `node tools/resource-xlsx.mjs <name>`, then the PDF as above |
+| A Resources guide added or renamed | Its `nav.json` entry; the `/resources` cards follow the menu |
 | A client quote | Every page that uses it: one quote, one wording |
 | A Trek version | Publish a `trek-v*` GitHub Release, then update `trekRelease` in `_data/site.js` |
 
@@ -53,7 +56,8 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 - **Motion:** `data-play-once` plays an element when it scrolls into view. `data-loop` adds a pause button; use it on any motion longer than 5 s (WCAG 2.2.2), and never hide the button while something moves. Without JS or with reduced motion, everything shows finished and still.
 - **Contact form:** posts to Web3Forms, whose key in `site.js` is public by design. Each field's `name` is its label in the email. Keep `email` (the reply-to), `botcheck` (the spam control), and the `?topic=` on the `/contact-thanks` redirect (LinkedIn counts demo requests by it).
 - **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and suggests pages. Keep URLs stable.
-- **Pages outside the menus:** `/design-system` is the visual reference (noindex). `/ldar-rule-map` is public, linked from `/ldar` and `/programs`.
+- **Pages outside the menus:** `/design-system` is the visual reference (noindex).
+- **Resources:** each guide sets a `resource` block in its front matter (kind, cover, asOf, format, covers, pdf, optional xlsx, landscape, toc); `partials/resource-get.njk` documents it. The page is the full guide and its PDF is the page printed (`tools/resource-pdf.mjs`), so write nothing for screen only that the reader would miss on paper. Every guide and download carries the same disclaimer: for information only, not advice, use at your own discretion.
 
 ## Design rules
 
@@ -66,8 +70,9 @@ A new page takes the system of its menu group. Start from the model page; `/desi
 | Home | home, `/industry` and its four pages, `/pricing`, `/contact`, `/about` | home | Navy: `.hero--engine` on home, `.hero--navy` elsewhere. White `.hero--light` on `/contact` and `/about` |
 | Program | `/programs`, its menu, and `/ldar-rule-map` | `/ldar` | `.hero--poster.hero--product`: a photo under a navy scrim. `/ghg` washes its photo blue; `/industrial-hygiene` is light gray (`.hero--sign`) |
 | Platform | `/platform` and its menu | `/assets` | White `.hero--light` with a real screen or a drawing, plus a per-page variant. Dark `.hero--night` on `/telemetry`, `/emissions` and `/trek`; navy `.hero--data` on `/reporting` |
+| Resources | `/resources` and its menu | `/reliability-engineering` | White `.hero--light.hero--resource` with the drawn cover of the guide's PDF (`partials/doc-cover.njk`), then `partials/resource-get.njk`: the download panel and the disclaimer |
 
-In all three:
+In all four:
 - `pageClass: page--spacious`. White sections, with at most one light gray band.
 - Every hero H1 and section head is a `.headline-run` (see Voice and tone), with no eyebrow or separate lead. Heroes share one type size and have no call-to-action button.
 - The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form) and `/about` (its game).

@@ -1,0 +1,88 @@
+---
+layout: layouts/base.njk
+title: "Compliance & Reliability Resources | Assetas"
+description: "Free rule maps, registers, and field guides: LDAR and SPCC rule maps, 40 CFR 98 inputs, state emissions inventories, pipeline integrity, and reliability."
+permalink: /resources.html
+pageClass: page--spacious
+resource:
+  kind: "Library"
+  cover: "Rule maps, registers, and field guides"
+  asOf: "December 2026"
+cta:
+  heading: "See a rule map become a working program."
+  text: "Thirty minutes on the rules your sites answer to and the records that prove it."
+  second:
+    button: "See the platform"
+    url: /platform
+---
+{#- Resources hub (Resources system): the landing page of the Resources menu. The hero's cover reads the `resource`
+    front matter above. The cards are built from nav.json (the Resources menu's children, in menu order) and each
+    page's own `resource` front matter (kind, asOf, format, xlsx), so a new guide only needs its menu entry and
+    its page: a page whose kind is "Field guide" lands in the guides group, any other kind in the rule maps and
+    registers group. Card art is the page's drawn cover (partials/doc-cover.njk), tinted by kind. -#}
+<section class="hero hero--light hero--resource">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where the rulebook meets the field record. <span>Free rule maps, registers, and field guides for operations, maintenance, and EHS teams, each with a PDF to keep.</span></h1>
+    </div>
+    <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
+  </div>
+</section>
+
+{%- macro cards(guides) %}
+<ul class="resource-cards">
+  {%- for item in nav.header %}{% if item.url == "/resources" %}
+  {%- for child in item.children %}
+  {%- for p in collections.all %}{% if (p.url | cleanUrl) == child.url and p.data.resource %}
+  {%- set r = p.data.resource %}
+  {%- set isGuide = r.kind == "Field guide" %}
+  {%- if isGuide == guides %}
+  <li class="resource-card{% if r.kind == 'Rule map' %} resource-card--map{% elif r.kind == 'Register' %} resource-card--register{% endif %}">
+    <div class="resource-card-art">{% set resource = r %}{% include "partials/doc-cover.njk" %}</div>
+    <div class="resource-card-body">
+      <p class="resource-card-kind">{{ r.kind }}</p>
+      <h3><a href="{{ child.url }}">{{ child.label }}</a></h3>
+      <p>{{ r.covers }}</p>
+      <p class="resource-card-formats">PDF{% if r.xlsx %} and Excel{% endif %} · Checked {{ r.asOf }}</p>
+    </div>
+  </li>
+  {%- endif %}
+  {%- endif %}{% endfor %}
+  {%- endfor %}
+  {%- endif %}{% endfor %}
+</ul>
+{%- endmacro %}
+
+<section class="section section--flush-top" id="rule-maps">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Rule maps and registers. <span>What the rules ask, rule by rule and state by state, with the citation and source for every row. The registers come as Excel workbooks too.</span></h2>
+    </div>
+    {{ cards(false) }}
+  </div>
+</section>
+
+<section class="section" id="guides">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Field guides. <span>How to run the program behind the rule: the roadmap, the roles, the math, and what good looks like at twelve months.</span></h2>
+    </div>
+    {{ cards(true) }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Built to be used, not gated. <span>No form between you and the download. Each guide is the page you're reading, printed.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Cited, row by row</h3><p>Every requirement names its citation and links the source we read, so you can check it against the current text in a minute.</p></li>
+      <li><h3>Dated</h3><p>Each guide shows the month we last checked it. Rules move; the date tells you how far to trust a row.</p></li>
+      <li><h3>Yours to adapt</h3><p>Print the PDF for the field, filter the Excel register by state or rule, and build your own checklists from either.</p></li>
+    </ul>
+    <p class="disclaimer" style="margin-top: var(--space-4)"><strong>For information only. Not legal, regulatory, engineering, or consulting advice.</strong> These resources summarize rules, standards, and practice as Assetas read them on the date each one shows. They create no advisory relationship, and you use them at your own discretion. Check the current text, your permits, and your own counsel, consultant, or engineer before you act on anything in them.</p>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

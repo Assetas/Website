@@ -94,6 +94,21 @@ if (footer && "IntersectionObserver" in window && !window.matchMedia("(prefers-r
   watch.observe(footer);
 }
 
+// Open on arrival: a link to an id inside a closed <details> (the /resources registers: state tiles link to rows in
+// groups that start closed) opens every <details> around it, on load and on each hash change, then scrolls to it.
+function openToHash() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  let opened = false;
+  for (let d = target.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) {
+    if (!d.open) { d.open = true; opened = true; }
+  }
+  if (opened) target.scrollIntoView();
+}
+openToHash();
+window.addEventListener("hashchange", openToHash);
+
 // Play once: an element with data-play-once is held at its first frame (.is-armed) and plays when it scrolls
 // into view (.is-in); its CSS decides what moves. Without this, or with reduced motion, it shows finished.
 const playOnce = document.querySelectorAll("[data-play-once]");

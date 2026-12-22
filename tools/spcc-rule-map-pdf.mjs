@@ -2,10 +2,11 @@
 // infographic style, drawn in Chromium so it uses Inter and the site's tokens.
 //
 // Usage: npm run build && node tools/spcc-rule-map-pdf.mjs
-//   Reads the built /spcc page in _site/, so build first (either environment). Rerun it whenever a rule map step, a
-//   clock in CLOCKS, or the as-of month on /spcc changes, then commit the PDF; /spcc's rule map section links it.
+//   Reads the built /spcc-rule-map page in _site/, so build first (either environment). Rerun it whenever a rule map
+//   step, a clock in CLOCKS, or the as-of month on /spcc-rule-map changes, then commit the PDF; /spcc-rule-map's
+//   download panel and /spcc's rule map panel link it.
 //
-// What it reads from /spcc: the rule map section (#rule-map): its as-of month ("as of <Month Year>" in the title's
+// What it reads from /spcc-rule-map: the rule map section (#rule-map): its as-of month ("as of <Month Year>" in the title's
 // <span>) and its nine steps (.rule-flow: number, citation, name, line). The four clocks, the phase labels over the
 // steps, the §112.20 card and the disclaimer live here, not on the page: if the steps change in number or order,
 // check PHASES; if a step's figure changes, check CLOCKS.
@@ -20,7 +21,7 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const pageFile = path.join(root, "_site/spcc.html");
+const pageFile = path.join(root, "_site/spcc-rule-map.html");
 const outFile = path.join(root, "src/static/files/spcc-rule-map.pdf");
 const font = (f) => "data:font/woff2;base64," + fs.readFileSync(path.join(root, "src/static/fonts", f)).toString("base64");
 const logo = "data:image/svg+xml;base64," + fs.readFileSync(path.join(root, "src/static/img/brand/assetas_logo_dark-bg.svg")).toString("base64");
@@ -45,7 +46,7 @@ const CLOCKS = [
 ].map(([stat, text, src]) => ({ stat, text, src }));
 
 if (!fs.existsSync(pageFile)) {
-  console.error("No _site/spcc.html: run `npm run build` first.");
+  console.error("No _site/spcc-rule-map.html: run `npm run build` first.");
   process.exit(1);
 }
 
@@ -150,7 +151,7 @@ await page.pdf({
   displayHeaderFooter: true,
   headerTemplate: "<span></span>",
   footerTemplate: `<div style="width:100%;margin:0 0.5in;display:flex;justify-content:space-between;font-family:Inter,Segoe UI,sans-serif;font-size:7pt;color:#4e5f80;">
-    <span>Assetas reference guide · SPCC rule map · ${esc(data.asOf)} · For information only, not legal or consulting advice · www.assetas.com/spcc</span>
+    <span>Assetas reference guide · SPCC rule map · ${esc(data.asOf)} · For information only, not legal or consulting advice · www.assetas.com/spcc-rule-map</span>
     <span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`,
 });
 await browser.close();

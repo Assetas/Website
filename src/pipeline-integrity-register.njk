@@ -1,0 +1,429 @@
+---
+layout: layouts/base.njk
+title: "Pipeline Integrity Register: 49 CFR 192 & 195 | Assetas"
+description: "PHMSA corrosion and integrity rules from 49 CFR 192 and 195, gathering Types A to R, and flowline rules in seven oil states, with intervals and records."
+permalink: /pipeline-integrity-register.html
+pageClass: page--spacious
+resource:
+  kind: "Register"
+  cover: "Pipeline integrity requirements register"
+  asOf: "December 2026"
+  format: "PDF, 36 pages"
+  covers: "49 CFR 192 and 195 corrosion and integrity rules, federal gathering lines, flowline and gathering rules in seven oil states, and who regulates in all 50"
+  pdf: /static/files/pipeline-integrity-register.pdf
+  xlsx: /static/files/pipeline-integrity-register.xlsx
+  landscape: true
+  toc:
+    - ["key", "How to read the register"]
+    - ["clocks", "The clocks that set the calendar"]
+    - ["repair", "From finding to fix"]
+    - ["federal", "Federal requirements"]
+    - ["gathering", "Gathering lines by type"]
+    - ["jurisdiction", "Who inspects where"]
+    - ["states", "Oil-state rules"]
+    - ["components", "Components to track"]
+    - ["sources", "Sources"]
+    - ["questions", "What integrity leads ask"]
+cta:
+  heading: "See your test stations and rectifiers on both clocks."
+  text: "Thirty minutes on your component list, your CP surveys, and the 49 CFR 192 and 195 intervals they run on."
+  second:
+    button: "Explore pipeline integrity"
+    url: /pipeline-integrity
+---
+{#- Resources register (Resources system, after /reliability-engineering), for integrity, corrosion, and compliance
+    leads at gathering, transmission, and hazardous liquid operators. Every table renders from
+    src/_data/pipelineRegister.json, which also feeds the Excel workbook (tools/resource-xlsx.mjs pipelineRegister).
+    The PDF is this page, printed landscape by tools/resource-pdf.mjs, which opens every .register group: after any
+    change, build, rerun both tools, and update `resource.format` if the page count moves.
+    Order: hero with the register's cover; download panel and contents; how to read it (counts, the Basis key); the
+    clocks (a .gantt of the longest gaps the rules allow, then the clock table); from finding to fix (remediation
+    clocks as a .rule-flow); the federal register (.register, one group per category, first open); gathering lines
+    (what applies by type, then the 18 federal gathering rows); who inspects where (tile map and the 51-row
+    jurisdiction table); oil-state rules (at a glance, the seven states in brief, then one group per state, each
+    <details> carrying the tile map's anchor #pi-xx); components to track (and where Assetas fits, in the words of
+    /pipeline-integrity only); sources; FAQ; closing band.
+    Anchors: tiles link to #pi-<state>. The seven researched states' groups carry #pi-co etc.; their jurisdiction rows
+    carry #pj-co etc. Every other state's jurisdiction row carries #pi-<state>, so every tile lands on a row.
+    Sources and checks: the federal rows come from Assetas's pipeline integrity requirements register (126 rows),
+    spot-checked against the eCFR (Title 49 up to date as of Dec 17, 2026) on Dec 21, 2026: 192.243(d), 192.461(f)-(i),
+    192.465(a)-(f), 192.473(c), 192.477, 192.481, 192.491, 192.903, 192.917(e)(2), 192.921(d)-(g), 192.939,
+    195.452(h) and (j), 195.573, 195.579, 195.583, 195.589, and for gathering 191.3, 192.8, 192.9, 195.11, 195.50.
+    Corrections made: GCC-13 dBuV to dBµV; GCC-20 adds the 192.473(c) remedial deadline (the earlier of 15 months after
+    the survey or 6 months after permits); CPT-12 adds the "where impractical" condition on 10 percent sampling;
+    GIM-01 states the PIR units and the natural gas factor; GIM-17 adds the 6-month extension and the CDA and low
+    stress footnotes of the 192.939 table; HLQ-23 adds the seam-integrity method rule and the 270- and 180-day variance
+    notices; HLQ-24 adds the 20 percent pressure reduction where no remaining-strength method applies; gathering rows
+    GA-04 to GA-06 add the subpart I sections Types A, B, and C are excused from. Citation links point to eCFR sections
+    (they pointed to Cornell LII); API 1104's link (a vendor preview PDF) now points to its incorporation in 192.7.
+    State rows: researched Dec 21, 2026 from official state text or the Cornell LII copy (each row's version says
+    which). PHMSA's Appendix F (CY2026) sets the jurisdiction table; regulator names appear only where Appendix F or
+    the state's rules name them. Unconfirmed items carry "Confirm with the agency"; rows marked "No state rule" are
+    findings. The 2011 NAPSR compendium rows of the source register are dropped. Standards incorporated by reference
+    are named, not reproduced. -#}
+{%- set reg = pipelineRegister %}
+{%- macro basisPill(b) -%}
+<span class="rule-status {{ 'rule-status--ok' if b == 'Regulatory' else ('rule-status--warn' if b == 'Standard' else 'rule-status--off') }}">{{ b }}</span>
+{%- endmacro %}
+<section class="hero hero--light hero--resource">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where the test station meets 49 CFR 192. <span>Every federal corrosion and integrity requirement for gas and liquid lines, the gathering rules by type, and the state rules that reach the lines PHMSA doesn't.</span></h1>
+    </div>
+    <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
+  </div>
+</section>
+
+{% include "partials/resource-get.njk" %}
+
+<section class="section" id="key">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Rules, standards, and practice, kept apart. <span>Every row names its citation and its basis, so you can tell what an inspector can cite from what is good engineering.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">{{ reg.federal | length }}</p><p>federal requirements from Parts 192 and 195, the standards they incorporate, and anode practice.</p></li>
+      <li><p class="stat">{{ reg.gathering | length }}</p><p>federal gathering rules: where gathering starts, Types A to R, and liquid gathering.</p></li>
+      <li><p class="stat">{{ reg.states | length }}</p><p>state rules for flowlines and gathering in {{ reg.stateMeta | length }} oil states, including where no rule exists.</p></li>
+      <li><p class="stat">{{ reg.jurisdiction | length }}</p><p>jurisdictions mapped to who inspects intrastate gas and hazardous liquid lines.</p></li>
+    </ul>
+    <ul class="feature-runs">
+      <li><h3>{{ basisPill("Regulatory") }}</h3><p>A federal or state rule with the force of law. {{ reg.basisCounts["Regulatory"] }} of the federal rows. An inspector can cite it.</p></li>
+      <li><h3>{{ basisPill("Standard") }}</h3><p>A consensus standard (ASME, API, AMPP). Binding only where a rule incorporates it, as 192.7 and 195.3 do for many.</p></li>
+      <li><h3>{{ basisPill("Industry practice") }}</h3><p>How the work is commonly done, such as anode life and sizing. Not required by rule; use it to defend a design.</p></li>
+      <li><h3>{{ basisPill("Guidance") }}</h3><p>Published agency guidance, such as the USACE cathodic protection manual. Useful context, never a citation.</p></li>
+    </ul>
+    <p class="note-ref">Each row gives an ID, the requirement, its detail and thresholds, the timing, the record that proves it, the citation, and a link to the source. The Excel register carries the same rows, ready to filter by line type, state, or basis.</p>
+  </div>
+</section>
+
+<section class="section" id="clocks">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Two clocks on every task. <span>A count per calendar year and a maximum gap between tasks. Miss either one and the task is late. These are the longest gaps the rules allow.</span></h2>
+    </div>
+    {#- Months on a 120-month scale; labels sit just past each bar, so the longest bar stays under 80% of the track. -#}
+    <figure class="gantt" style="--span: 120; --tick: 24" data-play-once>
+      <ol>
+        <li style="--i: 0"><span class="gantt-name">Rectifiers and critical bonds</span><span class="gantt-track" style="--from: 0; --to: 2.5"><span class="gantt-bar"></span><span class="gantt-when">2½ mo</span></span></li>
+        <li style="--i: 1"><span class="gantt-name">Internal corrosion coupons</span><span class="gantt-track" style="--from: 0; --to: 7.5"><span class="gantt-bar"></span><span class="gantt-when">7½ mo</span></span></li>
+        <li style="--i: 2" class="is-key"><span class="gantt-name">CP survey of protected pipe</span><span class="gantt-track" style="--from: 0; --to: 15"><span class="gantt-bar"></span><span class="gantt-when">15 mo</span></span></li>
+        <li style="--i: 3"><span class="gantt-name">Other bonds, remote rectifier visits</span><span class="gantt-track" style="--from: 0; --to: 15"><span class="gantt-bar"></span><span class="gantt-when">15 mo</span></span></li>
+        <li style="--i: 4"><span class="gantt-name">Liquid HCA risk-factor check</span><span class="gantt-track" style="--from: 0; --to: 15"><span class="gantt-bar"></span><span class="gantt-when">15 mo</span></span></li>
+        <li style="--i: 5"><span class="gantt-name">Atmospheric corrosion, onshore</span><span class="gantt-track" style="--from: 0; --to: 39"><span class="gantt-bar"></span><span class="gantt-when">39 mo</span></span></li>
+        <li style="--i: 6"><span class="gantt-name">Unprotected pipe reevaluation</span><span class="gantt-track" style="--from: 0; --to: 39"><span class="gantt-bar"></span><span class="gantt-when">39 mo</span></span></li>
+        <li style="--i: 7"><span class="gantt-name">Liquid IM reassessment</span><span class="gantt-track" style="--from: 0; --to: 68"><span class="gantt-bar"></span><span class="gantt-when">68 mo</span></span></li>
+        <li style="--i: 8"><span class="gantt-name">Gas IM reassessment</span><span class="gantt-track" style="--from: 0; --to: 84"><span class="gantt-bar"></span><span class="gantt-when">7 yr</span></span></li>
+        <li style="--i: 9"><span class="gantt-name">Cyclic fatigue revalidation</span><span class="gantt-track" style="--from: 0; --to: 90"><span class="gantt-bar"></span><span class="gantt-when">90 mo</span></span></li>
+      </ol>
+      <div class="gantt-scale" aria-hidden="true"><span></span><span><span>0</span><span>24</span><span>48</span><span>72</span><span>96</span><span>120 mo</span></span></div>
+      <figcaption>Maximum gap between tasks, in months. The amber bar is the one every protected line owes: the annual CP survey.</figcaption>
+    </figure>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">Task</th><th scope="col">Calendar rule</th><th scope="col">Maximum gap</th><th scope="col">Gas, Part 192</th><th scope="col">Liquid, Part 195</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>CP survey of protected pipe</strong></td><td>Once each calendar year</td><td>15 months</td><td><code class="cite">192.465(a)</code></td><td><code class="cite">195.573(a)(1)</code></td></tr>
+          <tr><td class="rule-name"><strong>Rectifier checks</strong></td><td>Six times each calendar year</td><td>2½ months</td><td><code class="cite">192.465(b)(1)</code></td><td><code class="cite">195.573(c)</code></td></tr>
+          <tr><td class="rule-name"><strong>Remotely read rectifiers, site visit</strong></td><td>Once each calendar year</td><td>15 months</td><td><code class="cite">192.465(b)(2)</code></td><td>None</td></tr>
+          <tr><td class="rule-name"><strong>Diodes, reverse current switches, critical bonds</strong></td><td>Six times each calendar year</td><td>2½ months</td><td><code class="cite">192.465(c)</code></td><td><code class="cite">195.573(c)</code></td></tr>
+          <tr><td class="rule-name"><strong>Other interference bonds</strong></td><td>Once each calendar year</td><td>15 months</td><td><code class="cite">192.465(c)</code></td><td><code class="cite">195.573(c)</code></td></tr>
+          <tr><td class="rule-name"><strong>Internal corrosion coupons</strong></td><td>Twice each calendar year</td><td>7½ months</td><td><code class="cite">192.477</code></td><td><code class="cite">195.579(b)(3)</code></td></tr>
+          <tr><td class="rule-name"><strong>Atmospheric corrosion, onshore</strong></td><td>Once every 3 calendar years</td><td>39 months</td><td><code class="cite">192.481(a)(1)</code></td><td><code class="cite">195.583(a)</code></td></tr>
+          <tr><td class="rule-name"><strong>Atmospheric corrosion, offshore</strong></td><td>Once each calendar year</td><td>15 months</td><td><code class="cite">192.481(a)(3)</code></td><td><code class="cite">195.583(a)</code></td></tr>
+          <tr><td class="rule-name"><strong>Unprotected pipe reevaluation</strong></td><td>Every 3 years (3 calendar years for liquid)</td><td>39 months</td><td><code class="cite">192.465(e)</code></td><td><code class="cite">195.573(b)</code></td></tr>
+          <tr><td class="rule-name"><strong>HCA risk factors (liquid)</strong></td><td>At least annually</td><td>15 months</td><td>None</td><td><code class="cite">195.452(j)(2)</code></td></tr>
+          <tr><td class="rule-name"><strong>IM reassessment</strong></td><td>Gas: 7 calendar years, longer only with CDA. Liquid: 5-year intervals</td><td>Liquid: 68 months</td><td><code class="cite">192.939</code></td><td><code class="cite">195.452(j)(3)</code></td></tr>
+          <tr><td class="rule-name"><strong>Cyclic fatigue analysis (gas IM)</strong></td><td>Every 7 calendar years</td><td>90 months</td><td><code class="cite">192.917(e)(2)</code></td><td>None</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">A survey done in January and again in December of the next year meets the calendar rule and breaks the 15-month gap. Track both dates per test station, rectifier, and bond, not per line.</p>
+  </div>
+</section>
+
+<section class="section" id="repair">
+  <div class="container">
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">From finding to fix. <span>Most remediation clocks start at the test that found the problem, not the day someone reads the report.</span></h2>
+      <ol class="rule-flow" data-play-once>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>192.465(d)</span></p><h3>Low CP on gas transmission</h3><p>Remedial plan and permits within 6 months. Done by the earliest of the next test, 15 months, or 6 months after permits. Other gas lines: promptly.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>192.465(f)</span></p><h3>Low reading at a test station</h3><p>Find the cause. If it is systemic, run a close interval survey both ways at about 5 ft, current interrupted, then confirm protection is restored.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>192.461(f)–(h)</span></p><h3>Coating after a backfill</h3><p>1,000 ft or more of backfill: DCVG or ACVG within 6 months. Severe damage (over 60% DCVG, 70 dBµV ACVG) repaired within 6 months.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>192.473(c)</span></p><h3>AC interference</h3><p>100 A/m² or more: a remedial plan, permits within 6 months, and the fix within 15 months of the survey or 6 months after permits.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>195.452(h)</span></p><h3>Liquid anomalies in an HCA</h3><p>Discovery within 180 days of the assessment. Then immediate, 60-day, or 180-day conditions, with pressure reduced or the line shut down for immediate ones.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>192.491, 195.589</span></p><h3>Keep the proof</h3><p>Test records for 5 years at least. Annual CP surveys and unprotected pipe evaluations for the life of the pipeline, as are gas CP and anode maps. Liquid maps stay current.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="federal">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">{{ reg.federal | length }} federal requirements in {{ reg.groups | length }} groups. <span>Parts 192 and 195 as the eCFR read on December 17, 2026, the standards they incorporate, and the anode practice they leave to you.</span></h2>
+    </div>
+    <div class="register">
+      {%- for g in reg.groups %}
+      <details{% if loop.first %} open{% endif %} id="fed-{{ g.key }}">
+        <summary>{{ g.name }} <small>{{ g.count }} rows · {{ g.scope }}</small></summary>
+        <div class="rule-table">
+          <table>
+            <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Detail and threshold</th><th scope="col">Timing</th><th scope="col">Record or evidence</th><th scope="col">Basis</th><th scope="col">Citation</th></tr></thead>
+            <tbody>
+              {%- for r in reg.federal %}{% if r.group == g.key %}
+              <tr>
+                <td class="rule-id">{{ r.id }}</td>
+                <td class="rule-name"><strong>{{ r.topic }}</strong>{{ r.requirement }}<p class="rule-note">Applies to: {{ r.appliesTo }}</p></td>
+                <td class="rule-what">{{ r.detail }}</td>
+                <td>{{ r.timing }}</td>
+                <td>{{ r.record }}</td>
+                <td>{{ basisPill(r.basis) }}</td>
+                <td class="rule-src">{% if r.url %}<a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.citation }}&nbsp;↗</a>{% else %}{{ r.citation }}{% endif %}</td>
+              </tr>
+              {%- endif %}{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {%- endfor %}
+    </div>
+    <p class="note-ref">Standards incorporated by reference, such as AMPP (NACE) SP0169, SP0502, SP0204, and SP0102, API 1163 and 1104, and ASME B31.8S, are named here, not reproduced. Buy the current editions, and check which edition 192.7 and 195.3 incorporate.</p>
+  </div>
+</section>
+
+<section class="section" id="gathering">
+  <div class="container">
+    <div class="section-head section-head--run section-head--wide">
+      <h2 class="headline-run">Gathering is regulated by type. <span>Location, diameter, and stress decide which Part 192 or 195 duties a gathering line carries. Production flowlines carry none: they answer to the state.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <caption class="visually-hidden">Federal duties by gathering line type</caption>
+        <thead>
+          <tr>
+            <th scope="col">Line type</th>
+            {%- for c in reg.gatheringMatrix.columns %}<th scope="col" class="rule-seg">{{ c }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in reg.gatheringMatrix.rows %}
+          <tr>
+            <td class="rule-name"><strong>{{ row.type }}</strong>{{ row.scope }}<p class="rule-note">{{ row.cite }}</p></td>
+            {%- for v in row.cells %}
+            <td class="rule-seg">{% if v == 1 %}<span class="rule-dot is-on" aria-hidden="true"></span><span class="visually-hidden">Yes</span>{% elif v == 2 %}<span class="rule-dot is-on" aria-hidden="true"></span><p class="rule-note">Partly</p>{% else %}<span class="rule-dot" aria-hidden="true"></span><span class="visually-hidden">No</span>{% endif %}</td>
+            {%- endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    {%- for n in reg.gatheringMatrix.notes %}
+    <p class="note-ref">{{ n }}</p>
+    {%- endfor %}
+    <div class="register" style="margin-top: var(--space-4)">
+      <details open id="gathering-rules">
+        <summary>Federal gathering rules <small>{{ reg.gathering | length }} rows · 49 CFR 191, 192.8, 192.9, 195.1, 195.11, 195.15</small></summary>
+        <div class="rule-table">
+          <table>
+            <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Detail and threshold</th><th scope="col">Timing</th><th scope="col">Record or evidence</th><th scope="col">Citation</th></tr></thead>
+            <tbody>
+              {%- for r in reg.gathering %}
+              <tr>
+                <td class="rule-id">{{ r.id }}</td>
+                <td class="rule-name"><strong>{{ r.topic }}</strong>{{ r.requirement }}<p class="rule-note">Applies to: {{ r.appliesTo }}</p></td>
+                <td class="rule-what">{{ r.detail }}</td>
+                <td>{{ r.timing }}</td>
+                <td>{{ r.record }}</td>
+                <td class="rule-src"><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.citation }}&nbsp;↗</a></td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="jurisdiction">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Who inspects your intrastate lines. <span>PHMSA's CY2026 certification list, state by state. Pick a state to jump to its row, or to its rules where this register has them.</span></h2>
+    </div>
+    {%- set tileTone = reg.tones %}
+    {%- set tileKey = reg.toneKey %}
+    {%- set tileHref = "#pi-" %}
+    {%- set tileLabel = "Pipeline safety jurisdiction by state" %}
+    {% include "partials/tile-map.njk" %}
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">State</th><th scope="col">Regulator</th><th scope="col">Gas</th><th scope="col">Hazardous liquid</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          {%- for j in reg.jurisdiction %}
+          <tr id="{{ j.anchor }}">
+            <td class="rule-name"><strong>{{ j.state }}</strong></td>
+            <td>{{ j.regulator }}</td>
+            <td><span class="rule-status {{ 'rule-status--ok' if j.gas != 'PHMSA' else 'rule-status--off' }}">{{ j.gas }}</span></td>
+            <td><span class="rule-status {{ 'rule-status--ok' if j.liquid != 'PHMSA' else 'rule-status--off' }}">{{ j.liquid }}</span></td>
+            <td class="rule-what">{{ j.notes }}{% if j.researched %} <a href="#pi-{{ j.code | lower }}">See the {{ j.state }} rules</a>{% endif %}</td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">Certification under 49 U.S.C. 60105 lets a state inspect and enforce the federal rules on intrastate lines. Under a 60106 agreement, listed here only for municipal gas operators in California, Colorado, and Virginia, the state inspects and PHMSA enforces. Certification covers only what the state agency has jurisdiction over: it does not mean the state regulates gathering or flowlines. Where the regulator reads “State pipeline safety program”, PHMSA's list does not name the agency; check the state's own site. Source: <a href="https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2026-11/2026-Appendix-F-State-Program-Certification-Agreement-Status.pdf" target="_blank" rel="noopener">PHMSA Appendix F, CY2026&nbsp;↗</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="states">
+  <div class="container">
+    <div class="section-head section-head--run section-head--wide">
+      <h2 class="headline-run">Seven oil states, read rule by rule. <span>Flowlines and non-DOT gathering sit below PHMSA's reach, so the state decides what they owe. Where a state has no rule on a topic, the register says so.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <caption class="visually-hidden">State rules for flowlines and non-DOT gathering, at a glance</caption>
+        <thead>
+          <tr>
+            <th scope="col">Flowlines and non-DOT gathering</th>
+            {%- for c in reg.stateGlance.columns %}<th scope="col" class="rule-seg">{{ c }}</th>{% endfor %}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row in reg.stateGlance.rows %}
+          <tr>
+            <td class="rule-name"><strong><a href="#pi-{{ row.code | lower }}">{{ row.name }}</a></strong></td>
+            {%- for c in row.cells %}
+            <td class="rule-seg"><span class="rule-dot{% if c[0] %} is-on{% endif %}" aria-hidden="true"></span><p class="rule-note">{{ ['No', 'Yes', 'Partly'][c[0]] }} · {{ c[1] }}</p></td>
+            {%- endfor %}
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">Partly: the state rule covers some of these lines, such as crude and produced water gathering but not flowlines (North Dakota), unconventional-well lines only (Pennsylvania), or gas gathering only (New Mexico). The IDs point to the rows below. Lines PHMSA regulates follow the federal rows in every state.</p>
+    <ul class="feature-runs" style="margin-top: var(--space-5)">
+      {%- for m in reg.stateMeta %}
+      <li><h3><a href="#pi-{{ m.code | lower }}">{{ m.name }}</a></h3><p>{{ m.summary }}</p></li>
+      {%- endfor %}
+    </ul>
+    <div class="register" style="margin-top: var(--space-5)">
+      {%- for m in reg.stateMeta %}
+      <details{% if loop.first %} open{% endif %} id="pi-{{ m.code | lower }}">
+        <summary>{{ m.name }} <small>{{ m.count }} rows · {{ m.agencies }}</small></summary>
+        <div class="rule-table">
+          <table>
+            <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Detail and threshold</th><th scope="col">Timing</th><th scope="col">Record or evidence</th><th scope="col">Agency</th><th scope="col">Citation</th></tr></thead>
+            <tbody>
+              {%- for r in reg.states %}{% if r.state == m.code %}
+              <tr>
+                <td class="rule-id">{{ r.id }}</td>
+                <td class="rule-name">{% if r.finding %}<span class="rule-status rule-status--off">No state rule</span>{% endif %}<strong>{{ r.topic }}</strong>{{ r.requirement }}<p class="rule-note">Applies to: {{ r.appliesTo }}</p></td>
+                <td class="rule-what">{{ r.detail }}{% if r.confirm %}<p class="rule-note"><span class="rule-status rule-status--warn">Confirm with the agency</span> {{ r.confirm }}</p>{% endif %}</td>
+                <td>{{ r.timing }}</td>
+                <td>{{ r.record }}</td>
+                <td>{{ r.agency }}</td>
+                <td class="rule-src">{{ r.citation }}{% for u in r.urls %}<a href="{{ u }}" target="_blank" rel="noopener">Source{% if r.urls | length > 1 %} {{ loop.index }}{% endif %}&nbsp;↗</a>{% endfor %}</td>
+              </tr>
+              {%- endif %}{% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {%- endfor %}
+    </div>
+    <p class="note-ref">State rows were read on December 21, 2026 from each agency's published rules, or from the Cornell LII copy where the official site refused automated access; the Excel register gives the version read for every row. Federal amendments reach adopting states on their own schedule (Pennsylvania 60 days after the federal effective date).</p>
+  </div>
+</section>
+
+<section class="section" id="components">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What to hold on the asset record. <span>{{ reg.components | length }} component types and the attributes an integrity program draws on, each tied to the rule that asks for it.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <thead><tr><th scope="col">Component</th><th scope="col">What to hold on the record</th><th scope="col">Group</th><th scope="col">Related rule</th></tr></thead>
+        <tbody>
+          {%- for c in reg.components %}
+          <tr>
+            <td class="rule-name"><strong>{{ c.component }}</strong></td>
+            <td class="rule-what">{{ c.attributes }}</td>
+            <td>{{ c.group }}</td>
+            <td><code class="cite">{{ c.related }}</code></td>
+          </tr>
+          {%- endfor %}
+        </tbody>
+      </table>
+    </div>
+    <ul class="feature-runs" style="margin-top: var(--space-5)">
+      <li><h3>One component registry</h3><p>In Assetas, valves, crossings, test stations, and anodes are located by line, station, and GPS.</p></li>
+      <li><h3>Both clocks tracked</h3><p>Calendar-year and maximum-interval deadlines run per component, so nothing lapses.</p></li>
+      <li><h3>Ready for the PHMSA inspector</h3><p>Readings, criteria, and remedial actions export by line, segment, or date range. <a href="/pipeline-integrity">See Pipeline Integrity</a></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every row traces to a source. <span>The rule text, the standard, or the agency page the row was read from, with what each one supports.</span></h2>
+    </div>
+    <div class="register">
+      <details open>
+        <summary>Sources <small>{{ reg.sources | length }} documents</small></summary>
+        <div class="rule-table">
+          <table>
+            <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">What it supports</th></tr></thead>
+            <tbody>
+              {%- for s in reg.sources %}
+              <tr>
+                <td class="rule-id">{{ s.n }}</td>
+                <td class="rule-src"><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.source }}&nbsp;↗</a></td>
+                <td class="rule-what">{{ s.supports }}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="questions">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What integrity leads ask. <span>Short answers on scope, gathering, and how current the register is.</span></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Does PHMSA regulate our production flowlines?</summary>
+        <div><p>No. Part 192 gathering begins where API RP 80, as limited by 192.8(a), says production ends, and 195.1(b)(8) excepts onshore production, flow lines included. Flowlines answer to the state: Colorado has a full flowline program; Oklahoma and Wyoming reach flowlines mainly through spill reporting.</p></div>
+      </details>
+      <details>
+        <summary>What do we owe on Type R gathering?</summary>
+        <div><p>Part 191 reporting only: an OPID, incident notice within 1 hour, a written incident report on Form PHMSA F 7100.2-2 within 30 days, and an annual report on F 7100.2-3 by March 15. No Part 192 safety duties, though a state can add its own, as Texas does with permits and fees.</p></div>
+      </details>
+      <details>
+        <summary>Which CP criterion applies?</summary>
+        <div><p>For gas, Appendix D to Part 192: −0.85 V to copper-copper sulfate, a 300 mV shift, or 100 mV of polarization, with IR drop considered. For liquids, the AMPP (NACE) SP0169 criteria that 195.571 incorporates. Record which criterion each reading was judged against.</p></div>
+      </details>
+      <details>
+        <summary>Does state certification mean the state regulates our gathering?</summary>
+        <div><p>Not by itself. Certification covers what the state agency has jurisdiction over. California's PUC excludes non-utility gathering, and Oklahoma and Pennsylvania can't be stricter than the federal rules. Read the state's own rules, starting with the seven above.</p></div>
+      </details>
+      <details>
+        <summary>How current is this?</summary>
+        <div><p>Federal rows were checked against the eCFR as of December 17, 2026, and state rows were read on December 21, 2026. Rows marked “Confirm with the agency” could not be checked against the official text. Check the current rule before you act on any row.</p></div>
+      </details>
+      <details>
+        <summary>Can we work from the spreadsheet?</summary>
+        <div><p>Yes. The Excel register holds every table on this page, with IDs, basis, citations, and source links, ready to filter by line type, state, or interval. Use it as a checklist against your own procedures and component list.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

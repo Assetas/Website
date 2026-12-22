@@ -63,6 +63,25 @@
         { "label": "Workflows", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items" }
       ]
     },
+    {
+      "label": "Resources",
+      "url": "/resources",
+      "intro": {
+        "title": "Rule maps, registers, and field guides",
+        "text": "Free references for operations, maintenance, and EHS teams, each with a PDF to keep.",
+        "more": "All resources"
+      },
+      "children": [
+        { "label": "Digital Inspections", "url": "/digital-inspection-program", "icon": "menu/roadmap.svg", "blurb": "A 90-day plan from paper to closed loop" },
+        { "label": "Emissions Inventories", "url": "/emissions-inventory-requirements", "icon": "menu/inventory.svg", "blurb": "Annual inventory rules in all 50 states" },
+        { "label": "GHG Asset Registry", "url": "/ghg-asset-registry", "icon": "menu/registry.svg", "blurb": "40 CFR 98 inputs mapped to the asset" },
+        { "label": "LDAR Rule Map", "url": "/ldar-rule-map", "icon": "menu/ldar.svg", "blurb": "Federal and state leak rules by segment" },
+        { "label": "Pipeline Integrity Register", "url": "/pipeline-integrity-register", "icon": "menu/pipeline-integrity.svg", "blurb": "49 CFR 192 and 195, plus state gathering rules" },
+        { "label": "Reliability Engineering", "url": "/reliability-engineering", "icon": "menu/reliability.svg", "blurb": "Ten phases for upstream and midstream fleets" },
+        { "label": "SPCC Rule Map", "url": "/spcc-rule-map", "icon": "menu/spcc.svg", "blurb": "40 CFR 112 in nine steps" },
+        { "label": "Water System Reliability", "url": "/water-reliability", "icon": "menu/water-reliability.svg", "blurb": "Availability and downtime for water utilities" }
+      ]
+    },
     { "label": "Pricing", "url": "/pricing" },
     { "label": "Contact", "url": "/contact" }
   ],
@@ -101,6 +120,7 @@
       "heading": "Company",
       "links": [
         { "label": "About", "url": "/about" },
+        { "label": "Resources", "url": "/resources" },
         { "label": "Pricing", "url": "/pricing" },
         { "label": "Contact", "url": "/contact" },
         { "label": "Book a demo", "url": "/contact?topic=demo#contact" }

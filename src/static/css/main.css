@@ -145,6 +145,12 @@ a { color: inherit; }
   .nav-actions .link-signin { color: var(--color-text); text-align: center; }
 }
 
+/* Desktop between 64rem and 88rem: five menus plus Pricing and Contact fill the bar, so the items sit closer
+   (smaller side padding, less lead-in after the logo) and the whole row still fits at 64rem. */
+@media (min-width: 64rem) and (max-width: 87.99rem) {
+  .site-nav.site-nav { padding-left: 1.5%; gap: var(--space-2); }
+  .site-nav .nav-top { padding: 0 0.55rem; gap: 0.35rem; }
+}
 /* Desktop: mega panel */
 @media (min-width: 64rem) {
   .header-inner { min-height: 5rem; align-items: stretch; }
@@ -2335,7 +2341,7 @@ main > .cta-band--grid:last-child::after {
 @keyframes tw-story { 0%, 60% { opacity: 0; } 64%, 96% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes tw-finding { 0%, 64% { opacity: 0; transform: translateX(-6px); } 68%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; } }
 
-/* Spacious rhythm (front matter pageClass: page--spacious; on every page in the three page systems, not yet the base rhythm):
+/* Spacious rhythm (front matter pageClass: page--spacious; on every page in the four page systems, not yet the base rhythm):
    fluid section padding that grows to 128px on wide screens, 160px for the hero, dark band and closing
    band, a thinner band for the logo strip, and more room under each section head. */
 .page--spacious .section { padding-block: var(--space-section); }
@@ -5002,6 +5008,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 2.5em 2.5em, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 2.5em 2.5em,
     radial-gradient(18em 10em at 85% 20%, var(--color-brand-glow), transparent 70%), linear-gradient(170deg, var(--color-dark), var(--color-dark-deep)); }
 .doc-cover-band img { display: block; width: 6.5em; height: auto; }
+.doc-cover .doc-cover-band p { color: var(--color-on-fill); }  /* outranks .hero--light p in the resource hero */
+.doc-cover .doc-cover-band .doc-cover-kicker { color: var(--color-on-dark); }
+.doc-cover p.doc-cover-foot { color: var(--color-muted); }
 .doc-cover-kicker { display: flex; align-items: center; gap: 0.6em; margin: 1.6em 0 0; font-weight: 600; color: var(--color-on-dark); }
 .doc-cover-kicker::before { content: ""; width: 1.8em; height: 0.25em; border-radius: 2px; background: var(--color-amber); }
 .doc-cover-title { margin: 0.6em 0 0; font-size: 1.75em; line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-wrap: balance; }
@@ -5016,7 +5025,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    PDF carry the same disclaimer text, from this partial and from tools/resource-pdf.mjs. */
 .resource-get { display: grid; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); }
 @media (min-width: 64rem) { .resource-get { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: center; } }
-.resource-meta { display: grid; gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); margin: 0; }
+.resource-meta { display: grid; gap: var(--space-2) var(--space-3); grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); margin: 0; }
 .resource-meta div { min-width: 0; padding-top: var(--space-2); border-top: 1px solid var(--color-border); }
 .resource-meta dt { font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); }
 .resource-meta dd { margin: 0.3rem 0 0; color: var(--color-text); font-size: var(--text-small); line-height: 1.45; }
@@ -5069,15 +5078,21 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 48rem) { .gantt li, .gantt-scale { grid-template-columns: 15rem minmax(0, 1fr); } }
 .gantt-name { font-size: var(--text-small); font-weight: 600; color: var(--color-text); line-height: 1.3; }
 .gantt-track { position: relative; height: 1.9rem; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px calc(100% * var(--tick) / var(--span))); }
-.gantt-bar { position: absolute; top: 0.2rem; bottom: 0.2rem; left: calc(100% * var(--from) / var(--span)); width: calc(100% * (var(--to) - var(--from)) / var(--span)); min-width: 2.5rem; display: flex; align-items: center; padding-inline: 0.6rem; border-radius: var(--radius-pill); background: var(--color-brand-muted); color: var(--color-on-fill); font-size: var(--text-label); font-weight: 600; white-space: nowrap; transform-origin: left; }
-.gantt li.is-key .gantt-bar { background: var(--color-amber); color: var(--color-text); }
+.gantt-bar { position: absolute; top: 0.2rem; bottom: 0.2rem; left: calc(100% * var(--from) / var(--span)); width: calc(100% * (var(--to) - var(--from)) / var(--span)); min-width: 0.6rem; border-radius: var(--radius-pill); background: var(--color-brand-muted); transform-origin: left; }
+/* The label: just past the bar end, in muted text; a bar that runs to the end of the scale (.is-ongoing) carries it inside, on a navy pill. */
+.gantt-when { position: absolute; top: 50%; left: calc(100% * var(--to) / var(--span) + 0.5rem); transform: translateY(-50%); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); white-space: nowrap; }
+.gantt li.is-ongoing .gantt-when { left: calc(100% * var(--from) / var(--span) + 0.4rem); padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-dark); color: var(--color-on-fill); }
+.gantt li.is-key .gantt-bar { background: var(--color-amber); }
+.gantt li.is-key .gantt-when { color: var(--color-text); }
+.gantt li.is-end .gantt-when { left: auto; right: calc(100% - 100% * var(--from) / var(--span) + 0.5rem); }  /* a bar that ends at the scale's end: its label before the bar instead */
 .gantt li.is-ongoing .gantt-bar { background: repeating-linear-gradient(135deg, var(--color-brand-muted) 0 8px, var(--color-dark) 8px 16px); }
-.gantt-bar.is-end { justify-content: flex-end; }  /* a bar near the right edge: its label inside, at its end */
 .gantt-scale { margin-top: var(--space-2); }
 .gantt-scale > span:last-child { display: flex; justify-content: space-between; font-size: var(--text-label); color: var(--color-muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 47.99rem) { .gantt-scale > span:first-child { display: none; } }
 .gantt figcaption { margin-top: var(--space-2); font-size: var(--text-note); color: var(--color-muted); }
 .gantt.is-armed .gantt-bar { transform: scaleX(0); }
+.gantt.is-armed .gantt-when { opacity: 0; }
+.gantt.is-armed.is-in .gantt-when { opacity: 1; transition: opacity 0.4s var(--ease) calc(var(--i, 0) * 120ms + 0.5s); }
 .gantt.is-armed.is-in .gantt-bar { transform: none; transition: transform 0.7s var(--ease) calc(var(--i, 0) * 120ms); }
 
 /* Downtime bar (.mdt, /reliability-engineering and /water-reliability): one outage split into its delay terms, each
@@ -5123,7 +5138,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .formulas p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 .formulas p b { color: var(--color-text); font-weight: 600; }
 
-/* Tier tags (.tier, operating envelopes on the reliability guides): the API RP 584 tier as a pill, critical in the
+/* Tier tags (.tier, operating envelopes on the reliability guides, and the form tiers on /digital-inspection-program): the API RP 584 tier as a pill, critical in the
    error red's tint, standard in the warning amber's, informational in gray. */
 .tier { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
 .tier--critical { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 10%, var(--color-bg)); }
@@ -5186,7 +5201,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    groups, each a <details> with its name and count in the summary and a .rule-table inside. Closed on screen except
    the first; tools/resource-pdf.mjs opens them all. */
 .register { display: grid; gap: 0.5rem; }
-.register > details { border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.register > details { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }  /* min-width: 0 keeps a wide table scrolling inside its group instead of widening the grid */
 .register > details > summary { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; list-style: none; color: var(--color-text); font-weight: 600; }
 .register > details > summary::-webkit-details-marker { display: none; }
 .register > details > summary::after { content: "+"; margin-left: auto; color: var(--color-body); font-weight: 400; }
@@ -5195,5 +5210,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .register > details > .rule-table { margin: 0 var(--space-2) var(--space-2); }
 .register .rule-table table { min-width: 52rem; }
 .register td code, .rule-table td code.cite { font-family: ui-monospace, Consolas, monospace; font-size: 0.82em; color: var(--color-muted); white-space: nowrap; }
+/* Inside register tables: a citation that wraps (.cite), a muted note under a cell's text (.cell-note), and the data
+   type as a chip in the type bars' fills (.type-chip with .t-op, .t-static, .t-factor or .t-reg). */
+.rule-table .cite { font-size: 0.92em; color: var(--color-muted); overflow-wrap: anywhere; }
+.rule-table .cell-note { display: block; margin-top: 0.3rem; font-size: var(--text-note); color: var(--color-muted); }
+.type-chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+/* Card tag (/ghg-asset-registry attribute cards): a short label in accent caps between a card's title and its text. */
+.card-tag { margin: 0; font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); }
 .rule-table .rule-id { font-variant-numeric: tabular-nums; color: var(--color-accent-text); font-weight: 600; white-space: nowrap; }
 .rule-table td a { color: var(--color-link); }

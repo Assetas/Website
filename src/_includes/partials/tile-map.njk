@@ -1,0 +1,20 @@
+{#- State tile map (.tile-map, main.css "Resources"): the 50 states and DC as equal tiles, positions from
+    _data/stateTiles.json. Set before including:
+      tileTone   { "CO": 1, ... }: each state's group (1 to 5, the fills in main.css); a state left out gets the plain tile
+      tileKey    [[tone, label], ...]: the key under the map, in the same fills
+      tileHref   the anchor prefix of each state's row, e.g. "#ei-" links CO to #ei-co
+      tileLabel  the figure's accessible name
+    Each tile is a link to its state's row, named in full for screen readers. -#}
+<figure class="tile-map">
+  <div class="tile-grid" role="group" aria-label="{{ tileLabel }}">
+    {%- for s in stateTiles %}
+    <a href="{{ tileHref }}{{ s.code | lower }}" style="--c: {{ s.c }}; --r: {{ s.r }}"{% if tileTone[s.code] %} data-tone="{{ tileTone[s.code] }}"{% endif %} aria-label="{{ s.name }}">{{ s.code }}</a>
+    {%- endfor %}
+  </div>
+  <ul class="tile-key">
+    {%- set fills = { "1": "var(--color-dark)", "2": "var(--color-brand)", "3": "var(--color-chart-highlight)", "4": "var(--color-amber)", "5": "var(--color-border)" } %}
+    {%- for k in tileKey %}
+    <li style="--key: {{ fills[k[0]] if fills[k[0]] else 'var(--color-surface)' }}">{{ k[1] }}</li>
+    {%- endfor %}
+  </ul>
+</figure>

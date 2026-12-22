@@ -11,7 +11,7 @@ cta:
 videos: ["oil-and-gas-explainer"]
 ---
 {#- The page follows the asset model: what you own (the registry), one production pad drawn as linked records (route to tank battery),
-    and the rules it answers to, then what each owner gets (a rail of owners, each linked to its platform page). The client
+    and the rules it answers to, then the rule maps and registers (a Resources panel), then what each owner gets (a rail of owners, each linked to its platform page). The client
     figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages. -#}
 <section class="hero hero--navy hero--gears hero--oilgas" data-loop>
   {% include "partials/hero-twin.njk" %}
@@ -161,6 +161,24 @@ videos: ["oil-and-gas-explainer"]
         <ul class="tags" aria-label="Regulations"><li>SPCC</li><li>40 CFR 112</li><li>API 653</li></ul>
       </li>
     </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- A resource panel, as on /ldar: the oil & gas rule maps and registers in the Resources menu, each linked from its fact, and the /resources hub. -#}
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Know the rules before the auditor does. <span>Our rule maps and registers cite every requirement for leaks, tanks, pipelines, and greenhouse gas reporting, each with a PDF to keep.</span></h2>
+      <ul class="statement-facts">
+        <li><h3>Leaks</h3><p>Federal and state LDAR rules by segment. <a class="text-link" href="/ldar-rule-map">See the LDAR rule map</a></p></li>
+        <li><h3>Tanks</h3><p>40 CFR 112 in nine steps. <a class="text-link" href="/spcc-rule-map">See the SPCC rule map</a></p></li>
+        <li><h3>Pipelines</h3><p>49 CFR 192 and 195, plus state gathering rules. <a class="text-link" href="/pipeline-integrity-register">See the pipeline register</a></p></li>
+        <li><h3>Greenhouse gas</h3><p>40 CFR 98 inputs mapped to the asset. <a class="text-link" href="/ghg-asset-registry">See the GHG asset registry</a></p></li>
+      </ul>
+      <div class="button-row">
+        <a class="button button--accent" href="/resources">See all resources</a>
+      </div>
+    </div>
   </div>
 </section>
 

@@ -1,0 +1,386 @@
+---
+layout: layouts/base.njk
+title: "Digital Inspection Program Guide: 90-Day Plan | Assetas"
+description: "A 90-day plan to move field inspections off paper: four pillars, a pilot roadmap, a RACI, KPI targets, form version control, and a readiness checklist."
+permalink: /digital-inspection-program.html
+pageClass: page--spacious
+resource:
+  kind: "Field guide"
+  cover: "Digital inspection program: a 90-day plan"
+  asOf: "December 2026"
+  format: "PDF, 9 pages"
+  covers: "Operations, maintenance, and EHS teams moving field inspections off paper and spreadsheets"
+  pdf: /static/files/digital-inspection-program.pdf
+  toc:
+    - ["pillars", "Four pillars"]
+    - ["closed-loop", "What closed loop means"]
+    - ["people", "Adoption by design"]
+    - ["platforms", "A buyer's checklist"]
+    - ["roadmap", "Four phases in 270 days"]
+    - ["first-90-days", "The 90-day pilot and RACI"]
+    - ["kpis", "KPI targets to set"]
+    - ["form-governance", "Form governance"]
+    - ["readiness", "The readiness checklist"]
+    - ["assetas", "Where Assetas fits"]
+cta:
+  heading: "See a paper round become a closed loop."
+  text: "Thirty minutes on one of your inspection forms: the Smart Form, the failed answer, the work order it opens, and the record it closes on."
+  second:
+    button: "See how Smart Forms work"
+    url: /forms
+---
+{#- Resources guide (Resources system, after /reliability-engineering). Built from Assetas's "Digital Inspection Program:
+    Master Implementation & Governance Package" (90-day operating pack), edited down. The source benchmarks Assetas
+    against a named field-service vendor; by decision (Dec 2026) no competitor is named here: the comparison is recast
+    as two platform archetypes (asset-centric and service-workflow) with the questions to ask any vendor, and neither
+    is run down. The source's KPI scorecard is kept as targets to set, not results: its numeric day-0 baselines
+    (completeness, re-keying hours, version compliance) and its admin-minutes-saved figures were unsourced, so the
+    baselines are described in words and the time saved is set from the reader's own day-0 time study. Platform claims
+    stop at what /forms, /trek, /workflows, /tasks, /compliance, and /ai already say. Regulatory programs (LDAR, SPCC,
+    GHG, MOC, PHMSA) appear only as examples of Tier 1 forms. The PDF is this page, printed by tools/resource-pdf.mjs:
+    after any change, build, rerun it, and update `resource.format` if the page count moves.
+    Order: hero with the guide's cover; download panel and contents; four pillars (stat row and table); closed loop
+    (six properties as a .rule-flow in a statement panel); adoption (people); buyer's checklist (archetype table and
+    vendor questions); roadmap (.gantt in days, span 270, and the phase table); the 90-day pilot (.gantt in days, span
+    90, then the RACI with its key); KPI targets; form governance (tiers, change SLAs, a worked version history, the
+    intake checklist); readiness checklist by 30-day block; where Assetas fits; FAQ; closing band.
+    Gantt labels sit past each bar's end; a bar that reaches the end of its scale is .is-end (label before the bar)
+    or .is-ongoing (label inside). -#}
+<section class="hero hero--light hero--resource">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where the inspection round meets the work order. <span>A 90-day field guide for moving inspections off paper and spreadsheets: four pillars, a pilot plan with a RACI, KPI targets, and the form governance that keeps it honest.</span></h1>
+    </div>
+    <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
+  </div>
+</section>
+
+{% include "partials/resource-get.njk" %}
+
+<section class="section" id="pillars">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The data exists. The record doesn't. <span>Most programs don't lack inspection data. They lose it between the clipboard, the spreadsheet, and the asset it describes, and corrective work stalls in the gap.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">90</p><p>days to a go/no-go gate, on one or two high-signal programs. Not the whole catalog.</p></li>
+      <li><p class="stat">20%</p><p>of your forms first: the ones that drive the most risk. The rest follow once the pilot holds.</p></li>
+      <li><p class="stat">3</p><p>risk tiers for every form, and one release authority that owns every version.</p></li>
+      <li><p class="stat">24 h</p><p>to patch a form in an emergency. Five business days for a standard change.</p></li>
+    </ul>
+    <div class="rule-table" style="margin-top: var(--space-5)">
+      <table>
+        <thead><tr><th scope="col">Pillar</th><th scope="col">Principle</th><th scope="col">Failure mode when ignored</th><th scope="col">What to measure</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>1. Strategy</strong></td><td>Data integrity, captured at the source</td><td>“Digitized paper”: free text, missing evidence, and audit gaps</td><td>First-pass record completeness; re-keying latency</td></tr>
+          <tr><td class="rule-name"><strong>2. Process</strong></td><td>Automated workflows, deterministic tasking, and offline resilience</td><td>Orphaned deficiencies; field sessions lost in dead zones</td><td>Mean time to dispatch; offline sync integrity</td></tr>
+          <tr><td class="rule-name"><strong>3. Tools</strong></td><td>One asset record, with governed form versions</td><td>Shadow spreadsheets; templates forked across crews</td><td>Template version compliance; integration defect rate</td></tr>
+          <tr><td class="rule-name"><strong>4. People</strong></td><td>Role-aligned incentives, low-friction forms, and field champions</td><td>Pencil-whipping; crews drifting back to paper</td><td>Active field adoption; office time per round</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">The test of a program is not whether the form is on a tablet. It is whether a failed answer becomes assigned, dated work on the right asset without anyone retyping it.</p>
+  </div>
+</section>
+
+<section class="section" id="closed-loop">
+  <div class="container">
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Closed loop, in six properties. <span>Each one is a configuration choice you can test in a demo, not a slogan. Miss one and the loop leaks at that point.</span></h2>
+      <ol class="rule-flow" data-play-once>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Strategy</span></p><h3>Capture at the source</h3><p>Write once, at the asset. The registry fills in identity, location, criticality, and the last inspection, so nobody types what the system already knows.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Strategy</span></p><h3>Completeness by schema</h3><p>Required photos, GPS, and signatures, conditional follow-ups, and range checks. An incomplete record can't reach the system of record.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Process</span></p><h3>Event-driven remediation</h3><p>A failed threshold opens a scoped work order, flags the asset, and starts the escalation clock. No one has to read the form first.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Process</span></p><h3>Deterministic assignment</h3><p>Work routes by asset ownership, territory, and certification, to one inspector or a crew. The rule decides, the same way every time.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Process</span></p><h3>Offline resilience</h3><p>The registry and forms live on the device. Photos and records queue locally, pending sync stays visible, and recovery never overwrites a field entry.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Tools</span></p><h3>Audit by default</h3><p>Each record stays pinned to the form version, the attestation, and the obligation clock it was captured under. The audit trail is a by-product, not a project.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="people">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Adoption is designed, not announced. <span>Crews pencil-whip forms that cost them time. Make the right entry the fastest one, and make reporting a finding safe.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Cut the admin tax</h3><p>Toggles, registry lookups, and conditional depth instead of free text. Every field a technician has to think about is a field that gets guessed.</p></li>
+      <li><h3>Federated design, central guardrails</h3><p>Compliance and engineering own the rules and retention. Field champions own layout and the offline edge cases they hit every week.</p></li>
+      <li><h3>An amnesty window</h3><p>Launch with a dated amnesty for deficiencies that pre-date the program. Crews report what they find when an old problem isn't a new blame.</p></li>
+      <li><h3>Visible closure</h3><p>Show crews that findings close, on a clock they can see. A finding that vanishes into a binder teaches people to stop reporting.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="platforms">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Know which kind of platform you need. <span>Inspection software falls into two archetypes, and both are legitimate. Decide where your program's gravity sits before you compare feature lists.</span></h2>
+    </div>
+    <ul class="statement-facts">
+      <li><h3>Asset-centric</h3><p>Forms, workflows, and compliance clocks built on one asset registry. Fits programs where the regulatory history of each asset is the point: LDAR, SPCC, GHG, MOC, pipeline integrity.</p></li>
+      <li><h3>Service-workflow</h3><p>Built around the field service job: multi-tech crews, dispatch, and two-way ITSM or CRM integration. Fits programs where the job and the customer ticket are the point.</p></li>
+    </ul>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">Dimension</th><th scope="col">Asset-centric</th><th scope="col">Service-workflow</th><th scope="col">What it means for you</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Center of gravity</strong></td><td>The asset registry, compliance programs, and regulatory clocks</td><td>Field service jobs, crew execution, and enterprise integrations</td><td>Anchor on asset-centric where asset and regulatory lineage is the core. Weigh service-workflow where ITSM or CRM orchestration dominates.</td></tr>
+          <tr><td class="rule-name"><strong>Field execution</strong></td><td>Offline capture tied to the asset's history</td><td>Context-aware mobile forms with crew collaboration on a job</td><td>Either way, set device and OS baselines early. Media and sync performance depend on them.</td></tr>
+          <tr><td class="rule-name"><strong>Authoring and control</strong></td><td>Form generation, versioning, and form, section, and field-level security</td><td>Guided workflow authoring, automated reporting, and analytics</td><td>Either way, one Form Release Authority. Without it, templates sprawl.</td></tr>
+          <tr><td class="rule-name"><strong>Intelligence</strong></td><td>AI on the asset record, multilingual capture, and workflow triggers</td><td>Job summaries, analytics, and two-way connectors</td><td>Either way, a person signs any AI output used for compliance.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 style="margin-top: var(--space-5)">Ask every vendor the same eight questions</h3>
+    <ol class="checklist">
+      <li><strong>Where does a submitted record live:</strong> on an asset, or on a job?</li>
+      <li><strong>Can a record submit without</strong> its required photo, GPS, or signature?</li>
+      <li><strong>When a form changes,</strong> which version do last year's records show?</li>
+      <li><strong>What does the crew see</strong> after a full shift offline? Where are the pending records and photos?</li>
+      <li><strong>What opens when an answer fails,</strong> who gets it, and when does it escalate?</li>
+      <li><strong>Who can change a form,</strong> and who can see or edit each section and field?</li>
+      <li><strong>Which outputs does AI write,</strong> and who signs them before they count for compliance?</li>
+      <li><strong>How do records reach your ERP, CMMS, or ITSM,</strong> and does a retried sync ever create a duplicate?</li>
+    </ol>
+    <p class="note-ref">We built Assetas on the asset-centric model. Use the questions with every vendor, including us.</p>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Four phases, one gate that matters. <span>Lay the foundation, prove it on a pilot, then scale and retire paper. The day-90 go/no-go decides whether phase three starts.</span></h2>
+    </div>
+    <figure class="gantt" style="--span: 270; --tick: 30" data-play-once>
+      <ol>
+        <li style="--i: 0"><span class="gantt-name">1. Foundation and taxonomy</span><span class="gantt-track" style="--from: 0; --to: 30"><span class="gantt-bar"></span><span class="gantt-when">Days 0–30</span></span></li>
+        <li style="--i: 1" class="is-key"><span class="gantt-name">2. Pilot and workflow wiring</span><span class="gantt-track" style="--from: 30; --to: 90"><span class="gantt-bar"></span><span class="gantt-when">Days 31–90</span></span></li>
+        <li style="--i: 2"><span class="gantt-name">3. Scale and retire paper</span><span class="gantt-track" style="--from: 90; --to: 180"><span class="gantt-bar"></span><span class="gantt-when">Days 91–180</span></span></li>
+        <li style="--i: 3" class="is-end"><span class="gantt-name">4. Optimization and intelligence</span><span class="gantt-track" style="--from: 180; --to: 270"><span class="gantt-bar"></span><span class="gantt-when">Days 181–270</span></span></li>
+        <li style="--i: 4" class="is-ongoing"><span class="gantt-name">Form Release Authority</span><span class="gantt-track" style="--from: 0; --to: 270"><span class="gantt-bar"></span><span class="gantt-when">Day 0 on, reviewed quarterly</span></span></li>
+      </ol>
+      <div class="gantt-scale" aria-hidden="true"><span></span><span><span>Day 0</span><span>90</span><span>180</span><span>270</span></span></div>
+      <figcaption>The amber bar is the pilot. Hatched bars keep running after day 270.</figcaption>
+    </figure>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">Phase</th><th scope="col">What gets done</th><th scope="col">Gate to move on</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>1. Foundation and taxonomy</strong></td><td>Rationalize the 20% of forms that drive the most risk; lock asset IDs, required evidence rules, and role-based permissions</td><td>Asset keys locked; intake specs submitted for every pilot form</td></tr>
+          <tr><td class="rule-name"><strong>2. Pilot and workflow wiring</strong></td><td>Run offline on one or two high-signal programs; wire automatic work-order dispatch and escalations</td><td>Go/no-go passed; pilot paper retired</td></tr>
+          <tr><td class="rule-name"><strong>3. Scale and retire paper</strong></td><td>Move the remaining checklists, push versioned updates to every device, retire paper and spreadsheets, and train supervisors on exception review</td><td>No in-scope round on paper; supervisors reviewing by exception</td></tr>
+          <tr><td class="rule-name"><strong>4. Optimization and intelligence</strong></td><td>Tune thresholds from defect data, govern multilingual capture and AI summaries, and audit regulatory readiness</td><td>Readiness audit closed; thresholds reviewed against real findings</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="first-90-days">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Ten workstreams, one owner each. <span>The pilot runs in overlapping workstreams. Every one has exactly one accountable role, and the field is responsible for the parts only the field can test.</span></h2>
+    </div>
+    <figure class="gantt" style="--span: 90; --tick: 15" data-play-once>
+      <ol>
+        <li style="--i: 0"><span class="gantt-name">Charter and amnesty policy</span><span class="gantt-track" style="--from: 0; --to: 15"><span class="gantt-bar"></span><span class="gantt-when">0–15</span></span></li>
+        <li style="--i: 1"><span class="gantt-name">Form rationalization and risk tiers</span><span class="gantt-track" style="--from: 0; --to: 30"><span class="gantt-bar"></span><span class="gantt-when">0–30</span></span></li>
+        <li style="--i: 2"><span class="gantt-name">Asset registry and key mapping</span><span class="gantt-track" style="--from: 15; --to: 30"><span class="gantt-bar"></span><span class="gantt-when">15–30</span></span></li>
+        <li style="--i: 3"><span class="gantt-name">Security and permissions</span><span class="gantt-track" style="--from: 15; --to: 30"><span class="gantt-bar"></span><span class="gantt-when">15–30</span></span></li>
+        <li style="--i: 4"><span class="gantt-name">Form schema and logic build</span><span class="gantt-track" style="--from: 30; --to: 45"><span class="gantt-bar"></span><span class="gantt-when">30–45</span></span></li>
+        <li style="--i: 5"><span class="gantt-name">Offline sync, media, and API wiring</span><span class="gantt-track" style="--from: 30; --to: 60"><span class="gantt-bar"></span><span class="gantt-when">30–60</span></span></li>
+        <li style="--i: 6" class="is-key"><span class="gantt-name">Pilot in the field, edge cases tested</span><span class="gantt-track" style="--from: 45; --to: 75"><span class="gantt-bar"></span><span class="gantt-when">45–75</span></span></li>
+        <li style="--i: 7"><span class="gantt-name">Regulatory defensibility audit</span><span class="gantt-track" style="--from: 60; --to: 80"><span class="gantt-bar"></span><span class="gantt-when">60–80</span></span></li>
+        <li style="--i: 8" class="is-ongoing"><span class="gantt-name">Exception review and escalation</span><span class="gantt-track" style="--from: 60; --to: 90"><span class="gantt-bar"></span><span class="gantt-when">Day 60 on</span></span></li>
+        <li style="--i: 9" class="is-end"><span class="gantt-name">Go/no-go gate and paper sunset</span><span class="gantt-track" style="--from: 80; --to: 90"><span class="gantt-bar"></span><span class="gantt-when">80–90</span></span></li>
+      </ol>
+      <div class="gantt-scale" aria-hidden="true"><span></span><span><span>Day 0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span></span></div>
+      <figcaption>Days from the charter. The amber bar is the field pilot; the hatched bar becomes the weekly cadence after day 90.</figcaption>
+    </figure>
+    <div class="rule-table raci" style="margin-top: var(--space-4)">
+      <table>
+        <caption class="visually-hidden">90-day RACI: who is accountable, responsible, consulted, and informed for each workstream</caption>
+        <thead>
+          <tr>
+            <th scope="col">Workstream</th><th scope="col">Days</th>
+            <th scope="col"><abbr title="Executive sponsor">ES</abbr></th>
+            <th scope="col"><abbr title="Program lead">PL</abbr></th>
+            <th scope="col"><abbr title="EHS and regulatory">ER</abbr></th>
+            <th scope="col"><abbr title="Asset and engineering">AE</abbr></th>
+            <th scope="col"><abbr title="IT and information security">IS</abbr></th>
+            <th scope="col"><abbr title="Field operations supervisors">FO</abbr></th>
+            <th scope="col"><abbr title="Field technicians and champions">FT</abbr></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Charter and amnesty policy</strong></td><td>0–15</td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-r">R</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td></tr>
+          <tr><td class="rule-name"><strong>Form rationalization and risk tiers</strong></td><td>0–30</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-r">R</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td></tr>
+          <tr><td class="rule-name"><strong>Asset registry and key mapping</strong></td><td>15–30</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-r">R</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td></tr>
+          <tr><td class="rule-name"><strong>Security and permissions</strong></td><td>15–30</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-ar">A/R</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-i">I</span></td></tr>
+          <tr><td class="rule-name"><strong>Form schema and logic build</strong></td><td>30–45</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-r">R</span></td><td><span class="raci-chip raci-c">C</span></td></tr>
+          <tr><td class="rule-name"><strong>Offline sync, media, and API wiring</strong></td><td>30–60</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-ar">A/R</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-i">I</span></td></tr>
+          <tr><td class="rule-name"><strong>Pilot in the field, edge cases tested</strong></td><td>45–75</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-r">R</span></td></tr>
+          <tr><td class="rule-name"><strong>Regulatory defensibility audit</strong></td><td>60–80</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-ar">A/R</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-i">I</span></td></tr>
+          <tr><td class="rule-name"><strong>Exception review and escalation cadence</strong></td><td>60–90</td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-i">I</span></td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-r">R</span></td></tr>
+          <tr><td class="rule-name"><strong>Go/no-go gate and paper sunset</strong></td><td>80–90</td><td><span class="raci-chip raci-a">A</span></td><td><span class="raci-chip raci-r">R</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-c">C</span></td><td><span class="raci-chip raci-i">I</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref"><span class="raci-chip raci-a">A</span> Accountable: owns the outcome and signs it off. <span class="raci-chip raci-r">R</span> Responsible: does the work. <span class="raci-chip raci-ar">A/R</span> both. <span class="raci-chip raci-c">C</span> Consulted before. <span class="raci-chip raci-i">I</span> Informed after.</p>
+    <p class="note-ref">Roles: <b>ES</b> executive sponsor, <b>PL</b> program lead, <b>ER</b> EHS and regulatory, <b>AE</b> asset and engineering, <b>IS</b> IT and information security, <b>FO</b> field operations supervisors, <b>FT</b> field technicians and champions. In a small team one person holds several roles; keep one A per row.</p>
+  </div>
+</section>
+
+<section class="section" id="kpis">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Set the targets before the pilot starts. <span>Measure day 0 first, then hold the pilot to a target per gate. The figures below are starting targets to adapt, not results.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <thead><tr><th scope="col">Pillar</th><th scope="col">Metric</th><th scope="col">What it counts</th><th scope="col">Day 0: measure it</th><th scope="col">Day 30</th><th scope="col">Day 60</th><th scope="col">Day 90 gate</th></tr></thead>
+        <tbody>
+          <tr><td>Strategy</td><td class="rule-name"><strong>First-pass record completeness</strong></td><td>Records accepted on first submission, with no return for missing data</td><td>Often unmeasured on paper</td><td>≥ 90%</td><td>≥ 96%</td><td>≥ 98%</td></tr>
+          <tr><td>Strategy</td><td class="rule-name"><strong>Re-keying latency</strong></td><td>Time from field capture to the record in the system of record</td><td>Hours to days where paper is retyped</td><td>&lt; 4 h</td><td>&lt; 1 h after sync</td><td>&lt; 15 min after sync</td></tr>
+          <tr><td>Process</td><td class="rule-name"><strong>Mean time to dispatch</strong></td><td>From a failed answer to an assigned work order</td><td>Manual, rarely tracked</td><td>≤ 30 min</td><td>≤ 5 min</td><td>≤ 1 min</td></tr>
+          <tr><td>Process</td><td class="rule-name"><strong>Offline sync integrity</strong></td><td>Offline records and media that arrive whole, with no loss or duplicate</td><td>Not applicable on paper</td><td>≥ 99.0%</td><td>≥ 99.9%</td><td>100%, verified</td></tr>
+          <tr><td>Tools</td><td class="rule-name"><strong>Template version compliance</strong></td><td>Submitted records on the current released version</td><td>Count the copies in the trucks</td><td>100% (pilot)</td><td>100% (pilot)</td><td>100% (in scope)</td></tr>
+          <tr><td>Tools</td><td class="rule-name"><strong>Integration defect rate</strong></td><td>Records that fail or duplicate on the way to downstream systems</td><td>No integration yet</td><td>&lt; 3.0%</td><td>&lt; 1.0%</td><td>&lt; 0.5%</td></tr>
+          <tr><td>People</td><td class="rule-name"><strong>Active field adoption</strong></td><td>In-scope rounds completed in the app</td><td>0%</td><td>≥ 60%</td><td>≥ 85%</td><td>≥ 95%</td></tr>
+          <tr><td>People</td><td class="rule-name"><strong>Office time per round</strong></td><td>Minutes spent retyping, chasing, and filing each round</td><td>Time-study a sample of rounds</td><td colspan="3">Set from your day-0 time study, and report the change</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">Targets to set, not outcomes promised: tune each one to your programs, crews, and coverage. A metric with no day-0 measurement can't prove anything at day 90, so run the baseline timers before the pilot starts.</p>
+  </div>
+</section>
+
+<section class="section" id="form-governance">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One authority releases every form. <span>Template sprawl starts the day two crews edit the same checklist. A Form Release Authority, co-chaired by asset engineering and EHS, owns every version.</span></h2>
+    </div>
+    <ul class="statement-facts">
+      <li><h3><span class="tier tier--critical">Tier 1</span></h3><p><b>Regulatory and safety-critical.</b> Forms that are compliance evidence, such as <a href="/ldar">LDAR</a>, <a href="/spcc">SPCC</a>, <a href="/ghg">GHG</a>, and <a href="/moc">MOC</a>. EHS attests before release.</p></li>
+      <li><h3><span class="tier tier--standard">Tier 2</span></h3><p><b>Operational and condition.</b> Rounds, equipment checks, and condition readings that drive maintenance work.</p></li>
+      <li><h3><span class="tier tier--info">Tier 3</span></h3><p><b>Diagnostic and ad hoc.</b> Troubleshooting and one-off data collection. Lighter review, same version control.</p></li>
+    </ul>
+    <ul class="statement-facts" style="margin-top: var(--space-4)">
+      <li><h3>24 hours</h3><p>Emergency patch: a wrong limit, a broken required field, or a changed rule that can't wait.</p></li>
+      <li><h3>5 business days</h3><p>Standard update, from intake to release on every device.</p></li>
+      <li><h3>Quarterly</h3><p>Rationalization review: merge duplicates, retire unused forms, and check each tier.</p></li>
+      <li><h3>vMAJOR.MINOR</h3><p>Semantic versions. Every record stays pinned to the version it was captured on.</p></li>
+    </ul>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <caption class="visually-hidden">A worked version history</caption>
+        <thead><tr><th scope="col">Version</th><th scope="col">Change: daily compressor round</th><th scope="col">Why major or minor</th><th scope="col">What past records show</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>v1.0</strong></td><td>First release to the pilot crews</td><td>Major: a new form</td><td>Nothing to pin yet</td></tr>
+          <tr><td class="rule-name"><strong>v1.1</strong></td><td>Clearer wording on two questions; a Spanish translation</td><td>Minor: the same data, read differently</td><td>v1.0 records keep v1.0's wording</td></tr>
+          <tr><td class="rule-name"><strong>v2.0</strong></td><td>“Leak observed?” now requires a leak rate and a photo</td><td>Major: a complete record now holds more</td><td>Earlier records stay complete under the version they were filled on</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">An illustrative example. The rule of thumb: if a change alters what a complete record must contain or how a result is judged, it's major. If it changes only how a question reads, it's minor.</p>
+    <h3 style="margin-top: var(--space-5)">The intake spec: five parts before any build</h3>
+    <ol class="checklist">
+      <li><strong>Metadata.</strong> Form ID, version action, risk tier, governing obligations, accountable and responsible owners, and target dates.</li>
+      <li><strong>Asset binding.</strong> Which asset types it runs on, which attributes fill from the registry, who executes it, and the language and translation rules.</li>
+      <li><strong>Schema and evidence.</strong> Required fields and ranges, conditional logic, photo, GPS, and signature rules, and which defect codes gate a pass.</li>
+      <li><strong>Workflow and security.</strong> Work-order triggers, escalation clocks, offline queue and conflict rules, field-level permissions, and AI use.</li>
+      <li><strong>Sign-off.</strong> Offline test evidence, EHS attestation, a check that retried syncs don't duplicate records, and the FRA's decision.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="readiness">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Ninety days, three checkpoints. <span>Tick these off by 30-day block. An open item at a checkpoint moves the gate, not the standard.</span></h2>
+    </div>
+    <h3>Days 0–30: foundation</h3>
+    <ol class="checklist">
+      <li><strong>Publish the charter</strong> and the amnesty policy.</li>
+      <li><strong>Select the 20% of forms</strong> that drive the most risk.</li>
+      <li><strong>Lock the asset keys</strong> the pilot forms will bind to.</li>
+      <li><strong>Configure role-based access</strong> down to the section and field.</li>
+      <li><strong>Submit an intake spec</strong> to the FRA for every pilot form.</li>
+    </ol>
+    <h3 style="margin-top: var(--space-5)">Days 31–60: wiring</h3>
+    <ol class="checklist">
+      <li><strong>Wire automatic dispatch</strong> of work orders, with escalation clocks.</li>
+      <li><strong>Set media compression</strong> and offline queue limits.</li>
+      <li><strong>Prove that a retried sync</strong> never creates a duplicate record.</li>
+      <li><strong>Certify the field champions</strong> and start the baseline timers.</li>
+    </ol>
+    <h3 style="margin-top: var(--space-5)">Days 61–90: proof</h3>
+    <ol class="checklist">
+      <li><strong>Run the pilot disconnected,</strong> on purpose, and test version pinning.</li>
+      <li><strong>Hold weekly exception reviews</strong> with field supervisors.</li>
+      <li><strong>Complete the EHS defensibility audit</strong> on pilot records.</li>
+      <li><strong>Run the go/no-go gate</strong> and retire the pilot's paper.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="assetas">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Where Assetas fits. <span>Each closed-loop property maps to a module you can watch work in a demo. Where the program needs your decisions, the table says so.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <thead><tr><th scope="col">Property</th><th scope="col">In Assetas</th><th scope="col">Yours to decide</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Capture at the source</strong></td><td>Pick the asset and the <a href="/forms">Smart Form</a> fills in its location, criticality, and last inspection. Each answer files on the asset with its photo, GPS, and timestamp.</td><td>Which assets and attributes the registry holds before the pilot</td></tr>
+          <tr><td class="rule-name"><strong>Completeness by schema</strong></td><td>Required fields and conditional logic: a Yes on “Leak observed?” opens a required leak rate.</td><td>The evidence rules per form, set in the intake spec</td></tr>
+          <tr><td class="rule-name"><strong>Event-driven remediation</strong></td><td>A failed answer opens its corrective action through <a href="/workflows">Workflow Automation</a>: assigned to an owner, due on a date, and escalated if it slips.</td><td>Thresholds, due dates, and escalation paths</td></tr>
+          <tr><td class="rule-name"><strong>Deterministic assignment</strong></td><td>Rules route work by tag, location, role, criticality, or requirement type, to named owners on one <a href="/tasks">task list</a>.</td><td>Territories and who covers them</td></tr>
+          <tr><td class="rule-name"><strong>Offline resilience</strong></td><td><a href="/trek">Trek</a> runs on iOS, Android, and Windows with no signal. The outbox syncs every record when coverage returns.</td><td>Device and OS baselines; media limits</td></tr>
+          <tr><td class="rule-name"><strong>Audit by default</strong></td><td>Each form change saves a new version and pushes to every device; records keep the version they were filled on, with a full <a href="/compliance">audit trail</a>.</td><td>Who sits on the FRA, and the change SLAs</td></tr>
+          <tr><td class="rule-name"><strong>Access and AI</strong></td><td>Security at the form, section, and field level. Forms in over 100 languages. <a href="/ai">AI Assistants</a> advise; a person approves anything that affects compliance status.</td><td>Who signs AI-assisted records</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What operations leads ask. <span>Six questions that come up in the first planning meeting, and the answer this guide gives.</span></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Which forms go first?</summary>
+        <div><p>The 20% that drive the most risk, inside one or two programs with frequent findings. Tier 1 regulatory forms are usually there. A pilot needs findings to prove that the loop closes.</p></div>
+      </details>
+      <details>
+        <summary>Do we have to clean the whole asset registry first?</summary>
+        <div><p>No. Lock the asset IDs the pilot forms bind to, in days 15 to 30. The rest of the registry is cleaned as each program moves over in phase three.</p></div>
+      </details>
+      <details>
+        <summary>What happens to records filed on an old version of a form?</summary>
+        <div><p>Nothing. Each record stays pinned to the version it was captured on, so an auditor sees the questions the inspector actually answered.</p></div>
+      </details>
+      <details>
+        <summary>How do we test crews with no signal?</summary>
+        <div><p>On purpose. Run part of the pilot disconnected for full shifts, with photos, and check every record and attachment against the device after sync. Offline sync integrity is a day-90 gate.</p></div>
+      </details>
+      <details>
+        <summary>Can AI fill in or summarize inspection records?</summary>
+        <div><p>It can translate and summarize, and it can flag what needs a look. Any AI output used for compliance needs a named person's sign-off, written into the form's intake spec.</p></div>
+      </details>
+      <details>
+        <summary>When do we stop accepting paper?</summary>
+        <div><p>For the pilot programs, at the day-90 gate. For the rest, during phase three, program by program, once each passes the same checks.</p></div>
+      </details>
+    </div>
+    <p class="note-ref">Programs named as examples: LDAR, SPCC, GHG reporting, management of change, and PHMSA pipeline integrity. This guide sets out a program structure; it does not interpret any rule. Check each rule's current text for the records it requires.</p>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

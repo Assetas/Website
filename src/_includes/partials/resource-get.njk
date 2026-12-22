@@ -1,0 +1,40 @@
+{#- Download panel for a guide in the Resources menu (.resource-get, main.css "Resources"): the band under the hero.
+    Reads the page's `resource` front matter:
+      kind     "Rule map", "Register" or "Field guide" (also on the cover and the /resources card)
+      cover    the title on the drawn cover and on the PDF's cover band
+      asOf     "December 2026": the month the content was checked
+      format   what the download is, e.g. "PDF, 14 pages" (update it when the PDF is rebuilt)
+      covers   one line on the scope
+      pdf      path of the PDF under /static/files/
+      xlsx     optional path of the Excel workbook
+      landscape  true to print the PDF landscape (wide tables)
+      toc      optional [[anchor, label], ...]: the "In this guide" links
+    The disclaimer is the same on every guide; tools/resource-pdf.mjs prints this panel (without its buttons) as the
+    PDF's first block, so the page and the PDF carry the same words. -#}
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="resource-get" data-pdf-title="{{ resource.cover }}" data-as-of="{{ resource.asOf }}" data-kind="{{ resource.kind }}"{% if resource.landscape %} data-orient="landscape"{% endif %}>
+      <dl class="resource-meta">
+        <div><dt>What it is</dt><dd>{{ resource.kind }}: {{ resource.format }}</dd></div>
+        <div><dt>Covers</dt><dd>{{ resource.covers }}</dd></div>
+        <div><dt>Checked</dt><dd>{{ resource.asOf }}</dd></div>
+      </dl>
+      <div class="button-row">
+        <a class="button" href="{{ resource.pdf }}">Download the PDF&nbsp;&#8599;</a>
+        {%- if resource.xlsx %}
+        <a class="button button--outline" href="{{ resource.xlsx }}">Download the Excel register&nbsp;&#8599;</a>
+        {%- endif %}
+      </div>
+      <p class="disclaimer"><strong>For information only. Not legal, regulatory, engineering, or consulting advice.</strong> This {{ resource.kind | lower }} summarizes rules, standards, and practice as Assetas read them in {{ resource.asOf }}. It creates no advisory relationship, and you use it at your own discretion. Rules, deadlines, and editions change: check the current text, your permits, and your own counsel, consultant, or engineer before you act on anything here.</p>
+    </div>
+    {%- if resource.toc %}
+    <nav aria-label="In this {{ resource.kind | lower }}">
+      <ol class="toc">
+        {%- for item in resource.toc %}
+        <li><a href="#{{ item[0] }}">{{ item[1] }}</a></li>
+        {%- endfor %}
+      </ol>
+    </nav>
+    {%- endif %}
+  </div>
+</section>

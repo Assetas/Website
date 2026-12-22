@@ -1,0 +1,523 @@
+---
+layout: layouts/base.njk
+title: "Reliability Engineering for Oil & Gas Fleets | Assetas"
+description: "A ten-phase reliability program for upstream and midstream fleets: ISO 14224 failure coding, API RP 584 envelopes, mean downtime, Weibull, and spares."
+permalink: /reliability-engineering.html
+pageClass: page--spacious
+resource:
+  kind: "Field guide"
+  cover: "Reliability engineering for upstream & midstream"
+  asOf: "December 2026"
+  format: "PDF, 13 pages"
+  covers: "Midsize E&P and midstream fleets: wells, compressors, pumps, and gas plants"
+  pdf: /static/files/reliability-engineering-guide.pdf
+  toc:
+    - ["principles", "Five principles"]
+    - ["ceiling", "Design sets the ceiling"]
+    - ["roadmap", "Ten phases in twelve months"]
+    - ["first-30-days", "The first 30 days"]
+    - ["failure-coding", "Failure coding, the keystone"]
+    - ["downtime", "Where the downtime goes"]
+    - ["strategy", "A strategy per asset"]
+    - ["envelopes", "Operating envelopes"]
+    - ["spares", "Spares and response"]
+    - ["measurement", "The measurement cascade"]
+    - ["analysis", "The analysis loop"]
+    - ["governance", "Roles and incentives"]
+    - ["twelve-months", "What good looks like"]
+    - ["system-of-record", "Which system owns what"]
+cta:
+  heading: "See a failure close-out become a failure rate."
+  text: "Thirty minutes on one asset class: the close-out form, the four timestamps, and the reports they feed."
+  second:
+    button: "See how Work runs"
+    url: /work
+---
+{#- Resources guide (Resources system, model page for the guides). Built from Assetas's reliability paper and its v1.1
+    implementation guide (Dec 2026), merged and edited; internal product-verification notes in the source are left out,
+    and platform claims stop at what /work, /assets, /telemetry, /oilandgas and /data-integration already say.
+    Checked Dec 21, 2026: the confidence bounds (chi-square, time-terminated, 90%: 12 failures 0.62x to 1.73x, 360
+    failures 0.92x to 1.09x), B10 (-ln 0.9 = 0.10536), MTTF by the gamma function, the 54-hour outage arithmetic, and
+    ISO 14224's levels (nine in the standard, six used here). The PDF is this page, printed by tools/resource-pdf.mjs:
+    after any change, build, rerun it, and update `resource.format` if the page count moves.
+    Order: hero with the guide's cover; download panel and contents; principles; the ceiling (two availabilities);
+    roadmap (Gantt and the ten phases); first 30 days; failure coding (close-out sequence and a worked record); the
+    downtime bar; strategy (five questions and the class table); envelopes; spares and response; measurement cascade;
+    analysis loop (Weibull, pooling chart, tool boundary); governance; twelve-month checklist; risks; system of record;
+    scoping questions; standards; closing band. -#}
+<section class="hero hero--light hero--resource">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Where the work order meets the Weibull plot. <span>A ten-phase reliability program for upstream and midstream fleets, from the first failure code to the first decision it changes.</span></h1>
+    </div>
+    <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
+  </div>
+</section>
+
+{% include "partials/resource-get.njk" %}
+
+<section class="section" id="principles">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Wrench time is the small part. <span>Midsize operators have enough identical units to learn from and too few people for a reliability department. The program is built for that gap.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum">
+      <li><p class="stat">50+</p><p>similar units make a workable pilot fleet. Under 20, the failure counts teach nothing.</p></li>
+      <li><p class="stat">4</p><p>timestamps per failure separate detection, dispatch, parts, and repair delay.</p></li>
+      <li><p class="stat">10–20%</p><p>of the fleet ranked A-class. More than that and the ranking carries no information.</p></li>
+      <li><p class="stat">&lt;90 s</p><p>to close out a coded failure on a phone, or the codes get skipped.</p></li>
+    </ul>
+    <ul class="feature-runs">
+      <li><h3>Design sets the ceiling</h3><p>Specification and installation fix inherent availability. Maintenance closes the gap to that ceiling. Nothing an operating team does can raise it.</p></li>
+      <li><h3>Closing the gap is a funding choice</h3><p>Detection, spares on the shelf, dispatch authority, and logistics separate realized from inherent availability. Each is a staffed commitment, not a procedure.</p></li>
+      <li><h3>What you measure decides what you manage</h3><p>"Is it running?" can't tell a unit that fails monthly for a day from one that sat down for three weeks.</p></li>
+      <li><h3>Data is a by-product of work</h3><p>A field that slows the close-out gets bypassed. A work order closed without a component and a cause records cost and teaches nothing.</p></li>
+      <li><h3>Reliability is comparative</h3><p>No single pad or station fails often enough to estimate a rate. Pooling a fleet under one taxonomy is a statistical need, not a preference.</p></li>
+      <li><h3>The standards are yours already</h3><p>ISO 14224, ISO 20815, ISO 55000, OREDA, API RP 584, and SAE JA1011 were written by and for this industry. The program uses them as written.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="ceiling">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Design sets the ceiling. <span>Two availabilities tell you whether a gap is the equipment or the organization around it.</span></h2>
+    </div>
+    <ul class="formulas">
+      <li>
+        <h3>Inherent availability</h3>
+        <p class="formula-eq"><i>A<sub>i</sub></i> = <span class="frac"><span>MTBF</span><span>MTBF + MTTR</span></span></p>
+        <p><b>Describes the equipment.</b> Repair time only. Fixed by component selection, sizing, materials, and how easy the unit is to work on.</p>
+      </li>
+      <li>
+        <h3>Operational availability</h3>
+        <p class="formula-eq"><i>A<sub>o</sub></i> = <span class="frac"><span>MTBM</span><span>MTBM + MDT</span></span> = <span class="frac"><span>uptime</span><span>required time</span></span></p>
+        <p><b>Describes the service.</b> Counts every stop, planned or not, and every hour of mean downtime. Required time is the duty the unit was designed for, not 24 hours by default.</p>
+      </li>
+      <li>
+        <h3>Mean downtime</h3>
+        <p class="formula-eq">MDT = MTTR + <i>t</i><sub>detect</sub> + <i>t</i><sub>logistics</sub> + <i>t</i><sub>admin</sub></p>
+        <p><b>Measures the institution.</b> In a remote field the delay terms usually dwarf the repair. Report MTTR without MDT and you understate every outage.</p>
+      </li>
+      <li>
+        <h3>The inequality</h3>
+        <p class="formula-eq"><i>A<sub>o</sub></i> ≤ <i>A<sub>i</sub></i>, always</p>
+        <p><b>Run it on every asset class.</b> If A<sub>o</sub> sits well below A<sub>i</sub>, fix execution: logistics, spares, response. If A<sub>i</sub> itself is below what the service needs, re-specify or replace.</p>
+      </li>
+    </ul>
+    <p class="note-ref">The ceiling also works as a stage gate before handover: a design review against a named standard, a maintainability statement, a commissioning baseline, and a named owner for operation. Put it in your management of change and commissioning process.</p>
+  </div>
+</section>
+
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Ten phases, one asset class, twelve months. <span>Each phase produces something the next one uses. They overlap on purpose, and failure coding never waits for a perfect registry.</span></h2>
+    </div>
+    <figure class="gantt" style="--span: 52; --tick: 4" data-play-once>
+      <ol>
+        <li style="--i: 0"><span class="gantt-name">0. Frame and scope</span><span class="gantt-track" style="--from: 0; --to: 4"><span class="gantt-bar"></span><span class="gantt-when">Wk 0–4</span></span></li>
+        <li style="--i: 1"><span class="gantt-name">1. Registry and taxonomy</span><span class="gantt-track" style="--from: 4; --to: 10"><span class="gantt-bar"></span><span class="gantt-when">Wk 4–10</span></span></li>
+        <li style="--i: 2"><span class="gantt-name">2. Criticality</span><span class="gantt-track" style="--from: 8; --to: 12"><span class="gantt-bar"></span><span class="gantt-when">Wk 8–12</span></span></li>
+        <li style="--i: 3" class="is-key"><span class="gantt-name">3. Failure coding (keystone)</span><span class="gantt-track" style="--from: 10; --to: 16"><span class="gantt-bar"></span><span class="gantt-when">Wk 10–16</span></span></li>
+        <li style="--i: 4"><span class="gantt-name">4. Strategy assignment</span><span class="gantt-track" style="--from: 12; --to: 20"><span class="gantt-bar"></span><span class="gantt-when">Wk 12–20</span></span></li>
+        <li style="--i: 5"><span class="gantt-name">5. Operating envelopes</span><span class="gantt-track" style="--from: 16; --to: 24"><span class="gantt-bar"></span><span class="gantt-when">Wk 16–24</span></span></li>
+        <li style="--i: 6"><span class="gantt-name">6. Spares and response</span><span class="gantt-track" style="--from: 18; --to: 26"><span class="gantt-bar"></span><span class="gantt-when">Wk 18–26</span></span></li>
+        <li style="--i: 7"><span class="gantt-name">7. Measurement cascade</span><span class="gantt-track" style="--from: 20; --to: 28"><span class="gantt-bar"></span><span class="gantt-when">Wk 20–28</span></span></li>
+        <li style="--i: 8" class="is-ongoing"><span class="gantt-name">8. Analysis loop</span><span class="gantt-track" style="--from: 26; --to: 52"><span class="gantt-bar"></span><span class="gantt-when">Wk 26 on</span></span></li>
+        <li style="--i: 9" class="is-ongoing"><span class="gantt-name">9. Governance and incentives</span><span class="gantt-track" style="--from: 0; --to: 52"><span class="gantt-bar"></span><span class="gantt-when">Wk 0–52, reviewed quarterly</span></span></li>
+      </ol>
+      <div class="gantt-scale" aria-hidden="true"><span></span><span><span>Wk 0</span><span>13</span><span>26</span><span>39</span><span>52</span></span></div>
+      <figcaption>Hatched bars run for the rest of the program. Then replicate on the next asset class.</figcaption>
+    </figure>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">Phase</th><th scope="col">What it produces</th><th scope="col">Gate to move on</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>0. Frame and scope</strong></td><td>A charter naming one decision with a budget attached, the pilot fleet, a baseline, and named owners</td><td>Sponsor signed; reliability engineer in post</td></tr>
+          <tr><td class="rule-name"><strong>1. Registry and taxonomy</strong></td><td>ISO 14224-aligned hierarchy, nameplate data, install dates, commissioning baselines</td><td>Asset count reconciled to the fixed-asset register</td></tr>
+          <tr><td class="rule-name"><strong>2. Criticality</strong></td><td>A, B, or C per asset or model, scored on safety, deferred production, and regulatory exposure</td><td>A-class is 10–20% of the fleet</td></tr>
+          <tr><td class="rule-name"><strong>3. Failure coding</strong></td><td>Coded corrective close-out, enforced, offline</td><td>Code completeness above 80% for four weeks</td></tr>
+          <tr><td class="rule-name"><strong>4. Strategy assignment</strong></td><td>Maintenance plans per A asset and per model for B</td><td>A justified strategy on every A asset</td></tr>
+          <tr><td class="rule-name"><strong>5. Operating envelopes</strong></td><td>API RP 584 tiered limits and alarm routing</td><td>A prescribed action for each critical tag</td></tr>
+          <tr><td class="rule-name"><strong>6. Spares and response</strong></td><td>Stock by criticality, restoration targets, escalation</td><td>A-class spares on the shelf; targets published</td></tr>
+          <tr><td class="rule-name"><strong>7. Measurement cascade</strong></td><td>Daily to annual reports, each with an owner</td><td>Every report drives a named decision</td></tr>
+          <tr><td class="rule-name"><strong>8. Analysis loop</strong></td><td>Bad actors, Weibull, downtime split, life ratio, benchmarks</td><td>Findings change plans, specs, or vendor scorecards</td></tr>
+          <tr><td class="rule-name"><strong>9. Governance and incentives</strong></td><td>Scorecards, roles, audit cadence, baseline-year framing</td><td>Incentives set in phase 0, reviewed each quarter</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="first-30-days">
+  <div class="container">
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Prove it in 30 days, on one fleet. <span>Enterprise taxonomy projects stall before they change a decision. Start with 50 or more identical units and a cost of deferment.</span></h2>
+      <ol class="rule-flow" data-play-once>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>Week 1</span><span>Phase 0</span></p><h3>Pick the stake and the fleet</h3><p>One homogeneous class, such as booster compressor packages or gas lift compressors, and a daily cost of deferment tied to volume and margin.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>Week 2</span><span>Phase 1</span></p><h3>Load a minimum registry</h3><p>Only the pilot fleet, with five fields: tag, asset class, location or pad, manufacturer and model, and install date.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>Week 3</span><span>Phase 3</span></p><h3>Code failures at the asset</h3><p>One conditional form on the phone, offline: component, failure mode, cause, and four timestamps. Give it to one crew.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>Week 4</span><span>Phase 7</span></p><h3>Publish the first scorecard</h3><p>Code completeness, open high-priority work, and mean downtime against wrench time. It will look bad. That is the point.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="failure-coding">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Code every failure where it happens. <span>Failure rates, Weibull fits, bad-actor lists, and spares math all need a dated record of what failed, on which component, and why.</span></h2>
+    </div>
+    <ol class="levels" aria-label="The close-out sequence">
+      <li style="--l: 0"><span class="levels-n">01</span><b>Component</b><span>From the asset's own subunit and component list, not free text</span></li>
+      <li style="--l: 0"><span class="levels-n">02</span><b>Failure mode</b><span>How it presented: fail to start, overheating, external leak, vibration</span></li>
+      <li style="--l: 0"><span class="levels-n">03</span><b>Mechanism and cause</b><span>Why: fatigue, corrosion, erosion, wrong part, operating error</span></li>
+      <li style="--l: 0"><span class="levels-n">04</span><b>Detection method</b><span>SCADA alarm, operator round, inspection, or found on teardown</span></li>
+      <li style="--l: 0"><span class="levels-n">05</span><b>Repair, parts, and labor</b><span>Drawn from stock against the work order, so the next plan is closer</span></li>
+      <li style="--l: 0" class="is-key"><span class="levels-n">06</span><b>Four timestamps</b><span>T1 failed or detectable, T2 detected, T3 dispatched, T4 restored</span></li>
+    </ol>
+    <ul class="feature-runs" style="margin-top: var(--space-4)">
+      <li><h3>Build the code set before the form</h3><p>Adapt ISO 14224 modes, causes, and mechanisms to your classes. Keep the list short enough to use from memory, or it gets bypassed.</p></li>
+      <li><h3>Required, then enforced</h3><p>A work order can't close without a component and a cause. Publish completeness weekly by crew: 80% in month one, 95% by month three.</p></li>
+      <li><h3>Retrofit what history exists</h3><p>Import 24 months of work orders where the free text allows it, and label every inferred code as inferred so it can't skew a failure rate.</p></li>
+      <li><h3>Every teardown is data</h3><p>When a unit is pulled, the condition found is failure data even if nothing failed. It shows wear-out before the failures do.</p></li>
+    </ul>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <caption class="visually-hidden">A worked close-out</caption>
+        <thead><tr><th scope="col" colspan="2">A worked close-out: booster compressor C-204, West Texas</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Trigger</strong></td><td>Discharge temperature breaches its critical limit. SCADA passes the alert and a high-priority corrective work order opens on the compressor.</td></tr>
+          <tr><td class="rule-name"><strong>Component</strong></td><td>Stage 2 discharge valve</td></tr>
+          <tr><td class="rule-name"><strong>Mode, mechanism, cause</strong></td><td>Overheating · fatigue · cracked valve plate from normal wear</td></tr>
+          <tr><td class="rule-name"><strong>Timestamps</strong></td><td>T1 06:15 failed · T2 alarm · T3 dispatched · T4 10:45 restored</td></tr>
+          <tr><td class="rule-name"><strong>Parts</strong></td><td>One valve plate kit, drawn from the Midland yard</td></tr>
+          <tr><td class="rule-name"><strong>Where it goes</strong></td><td>Closed offline in under 90 seconds. On sync it updates station availability, joins the quarterly Weibull data set, and flags the yard's reorder point.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">An illustrative example, not a client record. Expect three objections: no time, codes that don't fit, and nobody reads the data. Shorten the form for the first two. For the third, publish a finding within 60 days that changes something: an interval, a stocked part, a vendor call.</p>
+  </div>
+</section>
+
+<section class="section" id="downtime">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A 6-hour repair, a 54-hour outage. <span>A produced-water injection pump fails at 2:00 a.m. Sunday and runs again at 8:00 a.m. Tuesday. The four timestamps show where the time went.</span></h2>
+    </div>
+    <figure class="mdt" data-play-once>
+      <div class="mdt-bar" role="img" aria-label="54 hours of downtime: 6 hours to detect, 14 hours of approval delay, 28 hours waiting on a part, and 6 hours of repair.">
+        <span class="mdt-seg mdt-seg--detect" style="--h: 6; --i: 0"><b>6 h</b>Detect</span>
+        <span class="mdt-seg mdt-seg--admin" style="--h: 14; --i: 1"><b>14 h</b>Approve</span>
+        <span class="mdt-seg mdt-seg--logistics" style="--h: 28; --i: 2"><b>28 h</b>Wait for the part</span>
+        <span class="mdt-seg mdt-seg--repair" style="--h: 6; --i: 3"><b>6 h</b>Repair</span>
+      </div>
+      <p class="mdt-total"><span>Sun 2:00 a.m.</span><span>54 hours</span><span>Tue 8:00 a.m.</span></p>
+      <ul class="mdt-key">
+        <li style="--key: var(--color-dark)"><b>Detection, T2 − T1</b>No pressure-drop alarm. Found on the morning round. Owner: operations and SCADA.</li>
+        <li style="--key: var(--color-brand-muted)"><b>Administrative, T3 − T2</b>Weekend approval for a contractor PO. Owner: whoever holds spending authority.</li>
+        <li style="--key: var(--color-amber)"><b>Logistics</b>Mechanical seal out of stock locally, expedited from Houston. Owner: supply chain.</li>
+        <li style="--key: var(--color-brand)"><b>Repair, MTTR</b>The only part a wrench-time report shows. Owner: maintenance.</li>
+      </ul>
+    </figure>
+    <p class="note-ref">An illustrative example. Conventional reporting shows a 6-hour MTTR and calls the job efficient. The decomposition says stock the seal locally and pre-authorize emergency spend.</p>
+  </div>
+</section>
+
+<section class="section" id="strategy">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Give each asset the strategy it earns. <span>A simplified RCM, honest that it isn't a full SAE JA1011 study. Run-to-failure is a strategy when it's chosen, resourced, and dated.</span></h2>
+    </div>
+    <ol class="rule-flow">
+      <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Consequence</span></p><h3>What happens when it fails?</h3><p>Score safety, deferred production, and regulatory exposure separately. A quiet injection pump failure can defer nothing and breach a permit.</p></li>
+      <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>P-F interval</span></p><h3>Does it give warning?</h3><p>If a measurable change precedes failure by long enough to act, condition-based maintenance is possible.</p></li>
+      <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Weibull β &gt; 1</span></p><h3>Does it wear out?</h3><p>If the failure rate rises with age and the wear point is predictable, time-based preventive maintenance is possible.</p></li>
+      <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Cost test</span></p><h3>Is the task worth doing?</h3><p>Only if it costs less than the failures it prevents, counting deferred production. Leave deferment out and every PM looks unaffordable.</p></li>
+      <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Default</span></p><h3>If nothing works</h3><p>Run to failure with a restoration plan, or, where the failure is high-consequence and unpreventable, route it to re-specification.</p></li>
+      <li style="--i: 5"><p class="rule-flow-meta"><span>Scale</span><span>A / B / C</span></p><h3>Workshops only for A</h3><p>Full five-question workshops for A assets. One plan per model for B: 600 pumpjacks need one plan, not 600. C runs to failure, written down.</p></li>
+    </ol>
+    <div class="rule-table" style="margin-top: var(--space-5)">
+      <table>
+        <thead><tr><th scope="col">Equipment class</th><th scope="col">Typical strategy mix</th><th scope="col">Why</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Reciprocating and screw compressors</strong></td><td>Predictive on vibration, temperature, and oil analysis; preventive on valves, filters, and lubrication; corrective on instruments</td><td>High consequence, warning available, predictable wear</td></tr>
+          <tr><td class="rule-name"><strong>Booster and compressor station packages</strong></td><td>Predictive on vibration, temperature, oil, and rod load; preventive on valves, packing, filters, and coolers</td><td>Homogeneous fleet on continuous duty, deferment concentrated at a few stations</td></tr>
+          <tr><td class="rule-name"><strong>Pumpjacks and surface units</strong></td><td>Preventive on lubrication, fasteners, and structure; corrective on bearings and belts</td><td>Wear-out dominant, low unit cost, large population</td></tr>
+          <tr><td class="rule-name"><strong>ESPs</strong></td><td>Predictive where downhole sensors exist; otherwise run to failure with a stocked replacement and a workover plan</td><td>Pulling cost dominates; condition data often thin</td></tr>
+          <tr><td class="rule-name"><strong>Produced-water injection pumps</strong></td><td>Preventive on seals and packing; condition on discharge pressure and vibration</td><td>Permit exposure outweighs production value</td></tr>
+          <tr><td class="rule-name"><strong>Wellheads and trees</strong></td><td>Preventive on seals and valve function; inspection-led</td><td>Safety and regulatory consequence dominate</td></tr>
+          <tr><td class="rule-name"><strong>Tanks and vapor recovery</strong></td><td>Compliance-driven inspection; corrective on instruments</td><td>The rule sets the interval, not failure behavior</td></tr>
+          <tr><td class="rule-name"><strong>Gas plant rotating equipment</strong></td><td>Predictive where monitored; preventive per OEM; critical spares stocked</td><td>Little redundancy and long lead times</td></tr>
+          <tr><td class="rule-name"><strong>Amine, glycol, and dew point control</strong></td><td>Preventive on solution chemistry, filtration, and reboilers; condition on temperatures, circulation, and outlet dew point</td><td>Chemistry-driven failures are detectable; an excursion is a contract event</td></tr>
+          <tr><td class="rule-name"><strong>Measurement and custody transfer</strong></td><td>Scheduled verification and calibration</td><td>Failure shows up as a dispute, not downtime</td></tr>
+          <tr><td class="rule-name"><strong>Instrumentation and control</strong></td><td>Corrective, with spares positioned</td><td>Cheap, redundant, random failures</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">Start intervals from OEM guidance, set condition checks at about half the observed P-F interval, and review both at six months. A quarterly vibration route on a bearing with a two-week warning period is decoration.</p>
+  </div>
+</section>
+
+<section class="section" id="envelopes">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Fewer alarms, each with an action. <span>Upstream rarely lacks sensors. It lacks chosen thresholds. API RP 584's three tiers set how fast each exceedance gets handled.</span></h2>
+    </div>
+    <ul class="statement-facts">
+      <li><h3><span class="tier tier--critical">Critical</span></h3><p>Damage in hours to days. Opens a high-priority work order with a notification, or acts automatically.</p></li>
+      <li><h3><span class="tier tier--standard">Standard</span></h3><p>Damage over weeks to months. Opens work into the next planning cycle.</p></li>
+      <li><h3><span class="tier tier--info">Informational</span></h3><p>Slow drift. Opens nothing; reviewed by engineering each quarter.</p></li>
+    </ul>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">Tier</th><th scope="col">Parameter</th><th scope="col">Signal</th><th scope="col">Prescribed action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tier tier--critical">Critical</span></td><td class="rule-name"><strong>Compressor discharge temperature</strong></td><td>Approaching trip or above design</td><td>Reduce load or shut down; inspect cooler and valves</td></tr>
+          <tr><td><span class="tier tier--critical">Critical</span></td><td class="rule-name"><strong>Pump discharge pressure</strong></td><td>Loss of pressure: seal or valve failure</td><td>Shut down before cascade damage; dispatch</td></tr>
+          <tr><td><span class="tier tier--critical">Critical</span></td><td class="rule-name"><strong>Bearing vibration</strong></td><td>Alarm threshold from the commissioning baseline</td><td>Reduce speed; inspect within days</td></tr>
+          <tr><td><span class="tier tier--critical">Critical</span></td><td class="rule-name"><strong>Sales gas dew point or H<sub>2</sub>S</strong></td><td>Above contract or pipeline spec</td><td>Divert or cut rate; check regeneration, amine loading, and circulation</td></tr>
+          <tr><td><span class="tier tier--standard">Standard</span></td><td class="rule-name"><strong>Fuel gas per unit throughput</strong></td><td>Sustained rise against baseline</td><td>Inspect for wear, fouling, or recirculation</td></tr>
+          <tr><td><span class="tier tier--standard">Standard</span></td><td class="rule-name"><strong>Lube oil metals</strong></td><td>Rising across samples</td><td>Plan the bearing inspection; order parts</td></tr>
+          <tr><td><span class="tier tier--standard">Standard</span></td><td class="rule-name"><strong>Rod load or cylinder pressure</strong></td><td>Trend outside the design envelope</td><td>Adjust loading; inspect valves and packing</td></tr>
+          <tr><td><span class="tier tier--standard">Standard</span></td><td class="rule-name"><strong>Amine chemistry</strong></td><td>Loading, solids, or heat-stable salts beyond target</td><td>Adjust filtration, reclaim, or make-up</td></tr>
+          <tr><td><span class="tier tier--info">Informational</span></td><td class="rule-name"><strong>Run hours against design duty</strong></td><td>Long-term duty above design</td><td>Review the application; feed the spec</td></tr>
+          <tr><td><span class="tier tier--info">Informational</span></td><td class="rule-name"><strong>Fault code frequency</strong></td><td>Same code rising</td><td>Root cause review; vendor escalation</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="feature-runs" style="margin-top: var(--space-4)">
+      <li><h3>Tags by consequence</h3><p>Start with A-class assets and known failure modes. If nobody can state the action for a tag, it isn't ready to monitor.</p></li>
+      <li><h3>Rationalize before you scale</h3><p>More than a handful of actionable flags per crew per week means the limits are too tight. An ignored alarm trains people to ignore the next one.</p></li>
+      <li><h3>Bad readings don't dispatch</h3><p>Estimated, errored, or overridden values shouldn't open work. Keep the original value in history for the audit.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="spares">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Stock by criticality, not by price. <span>A $400 seal with a 12-week lead time on an A-class pump belongs on the shelf. Then give every restoration target a due date and an escalation path.</span></h2>
+    </div>
+    <ul class="formulas">
+      <li>
+        <h3>Demand over the lead time</h3>
+        <p class="formula-eq"><i>μ</i> = <i>λ</i> × <i>N</i> × <i>t</i><sub>L</sub></p>
+        <p><b>Failure rate × population × lead time.</b> Until you have a rate, stock what the field record says fails most on high-consequence equipment, and revisit quarterly.</p>
+      </li>
+      <li>
+        <h3>Holding for a service level</h3>
+        <p class="formula-eq">P(X ≤ <i>s</i>) = Σ<sub><i>k</i>=0…<i>s</i></sub> <span class="frac"><span><i>μ</i><sup><i>k</i></sup> e<sup>−<i>μ</i></sup></span><span><i>k</i>!</span></span> ≥ SL</p>
+        <p><b>The smallest stock s that meets the target.</b> Poisson demand; model the lead time in the reorder point, not in someone's memory.</p>
+      </li>
+    </ul>
+    <ul class="statement-facts" style="margin-top: var(--space-4)">
+      <li><h3>24 hours</h3><p>Response to safety or permit-critical failures. A starting point; calibrate to your travel times.</p></li>
+      <li><h3>72 hours</h3><p>Restoration for production-stopping failures on A assets.</p></li>
+      <li><h3>Next planning cycle</h3><p>Restoration for degraded service.</p></li>
+      <li><h3>A named responder</h3><p>Every A asset's failure plan names who responds, at what tier, with what spending authority. The cheapest delay to cut.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="measurement">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One chain from the morning huddle to the capital review. <span>Each horizon rolls up from the one below without re-collecting anything, and each has an owner and a decision.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <thead><tr><th scope="col">Horizon</th><th scope="col">Question</th><th scope="col">Measures</th><th scope="col">Owner</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Daily</strong></td><td>Is anything off-envelope right now?</td><td>Anomaly flags, units down, critical alarms, P1 work</td><td>Field supervisor</td></tr>
+          <tr><td class="rule-name"><strong>Weekly</strong></td><td>Is planned work getting done?</td><td>PM compliance, overdue backlog, code completeness, response against target</td><td>Maintenance planner</td></tr>
+          <tr><td class="rule-name"><strong>Monthly</strong></td><td>Is each site delivering?</td><td>A<sub>o</sub> by asset and site, MDT split, restoration against target, parts used</td><td>Asset manager</td></tr>
+          <tr><td class="rule-name"><strong>Quarterly</strong></td><td>Where is reliability eroding?</td><td>MTBF and MDT trends, bad actors, preventable failure share, planned share</td><td>Reliability engineer</td></tr>
+          <tr><td class="rule-name"><strong>Annual</strong></td><td>Is capital going to the right place?</td><td>Production availability, cost per BOE, achieved against design life, OREDA benchmark</td><td>Operations leadership</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="feature-runs" style="margin-top: var(--space-4)">
+      <li><h3>PM compliance</h3><p>Preventive tasks done over tasks due. The only leading indicator in the set.</p></li>
+      <li><h3>Planned share of work</h3><p>Planned hours over all maintenance hours. Mostly unplanned work means under-maintaining or wrong strategy assignments.</p></li>
+      <li><h3>Preventable failure share</h3><p>Corrective repairs a PM or condition task should have caught, over all corrective repairs. A falling share proves the mix is improving.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="analysis">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Findings that change a document. <span>Five analyses, in order of return. Each one has to update the plan library, the engineering spec, or a vendor scorecard, or it's only a report.</span></h2>
+    </div>
+    <ol class="rule-flow">
+      <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Fastest return</span></p><h3>Bad-actor ranking</h3><p>Failures and deferred production by asset, component class, and model. Most operators can list problem wells; few can list problem component models with a rate.</p></li>
+      <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Cheapest decisive test</span></p><h3>Weibull shape, β</h3><p>Fit on failures separated by cause. Below 1 points to design, installation, or warranty. Above 1 points to intervals.</p></li>
+      <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Biggest money</span></p><h3>Downtime decomposition</h3><p>Detection, administrative, logistics, and repair, each with a different owner. It turns reliability into a supply chain program.</p></li>
+      <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Spec feedback</span></p><h3>Life ratio</h3><p>Achieved service life over design life by component. Persistently below 1 is a specification finding, not a maintenance one.</p></li>
+      <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Context</span></p><h3>Pooling and benchmarks</h3><p>With ISO 14224 taxonomy, your rates compare to OREDA, to vendor claims, and to your other basins.</p></li>
+    </ol>
+    <ul class="formulas" style="margin-top: var(--space-5)">
+      <li>
+        <h3>Weibull reliability</h3>
+        <p class="formula-eq"><i>R</i>(<i>t</i>) = exp[−(<i>t</i> / <i>η</i>)<sup><i>β</i></sup>]</p>
+        <p><b>β &lt; 1</b> infant mortality: a warranty, spec, or commissioning conversation. <b>β ≈ 1</b> random. <b>β &gt; 1</b> wear-out: tune the interval. A population failing by several modes at once gives a β that describes none of them.</p>
+      </li>
+      <li>
+        <h3>Mean life and B10 life</h3>
+        <p class="formula-eq">MTTF = <i>η</i> Γ(1 + 1/<i>β</i>) &nbsp;·&nbsp; <i>t</i><sub>B10</sub> = <i>η</i> (0.10536)<sup>1/<i>β</i></sup></p>
+        <p><b>B10 is the age by which 10% have failed.</b> Compare observed B10 to design B10, component by component.</p>
+      </li>
+      <li>
+        <h3>Failure rate on real exposure</h3>
+        <p class="formula-eq"><i>λ</i> = <span class="frac"><span><i>n</i><sub>f</sub></span><span>Σ <i>t</i><sub><i>i</i></sub></span></span> &nbsp;·&nbsp; MTBF = 1 / <i>λ</i></p>
+        <p><b>The denominator is accumulated run time across the population,</b> not calendar time per asset. Install dates make age, and age makes Weibull possible.</p>
+      </li>
+      <li>
+        <h3>Confidence on MTBF</h3>
+        <p class="formula-eq"><span class="frac"><span>2<i>T</i></span><span><i>χ</i>²<sub>α/2, 2<i>n</i>+2</sub></span></span> ≤ MTBF ≤ <span class="frac"><span>2<i>T</i></span><span><i>χ</i>²<sub>1−α/2, 2<i>n</i></sub></span></span></p>
+        <p><b>Time-terminated data, constant failure rate.</b> The interval narrows only with more failures, which is why you pool.</p>
+      </li>
+    </ul>
+    <div class="statement-panel" style="margin-top: var(--space-5)">
+      <h3 class="headline-run statement-panel-title">Why pooling isn't optional. <span>The 90% interval on MTBF, as a multiple of the point estimate.</span></h3>
+      <figure class="ci">
+        <div class="ci-row" style="--lo: 0.62; --hi: 1.73; --tone: var(--color-amber)">
+          <p><b>12 failures: one station's year</b><span>0.62× to 1.73×</span></p>
+          <div class="ci-track" role="img" aria-label="With 12 failures the interval runs from 0.62 to 1.73 times the estimate."><span class="ci-span"></span></div>
+        </div>
+        <div class="ci-row" style="--lo: 0.92; --hi: 1.09">
+          <p><b>360 failures: thirty sites pooled</b><span>0.92× to 1.09×</span></p>
+          <div class="ci-track" role="img" aria-label="With 360 failures the interval runs from 0.92 to 1.09 times the estimate."><span class="ci-span"></span></div>
+        </div>
+        <p class="ci-scale" aria-hidden="true"><span>0.5×</span><span>1× estimate</span><span>1.5×</span><span>2×</span></p>
+      </figure>
+      <p class="note-ref">Nearly three to one at 12 failures: too wide to tell a good component from a bad one. Pooled units have to be alike; segmenting by duty, gas, or climate can bring some cells back to a dozen events.</p>
+    </div>
+    <p class="note-ref">Where Assetas stops: it holds the cause-coded, timestamped events, run hours, and history, with anomaly detection and MTBF and OEE roll-ups on the asset. Weibull fitting, confidence bounds, and Poisson spares sizing belong in a statistics tool, fed through the <a href="/data-integration">REST API or a data warehouse sync</a>.</p>
+  </div>
+</section>
+
+<section class="section" id="governance">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Pay for the behavior the data needs. <span>Programs fail on incentives far more often than on technique. Fix the scorecards in phase 0, not phase 9.</span></h2>
+    </div>
+    <ul class="feature-runs">
+      <li><h3>Volume-only bonuses</h3><p>If the field is paid on production alone, PMs get skipped and codes get guessed. Add code completeness, PM compliance, and restoration time.</p></li>
+      <li><h3>Closures as the metric</h3><p>Rating technicians on work orders closed rewards fast, uncoded work. Rate closures with complete codes, and restoration against target.</p></li>
+      <li><h3>The baseline year</h3><p>Honest downtime measurement makes availability look worse before it improves. Frame year one as a baseline with the sponsor, in writing.</p></li>
+      <li><h3>Audit the record</h3><p>Each quarter, sample 20 closed work orders against field reality. The immutable audit trail and reviewer sign-off make it cheap; the sampling is yours.</p></li>
+    </ul>
+    <div class="rule-table" style="margin-top: var(--space-4)">
+      <table>
+        <thead><tr><th scope="col">Role</th><th scope="col">Accountable for</th><th scope="col">Cadence</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Executive sponsor</strong></td><td>Budget, and protecting the program through the baseline year</td><td>Quarterly</td></tr>
+          <tr><td class="rule-name"><strong>Reliability engineer</strong></td><td>Strategy assignment, analysis, bad actors, spec feedback</td><td>Continuous; quarterly review</td></tr>
+          <tr><td class="rule-name"><strong>Maintenance planner</strong></td><td>Plan quality, PM compliance, backlog, crew loading</td><td>Weekly</td></tr>
+          <tr><td class="rule-name"><strong>Field supervisor</strong></td><td>Close-out quality, code completeness, response time</td><td>Daily and weekly</td></tr>
+          <tr><td class="rule-name"><strong>Asset manager</strong></td><td>Availability and cost per asset and site</td><td>Monthly</td></tr>
+          <tr><td class="rule-name"><strong>HSE and compliance</strong></td><td>Consequence scoring; regulatory obligations in criticality</td><td>Quarterly</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="twelve-months">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What good looks like at twelve months. <span>Checkable outcomes for one asset class. Number seven is the one that keeps the budget.</span></h2>
+    </div>
+    <ol class="checklist">
+      <li><strong>One asset class on ISO 14224 levels,</strong> reconciled to the fixed-asset register.</li>
+      <li><strong>Over 95% cause-code completeness</strong> on corrective work, with all four timestamps.</li>
+      <li><strong>Every A asset on a justified strategy;</strong> every C asset run to failure with a restoration target.</li>
+      <li><strong>Critical tags on A assets</strong> with an envelope, a prescribed action, and a routing rule.</li>
+      <li><strong>Monthly A<sub>o</sub> and decomposed MDT</strong> by asset and site, each with an owner.</li>
+      <li><strong>PM compliance and planned share</strong> published weekly against a target.</li>
+      <li><strong>One Weibull analysis that changed a decision:</strong> an interval, a spec, or a vendor conversation.</li>
+      <li><strong>A quarterly bad-actor list</strong> with failure rates and deferred production attached.</li>
+      <li><strong>A cost of deferment by asset class</strong> a reliability engineer can put in a budget request.</li>
+      <li><strong>A documented decision</strong> on scaling to the next asset class, with the evidence.</li>
+    </ol>
+    <div class="rule-table" style="margin-top: var(--space-5)">
+      <table>
+        <thead><tr><th scope="col">Risk</th><th scope="col">How it shows up</th><th scope="col">What to do</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Code set too large</strong></td><td>Technicians guess; completeness stalls below 60%</td><td>Keep only codes that change a decision</td></tr>
+          <tr><td class="rule-name"><strong>Everything critical</strong></td><td>A-class above 40%; no difference in intervals</td><td>Calibrate against consequence; force a distribution</td></tr>
+          <tr><td class="rule-name"><strong>Registry as an IT migration</strong></td><td>Wrong reporting level; components missing</td><td>The reliability engineer owns taxonomy decisions</td></tr>
+          <tr><td class="rule-name"><strong>Metrics without decisions</strong></td><td>Reports produced, nothing changes</td><td>Every report has an owner and a decision</td></tr>
+          <tr><td class="rule-name"><strong>Alarms ignored</strong></td><td>Flags exceed crew capacity</td><td>Rationalize thresholds; tier the routing</td></tr>
+          <tr><td class="rule-name"><strong>Strategy not followed</strong></td><td>PM compliance under 70%; planned share flat</td><td>Fix crew loading before blaming technicians</td></tr>
+          <tr><td class="rule-name"><strong>Bad telemetry mapping</strong></td><td>A tag on the wrong asset opens the wrong work</td><td>Validate tag-to-asset maps; flag readings; keep originals</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="system-of-record">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One owner per data domain. <span>Replace the CMMS or run beside your ERP. Either works if nobody enters the same fact twice. Agree the split in writing before configuration.</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <thead><tr><th scope="col">Data domain</th><th scope="col">Replacement</th><th scope="col">Coexistence with an ERP</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Asset registry and hierarchy</strong></td><td>Assetas</td><td>Assetas, synced to the ERP asset master</td></tr>
+          <tr><td class="rule-name"><strong>Maintenance plans and intervals</strong></td><td>Assetas</td><td>Assetas</td></tr>
+          <tr><td class="rule-name"><strong>Work execution and close-out</strong></td><td>Assetas</td><td>Assetas</td></tr>
+          <tr><td class="rule-name"><strong>Failure and cause coding</strong></td><td>Assetas</td><td>Assetas</td></tr>
+          <tr><td class="rule-name"><strong>Maintenance history</strong></td><td>Assetas</td><td>Assetas, summarized to the ERP for cost</td></tr>
+          <tr><td class="rule-name"><strong>Spare parts</strong></td><td>Assetas</td><td>Assetas for operating stock; ERP for financial inventory</td></tr>
+          <tr><td class="rule-name"><strong>Procurement and labor cost</strong></td><td>Assetas or ERP</td><td>ERP</td></tr>
+          <tr><td class="rule-name"><strong>Regulatory evidence (OOOOb, PHMSA, PSM)</strong></td><td>Assetas</td><td>Assetas</td></tr>
+          <tr><td class="rule-name"><strong>Fixed asset value and depreciation</strong></td><td>ERP</td><td>ERP</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">Two cautions. In coexistence, sync stock in near real time: a part used Friday can't wait for month-end. In replacement, migrate failure history for analysis even if the transactions stay behind, and label inferred codes as inferred.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What reliability leads ask first. <span>Six scoping questions. Each one sets a pilot boundary or a configuration, not the method.</span></h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Which asset class should we pilot?</summary>
+        <div><p>The one with the best mix of population, data, and deferment cost: 50 or more similar units, instrumented enough to give run hours. For midstream that is usually the compressor fleet across booster stations. Avoid anything under 20 units.</p></div>
+      </details>
+      <details>
+        <summary>Which system owns which data?</summary>
+        <div><p>List your CMMS, ERP, historian, and production accounting, and assign each data domain one owner using the table above. That answer sets the integration scope.</p></div>
+      </details>
+      <details>
+        <summary>Is our work order history worth migrating?</summary>
+        <div><p>Usually, for analysis. Two years of imperfect history beats none for a Weibull fit, as long as every code inferred from free text is labelled inferred.</p></div>
+      </details>
+      <details>
+        <summary>How should we define downtime?</summary>
+        <div><p>Against required time, the duty the unit was designed and scheduled for, with the four timestamps, and with a daily cost of deferment agreed by finance and operations.</p></div>
+      </details>
+      <details>
+        <summary>Do our incentives work against this?</summary>
+        <div><p>Check whether field and maintenance scorecards reward volume and closures only. If they do, add code completeness, PM compliance, and restoration time before go-live.</p></div>
+      </details>
+      <details>
+        <summary>Where should reliability sit?</summary>
+        <div><p>With whoever can change maintenance plans and specifications. A reliability engineer without that authority produces reports, not decisions.</p></div>
+      </details>
+    </div>
+    <p class="note-ref">Standards referenced: ISO 14224 (reliability and maintenance data), ISO 20815 (production assurance), ISO 55000 and 55001 (asset management), API RP 584 (integrity operating windows), API 610 (centrifugal pumps), SAE JA1011 and JA1012 (reliability-centered maintenance), and the OREDA handbook. Regulatory context: EPA NSPS subpart OOOOb, PHMSA 49 CFR 192 and 195, and OSHA PSM (29 CFR 1910.119). The standards themselves are not reproduced; buy the current editions to apply them.</p>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

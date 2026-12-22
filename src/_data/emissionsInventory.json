@@ -1,0 +1,593 @@
+{
+  "asOf": "December 2026",
+  "groups": [
+    { "tone": 1, "label": "Due January to March" },
+    { "tone": 2, "label": "Due in April" },
+    { "tone": 3, "label": "Due in May" },
+    { "tone": 4, "label": "Due June or July" },
+    { "tone": 5, "label": "Date set each year by the agency" }
+  ],
+  "tones": {
+    "CT": 1, "IA": 1, "MI": 1, "NE": 1, "NV": 1, "NY": 1, "ND": 1, "OR": 1, "PA": 1, "SC": 1, "SD": 1, "TX": 1, "VT": 1, "WI": 1,
+    "AK": 2, "AR": 2, "DE": 2, "FL": 2, "HI": 2, "ID": 2, "KS": 2, "LA": 2, "MD": 2, "MN": 2, "NH": 2, "NM": 2, "OH": 2, "OK": 2, "RI": 2, "UT": 2, "VA": 2, "WA": 2, "WY": 2,
+    "CA": 3, "GA": 3, "IL": 3, "MA": 3, "ME": 3, "MO": 3, "NJ": 3,
+    "AL": 4, "AZ": 4, "CO": 4, "IN": 4, "NC": 4, "TN": 4,
+    "KY": 5, "MS": 5, "MT": 5, "WV": 5
+  },
+  "states": [
+    {
+      "code": "AL", "state": "Alabama",
+      "program": "Emissions Inventory Reporting Requirements",
+      "who": "Point sources. Type A (actual emissions of 2,500 tpy or more SOx, NOx, or CO, or 250 tpy or more VOC, PM10, PM2.5, or NH3) every year. Type B (PTE of 100 tpy SOx, VOC, NOx, PM10, PM2.5, or NH3; 1,000 tpy CO, lower in some nonattainment areas; 5 tpy lead) every third year.",
+      "due": "June 30 of the year after the emission year",
+      "system": "Electronic format set by ADEM",
+      "oilgas": "",
+      "citation": "ADEM Admin. Code r. 335-3-1-.15",
+      "sources": ["https://admincode.alaleg.gov/api/rule/335-3-1-.15", "https://adem.alabama.gov/air/emissions-modeling-inventory"],
+      "confirm": "The reporting system's name"
+    },
+    {
+      "code": "AK", "state": "Alaska",
+      "program": "Point source emission inventory (AERR)",
+      "who": "Type A sources every year. Title V and other Type B sources, and minor permitted sources DEC asks, every third year (2026, 2029). Fairbanks PM2.5 nonattainment sources use the AERR Table 1 thresholds.",
+      "due": "April 30 of the year after the reporting year",
+      "system": "Air Online Services (AOS) for major sources; DEC form or mail for minor sources",
+      "oilgas": "",
+      "citation": "18 AAC 50.200; 18 AAC 50.205 (certification); 18 AAC 50.346 standard permit conditions; 40 CFR 51 subpart A",
+      "sources": ["https://dec.alaska.gov/air/anpms/projects-reports/emission-inventory-requirements/", "https://dec.alaska.gov/air/anpms/projects-reports/emission-inventory/"],
+      "confirm": ""
+    },
+    {
+      "code": "AZ", "state": "Arizona",
+      "program": "Emissions Inventory Questionnaire and Emissions Statement",
+      "who": "Class I permit holders every year. Class II permit holders at least every third year, more often if the Director asks. Ozone nonattainment sources with 25 tpy or more actual NOx or VOC file an emissions statement.",
+      "due": "June 1 for the prior calendar year",
+      "system": "CAERS if enrolled; myDEQ for the rock products general permit; otherwise ADEQ's workbook by email",
+      "oilgas": "ADEQ publishes reporting guidance for compressor stations.",
+      "citation": "A.A.C. R18-2-327",
+      "sources": ["https://azdeq.gov/emissions-inventories", "https://www.law.cornell.edu/regulations/arizona/Ariz-Admin-Code-SS-R18-2-327"],
+      "confirm": ""
+    },
+    {
+      "code": "AR", "state": "Arkansas",
+      "program": "Point Source Emission Inventory",
+      "who": "Follows the federal AERR: Type A facilities every year, Type B every third year (2026 is a triennial year). The state rule requires an inventory on DEQ's request, with a signed certification.",
+      "due": "April 30 of the following year (2025 data was due April 30, 2026)",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "8 CAR § 41-605; 40 CFR 51 subpart A",
+      "sources": ["https://www.adeq.state.ar.us/air/planning/p-inventory.aspx", "https://codeofarrules.arkansas.gov/Rules/Rule?levelType=section&titleID=8&chapterID=248&subChapterID=310&partID=1217&subPartID=7105&sectionID=46340"],
+      "confirm": ""
+    },
+    {
+      "code": "CA", "state": "California",
+      "program": "Criteria Pollutants and Toxics Emissions Reporting (CTR)",
+      "who": "Facilities with an air district permit that also report GHGs to CARB, are permitted for 250 tpy or more of a nonattainment pollutant, rank high-priority for toxics, or pass the phased-in thresholds (4 tpy in Group A districts, 10 tpy in Group B, 100 tpy CO).",
+      "due": "May 1 to the local air district, unless the district sets another date; districts send the data to CARB by August 1",
+      "system": "Format set by each air district",
+      "oilgas": "Onshore petroleum and natural gas production facilities that report GHGs to CARB are covered.",
+      "citation": "17 CCR § 93400 et seq. (§ 93401 applicability, § 93403 submittal)",
+      "sources": ["https://ww2.arb.ca.gov/our-work/programs/criteria-and-toxics-reporting", "https://ww2.arb.ca.gov/sites/default/files/2022-02/Unofficial%20CTR_Jan2022_0.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "CO", "state": "Colorado",
+      "program": "Annual emissions reporting: ONGAEIR for oil & gas, CAERS for others",
+      "who": "All upstream and midstream oil & gas equipment. Downstream oil & gas and other facilities if any trigger applies: Title V, synthetic minor, listed metal processes, ethylene oxide, or TRI air releases of listed toxics.",
+      "due": "June 30 for the prior year (2026 emissions due June 30, 2027)",
+      "system": "ONGAEIR portal (oil & gas); CAERS (others, from January 2027)",
+      "oilgas": "Wells through gas plants report criteria pollutants, GHGs, and air toxics at the equipment and activity level from 2026 emissions, APEN-exempt equipment included. A $270 per-point fee starts in 2027.",
+      "citation": "AQCC Reg. 7, Part B, Section V (ONGAEIR); AQCC Reg. 3, Part A, Section IX",
+      "sources": ["https://cdphe.colorado.gov/apcd/ongaeir", "https://cdphe.colorado.gov/apcd/emissions-reporting", "https://cdphe.colorado.gov/apcd/caers"],
+      "confirm": ""
+    },
+    {
+      "code": "CT", "state": "Connecticut",
+      "program": "Annual emissions statement",
+      "who": "Every Title V source (permit held or applied for) and others DEEP asks. The state rule covers stationary sources with 25 tpy or more actual NOx or VOC.",
+      "due": "March 1 for the prior calendar year",
+      "system": "EMIT Online, through DEEP ezFile",
+      "oilgas": "",
+      "citation": "RCSA § 22a-174-4a(b)(1); CAA § 182(a)(3)(B)",
+      "sources": ["https://portal.ct.gov/deep/air/emissions-inventory/emissions-inventory", "https://portal.ct.gov/-/media/deep/air/emit/2025/2025-annual-emissions-reporting-notice.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "DE", "state": "Delaware",
+      "program": "Emission Statement",
+      "who": "Stationary sources of NOx or VOC in an ozone nonattainment area (DNREC may waive below 25 tpy), and attainment-area sources that emit or could emit 50 tpy or more NOx or VOC.",
+      "due": "April 30 for the prior calendar year",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "7 DE Admin. Code 1117, Section 7.0",
+      "sources": ["https://dnrec.delaware.gov/air/permitting/point-source-emissions/", "https://archive.regulations.delaware.gov/AdminCode/title7/1000/1100/1117.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "FL", "state": "Florida",
+      "program": "Annual Operating Report (AOR)",
+      "who": "All Title V sources and synthetic minor-80 (SM-80) sources, partial-year operators included.",
+      "due": "April 1 of the year after the reporting year",
+      "system": "eAOR (required for Title V unless hardship); others may file on paper",
+      "oilgas": "",
+      "citation": "Rule 62-210.370(3), F.A.C.",
+      "sources": ["https://floridadep.gov/air/permitting-compliance/content/annual-operating-report"],
+      "confirm": ""
+    },
+    {
+      "code": "GA", "state": "Georgia",
+      "program": "Point Source Emissions Inventory",
+      "who": "Facilities at AERR thresholds. In triennial years (2026): PTE of 100 tpy or more SO2, VOC, NOx, PM10, PM2.5, or NH3, 1,000 tpy CO, or 0.5 tpy actual lead. Notified facilities below the thresholds file an opt-out form.",
+      "due": "May 31 of the following year (2026 data due May 31, 2027)",
+      "system": "CAERS, through EPA CDX; contacts kept in GECO",
+      "oilgas": "",
+      "citation": "Ga. Comp. R. & Regs. 391-3-1-.02(6)(b)1; 40 CFR 51 subpart A",
+      "sources": ["https://epd.georgia.gov/forms-permits/air-protection-branch-forms-permits/point-source-emissions-inventory"],
+      "confirm": ""
+    },
+    {
+      "code": "HI", "state": "Hawaii",
+      "program": "Emissions inventory (AERR)",
+      "who": "Facilities under the federal AERR: Type A every year, all point sources in triennial years. Covered sources also file annual emission reports and fee forms under their permits.",
+      "due": "April 30 of the following year (2025 data due April 30, 2026)",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "40 CFR 51 subpart A; HAR ch. 11-60.1 (fees, § 11-60.1-115)",
+      "sources": ["https://eha-cloud.doh.hawaii.gov/sleis/Content/Pdf/SLEIS_%20EMISSIONS_INVENTORY_INSTRUCTIONS_2025-2026.pdf", "https://health.hawaii.gov/cab/?p=1018"],
+      "confirm": "The state rule section for the inventory"
+    },
+    {
+      "code": "ID", "state": "Idaho",
+      "program": "Tier I registration and point source emissions inventory",
+      "who": "Tier I (Title V) sources, and sources permitted below Tier I, register prior-year actual SOx, NOx, PM10, and VOC every year. Other point sources follow the AERR through DEQ.",
+      "due": "April 1 (registration); fee due July 1",
+      "system": "Confirm with DEQ (DEQ links to CAERS)",
+      "oilgas": "",
+      "citation": "IDAPA 58.01.01.387 and .393; 40 CFR 51 subpart A",
+      "sources": ["https://www.deq.idaho.gov/air-quality/emissions-inventories/", "https://adminrules.idaho.gov/rules/current/58/580101.pdf"],
+      "confirm": "The reporting system"
+    },
+    {
+      "code": "IL", "state": "Illinois",
+      "program": "Annual Emissions Report (AER)",
+      "who": "Every source that has, or needs, an Illinois air operating permit. CAAPP (Title V) and larger sources file the long, unit-level report.",
+      "due": "May 1 for the prior calendar year; no extensions",
+      "system": "Paper forms mailed to Illinois EPA (its FAQ says electronic filing isn't offered)",
+      "oilgas": "",
+      "citation": "35 Ill. Adm. Code Part 254",
+      "sources": ["https://epa.illinois.gov/topics/air-quality/planning-reporting/annual-emission-reports/faqs.html"],
+      "confirm": ""
+    },
+    {
+      "code": "IN", "state": "Indiana",
+      "program": "Emission Reporting Rule (emission statements)",
+      "who": "Part 70 (Title V) sources; sources in listed Lake and Porter County townships with 25 tpy or more VOC or NOx; sources with 5 tpy or more lead. Every year at PTE of 2,500 tpy CO, NOx, or SO2 or 250 tpy PM10 or VOC, and in Lake and Porter Counties; others every third year by county group.",
+      "due": "July 1 for the prior calendar year",
+      "system": "EMITS (Emission Inventory Tracking System)",
+      "oilgas": "",
+      "citation": "326 IAC 2-6-1 and 2-6-3",
+      "sources": ["https://www.in.gov/idem/airquality/reporting/", "https://www.law.cornell.edu/regulations/indiana/326-IAC-2-6-1", "https://www.law.cornell.edu/regulations/indiana/326-IAC-2-6-3"],
+      "confirm": ""
+    },
+    {
+      "code": "IA", "state": "Iowa",
+      "program": "Air emissions inventory",
+      "who": "Title V facilities every year. Minor sources when DNR asks in writing; for 2026, minor sources in Field Offices 3 and 4.",
+      "due": "Title V: March 31 (2026 data due March 31, 2027). Minor sources: May 15, 2027, as set by DNR",
+      "system": "SLEIS (or DNR spreadsheets for minor sources)",
+      "oilgas": "",
+      "citation": "567 IAC 24.106 (Title V); 567 IAC 21.1(3) (minor sources on request)",
+      "sources": ["https://www.iowadnr.gov/news-release/2026-11-10/use-sleis-slice-time-spent-reporting-2026-air-emissions", "https://www.legis.iowa.gov/docs/iac/rule/12-09-2026.567.21.1.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "KS", "state": "Kansas",
+      "program": "Annual Emissions Inventory",
+      "who": "Every facility required to apply for a Class I or Class II operating permit, even if it didn't operate. Reports criteria pollutants, NH3, and HAPs above 20 lb/yr facility-wide.",
+      "due": "April 1, with inventory fees",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "K.A.R. 28-19-517 (Class I); 28-19-546 (Class II); 28-19-210",
+      "sources": ["https://www.kdhe.ks.gov/255/Emissions-Inventory"],
+      "confirm": ""
+    },
+    {
+      "code": "KY", "state": "Kentucky",
+      "program": "Air Emissions Survey (KYEIS)",
+      "who": "Permitted stationary sources: Title V, conditional major, state-origin, and registration permits. The survey is the basis for annual emissions fees.",
+      "due": "Set each year by DAQ (the 2025 survey was due April 22, 2026); fees due on invoice",
+      "system": "DAQ Air Emissions Survey, through the DEP ePortal",
+      "oilgas": "",
+      "citation": "401 KAR 52:020, 52:030, 52:040, 52:070; 401 KAR 50:038 (fees)",
+      "sources": ["https://eec.ky.gov/Environmental-Protection/Air/Pages/KYEIS.aspx"],
+      "confirm": ""
+    },
+    {
+      "code": "LA", "state": "Louisiana",
+      "program": "Emissions Inventory",
+      "who": "Title V facilities regardless of emissions; HAP or toxic air pollutant major sources; facilities in nonattainment or adjoining parishes at the Table 1 to 6 thresholds (ozone: 25 tpy NOx, 10 tpy VOC); attainment-parish facilities at Table 7 thresholds; facilities a permit names.",
+      "due": "April 30 for the prior calendar year",
+      "system": "ERIC (Emissions Reporting & Inventory Center)",
+      "oilgas": "",
+      "citation": "LAC 33:III.919 (parishes in 33:III.918)",
+      "sources": ["https://www.deq.louisiana.gov/page/EmissionsInventory", "https://www.deq.louisiana.gov/assets/docs/Air/EmissionsInventory/ERIC/33v03Air_918-919.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "ME", "state": "Maine",
+      "program": "Emission Statements (annual air emissions inventory)",
+      "who": "Licensed facilities above any threshold: 75 tpy CO, 40 SO2, 25 VOC, 25 NOx, 15 PM2.5, 15 PM10, 0.1 lead, or 50 NH3. Criteria pollutants and GHGs every year; HAPs every third year.",
+      "due": "May 15 of the year after the inventory year",
+      "system": "CAERS",
+      "oilgas": "",
+      "citation": "06-096 C.M.R. ch. 137",
+      "sources": ["https://www.maine.gov/dep/air/emissions/aei.html", "https://www.maine.gov/dep/air/emissions/reporting.html"],
+      "confirm": ""
+    },
+    {
+      "code": "MD", "state": "Maryland",
+      "program": "Emissions statements; Title V Emissions Certification Report",
+      "who": "Premises with 25 tons or more actual VOC or NOx in Baltimore City and 13 listed counties, or 50 tons VOC or 100 tons NOx in the other 10 counties. Title V facilities also file an annual Emissions Certification Report, HAPs included.",
+      "due": "April 1 for the prior calendar year",
+      "system": "MDE forms; the Title V certification report by email to MDE",
+      "oilgas": "",
+      "citation": "COMAR 26.11.01.05-1",
+      "sources": ["https://regs.maryland.gov/us/md/exec/comar/26.11.01.05-1", "https://mde.maryland.gov/programs/air/AirQualityCompliance/Pages/Reporting-and-Forms.aspx"],
+      "confirm": "How to file emissions statements, and the rule section for the Title V certification report"
+    },
+    {
+      "code": "MA", "state": "Massachusetts",
+      "program": "Source Registration, with GHG reporting",
+      "who": "Facilities above the 310 CMR 7.12 potential-emission or heat-input thresholds, or named by MassDEP. Every year: Title V (Appendix C), 25 tpy or more actual NOx or VOC, 0.5 tpy lead, NESHAP and MACT sources, or a plan approval condition. Others every third year.",
+      "due": "Title V: May 1. Other annual filers: June 1. Triennial filers: April 1",
+      "system": "eDEP Online Filing",
+      "oilgas": "",
+      "citation": "310 CMR 7.12 (GHG: 310 CMR 7.71)",
+      "sources": ["https://www.mass.gov/guides/massdep-source-registration-greenhouse-gas-reporting", "https://www.epa.gov/system/files/documents/2021-12/cmr-712.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "MI", "state": "Michigan",
+      "program": "Air Emissions Reporting (Rule 2)",
+      "who": "Sources EGLE notifies: expected actual emissions above 100 tpy CO, 40 NOx, 40 SO2, 25 PM, 15 PM10, 10 PM2.5, 10 VOC, or 0.5 lead; fee-subject (Category A to E) sources; opt-out permits; sources a rule names.",
+      "due": "March 15, after EGLE's notice",
+      "system": "MiEnviro Portal",
+      "oilgas": "",
+      "citation": "Mich. Admin. Code R 336.202 (Rule 2), R 336.1212; EGLE policy AQD-013",
+      "sources": ["https://www.michigan.gov/egle/about/organization/air-quality/air-emissions", "https://www.michigan.gov/-/media/Project/Websites/egle/Documents/Policies-Procedures/AQD/aqd-013.pdf", "https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-336-202"],
+      "confirm": ""
+    },
+    {
+      "code": "MN", "state": "Minnesota",
+      "program": "Annual emission inventory",
+      "who": "Facilities that must hold an air permit, other than registration permit option B, and air toxics reporting facilities. Mercury emission sources report mercury every year.",
+      "due": "April 1 of the year after the reporting year",
+      "system": "MPCA e-Services (CEDR)",
+      "oilgas": "",
+      "citation": "Minn. R. 7019.3000 to 7019.3110; 7002.0015, subp. 3a",
+      "sources": ["https://www.revisor.mn.gov/rules/7019.3000/", "https://www.revisor.mn.gov/rules/7002.0015/", "https://www.pca.state.mn.us/air/emissions-reporting"],
+      "confirm": ""
+    },
+    {
+      "code": "MS", "state": "Mississippi",
+      "program": "AERR inventory; Air Emissions Report Form (AERF)",
+      "who": "Type A facilities every year and Title V facilities every third year (2023, 2026), at AERR thresholds. Title V sources also file the AERF for fees every year.",
+      "due": "Inventory: by MDEQ's request, mailed each April. AERF: July 1",
+      "system": "CAERS (piloted in 2023); AERF portal",
+      "oilgas": "",
+      "citation": "40 CFR 51 subpart A; 11 Miss. Admin. Code Pt. 2, R. 6.6 (AERF)",
+      "sources": ["https://www.mdeq.ms.gov/air/emissions-inventories/", "https://www.mdeq.ms.gov/air/title-v-fees/aerf-submittal-portal/"],
+      "confirm": "The inventory due date"
+    },
+    {
+      "code": "MO", "state": "Missouri",
+      "program": "Annual emissions report (EIQ)",
+      "who": "Installations with a permit by rule, construction permit, or operating permit. Criteria pollutants and HAPs by emission unit.",
+      "due": "May 1 if filed in MoEIS; April 1 on paper",
+      "system": "Missouri Emissions Inventory System (MoEIS)",
+      "oilgas": "",
+      "citation": "10 CSR 10-6.110",
+      "sources": ["https://dnr.mo.gov/air/business-industry/reporting/emissions-annual"],
+      "confirm": ""
+    },
+    {
+      "code": "MT", "state": "Montana",
+      "program": "Annual emission inventory",
+      "who": "Title V sources and sources with a Montana Air Quality Permit; registered sources by the same request. The data set annual operation fees.",
+      "due": "Set in DEQ's annual inventory request",
+      "system": "Air Emissions Inventory Entry System",
+      "oilgas": "Registered oil & gas facilities submit annual production data on DEQ's request.",
+      "citation": "MAQP and Title V permit conditions; ARM 17.8.505 (fees)",
+      "sources": ["https://deq.mt.gov/air/assistance"],
+      "confirm": "The rule basis for the inventory and for oil & gas production reporting"
+    },
+    {
+      "code": "NE", "state": "Nebraska",
+      "program": "Annual emissions inventory (Air Emission Inventory and Fee Program)",
+      "who": "Sources that need an air operating or construction permit, when asked; DWEE asks smaller, lower-emitting sources once every third year. Report any pollutant over 1 ton, HAPs over Appendix I levels, or 2.5 tons of combined HAPs.",
+      "due": "March 31 for the prior calendar year",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "Neb. Admin. Code Title 129, Ch. 11",
+      "sources": ["https://dwee.nebraska.gov/air/air-compliance/air-emission-inventory-fee-program", "https://www.epa.gov/system/files/documents/2025-01/t129ch11.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "NV", "state": "Nevada",
+      "program": "Annual emissions reporting (NDEP Bureau of Air Pollution Control)",
+      "who": "All facilities with an NDEP Air Program permit. Clark and Washoe Counties run their own programs.",
+      "due": "March 1 for the prior year, as set by NDEP (the 2025 report was due March 1, 2026)",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "Permit conditions",
+      "sources": ["https://ndep.nv.gov/air/air-pollutants/emissions-inventory", "https://www.leg.state.nv.us/NAC/NAC-445B.html"],
+      "confirm": "The rule basis for the date (none found in NAC 445B)"
+    },
+    {
+      "code": "NH", "state": "New Hampshire",
+      "program": "Annual emissions report, with NOx and VOC emission statements",
+      "who": "Owners of stationary sources, area sources, or devices that need Env-A 600 permits. Exempt: permit-by-notification, certain emergency generator general permits, and PTE-limited units under Env-A 907.02(c).",
+      "due": "April 15 for the prior calendar year",
+      "system": "NHDES forms, or your own format",
+      "oilgas": "",
+      "citation": "Env-A 907.02; RSA 125-C:6, XI",
+      "sources": ["https://gc.nh.gov/rules/state_agencies/env-a900.html"],
+      "confirm": "Whether the report can be filed online"
+    },
+    {
+      "code": "NJ", "state": "New Jersey",
+      "program": "Emission Statement Program",
+      "who": "Facilities whose actual emissions or PTE meet Table 1: 10 tpy VOC, 25 tpy NOx, 5 tpy lead, or 100 tpy CO, SO2, PM, NH3, or CH4 (CH4 from 2022). Once in, report every year unless you claim non-applicability.",
+      "due": "May 15 if filed electronically (April 15 on paper, by approval); non-applicability claims by February 1",
+      "system": "NJDEP Online",
+      "oilgas": "",
+      "citation": "N.J.A.C. 7:27-21.2 to 21.4",
+      "sources": ["https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-27-21-2", "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-27-21-3", "https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-7-27-21-4"],
+      "confirm": ""
+    },
+    {
+      "code": "NM", "state": "New Mexico",
+      "program": "Annual emissions inventory (AEIR), with GHGs",
+      "who": "Sources outside Bernalillo County and tribal lands with 20.2.70, 20.2.72, or 20.2.74 permits, general construction permits, or notices of intent. Majors every year; minors under the 20.2.73.300 criteria. Sources that report criteria pollutants also report GHGs.",
+      "due": "April 1 for the prior year, unless a Title V permit sets another date; the window opens January 1",
+      "system": "AEIR, NMED's online tool",
+      "oilgas": "Sources in NAICS 211111, 211112, 213111, 213112, 486110, 486210, and 486910 report CO2 and methane (20.2.73.300.B(11) NMAC).",
+      "citation": "20.2.73.300 NMAC",
+      "sources": ["https://www.env.nm.gov/air-quality/ei-submittal/", "https://www.law.cornell.edu/regulations/new-mexico/N-M-Admin-Code-SS-20.2.73.300"],
+      "confirm": ""
+    },
+    {
+      "code": "NY", "state": "New York",
+      "program": "Emission Statement",
+      "who": "Facilities that have or need a Title V permit (6 NYCRR Subpart 201-6) as of December 31 of the reporting year.",
+      "due": "By Title V process count: March 15 (3 or fewer), March 31 (4 to 6), April 15 (7 to 12), April 30 (13 or more)",
+      "system": "ACE e-Reporting System (required from 2026)",
+      "oilgas": "",
+      "citation": "6 NYCRR Subpart 202-2",
+      "sources": ["https://dec.ny.gov/environmental-protection/air-quality/air-compliance-emissions-reporting", "https://dec.ny.gov/sites/default/files/2026-01/emissionsstatement.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "NC", "state": "North Carolina",
+      "program": "Annual emissions reporting (emission inventory)",
+      "who": "Title V facilities every year. Non-Title V facilities with 25 tpy or more actual NOx or VOC in listed Charlotte-area townships every year. Synthetic minor and small facilities report with each permit renewal or modification.",
+      "due": "June 30 for the prior calendar year; others with the renewal application, about 90 days before the permit expires",
+      "system": "AERO (Air Emissions Reporting Online)",
+      "oilgas": "",
+      "citation": "15A NCAC 02Q .0207",
+      "sources": ["https://www.deq.nc.gov/about/divisions/air-quality/air-quality-planning/emission-inventories/emission-inventory-instructions", "https://www.epa.gov/system/files/documents/2026-07/02q.0200.pdf"],
+      "confirm": ""
+    },
+    {
+      "code": "ND", "state": "North Dakota",
+      "program": "Annual Emission Inventory Report (AEIR)",
+      "who": "Title V, synthetic minor, and minor permit holders that DEQ names in letters each January.",
+      "due": "March 15 for the prior calendar year, unless the permit sets a later date",
+      "system": "SLEIS; bulk oil & gas AEIRs through CERIS-ND",
+      "oilgas": "Production facilities under the oil and gas general permit (GP-OG, Condition 4.B) file an AEIR covering all onsite equipment. Every production facility must register (NDAC 33.1-15-20-02).",
+      "citation": "Permit conditions, including GP-OG Condition 4.B",
+      "sources": ["https://www.deq.nd.gov/aq/compliance/Reporting.aspx", "https://www.deq.nd.gov/aq/oilgas/OilGasWell.aspx"],
+      "confirm": "The rule section for the AEIR"
+    },
+    {
+      "code": "OH", "state": "Ohio",
+      "program": "Fee emissions report, emissions inventory, and emissions statement",
+      "who": "Title V facilities (fee emissions report) and synthetic minor facilities; emissions statements only in ozone nonattainment counties. The Director may require a report from any source.",
+      "due": "April 15 for the prior year (the rule date for Title V; confirmed each year by reminder letter)",
+      "system": "Air Services",
+      "oilgas": "",
+      "citation": "OAC 3745-78-02; OAC 3745-15-03",
+      "sources": ["https://codes.ohio.gov/ohio-administrative-code/rule-3745-78-02", "https://codes.ohio.gov/ohio-administrative-code/rule-3745-15-03", "https://ohioepa.custhelp.com/app/answers/detail/a_id/3144/~/2024-air-pollution-annual-emissions-reporting-guidance"],
+      "confirm": ""
+    },
+    {
+      "code": "OK", "state": "Oklahoma",
+      "program": "Annual emissions inventory",
+      "who": "Any facility emitting regulated air pollutants: report 0.1 ton or more per process (0.001 ton for lead, mercury, chromium, and listed HAPs). Permit-exempt and de minimis facilities only above 40 CFR 51 Table 1 levels. PBR facilities on a 3- or 6-year cycle.",
+      "due": "April 1 for the prior year, unless extended or on a PBR schedule",
+      "system": "SLEIS",
+      "oilgas": "HAPs from glycol dehydrator still vents and from tanks over 500 bbl are reported at 0.001 ton. DEQ publishes SLEIS guides for oil & gas facility types, flares, dehydrators, and tanks.",
+      "citation": "OAC 252:100-5-2.1",
+      "sources": ["https://oklahoma.gov/deq/divisions/air-quality/emissions-inventory/reporting-guidance.html"],
+      "confirm": ""
+    },
+    {
+      "code": "OR", "state": "Oregon",
+      "program": "Annual permit report; emission statements for VOC and NOx",
+      "who": "ACDP and Title V permit holders file annual reports with emissions data. Emission statements: sources in ozone nonattainment areas with a PSEL or actual emissions of 25 tpy or more VOC or NOx.",
+      "due": "The date in your permit, usually February 15; emission statements with the annual report",
+      "system": "Your DEQ Online",
+      "oilgas": "",
+      "citation": "OAR 340-214-0114; OAR 340-214-0200 to 0220",
+      "sources": ["https://www.oregon.gov/deq/aq/Pages/EI-background.aspx", "https://oregon.public.law/rules/oar_340-214-0220", "https://oregon.public.law/rules/oar_340-214-0200", "https://oregon.public.law/rules/oar_340-214-0114"],
+      "confirm": ""
+    },
+    {
+      "code": "PA", "state": "Pennsylvania",
+      "program": "Annual Emission Statement (AES) and source reports",
+      "who": "Sources DEP has told to report. Emission statements for NOx and VOC sources in ozone nonattainment areas, and in the Ozone Transport Region at 100 tpy NOx or 50 tpy VOC PTE. Allegheny County sources report to the county.",
+      "due": "March 1 for the prior calendar year",
+      "system": "GreenPort AES*Online or AES*XML",
+      "oilgas": "Unconventional gas operators report well activity data plus midstream and processing data. Conventional gas and coalbed methane operators report midstream and processing data only.",
+      "citation": "25 Pa. Code §§ 135.3, 135.21",
+      "sources": ["https://www.pa.gov/services/dep/submit-annual-emission-statement-aes-reports", "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/025/chapter135/s135.3.html", "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/025/chapter135/s135.21.html"],
+      "confirm": ""
+    },
+    {
+      "code": "RI", "state": "Rhode Island",
+      "program": "Emissions inventory (Regulation 14) and emission statements",
+      "who": "Any facility emitting air contaminants, on the Director's request; permitted and known sources get annual forms. Emission statements: facilities with 25 tpy or more actual VOC or NOx in 1990 or later.",
+      "due": "April 15 for the prior year, unless otherwise specified",
+      "system": "DEM forms, by mail or email",
+      "oilgas": "",
+      "citation": "250-RICR-120-05-14 (§§ 14.5, 14.6)",
+      "sources": ["https://rules.sos.ri.gov/regulations/Part/250-120-05-14"],
+      "confirm": ""
+    },
+    {
+      "code": "SC", "state": "South Carolina",
+      "program": "Emissions Inventory and Emissions Statements",
+      "who": "Type A Title V sources (PTE of 2,500 tpy SOx, NOx, or CO; 250 tpy VOC, PM10, PM2.5, or NH3; 0.5 tpy actual lead) every year. Other Title V and nonattainment-area sources every third year. Any source on request.",
+      "due": "March 31 for the prior year",
+      "system": "SLEIS",
+      "oilgas": "",
+      "citation": "R.61-62.1, Section III",
+      "sources": ["https://des.sc.gov/sites/des/files/Library/Regulations/R.61-62.1.pdf", "https://www.des.sc.gov/programs/bureau-air-quality/emissions-inventory"],
+      "confirm": ""
+    },
+    {
+      "code": "SD", "state": "South Dakota",
+      "program": "Annual operational report",
+      "who": "Part 70 (Title V) sources, except a single rock crusher or single asphalt plant on a general permit. The report covers actual emissions of all regulated pollutants and is notarized.",
+      "due": "March 1 for the prior calendar year",
+      "system": "Format provided by DANR",
+      "oilgas": "",
+      "citation": "ARSD 74:37:01:06",
+      "sources": ["https://sdlegislature.gov/api/Rules/74:37:01:06.html"],
+      "confirm": "Whether the report can be filed online"
+    },
+    {
+      "code": "TN", "state": "Tennessee",
+      "program": "Emissions Inventory (point sources)",
+      "who": "Major sources at 40 CFR 51 thresholds by PTE: Type A (2,500 tpy SO2, NOx, or CO; 250 tpy VOC, PM, or NH3) every year; Type B (100 tpy; 1,000 tpy CO; 0.5 tpy actual lead) every third year. Minor, synthetic minor, and HAP-only major sources are exempt. Local programs differ.",
+      "due": "June 1 after the inventory year",
+      "system": "CAERS, through EPA CDX",
+      "oilgas": "",
+      "citation": "Tenn. Comp. R. & Regs. 1200-03-10-.05 (as TDEC cites it)",
+      "sources": ["https://www.tn.gov/environment/air/inventory.html"],
+      "confirm": ""
+    },
+    {
+      "code": "TX", "state": "Texas",
+      "program": "Point Source Emissions Inventory",
+      "who": "Major sources; in ozone nonattainment areas, 10 tpy VOC, 25 tpy NOx, or 100 tpy of another NAAQS pollutant; 0.5 tpy lead; 100 tpy of any contaminant; 10 tpy of one HAP or 25 tpy combined; and TCEQ special inventories (10 tpy VOC or 25 tpy NOx in listed counties).",
+      "due": "March 31 of the year after the reporting year, unless TCEQ sets another date in writing",
+      "system": "STEERS AEIR (Web-EI)",
+      "oilgas": "No separate production-site rule, but special inventories under 101.10(b)(3) can reach minor sources. TCEQ provides calculation templates for tanks and glycol dehydrators.",
+      "citation": "30 TAC § 101.10",
+      "sources": ["https://www.tceq.texas.gov/airquality/point-source-ei", "https://www.tceq.texas.gov/downloads/air-quality/point-source/guidance/rg-360-25.pdf/@@download/file/rg-360-25.pdf", "https://www.law.cornell.edu/regulations/texas/30-Tex-Admin-Code-SS-101-10"],
+      "confirm": ""
+    },
+    {
+      "code": "UT", "state": "Utah",
+      "program": "Emission Inventories",
+      "who": "Large major sources every year; other major and Part 70 sources every third year, plus interim years with a 40 tpy change; ozone nonattainment sources above 25 tpy NOx or VOC PTE; SO2 sources at 100 tpy.",
+      "due": "April 15 of the year after the inventory year",
+      "system": "SLEIS",
+      "oilgas": "Oil & gas sources (SIC major group 13) over 1 tpy uncontrolled of a listed pollutant report every third year, from 2017: wells, compressor stations, plants, and disposal facilities (R307-150-8).",
+      "citation": "Utah Admin. Code R307-150",
+      "sources": ["https://deq.utah.gov/daq/point-source-emission-inventories", "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-150-3", "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-150-5", "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-150-8"],
+      "confirm": ""
+    },
+    {
+      "code": "VT", "state": "Vermont",
+      "program": "Air Contaminant Source Registration",
+      "who": "Sources emitting more than 5 tons a year of criteria air contaminants, plus source types listed in 5-802(2) below 5 tons. Registration includes annual emissions data and fees.",
+      "due": "February 1 for registration data; May 15 for the fee",
+      "system": "ANR Online",
+      "oilgas": "",
+      "citation": "10 V.S.A. § 555c; Vermont APCR Subchapter VIII (5-802)",
+      "sources": ["https://dec.vermont.gov/air-quality/point-source-registration", "https://dec.vermont.gov/air-quality/vermont-emissions"],
+      "confirm": ""
+    },
+    {
+      "code": "VA", "state": "Virginia",
+      "program": "Emissions statement and permit program emissions fee report",
+      "who": "Sources with 25 tpy or more VOC or NOx in a designated emissions control area (9VAC5-20-206). Title V sources calculate prior-year actual emissions for fees. Other permitted sources register on request.",
+      "due": "April 15 for the prior calendar year",
+      "system": "Confirm with DEQ",
+      "oilgas": "",
+      "citation": "9VAC5-20-160; 9VAC5-80-342",
+      "sources": ["https://law.lis.virginia.gov/admincode/title9/agency5/chapter20/section160/", "https://law.lis.virginia.gov/admincode/title9/agency5/chapter80/section342/"],
+      "confirm": "The reporting system"
+    },
+    {
+      "code": "WA", "state": "Washington",
+      "program": "Point source emissions inventory",
+      "who": "Owners of air contaminant sources, when the permitting authority asks. Ecology collects from air operating permit facilities in the counties it covers directly; facilities elsewhere report to their local clean air agency.",
+      "due": "April 15 after the calendar year requested",
+      "system": "WEIRS (Washington Emissions Inventory Reporting System)",
+      "oilgas": "",
+      "citation": "WAC 173-400-105(1)",
+      "sources": ["https://ecology.wa.gov/regulations-permits/reporting-requirements/air-quality-emissions-reporting/emissions-inventory-reporting", "https://app.leg.wa.gov/WAC/default.aspx?cite=173-400-105"],
+      "confirm": ""
+    },
+    {
+      "code": "WV", "state": "West Virginia",
+      "program": "Point Source Emissions Inventory",
+      "who": "Major Title V facilities (full inventory) and deferred Title V facilities (facility summary only), by DAQ data request letter. Title V fee invoices are built from the SLEIS data.",
+      "due": "Set each year by DAQ. For 2025 data: March 31, 2026 (major) and May 1, 2026 (deferred)",
+      "system": "SLEIS",
+      "oilgas": "Gas plants and pipeline compressor stations report as point sources. DAQ estimates upstream well sites (separators, dehydrators, tanks, engines) as nonpoint sources.",
+      "citation": "45CSR30 (Title V)",
+      "sources": ["https://dep.wv.gov/daq/planning/inventory/Pages/default.aspx"],
+      "confirm": "The rule basis for the deadlines"
+    },
+    {
+      "code": "WI", "state": "Wisconsin",
+      "program": "Air Emissions Inventory",
+      "who": "Facilities above the NR 438 Table 1 reporting levels. Part 70 majors, nonattainment majors, and facilities with 100 tpy NH3 PTE or 0.5 tpy lead report all criteria pollutants. Facilities below the levels may file an Under Threshold Notification.",
+      "due": "March 1 for the prior year (March 15 on request); certification by June 30",
+      "system": "Air Reporting System (ARS)",
+      "oilgas": "",
+      "citation": "Wis. Adm. Code NR 438.03",
+      "sources": ["https://docs.legis.wisconsin.gov/code/admin_code/nr/400/438/03", "https://dnr.wisconsin.gov/topic/AirEmissions/Tutorials.html"],
+      "confirm": ""
+    },
+    {
+      "code": "WY", "state": "Wyoming",
+      "program": "Emissions inventories: statewide minor sources and Upper Green River Basin oil & gas",
+      "who": "Every minor source, every third year. Title V sources every year, as DEQ describes it, with IMPACT strongly encouraged. Regional haze SO2 trading sources every year.",
+      "due": "Minor sources: April 30 after the inventory year (2026 data due April 30, 2027). Title V: confirm with DEQ",
+      "system": "IMPACT; Excel batch workbooks for oil & gas operators",
+      "oilgas": "Every oil & gas source in the Upper Green River Basin reports annual emissions and production by April 30, plus a February 1 to March 31 winter inventory by June 30. Other production sites report every third year.",
+      "citation": "40 CFR 51 subpart A (as DEQ cites it); WAQSR Ch. 14, § 3 (SO2 trading)",
+      "sources": ["https://deq.wyoming.gov/aqd/emissions-inventories/"],
+      "confirm": "The rule basis and due date for Title V sources, and the rule citation for the Upper Green River Basin inventory"
+    }
+  ],
+  "workbook": {
+    "file": "emissions-inventory-requirements.xlsx",
+    "title": "State emissions inventory requirements",
+    "asOf": "December 2026",
+    "url": "https://www.assetas.com/emissions-inventory-requirements",
+    "sheets": [
+      {
+        "name": "By state",
+        "source": "states",
+        "columns": [
+          { "key": "code", "label": "Code", "width": 7, "bold": true },
+          { "key": "state", "label": "State", "width": 15, "bold": true },
+          { "key": "program", "label": "Program", "width": 32 },
+          { "key": "who", "label": "Who must report", "width": 62 },
+          { "key": "due", "label": "Due", "width": 36 },
+          { "key": "system", "label": "Reporting system", "width": 30 },
+          { "key": "oilgas", "label": "Oil & gas note", "width": 48 },
+          { "key": "citation", "label": "Citation", "width": 36 },
+          { "key": "sources", "label": "Sources", "width": 60 },
+          { "key": "confirm", "label": "Confirm with the agency", "width": 34 }
+        ]
+      }
+    ]
+  }
+}
