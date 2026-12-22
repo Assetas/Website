@@ -46,23 +46,23 @@
         "text": "Assets, inspections, telemetry, and compliance on one data model.",
         "more": "Platform overview"
       },
-      "groups": ["Asset record", "Field & work", "Data & AI"],
+      "groups": ["Asset record", "Field & work", "Data & reporting", "Platform"],
       "children": [
-        { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Lab results filed on the sampled asset", "group": "Data & AI" },
-        { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "AI Assistants that work on the record", "group": "Data & AI" },
         { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry", "group": "Asset record" },
         { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits mapped to the assets they govern", "group": "Asset record" },
-        { "label": "Data Integration", "url": "/data-integration", "icon": "menu/data-integration.svg", "blurb": "Two-way ERP sync and an open API", "group": "Asset record" },
         { "label": "Documents", "url": "/documents", "icon": "menu/documents.svg", "blurb": "Drawings and permits filed on the asset", "group": "Asset record" },
-        { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG and permit limits from field records", "group": "Data & AI" },
-        { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports from the record, in plain English", "group": "Data & AI" },
-        { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171", "group": "Asset record" },
+        { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset", "group": "Asset record" },
         { "label": "Smart Forms", "url": "/forms", "icon": "menu/forms.svg", "blurb": "Offline forms with photos and GPS", "group": "Field & work" },
         { "label": "Tasks", "url": "/tasks", "icon": "menu/tasks.svg", "blurb": "Work scheduled and closed on the asset", "group": "Field & work" },
-        { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset", "group": "Data & AI" },
-        { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "Offline field app: iOS, Android, Windows", "group": "Field & work" },
         { "label": "Work", "url": "/work", "icon": "menu/work.svg", "blurb": "Maintenance plans, preventive to predictive", "group": "Field & work" },
-        { "label": "Workflows", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items", "group": "Field & work" }
+        { "label": "Workflows", "url": "/workflows", "icon": "menu/workflows.svg", "blurb": "Route work orders and escalate overdue items", "group": "Field & work" },
+        { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Lab results filed on the sampled asset", "group": "Data & reporting" },
+        { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG and permit limits from field records", "group": "Data & reporting" },
+        { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports from the record, in plain English", "group": "Data & reporting" },
+        { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "AI Assistants that work on the record", "group": "Platform" },
+        { "label": "Data Integration", "url": "/data-integration", "icon": "menu/data-integration.svg", "blurb": "Two-way ERP sync and an open API", "group": "Platform" },
+        { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171", "group": "Platform" },
+        { "label": "Trek", "url": "/trek", "icon": "menu/trek.svg", "blurb": "Offline field app: iOS, Android, Windows", "group": "Platform" }
       ]
     },
     {

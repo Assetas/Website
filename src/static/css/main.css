@@ -206,6 +206,11 @@ a { color: inherit; }
   .panel-groups { display: grid; grid-template-columns: repeat(var(--groups), minmax(0, 1fr)); gap: var(--space-3); align-content: start; }
   .panel-group-label { margin-bottom: 0.35rem; padding: 0 0.85rem 0.65rem; border-bottom: 1px solid var(--color-border); color: var(--color-accent-text); font-weight: 600; }
   .panel-group > .panel-grid { grid-template-columns: minmax(0, 1fr); gap: 0.15rem; }
+  /* Four groups (Platform): a narrower box, closer columns and items, so each one-liner wraps to two or three lines */
+  .panel-inner:has(.panel-group:nth-child(4)) { grid-template-columns: minmax(0, 1fr) 16rem; gap: var(--space-4); }
+  .panel-groups:has(.panel-group:nth-child(4)) { gap: var(--space-2); }
+  .panel-groups:has(.panel-group:nth-child(4)) .panel-grid a { gap: 0.7rem; padding: 0.75rem 0.6rem; }
+  .panel-groups:has(.panel-group:nth-child(4)) .panel-group-label { padding-inline: 0.6rem; }
   .panel-grid > li { opacity: 0; transform: translateY(0.6rem); transition: opacity 0.3s var(--ease), transform 0.45s var(--ease); }
   .has-panel:hover .panel-grid > li, .has-panel:focus-within .panel-grid > li { opacity: 1; transform: none; transition-delay: calc(200ms + var(--i) * 25ms); }
   .has-panel:focus-within .panel-grid > li { transition-delay: calc(80ms + var(--i) * 25ms); }
@@ -221,6 +226,9 @@ a { color: inherit; }
   .panel-inner, .panel-inner:has(.panel-grid--photos) { grid-template-columns: minmax(0, 1fr) 15rem; gap: var(--space-3); }
   .panel-grid:not(.panel-grid--photos) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .panel-groups { gap: var(--space-2); }
+  /* Four groups keep their columns but drop the one-liners, so the panel stays shorter than a 768px screen */
+  .panel-groups:has(.panel-group:nth-child(4)) .panel-grid a { align-items: center; padding-block: 0.5rem; }
+  .panel-groups:has(.panel-group:nth-child(4)) .panel-label small { display: none; }
   .panel-group > .panel-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
