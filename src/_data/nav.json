@@ -59,6 +59,7 @@
         { "label": "Analysis", "url": "/analysis", "icon": "menu/analysis.svg", "blurb": "Lab results filed on the sampled asset", "group": "Data & reporting" },
         { "label": "Emissions", "url": "/emissions", "icon": "menu/emissions.svg", "blurb": "GHG and permit limits from field records", "group": "Data & reporting" },
         { "label": "Reporting", "url": "/reporting", "icon": "menu/reporting.svg", "blurb": "Reports from the record, in plain English", "group": "Data & reporting" },
+        { "label": "API", "url": "/api", "icon": "menu/api.svg", "blurb": "Ten record types over REST, plus webhooks", "group": "Data & reporting" },
         { "label": "Applied AI", "url": "/ai", "icon": "menu/ai.svg", "blurb": "AI Assistants that work on the record", "group": "Platform" },
         { "label": "Data Integration", "url": "/data-integration", "icon": "menu/data-integration.svg", "blurb": "Two-way ERP sync and an open API", "group": "Platform" },
         { "label": "Security", "url": "/security", "icon": "menu/security.svg", "blurb": "Zero Trust on Azure, mapped to NIST 800-171", "group": "Platform" },

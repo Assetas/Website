@@ -20,7 +20,8 @@ cta:
     webhooks; the REST API; and every integration type); the FAQ; the closing band.
     Facts: pricingCompare's Integrations group (SCADA & historian, ERP & production accounting one- or two-way, GIS,
     Microsoft Graph, data warehouse or lake, API & webhooks: add-ons on Professional, included on Enterprise) and
-    "Open-format export" and "Bulk import" (every tier); /reporting's API section; and the v2 OpenAPI document at
+    "Open-format export" and "Bulk import" (every tier); /reporting's API section; /api, which this page links from
+    its web API section (the card and the chapter links); and the v2 OpenAPI document at
     https://api.assetas.com/swagger/v2/swagger.json (reference: https://api.assetas.com/scalar/): keys from account
     settings in the X-API-Key header, an apiKey query parameter accepted for callers that can't set headers, HTTPS
     only (a plain-HTTP request is refused with a 400, not redirected), GET list and by-ID endpoints for ten record
@@ -134,7 +135,7 @@ cta:
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/assetas-api-call.webp" width="898" height="516" loading="lazy" alt="A scheduled job's API properties in Assetas: data type Asset, a GET request to the Assetas API's assets endpoint, authorized with an API key."></figure></div>
         <h3 class="h4">Read out through the Assetas API</h3>
-        <p>Ten record types over REST, with their child rows, filtered by created or changed date, so a nightly sync pulls only yesterday's changes.</p>
+        <p>Ten record types over <a class="text-link" href="/api">the Assetas API</a>, with their child rows, filtered by created or changed date, so a nightly sync pulls only yesterday's changes.</p>
       </li>
       <li class="bento-card bento-card--full">
         <div class="mock mock--panel"><figure class="shot-frame shot-frame--sized" style="--shot-w: calc(71.32% - 51px)"><img src="/static/img/data-integration/tank-throughput-file-import.webp" width="1569" height="754" loading="lazy" alt="A scheduled job in Assetas importing Tank Throughput.xlsx: five mappings from the spreadsheet's columns to the asset ID, telemetry type, date and time, value, and unit of measure, with Trim Spaces, Ignore if Blank, Ignore if Contains End, and Process Array rules."></figure></div>
@@ -142,7 +143,7 @@ cta:
         <p>Map a spreadsheet's columns onto the record, with rules such as Trim Spaces and Ignore if Blank. Tank throughput lands as telemetry on each tank.</p>
       </li>
     </ul>
-    <p class="chapter-links"><a class="text-action text-action--doc" href="https://api.assetas.com/scalar/">Read the API reference&nbsp;↗</a><a class="text-action" href="/reporting">See Reporting</a><a class="text-action" href="/security">See Security</a></p>
+    <p class="chapter-links"><a class="text-action" href="/api">See the API</a><a class="text-action text-action--doc" href="https://api.assetas.com/scalar/">Read the API reference&nbsp;↗</a><a class="text-action" href="/reporting">See Reporting</a><a class="text-action" href="/security">See Security</a></p>
   </div>
 </section>
 

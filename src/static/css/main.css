@@ -1597,6 +1597,9 @@ main > .cta-band--grid:last-child::after {
    at a shallow angle so it runs across the whole section, low on the left and rising under the screen on the right.
    Hard stops, no motion. */
 .hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(162deg, transparent 63%, var(--color-surface) 63% 66.5%, transparent 66.5% 67.3%, var(--color-dark) 67.3% 68.1%, var(--color-brand) 68.1% 73.6%, var(--color-amber) 73.6% 74.1%, transparent 74.1% 75%, var(--color-brand-muted) 75% 77%, var(--color-accent-hover) 77% 77.4%, transparent 77.4% 78.6%, var(--color-surface) 78.6% 86%, transparent 86%); }
+/* API grid (.hero--api, /api): a static sheet of graph paper, hairlines in the border blue every 2rem, faded in from
+   the left so the headline sits on white and the grid runs under the response on the right. No motion. */
+.hero.hero--light.hero--api::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, var(--color-border) 0 1px, transparent 1px 2rem), repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 2rem); -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 75%); mask-image: linear-gradient(100deg, transparent 30%, #000 75%); }
 /* Anything else in a light hero reads as it would on a white section (the .hero rules are written for blue) */
 .hero--light p, .hero--light .lead { color: var(--color-body); }
 .hero--light a:not(.button) { color: var(--color-link); }
