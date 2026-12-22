@@ -49,6 +49,29 @@ export default function (eleventyConfig) {
     return existsSync(`src/static/img/og/${slug}.jpg`) ? `/static/img/og/${slug}.jpg` : "";
   });
 
+  // Logo ticker order (partials/logo-ticker.njk): the large clients (large: true in clients.js) and the rest each
+  // shuffled, then the large ones spread evenly through the rest, so big names never bunch up. The order is drawn
+  // fresh at every build and for every ticker.
+  const shuffle = (list) => {
+    const a = [...list];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  eleventyConfig.addFilter("mixLogos", (logos) => {
+    const large = shuffle(logos.filter((c) => c.large));
+    const rest = shuffle(logos.filter((c) => !c.large));
+    if (!large.length || !rest.length) return [...large, ...rest];
+    const gap = (rest.length + 1) / large.length;
+    const offset = Math.random() * gap;
+    const mixed = [...rest];
+    // Insert from the back so earlier positions stay put.
+    for (let k = large.length - 1; k >= 0; k--) mixed.splice(Math.min(rest.length, Math.floor(offset + k * gap)), 0, large[k]);
+    return mixed;
+  });
+
   // BreadcrumbList trail for a page, from the header menus in nav.json: [menu] for a menu's own page,
   // [menu, child] for a page in its menu. Pages outside the header menus get [] (no breadcrumb data).
   eleventyConfig.addFilter("breadcrumbs", (url, nav) => {

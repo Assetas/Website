@@ -1,7 +1,8 @@
 {#- Logo ticker (home's and /industry's proof band, and the logo band under the hero of /platform, /assets and /ldar):
     client logos from _data/clients.js in color, scrolling left in a loop with a pause button (data-loop), styled by
     .proof-logos in main.css. Set logoSectors before the include to show only the clients tagged with one of those
-    sectors (clients.js lists them); leave it unset for every client. The list is written twice, so the loop has no
+    sectors (clients.js lists them); leave it unset for every client. The order is random, drawn at every build, with
+    the large clients spread evenly through the rest (the mixLogos filter in eleventy.config.js). The list is written twice, so the loop has no
     seam; reduced motion shows the first copy only, scrolled by hand. The logos carry no client names (alt="", both
     lists hidden from screen readers) and robots.txt blocks /static/img/logos/, so search engines index no names. -#}
 {%- set tickerLogos = [] %}
@@ -11,6 +12,7 @@
     {%- for s in logoSectors %}{% if s in c.sectors and not (c in tickerLogos) %}{% if tickerLogos.push(c) %}{% endif %}{% endif %}{% endfor %}
   {%- endif %}
 {%- endfor %}
+{%- set tickerLogos = tickerLogos | mixLogos %}
 <div class="proof-logos" data-loop style="--logo-count: {{ tickerLogos.length }}">
   <div class="proof-logos-window">
     <div class="proof-logos-track">
