@@ -6,14 +6,15 @@
 // it the way GitHub Pages does (extensionless URLs, 404.html with a 404 status), and loads every built
 // page in a phone viewport, a few at a time, with every other host blocked, analytics included. Writes
 // <out>/report.md (site-level findings, then one block per page), <out>/pages.json (everything collected)
-// and <out>/text/<slug>.txt (each page's visible main text). <out> must be outside the repo, which is
-// public. Unless --no-domain, it also reads the live https://www.assetas.com/sitemap.xml and lists the
-// URLs a deploy of this build would add, and those it would 404.
+// and <out>/text/<slug>.txt (each page's main text, with every closed <details> opened, because crawlers
+// read the FAQ answers and register rows inside). <out> must be outside the repo, which is public.
+// Unless --no-domain, it also reads the live https://www.assetas.com/sitemap.xml and lists the URLs a
+// deploy of this build would add, and those it would 404.
 import { execFileSync, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, join, relative, resolve, sep } from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
+import { fileURLToPath } from "node:url";
 import { chromium, devices } from "playwright";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../../..");
@@ -30,6 +31,15 @@ const checkDomain = !args.includes("--no-domain");
 const DOMAIN = "https://www.assetas.com/";
 const TABS = 4; // pages crawled at once: about three times faster than one, with the same LCP and CLS
 const OVERSIZED_MIN = 30 * 1024; // below this, a phone-sized copy saves too little to report (client logos)
+const SCRIPT_WORDS_MIN = 50; // main-content words that only scripts add: fewer is a counter or a button label, not content
+// The properties Google's docs require or recommend that this site could fill in. Ratings are left out: it has none to show.
+const SCHEMA = {
+  Organization: ["name", "url", "logo", "description", "sameAs", "address", "telephone"],
+  Article: ["headline", "image", "author", "datePublished", "dateModified"],
+  Dataset: ["name", "description", "license", "creator", "distribution"],
+  SoftwareApplication: ["name", "offers", "applicationCategory", "operatingSystem"],
+  VideoObject: ["name", "thumbnailUrl", "uploadDate", "description", "duration", "contentUrl"],
+};
 
 function norm(p) {
   // "/contact.html", "/contact/", "contact" -> "/contact"; "/" stays "/".
@@ -48,9 +58,6 @@ const build = spawnSync(process.execPath, [join(root, "node_modules/@11ty/eleven
   cwd: root, env: { ...process.env, SITE_ENV: "production" }, stdio: ["ignore", "inherit", "inherit"],
 });
 if (build.status !== 0) { console.error("Build failed."); process.exit(1); }
-// eleventy.config.js minifies only _site/static/css, so minify this build's copy too, or CSS weight reads high.
-const { minifyDir } = await import(pathToFileURL(join(root, "tools/minify-css.mjs")).href);
-minifyDir(join(siteDir, "static/css"));
 
 // ---- 2. Serve it like GitHub Pages -----------------------------------------------------------
 const TYPES = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
@@ -127,15 +134,12 @@ async function crawl(page, path) {
 
   await page.goto(url, { waitUntil: "load" });
   await page.waitForTimeout(400);
-  const d = await page.evaluate(async () => {
+  const d = await page.evaluate(async (served) => {
     const meta = (sel) => document.querySelector(sel)?.getAttribute("content") ?? null;
     const main = document.querySelector("main") || document.body;
-    const text = main.innerText.replace(/\n{3,}/g, "\n\n").trim();
     const count = (s) => (s.match(/[A-Za-z0-9][\w'’&.-]*/g) || []).length;
-    const mocks = [...main.querySelectorAll("[data-nosnippet]")];
     const where = (el) => el.closest("main") ? "main" : el.closest("header, footer, nav") ? "nav" : "other";
     const anchor = (a) => (a.innerText || a.textContent.trim() || a.getAttribute("aria-label") || a.querySelector("img")?.alt || a.title || "").replace(/\s+/g, " ").trim();
-    const headings = [...main.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => ({ level: +h.tagName[1], text: h.innerText.replace(/\s+/g, " ").trim() }));
     const lcp = await new Promise((r) => {
       let last = null;
       new PerformanceObserver((l) => { const e = l.getEntries(); last = e[e.length - 1]; }).observe({ type: "largest-contentful-paint", buffered: true });
@@ -149,6 +153,35 @@ async function crawl(page, path) {
       setTimeout(() => r(Math.round(sum * 1000) / 1000), 200);
     });
     const dpr = window.devicePixelRatio;
+    const images = [...document.querySelectorAll("img")].map((img) => ({
+      src: img.currentSrc || img.src, alt: img.getAttribute("alt"), where: where(img),
+      sized: img.hasAttribute("width") && img.hasAttribute("height"), loading: img.getAttribute("loading"),
+      natural: img.naturalWidth, shown: Math.round(img.getBoundingClientRect().width),
+      // Vector images scale cleanly, so only raster images can be oversized.
+      oversized: !/\.svg(\?|$)/i.test(img.currentSrc || img.src) && img.naturalWidth > 0 && img.getBoundingClientRect().width > 0
+        && img.naturalWidth > img.getBoundingClientRect().width * dpr * 1.5,
+    }));
+    const videos = [...document.querySelectorAll("video")].map((v) => ({
+      src: v.currentSrc || v.querySelector("source")?.src || v.src || null, poster: v.getAttribute("poster"),
+      autoplay: v.autoplay, preload: v.getAttribute("preload"), where: where(v),
+    }));
+    const resources = performance.getEntriesByType("resource").map((r) => r.name);
+    // Everything above is the page as it first loads. Now open every <details>, since innerText skips a closed one.
+    // Dropping `name` first keeps an exclusive accordion from closing one row as the next opens.
+    for (const el of main.querySelectorAll("details")) { el.removeAttribute("name"); el.open = true; }
+    const text = main.innerText.replace(/\n{3,}/g, "\n\n").trim();
+    const line = (el) => el.innerText.replace(/\s+/g, " ").trim();
+    const mocks = [...main.querySelectorAll("[data-nosnippet]")];
+    const headings = [...main.querySelectorAll("h1, h2, h3, h4, h5, h6")].map((h) => ({ level: +h.tagName[1], text: line(h) }));
+    const questions = [...new Set([...main.querySelectorAll("summary, h2, h3, h4, dt")].filter((el) => !el.closest("[data-nosnippet]")).map(line).filter((t) => /\?$/.test(t)))];
+    // The first full sentence after the H1: a section head with its softer second voice, or a paragraph. It skips
+    // mock-ups, lists, a guide's download panel with its disclaimer, and the closing band.
+    const h1 = main.querySelector("h1");
+    const lead = [...main.querySelectorAll("h2, p")].find((el) => (!h1 || h1.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING)
+      && !el.closest("[data-nosnippet], [aria-hidden=true], li, figure, form, .resource-get, .cta-band") && count(el.innerText) >= 12);
+    // Words in the served HTML against the finished page: most AI crawlers don't run JavaScript.
+    const bare = (doc) => { const m = (doc.querySelector("main") || doc.body).cloneNode(true); m.querySelectorAll("script, style, template, noscript").forEach((el) => el.remove()); return count(m.textContent); };
+    const scriptWords = bare(document) - bare(new DOMParser().parseFromString(served, "text/html"));
     return {
       lang: document.documentElement.lang || null,
       viewport: !!document.querySelector('meta[name="viewport"]'),
@@ -161,34 +194,27 @@ async function crawl(page, path) {
       twitter: meta('meta[name="twitter:card"]'),
       hreflang: [...document.querySelectorAll('link[rel="alternate"][hreflang]')].length,
       jsonld: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => {
-        try { const j = JSON.parse(s.textContent); const g = Array.isArray(j) ? j : j["@graph"] || [j]; return { types: g.map((x) => x["@type"]).flat() }; }
+        try { const j = JSON.parse(s.textContent); const g = Array.isArray(j) ? j : j["@graph"] || [j]; return { types: g.map((x) => x["@type"]).flat(), items: g }; }
         catch (e) { return { error: String(e.message) }; }
       }),
       headings,
+      questions,
+      lead: lead ? line(lead) : "",
+      scriptWords,
       text,
       words: count(text),
       // Sample data in drawn mock-ups (CLAUDE.md, Snippets). Google honors the attribute on these three elements only.
       mockWords: mocks.filter((m) => !m.parentElement.closest("[data-nosnippet]")).reduce((n, m) => n + count(m.innerText || ""), 0),
       badNosnippet: mocks.filter((m) => !/^(div|span|section)$/i.test(m.tagName)).length,
-      resources: performance.getEntriesByType("resource").map((r) => r.name),
+      resources,
       links: [...document.querySelectorAll("a[href]")].map((a) => ({ href: a.href, text: anchor(a), where: where(a), rel: a.rel || null })),
-      images: [...document.querySelectorAll("img")].map((img) => ({
-        src: img.currentSrc || img.src, alt: img.getAttribute("alt"), where: where(img),
-        sized: img.hasAttribute("width") && img.hasAttribute("height"), loading: img.getAttribute("loading"),
-        natural: img.naturalWidth, shown: Math.round(img.getBoundingClientRect().width),
-        // Vector images scale cleanly, so only raster images can be oversized.
-        oversized: !/\.svg(\?|$)/i.test(img.currentSrc || img.src) && img.naturalWidth > 0 && img.getBoundingClientRect().width > 0
-          && img.naturalWidth > img.getBoundingClientRect().width * dpr * 1.5,
-      })),
-      videos: [...document.querySelectorAll("video")].map((v) => ({
-        src: v.currentSrc || v.querySelector("source")?.src || v.src || null, poster: v.getAttribute("poster"),
-        autoplay: v.autoplay, preload: v.getAttribute("preload"), where: where(v),
-      })),
+      images,
+      videos,
       css: [...document.querySelectorAll('head link[rel="stylesheet"]')].map((l) => l.href),
       syncScripts: [...document.querySelectorAll("head script[src]:not([async]):not([defer]):not([type=module])")].map((s) => s.src),
       lcp, cls,
     };
-  });
+  }, html);
   Object.assign(rec, d);
   for (const img of rec.images) img.bytes = bytesOf(img.src);
   for (const v of rec.videos) v.bytes = v.src ? bytesOf(v.src) : 0;
@@ -322,6 +348,14 @@ const redirectPages = pages.filter((p) => p.kind === "redirect");
 const git = (...a) => { try { return execFileSync("git", a, { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim(); } catch { return ""; } };
 const [behind, ahead] = git("rev-list", "--left-right", "--count", "origin/main...HEAD").split(/\s+/);
 const dirty = git("status", "--porcelain", "--", "src", "eleventy.config.js").split("\n").filter(Boolean).length;
+const STOP = new Set(("a an and the for of to in on with your our every per what we by at from is one need today it its how all you " +
+  "who did are was not but this that than into over under about has have can will").split(" "));
+// "Follow one leak through the record. From the field..." -> "Follow one leak through the record."
+const statement = (h) => (h.match(/^.+?[.?](?=\s|$)/) || [h])[0].slice(0, 80);
+const flat = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
+// "tracking" and "tracks" -> "track", "planning" -> "plan"; "analysis" and "process" keep their s.
+const stem = (w) => (w.length > 4 ? w.replace(/(ies|(?<![is])es|(?<![is])s|(?<=..[a-z])ing)$/, "").replace(/([npt])\1$/, "$1") : w);
+const term = (w) => w.length > 2 && w !== "assetas" && !STOP.has(w);
 const L = [];
 L.push(`# SEO facts: production build (${today})`, "");
 L.push(`Built from ${git("rev-parse", "--short", "HEAD") || "an unknown commit"} · uncommitted site files: ${dirty} · commits ahead of origin/main: ${ahead || "?"}, behind: ${behind || "?"}`, "");
@@ -344,6 +378,11 @@ list("LCP images without fetchpriority=\"high\"", lcpImg.filter((p) => p.lcp.fet
 list("Duplicate titles", dupes((p) => p.title).map(([v, ps]) => `"${v}": ${ps.join(", ")}`));
 list("Duplicate descriptions", dupes((p) => p.description).map(([v, ps]) => `"${v.slice(0, 70)}…": ${ps.join(", ")}`));
 list("Duplicate H1s", dupes((p) => p.headings.filter((h) => h.level === 1).map((h) => h.text).join(" | ")).map(([v, ps]) => `"${v}": ${ps.join(", ")}`));
+// Pages whose titles share a term may compete for it. Words on this many titles or more name the site, not a page.
+const byTerm = new Map();
+for (const p of publicPages) for (const w of new Set(flat(p.title).trim().split(" ").filter(term).map(stem))) (byTerm.get(w) || byTerm.set(w, []).get(w)).push(p.path);
+list("Title terms shared by two to eight pages (possible competitors)", [...byTerm].filter(([, ps]) => ps.length > 1 && ps.length < 9).sort((a, b) => b[1].length - a[1].length).map(([w, ps]) => `${w}: ${ps.join(", ")}`));
+list(`Main text that only scripts add, ${SCRIPT_WORDS_MIN}+ words (most AI crawlers never see it)`, publicPages.filter((p) => p.scriptWords >= SCRIPT_WORDS_MIN).map((p) => `${p.path}: ${p.scriptWords} words`));
 list("Generic link text in main content", generic);
 // The site has no redirect pages; list links to them only if they come back.
 if (redirectPages.length) list("Links to redirect pages", [...new Set(toRedirect)]);
@@ -365,18 +404,18 @@ const ogDefault = publicPages.filter((p) => /og-default/.test(p.og.image || ""))
 L.push(`Public pages on the default share card (${ogDefault.length}): ${ogDefault.join(", ") || "none"}`);
 const byType = new Map();
 for (const p of publicPages) for (const t of new Set(p.jsonld.flatMap((j) => j.types || ["PARSE ERROR"]))) (byType.get(t) || byType.set(t, []).get(t)).push(p.path);
-L.push(`JSON-LD by type: ${[...byType].map(([t, ps]) => `${t} ${ps.length > 12 ? `on ${ps.length} pages` : `(${ps.join(", ")})`}`).join("; ") || "none"}. No JSON-LD: ${publicPages.filter((p) => !p.jsonld.length).map((p) => p.path).join(", ") || "none"}`, "");
+L.push(`JSON-LD by type: ${[...byType].map(([t, ps]) => `${t} ${ps.length > 12 ? `on ${ps.length} pages` : `(${ps.join(", ")})`}`).join("; ") || "none"}. No JSON-LD: ${publicPages.filter((p) => !p.jsonld.length).map((p) => p.path).join(", ") || "none"}`);
+const gaps = new Map();
+for (const p of publicPages) for (const item of p.jsonld.flatMap((j) => j.items || [])) for (const key of SCHEMA[item["@type"]] || []) {
+  if (item[key] === undefined || item[key] === "") (gaps.get(`${item["@type"]}.${key}`) || gaps.set(`${item["@type"]}.${key}`, new Set()).get(`${item["@type"]}.${key}`)).add(p.path);
+}
+L.push(`JSON-LD properties Google recommends that are missing: ${[...gaps].map(([k, ps]) => `${k} (${[...ps].join(", ")})`).join("; ") || "none"}`);
+const dates = new Map();
+for (const [, d] of sitemapXml.matchAll(/<lastmod>([^<]+)</g)) dates.set(d, (dates.get(d) || 0) + 1);
+L.push(`Sitemap lastmod dates: ${[...dates].sort().reverse().slice(0, 6).map(([d, n]) => `${d} on ${n} pages`).join(", ") || "none"}${dates.size > 6 ? `, and ${dates.size - 6} older dates` : ""}`, "");
 
 L.push("## Pages", "");
-L.push("Order: home, then menu groups as in nav.json, then the rest. `in:` counts pages linking from main content, then menus. Lengths in characters. `H2` gives each heading's bold statement, without its softer second voice. `lead` starts after the H1. `mock words` are sample data in drawn mock-ups (`data-nosnippet`), counted in `words` too. LCP is the element only: the crawl is local, so it gives no real timings. `title terms` lists title words and word pairs that never appear in the page's visible text.", "");
-const STOP = new Set(("a an and the for of to in on with your our every per what we by at from is one need today it its how all you " +
-  "who did are was not but this that than into over under about has have can will").split(" "));
-// "Follow one leak through the record. From the field..." -> "Follow one leak through the record."
-const statement = (h) => (h.match(/^.+?[.?](?=\s|$)/) || [h])[0].slice(0, 80);
-const lead = (p, h1) => { const t = p.text.replace(/\s+/g, " "); return (h1 && t.startsWith(h1) ? t.slice(h1.length).trim() : t).slice(0, 280); };
-const flat = (s) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()} `;
-const stem = (w) => (w.length > 4 ? w.replace(/(ies|es|s)$/, "") : w);
-const term = (w) => w.length > 2 && w !== "assetas" && !STOP.has(w);
+L.push("Order: home, then menu groups as in nav.json, then the rest. Text counts include what closed `<details>` hold. Lengths in characters. `H2` gives each heading's bold statement, without its softer second voice. `lead` is the first full sentence after the H1, outside mock-ups and lists. `questions` are the page's own FAQ entries and question headings; the answers are in its text file. `mock words` are sample data in drawn mock-ups (`data-nosnippet`), counted in `words` too. LCP is the element only: the crawl is local, so it gives no real timings. `in` counts the pages that link here from their main content. `cites` counts links from main content to other sites. `title terms` lists title words and word pairs that never appear in the page's text.", "");
 const missingTerms = (p) => {
   const body = flat(p.text);
   // Pairs only of words next to each other in one run: "Telemetry & Anomaly Detection" gives "anomaly detection",
@@ -385,7 +424,8 @@ const missingTerms = (p) => {
   const miss = [...new Set(runs.flat().filter((w) => term(w) && !body.includes(` ${stem(w)}`)))];
   for (const run of runs) for (let k = 0; k < run.length - 1; k++) {
     const [a, b] = [run[k], run[k + 1]];
-    if (!term(a) || !term(b) || miss.includes(a) || miss.includes(b)) continue;
+    // "software" sits next to every category, so its neighbor counts alone.
+    if (!term(a) || !term(b) || miss.includes(a) || miss.includes(b) || a === "software" || b === "software") continue;
     if (!body.includes(` ${a} ${stem(b)}`) && !miss.includes(`"${a} ${b}"`)) miss.push(`"${a} ${b}"`);
   }
   return miss;
@@ -407,7 +447,7 @@ for (const p of shown) {
   const flags = [];
   if (p.title.length >= 60) flags.push(`title ${p.title.length}`);
   if (!/\| Assetas$/.test(p.title)) flags.push("title not '… | Assetas'");
-  if (/nosnippet|max-snippet:\s*0/i.test(p.robots || "")) flags.push(`robots "${p.robots}": no snippet, and no place in AI answers`);
+  if (/nosnippet|noarchive|nocache|max-snippet:\s*0/i.test(p.robots || "")) flags.push(`robots "${p.robots}": limits or drops the page in AI answers`);
   if (!p.description) flags.push("no description");
   else if (p.description.length < 120 || p.description.length > 160) flags.push(`description ${p.description.length}`);
   if (h1.length !== 1) flags.push(`${h1.length} H1`);
@@ -429,10 +469,13 @@ for (const p of shown) {
   L.push(`- description (${p.description?.length || 0}): ${p.description || "—"}`);
   L.push(`- H1: ${h1.join(" | ") || "—"}`);
   L.push(`- H2: ${h2.length ? h2.map(statement).join(" · ") : "—"}`);
-  L.push(`- lead: ${lead(p, h1[0])}…`);
-  L.push(`- words ${p.words}${p.mockWords ? ` (${p.mockWords} mock words)` : ""} · images in main ${imgs.length}${heavy ? ` (heaviest ${file(heavy.src)} ${kb(heavy.bytes)})` : ""} · videos ${p.videos.length}${p.videos.length ? ` (${kb(p.weight.videos)})` : ""} · weight ${kb(total)} · LCP ${p.lcp ? (p.lcp.url ? `${p.lcp.tag} ${file(p.lcp.url)} ${kb(p.lcp.bytes || 0)}` : `${p.lcp.tag} text "${p.lcp.text}"`) : "—"} · CLS ${p.cls}`);
-  L.push(`- in: ${t.main.size} main${t.main.size ? ` (${[...t.main.keys()].slice(0, 8).join(", ")}${t.main.size > 8 ? ", …" : ""})` : ""}, ${t.nav.size} menus · anchors: ${[...t.anchors].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a, n]) => `"${a.slice(0, 50)}"${n > 1 ? " ×" + n : ""}`).join(", ") || "—"}`);
-  L.push(`- out (main content): ${outMain(p).join(", ") || "—"} · ${p.links.filter((l) => !l.internal && /^https?:/.test(l.href)).length} external links`);
+  L.push(`- lead: ${p.lead.length > 280 ? p.lead.slice(0, 280) + "…" : p.lead || "—"}`);
+  if (p.questions.length) L.push(`- questions (${p.questions.length}): ${p.questions.join(" ")}`);
+  L.push(`- words ${p.words}${p.mockWords ? ` (${p.mockWords} mock words)` : ""} · images in main ${imgs.length}${heavy ? ` (heaviest ${file(heavy.src)} ${kb(heavy.bytes)})` : ""} · videos ${p.videos.length}${p.videos.length ? ` (${kb(p.weight.videos)})` : ""} · weight ${kb(total)} · LCP ${p.lcp ? (p.lcp.url ? `${p.lcp.tag} ${file(p.lcp.url)} ${kb(p.lcp.bytes || 0)}` : "text") : "—"}`);
+  L.push(`- in: ${t.main.size} main${t.main.size ? ` (${[...t.main.keys()].slice(0, 8).join(", ")}${t.main.size > 8 ? ", …" : ""})` : ""}${t.nav.size ? "" : ", not in the menus"} · anchors: ${[...t.anchors].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([a, n]) => `"${a.slice(0, 50)}"${n > 1 ? " ×" + n : ""}`).join(", ") || "—"}`);
+  const cited = p.links.filter((l) => l.where === "main" && !l.internal && /^https?:/.test(l.href)).map((l) => new URL(l.href).hostname.replace(/^www\./, "")).filter((host) => !/(^|\.)assetas\.com$/.test(host));
+  const hosts = [...new Set(cited)];
+  L.push(`- out (main content): ${outMain(p).join(", ") || "—"}${cited.length ? ` · cites ${cited.length} (${hosts.slice(0, 5).join(", ")}${hosts.length > 5 ? ", …" : ""})` : ""}`);
   L.push(`- schema: ${p.jsonld.map((j) => j.types?.join("+") || "error").join(", ") || "—"}`);
   if (flags.length) L.push(`- flags: ${flags.join("; ")}`);
   L.push("");
