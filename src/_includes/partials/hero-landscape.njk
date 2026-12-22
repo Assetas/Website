@@ -1,0 +1,50 @@
+{#- System landscape in the /api hero (.landscape in main.css): an abstract enterprise architecture diagram. Assetas is
+    the center node, with the alpha mark; six systems sit left and right, and the ERP and GIS above and below. Each
+    system has one route (.ls-line), drawn from the system to the middle of the center node. static/js/landscape.js
+    sends the packets, in along one route and out along another, at random, and outlines a system as it sends or
+    receives one (so routes and systems keep the same order). The packets here are the still ones that
+    show without JS or with reduced motion. Tiles are 124 x 88 and drawn last, over the ends of the routes. -#}
+{%- set routes = [
+  "M70 80H174Q190 80 190 96V214Q190 230 206 230H320V260",
+  "M70 260H320",
+  "M70 440H174Q190 440 190 424V306Q190 290 206 290H320V260",
+  "M320 50V260",
+  "M320 470V260",
+  "M570 80H466Q450 80 450 96V214Q450 230 434 230H320V260",
+  "M570 260H320",
+  "M570 440H466Q450 440 450 424V306Q450 290 434 290H320V260"
+] %}
+{%- set systems = [
+  { x: 70, y: 80, name: "Historian", icon: "M3 13h4l3-8 4 14 3-6h4" },
+  { x: 70, y: 260, name: "Field app", icon: "M8 3h8a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM11 18h2" },
+  { x: 70, y: 440, name: "Lab", icon: "M9 3h6M10 3v6l-5 9.5a1.7 1.7 0 0 0 1.5 2.5h11a1.7 1.7 0 0 0 1.5-2.5L14 9V3M7.5 15h9" },
+  { x: 320, y: 50, name: "ERP", icon: "M6 21V3h12v18M4 21h16M10 7h.01M14 7h.01M10 11h.01M14 11h.01M10.5 21v-5h3v5" },
+  { x: 320, y: 470, name: "GIS", icon: "M12 21c4-4.5 6-7.7 6-11a6 6 0 0 0-12 0c0 3.3 2 6.5 6 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" },
+  { x: 570, y: 80, name: "Warehouse", icon: "M5 6c0-1.7 3.1-3 7-3s7 1.3 7 3-3.1 3-7 3-7-1.3-7-3zM5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" },
+  { x: 570, y: 260, name: "Public apps", icon: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c2.5 2.5 3.8 5.6 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.6-3.8-9s1.3-6.5 3.8-9z" },
+  { x: 570, y: 440, name: "Reports", icon: "M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5" }
+] %}
+<div class="landscape">
+  <svg viewBox="0 0 640 520" role="img" aria-label="A system landscape with Assetas at the center. Data packets move through Assetas between the historian, the field app, the lab, the ERP, GIS, the data warehouse, public apps, and reports.">
+    {%- for d in routes %}
+    <path class="ls-line" d="{{ d }}"/>
+    {%- endfor %}
+    <g class="ls-packets">
+      <rect x="180" y="145.5" width="20" height="9" rx="4.5" transform="rotate(90 190 150)"/>
+      <rect x="150" y="255.5" width="20" height="9" rx="4.5"/>
+      <rect class="is-amber" x="310" y="125.5" width="20" height="9" rx="4.5" transform="rotate(90 320 130)"/>
+      <rect x="440" y="365.5" width="20" height="9" rx="4.5" transform="rotate(90 450 370)"/>
+      <rect class="is-amber" x="465" y="255.5" width="20" height="9" rx="4.5"/>
+    </g>
+    {%- for s in systems %}
+    <g class="ls-system" transform="translate({{ s.x }} {{ s.y }})">
+      <rect class="ls-tile" x="-62" y="-44" width="124" height="88" rx="16"/>
+      <path class="ls-icon" transform="translate(-15 -33) scale(1.25)" d="{{ s.icon }}"/>
+      <text class="ls-name" y="27">{{ s.name }}</text>
+    </g>
+    {%- endfor %}
+    <rect class="ls-halo" x="236" y="176" width="168" height="168" rx="38"/>
+    <rect class="ls-hub" x="248" y="188" width="144" height="144" rx="28"/>
+    <image href="{{ '/static/img/brand/assetas_icon_dark-bg.svg' | url }}" x="268" y="208" width="104" height="104"/>
+  </svg>
+</div>

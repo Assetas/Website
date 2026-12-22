@@ -1,0 +1,15 @@
+{#- Tinted wave behind the /api hero (.hero-tide in main.css): two broad bands, brand-color tints in soft gradients, over
+    the hero's grid and behind its headline and visual. Each band is drawn two periods wide (1440 each) with a gradient that
+    repeats on the same period, so sliding it one period left or right loops without a seam. -#}
+<svg class="hero-tide" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="tide-a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0" spreadMethod="repeat">
+      <stop class="tide-ice" offset="0"/><stop class="tide-blue" offset="0.3"/><stop class="tide-steel" offset="0.55"/><stop class="tide-ice" offset="0.72"/><stop class="tide-amber" offset="0.86"/><stop class="tide-ice" offset="1"/>
+    </linearGradient>
+    <linearGradient id="tide-b" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1440" y2="0" spreadMethod="repeat">
+      <stop class="tide-blue" offset="0"/><stop class="tide-ice" offset="0.35"/><stop class="tide-cyan" offset="0.65"/><stop class="tide-blue" offset="1"/>
+    </linearGradient>
+  </defs>
+  <path class="tide-band tide-band--b" fill="url(#tide-b)" d="M0 250C240 250 480 370 720 370S1200 250 1440 250S1920 370 2160 370S2640 250 2880 250V430C2640 430 2400 520 2160 520S1680 430 1440 430S960 520 720 520S240 430 0 430Z"/>
+  <path class="tide-band tide-band--a" fill="url(#tide-a)" d="M0 400C240 400 480 230 720 230S1200 400 1440 400S1920 230 2160 230S2640 400 2880 400V540C2640 540 2400 450 2160 450S1680 540 1440 540S960 450 720 450S240 540 0 540Z"/>
+</svg>

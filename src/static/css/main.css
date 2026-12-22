@@ -1597,9 +1597,44 @@ main > .cta-band--grid:last-child::after {
    at a shallow angle so it runs across the whole section, low on the left and rising under the screen on the right.
    Hard stops, no motion. */
 .hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(162deg, transparent 63%, var(--color-surface) 63% 66.5%, transparent 66.5% 67.3%, var(--color-dark) 67.3% 68.1%, var(--color-brand) 68.1% 73.6%, var(--color-amber) 73.6% 74.1%, transparent 74.1% 75%, var(--color-brand-muted) 75% 77%, var(--color-accent-hover) 77% 77.4%, transparent 77.4% 78.6%, var(--color-surface) 78.6% 86%, transparent 86%); }
-/* API grid (.hero--api, /api): a static sheet of graph paper, hairlines in the border blue every 2rem, faded in from
-   the left so the headline sits on white and the grid runs under the response on the right. No motion. */
-.hero.hero--light.hero--api::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, var(--color-border) 0 1px, transparent 1px 2rem), repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 2rem); -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 75%); mask-image: linear-gradient(100deg, transparent 30%, #000 75%); }
+/* API hero (.hero--api, /api): a static sheet of graph paper, hairlines in the border blue every 4rem, faded in from
+   the left so the headline sits on white and the grid runs under the drawing on the right. Over it, behind the headline
+   and the drawing, .hero-tide (partials/hero-tide.njk): two broad wave bands in tints of the brand colors, light enough
+   that the headline keeps its contrast. The bands drift in opposite directions, one period in 48 s and 70 s. The hero
+   takes data-loop: one pause button (bottom right) holds the wave and the landscape's packets. With reduced motion or
+   without JS the wave is still. */
+.hero.hero--light.hero--api::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: repeating-linear-gradient(0deg, var(--color-border) 0 1px, transparent 1px 4rem), repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px 4rem); -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 75%); mask-image: linear-gradient(100deg, transparent 30%, #000 75%); }
+.hero-tide { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.tide-band { opacity: 0.85; }
+.tide-ice { stop-color: var(--color-surface); }
+.tide-blue { stop-color: color-mix(in oklab, var(--color-brand) 22%, var(--color-bg)); }
+.tide-steel { stop-color: color-mix(in oklab, var(--color-brand-muted) 18%, var(--color-bg)); }
+.tide-cyan { stop-color: color-mix(in oklab, var(--color-hud-link) 30%, var(--color-bg)); }
+.tide-amber { stop-color: color-mix(in oklab, var(--color-amber) 28%, var(--color-bg)); }
+.hero--api:has(> .loop-toggle) .tide-band--a { animation: tide 48s linear infinite; }
+.hero--api:has(> .loop-toggle) .tide-band--b { animation: tide 70s linear infinite reverse; }
+.hero--api:is(.is-paused, .is-offscreen) .tide-band { animation-play-state: paused; }
+.hero--api .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+@keyframes tide { to { transform: translateX(-1440px); } }
+/* System landscape (.landscape, the /api hero visual; partials/hero-landscape.njk): an inline SVG, Assetas as a navy
+   node in the middle and eight systems around it on white tiles, joined by routes that pass behind the center node.
+   landscape.js sends the packets (.ls-packets), blue and some amber, both ways between random systems, outlines a
+   system in the packet's color as it sends or receives one (.is-live), and holds while the hero is paused; without JS or with reduced motion a few still ones show. Names grow on phones, where the
+   drawing is about half size. */
+.landscape { position: relative; max-width: 40rem; margin-inline: auto; }
+.landscape > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ls-line, .ls-icon { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ls-line { stroke: var(--color-chart-highlight); stroke-width: 2; opacity: 0.55; }
+.ls-packets { fill: var(--color-brand); }
+.ls-packets .is-amber { fill: var(--color-amber); }
+.ls-tile { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1.5; filter: drop-shadow(0 8px 14px rgb(110 120 135 / 0.18)); transition: stroke 0.35s var(--ease), stroke-width 0.35s var(--ease); }  /* light gray, as in --shadow-cutout-light */
+.ls-system.is-live .ls-tile { stroke: var(--color-brand); stroke-width: 3.5; }
+.ls-system.is-live.is-amber .ls-tile { stroke: var(--color-amber); }
+.ls-icon { stroke: var(--color-brand); stroke-width: 1.5; }
+.ls-name { font-family: var(--font-body); font-size: 17px; font-weight: 600; text-anchor: middle; fill: var(--color-text); }
+.ls-halo { fill: var(--color-surface); stroke: var(--color-chart-highlight); stroke-width: 1.5; }
+.ls-hub { fill: var(--color-dark); filter: drop-shadow(0 14px 22px rgb(110 120 135 / 0.35)); }
+@media (max-width: 47.99rem) { .ls-name { font-size: 20px; } }
 /* Anything else in a light hero reads as it would on a white section (the .hero rules are written for blue) */
 .hero--light p, .hero--light .lead { color: var(--color-body); }
 .hero--light a:not(.button) { color: var(--color-link); }
@@ -4481,6 +4516,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .spec-sheet--code dd ul:not(.tags) > li::before { content: none; }
 .spec-sheet--code code { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.4rem; background: var(--color-surface); font-family: var(--font-body); font-size: var(--text-small); font-feature-settings: "tnum"; color: var(--color-text); }
 .spec-sheet--code mark { padding: 0; background: none; color: var(--color-accent-text); font-weight: 600; text-decoration: underline 2px; text-underline-offset: 0.2em; }  /* the word from the prompt */
+/* Code sample (/api): a request and its trimmed response on a white card, in Inter like the code chips; long lines wrap.
+   <mark> picks out the lines the text is about. */
+.code-sample { margin: var(--space-3) 0 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.code-sample figcaption { margin-bottom: var(--space-2); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
+.code-sample pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-sample code { font-family: var(--font-body); font-size: var(--text-small); line-height: 1.55; font-feature-settings: "tnum"; color: var(--color-text); }
+.code-sample mark { padding: 0.1rem 0.25rem; margin-inline: -0.25rem; border-radius: 0.25rem; background: var(--color-surface); color: var(--color-accent-text); font-weight: 600; }
+@media (max-width: 47.99rem) { .code-sample { padding: var(--space-2); } .code-sample code { font-size: var(--text-label); } }  /* phones: the longest line still fits */
 .spec-card-prompt { margin: 0 0 var(--space-3); padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-accent); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); font-weight: 500; color: var(--color-text); }
 .spec-card-prompt span { display: block; margin-bottom: 0.25rem; font-size: var(--text-label); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--color-accent-text); }
 /* Query bento (/reporting "Read the query before you trust it", and its API section, "Your data, in your systems."): the .bento with the written-out query in the wide
@@ -5088,6 +5131,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .resource-meta dd { margin: 0.3rem 0 0; color: var(--color-text); font-size: var(--text-small); line-height: 1.45; }
 .resource-get .button-row { margin: 0; flex-direction: column; align-items: stretch; }
 @media (min-width: 64rem) { .resource-get .button-row { align-items: flex-end; } }
+.resource-get--api { margin-top: var(--space-5); }  /* /api: the panel that sends developers to the API reference */
+.resource-get--api p { margin-bottom: var(--space-2); }
 .resource-get .disclaimer { grid-column: 1 / -1; margin: 0; }
 .disclaimer { max-width: none; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-amber); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); color: var(--color-body); font-size: var(--text-note); line-height: 1.55; }
 .disclaimer strong { color: var(--color-text); font-weight: 650; }
