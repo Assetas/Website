@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
-title: "Compliance Software Pricing: Free to Enterprise | Assetas"
-description: "Standard is $0 forever; Professional is $60 and Enterprise $90 per user a month. Every tier shares one data model, an audit trail, and open-format export."
+title: "Asset, EHS & Inspection Software Pricing | Assetas"
+description: "Asset management, environmental compliance, and field inspection on one license. Standard is $0; Professional $60 and Enterprise $90 per user a month."
 permalink: /pricing.html
 pageClass: page--spacious
 compare: true
@@ -19,13 +19,15 @@ cta:
     Order: navy run hero (.hero--run: the pricing model as one two-voice statement, as home's, with one light sweep
     across the grid as it comes into view (no pause button: it lasts under 5 s), and the footer's animated alpha logo in brand blue, a third of it below the
     hero, with the grid laid on the logo's frame); the three tiers
-    (.price-cards with a gray foot, on white, each list naming what that tier adds); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the feature comparison (a compact table: a sticky tier head, a collapsible group per Platform section); the questions buyers and
+    (.price-cards with a gray foot, on white, each foot naming the systems the tier covers and what it adds); the three systems one
+    license replaces (.feature-runs--thirds: CMMS, EHS compliance, inspection app; only Enterprise covers all three, as the
+    cards say); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the feature comparison (a compact table: a sticky tier head, a collapsible group per Platform section); the questions buyers and
     procurement ask (.faq, as /security); closing band.
     Every figure and line here comes from _data/pricingCompare.json. The tier cards are partials/price-cards.njk,
     shared with home's pricing teaser; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
 <section class="hero hero--navy hero--run" data-play-once>
   <div class="container">
-    <h1 class="headline-run">Scalable from small teams to large enterprises. <span>Per-user pricing, with one data model and audit trail on every tier.</span></h1>
+    <h1 class="headline-run">One license for the asset, the inspection, and the filing. <span>Per-user pricing, with one data model and audit trail on every tier.</span></h1>
   </div>
   <svg class="alpha-logo alpha-logo--hero" viewBox="1590 -41 520 520" aria-hidden="true" focusable="false" data-play-once>
     {%- include "partials/alpha-logo-paths.njk" %}
@@ -38,6 +40,19 @@ cta:
       <h2 class="headline-run">Three tiers, one record. <span>Standard is free compliance software. Professional and Enterprise add modules, integrations, and administration controls on the same data model.</span></h2>
     </div>
     {% include "partials/price-cards.njk" %}
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run section-head--wide">
+      <h2 class="headline-run">One license, three systems retired. <span>Asset management, environmental compliance, and field inspection on one record. Three vendors means three logins, three renewals, and a spreadsheet to reconcile before every audit.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Asset management</h3><p>Registry, criticality scoring, and recurring maintenance, with work orders and parts on Enterprise. What a CMMS does, on the same record as your permits.</p></li>
+      <li><h3>Environmental compliance</h3><p>Permit limits, emissions calculations, and electronic reporting to EPA eGGRT. What an EHS system does, starting from the asset that emits.</p></li>
+      <li><h3>Field inspection</h3><p>Custom forms with photos, GPS, and signatures, captured offline in Trek. What an inspection app does, filed on the asset it checks.</p></li>
+    </ul>
   </div>
 </section>
 
@@ -88,6 +103,10 @@ cta:
       <h2 class="headline-run">What buyers and procurement ask. <span>Terms, data ownership, and security review, before the first call.</span></h2>
     </div>
     <div class="faq">
+      <details>
+        <summary>What does Assetas replace?</summary>
+        <div><p>Your CMMS, your environmental compliance system, and your inspection app, on one record. Enterprise covers all three. Professional covers compliance, inspection, and the asset registry, without work orders and parts. Standard covers compliance.</p></div>
+      </details>
       <details>
         <summary>Is Standard really free?</summary>
         <div><p>Yes. Standard is $0 with no commitment and no end date. It runs on the same data model as the paid tiers, with compliance obligations and emissions calculations, 1 custom form, 5 reports, 2 dashboards, and 100 MB of storage.</p></div>
