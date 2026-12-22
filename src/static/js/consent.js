@@ -1,8 +1,10 @@
 // Loads the site's two trackers, Google Analytics 4 and the LinkedIn Insight Tag, and asks first where consent is
 // required (/privacy, section 4: change them together). base.njk loads this only on builds that have tracker IDs
 // (production), with the IDs in data-ga and data-linkedin. Add any new tracker here, never straight into a page.
-// - Europe, judged by the device's time zone (a static site can't geolocate): nothing loads until Accept. A browser
-//   that reports no time zone is asked too. Elsewhere both load at once.
+// - Europe and Quebec, judged by the device's time zone (a static site can't geolocate): nothing loads until Accept.
+//   Quebec has no zone of its own: most of it reports Toronto's, the Magdalen Islands Halifax's, and the Lower North
+//   Shore Blanc-Sablon's, so Ontario, Nova Scotia, and PEI are asked too. A browser that reports no time zone is asked
+//   as well. Elsewhere both load at once.
 // - Global Privacy Control: the LinkedIn tag never loads.
 // - "Cookie choices" in the footer reopens the banner anywhere. Declining after the trackers ran clears their
 //   first-party cookies and reloads the page without them.
@@ -12,7 +14,9 @@
   const banner = document.getElementById("consent");
   const KEY = "assetas-consent";
   const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const askFirst = !zone || /^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Arctic\/|Asia\/(Famagusta|Nicosia)|Africa\/Ceuta)/.test(zone);
+  const europe = /^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Arctic\/|Asia\/(Famagusta|Nicosia)|Africa\/Ceuta)/;
+  const quebec = /^(America\/(Toronto|Montreal|Halifax|Blanc-Sablon)|Canada\/(Eastern|Atlantic))$/;
+  const askFirst = !zone || europe.test(zone) || quebec.test(zone);
 
   let choice = null;
   try { choice = localStorage.getItem(KEY); } catch { /* storage blocked: ask again next page */ }
