@@ -39,7 +39,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 | Any other Resources guide | Build, run `node tools/resource-pdf.mjs <slug>`, set the page count in its `resource.format`, and commit the PDF |
 | A register's data file (`_data/part98Inputs.json`, `emissionsInventory.json`, `pipelineRegister.json`) | Run `node tools/resource-xlsx.mjs <name>`, then the PDF as above |
 | A Resources guide added or renamed | Its `nav.json` entry; the `/resources` cards follow the menu |
-| A client quote | Every page that uses it: one quote, one wording |
+| A client quote or figure | Every page that uses it, its `*-case-study` page included: one quote, one wording |
 | A Trek version | Publish a `trek-v*` GitHub Release, then update `trekRelease` in `_data/site.js` |
 
 ## Architecture
@@ -58,7 +58,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 - **Snippets:** hero mock-ups full of sample data carry `data-nosnippet`, so search results never quote them; wrap SVG art in a `.nosnippet` div.
 - **Contact form:** posts to Web3Forms, whose key in `site.js` is public by design. Each field's `name` is its label in the email. Keep `email` (the reply-to), `botcheck` (the spam control), and the `?topic=` on the `/contact-thanks` redirect (LinkedIn counts demo requests by it).
 - **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and suggests pages. Keep URLs stable.
-- **Pages outside the menus:** `/design-system` is the visual reference (noindex).
+- **Pages outside the menus:** `/design-system` is the visual reference (noindex). The `*-case-study` pages take the Home system and are linked from the client stories.
 - **Resources:** each guide sets a `resource` block in its front matter (kind, cover, asOf, format, covers, pdf, optional xlsx, landscape, toc, related); `base.njk` turns it into Article markup, plus Dataset when there's an xlsx; `partials/resource-get.njk` documents it. The page is the full guide and its PDF is the page printed (`tools/resource-pdf.mjs`), so write nothing for screen only that the reader would miss on paper. Every guide and download carries the same disclaimer: for information only, not advice, use at your own discretion.
 
 ## Design rules
