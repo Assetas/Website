@@ -21,7 +21,7 @@
           "rows": [
             {
               "title": "GHG Reporting",
-              "body": "A built subpart W and subpart C program on top of your tier's calculations, ready for e-GGRT.",
+              "body": "A prebuilt subpart W and subpart C program on top of your tier's calculations, ready for e-GGRT.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -176,7 +176,7 @@
           ]
         }
       ],
-      "intro": "Each program comes built: its workflows, forms, and regulatory logic, with the configuration adjusted to your input. Trek is included. Each program is a flat annual fee, whatever your user count."
+      "intro": "Each program comes prebuilt: its workflows, forms, and regulatory logic, ready to use as it is or adjusted to your input. Trek is included. Each program is a flat annual fee, whatever your user count."
     },
     {
       "name": "Asset record",
