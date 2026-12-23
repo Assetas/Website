@@ -30,7 +30,7 @@
               "link": "/ghg"
             },
             {
-              "title": "LDAR",
+              "title": "Leak Detection & Repair",
               "body": "Survey rounds, repair clocks, and Delay of Repair on one record.",
               "tiers": [
                 "no",
@@ -50,7 +50,7 @@
               "link": "/remediation"
             },
             {
-              "title": "SPCC",
+              "title": "Spill Prevention",
               "body": "Berm pass/fail, containment sizing, and PE-ready plans.",
               "tiers": [
                 "no",
@@ -87,16 +87,6 @@
               "link": "/asset-data-standards"
             },
             {
-              "title": "Bradenhead",
-              "body": "ECMC Rule 419 monitoring and annual tests, prepared as Form 17 data.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/bradenhead"
-            },
-            {
               "title": "Capital Planning",
               "body": "Condition, criticality, and book value ranked into a replacement plan.",
               "tiers": [
@@ -125,6 +115,16 @@
                 "Add-on"
               ],
               "link": "/reliability"
+            },
+            {
+              "title": "Well Integrity",
+              "body": "Bradenhead monitoring and annual tests under ECMC Rule 419, prepared as Form 17 data.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/bradenhead"
             }
           ]
         },
@@ -144,7 +144,7 @@
               "link": "/health-safety"
             },
             {
-              "title": "MOC",
+              "title": "Management of Change",
               "body": "Change requests and approvals under 1910.119(l), locked on close.",
               "tiers": [
                 "no",
@@ -154,7 +154,7 @@
               "link": "/moc"
             },
             {
-              "title": "PHA",
+              "title": "Process Hazard Analysis",
               "body": "Checklist sessions, recommendations to closure, and five-year revalidation.",
               "tiers": [
                 "no",

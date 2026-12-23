@@ -10,9 +10,9 @@
       },
       "children": [
         { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, tanks, and pipelines to PHMSA and EPA rules" },
-        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, mains, and fleets, from condition to capital plan" },
         { "label": "Defense", "url": "/defense", "image": "/static/img/menu/defense.webp", "blurb": "Custody, condition, and location on every asset" },
-        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers on one asset model" }
+        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers on one asset model" },
+        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, mains, and fleets, from condition to capital plan" }
       ]
     },
     {
@@ -25,20 +25,20 @@
       },
       "groups": ["Environmental", "Engineering", "Process safety & health"],
       "children": [
-        { "label": "LDAR", "url": "/ldar", "icon": "menu/ldar.svg", "blurb": "Survey rounds and repair clocks", "group": "Environmental" },
-        { "label": "SPCC", "url": "/spcc", "icon": "menu/spcc.svg", "blurb": "Berm checks and PE-ready plans", "group": "Environmental" },
         { "label": "GHG Reporting", "url": "/ghg", "icon": "menu/ghg.svg", "blurb": "Subpart W and AP-42 from field events", "group": "Environmental" },
-        { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Incidents recorded under OSHA 1904", "group": "Process safety & health" },
-        { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers and AEDs on schedule", "group": "Process safety & health" },
+        { "label": "Leak Detection & Repair", "url": "/ldar", "icon": "menu/ldar.svg", "blurb": "Survey rounds and repair clocks", "group": "Environmental" },
         { "label": "Remediation", "url": "/remediation", "icon": "menu/remediation.svg", "blurb": "Release sites, from lab to reclamation", "group": "Environmental" },
+        { "label": "Spill Prevention", "url": "/spcc", "icon": "menu/spcc.svg", "blurb": "Berm checks and PE-ready plans", "group": "Environmental" },
+        { "label": "Stormwater", "url": "/stormwater", "icon": "menu/stormwater.svg", "blurb": "BMP inspections and fixes per permit", "group": "Environmental" },
         { "label": "Asset Data Standards", "url": "/asset-data-standards", "icon": "menu/data-standards.svg", "blurb": "One reference data library for every class", "group": "Engineering" },
-        { "label": "Bradenhead", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "ECMC Rule 419 tests, ready for Form 17", "group": "Engineering" },
         { "label": "Capital Planning", "url": "/capital-planning", "icon": "menu/capital-planning.svg", "blurb": "Condition and book value, ranked", "group": "Engineering" },
         { "label": "Pipeline Integrity", "url": "/pipeline-integrity", "icon": "menu/pipeline-integrity.svg", "blurb": "Valves and anodes to 49 CFR 192 and 195", "group": "Engineering" },
         { "label": "Reliability", "url": "/reliability", "icon": "menu/reliability.svg", "blurb": "Failure codes, RCM, and MTBF by model", "group": "Engineering" },
-        { "label": "Stormwater", "url": "/stormwater", "icon": "menu/stormwater.svg", "blurb": "BMP inspections and fixes per permit", "group": "Environmental" },
-        { "label": "MOC", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Changes routed and approved under PSM", "group": "Process safety & health" },
-        { "label": "PHA", "url": "/pha", "icon": "menu/pha.svg", "blurb": "From session to closed recommendations", "group": "Process safety & health" }
+        { "label": "Well Integrity", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "Bradenhead tests on schedule, ready to file", "group": "Engineering" },
+        { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Incidents recorded under OSHA 1904", "group": "Process safety & health" },
+        { "label": "Management of Change", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Changes routed and approved under PSM", "group": "Process safety & health" },
+        { "label": "Process Hazard Analysis", "url": "/pha", "icon": "menu/pha.svg", "blurb": "From session to closed recommendations", "group": "Process safety & health" },
+        { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers and AEDs on schedule", "group": "Process safety & health" }
       ]
     },
     {
@@ -81,10 +81,10 @@
         { "label": "Digital Inspections", "url": "/digital-inspection-program", "icon": "menu/roadmap.svg", "blurb": "A 90-day plan from paper to closed loop" },
         { "label": "Emissions Inventories", "url": "/emissions-inventory-requirements", "icon": "menu/inventory.svg", "blurb": "Annual inventory rules in all 50 states" },
         { "label": "GHG Asset Registry", "url": "/ghg-asset-registry", "icon": "menu/registry.svg", "blurb": "40 CFR 98 inputs mapped to the asset" },
-        { "label": "LDAR Rule Map", "url": "/ldar-rule-map", "icon": "menu/ldar.svg", "blurb": "Federal and state leak rules by segment" },
+        { "label": "Leak Detection Rule Map", "url": "/ldar-rule-map", "icon": "menu/ldar.svg", "blurb": "Federal and state leak rules by segment" },
         { "label": "Pipeline Integrity Register", "url": "/pipeline-integrity-register", "icon": "menu/pipeline-integrity.svg", "blurb": "49 CFR 192 and 195, plus state gathering rules" },
         { "label": "Reliability Engineering", "url": "/reliability-engineering", "icon": "menu/reliability.svg", "blurb": "Ten phases for upstream and midstream fleets" },
-        { "label": "SPCC Rule Map", "url": "/spcc-rule-map", "icon": "menu/spcc.svg", "blurb": "40 CFR 112 in nine steps" },
+        { "label": "Spill Prevention Rule Map", "url": "/spcc-rule-map", "icon": "menu/spcc.svg", "blurb": "40 CFR 112 in nine steps" },
         { "label": "Water System Reliability", "url": "/water-reliability", "icon": "menu/water-reliability.svg", "blurb": "Availability and downtime for water utilities" }
       ]
     },
@@ -96,16 +96,16 @@
       "heading": "Industries",
       "links": [
         { "label": "Oil & Gas", "url": "/oilandgas" },
-        { "label": "Municipalities", "url": "/municipality" },
         { "label": "Defense", "url": "/defense" },
-        { "label": "Infrastructure", "url": "/infrastructure" }
+        { "label": "Infrastructure", "url": "/infrastructure" },
+        { "label": "Municipalities", "url": "/municipality" }
       ]
     },
     {
       "heading": "Programs",
       "links": [
         { "label": "GHG Reporting", "url": "/ghg" },
-        { "label": "LDAR", "url": "/ldar" },
+        { "label": "Leak Detection & Repair", "url": "/ldar" },
         { "label": "Pipeline Integrity", "url": "/pipeline-integrity" },
         { "label": "Reliability", "url": "/reliability" },
         { "label": "More", "url": "/programs", "more": true }
