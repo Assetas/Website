@@ -78,6 +78,7 @@
 :root {
   /* Ink and neutrals */
   --color-text: #021b4e;          /* Deep field navy: headings, primary text. 16.5:1 on white */
+  --color-black: #000;             /* true black: the "Covers" line on the price cards. 21:1 on white */
   --color-body: #33466b;          /* Steel: body copy. 9.4:1 on white, 8.5:1 on ice */
   --color-muted: #4e5f80;         /* secondary text: 6.4:1 on white, 5.8:1 on ice */
   --color-bg: #ffffff;            /* page */
