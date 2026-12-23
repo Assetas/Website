@@ -140,8 +140,10 @@ for (const slug of slugs) {
     end.innerHTML = `The current version of this ${info.kind.toLowerCase()} is at <a href="https://www.assetas.com/${slug}">www.assetas.com/${slug}</a>. © ${new Date().getFullYear()} Assetas. For information only; not legal, regulatory, engineering, or consulting advice. Use at your own discretion.`;
     main.append(end);
   }, { info, logo, slug });
-  // Lazy images below the fold may not have loaded yet, and would print as empty frames.
-  await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); })));
+  // Load the lazy images below the fold, and stop on one that fails: it would print as an empty frame. A dev server
+  // recopying the static files (after any change under src/, a new share card included) makes good ones fail for a moment.
+  const broken = await page.evaluate(async () => (await Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode().then(() => null, () => i.currentSrc || i.src); }))).filter(Boolean));
+  if (broken.length) throw new Error(`/${slug}: images did not load, so no PDF was written. Run it again: ${broken.join(", ")}`);
   await page.evaluate(() => document.fonts.ready);
   const landscape = info.orient === "landscape";
   if (pngDir) {
