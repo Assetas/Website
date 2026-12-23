@@ -907,7 +907,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .dark-band .stat, .section--dark .stat { color: var(--color-amber); }
 
 /* Feature comparison (/pricing, partials/pricing-compare.html): one compact table. A head sticks under the site
-   header with each tier's name; each Platform section is a <details> (a summary row with its name, its
+   header with each tier's name; a heading (.plan-section) opens each run of groups, named as the menus name them; each group is a <details> (a summary row with its name, its
    count and a chevron) holding a table of features: the name over a one-line description, then a check, a dash,
    an "Add-on" tag or a value per tier, centered. Rows tint on hover. Below 48rem, compare.js's switcher shows one
    tier column at a time (data-show on .plan-table); without JS, all three narrow columns show. */
@@ -920,6 +920,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .plan-expand { min-height: 2.75rem; padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); cursor: pointer; }
 .plan-expand:hover { text-decoration: underline; }
 .plan-switch { display: none; }
+.plan-section { margin: var(--space-5) 0 0; padding-bottom: var(--space-1); border-bottom: 1px solid var(--color-rule); font-size: var(--text-h3); }
+.plan-section-intro { max-width: 48rem; margin: var(--space-2) 0 var(--space-1); color: var(--color-body); }
+.plan-table-head + .plan-section { margin-top: var(--space-4); }
 .plan-group { border-bottom: 1px solid var(--color-border); scroll-margin-top: 10rem; }
 .plan-group > summary { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-3) 0 var(--space-2); cursor: pointer; list-style: none; }
 .plan-group > summary::-webkit-details-marker { display: none; }

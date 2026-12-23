@@ -1,5 +1,5 @@
-{#- Feature comparison for /pricing: one table, grouped by Platform section in the Platform menu's order, then
-    Integrations, the Program add-ons, and plan terms. A sticky head names each tier (prices are on the tier cards above). Each group is a
+{#- Feature comparison for /pricing: one table under section heads (.plan-section) that follow the menus: the
+    Platform menu's four groups, the Programs menu's three (every program page, each an add-on on both paid tiers), then plan terms and quotas. A section can carry an `intro` line (the programs' says what each add-on includes). A sticky head names each tier (prices are on the tier cards above). Each group is a
     <details> (the first open) holding its own <table>: a row per feature, its name over a one-line description, and
     a check, a dash, an "Add-on" tag, or the tier's value in each tier's column, with footnote marks for the notes
     below. On phones, compare.js turns the head into a tier switcher and the table shows one tier at a time; without
@@ -9,16 +9,22 @@
 {%- set pc = pricingCompare %}
 <div class="plan-table">
   <div class="plan-table-head">
-    <div class="plan-table-corner"><p>Features by Platform section</p></div>
+    <div class="plan-table-corner"><p>Features and programs by section</p></div>
     {%- for t in pc.tiers %}
     <div class="plan-table-tier" data-tier-index="{{ loop.index }}"><b>{{ t.name }}</b></div>
     {%- endfor %}
   </div>
-  {%- for g in pc.groups %}
-  <details class="plan-group" id="{{ g.id }}"{% if loop.first %} open{% endif %}>
+  {%- for s in pc.sections %}
+  {%- set firstSection = loop.first %}
+  <h3 class="plan-section">{{ s.name }}</h3>
+  {%- if s.intro %}
+  <p class="plan-section-intro">{{ s.intro }}</p>
+  {%- endif %}
+  {%- for g in s.groups %}
+  <details class="plan-group" id="{{ g.id }}"{% if firstSection and loop.first %} open{% endif %}>
     <summary>
       <span class="plan-group-name">{{ g.name }}</span>
-      <span class="plan-group-count">{{ g.rows.length }} {{ "feature" if g.rows.length == 1 else "features" }}</span>
+      <span class="plan-group-count">{{ g.rows.length }} {{ g.unit or "feature" }}{{ "" if g.rows.length == 1 else "s" }}</span>
     </summary>
     <table>
       <caption class="visually-hidden">{{ g.name }}: what each tier includes</caption>
@@ -41,7 +47,7 @@
           {%- elif t == "Add-on" %}
           <td><span class="plan-addon">Add-on</span></td>
           {%- elif t.value %}
-          <td>{{ t.value }}<sup><a href="#compare-note-{{ t.note }}" aria-label="Note {{ t.note }}">{{ t.note }}</a></sup></td>
+          <td>{% if t.value == "Add-on" %}<span class="plan-addon">Add-on</span>{% else %}{{ t.value }}{% endif %}<sup><a href="#compare-note-{{ t.note }}" aria-label="Note {{ t.note }}">{{ t.note }}</a></sup></td>
           {%- else %}
           <td>{{ t }}</td>
           {%- endif %}
@@ -51,6 +57,7 @@
       </tbody>
     </table>
   </details>
+  {%- endfor %}
   {%- endfor %}
   <div class="plan-notes">
     {%- for n in pc.notes %}
