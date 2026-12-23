@@ -104,20 +104,20 @@
     {
       "heading": "Programs",
       "links": [
+        { "label": "GHG Reporting", "url": "/ghg" },
         { "label": "LDAR", "url": "/ldar" },
         { "label": "Pipeline Integrity", "url": "/pipeline-integrity" },
-        { "label": "GHG Reporting", "url": "/ghg" },
-        { "label": "Health & Safety", "url": "/health-safety" },
+        { "label": "Reliability", "url": "/reliability" },
         { "label": "More", "url": "/programs", "more": true }
       ]
     },
     {
       "heading": "Platform",
       "links": [
+        { "label": "Applied AI", "url": "/ai" },
         { "label": "Assets", "url": "/assets" },
         { "label": "Smart Forms", "url": "/forms" },
-        { "label": "Tasks", "url": "/tasks" },
-        { "label": "Compliance", "url": "/compliance" },
+        { "label": "Workflows", "url": "/workflows" },
         { "label": "More", "url": "/platform", "more": true }
       ]
     },

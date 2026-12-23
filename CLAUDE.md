@@ -43,7 +43,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 |---|---|
 | A page's H1 | Build, run `node tools/og-images.mjs <slug>`, and commit the share card |
 | A price or tier feature | `partials/price-cards.njk`, the offers in `base.njk`, `_data/pricingCompare.json`, and the text of `/pricing` |
-| A Platform page added, renamed, or moved in the menu | The card rails on home, `/assets`, and `/platform`, which follow the menu's order |
+| A Platform page added, renamed, or moved in the menu | The card rails on `/assets` and `/platform`, which follow the menu's order. Home's rail is a chosen set in its own order, so carry over only renames |
 | A captioned video added or re-cut | Its entry in `_data/videoData.json`, and `videos` in the page's front matter |
 | `/ldar-rule-map`: a row or the as-of date | Recheck every rule's status, update the date on `/ldar`, build, and run `node tools/rule-map-pdf.mjs` |
 | `/spcc-rule-map`: a step, a clock, or the as-of date | Update the date on `/spcc`, build, and run `node tools/spcc-rule-map-pdf.mjs` |

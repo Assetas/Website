@@ -1114,6 +1114,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Closing call-to-action band: back to the blue block (navy with --dark) */
 .cta-band { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: var(--space-5); color: var(--color-on-fill); background: radial-gradient(50rem 24rem at 100% 100%, var(--color-brand-shade), transparent 70%), var(--color-brand-muted); }
+/* --tint (cta.tint, home): a dark tinted gradient, a brand blue glow at the top left over steel blue deepened with navy,
+   the whole band fading to the footer's own navy at its bottom edge, so the two meet without a seam. */
+.cta-band.cta-band--tint {
+  background:
+    linear-gradient(180deg, transparent 0%, var(--color-dark) 100%),
+    radial-gradient(70rem 36rem at 0% 0%, color-mix(in srgb, var(--color-brand-deep) 70%, transparent), transparent 75%),
+    color-mix(in srgb, var(--color-brand-muted) 55%, var(--color-dark));
+}
 .cta-band::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px), linear-gradient(var(--color-grid-fine) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-fine) 1px, transparent 1px);
@@ -1197,6 +1205,11 @@ main > .cta-band:last-child:not(.cta-band--ribbon, .cta-band--streams)::before {
 main > .cta-band:last-child:not(.cta-band--ribbon, .cta-band--streams, .cta-band--grid)::before {
   -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
+}
+/* --tint: the same two pools, and the grid fades out before the band's bottom edge, since that edge blends into the footer */
+main > .cta-band.cta-band--tint:last-child::before {
+  mask-image: linear-gradient(#000 45%, transparent 96%), radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
+  mask-composite: intersect, add, add;
 }
 main > .cta-band--grid:last-child::before {
   -webkit-mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
@@ -3412,8 +3425,8 @@ main > .cta-band--grid:last-child::after {
 .mix-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; padding: 0; font-size: var(--text-label); color: var(--color-muted); }
 .mix-key li::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; background: var(--k); vertical-align: -0.1em; }
 .stat-row--stack li:first-child { padding-top: 0; border-top: 0; }
-/* Statement panel (home integrations, after the Lexington statement panel): a light rounded panel with one large
-   statement, the connected systems in a row, each under a hairline with its name and one line, and the Assetas
+/* Statement panel (home data foundation, after the Lexington statement panel): a light rounded panel with one large
+   statement, its facts in a row, each under a hairline with its name and one line, and the Assetas
    alpha mark in pale blue in the bottom-right corner, cropped by the panel. */
 .statement-panel { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-5) var(--space-4); border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .statement-panel::after { content: ""; position: absolute; z-index: -1; right: -5rem; bottom: -9rem; width: 32rem; aspect-ratio: 1; background: var(--color-arc); -webkit-mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; pointer-events: none; }  /* the Assetas alpha mark in one pale blue, cropped by the corner */
@@ -3724,7 +3737,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 @keyframes report-label-first { 0%, 85% { color: var(--color-accent-text); } 100% { color: var(--color-muted); } }
 @keyframes report-label-mid { 0% { color: var(--color-muted); } 15%, 85% { color: var(--color-accent-text); } 100% { color: var(--color-muted); } }
 @keyframes report-label-last { from { color: var(--color-muted); } to { color: var(--color-accent-text); } }
-/* Approach (home "Follow one finding", /workflows; after the Carrington "Our Approach" section): one rounded block, a navy panel
+/* Approach (/industry and its four pages, /ai, /workflows; after the Carrington "Our Approach" section): one rounded block, a navy panel
    over a dimmed field photo pinned on the left, and the steps on the right as white cards on light gray. From 64rem
    each card is sticky, a --step-strip lower than the one before (--i), so the next card slides over it and leaves
    its number and title showing: the steps collapse to their titles as the reader scrolls. Below 64rem, a plain
@@ -4463,15 +4476,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 40rem) { .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .program-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 64rem) { .program-grid--three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }  /* six tiles in two even rows (/reporting security) */
-/* Program stories (home "Assetas programs"), after Stripe's enterprise stories: the head in two columns (the statement
-   on the left; the softer line with the "See all programs" button under it on the right), then an exclusive accordion of <details name> rows under
-   hairlines. A closed row: a thumbnail of its photo, its line, and a + tile at the right. The open row: the program's
+/* Program stories (home "Assetas programs"), after Stripe's enterprise stories: the section head, then an exclusive accordion of
+   <details name> rows under hairlines, with the link to all programs under them. A closed row: a thumbnail of its photo, its line, and a + tile at the right. The open row: the program's
    icon in place of the thumbnail, its "See" link as an outline button at the right, then a wide photo and three
    highlights (a bold lead, then the softer rest). Works without JS; the opening fades in unless motion is reduced. */
-.program-stories-head { display: grid; gap: var(--space-3); margin-bottom: var(--space-5); }
-.program-stories-head h2 { margin: 0; }
-.program-stories-head p { margin: 0 0 var(--space-3); max-width: 40rem; font-size: var(--text-lead); line-height: 1.5; color: var(--color-muted); }
-@media (min-width: 48rem) { .program-stories-head { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; } .program-stories-head p { padding-top: 0.4rem; } }
 .program-story { position: relative; border-top: 1px solid var(--color-border); }
 .program-story:first-child { border-top: 0; }
 .program-story:last-child { border-bottom: 1px solid var(--color-border); }
@@ -4503,7 +4511,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .program-story-facts b { font-weight: 600; color: var(--color-dark); }
 @media (min-width: 48rem) {
   .program-story[open] > summary { padding-right: 14rem; }  /* room for the "See" button beside the line */
-  .program-story .program-story-go { position: absolute; top: var(--space-2); right: 0; min-height: 3.5rem; }  /* in an open row; the head's button stays in flow */
+  .program-story .program-story-go { position: absolute; top: var(--space-2); right: 0; min-height: 3.5rem; }  /* in an open row */
   .program-story-photo { aspect-ratio: 21 / 9; }
   .program-story-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -4844,9 +4852,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .flow .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
 .flow.is-paused *, .flow.is-offscreen * { animation-play-state: paused !important; }
 
-/* Proof band (home, under the film), after Stripe's enterprise block: the statement, the client logos in a row on white, a wide field photo, and the client numbers under it. More room above it than a
-   plain section, since the film over the hero sits right before it. */
-.page--spacious .section--proof { padding-top: var(--space-section-lg); }
+/* Proof band (home and /industry), after Stripe's enterprise block: the statement, the client logos in a row on white, a wide field photo, and the client numbers under it. */
 .proof-head { margin-bottom: var(--space-4); }
 .proof-head .headline-run { margin: 0; }
 /* Logo ticker (partials/logo-ticker.njk: the proof band, and the logo band on /platform, /assets and /ldar): the logos in color, scrolling left in a loop and cut cleanly at both edges of the window, with the pause

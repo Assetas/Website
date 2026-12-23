@@ -31,11 +31,11 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 ## Components
 
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
-- **Color:** white pages, navy header, dark bands and footer, steel blue closing band. Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
+- **Color:** white pages, navy header, dark bands and footer, steel blue closing band (home's, `cta.tint`, fades into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
 - **Font:** Inter only, self-hosted.
 - **Section heads:** `main.css` sets their width. `.section-head--wide` is for a long run that would wrap into a tall block.
 - **Plain rail cards** (`.rail-card--plain`): a card whose topic has a page links to it with the round arrow (`.rail-card-go`). `main.css` sets icon height and text rows for the whole rail.
-- **Art cards** (the platform rails on home and `/assets`): one per Platform page, leaving out the page's own, with its menu icon in white (`#thin`). Neighbors never share a background.
+- **Art cards** (the platform rails on home and `/assets`): a Platform page each, with its menu icon in white (`#thin`). `/assets` shows every page but its own; home shows a chosen set in its own order. Neighbors never share a background.
 - **Icons:** draw them as masks from `--icon`, filled by the spectrum gradients that step along a row. Only art cards use an `<img>`.
 
 ## Motion
