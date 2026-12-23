@@ -4701,7 +4701,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .chapter-links--spread { justify-content: space-between; font-size: var(--text-small); }
 .chapter-links--spread .text-action { font-size: inherit; }
 
-/* Quote rail (home "In our clients' words", after Stripe's customer quote): one centered quote per slide, large
+/* Quote rail (home and /industry, after Stripe's customer quote; .quote-slide-text is a summary in our words): one centered quote per slide, large
    and gray with its key phrase in navy, the name in bold, and the story link; under the slides, the client names as
    tabs on a hairline: rail.js marks the current one (dark, with a line above it) and slides to a name on click.
    Without JS the names are plain links to each slide. */
@@ -4711,8 +4711,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .stat-row + .rail--stories { margin-top: var(--space-5); }  /* clear of an outcome figure above it (/tasks), so the arrows read as the carousel's */
 .story-slide { min-width: 0; }
 .quote-slide { margin: 0; display: grid; justify-items: center; align-content: start; gap: var(--space-3); padding: var(--space-3) var(--space-2) var(--space-4); text-align: center; }
-.quote-slide blockquote { margin: 0; max-width: 46rem; font-size: var(--text-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-muted); }
-.quote-slide blockquote em { font-style: normal; color: var(--color-dark); background: linear-gradient(transparent 62%, var(--color-mark-amber) 62%, var(--color-mark-amber) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* the quote's key phrase in navy over an amber highlighter stroke along its lower third (amber is never the text on white) */
+.quote-slide :is(blockquote, .quote-slide-text) { margin: 0; max-width: 46rem; font-size: var(--text-h3); font-weight: 500; line-height: 1.25; letter-spacing: -0.01em; color: var(--color-muted); }
+.quote-slide :is(blockquote, .quote-slide-text) em { font-style: normal; color: var(--color-dark); background: linear-gradient(transparent 62%, var(--color-mark-amber) 62%, var(--color-mark-amber) 92%, transparent 92%); -webkit-box-decoration-break: clone; box-decoration-break: clone; }  /* the quote's key phrase in navy over an amber highlighter stroke along its lower third (amber is never the text on white) */
 .quote-slide figcaption { color: var(--color-muted); }
 .quote-slide figcaption b { font-weight: 600; color: var(--color-dark); }
 .quote-tabs { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--color-border); }
@@ -5705,3 +5705,22 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .plate-cite { margin: 0; font-size: var(--text-note); color: var(--color-muted); }
 @media (min-width: 40rem) { .plates { grid-template-columns: 1fr 1fr; } .plate { grid-row: span 4; grid-template-rows: subgrid; } }
 @media (min-width: 64rem) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Exhibits (.exhibit, /chevron-case-study): a numbered figure as in a consulting report. The caption states the finding
+   under a navy rule, the figure follows, and .exhibit-note says what the data is. */
+.exhibit { margin: var(--space-5) 0 0; }
+.exhibit > figcaption { margin-bottom: var(--space-3); padding-top: var(--space-2); border-top: 2px solid var(--color-dark); font-size: var(--text-h4); font-weight: 600; line-height: 1.35; color: var(--color-text); }
+.exhibit > figcaption b { display: block; margin-bottom: 0.2rem; font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); }
+.exhibit > .spec-sheet { border-top-width: 1px; }
+.exhibit .rule-table table { min-width: 0; }  /* three short columns fit a phone */
+.exhibit .rule-table thead th { white-space: normal; }
+.exhibit .rule-table tbody th { font-weight: 600; color: var(--color-text); }
+.exhibit .rule-table tbody tr:last-child th { border-bottom: 0; }
+.exhibit + .exhibit-text { margin-top: var(--space-5); }
+.exhibit-note { margin: var(--space-2) 0 0; font-size: var(--text-note); color: var(--color-muted); }
+/* .oneof with every name kept (Exhibit 1): the source systems hold on to their own tags, so none is struck out */
+.oneof--linked { max-width: 52rem; margin-inline: 0; }
+.oneof--linked .oneof-names li { display: block; transform: none; }
+.oneof--linked .oneof-names li span { background: none; }
+.stat-source + .feature-runs--after-stats { margin-top: var(--space-5); }
+.chapter-links + .disclaimer { margin-top: var(--space-5); }

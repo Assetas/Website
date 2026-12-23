@@ -1,0 +1,217 @@
+---
+layout: layouts/base.njk
+title: "Asset Data Quality Case Study: Chevron | Assetas"
+description: "How Chevron linked asset records from hundreds of systems without manual mapping, graded their data quality, and corrects them through field inspections."
+permalink: /chevron-case-study.html
+pageClass: page--spacious
+resource:
+  kind: "Case study"
+  cover: "Hundreds of systems, one asset record"
+  asOf: "December 2026"
+  format: "PDF, 4 pages"
+  pdf: "/static/files/chevron-case-study.pdf"
+cta:
+  heading: "See two of your systems linked on one record."
+  text: "Bring an export from each. We'll walk through the matches, the gaps, and the grades."
+---
+{#- Client story (Home system, outside the menus; linked from home's story slides), written long in the style of a
+    consulting case study: challenge, approach, impact, and what others can take from it, with numbered exhibits
+    (.exhibit). It is also a PDF: the `resource` front matter and the .resource-get panel below are what
+    tools/resource-pdf.mjs reads, as on the Resources guides, but the panel is written here because its facts and
+    disclaimer are a client story's. After any change: build, run `node tools/resource-pdf.mjs chevron-case-study`,
+    and update the page count in `resource.format`.
+    Sources: the project's status deck (June 2024) for the eight dimensions, the weights and scores, the
+    red-yellow-green grade, and the three levels of use; the client brief for the systems landscape, the matching, the
+    field corrections, and that it runs in production; and Heinrich, Kaiser, and Klier (2007) for the last section.
+    4,950 is arithmetic: 100 x 99 / 2.
+    Figures under Impact and in Exhibit 4: Assetas's benefits estimate (December 2026), built on its November 2021 cost
+    model for one business unit. They are modeled, not results the client reported: keep the word "estimated", the
+    range, and the note under the exhibit. The 54% is measured, across three systems at the pilot plant. It is also
+    the Chevron figure in partials/proof-band.njk: keep the two in step.
+    Keep off this page: anyone's name, internal system, program, and business unit names, the scoring weights and
+    thresholds, the deck's slides, and its real tag numbers. The pump in Exhibit 1 is sample data. Name the client
+    sparingly, and don't use its logo here. -#}
+<section class="hero hero--light">
+  <div class="container">
+    <h1 class="headline-run">Hundreds of systems, one asset record. <span>How Chevron linked its asset data without mapping it by hand, and improves it through routine field inspections.</span></h1>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="resource-get" data-pdf-title="{{ resource.cover }}" data-as-of="{{ resource.asOf }}" data-kind="{{ resource.kind }}">
+      <dl class="resource-meta">
+        <div><dt>Client</dt><dd>Chevron, an integrated energy company</dd></div>
+        <div><dt>Goal</dt><dd>Asset data its digital strategy can rely on</dd></div>
+        <div><dt>Work</dt><dd>Record linking, data quality grading, and field verification</dd></div>
+      </dl>
+      <div class="button-row">
+        <a class="button" href="{{ resource.pdf }}">Download the PDF&nbsp;&#8599;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split split--top">
+    <h2 class="headline-run">The challenge: one pump, many names. <span>Every system held part of the truth about the same equipment.</span></h2>
+    <div>
+      <p>A large operator describes the same equipment many times over. Engineering keeps it on a drawing. Maintenance keeps it on a work order. Process safety keeps its design limits. Each system was built for its own team, with its own tag format and its own idea of what a complete record looks like.</p>
+      <p>That was workable while each team stayed in its own system. The company's digital strategy changed the requirement. Digital twins, analytics, and AI read across systems, and so does reporting to regulators and shareholders. All of them need to know which records describe the same asset, and which values to believe.</p>
+      <p>The usual answer is a mapping project: people compare systems two at a time and record what matches. A hundred systems make 4,950 possible pairs, and this landscape ran to hundreds. The other usual answer is to send crews out to inventory every asset again. Both are projects with an end date, and the data starts aging the day they finish.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The approach: let the records find each other. <span>Assetas sits between the systems as middleware. Each one keeps its data and its owner.</span></h2>
+    </div>
+    <ol class="feature-runs feature-runs--fours">
+      <li><h3>Collect</h3><p>Asset tags and a short list of key attributes come in from each source system and are collated in one registry.</p></li>
+      <li><h3>Link</h3><p>Fuzzy matching compares tags that are close but not identical. Inference uses the other attributes to settle which records belong together.</p></li>
+      <li><h3>Grade</h3><p>Each record is scored for data quality and monitored from then on, so a value that slips shows up.</p></li>
+      <li><h3>Correct</h3><p>Field crews confirm or fix the record during inspections they were already going to do.</p></li>
+    </ol>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 1</b> Four systems name one pump four ways. The other attributes show it's the same pump.</figcaption>
+      <div class="oneof oneof--linked" role="img" aria-label="Sample data. Four systems hold the same pump under four tags: P-101A on the engineering drawing, P101-A PUMP in maintenance, 100-P-0101A in process safety, and PMP 101A in inspection history. They link to one record: tag P-101A, centrifugal pump, four linked records, matched on tag pattern, serial number, and location, graded yellow, with a field inspection next.">
+        <ul class="oneof-names" aria-hidden="true">
+          <li><span>P-101A</span><small>Engineering drawing</small></li>
+          <li><span>P101-A PUMP</span><small>Maintenance</small></li>
+          <li><span>100-P-0101A</span><small>Process safety</small></li>
+          <li><span>PMP 101A</span><small>Inspection history</small></li>
+        </ul>
+        <div class="mock" aria-hidden="true">
+          <p class="mock-bar"><span class="mock-dots"></span>One asset record</p>
+          <div class="mock-body">
+            <dl class="mock-fields mock-fields--filled">
+              <dt>Tag</dt><dd>P-101A</dd>
+              <dt>Class</dt><dd>Centrifugal pump</dd>
+              <dt>Linked records</dt><dd>4</dd>
+              <dt>Matched on</dt><dd>Tag pattern, serial number, location</dd>
+              <dt>Data grade</dt><dd><span class="mock-chip mock-chip--amber">Yellow</span></dd>
+              <dt>Next check</dt><dd>Field inspection</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <p class="exhibit-note">Sample data, not client records.</p>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="split split--top">
+      <h2 class="headline-run">A grade people can act on. <span>Red, yellow, or green on the record, with the reasons behind it.</span></h2>
+      <div>
+        <p>Linking shows which records belong together. It doesn't say which ones are right. So the team defined what good data means, drawing on ISO 8000-8, the company's own standards, and published research, and settled on eight dimensions.</p>
+        <p>Two inputs make the score. Engineers set how much each dimension matters. The data sets how well the record does. An average can hide one serious gap, so the model can also hold a record to its weakest dimension, or set a minimum for a safety-critical attribute.</p>
+      </div>
+    </div>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 2</b> Seven dimensions make the grade. The eighth decides how good it has to be.</figcaption>
+      <dl class="spec-sheet">
+        <div class="spec-row"><dt>Accurate<span>Does it match the equipment?</span></dt><dd>Field verification, comparison between systems, and the patterns past audits found.</dd></div>
+        <div class="spec-row"><dt>Complete<span>Is anything missing?</span></dt><dd>Required values within a system, and records one system has that another lacks.</dd></div>
+        <div class="spec-row"><dt>Consistent<span>Do the systems agree?</span></dt><dd>The same value, compared everywhere it appears.</dd></div>
+        <div class="spec-row"><dt>Current<span>How old is it?</span></dt><dd>The age of each value, from the system's own logs. The score falls as the value ages.</dd></div>
+        <div class="spec-row"><dt>Unique<span>Is it there twice?</span></dt><dd>Duplicate tags, serial numbers, and IDs, within one system and across them.</dd></div>
+        <div class="spec-row"><dt>Conformed<span>Does it follow the standard?</span></dt><dd>Names, units, and formats, checked against company and industry data standards.</dd></div>
+        <div class="spec-row"><dt>Accessible<span>Can people get to it?</span></dt><dd>Whether the people who need the value for their job can find it, read it, and use it.</dd></div>
+        <div class="spec-row"><dt>Risk-scaled<span>What is it used for?</span></dt><dd>Kept out of the score. It sets the grade a use requires, as in Exhibit 3.</dd></div>
+      </dl>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 3</b> The same low grade means different things to different users.</figcaption>
+      <div class="rule-table" tabindex="0" role="region" aria-label="What a low data grade means at three levels of consequence">
+        <table>
+          <thead><tr><th scope="col">If the data is wrong</th><th scope="col">Used for</th><th scope="col">What a low grade means</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Higher consequence</th><td>Process safety, engineering design, regulatory reporting</td><td>Not used until it's verified</td></tr>
+            <tr><th scope="row">Moderate consequence</th><td>Maintenance, analytics, digital twins, AI</td><td>Used with controls</td></tr>
+            <tr><th scope="row">Lower consequence</th><td>Data cleanup</td><td>Used as it is, to find what to fix</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2 class="headline-run">The inspection is the inventory. <span>Crews correct the data a few records at a time, on work they already do.</span></h2>
+      <p>Only someone standing at the equipment can say whether the nameplate matches the record. A company-wide field inventory would answer that once, as a project of its own.</p>
+      <p>Here, the check rides along with the routine inspection. The crew confirms what's right and corrects what isn't. The grade updates, and the record's age starts again from that day. Many people each verify a little, and data quality rises steadily without a separate project.</p>
+    </div>
+    <figure class="photo-card photo-card--wide" style="--focus: 80% 50%">
+      {#- Licensed iStock photo, as /forms and /laramie-energy-case-study: not a client site or employee. -#}
+      <img src="/static/img/forms/proof-pumpjack-tablet.webp" width="1600" height="900" loading="lazy" alt="An engineer in a hard hat and high-visibility jacket checks a record on a tablet in front of a pump jack at dusk.">
+    </figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The impact: data that says how far to trust it. <span>In production, linking, grading, and correcting run as one continuous process.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">$14M</p><p>estimated cost avoided, in a range of $7M to $21M</p></li>
+      <li><p class="stat">128,000</p><p>estimated expert and field hours freed</p></li>
+      <li><p class="stat">54%</p><p>of system records matched automatically in the pilot</p></li>
+      <li><p class="stat">233,000</p><p>asset tags in scope</p></li>
+    </ul>
+    <p class="stat-source">Assetas estimate for one Chevron business unit, from a 2021 cost model. The match rate was measured at one pilot plant.</p>
+    <ul class="feature-runs feature-runs--fours feature-runs--after-stats">
+      <li><h3>No mapping project</h3><p>Records link on their own attributes. A new system joins the registry without being mapped to every other one.</p></li>
+      <li><h3>No mass field inventory</h3><p>Verification is part of scheduled inspections, so there's no separate mobilization to plan, staff, and repeat.</p></li>
+      <li><h3>Decisions matched to the data</h3><p>Operations, engineering, and compliance see the same grade, and each knows whether it's good enough for the job at hand.</p></li>
+      <li><h3>Groundwork for digital twins and AI</h3><p>Models that read across systems start from linked records, with a grade that says which values to rely on.</p></li>
+    </ul>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 4</b> The program costs an estimated 41% less than doing it all by hand.</figcaption>
+      <div class="rule-table" tabindex="0" role="region" aria-label="Estimated cost of the conventional route and the program, for one business unit">
+        <table>
+          <thead><tr><th scope="col">Work</th><th scope="col">Everything by hand</th><th scope="col">With the program</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Engineering documents</th><td>$23.2M, all reviewed</td><td>$14.9M, process safety in full, the rest as needed</td></tr>
+            <tr><th scope="row">System records</th><td>$4.3M, all reviewed</td><td>$1.9M, only those that didn't match</td></tr>
+            <tr><th scope="row">Field verification</th><td>$5.8M, a dedicated inventory</td><td>$1.2M, added to routine rounds</td></tr>
+            <tr><th scope="row">Setup and platform</th><td>None</td><td>$1.5M over three years</td></tr>
+            <tr><th scope="row">Total</th><td>$33.2M</td><td>$19.5M</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="exhibit-note">Assetas estimate, not results reported by the client. Rounded, in 2021 dollars. Review costs come from the cost model. Field time, program cost, and the share of lower-consequence documents still reviewed are assumptions.</p>
+    </figure>
+    <div class="split split--top exhibit-text">
+      <h3 class="headline-run">The slower route has a second cost. <span>Experts are tied up, and everyone else waits.</span></h3>
+      <div>
+        <p>With 20 full-time reviewers, the desk review alone would take nearly six years by hand and about three and a half with the program. Until it's done, engineers on the review aren't on other work, and crews keep checking data they can't trust.</p>
+        <p>We estimate that opportunity cost at about $4 million. It rests on softer assumptions than the savings, so we keep it out of the $14 million.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What other operators can take from it. <span>Three lessons that hold at 5 systems or 500.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>Score before you clean</dt><dd>A score shows where the money should go. In one of the studies behind the model, a mobile phone company refreshed only the customer contacts that scored below 50%, and significantly cut what it spent on new addresses.</dd></div>
+      <div class="spec-row"><dt>Let the use set the bar</dt><dd>Perfect data everywhere isn't worth what it costs. Decide which uses carry the most risk, and hold those records to the highest grade.</dd></div>
+      <div class="spec-row"><dt>Put verification in the workday</dt><dd>Data ages. A check built into routine inspections keeps pace with it, and a one-time cleanup can't.</dd></div>
+    </dl>
+    <p class="note-ref">Research cited: B. Heinrich, M. Kaiser, and M. Klier, <a class="text-link" href="https://www.scitepress.org/Papers/2007/13256/">“Metrics for Measuring Data Quality”</a>, ICSOFT 2007. ISO 8000-8:2015, “Information and data quality: Concepts and measuring”.</p>
+    <p class="chapter-links"><a class="text-action" href="/data-integration">Data Integration</a><a class="text-action" href="/assets">Asset registry</a><a class="text-action" href="/forms">Smart Forms</a><a class="text-action" href="/asset-data-standards">Asset data standards</a></p>
+    <p class="disclaimer"><strong>For information only. Not legal, regulatory, engineering, or consulting advice.</strong> This case study describes one client's work with Assetas. Results depend on your systems, your data, and your scope. Chevron is a trademark of its owner, and its use here is not an endorsement.</p>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

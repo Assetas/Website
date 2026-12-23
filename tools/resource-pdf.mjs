@@ -1,4 +1,4 @@
-// Guides in the Resources menu as downloadable PDFs: prints each guide's built page, as the reader sees it, into the
+// Guides in the Resources menu, and /chevron-case-study, as downloadable PDFs: prints each guide's built page, as the reader sees it, into the
 // PDF its download panel links to (src/static/files/<name>.pdf), so the page and the PDF never drift apart.
 //
 // Usage: npm run build && node tools/resource-pdf.mjs [--png <dir>] <slug> [slug ...]
@@ -76,6 +76,15 @@ li, tr, figure, .resource-get, .formulas > li, .levels li, .register > details >
 .rule-table thead { display: table-header-group; }
 .rule-table table, .strategy-table table { font-size: 14px !important; line-height: 1.4 !important; }
 .rule-table :is(th, td) { padding: 7px 10px !important; }
+figure.exhibit { break-inside: auto; margin-top: 28px !important; }
+.exhibit > figcaption { break-after: avoid; }
+.exhibit .spec-row { padding: 7px 0 !important; break-inside: avoid; }
+.exhibit .oneof, .exhibit .rule-table, figure.exhibit:has(.rule-table) { break-inside: avoid !important; }
+.exhibit + .exhibit-text { margin-top: 26px !important; }
+.chapter-links + .disclaimer { margin-top: 20px !important; }
+body:has(.exhibit) :is(.note-ref, .chapter-links) { margin-top: 14px !important; }
+body:has(.exhibit) .section:has(.disclaimer) { padding-bottom: 0 !important; }
+body:has(.exhibit) .pdf-end { margin-top: 16px; }
 .resource-get { box-shadow: none !important; grid-template-columns: minmax(0, 1fr) !important; }
 .pdf-cover { margin: 0 0 22px; padding: 30px 36px 34px; border-radius: 16px; color: #fff; break-inside: avoid;
   background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 64px 64px,

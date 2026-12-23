@@ -47,7 +47,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 | A captioned video added or re-cut | Its entry in `_data/videoData.json`, and `videos` in the page's front matter |
 | `/ldar-rule-map`: a row or the as-of date | Recheck every rule's status, update the date on `/ldar`, build, and run `node tools/rule-map-pdf.mjs` |
 | `/spcc-rule-map`: a step, a clock, or the as-of date | Update the date on `/spcc`, build, and run `node tools/spcc-rule-map-pdf.mjs` |
-| Any other Resources guide | Build, run `node tools/resource-pdf.mjs <slug>`, set the page count in its `resource.format`, and commit the PDF |
+| Any other Resources guide, or `/chevron-case-study` | Build, run `node tools/resource-pdf.mjs <slug>`, set the page count in its `resource.format`, and commit the PDF |
 | A register's data file (`_data/part98Inputs.json`, `emissionsInventory.json`, `pipelineRegister.json`) | Run `node tools/resource-xlsx.mjs <name>`, then the PDF as above |
 | A Resources guide added or renamed | Its `nav.json` entry; the `/resources` cards follow the menu |
 | A client quote or figure | Every page that uses it, its `*-case-study` page included: one quote, one wording |
