@@ -6,7 +6,7 @@
    Markup contract:
      <figure class="burst" data-loop>
        <canvas class="burst-canvas" aria-hidden="true"></canvas>
-       <ul class="burst-ends"><li data-angle="-158">EPA eGGRT</li>…</ul>   angle in degrees from the source:
+       <ul class="burst-ends"><li data-angle="-158">EPA e-GGRT</li>…</ul>   angle in degrees from the source:
                                                                           -180 left, -90 straight up, 0 right
        <p class="burst-source">…</p>                                       the rays start at its center
      </figure>

@@ -41,6 +41,7 @@ a { color: inherit; }
 .text-link { color: var(--color-link); }
 
 .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--space-3); }
+.nowrap { white-space: nowrap; }  /* a hyphenated name that shouldn't break across lines (e-GGRT on the price cards) */
 .visually-hidden {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
   clip: rect(0 0 0 0); white-space: nowrap;
@@ -5104,12 +5105,13 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 /* Spectrum stat row (.stat-row--spectrum, /security, stacked beside the /assets quotes, the home proof band, and the /industrial-hygiene proof and rule rows): lighter, tighter figures, each filled with its own gradient
    along the brand range, amber-dark through brand blue to navy, after Stripe's scale figures. Every stop keeps 3:1 or
    more on white (large text). */
-.stat-row--spectrum .stat { font-weight: 400; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
+.stat-row--spectrum :is(.stat, .stat-word) { font-weight: 400; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.06em; }
 .stat-row--spectrum li:nth-child(4n + 2) { --spectrum: var(--spectrum-2); }
 .stat-row--spectrum li:nth-child(4n + 3) { --spectrum: var(--spectrum-3); }
 .stat-row--spectrum li:nth-child(4n + 4) { --spectrum: var(--spectrum-4); }
 .stat-row--spectrum li { container-type: inline-size; }
 .stat-row--spectrum .stat { font-size: min(var(--text-stat-row), 24cqi); }  /* a long figure shrinks to its column instead of spilling past it; short figures keep the full size */
+.stat-row.stat-row--spectrum p.stat-word { max-width: none; margin-bottom: var(--space-1); font-family: var(--font-display); font-size: min(var(--text-stat-row), 24cqi); line-height: 1; }  /* one word among figures (/pha "For life", /stormwater "Next day"): matches them, so the row stays even */
 /* On navy (/about's figures band), add .stat-row--spectrum-light: the light spectrum (tokens.css), stepping the same way. */
 .stat-row--spectrum-light .stat { color: var(--color-on-fill); }  /* fallback where text can't take a gradient fill */
 .stat-row--spectrum-light li { --spectrum: var(--spectrum-light-1); }

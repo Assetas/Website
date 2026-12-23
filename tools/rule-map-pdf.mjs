@@ -3,13 +3,13 @@
 //
 // Usage: npm run build && node tools/rule-map-pdf.mjs
 //   Reads the built page in _site/, so build first (either environment). Rerun it whenever a row, count, status or the
-//   as-of date on the page changes, then commit the PDF; the page links to it from its "Rules by segment" section.
+//   as-of date on the page changes, then commit the PDF; the page's download panel links to it.
 //
 // The guide: US Letter, landscape. A navy title band with the white logo, the page's H1 statement, the as-of month
 // (taken from the hero's "as of <Month Year>"), the disclaimer, then the federal table and the state table, each row
 // as on the page (rule and citation, a dot per segment, what it requires, the status pill and its note, the source
 // links, which stay clickable). Every page's footer repeats the title, the as-of month and "For information only".
-// The disclaimer text lives here, not on the page.
+// The disclaimer text here is the PDF's own; the page's is in partials/resource-get.njk. Keep the two saying the same.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -124,7 +124,7 @@ th { background: var(--color-surface); color: var(--color-text); font-size: 6.5p
 </style></head><body>
 <header class="cover">
   <div class="cover-top"><img src="${logo}" alt="Assetas"><p class="kicker">Reference guide · ${esc(data.asOf)}</p></div>
-  <h1>${esc(data.statement)}<span>Federal and state LDAR rules for oil &amp; gas, by segment, as of ${esc(data.asOf)}.</span></h1>
+  <h1>${esc(data.statement)}<span>Federal and state LDAR rules for oil and gas, by segment, as of ${esc(data.asOf)}.</span></h1>
 </header>
 <p class="disclaimer"><strong>For information only.</strong> This guide summarizes federal and state rules as Assetas read them in ${esc(data.asOf)}. It is not legal, regulatory, or consulting advice, and it does not create an advisory relationship. Rules, deadlines, and enforcement change: check the current rule text, your permits, and your own counsel or consultant before you act on anything here.</p>
 <p class="key"><span><span class="dot is-on"></span>Reaches the segment</span><span><span class="dot"></span>Does not</span><span>Up: upstream well sites and production. Mid: gathering, gas plants, transmission, storage, and terminals. Down: refineries and petrochemical plants.</span></p>

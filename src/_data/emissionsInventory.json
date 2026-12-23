@@ -72,10 +72,10 @@
     },
     {
       "code": "CO", "state": "Colorado",
-      "program": "Annual emissions reporting: ONGAEIR for oil & gas, CAERS for others",
-      "who": "All upstream and midstream oil & gas equipment. Downstream oil & gas and other facilities if any trigger applies: Title V, synthetic minor, listed metal processes, ethylene oxide, or TRI air releases of listed toxics.",
+      "program": "Annual emissions reporting: ONGAEIR for oil and gas, CAERS for others",
+      "who": "All upstream and midstream oil and gas equipment. Downstream oil and gas and other facilities if any trigger applies: Title V, synthetic minor, listed metal processes, ethylene oxide, or TRI air releases of listed toxics.",
       "due": "June 30 for the prior year (2026 emissions due June 30, 2027)",
-      "system": "ONGAEIR portal (oil & gas); CAERS (others, from January 2027)",
+      "system": "ONGAEIR portal (oil and gas); CAERS (others, from January 2027)",
       "oilgas": "Wells through gas plants report criteria pollutants, GHGs, and air toxics at the equipment and activity level from 2026 emissions, APEN-exempt equipment included. A $270 per-point fee starts in 2027.",
       "citation": "AQCC Reg. 7, Part B, Section V (ONGAEIR); AQCC Reg. 3, Part A, Section IX",
       "sources": ["https://cdphe.colorado.gov/apcd/ongaeir", "https://cdphe.colorado.gov/apcd/emissions-reporting", "https://cdphe.colorado.gov/apcd/caers"],
@@ -296,10 +296,10 @@
       "who": "Title V sources and sources with a Montana Air Quality Permit; registered sources by the same request. The data set annual operation fees.",
       "due": "Set in DEQ's annual inventory request",
       "system": "Air Emissions Inventory Entry System",
-      "oilgas": "Registered oil & gas facilities submit annual production data on DEQ's request.",
+      "oilgas": "Registered oil and gas facilities submit annual production data on DEQ's request.",
       "citation": "MAQP and Title V permit conditions; ARM 17.8.505 (fees)",
       "sources": ["https://deq.mt.gov/air/assistance"],
-      "confirm": "The rule basis for the inventory and for oil & gas production reporting"
+      "confirm": "The rule basis for the inventory and for oil and gas production reporting"
     },
     {
       "code": "NE", "state": "Nebraska",
@@ -383,7 +383,7 @@
       "program": "Annual Emission Inventory Report (AEIR)",
       "who": "Title V, synthetic minor, and minor permit holders that DEQ names in letters each January.",
       "due": "March 15 for the prior calendar year, unless the permit sets a later date",
-      "system": "SLEIS; bulk oil & gas AEIRs through CERIS-ND",
+      "system": "SLEIS; bulk oil and gas AEIRs through CERIS-ND",
       "oilgas": "Production facilities under the oil and gas general permit (GP-OG, Condition 4.B) file an AEIR covering all onsite equipment. Every production facility must register (NDAC 33.1-15-20-02).",
       "citation": "Permit conditions, including GP-OG Condition 4.B",
       "sources": ["https://www.deq.nd.gov/aq/compliance/Reporting.aspx", "https://www.deq.nd.gov/aq/oilgas/OilGasWell.aspx"],
@@ -406,7 +406,7 @@
       "who": "Any facility emitting regulated air pollutants: report 0.1 ton or more per process (0.001 ton for lead, mercury, chromium, and listed HAPs). Permit-exempt and de minimis facilities only above 40 CFR 51 Table 1 levels. PBR facilities on a 3- or 6-year cycle.",
       "due": "April 1 for the prior year, unless extended or on a PBR schedule",
       "system": "SLEIS",
-      "oilgas": "HAPs from glycol dehydrator still vents and from tanks over 500 bbl are reported at 0.001 ton. DEQ publishes SLEIS guides for oil & gas facility types, flares, dehydrators, and tanks.",
+      "oilgas": "HAPs from glycol dehydrator still vents and from tanks over 500 bbl are reported at 0.001 ton. DEQ publishes SLEIS guides for oil and gas facility types, flares, dehydrators, and tanks.",
       "citation": "OAC 252:100-5-2.1",
       "sources": ["https://oklahoma.gov/deq/divisions/air-quality/emissions-inventory/reporting-guidance.html"],
       "confirm": ""
@@ -494,7 +494,7 @@
       "who": "Large major sources every year; other major and Part 70 sources every third year, plus interim years with a 40 tpy change; ozone nonattainment sources above 25 tpy NOx or VOC PTE; SO2 sources at 100 tpy.",
       "due": "April 15 of the year after the inventory year",
       "system": "SLEIS",
-      "oilgas": "Oil & gas sources (SIC major group 13) over 1 tpy uncontrolled of a listed pollutant report every third year, from 2017: wells, compressor stations, plants, and disposal facilities (R307-150-8).",
+      "oilgas": "Oil and gas sources (SIC major group 13) over 1 tpy uncontrolled of a listed pollutant report every third year, from 2017: wells, compressor stations, plants, and disposal facilities (R307-150-8).",
       "citation": "Utah Admin. Code R307-150",
       "sources": ["https://deq.utah.gov/daq/point-source-emission-inventories", "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-150-3", "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-150-5", "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R307-150-8"],
       "confirm": ""
@@ -556,11 +556,11 @@
     },
     {
       "code": "WY", "state": "Wyoming",
-      "program": "Emissions inventories: statewide minor sources and Upper Green River Basin oil & gas",
+      "program": "Emissions inventories: statewide minor sources and Upper Green River Basin oil and gas",
       "who": "Every minor source, every third year. Title V sources every year, as DEQ describes it, with IMPACT strongly encouraged. Regional haze SO2 trading sources every year.",
       "due": "Minor sources: April 30 after the inventory year (2026 data due April 30, 2027). Title V: confirm with DEQ",
-      "system": "IMPACT; Excel batch workbooks for oil & gas operators",
-      "oilgas": "Every oil & gas source in the Upper Green River Basin reports annual emissions and production by April 30, plus a February 1 to March 31 winter inventory by June 30. Other production sites report every third year.",
+      "system": "IMPACT; Excel batch workbooks for oil and gas operators",
+      "oilgas": "Every oil and gas source in the Upper Green River Basin reports annual emissions and production by April 30, plus a February 1 to March 31 winter inventory by June 30. Other production sites report every third year.",
       "citation": "40 CFR 51 subpart A (as DEQ cites it); WAQSR Ch. 14, § 3 (SO2 trading)",
       "sources": ["https://deq.wyoming.gov/aqd/emissions-inventories/"],
       "confirm": "The rule basis and due date for Title V sources, and the rule citation for the Upper Green River Basin inventory"
