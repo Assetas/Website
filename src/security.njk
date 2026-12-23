@@ -28,7 +28,7 @@ cta:
       <h1 class="headline-run">Zero Trust security for your asset record. <span>On Microsoft Azure: encrypted, monitored around the clock, and replicated across regions.</span></h1>
     </div>
     <div class="hero-visual" data-nosnippet>
-      <div class="mock" role="img" aria-label="Security posture: Zero Trust architecture on a Microsoft Azure foundation with all controls active. 24x7 SOC monitoring, a 15-minute recovery point objective, 2 paired regions. Encryption in transit and at rest (TLS 1.2+, AES-256) active, SSO and MFA through Entra ID conditional access enforced, active-active replication across paired regions with daily backups healthy.">
+      <div class="mock" role="img" aria-label="Security posture: Zero Trust architecture on a Microsoft Azure foundation with all controls active. 24x7 SOC monitoring, a 15-minute recovery point objective, 2 paired regions. Encryption in transit and at rest (TLS 1.3 with TLS 1.2 fallback, AES-256) active, SSO and MFA through Entra ID conditional access enforced, active-active replication across paired regions with daily backups healthy.">
         <p class="mock-bar" aria-hidden="true"><span class="mock-dots"></span>Security posture</p>
         <div class="posture" data-play-once aria-hidden="true">
           <div class="posture-head">
@@ -41,7 +41,7 @@ cta:
             <div><dt>Paired regions</dt><dd>2</dd></div>
           </dl>
           <ul class="posture-checks">
-            <li style="--i: 0"><div><b>Encryption, in transit &amp; at rest</b><span>TLS 1.2+ · AES-256</span></div><span class="posture-pill">Active</span></li>
+            <li style="--i: 0"><div><b>Encryption, in transit &amp; at rest</b><span>TLS 1.3 (1.2 fallback) · AES-256</span></div><span class="posture-pill">Active</span></li>
             <li style="--i: 1"><div><b>Identity, SSO + MFA</b><span>Entra ID · conditional access</span></div><span class="posture-pill">Enforced</span></li>
             <li style="--i: 2"><div><b>Replication, paired regions</b><span>Active-active · daily backups</span></div><span class="posture-pill">Healthy</span></li>
           </ul>
@@ -135,7 +135,7 @@ cta:
       </li>
       <li class="faq-card" style="--i: 2">
         <h3>Synced over TLS when coverage returns</h3>
-        <p>The outbox syncs over TLS 1.2+. Each reading keeps the timestamp and geotag from where it was taken, not where it was uploaded.</p>
+        <p>The outbox syncs over TLS 1.3, with TLS 1.2 as the fallback. Each reading keeps the timestamp and geotag from where it was taken, not where it was uploaded.</p>
       </li>
       <li class="faq-card" style="--i: 3">
         <h3>Logged on arrival</h3>
@@ -157,7 +157,7 @@ cta:
         <li>Client-managed roles down to record and field level.</li>
       </ul></dd></div>
       <div class="spec-row"><dt>Encryption</dt><dd><ul>
-        <li>TLS 1.2+ with forward secrecy in transit; HSTS on every application and API endpoint.</li>
+        <li>TLS 1.3 in transit, with TLS 1.2 as the fallback for older client software, both with forward secrecy; HSTS on every application and API endpoint.</li>
         <li>AES-256 at rest through Azure Transparent Data Encryption and storage service encryption.</li>
         <li>Keys in an HSM-backed vault with automated rotation; customer-managed keys on request.</li>
       </ul></dd></div>
@@ -281,7 +281,7 @@ cta:
       </details>
       <details>
         <summary>Can we manage our own encryption keys?</summary>
-        <div><p>Yes, on request. By default, keys live in an HSM-backed vault with automated rotation, and data is encrypted with AES-256 at rest and TLS 1.2+ in transit.</p></div>
+        <div><p>Yes, on request. By default, keys live in an HSM-backed vault with automated rotation, and data is encrypted with AES-256 at rest and TLS 1.3 in transit (TLS 1.2 fallback).</p></div>
       </details>
       <details>
         <summary>Where is our data stored, and who owns it?</summary>
