@@ -10,7 +10,7 @@ cta:
   heading: "See the tier and add‑ons your operation needs."
   text: "Tell us your user count, your sites, and the rules you report to, and we'll recommend a tier and add-ons and quote it."
   button: "Get a quote"
-  url: "/contact"
+  url: "/contact?topic=sales#contact"
   second:
     button: "Start free ↗"
     url: "https://app.assetas.com/Identity/Account/Register"
@@ -21,7 +21,7 @@ cta:
     hero, with the grid laid on the logo's frame); the three tiers
     (.price-cards with a gray foot, on white, each foot naming the systems the tier covers and what it adds); the three systems one
     license replaces (.feature-runs--thirds: CMMS, EHS compliance, inspection app; only Enterprise covers all three, as the
-    cards say); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); the feature comparison (a compact table: a sticky tier head, section heads named as the menus' groups, and a collapsible group per Platform page, program group, and plan terms); the questions buyers and
+    cards say); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); one client's results (/laramie-energy-case-study's figures: keep them in step); the feature comparison (a compact table: a sticky tier head, section heads named as the menus' groups, and a collapsible group per Platform page, program group, and plan terms); the questions buyers and
     procurement ask (.faq, as /security); closing band.
     Every figure and line here comes from _data/pricingCompare.json. The tier cards are partials/price-cards.njk,
     shared with home's pricing teaser; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
@@ -46,12 +46,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
-      <h2 class="headline-run">Replace three systems with one license. <span>Asset management, environmental compliance, and field inspection, without three logins and three renewals.</span></h2>
+      <h2 class="headline-run">Enterprise replaces three systems with one license. <span>Asset management, environmental compliance, and field inspection, without three logins and three renewals. Professional covers all but work orders and parts.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>Asset management</h3><p>Registry, criticality scoring, and recurring maintenance, with work orders and parts on Enterprise. What a CMMS does, on the same record as your permits.</p></li>
       <li><h3>Environmental compliance</h3><p>Permit limits, emissions calculations, and electronic reporting to EPA e-GGRT. What an EHS system does, starting from the asset that emits.</p></li>
-      <li><h3>Field inspection</h3><p>Custom forms with photos, GPS, and signatures, captured offline in Trek. What an inspection app does, filed on the asset it checks.</p></li>
+      <li><h3>Field inspection</h3><p>Custom forms with photos, GPS, and signatures, filed on the asset they check. Offline capture in Trek is included on Enterprise, and comes with any program on Professional.</p></li>
     </ul>
   </div>
 </section>
@@ -59,10 +59,10 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every tier starts with the same record. <span>Every tier keeps the data model, the audit trail, and open export.</span></h2>
+      <h2 class="headline-run">The essentials come with every tier, free included. <span>One data model, a full audit trail, encryption, backups, and open export of your own data.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>One data model on every tier</h3><p>Every tier runs on the same asset schema. Higher tiers add modules to it.</p></li>
+      <li><h3>One data model</h3><p>Every tier runs on the same asset schema. Higher tiers add modules to it.</p></li>
       <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value. Kept 1 year, or multi-year windows on Enterprise.</p></li>
       <li><h3>Requirements on the record</h3><p>Permit conditions and regulatory obligations mapped to sites and assets, with intervals, limits, and due dates.</p></li>
       <li><h3>Your data, exportable</h3><p>Full export in open formats at any time. Bulk-import your registry from a CMMS, ERP, or spreadsheet.</p></li>
@@ -90,6 +90,22 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
+      <h2 class="headline-run">Laramie Energy took its field crews off paper. <span>Inspections, maintenance tickets, and incident reports, offline in Trek, in nine months.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">24,800</p><p>inspections in one year</p></li>
+      <li><p class="stat">33%</p><p>less field inspection time</p></li>
+      <li><p class="stat">16,776</p><p>hours saved</p></li>
+      <li><p class="stat">$1.7M</p><p>labor savings over three years, at $100 an hour fully burdened</p></li>
+    </ul>
+    <p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p>
+    <p class="chapter-links"><a class="text-action" href="/laramie-energy-case-study">Read the Laramie Energy story</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
       <h2 class="headline-run">Compare every capability. <span>Pick a group to see what each tier includes, with its quotas and add-ons.</span></h2>
     </div>
     {% include "partials/pricing-compare.html" %}
@@ -105,15 +121,15 @@ cta:
     <div class="faq">
       <details>
         <summary>What are the contract terms?</summary>
-        <div><p>Professional and Enterprise are annual contracts, priced per licensed user a month and billed a year in advance. There is no monthly term. Enterprise has a 25-user minimum. Standard is free for up to 5 users, with no term. Public agencies pay the same prices and can buy by purchase order, RFP, or bid.</p></div>
+        <div><p>Professional and Enterprise are annual contracts, priced per licensed user a month and billed a year in advance: $720 a user on Professional, $1,080 on Enterprise. There is no monthly term. Enterprise has a 25-user minimum. Standard is free for up to 5 users, with no term. Public agencies pay the same prices and can buy by purchase order, RFP, or bid.</p></div>
       </details>
       <details>
         <summary>Who needs a license?</summary>
-        <div><p>Everyone who signs in: crews, contractors, reviewers, and people who only view reports. Each license belongs to one named person for the annual term, so it can't be shared across shifts or reassigned. Public forms, opened from a QR code or link, need no login.</p></div>
+        <div><p>Everyone who signs in: crews, contractors, reviewers, and people who only view reports. Each license is one named person's for the annual term, so the audit trail shows who did the work. It isn't shared across shifts or reassigned mid-term. Public forms, opened from a QR code or link, need no login.</p></div>
       </details>
       <details>
         <summary>What does a program add-on include, and how is it priced?</summary>
-        <div><p>The program, already built: its workflows, forms, and regulatory logic, with configuration adjusted to your input so it deploys fast. On Professional, Trek comes with it. Each program is a flat annual fee, whatever your user count. The features a program draws on, such as emissions calculations, e-GGRT reporting, and criticality scoring, stay in the tiers as listed. Work orders, parts, telemetry, and workflow rules of your own are on Enterprise.</p></div>
+        <div><p>The program, already built: its workflows, forms, and regulatory logic, with configuration adjusted to your input. On Professional, Trek comes with it. Each program is a flat annual fee, whatever your user count. The features a program draws on, such as emissions calculations, e-GGRT reporting, and criticality scoring, stay in the tiers as listed. Work orders, parts, telemetry, and workflow rules of your own are on Enterprise.</p></div>
       </details>
       <details>
         <summary>Who sets it up, and how long does it take?</summary>

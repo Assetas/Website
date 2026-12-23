@@ -1,5 +1,5 @@
 {#- Feature comparison for /pricing: one table under section heads (.plan-section) that follow the menus: the
-    Platform menu's four groups, the Programs menu's three (every program page, each an add-on on both paid tiers), then plan terms, quotas, services, and support. A section can carry an `intro` line (the programs' says what each add-on includes). A sticky head names each tier (prices are on the tier cards above). Each group is a
+    Programs menu's three groups (every program page, each an add-on on both paid tiers), the Platform menu's four, then plan terms, quotas, services, and support. A section can carry an `intro` line (the programs' says what each add-on includes). A sticky head names each tier (prices are on the tier cards above). Each group is a
     <details> (the first open) holding its own <table>: a row per feature, its name over a one-line description, and
     a check, a dash, an "Add-on" tag, or the tier's value in each tier's column, with footnote marks for the notes
     below. On phones, compare.js turns the head into a tier switcher and the table shows one tier at a time; without
@@ -15,13 +15,12 @@
     {%- endfor %}
   </div>
   {%- for s in pc.sections %}
-  {%- set firstSection = loop.first %}
   <h3 class="plan-section">{{ s.name }}</h3>
   {%- if s.intro %}
   <p class="plan-section-intro">{{ s.intro }}</p>
   {%- endif %}
   {%- for g in s.groups %}
-  <details class="plan-group" id="{{ g.id }}"{% if firstSection and loop.first %} open{% endif %}>
+  <details class="plan-group" id="{{ g.id }}"{% if s.name == "Program add-ons" and loop.first %} open{% endif %}>
     <summary>
       <span class="plan-group-name">{{ g.name }}</span>
       <span class="plan-group-count">{{ g.rows.length }} {{ g.unit or "feature" }}{{ "" if g.rows.length == 1 else "s" }}</span>

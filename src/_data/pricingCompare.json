@@ -12,6 +12,173 @@
   ],
   "sections": [
     {
+      "name": "Program add-ons",
+      "groups": [
+        {
+          "id": "compare-environmental",
+          "name": "Environmental",
+          "unit": "program",
+          "rows": [
+            {
+              "title": "GHG Reporting",
+              "body": "A built subpart W and subpart C program on top of your tier's calculations, ready for e-GGRT.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/ghg"
+            },
+            {
+              "title": "LDAR",
+              "body": "Survey rounds, repair clocks, and Delay of Repair on one record.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/ldar"
+            },
+            {
+              "title": "Remediation",
+              "body": "Release sites from spill report to closure, with lab results against cleanup standards.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/remediation"
+            },
+            {
+              "title": "SPCC",
+              "body": "Berm pass/fail, containment sizing, and PE-ready plans.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/spcc"
+            },
+            {
+              "title": "Stormwater",
+              "body": "BMP inspections by permit, with corrective actions routed by due date.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/stormwater"
+            }
+          ]
+        },
+        {
+          "id": "compare-engineering",
+          "name": "Engineering",
+          "unit": "program",
+          "rows": [
+            {
+              "title": "Asset Data Standards",
+              "body": "One reference data library for each class's attributes and units.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/asset-data-standards"
+            },
+            {
+              "title": "Bradenhead",
+              "body": "ECMC Rule 419 monitoring and annual tests, prepared as Form 17 data.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/bradenhead"
+            },
+            {
+              "title": "Capital Planning",
+              "body": "Condition, criticality, and book value ranked into a replacement plan.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/capital-planning"
+            },
+            {
+              "title": "Pipeline Integrity",
+              "body": "Valves, crossings, test stations, and anodes on 49 CFR 192 and 195 intervals.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/pipeline-integrity"
+            },
+            {
+              "title": "Reliability",
+              "body": "Failure codes, RCM decisions, and MTBF by model.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/reliability"
+            }
+          ]
+        },
+        {
+          "id": "compare-safety",
+          "name": "Process safety & health",
+          "unit": "program",
+          "rows": [
+            {
+              "title": "Health & Safety",
+              "body": "Incidents classified under OSHA 1904, with Forms 300, 300A, and 301.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/health-safety"
+            },
+            {
+              "title": "MOC",
+              "body": "Change requests and approvals under 1910.119(l), locked on close.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/moc"
+            },
+            {
+              "title": "PHA",
+              "body": "Checklist sessions, recommendations to closure, and five-year revalidation.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/pha"
+            },
+            {
+              "title": "Safety Equipment",
+              "body": "Inspections, bump tests, calibrations, and fit tests by due date.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/industrial-hygiene"
+            }
+          ]
+        }
+      ],
+      "intro": "Each program comes built: its workflows, forms, and regulatory logic, with the configuration adjusted to your input. Trek is included. Each program is a flat annual fee, whatever your user count."
+    },
+    {
       "name": "Asset record",
       "groups": [
         {
@@ -219,7 +386,7 @@
             },
             {
               "title": "Versions pushed to the field",
-              "body": "Each change saves a version and reaches every device.",
+              "body": "Each change saves a version and reaches everyone who fills in the form.",
               "tiers": [
                 "yes",
                 "yes",
@@ -698,7 +865,7 @@
             },
             {
               "title": "Multi-factor sign-in",
-              "body": "Enforced on privileged roles, with Entra ID conditional access.",
+              "body": "On every tier, and enforced on privileged roles.",
               "tiers": [
                 "yes",
                 "yes",
@@ -860,173 +1027,6 @@
           ]
         }
       ]
-    },
-    {
-      "name": "Program add-ons",
-      "groups": [
-        {
-          "id": "compare-environmental",
-          "name": "Environmental",
-          "unit": "program",
-          "rows": [
-            {
-              "title": "GHG Reporting",
-              "body": "Subpart W and subpart C calculated as field events happen, ready for e-GGRT.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/ghg"
-            },
-            {
-              "title": "LDAR",
-              "body": "Survey rounds, repair clocks, and Delay of Repair on one record.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/ldar"
-            },
-            {
-              "title": "Remediation",
-              "body": "Release sites from spill report to closure, with lab results against cleanup standards.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/remediation"
-            },
-            {
-              "title": "SPCC",
-              "body": "Berm pass/fail, containment sizing, and PE-ready plans.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/spcc"
-            },
-            {
-              "title": "Stormwater",
-              "body": "BMP inspections by permit, with corrective actions routed by due date.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/stormwater"
-            }
-          ]
-        },
-        {
-          "id": "compare-engineering",
-          "name": "Engineering",
-          "unit": "program",
-          "rows": [
-            {
-              "title": "Asset Data Standards",
-              "body": "One reference data library for each class's attributes and units.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/asset-data-standards"
-            },
-            {
-              "title": "Bradenhead",
-              "body": "ECMC Rule 419 monitoring and annual tests, prepared as Form 17 data.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/bradenhead"
-            },
-            {
-              "title": "Capital Planning",
-              "body": "Condition, criticality, and book value ranked into a replacement plan.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/capital-planning"
-            },
-            {
-              "title": "Pipeline Integrity",
-              "body": "Valves, crossings, test stations, and anodes on 49 CFR 192 and 195 intervals.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/pipeline-integrity"
-            },
-            {
-              "title": "Reliability",
-              "body": "Failure codes, RCM decisions, and MTBF by model.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/reliability"
-            }
-          ]
-        },
-        {
-          "id": "compare-safety",
-          "name": "Process safety & health",
-          "unit": "program",
-          "rows": [
-            {
-              "title": "Health & Safety",
-              "body": "Incidents classified under OSHA 1904, with Forms 300, 300A, and 301.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/health-safety"
-            },
-            {
-              "title": "MOC",
-              "body": "Change requests and approvals under 1910.119(l), locked on close.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/moc"
-            },
-            {
-              "title": "PHA",
-              "body": "Checklist sessions, recommendations to closure, and five-year revalidation.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/pha"
-            },
-            {
-              "title": "Safety Equipment",
-              "body": "Inspections, bump tests, calibrations, and fit tests by due date.",
-              "tiers": [
-                "no",
-                "Add-on",
-                "Add-on"
-              ],
-              "link": "/industrial-hygiene"
-            }
-          ]
-        }
-      ],
-      "intro": "Each program comes built: its workflows, forms, and regulatory logic, with the configuration adjusted to your input so it deploys fast. Trek is included. Each program is a flat annual fee, whatever your user count."
     },
     {
       "name": "Terms, services & support",
@@ -1211,7 +1211,7 @@
   ],
   "notes": [
     "Every program add-on comes with its own workflows and, on Professional, with Trek.",
-    "Additional quota is available as an add-on, at a flat annual fee. Or set a data retention policy, so older data makes room for new. We don't bill overages.",
+    "Additional quota is available as an add-on, at a flat annual fee. Or set a data retention policy that clears older data once your rules no longer require it. We don't bill overages.",
     "Token limits are shared across all AI services. Additional monthly tokens are available as an add-on, at a flat annual fee."
   ]
 }
