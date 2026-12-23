@@ -798,7 +798,16 @@
             },
             {
               "title": "Custom hosting",
-              "body": "Single-tenant, multi-region, staging and training, government and DoD.",
+              "body": "Single-tenant or multi-region, with staging and training environments.",
+              "tiers": [
+                "no",
+                "no",
+                "Add-on"
+              ]
+            },
+            {
+              "title": "Azure Government hosting",
+              "body": "For government agencies only, DoD included.",
               "tiers": [
                 "no",
                 "no",
@@ -1017,10 +1026,10 @@
           ]
         }
       ],
-      "intro": "Each program comes built: its workflows, forms, and regulatory logic, with the configuration adjusted to your input so it deploys fast. Trek is included."
+      "intro": "Each program comes built: its workflows, forms, and regulatory logic, with the configuration adjusted to your input so it deploys fast. Trek is included. Each program is a flat annual fee, whatever your user count."
     },
     {
-      "name": "Plan terms & quotas",
+      "name": "Terms, services & support",
       "groups": [
         {
           "id": "compare-plan",
@@ -1042,6 +1051,15 @@
                 "None",
                 "None",
                 "25"
+              ]
+            },
+            {
+              "title": "Maximum users",
+              "body": "",
+              "tiers": [
+                "5",
+                "None",
+                "None"
               ]
             },
             {
@@ -1093,13 +1111,107 @@
               ]
             }
           ]
+        },
+        {
+          "id": "compare-services",
+          "name": "Services",
+          "unit": "service",
+          "rows": [
+            {
+              "title": "Implementation",
+              "body": "Account setup and configuration: on your own, or by us for a one-time fee.",
+              "tiers": [
+                "Self-directed",
+                "Optional",
+                "Optional"
+              ]
+            },
+            {
+              "title": "Data migration",
+              "body": "Load records with bulk import, or have us map and load them.",
+              "tiers": [
+                "Self-directed",
+                "Optional",
+                "Optional"
+              ]
+            },
+            {
+              "title": "Training",
+              "body": "Paid sessions for your team.",
+              "tiers": [
+                "no",
+                "Optional",
+                "Optional"
+              ]
+            },
+            {
+              "title": "Managed services",
+              "body": "We keep running and adjusting the configuration after go-live.",
+              "tiers": [
+                "no",
+                "Optional",
+                "Optional"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "compare-support",
+          "name": "Support",
+          "rows": [
+            {
+              "title": "Email & in-app tickets",
+              "body": "Questions and issues, answered during weekday business hours.",
+              "tiers": [
+                "yes",
+                "yes",
+                "yes"
+              ]
+            },
+            {
+              "title": "After-hours cover",
+              "body": "For critical outages, outside business hours.",
+              "tiers": [
+                "yes",
+                "yes",
+                "yes"
+              ]
+            },
+            {
+              "title": "Named contact",
+              "body": "One person at Assetas who knows your account.",
+              "tiers": [
+                "no",
+                "yes",
+                "yes"
+              ]
+            },
+            {
+              "title": "Phone support",
+              "body": "Call during weekday business hours.",
+              "tiers": [
+                "no",
+                "no",
+                "yes"
+              ]
+            },
+            {
+              "title": "Response times & escalation",
+              "body": "Committed response times and an escalation path.",
+              "tiers": [
+                "no",
+                "no",
+                "yes"
+              ]
+            }
+          ]
         }
       ]
     }
   ],
   "notes": [
     "Every program add-on comes with its own workflows and, on Professional, with Trek.",
-    "Additional quota is available as an add-on.",
-    "Token limits are shared across all AI services. Additional monthly tokens are available as an add-on."
+    "Additional quota is available as an add-on, at a flat annual fee.",
+    "Token limits are shared across all AI services. Additional monthly tokens are available as an add-on, at a flat annual fee."
   ]
 }
