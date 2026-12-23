@@ -5706,6 +5706,15 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 40rem) { .plates { grid-template-columns: 1fr 1fr; } .plate { grid-row: span 4; grid-template-rows: subgrid; } }
 @media (min-width: 64rem) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
+/* Case hero (.hero--case, over .hero--light, /asset-data-quality-case-study): the headline run, then the story's facts
+   and PDF button (.resource-get), on a light tint: ice, with a deeper blue pool at the top right, faded to white at the
+   bottom to meet the page. The dark text keeps to the palest part. The PDF button sits on the white panel, so it stays
+   blue, not the hero's amber. */
+.hero.hero--case { background: linear-gradient(180deg, transparent 70%, var(--color-bg) 100%), radial-gradient(58rem 34rem at 100% 0%, var(--color-arc), transparent 72%), var(--color-surface); }
+.hero--case .resource-get { margin-top: var(--space-5); }
+.hero--case .resource-get .button:not(.button--outline) { background: var(--color-button); border-color: var(--color-button); color: var(--color-button-text); }
+.hero--case .resource-get .button:not(.button--outline):hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
+
 /* Exhibits (.exhibit, /asset-data-quality-case-study): a numbered figure as in a consulting report. The caption states the finding
    under a navy rule, the figure follows, and .exhibit-note says what the data is. */
 .exhibit { margin: var(--space-5) 0 0; }

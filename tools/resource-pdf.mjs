@@ -11,7 +11,7 @@
 //
 // The PDF: US Letter, portrait (landscape when the panel has data-orient="landscape"), printed at a scale that lays
 // the page out at desktop width. A navy cover band (white logo, kind and as-of month, the hero's headline run) replaces
-// the hero; the download panel follows without its buttons, so the disclaimer opens the document; the header, menus,
+// the hero; the download panel (moved out of the hero if it sits there) follows without its buttons, so the disclaimer opens the document; the header, menus,
 // table of contents, closing band, and footer are left out, every <details> is opened, motion rests finished, and
 // links to the site point at www.assetas.com. Each page's footer repeats the title, the month, and "For information
 // only". Mark anything the PDF should leave out with .no-pdf, and anything only the PDF should show with .pdf-only.
@@ -85,6 +85,7 @@ figure.exhibit { break-inside: auto; margin-top: 28px !important; }
 .chapter-links + .disclaimer { margin-top: 20px !important; }
 body:has(.exhibit) :is(.note-ref, .chapter-links) { margin-top: 14px !important; }
 body:has(.exhibit) .section:has(.disclaimer) { padding-bottom: 0 !important; }
+.pdf-cover + .resource-get { margin-bottom: 22px; }  /* a panel moved out of the hero keeps a section's space */
 [data-pdf-break] { break-before: page; }  /* a section that starts a page in the PDF */
 body:has(.exhibit) .section-head, body:has(.exhibit) .section-head .headline-run { max-width: none !important; }
 body:has(.exhibit) .pdf-end { margin-top: 16px; }
@@ -135,6 +136,8 @@ for (const slug of slugs) {
     h1.textContent = info.statement + " ";
     if (info.span) h1.append(Object.assign(document.createElement("span"), { textContent: info.span }));
     main.prepend(cover);
+    const panel = document.querySelector(".resource-get");
+    if (panel.closest(".hero")) cover.after(panel);  // the hero itself isn't printed
     const end = document.createElement("p");
     end.className = "pdf-end";
     end.innerHTML = `The current version of this ${info.kind.toLowerCase()} is at <a href="https://www.assetas.com/${slug}">www.assetas.com/${slug}</a>. © ${new Date().getFullYear()} Assetas. For information only; not legal, regulatory, engineering, or consulting advice. Use at your own discretion.`;
