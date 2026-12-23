@@ -15,6 +15,17 @@ Copy changes are their own task: don't reword existing copy while doing somethin
 
 Operations, maintenance, and EHS/compliance leads at oil and gas operators, municipalities and utilities, defense installations, and infrastructure owners. They know their regulations, so name the rule and skip the basics.
 
+**Three teams, always in this order: operations, engineering, and compliance.** Use them wherever copy says who shares the record.
+
+| Team | Includes |
+|---|---|
+| Operations | Field crews, maintenance, work orders |
+| Engineering | Reliability, integrity, asset data, capital planning |
+| Compliance | Environmental, health and safety, permits, reporting |
+
+- Don't list field crews, maintenance, EHS, or finance beside them as a fourth team. Name one when the sentence is about that role's own work.
+- Keep a sector's own departments (public works, command) and the exact roles in a guide. Keep "EHS" where buyers search for it, as in the `/pricing` title.
+
 ## Voice
 
 An operator who has been through an audit: confident, plain, specific, a little dry. Not a software marketer.
@@ -28,7 +39,7 @@ An operator who has been through an audit: confident, plain, specific, a little 
 - **AI is a tool that works on the record:** say what each model does and what data it reads.
 - **No exclamation marks or hype:** best-in-class, cutting-edge, revolutionary, unlock, empower, leverage, game-changer, seamless, streamline, elevate, easily.
 
-**Themes.** Each page speaks to the ones it serves; the footer line carries all four:
+**Themes.** Each page speaks to the ones it serves (the footer line names the three teams instead):
 - operational excellence
 - regulatory and environmental compliance
 - a digital workforce: field crews working in Trek, Smart Forms, Tasks, and Workflows instead of paper

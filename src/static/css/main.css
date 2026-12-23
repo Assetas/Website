@@ -1336,7 +1336,8 @@ main > .cta-band--grid:last-child::after {
    in brand blue, or a .menu-tile), the name and its line toward the foot, and a round
    arrow link sitting in a notch cut from the bottom-right corner: the card's fill is a ::before masked in three layers
    (two plain blocks, and a 5.75rem corner piece whose edges round off into a cut that curves around the 3.75rem
-   button with a 0.5rem gap), so the page shows through the notch and the button sits in it unmasked. */
+   button with a 0.5rem gap), so the page shows through the notch and the button sits in it unmasked. The blocks run
+   2px under the corner piece: edge to edge, most fractional card sizes show a hairline between them, and 1px still let it through at some screen densities. */
 .rail--plain .rail-track { grid-auto-columns: clamp(16rem, 30%, 24rem); }
 /* Icon, name, and line on three rows the whole track shares (subgrid): the icon row takes the free height, so the
    text sits toward the foot, and every name starts on one line and every line on the next, however long they run. */
@@ -1346,8 +1347,8 @@ main > .cta-band--grid:last-child::after {
 .rail-card--plain::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: var(--radius-lg); background: var(--color-section-alt);
   --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
-  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
-  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem + 2px) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem + 2px) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
 /* A card that links ends with the round arrow (.rail-card-go) in the notch; a card with no page to link to keeps its whole corner: no notch */
 .rail-card--plain:not(:has(.rail-card-go))::before { -webkit-mask: none; mask: none; }
@@ -1357,8 +1358,8 @@ main > .cta-band--grid:last-child::after {
 .rail--outlined .rail-card--plain::after {
   content: ""; position: absolute; inset: 0; z-index: -2; border-radius: var(--radius-lg); background: var(--color-border);
   --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
-  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
-  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem + 2px) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem + 2px) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
 /* Tinted plain cards (.rail--tinted, /ai safeguards): the plain card on a dark drawn fill, after home's art tiles: navy
    or deep blue with soft blooms kept to the top, where the icon sits, so the text at the foot always lies on the dark
@@ -1439,8 +1440,8 @@ main > .cta-band--grid:last-child::after {
 .rail-card:has(> .rail-card-go) .rail-card-media {
   margin-bottom: 0;
   --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
-  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
-  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem + 2px) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
+  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 5.75rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 5.75rem + 2px) 100% no-repeat, var(--notch) right bottom / 5.75rem 5.75rem no-repeat;
 }
 .rail-card:has(> .rail-card-go) .rail-card-body { right: 5.75rem; }
 .rail-card:has(> .rail-card-go) .rail-card-body p { min-height: calc(3 * 1.45em); }  /* three lines' room beside the notch */
@@ -2916,6 +2917,7 @@ main > .cta-band--grid:last-child::after {
 .feature-runs > li > :is(h3, h4) { font-family: var(--font-body); font-weight: 600; color: var(--color-text); }
 .feature-runs > li > :is(h3, h4)::after { content: ". "; white-space: pre; }  /* the markup has no space between </h3> and <p> */
 .feature-runs p { color: var(--color-muted); }
+.feature-runs > li > .text-action { display: flex; width: fit-content; margin-top: var(--space-1); }  /* a link after the <p> takes its own line; inside the <p>, its padding opens a gap above the last line (home) */
 .section--dark .feature-runs h3 { color: var(--color-on-fill); }
 .section--dark .feature-runs p { color: var(--color-on-dark); }
 
@@ -3502,11 +3504,13 @@ main > .cta-band--grid:last-child::after {
 @media (max-width: 63.99rem) { .price-card:has(> .price-card-foot) .price-card-top { padding-top: 0; } }  /* stacked on phones and tablets, the open space only pushes each card's price down */
 .price-card-foot { flex: 1 0 auto; display: flex; flex-direction: column; margin: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4) var(--space-4); background: var(--color-section-alt); }
 .price-card > p:not(.price-card-figure):not(.price-card-term) { margin: 0; line-height: 1.5; color: var(--color-muted); }
-.price-card-covers { margin: 0 0 var(--space-2); font-size: var(--text-small); font-weight: 600; line-height: 1.4; color: var(--color-black); }  /* the systems the tier covers, over its list (see /pricing's "Enterprise replaces three systems with one license.") */
+.price-card-covers { margin: 0 0 var(--space-2); font-size: var(--text-small); font-weight: 600; line-height: 1.4; color: var(--color-text); }  /* the teams the tier is built for, over its list */
 .price-card-foot > ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-small); color: var(--color-body); }
 .price-card-foot > ul li { padding-left: 1.05em; text-indent: -1.05em; }  /* a wrapped line hangs under the text, not the dot */
-.price-card-foot > ul li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.6em; border-radius: 50%; background: var(--color-brand); vertical-align: 0.15em; }
+.price-card-foot > ul li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.6em; border-radius: 50%; background: currentColor; vertical-align: 0.15em; }
 .price-card-foot > .button { align-self: flex-start; margin-top: auto; }
+.price-card-foot > .button:not(.button--outline) { background: var(--color-dark); border-color: var(--color-dark); }  /* navy, and the dots in the text color: brand blue on both was too bright beside the spectrum prices */
+.price-card-foot > .button:not(.button--outline):hover { background: var(--color-brand-muted); border-color: var(--color-brand-muted); }
 @media (min-width: 64rem) { .price-card p:last-child, .price-card:has(> .price-card-foot) > p { min-height: calc(3 * 1.5em); } }  /* side by side, every line gets three lines' room so the plan names align, and on /pricing so the gray feet start level */
 
 /* Story panel (/ldar): a client quote on a navy card beside the numbers it stands behind */
@@ -4510,7 +4514,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .program-story-facts li { font-size: var(--text-body); color: var(--color-muted); }
 .program-story-facts b { font-weight: 600; color: var(--color-dark); }
 @media (min-width: 48rem) {
-  .program-story[open] > summary { padding-right: 14rem; }  /* room for the "See" button beside the line */
+  .program-story[open] > summary { padding-right: 20rem; }  /* room for the longest "See" button (Management of Change) beside the line */
   .program-story .program-story-go { position: absolute; top: var(--space-2); right: 0; min-height: 3.5rem; }  /* in an open row */
   .program-story-photo { aspect-ratio: 21 / 9; }
   .program-story-facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }

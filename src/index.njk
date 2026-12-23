@@ -8,7 +8,7 @@ rail: true
 flow: true
 cta:
   tint: true
-  heading: "See your operations and compliance on one record."
+  heading: "See operations, engineering, and compliance on one record."
   text: "Thirty minutes on your assets, your rules, and the results you need."
   second:
     button: "See the platform"
@@ -108,7 +108,7 @@ cta:
   </div>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Run your assets.<br> Prove your compliance. <span>Operations, environmental compliance, and field crews on one asset record.</span></h1>
+      <h1 class="headline-run">Run your assets.<br> Prove your compliance. <span>One solution for operations, engineering, and compliance.</span></h1>
     </div>
     <ul class="hero-industries">
       <li><a href="/oilandgas">Oil &amp; Gas</a></li>
@@ -244,16 +244,15 @@ cta:
 
 <section class="section" id="why">
   <div class="container">
-    {#- Why Assetas: what separate records cost the business (labor, downtime, audit risk, capital), each with what
-        one record changes. /platform and /industry open with the same problem in their own words. -#}
+    {#- Why Assetas: the three teams the site speaks to (voice.md, Reader), each in the same three steps: the asset, its information, then the intelligence for its own work. The link sits under each run, outside its paragraph. /platform and /industry open with the
+        same problem in their own words. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Four teams, four versions of the same asset. <span>Maintenance, operations, EHS, and finance each keep their own record. The business pays for the gaps.</span></h2>
+      <h2 class="headline-run">Three teams, three different needs. <span>Operations, engineering, and compliance each keep their own records. Close the gap through crowdsourcing on one asset record.</span></h2>
     </div>
-    <ul class="feature-runs">
-      <li><h3>Hours lost to re-keying</h3><p>A round goes from clipboard to spreadsheet to report. Crews capture it once in Trek, even offline, and it files on the asset. <a class="text-action" href="/trek">See Trek</a></p></li>
-      <li><h3>Warnings no one connected</h3><p>The readings, the last inspection, and the repair history sit in three systems. On one record, a reading outside its range opens a work order. <a class="text-action" href="/telemetry">See Telemetry</a></p></li>
-      <li><h3>Audits built from scratch</h3><p>Proof gets pulled from binders and inboxes the week before. Here every inspection and reading is filed against the rule it satisfies. <a class="text-action" href="/compliance">See Compliance</a></p></li>
-      <li><h3>Capital spent on guesswork</h3><p>Replacements get funded without field condition. Condition, criticality, and book value on one record rank what comes first, and say why. <a class="text-action" href="/capital-planning">See Capital Planning</a></p></li>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Operations</h3><p>Find the asset. See its history and open work. Get an alert when a reading leaves its range.</p><a class="text-action" href="/trek">See Trek</a></li>
+      <li><h3>Engineering</h3><p>Find the asset. See its condition and failure history. Rank what to repair or replace first.</p><a class="text-action" href="/capital-planning">See Capital Planning</a></li>
+      <li><h3>Compliance</h3><p>Find the asset. See its permits, inspections, and emissions. Track every total against its limit.</p><a class="text-action" href="/compliance">See Compliance</a></li>
     </ul>
   </div>
 </section>
@@ -269,7 +268,7 @@ cta:
     <div class="rail rail--cases rail--uses" role="group" aria-label="Key features of Assetas">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Capture once. Report from the same record. <span>Operations and compliance software for a digital workforce: less downtime, less rework, and fewer surprises at audit.</span></h2>
+          <h2 class="headline-run">A digital solution for the modern workforce: <span>less downtime, improved communication, and a data foundation.</span></h2>
           <p class="chapter-links"><a class="text-action" href="/platform">Explore the platform</a></p>
         </div>
         <div class="rail-controls">
@@ -436,10 +435,10 @@ cta:
         /data-integration (each system keeps the facts it owns; external IDs; open export on every plan) and /ai (what
         the Assistants do, with their sources); keep them in step. -#}
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">The data foundation for AI and future operations. <span>AI is only as good as the record it reads. Assetas builds that record as your crews work.</span></h2>
+      <h2 class="headline-run statement-panel-title">The data foundation for operations and for Applied AI. <span>AI is only as good as the record it reads. Assetas logically organizes your knowledge.</span></h2>
       <ul class="statement-facts">
         <li><h3>Connected to your systems</h3><p>SCADA, historians, production accounting, ERP, and GIS feed the same record. Each keeps the facts it owns.</p></li>
-        <li><h3>Ready for AI</h3><p>AI Assistants flag anomalies, read permits, and answer questions from your own records. Each shows its sources, and a person makes the call.</p></li>
+        <li><h3>Ready for Applied AI</h3><p>AI Assistants flag anomalies, read permits, and answer questions from your own records. Each shows its sources, and a person makes the call.</p></li>
         <li><h3>Yours to build on</h3><p>An open API, your own IDs, and export in open formats. The next system, AI model, or owner starts with the full history.</p></li>
       </ul>
       <p class="chapter-links statement-panel-link"><a class="text-action" href="/ai">See Applied AI</a><a class="text-action" href="/data-integration">See Data Integration</a></p>
@@ -495,29 +494,29 @@ cta:
     {#- Program stories (.program-stories in main.css), after Stripe's enterprise stories: the head, then four
         programs as an exclusive accordion of <details name> elements and a link to all of them, so one is open at a time and it works without JS.
         The open one shows its icon, its line, a "See" button at the right, a wide photo and three highlights; a closed
-        one shows a thumbnail of its photo and a + toggle. The four are the first four in the Programs menu. Every
-        highlight repeats a figure or a line from the program's own page (/ldar, /spcc, /ghg, /health-safety, or
-        /programs); keep them in step. The photos are stand-ins already used on the site, not client sites. -#}
+        one shows a thumbnail of its photo and a + toggle. The four are a chosen set, two of them named in full
+        where the Programs menu has Reliability and MOC. Every highlight repeats a figure or a line from the program's
+        own page (/ldar, /reliability, /ghg, /moc, or /programs); keep them in step. The photos are stand-ins already used on the site, not client sites. -#}
     {%- set programStories = [
       { slug: "ldar", name: "LDAR", line: "Every survey round dispatched, every repair on the clock.", icon: "menu/ldar.svg",
         photo: "/static/img/ldar/industrial-pipe-structure.webp", w: 1200, h: 800,
         alt: "A steel pipe rack carrying process lines between units.",
         facts: [["45%", "less time tracking LDAR and AVO leaks at Laramie Energy"], ["25+", "federal and state LDAR rules on the Assetas rule map"], ["Repair clocks", "for first attempt and final repair, with Delay of Repair history"]] },
-      { slug: "spcc", name: "SPCC", line: "From the tape measure to the PE stamp.", icon: "menu/spcc.svg",
-        photo: "/static/img/compliance/registry-tank.webp", w: 1200, h: 667,
-        alt: "The shell of an aboveground storage tank and its access stairway.",
-        facts: [["Captured once", "in Trek at the berm, even offline"], ["Largest tank plus freeboard", "checked against each berm under 40 CFR 112"], ["Draft SPCC Plan", "on your company template, ready for PE review"]] },
+      { slug: "reliability", name: "Reliability Engineering", line: "Every failure on the record, every task with a reason.", icon: "menu/reliability.svg",
+        photo: "/static/img/assets/statement-turbine-1200.webp", w: 1200, h: 675,
+        alt: "A turbine rotor with its casing open on a shop floor.",
+        facts: [["77% to 92%", "of failures were random, not age-related, across three studies in NASA's maintenance guide"], ["Coded in the field", "component, failure, and cause picked in Trek, even offline"], ["MTBF", "by asset or by model, from the dates on corrective work orders"]] },
       { slug: "ghg", name: "GHG Reporting", line: "Subpart W calculated the month each event happens.", icon: "menu/ghg.svg",
         photo: "/static/img/ghg/gas-plant-stacks.webp", w: 1200, h: 627,
         alt: "Exhaust stacks and process units at a gas plant at dusk.",
         facts: [["120", "calculation formulas and variations in subpart W"], ["500", "calculation input types across client projects"], ["Every event", "liquids unloading, blowdowns, completions, and flares, each with its equation and inputs"]] },
-      { slug: "health-safety", name: "Health & Safety", line: "Every incident reported from the scene.", icon: "menu/health-safety.svg",
-        photo: "/static/img/pha/stand-in-crew-with-clipboard.webp", w: 1200, h: 750,
-        alt: "Two field workers in hard hats and high-visibility vests reviewing a report on a clipboard.",
-        facts: [["Reported from the field", "personnel, vehicle, and property incidents, and safety observations"], ["OSHA 1904", "classification on every case"], ["Forms 300, 300A, and 301", "built from the cases"]] }
+      { slug: "moc", name: "Management of Change", line: "Every change approved before it's made.", icon: "menu/moc.svg",
+        photo: "/static/img/moc/stand-in-refinery-units.webp", w: 1200, h: 750,
+        alt: "Process units, columns, and stacks at a refinery under a clear sky.",
+        facts: [["Mapped to the rule", "each question on the form, to 29 CFR 1910.119(l) and 40 CFR 68.75"], ["Approvals routed", "one after another or all at once, with each sign-off timestamped"], ["Locked on close", "with the final P&IDs, SOPs, and effective date on file"]] }
     ] %}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Prebuilt programs for common compliance challenges. <span>For operators of every size, ready to use as they are or adjust to your rules, sites, and crews.</span></h2>
+      <h2 class="headline-run">Prebuilt programs for common engineering and compliance challenges. <span>For operators of every size, ready to use as they are or adjust to your rules, sites, and crews.</span></h2>
     </div>
     <div class="program-stories">
       {%- for p in programStories %}
@@ -542,7 +541,7 @@ cta:
       </details>
       {%- endfor %}
     </div>
-    <p class="chapter-links"><a class="text-action" href="/programs">See all compliance programs</a></p>
+    <p class="chapter-links"><a class="text-action" href="/programs">See all programs</a></p>
   </div>
 </section>
 
@@ -550,7 +549,7 @@ cta:
   <div class="container">
     {#- The team's record before Assetas, the figures worded as /about's "By the numbers": change both together. -#}
     <div class="section-head">
-      <h2 class="headline-run">We did the work before we built the software. <span>On every job, operations and compliance kept separate records. We built Assetas so both work from one.</span></h2>
+      <h2 class="headline-run">We built Assetas after we did the work. <span>On every job, we found uncertain as-builts, siloed data, and disjointed processes.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
       <li><p class="stat">20</p><p>years building compliance programs for oil and gas before Assetas</p></li>
@@ -566,7 +565,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Ready for your security review. <span>Audited Azure infrastructure, our own application controls, and the identifiers your contracting officer needs.</span></h2>
+      <h2 class="headline-run">Ready for your security review. <span>Hyperscale Azure infrastructure, application controls mapped to NIST, and regular security updates.</span></h2>
     </div>
     <ul class="statement-facts">
       <li><h3>SOC 2</h3><p>Infrastructure controls inherited from Microsoft Azure's annual SOC 2 Type II audits. The application controls are ours, mapped to NIST SP 800-171 and 800-53.</p></li>

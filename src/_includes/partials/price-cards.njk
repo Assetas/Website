@@ -1,8 +1,8 @@
 {#- The three tier cards, on /pricing and in home's pricing teaser: each a white card with a hairline outline, the
     price in spectrum type set low above the plan name, its line, and a light gray foot with what the tier adds and
-    its button (.price-card and .price-card-foot in main.css). The foot opens with the systems the tier covers
-    (.price-card-covers), named as /pricing's "Enterprise replaces three systems with one license." section names them: asset management
-    needs work orders and parts, so only Enterprise covers all three. Every figure and line comes from the comparison rows
+    its button (.price-card and .price-card-foot in main.css). The foot opens with the teams the tier is built for
+    (.price-card-covers), from the three the site speaks to (voice.md, Reader): operations needs work orders and parts, so only
+    Enterprise names all three. Every figure and line comes from the comparison rows
     in _data/pricingCompare.json; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. The yearly figures are the monthly rate times 12, and times 25 users for Enterprise's minimum. -#}
 <ul class="price-cards">
   <li class="price-card">
@@ -10,7 +10,7 @@
     <h3 class="price-card-name">Standard</h3>
     <p>For one person or a pilot of up to 5 getting off spreadsheets and paper. No commitment and no end date.</p>
     <div class="price-card-foot">
-      <p class="price-card-covers">Covers environmental compliance</p>
+      <p class="price-card-covers">Built for compliance</p>
       <ul>
         <li>Asset registry, documents &amp; contacts</li>
         <li>Compliance obligations &amp; permit limits</li>
@@ -24,9 +24,9 @@
   <li class="price-card">
     <div class="price-card-top"><p class="price-card-figure">$60</p><p class="price-card-term">Per user a month,<br>billed annually</p></div>
     <h3 class="price-card-name">Professional</h3>
-    <p>For operating teams that run inspections and file with agencies. $720 a user for the year.</p>
+    <p>For teams that run inspections and file with agencies. $720 a user for the year.</p>
     <div class="price-card-foot">
-      <p class="price-card-covers">Covers compliance, field inspection &amp; the asset registry</p>
+      <p class="price-card-covers">Built for engineering &amp; compliance</p>
       <ul>
         <li>Custom forms, reports &amp; dashboards</li>
         <li>Field inventory &amp; criticality scoring</li>
@@ -44,7 +44,7 @@
     <h3 class="price-card-name">Enterprise</h3>
     <p>For portfolio-wide operations on one record. 25-user minimum, from $27,000 a year.</p>
     <div class="price-card-foot">
-      <p class="price-card-covers">Covers all three: asset management, compliance &amp; field inspection</p>
+      <p class="price-card-covers">Built for operations, engineering &amp; compliance</p>
       <ul>
         <li>Work orders, parts &amp; workflow automation</li>
         <li>Telemetry &amp; the Assetas Assistant</li>

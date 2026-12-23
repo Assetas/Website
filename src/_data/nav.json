@@ -74,7 +74,7 @@
       "url": "/resources",
       "intro": {
         "title": "Rule maps, registers, and field guides",
-        "text": "Free references for operations, maintenance, and EHS teams, each with a PDF to keep.",
+        "text": "Free references for operations, engineering, and compliance teams, each with a PDF to keep.",
         "more": "All resources"
       },
       "children": [
@@ -90,7 +90,7 @@
     },
     { "label": "Pricing", "url": "/pricing" }
   ],
-  "footerTagline": "Operational excellence, environmental compliance, and a digital workforce on one asset record.",
+  "footerTagline": "Operations, engineering, and compliance on one asset record.",
   "footer": [
     {
       "heading": "Industries",
