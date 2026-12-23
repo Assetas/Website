@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Asset Data Quality Case Study for Oil & Gas | Assetas"
-description: "How a global energy company linked asset records from hundreds of systems without manual mapping, graded them, and corrects them on field inspections."
+description: "How a global energy company linked asset records from hundreds of systems without a mapping project, graded them, and corrects them on field inspections."
 permalink: /asset-data-quality-case-study.html
 pageClass: page--spacious
 resource:
@@ -23,10 +23,13 @@ cta:
     The client is not named, here or anywhere else in the repo. Keep out whatever would identify it: its name, region,
     sites, people, systems by brand, exact totals, and dollar amounts. The sources are kept outside the repo.
     Measured: the match rates in Exhibit 2 and the meters under The challenge. Modeled by Assetas, not reported by the
-    client: the 41%, the hours, and Exhibit 5, so keep the word "estimated", the range, and the note. The 54% is the
+    client: the 40%, the hours, and Exhibit 5, so keep the word "estimated", the range, and the note. The 44% is the
     three system rows of Exhibit 2 weighted by their records, and is also in partials/proof-band.njk: keep them in step.
-    The match rates are one plant's. The 233,000 tags, 40,000 documents, and 2,500 meters are the business unit's: they
-    show the scale, and were never matched, so don't put them beside a match rate. 4,950 is arithmetic: 100 x 99 / 2. The pump in Exhibit 1 is
+    Those three rows are the business unit's; the engineering documents are one pilot plant's. The 40%, the
+    hours, Exhibit 5, the years, and the $12 are all worked out from Exhibit 2's counts and rates, so a change to
+    that table changes every one of them. The 233,000 tags show the business unit's
+    scale and were never matched, so don't put them beside a match rate. Exhibit 3 keeps the client's eight dimensions:
+    say what each one checks without overlap, and don't describe a rule the client's model doesn't have. 4,950 is arithmetic: 100 x 99 / 2. The pump in Exhibit 1 is
     sample data. -#}
 <section class="hero hero--light hero--tint hero--case" data-loop>
   <div class="container">
@@ -52,7 +55,7 @@ cta:
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>The problem</h3><p>The same asset sits in many systems under different tags, with values that conflict. Nothing says which record to believe.</p></li>
       <li><h3>The solution</h3><p>Assetas links the records, grades how far each one can be trusted, and has crews correct them during routine inspections.</p></li>
-      <li><h3>The result</h3><p>An estimated 41% lower cost than checking everything by hand, and a grade that says whether a record is good enough for the job.</p></li>
+      <li><h3>The result</h3><p>An estimated 40% lower cost than checking everything by hand, and a grade that says whether a record is good enough for the job.</p></li>
     </ul>
   </div>
 </section>
@@ -64,7 +67,7 @@ cta:
       <p>A large operator describes the same equipment many times over. Engineering keeps it on P&amp;IDs and electrical drawings. Maintenance keeps it in the asset registry. Process safety keeps its design limits in a process performance platform. The environmental team tags each pollution source to track emissions. SCADA, process simulation, and other systems add more. Each system was built for its own team, with its own tag format and its own idea of what a complete record looks like.</p>
       <p>So one asset appears under several tags, and its values don't always agree. That was workable while each team stayed in its own system. Digital twins, analytics, and AI read across all of them, and so does reporting to regulators and shareholders. They need to know which records describe the same asset, and which values to believe.</p>
       <p>Some values were missing altogether. In one export of about 2,500 meters, 29% of those in service had no manufacturer on record. The manufacturer's procedure is one of the standards a meter is calibrated to, and emissions reporting depends on that calibration.</p>
-      <p>The two usual fixes don't scale, and they don't last. A mapping project compares systems two at a time: a hundred systems make 4,950 possible pairs, and this company has hundreds. A field inventory sends crews out to check every asset again. This business unit alone has about 233,000 asset tags and 40,000 engineering documents. Either way, the data starts aging the day the project ends.</p>
+      <p>The two usual fixes don't scale, and they don't last. A mapping project compares systems two at a time: a hundred systems make 4,950 possible pairs, and this company has hundreds. A field inventory sends crews out to check every asset again, and this business unit alone has about 233,000 asset tags. Either way, the data starts aging the day the project ends.</p>
     </div>
   </div>
 </section>
@@ -105,26 +108,26 @@ cta:
       </div>
     </figure>
     <div class="split split--top exhibit-text">
-      <h3 class="headline-run">One plant came first. <span>The pilot measured what matching could settle, and what it couldn't.</span></h3>
+      <h3 class="headline-run">Matching came first. <span>It showed how much software could settle, and what it couldn't.</span></h3>
       <div>
-        <p>We compared three data systems and about 2,600 engineering documents with the maintenance system, on the tag alone. An exact match came first, then a fuzzy match on what was left. Over half of the system records found their asset with no one mapping them.</p>
-        <p>Drawings were harder: 12% of their tags matched. The tag alone isn't enough, so linking also uses the other attributes. And experts can't check everything that's left, so each record needs a grade that says which to check first.</p>
+        <p>We compared three sets of system records and about 2,600 engineering documents with the maintenance system, on the tag alone. An exact match came first, then a fuzzy match on what was left. Of the system records, 44% found their asset with no one mapping them.</p>
+        <p>Drawings were harder: 12% of their tags matched. So the tag alone left more than half of the system records, and most drawing tags, without a match. That's why linking also uses the other attributes, and why each record needs a grade that says which ones experts should check first.</p>
       </div>
     </div>
     <figure class="exhibit">
-      <figcaption><b>Exhibit 2</b> At the pilot plant, matching settled 54% of system records and 12% of drawing tags.</figcaption>
-      <div class="rule-table" tabindex="0" role="region" aria-label="Share of records matched to the maintenance system at the pilot plant, by source">
+      <figcaption><b>Exhibit 2</b> Matching settled 44% of system records and 12% of drawing tags.</figcaption>
+      <div class="rule-table" tabindex="0" role="region" aria-label="Share of records matched to the maintenance system, by source">
         <table>
-          <thead><tr><th scope="col">Compared with maintenance</th><th scope="col">Checked</th><th scope="col">Matched</th></tr></thead>
+          <thead><tr><th scope="col">Compared with maintenance</th><th scope="col">Checked records, approx.</th><th scope="col">Matched</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Process control</th><td>178 records</td><td>64%</td></tr>
-            <tr><th scope="row">Environmental compliance</th><td>145 records</td><td>61%</td></tr>
-            <tr><th scope="row">Pressure relief</th><td>180 records</td><td>39%</td></tr>
-            <tr><th scope="row">Engineering documents</th><td>About 30,000 tags</td><td>12%</td></tr>
+            <tr><th scope="row">SCADA flow measurement</th><td>2,500</td><td>65%</td></tr>
+            <tr><th scope="row">Emission source tags</th><td>3,700</td><td>40%</td></tr>
+            <tr><th scope="row">Pressure relief</th><td>7,000</td><td>39%</td></tr>
+            <tr><th scope="row">Engineering documents</th><td>2,600</td><td>12%</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="exhibit-note">Measured at one plant, by exact and fuzzy match on the asset tag.</p>
+      <p class="exhibit-note">Measured by exact and fuzzy match on the asset tag. Engineering documents are for one pilot plant, and the other rows are for the business unit.</p>
     </figure>
   </div>
 </section>
@@ -135,17 +138,17 @@ cta:
       <h2 class="headline-run">The grade says which record to trust. <span>Red, yellow, or green, with the reasons behind it.</span></h2>
       <div>
         <p>Linking shows which records belong together. It doesn't say which ones are right. So the team defined what good data means, drawing on ISO 8000-8, the company's own standards, and published research, and settled on eight dimensions.</p>
-        <p>Two inputs make the score. Engineers set how much each dimension matters. The data sets how well the record does. An average can hide one serious gap, so the model can also hold a record to its weakest dimension, or set a minimum for a safety-critical attribute.</p>
+        <p>The score is a weighted average. Engineers set how much each dimension matters, and the data sets how well the record does. An average alone can hide one serious gap: a wrong value that's complete, current, and easy to find could still grade green. So the model can also hold a record to its weakest dimension, or set a minimum for a safety-critical attribute.</p>
       </div>
     </div>
     <figure class="exhibit">
       <figcaption><b>Exhibit 3</b> Seven dimensions make the grade. The eighth decides how good it has to be.</figcaption>
       <dl class="spec-sheet">
-        <div class="spec-row"><dt>Accurate<span>Does it match the equipment?</span></dt><dd>Field verification, comparison between systems, and the patterns past audits found.</dd></div>
-        <div class="spec-row"><dt>Complete<span>Is anything missing?</span></dt><dd>Required values within a system, and records one system has that another lacks.</dd></div>
-        <div class="spec-row"><dt>Consistent<span>Do the systems agree?</span></dt><dd>The same value, compared everywhere it appears.</dd></div>
-        <div class="spec-row"><dt>Current<span>How old is it?</span></dt><dd>The age of each value, from the system's own logs. The score falls as the value ages.</dd></div>
-        <div class="spec-row"><dt>Unique<span>Is it there twice?</span></dt><dd>Duplicate tags, serial numbers, and IDs, within one system and across them.</dd></div>
+        <div class="spec-row"><dt>Accurate<span>Does it match the equipment?</span></dt><dd>Checked in the field, and against the errors past audits found.</dd></div>
+        <div class="spec-row"><dt>Complete<span>Is anything missing?</span></dt><dd>Whether every value required for that type of asset is filled in.</dd></div>
+        <div class="spec-row"><dt>Consistent<span>Do the systems agree?</span></dt><dd>The same value, compared everywhere it appears. Systems can agree and still be wrong, so this doesn't replace a field check.</dd></div>
+        <div class="spec-row"><dt>Current<span>How old is it?</span></dt><dd>The age of each value, from the system's own logs. It matters most for values that change, such as a set pressure.</dd></div>
+        <div class="spec-row"><dt>Unique<span>Is it there twice?</span></dt><dd>Two records for one asset in the same system, or one tag on two different assets.</dd></div>
         <div class="spec-row"><dt>Conformed<span>Does it follow the standard?</span></dt><dd>Names, units, and formats, checked against company and industry data standards.</dd></div>
         <div class="spec-row"><dt>Accessible<span>Can people get to it?</span></dt><dd>Whether the people who need the value for their job can find it, read it, and use it.</dd></div>
         <div class="spec-row"><dt>Risk-scaled<span>What is it used for?</span></dt><dd>Kept out of the score. It sets the grade a use requires, as in Exhibit 4.</dd></div>
@@ -187,39 +190,39 @@ cta:
       <h2 class="headline-run">The impact: data that says how far to trust it. <span>In production, linking, grading, and correcting run as one continuous process.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">41%</p><p>lower cost than manual review, estimated in a range of 31% to 48%</p></li>
-      <li><p class="stat">125K</p><p>expert and field hours freed, estimated</p></li>
-      <li><p class="stat">54%</p><p>of system records matched automatically in the pilot</p></li>
+      <li><p class="stat">40%</p><p>lower cost than manual review, estimated in a range of 28% to 47%</p></li>
+      <li><p class="stat">110K</p><p>expert and field hours freed, estimated</p></li>
+      <li><p class="stat">44%</p><p>of system records matched automatically</p></li>
       <li><p class="stat">233K</p><p>asset tags in scope</p></li>
     </ul>
-    <p class="stat-source">Assetas estimate for one of the client's business units, from its own document and record counts. The match rate was measured at one pilot plant.</p>
+    <p class="stat-source">Assetas estimate for one of the client's business units, from its own document and record counts. The match rate was measured, as in Exhibit 2.</p>
     <ul class="feature-runs feature-runs--fours feature-runs--after-stats">
-      <li><h3>No mapping project</h3><p>Records link on their own attributes. A new system connects once, without being mapped to every other one.</p></li>
+      <li><h3>No mapping project</h3><p>Records that match link on their own, and people review only the ones that don't. A new system connects once, not to every other system.</p></li>
       <li><h3>No mass field inventory</h3><p>Verification is part of scheduled inspections, so there's no separate mobilization to plan, staff, and repeat.</p></li>
       <li><h3>Decisions matched to the data</h3><p>Operations, engineering, and compliance see the same grade, and each knows whether it's good enough for the job at hand.</p></li>
       <li><h3>Groundwork for digital twins and AI</h3><p>Models that read across systems start from linked records, with a grade that says which values to rely on.</p></li>
     </ul>
     <figure class="exhibit">
-      <figcaption><b>Exhibit 5</b> For every $100 of manual review, the program costs an estimated $59.</figcaption>
+      <figcaption><b>Exhibit 5</b> For every $100 of manual review, the program costs an estimated $60.</figcaption>
       <div class="rule-table" tabindex="0" role="region" aria-label="Estimated cost of the conventional route and the program, for one business unit">
         <table>
           <thead><tr><th scope="col">Work</th><th scope="col">Everything by hand</th><th scope="col">With the program</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Engineering documents</th><td>$70, all reviewed</td><td>$45, process safety in full, the rest as needed</td></tr>
-            <tr><th scope="row">System records</th><td>$13, all reviewed</td><td>$6, only those that didn't match</td></tr>
-            <tr><th scope="row">Field verification</th><td>$17, a dedicated inventory</td><td>$3, added to routine rounds</td></tr>
+            <tr><th scope="row">Engineering documents</th><td>$76, all reviewed</td><td>$49, process safety in full, the rest as needed</td></tr>
+            <tr><th scope="row">System records</th><td>$4, all reviewed</td><td>$2, only those that didn't match</td></tr>
+            <tr><th scope="row">Field verification</th><td>$19, a dedicated inventory</td><td>$4, added to routine rounds</td></tr>
             <tr><th scope="row">Setup and platform</th><td>None</td><td>$5</td></tr>
-            <tr><th scope="row">Total</th><td>$100</td><td>$59</td></tr>
+            <tr><th scope="row">Total</th><td>$100</td><td>$60</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="exhibit-note">Assetas estimate, not results reported by the client. Scaled so that the manual route equals $100. Review costs use the client's document counts and expert rates. Field time, program cost, and the share of lower-consequence documents still reviewed are assumptions.</p>
+      <p class="exhibit-note">Assetas estimate, not results reported by the client. Scaled so that the manual route equals $100. Lines may not add up because of rounding. Review costs use the client's document counts and expert rates, and the record counts and match rates in Exhibit 2. Field time, program cost, and the share of lower-consequence documents still reviewed are assumptions.</p>
     </figure>
     <div class="split split--top exhibit-text">
       <h3 class="headline-run">The slower route has a second cost. <span>Experts are tied up, and everyone else waits.</span></h3>
       <div>
-        <p>With 20 full-time reviewers, the desk review alone would take nearly six years by hand and about three and a half with the program. Until it's done, engineers on the review aren't on other work, and crews keep checking data they can't trust.</p>
-        <p>We estimate that opportunity cost at another $13 for every $100 of manual review. It rests on softer assumptions than the savings, so we keep it out of the 41%.</p>
+        <p>With 20 full-time reviewers, the desk review alone would take nearly five years by hand and about three with the program. Until it's done, engineers on the review aren't on other work, and crews keep checking data they can't trust.</p>
+        <p>We estimate that opportunity cost at another $12 for every $100 of manual review. It rests on softer assumptions than the savings, so we keep it out of the 40%.</p>
       </div>
     </div>
   </div>
