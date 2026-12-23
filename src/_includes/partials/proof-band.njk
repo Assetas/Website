@@ -2,9 +2,9 @@
   <div class="container">
     {#- Proof band (home, /industry), after Stripe's enterprise block: the statement, a ticker of client logos
         on white, a wide field photo with a phone rising from its bottom edge, and the client numbers in one quiet
-        row under it, which don't count up (data-count="off"). The third is Chevron on home and Water Mission on
-        /industry, to match each page's client stories. Chevron's is the pilot's measured match rate, as on
-        /chevron-case-study.
+        row under it, which don't count up (data-count="off"). The third matches each page's client stories: Water
+        Mission on /industry, and on home the unnamed client of /asset-data-quality-case-study, with its pilot's
+        measured match rate.
         Logo ticker: every client logo (partials/logo-ticker.njk). -#}
     <div class="proof-head">
       <h2 class="headline-run">Value you can measure now.</h2>
@@ -18,7 +18,7 @@
       <li><p><span class="stat">33%</span> less field inspection time</p><p class="proof-source">Laramie Energy</p></li>
       <li><p><span class="stat">92%</span> reduction in tool check-in transaction time</p><p class="proof-source">437th Maintenance Squadron, US Air Force</p></li>
       {%- if page.url == "/" %}
-      <li><p><span class="stat">54%</span> of system records matched automatically in the pilot</p><p class="proof-source">Chevron</p></li>
+      <li><p><span class="stat">54%</span> of system records matched automatically in the pilot</p><p class="proof-source">Global energy company</p></li>
       {%- else %}
       <li><p><span class="stat">34,632</span> maintainable assets across 57 countries</p><p class="proof-source">Water Mission</p></li>
       {%- endif %}

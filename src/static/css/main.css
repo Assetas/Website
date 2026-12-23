@@ -5706,7 +5706,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 40rem) { .plates { grid-template-columns: 1fr 1fr; } .plate { grid-row: span 4; grid-template-rows: subgrid; } }
 @media (min-width: 64rem) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Exhibits (.exhibit, /chevron-case-study): a numbered figure as in a consulting report. The caption states the finding
+/* Exhibits (.exhibit, /asset-data-quality-case-study): a numbered figure as in a consulting report. The caption states the finding
    under a navy rule, the figure follows, and .exhibit-note says what the data is. */
 .exhibit { margin: var(--space-5) 0 0; }
 .exhibit > figcaption { margin-bottom: var(--space-3); padding-top: var(--space-2); border-top: 2px solid var(--color-dark); font-size: var(--text-h4); font-weight: 600; line-height: 1.35; color: var(--color-text); }

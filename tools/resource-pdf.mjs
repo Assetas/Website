@@ -1,4 +1,4 @@
-// Guides in the Resources menu, and /chevron-case-study, as downloadable PDFs: prints each guide's built page, as the reader sees it, into the
+// Guides in the Resources menu, and /asset-data-quality-case-study, as downloadable PDFs: prints each guide's built page, as the reader sees it, into the
 // PDF its download panel links to (src/static/files/<name>.pdf), so the page and the PDF never drift apart.
 //
 // Usage: npm run build && node tools/resource-pdf.mjs [--png <dir>] <slug> [slug ...]
@@ -15,6 +15,7 @@
 // table of contents, closing band, and footer are left out, every <details> is opened, motion rests finished, and
 // links to the site point at www.assetas.com. Each page's footer repeats the title, the month, and "For information
 // only". Mark anything the PDF should leave out with .no-pdf, and anything only the PDF should show with .pdf-only.
+// Give a section data-pdf-break to start it on a new page.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -77,13 +78,15 @@ li, tr, figure, .resource-get, .formulas > li, .levels li, .register > details >
 .rule-table table, .strategy-table table { font-size: 14px !important; line-height: 1.4 !important; }
 .rule-table :is(th, td) { padding: 7px 10px !important; }
 figure.exhibit { break-inside: auto; margin-top: 28px !important; }
-.exhibit > figcaption { break-after: avoid; }
+.exhibit > figcaption { break-after: avoid; break-inside: avoid; }
 .exhibit .spec-row { padding: 7px 0 !important; break-inside: avoid; }
 .exhibit .oneof, .exhibit .rule-table, figure.exhibit:has(.rule-table) { break-inside: avoid !important; }
 .exhibit + .exhibit-text { margin-top: 26px !important; }
 .chapter-links + .disclaimer { margin-top: 20px !important; }
 body:has(.exhibit) :is(.note-ref, .chapter-links) { margin-top: 14px !important; }
 body:has(.exhibit) .section:has(.disclaimer) { padding-bottom: 0 !important; }
+[data-pdf-break] { break-before: page; }  /* a section that starts a page in the PDF */
+body:has(.exhibit) .section-head, body:has(.exhibit) .section-head .headline-run { max-width: none !important; }
 body:has(.exhibit) .pdf-end { margin-top: 16px; }
 .resource-get { box-shadow: none !important; grid-template-columns: minmax(0, 1fr) !important; }
 .pdf-cover { margin: 0 0 22px; padding: 30px 36px 34px; border-radius: 16px; color: #fff; break-inside: avoid;
@@ -137,6 +140,8 @@ for (const slug of slugs) {
     end.innerHTML = `The current version of this ${info.kind.toLowerCase()} is at <a href="https://www.assetas.com/${slug}">www.assetas.com/${slug}</a>. © ${new Date().getFullYear()} Assetas. For information only; not legal, regulatory, engineering, or consulting advice. Use at your own discretion.`;
     main.append(end);
   }, { info, logo, slug });
+  // Lazy images below the fold may not have loaded yet, and would print as empty frames.
+  await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode().catch(() => {}); })));
   await page.evaluate(() => document.fonts.ready);
   const landscape = info.orient === "landscape";
   if (pngDir) {

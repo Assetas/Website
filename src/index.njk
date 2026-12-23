@@ -453,8 +453,8 @@ cta:
     </div>
     {#- After Stripe's customer quote: one centered quote per slide (large gray type, the name in bold, then the
         story link), arrows above, and the client names below as tabs that mark and jump to the current slide
-        (rail.js). Drag with a mouse or swipe to slide. Chevron's slide is a summary in our words (.quote-slide-text),
-        so it has no quotation marks and no speaker. -#}
+        (rail.js). Drag with a mouse or swipe to slide. The third slide is a summary in our words
+        (.quote-slide-text), so it has no quotation marks and no speaker, and its client is not named. -#}
     <div class="rail rail--quotes" role="group" aria-label="Client stories">
       <div class="rail-controls">
         <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
@@ -475,16 +475,16 @@ cta:
           <figcaption><b>Laramie Energy,</b> Colorado</figcaption>
           <a class="text-action" href="/laramie-energy-case-study">Read the Laramie Energy story</a>
         </figure>
-        <figure class="quote-slide" id="story-chevron">
+        <figure class="quote-slide" id="story-energy">
           <p class="quote-slide-text">Asset records from hundreds of systems, linked without manual mapping, graded for quality, and corrected through <em>routine field inspections</em>.</p>
-          <figcaption><b>Chevron,</b> asset data quality</figcaption>
-          <a class="text-action" href="/chevron-case-study">Read the Chevron story</a>
+          <figcaption><b>A global energy company,</b> asset data quality</figcaption>
+          <a class="text-action" href="/asset-data-quality-case-study">Read the energy company's story</a>
         </figure>
       </div>
       <ol class="quote-tabs" aria-label="Clients">
         <li><a href="#story-air-force" data-rail-to="0">US Air Force</a></li>
         <li><a href="#story-laramie" data-rail-to="1">Laramie Energy</a></li>
-        <li><a href="#story-chevron" data-rail-to="2">Chevron</a></li>
+        <li><a href="#story-energy" data-rail-to="2">Global energy company</a></li>
       </ol>
     </div>
   </div>
