@@ -258,11 +258,11 @@
   /* Layout */
   --container: 86rem;
   --video-width: 55rem;           /* 880px: every <video>, 16:9 (495px tall) */
-  --radius: 0.875rem;             /* 14px: inputs, small panels */
+  --radius: 0.875rem;             /* 14px: small panels */
   --radius-lg: 1.75rem;           /* 28px: cards, panels, media */
   --radius-xl: 2rem;              /* 32px: testimonial card */
-  --radius-pill: 999px;           /* buttons, tags */
-  --radius-sm: 0.375rem;          /* 6px: the header's Book a demo, a squared button beside the pill buttons in the page */
+  --radius-pill: 999px;           /* tags, chips, round icon buttons */
+  --radius-sm: 0.375rem;          /* 6px: buttons, button-like switches, form fields */
   --radius-print: 0.25rem;        /* 4px: the paper corners of a photo print (/about) */
   --sticky-top: 5rem;            /* height of the sticky site header (80px): where pinned parts stop */
   --step-strip: 7rem;           /* how much of a stacked step card stays showing: its number and two lines of its headline run */

@@ -56,12 +56,12 @@ a { color: inherit; }
 .consent-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); }
 .consent-actions .button { padding-block: 0.6rem; font: inherit; font-weight: 600; cursor: pointer; }
 
-/* Buttons: pills. Blue on white; amber is the main action on blue (header, hero, closing band). */
+/* Buttons: rectangles with small rounded corners. Blue on white; amber is the main action on blue (header, hero, closing band). */
 .button {
   display: inline-block;
   padding: 0.85rem 1.75rem;
   border: 1.5px solid var(--color-button);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: var(--color-button);
   color: var(--color-button-text);
   font-weight: 600;
@@ -81,7 +81,6 @@ a { color: inherit; }
    Phones and tablets: a white drawer slides in from the right, with expandable sections. */
 .site-header { background: var(--color-dark); position: sticky; top: 0; z-index: 50; transition: box-shadow 0.3s var(--ease); }
 .site-header.is-scrolled { box-shadow: var(--shadow-header); }  /* menu.js sets is-scrolled once the page leaves the top */
-.site-header .button { border-radius: var(--radius-sm); }  /* Book a demo, in the bar and the drawer: squared, so the menu reads apart from the pill buttons in the page */
 /* The bar is navy, so focus rings on it are amber; the white drawer and mega panels keep the navy ring */
 .header-inner > :is(.logo, .menu-toggle):focus-visible { outline-color: var(--color-focus-on-dark); }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: 4.5rem; }
@@ -958,8 +957,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .plan-table.is-switchable .plan-table-head { grid-template-columns: minmax(0, 1fr); padding-block: var(--space-1); }  /* the switcher names the tier; the price is on the cards above */
   .plan-table.is-switchable .plan-table-corner { padding: 0; }
   .plan-table.is-switchable .plan-table-corner p { display: none; }
-  .plan-table.is-switchable .plan-switch { display: flex; flex: 1 1 100%; padding: 3px; border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); }
-  .plan-switch button { flex: 1; padding: 0.4rem 0.25rem; border: 0; border-radius: var(--radius-pill); background: none; font: inherit; font-size: var(--text-small); color: var(--color-body); cursor: pointer; }
+  .plan-table.is-switchable .plan-switch { display: flex; flex: 1 1 100%; padding: 3px; border: 1px solid var(--color-border-input); border-radius: var(--radius-sm); }
+  .plan-switch button { flex: 1; padding: 0.4rem 0.25rem; border: 0; border-radius: calc(var(--radius-sm) - 3px); background: none; font: inherit; font-size: var(--text-small); color: var(--color-body); cursor: pointer; }
   .plan-switch button[aria-pressed="true"] { background: var(--color-dark); color: var(--color-on-fill); }
   .plan-table.is-switchable .plan-table-tier,
   .plan-table.is-switchable tbody td { display: none; }
@@ -1026,9 +1025,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Contact page (/contact): the form alone in one column, then the ways to reach us in a gray band (.contact-lines:
    three grouped lists, stacked, at the form's width). Kept plain, after Apple's forms:
    two text sizes (--text-h4 for the legends and the band's titles, --text-body for the rest), two groups, no panel
-   around the form, centered, its group headings visually hidden. The topic is three framed pill buttons (.segmented:
+   around the form, centered, its group headings visually hidden. The topic is three framed buttons (.segmented:
    radios hidden over them; they lift on hover, and the chosen one fills ice with a doubled blue frame). Fields are
-   tall and rounded, with the label inside: it floats up on focus or once
+   tall, with the buttons' small rounded corners and the label inside: it floats up on focus or once
    filled (.field--float: the placeholder is a single space, so :placeholder-shown says it is empty), or stays up
    over a real hint (.field--lifted: the industry select's "Choose one", the message's placeholder). A soft blue
    halo shows focus, and a red border a required field left invalid (:user-invalid). */
@@ -1045,7 +1044,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .field { position: relative; display: grid; min-width: 0; }
 .field input, .field textarea {
   width: 100%; min-height: 3.75rem; padding: 1.6rem 1rem 0.55rem; font: inherit; font-size: var(--text-body); color: var(--color-text);
-  background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius);
+  background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-sm);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .field textarea { min-height: 8.5rem; resize: vertical; line-height: 1.5; }
@@ -1063,7 +1062,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .field textarea::placeholder { color: var(--color-muted); opacity: 1; }
 .field select {
   width: 100%; min-height: 3.75rem; padding: 1.6rem 2.75rem 0.55rem 1rem; font: inherit; font-size: var(--text-body); color: var(--color-text); cursor: pointer;
-  appearance: none; background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius);
+  appearance: none; background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-sm);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 .field select:has(option[value=""]:checked) { color: var(--color-muted); }  /* "Choose one" reads as a hint, as the message's placeholder */
@@ -1076,7 +1075,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (max-width: 29.99rem) { .segmented { grid-auto-flow: row; } }  /* phones: the three stack */
 .segmented label {
   position: relative; display: grid; place-items: center; min-height: 3.5rem; padding: 0.5rem 1rem; cursor: pointer;
-  background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-pill);
+  background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-sm);
   color: var(--color-text); font-weight: 500; text-align: center;
   transition: transform 0.25s var(--ease-spring), border-color 0.2s var(--ease), background-color 0.2s var(--ease), color 0.2s var(--ease), box-shadow 0.25s var(--ease);
 }
@@ -4737,11 +4736,15 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 .hero-industries { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
 .hero .hero-industries a {
-  display: inline-block; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-pill);
+  position: relative; isolation: isolate; display: inline-block; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-sm);
   font-size: var(--text-small); font-weight: 600; text-decoration: none; color: var(--color-on-fill);
-  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
-.hero .hero-industries a:hover, .hero .hero-industries a:focus-visible { background: var(--color-on-fill-tint); border-color: var(--color-amber); color: var(--color-accent-on-dark); }  /* amber on hover and focus, the accent on navy */
+/* Hover and focus: an amber outline and text, over a brand blue tint that fades to the right (an amber one turns gray on navy). The tint is its own layer
+   because a gradient can't fade in as a background. */
+.hero .hero-industries a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius-sm) - 1px); background: linear-gradient(100deg, color-mix(in srgb, var(--color-brand) 50%, transparent), color-mix(in srgb, var(--color-brand) 10%, transparent)); opacity: 0; transition: opacity 0.2s var(--ease); }
+.hero .hero-industries a:hover, .hero .hero-industries a:focus-visible { border-color: var(--color-amber); color: var(--color-accent-on-dark); }
+.hero .hero-industries a:hover::before, .hero .hero-industries a:focus-visible::before { opacity: 1; }
 
 /* Flow film (home, under the hero; static/js/flow.js), after Zapier's product film under its hero: a wide light gray
    panel, playing five scenes in one spot. Four are real Demo
@@ -4816,12 +4819,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 /* Chapters: one button per scene; the playing one is filled */
 .flow-chapters { list-style: none; margin: 0; padding: 0 var(--space-5) 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); }
-.flow-chapters button { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: var(--text-label); font-weight: 600; cursor: pointer; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease); }
+.flow-chapters button { padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border-input); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: var(--text-label); font-weight: 600; cursor: pointer; transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease); }
 .flow-chapters button:hover { border-color: var(--color-text); }
 .flow-chapters button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .flow-chapters button.is-current { background: var(--color-text); border-color: var(--color-text); color: var(--color-on-fill); }
 .flow:not(.is-live) .flow-chapters { display: none; }
-@media (max-width: 47.99rem) {  /* one swipeable row on phones instead of a column of pills, fading at its right edge so the
+@media (max-width: 47.99rem) {  /* one swipeable row on phones instead of a column of buttons, fading at its right edge so the
                                     chapters past it read as more to swipe to */
   .flow-chapters { -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent); mask-image: linear-gradient(90deg, #000 80%, transparent); flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-right: var(--space-4); padding: 3px var(--space-2) 3px 3px; }
   .flow-chapters::-webkit-scrollbar { display: none; }
