@@ -1766,7 +1766,7 @@ main > .cta-band--grid:last-child::after {
 }
 .hero.hero--brush::after { background-position: 100% 100%; }  /* the resting state, also without motion */
 @media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 4.5s ease-out 1 both; } }
-/* Tint hero (/documents; any .hero--light): a soft band tinted from the spectrum runs the full width of the hero
+/* Tint hero (/documents, /asset-data-quality-case-study; any .hero--light): a soft band tinted from the spectrum runs the full width of the hero
    behind the screen. Its depth varies across the page: a sliver at the left edge under the headline, swelling to most
    of the hero's height at the right, behind the screen. On a 20 s loop the band breathes (its edges morph between two
    profiles with the same point count, so clip-path interpolates) while its gradient drifts sideways. Tints only: the
@@ -5706,17 +5706,20 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 40rem) { .plates { grid-template-columns: 1fr 1fr; } .plate { grid-row: span 4; grid-template-rows: subgrid; } }
 @media (min-width: 64rem) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Case hero (.hero--case, over .hero--light, /asset-data-quality-case-study): the headline run, then the story's facts
-   and PDF button (.resource-get), on a light tint: ice, with a deeper blue pool at the top right, faded to white at the
-   bottom to meet the page. The dark text keeps to the palest part. The PDF button sits on the white panel, so it stays
-   blue, not the hero's amber. */
-.hero.hero--case { background: linear-gradient(180deg, transparent 70%, var(--color-bg) 100%), radial-gradient(58rem 34rem at 100% 0%, var(--color-arc), transparent 72%), var(--color-surface); }
+/* Case hero (.hero--case, over .hero--light and .hero--tint, /asset-data-quality-case-study): the headline run, then the
+   story's facts and PDF button (.resource-get), with the tint hero's spectrum band behind them. The panel covers the
+   middle of the band, so its gradient is tighter here: blue, ice, and amber all show at once, at every point of the
+   loop, and its amber is the bright one, which stays clean on this much white. The PDF button stays blue, not the hero's amber. */
+.hero.hero--case::after {
+  background-image: linear-gradient(90deg, var(--color-surface), color-mix(in oklab, var(--color-brand) 28%, var(--tint)) 24%, color-mix(in oklab, var(--color-accent-hover) 24%, var(--tint)) 36%, var(--color-surface) 48%, color-mix(in oklab, var(--color-amber) 42%, var(--tint)) 62%, var(--color-surface) 76%, color-mix(in oklab, var(--color-brand) 30%, var(--tint)) 90%, var(--color-surface));
+  background-size: 150% 100%;
+}
 .hero--case .resource-get { margin-top: var(--space-5); }
 .hero--case .resource-get .button:not(.button--outline) { background: var(--color-button); border-color: var(--color-button); color: var(--color-button-text); }
 .hero--case .resource-get .button:not(.button--outline):hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
 
 /* Principles (.section--tint with .principles, /asset-data-quality-case-study): what the story teaches, set apart from it.
-   White cards on a full-width ice band, deeper blue toward the lower left (the case hero's pool, turned around). Each
+   White cards on a full-width ice band, deeper blue toward the lower left. Each
    card is an abstract drawing of its principle, then a short imperative and one or two sentences. .section--notes is
    the shorter white section after it, for sources, links, and the disclaimer. */
 .section--tint { background: radial-gradient(64rem 36rem at 0% 100%, var(--color-arc), transparent 72%), var(--color-surface); }
