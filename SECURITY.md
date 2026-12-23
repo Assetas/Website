@@ -10,6 +10,6 @@ Include the affected page or file, what you found and the steps to reproduce it.
 
 ## Scope
 
-In scope: this repository, its GitHub Actions workflow, and the site it publishes (https://assetas.github.io/Website/ and, once live, www.assetas.com).
+In scope: this repository, its GitHub Actions workflow, and the site it publishes (https://www.assetas.com).
 
 Out of scope: the Assetas platform and Trek apps (contact Assetas directly), Web3Forms and GitHub Pages themselves, and reports from automated scanners with no demonstrated impact.

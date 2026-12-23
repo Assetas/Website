@@ -12,7 +12,7 @@ rail: true
   <div class="container">
     <p class="eyebrow">Internal reference</p>
     <h1>Design system</h1>
-    <p class="lead">The colors, fonts, sizes and patterns the site is built from ("Blueprint"). Every value lives in <code>src/static/css/tokens.css</code>; change it there and it changes everywhere. This blue block is the hero: brand blue with a drafting grid and white text. Heroes carry no buttons; the closing band holds the call to action.</p>
+    <p class="lead">The colors, fonts, sizes and patterns the site is built from ("Blueprint"). Every value lives in <code>src/static/css/tokens.css</code>; change it there and it changes everywhere. The rules for using them are in <code>.claude/rules/design.md</code>. This blue block is the base hero; each page system has its own, below. Heroes carry no buttons; the closing band holds the call to action.</p>
   </div>
 </section>
 
@@ -21,20 +21,21 @@ rail: true
     <h2>Colors</h2>
     <p>Contrast is measured against WCAG 2.2: normal text needs 4.5:1, large text (24px+, or 19px+ bold), icons and form field outlines need 3:1.</p>
     <ul class="swatches">
-      <li><span style="background:#006dff"></span><strong>Electric blue</strong><code>--color-brand</code> #006dff<br>Header, heroes, closing band, buttons · white text 4.5:1</li>
-      <li><span style="background:#0062e6"></span><strong>Deep blue</strong><code>--color-brand-deep</code> #0062e6<br>Bottom of the hero gradient · white text 5.4:1</li>
+      <li><span style="background:#006dff"></span><strong>Electric blue</strong><code>--color-brand</code> #006dff<br>Main buttons, icons, big numerals on white · white text 4.5:1</li>
+      <li><span style="background:#0062e6"></span><strong>Deep blue</strong><code>--color-brand-deep</code> #0062e6<br>Bottom of the base hero's gradient · white text 5.4:1</li>
+      <li><span style="background:#34609f"></span><strong>Steel blue</strong><code>--color-brand-muted</code> #34609f<br>Closing band · white text 6.3:1</li>
       <li><span style="background:#0058d6"></span><strong>Blue for text</strong><code>--color-accent-text</code> #0058d6<br>Eyebrows, labels, links · 6.2:1 on white</li>
-      <li><span style="background:#ffc21a"></span><strong>Safety amber</strong><code>--color-amber</code> #ffc21a<br>Main action on blue, markers, accents on navy · navy text 10.2:1. Never text on white.</li>
+      <li><span style="background:#ffc21a"></span><strong>Safety amber</strong><code>--color-amber</code> #ffc21a<br>Main action on navy and blue, markers, accents on navy · navy text 10.2:1. Never text on white.</li>
       <li><span style="background:#ffd352"></span><strong>Light amber</strong><code>--color-amber-light</code> #ffd352<br>Big numbers on blue only · 3.2:1</li>
-      <li><span style="background:#021b4e"></span><strong>Deep field navy</strong><code>--color-text</code> <code>--color-dark</code> #021b4e<br>Headings, navy bands, footer · 16.5:1 on white</li>
+      <li><span style="background:#021b4e"></span><strong>Deep field navy</strong><code>--color-text</code> <code>--color-dark</code> #021b4e<br>Headings, header, navy bands, footer · 16.5:1 on white</li>
       <li><span style="background:#33466b"></span><strong>Steel</strong><code>--color-body</code> #33466b<br>Body copy · 9.4:1 on white, 8.5:1 on ice</li>
       <li><span style="background:#4e5f80"></span><strong>Muted</strong><code>--color-muted</code> #4e5f80<br>Secondary text · 6.4:1 on white</li>
-      <li><span style="background:#edf4ff"></span><strong>Ice</strong><code>--color-surface</code> #edf4ff<br>Alternate sections, panels, icon circles</li>
+      <li><span style="background:#edf4ff"></span><strong>Ice</strong><code>--color-surface</code> #edf4ff<br>Panels, icon circles, small surfaces</li>
       <li><span style="background:#d3e2f8"></span><strong>Border</strong><code>--color-border</code> #d3e2f8<br>Card outlines and dividers (decorative)</li>
       <li><span style="background:#7389b0"></span><strong>Field outline</strong><code>--color-border-input</code> #7389b0<br>Form fields · 3.5:1 on white</li>
       <li><span style="background:#b5c6e6"></span><strong>Text on navy</strong><code>--color-on-dark</code> #b5c6e6<br>Body text on navy bands · 9.6:1</li>
-      <li><span style="background:#a7adb7"></span><strong>Gray on navy</strong><code>--color-on-dark-gray</code> #a7adb7<br>The softer voice in a navy hero statement · about 7:1</li>
-      <li><span style="background:#f4f5f7"></span><strong>Light gray</strong><code>--color-section-alt</code> #f4f5f7<br>Light panels and cards (feature cards, statement panel, step block, price band)</li>
+      <li><span style="background:#d3d7de"></span><strong>Gray on navy</strong><code>--color-on-dark-gray</code> #d3d7de<br>The softer voice in a navy hero statement · 11.5:1</li>
+      <li><span style="background:#f4f5f7"></span><strong>Light gray</strong><code>--color-section-alt</code> #f4f5f7<br>Alternate sections, light panels and cards (feature cards, statement panel, step block, price band)</li>
       <li><span style="background:#cfe0fb"></span><strong>Deep ice</strong><code>--color-arc</code> #cfe0fb<br>The alpha mark on light panels (decorative)</li>
     </ul>
   </div>
@@ -85,12 +86,13 @@ rail: true
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Three page systems. <span>Home sets the look for the home-style pages, /ldar for the Programs, and /assets for the Platform.</span></h2>
+      <h2 class="headline-run">Four page systems. <span>Home sets the look for the home-style pages, /ldar for the Programs, /assets for the Platform, and /reliability-engineering for the Resources.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Home style</h3><p>Home, /industry and the four industry pages, /pricing, and /contact. A navy hero (the engine on home, <code>.hero--navy</code> elsewhere), headline-run heads, light cards with a corner arrow, a pinned panel with stacking steps, a statement panel, centered client quotes, and price cards.</p></li>
-      <li><h3>Program style</h3><p>/programs, /ldar, and /spcc. The blue poster hero with product shots, headline-run heads, stat rows split by rules, top cards, a bento of real screens, a client story, and an FAQ.</p></li>
-      <li><h3>Platform style</h3><p>/platform and every Platform page. A white hero with a real screen, headline-run heads, feature runs, tall art tiles in a story rail, a navy statement band, and a client story.</p></li>
+      <li><h3>Home style</h3><p>Home, /industry and the four industry pages, /pricing, /contact, /about, and the case studies. A navy hero (the engine on home, <code>.hero--navy</code> on the industry pages and /pricing) or a white one on the rest, headline-run heads, light cards with a corner arrow, a pinned panel with stacking steps, a statement panel, centered client quotes, and price cards.</p></li>
+      <li><h3>Program style</h3><p>/programs and every Program page. A photo hero under a navy scrim, headline-run heads, stat rows split by rules, top cards, a bento of real screens, a client story, and an FAQ.</p></li>
+      <li><h3>Platform style</h3><p>/platform and every Platform page. A white hero with a real screen or a drawing (dark on /telemetry, /emissions, /trek, and /reporting), headline-run heads, feature runs, tall art tiles in a story rail, a navy statement band, and a client story.</p></li>
+      <li><h3>Resources style</h3><p>/resources and every guide. A white hero with the drawn cover of the guide's PDF, then the download panel with the disclaimer, then the full guide.</p></li>
     </ul>
   </div>
 </section>
@@ -210,9 +212,9 @@ rail: true
 
 <section class="cta-band">
   <div class="container">
-    <p class="eyebrow">Blue band</p>
+    <p class="eyebrow">Steel blue band</p>
     <h2>Closing call-to-action band</h2>
-    <p class="lead">White text on brand blue passes contrast at every size. The main action is amber.</p>
+    <p class="lead">White text on steel blue passes contrast at every size. The main action is amber.</p>
     <a class="button" href="#">Book a demo</a>
   </div>
 </section>

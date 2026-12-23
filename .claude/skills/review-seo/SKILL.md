@@ -7,7 +7,7 @@ description: Reviews the Assetas website for organic search and AI answers, the 
 
 Review the production build of www.assetas.com and return one ranked list of the changes most likely to bring the right visitors from search and AI answers. Change no site files until the user picks from it.
 
-CLAUDE.md governs every suggestion, above all its Features, Design rules, and Voice and tone sections. This skill adds only what CLAUDE.md doesn't say. Where the two disagree, follow CLAUDE.md and say so at the end of the report.
+CLAUDE.md and its two rule files, `.claude/rules/voice.md` and `.claude/rules/design.md`, govern every suggestion. Read both rule files before you propose copy or layout. This skill adds only what they don't say. Where they disagree with it, follow them and say so at the end of the report.
 
 ## 1. Set the scope
 
@@ -98,7 +98,7 @@ Then answer in chat, in the shape below. The user sees only this report, not the
 **Details:** one numbered entry per row, in the same order.
 - **Why:** what it costs today, specific to the page, with the fact that shows it.
 - **Fix:** the file and the change. Write proposed titles, descriptions, and headings in full, with their measured lengths. For an unanswered question, write the question and the answer itself, from facts the site already states.
-- **Note**, only when it applies: it needs a decision, it waits on facts (say who must supply them), or it conflicts with a rule in CLAUDE.md.
+- **Note**, only when it applies: it needs a decision, it waits on facts (say who must supply them), or it conflicts with a rule in CLAUDE.md or a rule file.
 
 **Housekeeping:** the impact 1 and 2 findings, one line each: the page, the fact, the fix.
 
@@ -112,7 +112,7 @@ If other people will read the report, offer once to publish it as a page. Keep t
 
 - **Never invent** a stat, client, quote, certification, or regulatory claim, and never add structured data for something the page doesn't show, such as ratings. If a fix needs a fact the site doesn't state, write a placeholder and say who must supply it.
 - **Write for the reader, not the crawler.** An answer belongs on the page that owns its topic. Pages made one per question or per wording break Google's scaled content policy.
-- **H1s keep their system's pattern** (CLAUDE.md, the H1 row under Voice and tone). When an H1 misses the target query, first try the title, the description, the H1's softer second voice, or the first H2. Changing the bold statement is a decision. So is any change to the home H1, which is the company tagline and `footerTagline` in nav.json.
+- **H1s keep their system's pattern** (`voice.md`, the H1 rows under Patterns). When an H1 misses the target query, first try the title, the description, the H1's softer second voice, or the first H2. Changing the bold statement is a decision. So is any change to the home H1, which is the company tagline.
 - **The site's structure is decided:** one page per industry, program, module, and guide, in the menus of nav.json. When pages overlap, give each its own query and link them. Merging, splitting, moving, or adding pages is a decision; propose a new page only with its query, its reader, and what ranks for it today.
 - **URLs stay as they are.** The site has no redirects, so a renamed page returns 404 and loses what it ranked for. Bringing back a redirect page is a decision.
 - **Client logos stay anonymous:** their empty `alt` and the `robots.txt` block on `/static/img/logos/` are deliberate.

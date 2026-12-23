@@ -17,10 +17,10 @@ Open http://localhost:8080/Website/. The preview build serves everything under `
 
 ```bash
 npm run build                      # preview build: /Website/ prefix, noindex
-SITE_ENV=production npm run build  # production build: www.assetas.com, indexable, live GA4
+SITE_ENV=production npm run build  # production build: www.assetas.com, indexable, GA4 and LinkedIn tags
 ```
 
-The output goes to `_site/`. A push to `main` builds and deploys automatically through `.github/workflows/deploy.yml`.
+The output goes to `_site/`. A build never deletes old files there; `npm run clean` empties it. A push to `main` builds and deploys automatically through `.github/workflows/deploy.yml`.
 
 ## Where things are
 
@@ -29,7 +29,7 @@ The output goes to `_site/`. A push to `main` builds and deploys automatically t
 | `src/*.njk` | One file per page. Each file's `permalink` sets its URL. |
 | `src/_includes/layouts/base.njk` | The page shell: `<head>`, header, footer |
 | `src/_includes/partials/` | Header, footer, and reusable sections |
-| `src/_data/site.js` | Site URL, path prefix, noindex flag, GA4 ID |
+| `src/_data/site.js` | Site URL, path prefix, noindex flag, analytics IDs, contact form, Trek release |
 | `src/_data/nav.json` | Header menus and footer links |
 | `src/static/` | CSS, JS, images, video and files, published at `/static/`. It isn't called `assets/` because the site already has an `/assets` page. |
 

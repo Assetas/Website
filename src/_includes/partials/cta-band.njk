@@ -3,8 +3,6 @@
     `second` adds an outline button beside the main one (home: "See the platform").
     The main button defaults to "Book a demo", which opens /contact with the demo topic preselected; a page that
     renames the button and gives no `url` gets plain /contact.
-    The main button defaults to "Book a demo", which opens /contact with the demo topic preselected; a page that
-    renames the button and gives no `url` gets plain /contact.
     `streams: true` draws the /compliance hero streams behind it, still, in place of the drafting grid;
     `streams: mesh` draws the /telemetry hero mesh instead; `streams: data` the /reporting hero data mesh; `streams: topo` the /trek hero contour map, without its route.
     `ribbon: true` (/ai) puts a drifting band of brand color behind a white band, taller, with a pause button;
@@ -14,7 +12,6 @@
 <section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}{% if cta.ribbon == "wave" %} cta-band--wave{% endif %}{% if cta.grid %} cta-band--grid{% endif %}"{% if cta.ribbon %} data-loop{% elif cta.grid %} data-play-once{% endif %}>
   {%- if cta.streams %}{% set streamsId = "cta-streams" %}{% if cta.streams == "topo" %}<div class="topo-map" aria-hidden="true"><div class="topo-lines"></div></div>{% elif cta.streams == "data" %}{% include "partials/hero-data.njk" %}{% elif cta.streams == "mesh" %}{% include "partials/hero-mesh.njk" %}{% else %}{% include "partials/hero-streams.njk" %}{% endif %}{% endif %}
   {%- if cta.ribbon == "wave" %}<canvas class="wave-canvas" data-wave="mirror" aria-hidden="true"></canvas>{% endif %}
-  {%- set ctaUrl = cta.url or ('/contact' if (cta.button and cta.button != "Book a demo") else '/contact?topic=demo#contact') %}
   {%- set ctaUrl = cta.url or ('/contact' if (cta.button and cta.button != "Book a demo") else '/contact?topic=demo#contact') %}
   <div class="container">
     <h2>{{ cta.heading or "See your operations and compliance on one record." }}</h2>

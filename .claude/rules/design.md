@@ -1,0 +1,51 @@
+---
+paths:
+  - "src/**/*.njk"
+  - "src/**/*.html"
+  - "src/static/css/**"
+  - "src/static/js/**"
+---
+
+# Design rules
+
+`/design-system` shows the colors, type, and components. `static/css/tokens.css` holds every value, with its contrast.
+
+## Page systems
+
+A new page takes the system of its menu group. Start from the model page.
+
+| System | Pages | Model | Hero |
+|---|---|---|---|
+| Home | home, `/industry` and its four pages, `/pricing`, `/contact`, `/about`, and the `*-case-study` pages | home | Navy: `.hero--engine` on home, `.hero--navy` on `/industry`, its pages, and `/pricing`. White `.hero--light` on the rest |
+| Program | `/programs` and its menu | `/ldar` | `.hero--poster.hero--product`: a photo under a navy scrim. `/ghg` washes its photo blue; `/industrial-hygiene` is light gray (`.hero--sign`) |
+| Platform | `/platform` and its menu | `/assets` | White `.hero--light` with a real screen or a drawing, plus a per-page variant. Dark `.hero--night` on `/telemetry`, `/emissions`, and `/trek`; navy `.hero--data` on `/reporting` |
+| Resources | `/resources` and its menu, the two rule maps included | `/reliability-engineering` | White `.hero--light.hero--resource` with the drawn cover of the guide's PDF (`partials/doc-cover.njk`), then `partials/resource-get.njk`: the download panel and the disclaimer |
+
+In all four:
+- `pageClass: page--spacious`. White sections, with at most one light gray band.
+- Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead. Heroes share one type size and have no call-to-action button.
+- The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form) and `/about` (its game).
+
+Outside the menus: `/privacy` and `/terms` take the white hero and no closing band. The case studies are linked from the client stories. `/design-system` is noindex.
+
+## Components
+
+- **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
+- **Color:** white pages, navy header, dark bands and footer, steel blue closing band. Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
+- **Font:** Inter only, self-hosted.
+- **Section heads:** `main.css` sets their width. `.section-head--wide` is for a long run that would wrap into a tall block.
+- **Plain rail cards** (`.rail-card--plain`): a card whose topic has a page links to it with the round arrow (`.rail-card-go`). `main.css` sets icon height and text rows for the whole rail.
+- **Art cards** (the platform rails on home and `/assets`): one per Platform page, leaving out the page's own, with its menu icon in white (`#thin`). Neighbors never share a background.
+- **Icons:** draw them as masks from `--icon`, filled by the spectrum gradients that step along a row. Only art cards use an `<img>`.
+
+## Motion
+
+- `data-play-once` plays an element when it scrolls into view.
+- `data-loop` adds a pause button. Use it on any motion longer than 5 s (WCAG 2.2.2), and never hide the button while something moves.
+- Without JS or with reduced motion, everything shows finished and still.
+
+## Images and video
+
+- **Phone images:** a raster image shown well below its width on phones gets copies at 800w (and 1200w when the original is 1500w or wider), made from the original with sharp at quality 80, and a `srcset` with `sizes` set to how wide it really shows: `(max-width: 47.99rem) <phone width>, <desktop px>`.
+- **Videos:** `<video autoplay muted loop playsinline controls poster="…" width="1280" height="720">`, alone in a `<div class="media media--video">`, which sets the size. Keep `controls`, and never use `preload="none"`. The `/ai` Assistant cards and home's film have their own frames.
+- **Snippets:** hero mock-ups full of sample data carry `data-nosnippet`, so search results never quote them. Wrap SVG art in a `.nosnippet` div.

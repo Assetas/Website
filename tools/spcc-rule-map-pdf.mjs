@@ -8,8 +8,9 @@
 //
 // What it reads from /spcc-rule-map: the rule map section (#rule-map): its as-of month ("as of <Month Year>" in the title's
 // <span>) and its nine steps (.rule-flow: number, citation, name, line). The four clocks, the phase labels over the
-// steps, the §112.20 card and the disclaimer live here, not on the page: if the steps change in number or order,
-// check PHASES; if a step's figure changes, check CLOCKS.
+// steps, the §112.20 card and the PDF's own disclaimer live here, not on the page (its disclaimer is in
+// partials/resource-get.njk; keep the two saying the same): if the steps change in number or order, check PHASES;
+// if a step's figure changes, check CLOCKS.
 //
 // The guide: US Letter, portrait. A navy title band with the white logo and the as-of month; the four clocks as big
 // figures; the steps in three phases, each a row of cards (three across) hung from a blue line of numbered dots, with

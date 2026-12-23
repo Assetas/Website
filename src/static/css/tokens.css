@@ -3,10 +3,10 @@
    Contrast ratios are WCAG 2.2: normal text needs 4.5:1, large text (24px+, or 19px+ bold) and
    UI boundaries need 3:1.
 
-   Look: "Blueprint" (chosen 2026-11-18). Brand blue is a surface: Program heroes are blocks of
-   #006dff with a drafting grid. Pages are white, with light gray alternate sections and ice panels;
-   deep navy carries the header, the dark bands and the footer, and steel blue the closing band.
-   Safety amber marks the main action on blue. Inter throughout. */
+   Look: "Blueprint" (chosen 2026-11-18). Pages are white, with light gray alternate sections and ice
+   panels. Deep navy carries the header, the navy heroes, the dark bands and the footer, and steel blue the
+   closing band. Brand blue marks buttons, links and icons. Safety amber marks the main action on navy and
+   blue. Inter throughout. */
 
 /* Inter, self-hosted (Dec 4, 2026; SIL Open Font License): the variable Latin files from Google Fonts v20, weights
    300-800 (italic 400-800) with the optical-size axis. The site's text needs no other subset; arrows, subscripts and
@@ -94,7 +94,7 @@
   --color-rule: rgb(2 27 78 / 0.3); /* strong table rules */
 
   /* Brand blue */
-  --color-brand: #006dff;         /* Electric blue: Program heroes, main buttons. White text 4.5:1 */
+  --color-brand: #006dff;         /* Electric blue: main buttons, icons, the base .hero. White text 4.5:1 */
   --color-brand-deep: #0062e6;    /* bottom of the hero gradient. White text 5.4:1 */
   --color-brand-muted: #34609f;   /* steel blue: the closing band, quieter than the hero. White text 6.3:1 */
   --color-brand-shade: rgb(2 27 78 / 0.18); /* navy shading on blue blocks (only ever darkens, so text contrast only rises) */
@@ -151,7 +151,7 @@
   --color-scrim: rgb(0 0 0 / 0.55);              /* behind captions on photos */
   --color-overlay: rgb(2 27 78 / 0.45);          /* dims the page behind the open menu */
 
-  /* Poster hero (/ldar, /programs, /spcc): navy scrim over the photograph, deep behind the copy and thin at the far
+  /* Poster hero (/programs and every Program page): navy scrim over the photograph, deep behind the copy and thin at the far
      edge so the photograph shows. White text over the deep and mid stops stays above 4.5:1. */
   --color-scrim-deep: rgb(2 27 78 / 0.93);
   --color-scrim-mid: rgb(2 27 78 / 0.85);
@@ -173,7 +173,7 @@
   --color-survey-ring: #021b4e;   /* ring around leak dots */
   --color-survey-center: #d5dbe5; /* gray at the record */
   --color-survey-edge: #ffffff;   /* ...fading to white at the edges */
-  /* Engine hero (/assets): the blue of the engine image's original backdrop (now the ink of the panels' check
+  /* Engine hero (home): the blue of the engine image's original backdrop (now the ink of the panels' check
      marks), and the glass dashboard panels and links over the engine (decorative). The hero text sits on the
      navy gradient: white 13:1+, --color-on-dark 7:1+. */
   --color-engine-field: #0a334b;
@@ -246,7 +246,7 @@
   --space-4: 2.5rem;
   --space-5: 5rem;
   --space-6: 7.5rem;   /* the gap between client logos in the proof band ticker */
-  /* Fluid section rhythm, on trial on /ldar (main.page--spacious): 375px → 1600px wide */
+  /* Fluid section rhythm (main.page--spacious, every page in the four page systems): 375px → 1600px wide */
   --space-section: clamp(4rem, 3rem + 5vw, 8rem);       /* 64 → 128px: a section's top and bottom */
   --space-section-lg: clamp(5rem, 3rem + 7vw, 10rem);   /* 80 → 160px: hero, dark band, closing band */
   --space-band: clamp(3rem, 2rem + 3vw, 5rem);          /* 48 → 80px: a thin band such as the logo strip */

@@ -3,7 +3,7 @@ const production = process.env.SITE_ENV === "production";
 
 // Trek app packages are published as a GitHub Release (they're too big for the repo). For a new
 // version, publish a release and change the tag here; /trek-app-downloads shows the version from it.
-// Keep the tag written out in full: the github-pages-usage skill greps this file for it.
+// Keep the tag written out in full: the github-pages-usage skill's usage.mjs reads it from this file.
 const trekRelease = "https://github.com/Assetas/Website/releases/download/trek-v4.0.3.0";
 
 export default {

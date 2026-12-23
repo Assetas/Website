@@ -203,7 +203,7 @@ async function crawl(page, path) {
       scriptWords,
       text,
       words: count(text),
-      // Sample data in drawn mock-ups (CLAUDE.md, Snippets). Google honors the attribute on these three elements only.
+      // Sample data in drawn mock-ups (.claude/rules/design.md, Snippets). Google honors the attribute on these three elements only.
       mockWords: mocks.filter((m) => !m.parentElement.closest("[data-nosnippet]")).reduce((n, m) => n + count(m.innerText || ""), 0),
       badNosnippet: mocks.filter((m) => !/^(div|span|section)$/i.test(m.tagName)).length,
       resources,

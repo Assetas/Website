@@ -1,11 +1,11 @@
 // Measures proposed copy against the house rules before it goes in an SEO report: exact lengths, the
-// title pattern, calls to action in descriptions, and the words and punctuation CLAUDE.md's Voice and tone rules out.
+// title pattern, calls to action in descriptions, and the words and punctuation .claude/rules/voice.md rules out.
 // Counting characters by eye is unreliable, so measure every proposed title and description here.
 //
 //   node .claude/skills/review-seo/measure.mjs <<'EOF'
 //   title: LDAR Software for OOOOb & Subpart W Programs | Assetas
 //   description: LDAR surveys dispatched offline, then repair attempts, ...
-//   h1: Where the leak survey meets the rulebook.
+//   h1: Every leak found. Every repair verified.
 //   EOF
 //
 // One "<kind>: <text>" per line. "title" and "description" get the length rules; any other kind
@@ -17,7 +17,7 @@ if (process.stdin.isTTY) {
   console.error("Pipe the lines in, one \"<kind>: <text>\" per line (see the header comment).");
   process.exit(2);
 }
-// CLAUDE.md's hype words, plus "solutions" (it asks for the real thing instead) and a few of the same kind.
+// voice.md's hype words, plus "solutions" (it asks for the real thing instead) and a few of the same kind.
 // "elevated" stays legal: an elevated reading is a real thing.
 const HYPE = /\b(best-in-class|cutting-edge|revolutionary|unlock\w*|empower\w*|leverag\w*|game-?changer\w*|seamless\w*|solutions?|streamlin\w*|elevat(?:e|es|ing)|easily|world-class|state-of-the-art|next-gen\w*)\b/i;
 const CTA = /\b((book|request|schedule) a demo|(contact|call) us|learn more|get started|sign up|start (free|now|today)|try (it|assetas))\b/i;
