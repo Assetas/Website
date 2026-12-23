@@ -332,7 +332,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hud-panels .engine-panel { animation: none; }  /* the panels and tiles stand still; only their contents move */
 }
 
-/* Fan-out (/emissions, "One event. Six outputs."; /reporting, one saved report to its four destinations on a
+/* Fan-out (/emissions, "One event feeds six outputs."; /reporting, one saved report to its four destinations on a
    0 0 100 400 viewBox): one event on the left, curves to its outputs on the right, each a card with its title (h3) and one or two sentences. From 48rem the outputs share equal rows, so
    each curve's end (the SVG's 50, 150 … 550 of 600) meets the middle of its card. Pointing at an output lights its
    curve. With data-play-once (menu.js) the curves sweep out and the outputs follow, once; without JS or with reduced
@@ -1302,7 +1302,7 @@ main > .cta-band--grid:last-child::after {
 .rail-btn svg { width: 1.05rem; height: 1.05rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .rail-pause { margin-right: var(--space-2); }  /* the auto-advance pause button (rail.js), set apart from the arrows */
 
-/* Story rail (/assets "Follow the record deeper"): Stripe-style tall art cards, arrows above. Each tile is drawn in
+/* Story rail (/assets "Everything else on the asset record"): Stripe-style tall art cards, arrows above. Each tile is drawn in
    CSS: a deep field in the brand colors, a pattern layer (::before) that hints at the topic, film grain (::after),
    and the Platform menu icon in plain white; the name sits in the lower left. Then a short line and a link,
    under the tile or inside it (.rail-card-body). */
@@ -2633,7 +2633,7 @@ main > .cta-band--grid:last-child::after {
 .bento-card .mock--panel { flex: 1; min-height: 11rem; padding: var(--space-4) var(--space-3) var(--space-3); margin: calc(-1 * var(--space-3)) calc(-1 * var(--space-3)) var(--space-3); display: grid; align-content: center; border: 0; border-bottom: 1px solid var(--color-border); border-radius: 0; background: var(--card-glow); }
 .bento-card h3 { margin-bottom: var(--space-1); font-size: var(--text-h4); line-height: 1.25; }  /* the shared card title, on every bento card */
 .bento-card > p, .bento-card-text p { line-height: 1.5; }  /* the shared card text */
-/* --top (/ghg "The year closes as it goes"): each drawing sits at its panel's top left, not centered, so the panels in
+/* --top (/ghg "Close the year one month at a time"): each drawing sits at its panel's top left, not centered, so the panels in
    a row start level whatever their height. */
 .bento--top .bento-card .mock--panel { align-content: start; }
 /* --text (/compliance "Compliance by sector"): no drawing. The sector icon (its menu icon as a brand-blue mask), name,
@@ -2962,7 +2962,7 @@ main > .cta-band--grid:last-child::after {
   .feature-runs--linked > li::after { content: ""; position: absolute; bottom: 100%; left: calc(var(--space-3) - 1px); width: 2px; height: var(--space-5); background: var(--color-line-gray); }  /* through the stage's bottom margin to the icon box */
   .feature-runs--linked .menu-tile { box-shadow: inset 0 0 0 1px var(--color-line-gray); }  /* the icon tile the line ends on, outlined in the line color at 1px (inset, so the tile keeps its 3rem) */
 }
-/* Asset chain (/oilandgas "One cohesive asset registry.", partials/asset-chain.njk): one production pad as
+/* Asset chain (/oilandgas "One asset registry for every segment.", partials/asset-chain.njk): one production pad as
    linked record cards, each with a line drawing of what it describes. On phones the cards stack in order with a
    short dashed line between them; from 48rem the phone sits beside the facility, well, and separator with the record
    full width below. From 80rem they sit on a fixed rem grid (each card's --x, --y, --w, --h, in rem)
@@ -3300,7 +3300,7 @@ main > .cta-band--grid:last-child::after {
 .bento + .feature-runs { margin-top: var(--space-5); }
 .rail--cases + .feature-runs { margin-top: var(--space-5); }  /* the other starts under the case rail (/workflows) */
 
-/* Workload curve (/ghg "The deadline isn't the hard part", under the stat row in a .survey-panel): team hours on the
+/* Workload curve (/ghg "The inputs are the hard part", under the stat row in a .survey-panel): team hours on the
    inventory across the reporting year and the filing season after it, drawn, not measured. Gray: assembled at
    year-end, flat until a spike before the deadline. Blue: calculated as events happen, an even monthly load with a
    small review bump. Each line draws once on scroll-in (data-play-once, about 2 s); at rest both show. */
@@ -3374,7 +3374,7 @@ main > .cta-band--grid:last-child::after {
 .stat-row--stack { grid-template-columns: minmax(0, 1fr); gap: 0; margin: 0; }
 .stat-row--stack li { padding: var(--space-3) 0; border-left: 0; border-top: 1px solid var(--color-border); }
 
-/* ROI figures (/work "Every step up the maintenance ladder pays"): two drawn figures on white panels over the gray
+/* ROI figures (/work "Better maintenance costs less"): two drawn figures on white panels over the gray
    band, side by side from 64rem, above the stat row. Both figures are real text, so they read without the bars.
    .ladder: a descending bar per strategy, its width (--w, on the li) the cost as a share of the dearest, its value at
    the bar's end; the bars step from chart gray through light blue and brand blue to navy as the cost falls.
@@ -3485,7 +3485,7 @@ main > .cta-band--grid:last-child::after {
 @media (max-width: 63.99rem) { .price-card:has(> .price-card-foot) .price-card-top { padding-top: 0; } }  /* stacked on phones and tablets, the open space only pushes each card's price down */
 .price-card-foot { flex: 1 0 auto; display: flex; flex-direction: column; margin: var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); padding: var(--space-3) var(--space-4) var(--space-4); background: var(--color-section-alt); }
 .price-card > p:not(.price-card-figure):not(.price-card-term) { margin: 0; line-height: 1.5; color: var(--color-muted); }
-.price-card-covers { margin: 0 0 var(--space-2); font-size: var(--text-small); font-weight: 600; line-height: 1.4; color: var(--color-accent-text); }  /* the systems the tier covers, over its list (see /pricing's "One license, three systems retired.") */
+.price-card-covers { margin: 0 0 var(--space-2); font-size: var(--text-small); font-weight: 600; line-height: 1.4; color: var(--color-accent-text); }  /* the systems the tier covers, over its list (see /pricing's "Replace three systems with one license.") */
 .price-card-foot > ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-small); color: var(--color-body); }
 .price-card-foot > ul li { padding-left: 1.05em; text-indent: -1.05em; }  /* a wrapped line hangs under the text, not the dot */
 .price-card-foot > ul li::before { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-right: 0.6em; border-radius: 50%; background: var(--color-brand); vertical-align: 0.15em; }
@@ -4359,7 +4359,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes rc-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes rc-pop { from { opacity: 0; scale: 0.6; } }
 
-/* Burst (/compliance "Captured once. Delivered everywhere it's owed."; static/js/burst.js), after Stripe's ray fan: a
+/* Burst (/compliance "Captured once. Sent in every agency's format."; static/js/burst.js), after Stripe's ray fan: a
    wide panel with a warm amber core at the bottom center fading through light blue to white, the source asset as a
    navy pill at the core, and the canvas rays above it. The script places the destination labels at their rays' tips
    (.is-live, from 35rem); without it, or on phones, they wrap in a row near the top. The data-loop pause button sits
@@ -4686,7 +4686,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .chapter-links--spread { justify-content: space-between; font-size: var(--text-small); }
 .chapter-links--spread .text-action { font-size: inherit; }
 
-/* Quote rail (home "Clients on the record", after Stripe's customer quote): one centered quote per slide, large
+/* Quote rail (home "In our clients' words", after Stripe's customer quote): one centered quote per slide, large
    and gray with its key phrase in navy, the name in bold, and the story link; under the slides, the client names as
    tabs on a hairline: rail.js marks the current one (dark, with a line above it) and slides to a name on click.
    Without JS the names are plain links to each slide. */

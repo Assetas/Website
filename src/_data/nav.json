@@ -45,8 +45,8 @@
       "label": "Platform",
       "url": "/platform",
       "intro": {
-        "title": "One platform from the field to the boardroom",
-        "text": "Assets, inspections, telemetry, and compliance on one data model.",
+        "title": "One platform for assets, field work, and compliance",
+        "text": "Every inspection, reading, and permit on the asset it belongs to.",
         "more": "Platform overview"
       },
       "groups": ["Asset record", "Field & work", "Data & reporting", "Platform"],
@@ -90,7 +90,7 @@
     },
     { "label": "Pricing", "url": "/pricing" }
   ],
-  "footerTagline": "Operational excellence in the digital age. Align data, compliance, and people.",
+  "footerTagline": "Operational excellence, environmental compliance, and a digital workforce on one asset record.",
   "footer": [
     {
       "heading": "Industries",

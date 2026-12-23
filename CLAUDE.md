@@ -103,7 +103,9 @@ For all new or rewritten copy: page text, headings, buttons, `nav.json`, titles,
 - "You/your" for the reader, "we" for Assetas, "clients" for customers.
 - AI is a tool that works on the record: say what each model does and what data it reads.
 - No exclamation marks or hype words: best-in-class, cutting-edge, revolutionary, unlock, empower, leverage, game-changer, seamless, streamline, elevate, easily.
-- Reuse these lines before inventing slogans: *Where X meets Y*; one record / one data model / one source of truth; capture once, report from the same record; from the field to the filing; audit-ready by default, not rebuilt when the auditor calls; offline, timestamped, geotagged field capture.
+- Reuse these lines before inventing slogans: one record / one data model / one source of truth; capture once, report from the same record; from the field to the filing; audit-ready by default, not rebuilt when the auditor calls; offline, timestamped, geotagged field capture.
+
+**Themes:** operational excellence, regulatory and environmental compliance, a digital workforce (field crews working in Trek, Smart Forms, Tasks, and Workflows instead of paper), and data aligned to assets. Each page speaks to the ones it serves; the footer line carries all four.
 
 **Proof:**
 - **Never invent** customers, stats, quotes, certifications or regulatory claims. Put a placeholder in the page and tell the user.
@@ -114,7 +116,7 @@ For all new or rewritten copy: page text, headings, buttons, `nav.json`, titles,
 | Element | Pattern |
 |---|---|
 | Headline run | A bold sentence-case statement ending in a period, then its explanation in a softer `<span>`. The strip of rule tags takes the statement alone ("Built on the permits your sites hold."). An FAQ head names who asks ("What security reviewers ask."), never "FAQ" |
-| H1 | A headline run. Home and Platform: "Where X meets Y." (X operational, Y accountability, both concrete) or a two-voice run. Program: two parallel claims ("Every BMP inspected. <span>Every fix closed before the next storm.</span>") |
+| H1 | A headline run. Home and Platform: a plain statement of what the reader gets ("One registry for every asset."), then a span naming the records, work, or rules; never the old "Where X meets Y." Two short statements also work ("Run your assets. Prove your compliance."). Program: two parallel claims ("Every BMP inspected. <span>Every fix closed before the next storm.</span>") |
 | Closing band | A "See …" sentence naming what the demo will show ("See a PHA from setup to sign-off."), then one sentence of text |
 | Menu intro (`nav.json`) | Sentence-case statement, no period, then one sentence |
 | H3, card title | Sentence-case noun phrase, no period |

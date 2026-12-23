@@ -1,4 +1,4 @@
-/* Burst (/compliance "Captured once. Delivered everywhere it's owed."), after Stripe's ray fan: one source asset at
+/* Burst (/compliance "Captured once. Sent in every agency's format."), after Stripe's ray fan: one source asset at
    the bottom center and rays fanning up from it to the places its data goes, some ending in a dot. Five rays are
    destinations, labeled; amber packets travel out along the rays without stopping. The rays lean toward the pointer
    and brighten under it, easing back when it leaves. Loaded only with `burst: true`.

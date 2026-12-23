@@ -7,7 +7,7 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See Assetas on assets like yours."
-  text: "A 30-minute briefing built around your sector, the rules you report to, and the records you file today."
+  text: "Thirty minutes on your sector, the rules you report to, and the records you file today."
 ---
 {% from "partials/shot.njk" import shot %}
 {#- Industry hub (Home system), for operations and EHS leads choosing their sector.
@@ -18,7 +18,7 @@ cta:
 <section class="hero hero--navy hero--gears" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
-    <h1 class="headline-run">Where every asset meets its data. <span>Asset and compliance software for oil &amp; gas, municipalities, defense, and infrastructure: inspections, readings, work orders, and permits on one record, from the field to the filing.</span></h1>
+    <h1 class="headline-run">One system for every asset you answer for. <span>Asset and compliance software for oil &amp; gas, municipalities, defense, and infrastructure.</span></h1>
   </div>
   <div class="container hero-credit"><p>Source: Assetas at Travis AFB</p></div>
 </section>
@@ -26,7 +26,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Different rules. The same gaps. <span>Paper in the field, data in silos, deadlines in someone's calendar, and evidence rebuilt when the auditor calls. Every sector we serve starts here.</span></h2>
+      <h2 class="headline-run">Different rules. The same gaps. <span>Paper in the field, data in silos, and deadlines in someone's calendar. Every sector we serve starts here.</span></h2>
     </div>
     {#- The gaps every sector shares, as plain cards (auto-advancing), each linked to the module that closes it. -#}
     <div class="rail rail--plain" role="group" aria-label="The gaps every sector shares" data-rail-auto="4">
@@ -77,7 +77,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Built for the rules you answer to. <span>Each industry keeps its own regulations, clocks, and paperwork. Pick yours to see the records behind it.</span></h2>
+      <h2 class="headline-run">Built for the rules you answer to. <span>Pick your industry to see the regulations and records behind it.</span></h2>
     </div>
     {#- The four industry pages as a bento (.bento--sectors, .bento-card--sector), two cards a row, half each, each with its name and
         blurb as one headline run at the top, the rules that sector reports to as tags (each named on its page), a
@@ -125,15 +125,15 @@ cta:
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>Offline, timestamped, geotagged field capture on a phone or tablet, synced when signal returns.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>Equip a digital workforce with offline, timestamped, geotagged capture on a phone or tablet.</span></h3></div>
           {{ shot(shots.offlineCapture, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits land on the asset they describe. One data model, no re-keying.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits on the asset they describe. No re-keying.</span></h3></div>
           {{ shot(shots.oneDataModel, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector runs its own rule set on the same record, from the field to the filing.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector runs its own rule set on the same record.</span></h3></div>
           {{ shot(shots.sectors, "approach-shot") }}
         </li>
       </ol>
@@ -146,13 +146,13 @@ cta:
     {#- Sector by sector (.rail--cases, as on /workflows): each slide sums up its industry page, the problem first, then
         what Assetas puts on the record, with that page's client figures in the gray panel (.case-art--outcomes) and a
         link to the page. The figures and their sources are the industry pages' own, each figure with its own source
-        (the 33% is Laramie Energy's case study, the 45% and 53% the client time study); keep them in step. The
+        (the 33% is Laramie Energy's case study, the 45% theirs from the client time study, the 53% an unnamed client's); keep them in step. The
         municipality and infrastructure figures have no named client or source, so under the stat rule their slides
         show the sector's rules as tags (as in the sector bento) until a sourced figure exists. -#}
     <div class="rail rail--cases" role="group" aria-label="Outcomes by sector">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">What changed, sector by sector. <span>The problem each sector brought us, what Assetas put on the record, and the results clients measured.</span></h2>
+          <h2 class="headline-run">What changed, sector by sector. <span>The problem, what Assetas put on the record, and the results clients measured.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous sector">
@@ -179,7 +179,7 @@ cta:
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
               <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p></li>
-              <li><p class="stat">45%</p><p>less time tracking and repairing methane leaks</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+              <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p><p class="stat-source">Laramie Energy, Assetas client time study, 2025</p></li>
               <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
             </ul>
             <a class="text-action" href="/oilandgas">Explore oil &amp; gas</a>
@@ -230,7 +230,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Clients on the record. <span>Defense, oil and gas, and water operators, in their own words.</span></h2>
+      <h2 class="headline-run">In our clients' words. <span>Defense, oil and gas, and water operators on what changed.</span></h2>
     </div>
     {#- The home page's client quotes (.rail--quotes), one per sector: keep them in step with home. -#}
     <div class="rail rail--quotes" role="group" aria-label="Client stories">

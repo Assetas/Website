@@ -8,7 +8,7 @@ rail: true
 cta:
   streams: data
   heading: "See the report you rebuild every month, built from your own records."
-  text: "Thirty minutes building it live, filters and all, so you can decide if it holds up."
+  text: "Thirty minutes building it live, filters and all."
   second: { button: "Talk to an engineer", url: "/contact" }
 videos: ["building-a-report-with-ai"]
 ---
@@ -29,7 +29,7 @@ videos: ["building-a-report-with-ai"]
   {% include "partials/hero-data.njk" %}
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Where the record meets the report. <span>Reporting in plain English: ask, check the query, and send the report wherever it's read.</span></h1>
+      <h1 class="headline-run">Reports built in plain English. <span>Ask for the report, check the query, and send it wherever it's read.</span></h1>
     </div>
   </div>
 </section>
@@ -60,7 +60,7 @@ videos: ["building-a-report-with-ai"]
   {#- Why: the report rebuilt by hand every month, and the three things a saved report changes. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every month, the same report, rebuilt. <span>Export the asset and field data, paste it into last month's spreadsheet, fix the formulas, send it. In Assetas a report is saved once against the live record and runs itself.</span></h2>
+      <h2 class="headline-run">Stop rebuilding the same report every month. <span>Save it once in Assetas, and it runs itself on your live asset and field data.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
       <li><h3>No waiting on the query writer</h3><p>Anyone who can describe the report can build it: one sentence, with the query written out and checked before it's saved.</p></li>
@@ -73,7 +73,7 @@ videos: ["building-a-report-with-ai"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Read the query before you trust it. <span>The prompt becomes a data source, columns, filters, and a sort, each written out where you can check it and change it.</span></h2>
+      <h2 class="headline-run">Read the query before you trust it. <span>Your prompt becomes a data source, columns, filters, and a sort, all open to check and change.</span></h2>
     </div>
     {#- Bento (by request Dec 3, 2026): the query card wide, then one card per step, each led by a drawing on the
         card glow. Everything in them is read from building-a-report-with-ai.mp4 (demo account): the prompt, the
@@ -124,7 +124,7 @@ videos: ["building-a-report-with-ai"]
           </table>
         </div>
         <h3 class="h4">Preview real rows</h3>
-        <p>Rows show before anything is saved. A wrong filter shows up as wrong rows now, not as a wrong total after the report goes out.</p>
+        <p>Rows show before anything is saved. A wrong filter shows up before the report goes out.</p>
       </li>
       <li class="bento-card">
         <div class="mock mock--panel" aria-hidden="true">
@@ -155,7 +155,7 @@ videos: ["building-a-report-with-ai"]
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One definition, ten views. <span>Pick the view that reads best. Whoever opens it can filter by date range, asset, or contact without changing the definition.</span></h2>
+      <h2 class="headline-run">One definition, ten views. <span>Pick the one that reads best, and filter it by date range, asset, or contact.</span></h2>
     </div>
     <div class="rail rail--views" role="group" aria-label="Report views" data-rail-auto="3.5">
       <div class="rail-controls">
@@ -329,7 +329,7 @@ videos: ["building-a-report-with-ai"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Build it once. Send it where it's read. <span>The same saved report feeds the dashboard, the API, the inbox, and a public link. Every run is logged: who uses each report, and which runs failed.</span></h2>
+      <h2 class="headline-run">Build it once. Send it where it's read. <span>The same saved report feeds the dashboard, the API, the inbox, and a public link.</span></h2>
     </div>
     <div class="fan fan--relay" data-play-once data-loop>
       <div class="fan-source">
@@ -375,7 +375,7 @@ videos: ["building-a-report-with-ai"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your data, in your systems. <span>A read API and an inbound webhook, over HTTPS only, behind rate-limited keys you generate in your account settings.</span></h2>
+      <h2 class="headline-run">Your data, in your systems. <span>A read API and an inbound webhook, secured with keys you generate.</span></h2>
     </div>
     <ul class="bento bento--query">
       <li class="bento-card bento-card--wide">
@@ -431,7 +431,7 @@ videos: ["building-a-report-with-ai"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Shared widely. Seen only by the right people. <span>Reports follow the same sign-in, roles, and audit trail as every other record in Assetas, so sharing a report never widens who sees the data.</span></h2>
+      <h2 class="headline-run">Seen only by the right people. <span>Reports follow the same sign-in, roles, and audit trail as every other record in Assetas.</span></h2>
     </div>
     <ul class="program-grid program-grid--three">
       <li class="program-tile">
@@ -482,7 +482,7 @@ videos: ["building-a-report-with-ai"]
       </details>
       <details>
         <summary>How do I know the AI built the right query?</summary>
-        <div><p>Rows show before anything is saved, and every filter is a line you can read. A wrong filter shows up as wrong rows now, not as a wrong total after the report goes out.</p></div>
+        <div><p>Rows show before anything is saved, and every filter is a line you can read. A wrong filter shows up before the report goes out.</p></div>
       </details>
       <details>
         <summary>Can a report run on a schedule?</summary>
