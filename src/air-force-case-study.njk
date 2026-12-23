@@ -1,23 +1,38 @@
 ---
 layout: layouts/base.njk
-title: "US Air Force Tool Tracking Case Study | Assetas"
-description: "How the 437th Maintenance Squadron, US Air Force, checks tools in and out on the record, online or offline, with a full chain of custody."
+title: "US Air Force RFID Tool Tracking Case Study | Assetas"
+description: "How the 437th Maintenance Squadron, US Air Force, uses RFID to account for composite tool kits (CTKs), online or offline, with a full chain of custody."
 permalink: /air-force-case-study.html
 pageClass: page--spacious
+videos: ["air-force-tool-control"]
 cta:
   heading: "See a tool checked out with no network."
   text: "Thirty minutes on custody, offline capture, and the history an inspector asks for."
 ---
 {#- Client story (Home system, outside the menus; linked from the story quotes and the /platform case slide).
-    Everything here is already published: the figures and quote as on /defense, the problem and the change as on
-    /platform's case slide. Keep them in step. -#}
+    The results and the quote are as on /defense, and the problem as on /platform's case slide: keep them in step.
+    The rest is from the project's summary deck (Feb 2022) and final demonstration deck (Jul 2021).
+    Keep off this page: anyone's name, the second installation's
+    name, contract and proposal numbers, aircraft types and tail numbers, kit IDs, and the timing of the lost tool
+    procedure. The film (20 s, silent) is cut from the project's own photos and clip, with the kit ID and the tail
+    number blurred; its checklist is an illustration. -#}
 <section class="hero hero--light">
   <div class="container">
-    <h1 class="headline-run">Every tool checked in and out, online or off. <span>How the US Air Force's 437th Maintenance Squadron tracks its tools on the asset registry.</span></h1>
+    <h1 class="headline-run">Every tool, instrument, and piece of equipment accounted for and managed. <span>For the US Air Force's maintenance squadrons, checked in and out, online or offline.</span></h1>
   </div>
 </section>
 
 <section class="section section--flush-top">
+  <div class="container">
+    <div class="media media--video">
+      <video autoplay muted loop playsinline controls poster="/static/video/air-force-tool-control.jpg" width="1280" height="720" aria-label="A 20-second film with no sound: tools carry RFID tags, a handheld scanner checks a tool kit, and the record is kept offline on the flightline.">
+        <source src="/static/video/air-force-tool-control.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="section">
   <div class="container">
     <h2 class="visually-hidden">Results</h2>
     <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -32,10 +47,57 @@ cta:
   <div class="container split">
     <div>
       <h2 class="headline-run">One untracked tool can compromise a mission. <span>And flightline maintenance runs where the network doesn't.</span></h2>
-      <p>Every tool is checked in and out on the record, online or offline, with a full chain of custody: who had it, when, and where.</p>
-      <p class="chapter-links"><a class="text-action" href="/defense">Assetas for defense</a><a class="text-action" href="/assets">Asset registry</a><a class="text-action" href="/trek">Trek offline</a></p>
+      <p>Aircraft maintainers work from composite tool kits (CTKs), and custodians account for every kit and tool at the start and end of each shift. When a tool goes missing, the aircraft can be grounded until it turns up.</p>
+      <p>That count ran on paper forms, manual entry, and legacy software. Now every tool is checked in and out on the record, online or offline, with a full chain of custody: who had it, when, and where.</p>
     </div>
     <figure class="photo-card"><img src="/static/img/home/air-force-tool-tracking.webp" width="1920" height="1440" loading="lazy" alt=""></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Tag the tools, scan the kit, see what's missing. <span>RFID tags, handheld scanners, and the asset registry working as one tool crib.</span></h2>
+    </div>
+    <ul class="bento" role="list">
+      <li class="bento-card bento-card--wide">
+        <img class="bento-card-media bento-card-media--crop" style="object-position: 50% 60%" src="/static/img/defense/rfid-tagged-tools.webp" srcset="/static/img/defense/rfid-tagged-tools-800.webp 800w, /static/img/defense/rfid-tagged-tools-1200.webp 1200w, /static/img/defense/rfid-tagged-tools.webp 1600w" sizes="(max-width: 47.99rem) 92vw, 800px" width="1600" height="898" loading="lazy" alt="Two screwdrivers and a ratchet, with the RFID tag circled on each: under heat shrink on the screwdriver shafts, and on the neck of the ratchet.">
+        <h3>Tags made for tools</h3>
+        <p>RFID tags matched to each tool's size and material. On small metal tools, a ceramic tag sits under heat shrink, clear of the working end.</p>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
+        <h3>One record per tool</h3>
+        <p>Every kit and tool has its photo, its home shelf and case, its last transaction, and its next inspection or calibration date.</p>
+        <a class="text-action" href="/assets">See the asset registry</a>
+      </li>
+      <li class="bento-card bento-card--text bento-card--tint">
+        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/disconnected.svg' | url }})" aria-hidden="true"></span>
+        <h3>Offline on the flightline</h3>
+        <p>Crews hand tools over at the aircraft with no network. The scanner saves each transfer and syncs it back at the tool crib.</p>
+        <a class="text-action" href="/trek">See Trek offline</a>
+      </li>
+      <li class="bento-card bento-card--wide">
+        <img class="bento-card-media bento-card-media--crop" style="object-position: 50% 70%" src="/static/img/defense/rfid-scanners.webp" srcset="/static/img/defense/rfid-scanners-800.webp 800w, /static/img/defense/rfid-scanners-1200.webp 1200w, /static/img/defense/rfid-scanners.webp 1600w" sizes="(max-width: 47.99rem) 92vw, 800px" width="1600" height="900" loading="lazy" alt="Three handheld RFID scanners on a table in front of a tool case in a maintenance building.">
+        <h3>Scanners for the counter and the flightline</h3>
+        <p>Short range at the counter, to read the kit in hand. Longer range on the flightline, with a homing mode that leads the crew to a misplaced tool.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every exception has a workflow. <span>Lost, broken, or due for calibration, each one is routed by text and email and kept on the tool's record.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>Lost tool<span>Search, escalate, report</span></dt><dd>One form starts the search and alerts the first supervisor. If the tool stays missing, the next level is alerted, and the investigation report fills in from the form.</dd></div>
+      <div class="spec-row"><dt>Broken tool<span>Out of service, verified</span></dt><dd>The tool is marked unserviceable, a supervisor verifies it, and the tool custodian gets the signed form.</dd></div>
+      <div class="spec-row"><dt>Calibration<span>Reminded before it's due</span></dt><dd>An email goes out ahead of the date. The tool is checked out to the calibration lab, then returned with its next date set.</dd></div>
+      <div class="spec-row"><dt>Shift reports<span>What's out, and with whom</span></dt><dd>A dashboard shows open check-outs, transactions by shift, and kits with a missing or damaged item.</dd></div>
+    </dl>
+    <p class="chapter-links"><a class="text-action" href="/workflows">Workflows</a><a class="text-action" href="/forms">Smart Forms</a><a class="text-action" href="/reporting">Reporting</a><a class="text-action" href="/defense">Assetas for defense</a></p>
   </div>
 </section>
 
@@ -45,7 +107,7 @@ cta:
     <figure class="story-quote story-quote--wide">
       <div class="story-glass">
         <blockquote>“The Assetas Program is undeniably superior to our current program in every way. The ability to work <em>online/offline</em> is a must in today's work.”</blockquote>
-        <figcaption>MXS Section Supervisor, 437th MXS, US Air Force installation</figcaption>
+        <figcaption>Master Sergeant, Section Supervisor, 437th MXS, USAF</figcaption>
       </div>
     </figure>
   </div>

@@ -41,5 +41,11 @@
     "description": "A tour of Trek, the Assetas field app: tasks, evaluations, forms, documents, and the outbox that syncs work done offline.",
     "uploadDate": "2026-11-17",
     "duration": "PT1M44S"
+  },
+  "air-force-tool-control": {
+    "name": "RFID tool control for US Air Force maintenance",
+    "description": "Every tool accounted for in 20 seconds: RFID tags on the tools, one scan of the kit, and a record that holds offline on the flightline.",
+    "uploadDate": "2026-12-23",
+    "duration": "PT20S"
   }
 }
