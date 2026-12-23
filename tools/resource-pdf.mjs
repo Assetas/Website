@@ -86,6 +86,10 @@ figure.exhibit { break-inside: auto; margin-top: 28px !important; }
 body:has(.exhibit) :is(.note-ref, .chapter-links) { margin-top: 14px !important; }
 body:has(.exhibit) .section:has(.disclaimer) { padding-bottom: 0 !important; }
 .pdf-cover + .resource-get { margin-bottom: 22px; }  /* a panel moved out of the hero keeps a section's space */
+main .section--tint { background: none !important; }
+.principles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
+.principles li { padding: 18px 20px !important; box-shadow: none !important; }
+.principles svg { max-width: 170px !important; margin-bottom: 10px !important; }
 [data-pdf-break] { break-before: page; }  /* a section that starts a page in the PDF */
 body:has(.exhibit) .section-head, body:has(.exhibit) .section-head .headline-run { max-width: none !important; }
 body:has(.exhibit) .pdf-end { margin-top: 16px; }

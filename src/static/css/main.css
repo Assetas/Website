@@ -5715,6 +5715,29 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hero--case .resource-get .button:not(.button--outline) { background: var(--color-button); border-color: var(--color-button); color: var(--color-button-text); }
 .hero--case .resource-get .button:not(.button--outline):hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
 
+/* Principles (.section--tint with .principles, /asset-data-quality-case-study): what the story teaches, set apart from it.
+   White cards on a full-width ice band, deeper blue toward the lower left (the case hero's pool, turned around). Each
+   card is an abstract drawing of its principle, then a short imperative and one or two sentences. .section--notes is
+   the shorter white section after it, for sources, links, and the disclaimer. */
+.section--tint { background: radial-gradient(64rem 36rem at 0% 100%, var(--color-arc), transparent 72%), var(--color-surface); }
+.principles { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.principles li { display: grid; align-content: start; gap: var(--space-1); padding: var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); box-shadow: var(--shadow-soft); }
+.principles svg { display: block; width: 100%; max-width: 15.25rem; height: auto; margin-bottom: var(--space-3); }
+.principles h3 { margin: 0; font-size: var(--text-h4); }
+.principles p { margin: 0; }
+.p-blue { fill: var(--color-brand); }
+.p-navy { fill: var(--color-dark); }
+.p-arc { fill: var(--color-arc); }
+.p-amber { fill: var(--color-amber); }
+.p-line { fill: none; stroke: var(--color-dark); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.p-line--blue { stroke: var(--color-brand); stroke-width: 3; }
+.p-line--amber { stroke: var(--color-amber); }
+.p-line--rule { stroke: var(--color-border-input); stroke-width: 1.5; }
+.p-dash { stroke-dasharray: 5 6; stroke-width: 2; }
+@media (min-width: 60rem) { .principles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.page--spacious .section--notes { padding-block: var(--space-band); }
+.section--notes .note-ref { margin-top: 0; }
+
 /* Exhibits (.exhibit, /asset-data-quality-case-study): a numbered figure as in a consulting report. The caption states the finding
    under a navy rule, the figure follows, and .exhibit-note says what the data is. */
 .exhibit { margin: var(--space-5) 0 0; }
