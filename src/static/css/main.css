@@ -1766,7 +1766,7 @@ main > .cta-band--grid:last-child::after {
 }
 .hero.hero--brush::after { background-position: 100% 100%; }  /* the resting state, also without motion */
 @media (prefers-reduced-motion: no-preference) { .hero.hero--brush::after { animation: hero-brush 4.5s ease-out 1 both; } }
-/* Tint hero (/documents, /asset-data-quality-case-study; any .hero--light): a soft band tinted from the spectrum runs the full width of the hero
+/* Tint hero (/documents and the .hero--case pages; any .hero--light): a soft band tinted from the spectrum runs the full width of the hero
    behind the screen. Its depth varies across the page: a sliver at the left edge under the headline, swelling to most
    of the hero's height at the right, behind the screen. On a 20 s loop the band breathes (its edges morph between two
    profiles with the same point count, so clip-path interpolates) while its gradient drifts sideways. Tints only: the
@@ -5706,7 +5706,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 40rem) { .plates { grid-template-columns: 1fr 1fr; } .plate { grid-row: span 4; grid-template-rows: subgrid; } }
 @media (min-width: 64rem) { .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 
-/* Case hero (.hero--case, over .hero--light and .hero--tint, /asset-data-quality-case-study): the headline run, then the
+/* Case hero (.hero--case, over .hero--light and .hero--tint, /asset-data-quality-case-study and /laramie-energy-case-study): the headline run, then the
    story's facts and PDF button (.resource-get), with the tint hero's spectrum band behind them. The panel covers the
    middle of the band, so its gradient is tighter here: blue, ice, and amber all show at once, at every point of the
    loop, and its amber is the bright one, which stays clean on this much white. The PDF button stays blue, not the hero's amber. */
@@ -5741,7 +5741,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .page--spacious .section--notes { padding-block: var(--space-band); }
 .section--notes .note-ref { margin-top: 0; }
 
-/* Exhibits (.exhibit, /asset-data-quality-case-study): a numbered figure as in a consulting report. The caption states the finding
+/* Exhibits (.exhibit, /asset-data-quality-case-study and /laramie-energy-case-study): a numbered figure as in a consulting report. The caption states the finding
    under a navy rule, the figure follows, and .exhibit-note says what the data is. */
 .exhibit { margin: var(--space-5) 0 0; }
 .exhibit > figcaption { margin-bottom: var(--space-3); padding-top: var(--space-2); border-top: 2px solid var(--color-dark); font-size: var(--text-h4); font-weight: 600; line-height: 1.35; color: var(--color-text); }
@@ -5753,9 +5753,24 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .exhibit .rule-table tbody tr:last-child th { border-bottom: 0; }
 .exhibit + .exhibit-text { margin-top: var(--space-5); }
 .exhibit-note { margin: var(--space-2) 0 0; font-size: var(--text-note); color: var(--color-muted); }
-/* .oneof with every name kept (Exhibit 1): the source systems hold on to their own tags, so none is struck out */
+/* Counted bars (.count-bars, /laramie-energy-case-study Exhibit 3): a row per type with its name, a bar whose width (--w)
+   is its share of the longest, the count, and the share of the total. The figures are text, so they read without the bars. */
+.count-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.count-bars li { display: grid; grid-template-columns: minmax(0, 1fr) 4rem 3rem; align-items: center; gap: 0.3rem var(--space-2); font-variant-numeric: tabular-nums; color: var(--color-text); }
+.count-bars i { grid-area: 2 / 1 / auto / -1; width: var(--w); height: 0.75rem; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: var(--color-brand); }
+.count-bars :is(b, small) { text-align: right; }
+.count-bars b { font-weight: 600; }
+.count-bars small { font-size: var(--text-small); color: var(--color-muted); }
+@media (min-width: 48rem) {
+  .count-bars li { grid-template-columns: 12rem minmax(0, 1fr) 4rem 3rem; }
+  .count-bars i { grid-area: auto; height: 1.5rem; }
+}
+/* .oneof with every name kept (/asset-data-quality-case-study Exhibit 1): the source systems hold on to their own tags, so none is struck out */
 .oneof--linked { max-width: 52rem; margin-inline: 0; }
 .oneof--linked .oneof-names li { display: block; transform: none; }
 .oneof--linked .oneof-names li span { background: none; }
+.story-quote-pair { margin-top: var(--space-5); }  /* two plain quotes under the quote card, smaller than it (/laramie-energy-case-study) */
+.story-quote-pair .story-quote { align-content: start; min-height: 0; }
+.story-quote-pair blockquote { font-size: var(--text-h4); line-height: 1.4; letter-spacing: -0.01em; }
 .stat-source + .feature-runs--after-stats { margin-top: var(--space-5); }
 .chapter-links + .disclaimer { margin-top: var(--space-5); }

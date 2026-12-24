@@ -4,43 +4,71 @@ title: "Laramie Energy Case Study: Paperless Field | Assetas"
 description: "How Laramie Energy moved Colorado field inspections, maintenance tickets, and incident reports off paper in nine months with offline digital forms."
 permalink: /laramie-energy-case-study.html
 pageClass: page--spacious
+resource:
+  kind: "Case study"
+  cover: "Laramie Energy took its field crews off paper"
+  asOf: "August 2025"
+  format: "PDF, 4 pages"
+  pdf: "/static/files/smart-forms-case-study.pdf"
 cta:
   heading: "See paper inspections move to the field tablet."
   text: "Bring one of your inspection forms, and we'll show it offline, routed, and filed on the asset."
 ---
-{#- Client story (Home system, outside the menus; linked from the story quotes and the /platform case slide).
-    Everything here is from static/files/smart-forms-case-study.pdf (Feb 2025) and the site's published wording:
-    the figures, the problem, the phases at months 2, 6, and 9, and the quote (the same ellipsis version as home
-    and /ldar). $1.7M is the PDF's three-year labor figure at $100 an hour. The hours saved are
-    given without a period, as on /platform: keep the two in step. -#}
-<section class="hero hero--light">
+{#- Client story (Home system, outside the menus; linked from the story quotes and the /platform case slide), in the
+    long form of /asset-data-quality-case-study: brief, challenge, approach, impact, and what others can take from it,
+    with numbered exhibits (.exhibit). It is also the PDF: tools/resource-pdf.mjs prints this page, and reads the
+    `resource` front matter and the .resource-get panel in the hero. After any change: build, run
+    `node tools/resource-pdf.mjs laramie-energy-case-study`, and update the page count in `resource.format`. The PDF
+    keeps its first file name, smart-forms-case-study.pdf, because other pages and sites link to it.
+    The basis is Laramie's own presentation to the West Slope Colorado Oil & Gas Association (WSCOGA), August 2025, so
+    `asOf` stays at that month until the figures are updated: the challenges, the month 3, 6, and 9 milestones, the 33%, the 23,000+ forms,
+    the 50+ form types, and the quotes, which are credited by role. From the earlier study (February 2025): iPads and the
+    estimates. Estimated by Assetas: the hours and the $1.7M, so keep the word "estimated". Both are for one year:
+    16,776 hours x $100 is $1.7M. The 23,000+ counts every form, not only inspections. These figures are also on
+    /platform, /forms, /pricing, /trek, /compliance, /emissions, and /ghg, and the 33% on more pages: keep them in step.
+    Exhibit 3 is read off the dashboard chart in the presentation, to the nearest 100, against its total of 23,798;
+    "Other forms" is the rest. The bar widths (--w) are shares of the longest bar. The first quote is the same ellipsis
+    version as home and /ldar. -#}
+<section class="hero hero--light hero--tint hero--case" data-loop>
   <div class="container">
-    <h1 class="headline-run">Laramie Energy took its field crews off paper. <span>Inspections, maintenance tickets, and incident reports, offline in Trek, in nine months.</span></h1>
+    <h1 class="headline-run">Laramie Energy took its field crews off paper. <span>Digital inspections, maintenance tickets, environmental compliance, and incident reports. Offline in Trek and in nine months.</span></h1>
+    <div class="resource-get" data-pdf-title="{{ resource.cover }}" data-as-of="{{ resource.asOf }}" data-kind="{{ resource.kind }}">
+      <dl class="resource-meta">
+        <div><dt>Client</dt><dd>Laramie Energy, a midsize upstream operator in Colorado's Piceance Basin</dd></div>
+        <div><dt>Scope</dt><dd>Digital field with automated workflows, escalations, and rich-format data capture at the source</dd></div>
+        <div><dt>Timeline</dt><dd>Nine months in three phases: configuration, testing, and roll-out</dd></div>
+      </dl>
+      <div class="button-row">
+        <a class="button" href="{{ resource.pdf }}">Download the PDF&nbsp;&#8599;</a>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section section--flush-top">
+<section class="section">
   <div class="container">
-    <h2 class="visually-hidden">Results</h2>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">24,800</p><p>inspections in one year</p></li>
-      <li><p class="stat">33%</p><p>less field inspection time</p></li>
-      <li><p class="stat">16,776</p><p>hours saved</p></li>
-      <li><p class="stat">$1.7M</p><p>labor savings over three years, at $100 an hour fully burdened</p></li>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The story in brief. <span>What was wrong, what changed, and what it's worth.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>The problem</h3><p>State forms were filled in by hand, from paper and Excel files. Deadlines ran on email, and asset records on spreadsheets.</p></li>
+      <li><h3>The solution</h3><p>Pre-filled forms in Trek, tasks and notifications that track the deadlines, and one asset hierarchy behind them.</p></li>
+      <li><h3>The result</h3><p>Field inspections and forms take 33% less time. That's an estimated 16,776 hours and $1.7 million in labor a year.</p></li>
     </ul>
-    <p class="stat-source">Laramie Energy, Smart Forms case study, February 2025</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container split">
     <div>
-      <h2 class="headline-run">Paper set the pace. <span>A Colorado operator in the Piceance Basin could not see which inspections were done.</span></h2>
+      <h2 class="headline-run">The challenge: state forms, filled in by hand. <span>Email kept the deadlines, and spreadsheets kept the assets.</span></h2>
+      <p>Laramie Energy reports to the Colorado Energy &amp; Carbon Management Commission (ECMC). Its own team named the problems they wanted to fix:</p>
       <ul class="checklist">
-        <li>Limited visibility into inspection completion and asset status</li>
-        <li>Informal communication that left compliance gaps</li>
-        <li>Paper records open to loss and error</li>
-        <li>No accurate account of labor time or workload</li>
+        <li>Significant time spent filling in ECMC forms by hand</li>
+        <li>Field data on paper, or in Excel files that didn't match</li>
+        <li>Regulatory deadlines tracked by email, with a higher risk of missing one</li>
+        <li>Equipment locations, yard inventory, and route assignments in spreadsheets</li>
+        <li>No overall view of any of it</li>
       </ul>
     </div>
     <figure class="photo-card photo-card--wide" style="--focus: 80% 50%">
@@ -51,17 +79,87 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section" data-pdf-break>
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Nine months, in three phases. <span>Forms and the asset registry first, then visibility, then automation.</span></h2>
+      <h2 class="headline-run">The approach: in use within two months. <span>Over nine months, one manual process after another moved onto the platform.</span></h2>
     </div>
-    <dl class="spec-sheet">
-      <div class="spec-row"><dt>Month 2<span>Laying the foundation</span></dt><dd>A central asset registry, SCADA and production system integrations, an offline document library, paper inspections converted to dispatched forms, and standard field workflows.</dd></div>
-      <div class="spec-row"><dt>Month 6<span>Extending visibility and control</span></dt><dd>Asset-data upkeep, variance-based well production analytics for operations leadership, and mobile maintenance tickets with assignment and tracking.</dd></div>
-      <div class="spec-row"><dt>Month 9<span>Automation and assurance</span></dt><dd>Validation and completeness checks, automated reporting to the state regulator, and emissions calculations moved to the back end.</dd></div>
-    </dl>
-    <p class="chapter-links"><a class="text-action" href="/forms">Smart Forms</a><a class="text-action" href="/tasks">Tasks</a><a class="text-action" href="/trek">Trek</a><a class="text-action" href="/workflows">Workflows</a><a class="text-action" href="/compliance">Compliance</a><a class="text-action" href="/emissions">Emissions</a></p>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Forms that arrive filled in</h3><p>Paper forms became digital ones, pre-filled with what Assetas already knows. Crews finish them on iPads in Trek, with or without a signal.</p></li>
+      <li><h3>Follow-up that routes itself</h3><p>A value outside its range, or another trigger, sends the notification and starts the follow-up. Email traffic dropped significantly.</p></li>
+      <li><h3>Reporting without retyping</h3><p>Form 17 data goes to ECMC directly from the record. Nobody enters it a second time.</p></li>
+    </ul>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 1</b> Forms came first, then assets and air data, then maintenance.</figcaption>
+      <dl class="spec-sheet">
+        <div class="spec-row"><dt>Month 3<span>Forms and integrations</span></dt><dd>SCADA and production accounting integrations, paper forms converted to pre-filled digital ones, automated workflows, tasks, and notifications, and an offline document library.</dd></div>
+        <div class="spec-row"><dt>Month 6<span>Assets and air data</span></dt><dd>A full asset hierarchy, custom health and safety forms, and lost-production analysis by area for field and office teams. Air regulatory metrics moved from a spreadsheet to a back-end calculation.</dd></div>
+        <div class="spec-row"><dt>Month 9<span>Inventory and maintenance</span></dt><dd>A field-inventory tool that updates equipment in batches, and automation and maintenance tickets with follow-up actions.</dd></div>
+      </dl>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 2</b> Each manual process has a direct replacement.</figcaption>
+      <div class="rule-table" tabindex="0" role="region" aria-label="Laramie Energy's processes before and after Assetas">
+        <table>
+          <thead><tr><th scope="col">Process</th><th scope="col">Before</th><th scope="col">With Assetas</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Field data</th><td>Paper and Excel files</td><td>Pre-filled forms, completed offline in Trek</td></tr>
+            <tr><th scope="row">Deadlines and follow-up</th><td>Email</td><td>Automated tasks and notifications</td></tr>
+            <tr><th scope="row">Assets and inventory</th><td>Spreadsheets</td><td>One hierarchy, updated from the field</td></tr>
+            <tr><th scope="row">Air metrics</th><td>A spreadsheet</td><td>Calculated automatically</td></tr>
+            <tr><th scope="row">Visibility</th><td>No overall view</td><td>Dashboards set up for each person</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" data-pdf-break>
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">The impact: a third less time on forms. <span>Across more than 23,000 forms a year, the time adds up.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">23,000+</p><p>digital forms submitted in one year</p></li>
+      <li><p class="stat">33%</p><p>less time on field inspections and forms</p></li>
+      <li><p class="stat">16,776</p><p>hours saved a year, estimated</p></li>
+      <li><p class="stat">$1.7M</p><p>estimated labor savings a year, at $100 an hour fully burdened</p></li>
+    </ul>
+    <p class="stat-source">Forms and time: Laramie Energy, presentation to the West Slope Colorado Oil &amp; Gas Association, August 2025. Hours and labor savings: Assetas estimate.</p>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 3</b> Bradenhead forms and leak inspections are more than half of the total.</figcaption>
+      <ul class="count-bars">
+        <li><span>Bradenhead</span><i style="--w: 100%"></i><b>8,400</b><small>35%</small></li>
+        <li><span>AVO and LDAR</span><i style="--w: 64%"></i><b>5,400</b><small>23%</small></li>
+        <li><span>Blowdowns</span><i style="--w: 29%"></i><b>2,400</b><small>10%</small></li>
+        <li><span>State forms</span><i style="--w: 17%"></i><b>1,400</b><small>6%</small></li>
+        <li><span>Maintenance</span><i style="--w: 10%"></i><b>800</b><small>3%</small></li>
+        <li><span>Other forms</span><i style="--w: 64%"></i><b>5,400</b><small>23%</small></li>
+      </ul>
+      <p class="exhibit-note">Forms submitted in the 365 days before the August 2025 presentation, 23,798 in all. Counts by type are read from Laramie's dashboard chart and rounded to the nearest 100. State forms are those labeled COGCC, the commission's former name.</p>
+    </figure>
+    <figure class="exhibit">
+      <figcaption><b>Exhibit 4</b> One platform now carries regulatory, safety, and operational work.</figcaption>
+      <div class="rule-table" tabindex="0" role="region" aria-label="How Laramie Energy uses Assetas today">
+        <table>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Today</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Forms in use</th><td>More than 50, for regulatory, safety, and operational data</td></tr>
+            <tr><th scope="row">Forms dispatched</th><td>About 2,000 a month</td></tr>
+            <tr><th scope="row">Adoption</th><td>High, among employees and contractors</td></tr>
+            <tr><th scope="row">State reporting</th><td>Form 17 data sent to ECMC directly</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </figure>
+    <div class="split split--top exhibit-text">
+      <h3 class="headline-run">The estimate counts labor only. <span>The rest is real, but harder to price.</span></h3>
+      <div>
+        <p>The $1.7 million is one year of saved time: 16,776 hours at a fully burdened $100 an hour. It covers field inspections and nothing else.</p>
+        <p>Better asset data, clearer accountability, and lower compliance risk also have value. We left them out of the figure because we can't put a dollar amount on them.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -71,10 +169,44 @@ cta:
     <figure class="story-quote story-quote--wide">
       <div class="story-glass">
         <blockquote>“[Assetas] has … made it much easier to stay ahead of <em>ever-changing regulations</em>.”</blockquote>
-        <figcaption>Laramie Energy, Colorado</figcaption>
+        <figcaption>Regulatory Specialist, Laramie Energy</figcaption>
       </div>
     </figure>
-    <p class="chapter-links"><a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Download the Laramie Energy case study&nbsp;↗</a></p>
+    <div class="split split--top exhibit-text story-quote-pair">
+      <figure class="story-quote story-quote--plain">
+        <div class="story-glass">
+          <blockquote>“One of the key benefits of having Assetas is the <em>time savings</em> we have seen with the use of forms and reports … this has allowed myself and my team to become more efficient in many aspects of our roles.”</blockquote>
+          <figcaption>Production Foreman, Laramie Energy</figcaption>
+        </div>
+      </figure>
+      <figure class="story-quote story-quote--plain">
+        <div class="story-glass">
+          <blockquote>“Assetas has helped develop a <em>simple and clean way</em> to report safety and environmental related issues and/or incidents helping the team improve overall communication and follow-up.”</blockquote>
+          <figcaption>Safety Coordinator, Laramie Energy</figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What other operators can take from it. <span>Four lessons that carry to other basins.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--fours">
+      <li><h3>Start with the forms</h3><p>Convert what crews fill in most. Laramie's team was using the system within two months.</p></li>
+      <li><h3>Then fix the asset record</h3><p>Tie every form to one asset hierarchy, and let crews update it from the field.</p></li>
+      <li><h3>Report from the record</h3><p>State forms and air calculations can run from data the field already captured.</p></li>
+      <li><h3>Hand over the tools</h3><p>Laramie is moving toward building its own forms and reports.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--notes">
+  <div class="container">
+    <p class="chapter-links"><a class="text-action" href="/forms">Smart Forms</a><a class="text-action" href="/tasks">Tasks</a><a class="text-action" href="/trek">Trek</a><a class="text-action" href="/workflows">Workflows</a><a class="text-action" href="/bradenhead">Bradenhead</a><a class="text-action" href="/emissions">Emissions</a></p>
+    <p class="disclaimer"><strong>For information only. Not legal, regulatory, engineering, or consulting advice.</strong> This case study describes one client's work with Assetas, with figures as of August 2025. Results depend on your sites, your forms, and your scope.</p>
   </div>
 </section>
 

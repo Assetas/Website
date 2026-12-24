@@ -1,4 +1,4 @@
-// Guides in the Resources menu, and /asset-data-quality-case-study, as downloadable PDFs: prints each guide's built page, as the reader sees it, into the
+// Guides in the Resources menu, and the case studies with a PDF (/asset-data-quality-case-study and /laramie-energy-case-study), as downloadable PDFs: prints each guide's built page, as the reader sees it, into the
 // PDF its download panel links to (src/static/files/<name>.pdf), so the page and the PDF never drift apart.
 //
 // Usage: npm run build && node tools/resource-pdf.mjs [--png <dir>] <slug> [slug ...]
@@ -81,7 +81,8 @@ figure.exhibit { break-inside: auto; margin-top: 28px !important; }
 .exhibit > figcaption { break-after: avoid; break-inside: avoid; }
 .exhibit .spec-row { padding: 7px 0 !important; break-inside: avoid; }
 .exhibit .oneof, .exhibit .rule-table, figure.exhibit:has(.rule-table) { break-inside: avoid !important; }
-.exhibit + .exhibit-text { margin-top: 26px !important; }
+.exhibit + .exhibit-text { margin-top: 26px !important; break-inside: avoid; }
+.exhibit-text h3 { break-after: auto; }  /* beside its text, not over it: "avoid" would push the pair to the next page */
 .chapter-links + .disclaimer { margin-top: 20px !important; }
 body:has(.exhibit) :is(.note-ref, .chapter-links) { margin-top: 14px !important; }
 body:has(.exhibit) .section:has(.disclaimer) { padding-bottom: 0 !important; }
