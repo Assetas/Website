@@ -9,7 +9,7 @@ resource:
   cover: "Reliability engineering for upstream & midstream"
   question: "Why does the same part keep failing?"
   asOf: "December 2026"
-  format: "PDF, 15 pages"
+  format: "PDF, 16 pages"
   covers: "Midsize E&P and midstream fleets: wells, compressors, pumps, and gas plants"
   pdf: /static/files/reliability-engineering-guide.pdf
   related: ["/water-reliability", "/digital-inspection-program", "/pipeline-integrity-register"]
@@ -110,7 +110,8 @@ cta:
     Wording: plain, operator to operator (Dec 2026). Trade terms stay (MTBF, P-F interval, Weibull, run to failure, bad
     actor); the source's consultant terms don't: say maintenance plan, operating limits, reports, and roles.
     Order: hero with the guide's cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
-    the `article` front matter, its studies read Dec 24, 2026); principles; what the design decides (two availabilities);
+    the `article` front matter, its studies read Dec 24, 2026); principles; what the design decides (a 1,000-hour uptime
+    timeline that works out each acronym, its 54-hour outage the one the downtime bar splits; the two availabilities);
     roadmap (Gantt and the ten phases); first 30 days; failure coding (close-out sequence and a worked record); the
     downtime bar; a plan for each asset (five questions and the class table); operating limits; spares and response;
     reports; analysis (Weibull, pooling chart, tool boundary); roles; twelve-month checklist; risks; which system holds what;
@@ -151,12 +152,53 @@ cta:
   </div>
 </section>
 
-<section class="section" id="ceiling">
+<section class="section" id="ceiling" data-pdf-break>
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">The design sets the best you can get. <span>Two availability numbers tell you whether the problem is the equipment or how fast you get it running again.</span></h2>
     </div>
-    <ul class="formulas">
+    <figure class="uptime" data-play-once>
+      <p class="figure-title">Where the letters come from: one injection pump over 1,000 hours</p>
+      <div class="uptime-chart" role="img" aria-label="A 1,000-hour timeline. The pump runs 470 hours, stops 6 hours for planned maintenance, runs another 470 hours, then fails and is down 54 hours. MTBF covers the 940 running hours before the failure. MTBM covers each 470-hour run. The 54 hours down split into 6 to detect, 14 to approve, 28 waiting for the part, and 6 to repair. Only the last 6 are MTTR.">
+        <p class="uptime-span uptime-span--all"><span><b>MTBF</b> 940 h running</span></p>
+        <div class="uptime-spans">
+          <p class="uptime-span" style="--h: 470"><span><b>MTBM</b> 470 h</span></p>
+          <p class="uptime-span" style="--h: 470"><span><b>MTBM</b> 470 h</span></p>
+        </div>
+        <div class="uptime-bar">
+          <span class="uptime-run" style="--h: 470; --i: 0">Running</span>
+          <span class="uptime-stop mdt-seg--repair" style="--h: 6; --i: 1"></span>
+          <span class="uptime-run" style="--h: 470; --i: 2">Running</span>
+          <span class="uptime-down" style="--h: 54; --i: 3"></span>
+        </div>
+        <div class="uptime-zoom">
+          <span class="uptime-planned">Planned stop, 6 h</span>
+          <span class="uptime-failed">Failure, 54 h down</span>
+        </div>
+        <div class="mdt-bar">
+          <span class="mdt-seg mdt-seg--detect" style="--h: 6; --i: 4"><b><i>t</i><sub>detect</sub></b><span>6 h <em>to find it</em></span></span>
+          <span class="mdt-seg mdt-seg--admin" style="--h: 14; --i: 5"><b><i>t</i><sub>admin</sub></b><span>14 h <em>to approve it</em></span></span>
+          <span class="mdt-seg mdt-seg--logistics" style="--h: 28; --i: 6"><b><i>t</i><sub>logistics</sub></b><span>28 h <em>to get the part</em></span></span>
+          <span class="mdt-seg mdt-seg--repair" style="--h: 6; --i: 7"><b>MTTR</b><span>6 h <em>to repair it</em></span></span>
+        </div>
+        <ul class="mdt-key uptime-legend">
+          <li style="--key: var(--color-dark)"><b><i>t</i><sub>detect</sub></b>To find it</li>
+          <li style="--key: var(--color-brand-muted)"><b><i>t</i><sub>admin</sub></b>To approve it</li>
+          <li style="--key: var(--color-amber)"><b><i>t</i><sub>logistics</sub></b>To get the part</li>
+          <li style="--key: var(--color-brand)"><b>MTTR</b>To repair it</li>
+        </ul>
+      </div>
+      <dl class="uptime-terms">
+        <div><dt><b>MTBF</b> Mean time between failures</dt><dd>940 h running ÷ 1 failure = <b>940 h</b></dd></div>
+        <div><dt><b>MTTR</b> Mean time to repair</dt><dd>6 h of repair ÷ 1 failure = <b>6 h</b></dd></div>
+        <div class="is-result"><dt><b>A<sub>i</sub></b> Inherent availability</dt><dd>940 ÷ (940 + 6) = <b>99.4%</b></dd></div>
+        <div><dt><b>MTBM</b> Mean time between maintenance</dt><dd>940 h running ÷ 2 stops = <b>470 h</b></dd></div>
+        <div><dt><b>MDT</b> Mean downtime</dt><dd>(6 h + 54 h) ÷ 2 stops = <b>30 h</b></dd></div>
+        <div class="is-result"><dt><b>A<sub>o</sub></b> Operational availability</dt><dd>470 ÷ (470 + 30) = <b>94.0%</b></dd></div>
+      </dl>
+      <figcaption>An example, drawn to scale. Same pump, same 1,000 hours. The first three count only the failure and its repair. The next three count every stop and all the waiting, and come out about five points lower.</figcaption>
+    </figure>
+    <ul class="formulas formulas--pairs" style="margin-top: var(--space-3)">
       <li>
         <h3>Inherent availability</h3>
         <p class="formula-eq"><i>A<sub>i</sub></i> = <span class="frac"><span>MTBF</span><span>MTBF + MTTR</span></span></p>
