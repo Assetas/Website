@@ -10,6 +10,7 @@ cta:
   text: "Thirty minutes on one sample, and everything that reads it."
   second: { button: "See the platform", url: "/platform" }
 ---
+{% from "partials/shot.njk" import shot %}
 {#- In the Platform menu as Analysis (menu/analysis.svg), with an art card on home's platform rail and the /assets
     story rail and a plain card on /platform.
     Analyses: lab and instrument results for gas, soil, water, and waste samples, on the asset or site they describe.
@@ -142,8 +143,9 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- Sampling workflow, in the approach block (as /pha and /ghg) over a lab photo (Unsplash photo-1583912372325-0c5be28e3590, shared with /remediation), a screen
-        or picture per step: the outfall monitoring task on /tasks, then in Trek, and its outfall photo. The steps are the workflow
+    {#- Sampling workflow, in the approach block (as /pha and /ghg) over a lab photo (Unsplash photo-1583912372325-0c5be28e3590, shared with /remediation), a picture
+        per step: one sample followed from the calendar to the lab in drawn cards (sample data: Dry Creek Pad, sampling point 2, WS-2614), with the
+        outfall photo from /trek at step 4. Keep the cards' dates and readings in step with each other. The steps are the workflow
         Assetas gave for this page: pre-drill surface water sampling from the requirement to the lab result. -#}
     <div class="approach approach--tight">
       <div class="approach-lead">
@@ -154,15 +156,15 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>The requirement goes on the calendar. <span>On the <a class="text-link" href="/compliance">compliance calendar</a> before the rig arrives.</span></h3></div>
-          <div class="approach-art approach-art--screen"><img src="/static/img/home/flow/compliance-requirement.webp" srcset="/static/img/home/flow/compliance-requirement-800.webp 800w, /static/img/home/flow/compliance-requirement.webp 1504w" sizes="(max-width: 47.99rem) 70vw, 416px" width="1504" height="1499" loading="lazy" alt="Requirement I.A.1. Condensate tank batteries eligibility: an operational limit from 2025-07-23, with one limit, a rolling 12-month VOC total of at most 4.20 tons a year that opens a corrective action task, and two associated assets."></div>
+          <div class="approach-art">{{ shot(shots.samplingRequirement) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>A task goes to the sampler. <span>One <a class="text-link" href="/tasks">task</a> per sampling point, with a due date.</span></h3></div>
-          <div class="approach-art approach-art--screen"><img src="/static/img/tasks/task-outfall-monitoring.webp" width="848" height="1080" loading="lazy" alt="An inspection task in Assetas, conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, normal priority, in progress, due 2026-12-03, with the Stormwater Construction Inspection form attached, the Manager, Environmental Services (a contractor) as reviewer, and Roberts, Jane (staff) as primary assignee."></div>
+          <div class="approach-art">{{ shot(shots.samplingTask) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>The field data goes on the task. <span>Location, time, pH, and turbidity, in <a class="text-link" href="/trek">Trek</a>.</span></h3></div>
-          <div class="approach-art approach-art--screen"><img src="/static/img/trek/shift-task.webp" width="760" height="1417" loading="lazy" alt="Trek task: conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, due 12/3/2026, normal priority, in progress, an inspection 830 miles away, with the Manager, Environmental Services as reviewer and Roberts, Jane as primary assignee, its Stormwater Construction Inspection form to fill out, a photo button, and a Close out task button."></div>
+          <div class="approach-art">{{ shot(shots.samplingField) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Every grab gets its sample ID. <span>Trek labels it and keeps its chain of custody.</span></h3></div>
@@ -170,7 +172,7 @@ cta:
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>The lab result joins the field record. <span>The sample ID links them.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.samplingResult) }}</div>
         </li>
       </ol>
     </div>

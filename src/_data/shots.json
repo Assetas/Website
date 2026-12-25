@@ -708,5 +708,121 @@
       ]
     ],
     "note": "Tracked from SCADA streams and field events as they arrive."
+  },
+  "samplingRequirement": {
+    "alt": "Pre-drill water sampling on the compliance calendar, upcoming, at Dry Creek Pad: three sampling points, samples due Nov 17, before the rig arrives Nov 24.",
+    "bar": "Compliance calendar · November",
+    "title": "Pre-drill water sampling",
+    "sub": "Dry Creek Pad",
+    "pill": [
+      "Upcoming",
+      "now"
+    ],
+    "rows": [
+      [
+        "Sampling points",
+        "3"
+      ],
+      [
+        "Samples due",
+        "Nov 17",
+        "now"
+      ],
+      [
+        "Rig arrives",
+        "Nov 24"
+      ]
+    ]
+  },
+  "samplingTask": {
+    "alt": "Task for sampling point 2 at Dry Creek Pad, assigned to M. Ortega: pre-drill water sampling, due Nov 17, with its form attached.",
+    "bar": "Task · Pre-drill water sampling",
+    "title": "Sampling point 2",
+    "sub": "Dry Creek Pad",
+    "pill": [
+      "Assigned",
+      "now"
+    ],
+    "rows": [
+      [
+        "Assigned to",
+        "M. Ortega",
+        "ok"
+      ],
+      [
+        "Due",
+        "Nov 17",
+        "now"
+      ],
+      [
+        "Form",
+        "Water sampling"
+      ]
+    ]
+  },
+  "samplingField": {
+    "alt": "Field data for sampling point 2 in Trek, saved offline: location 39.97, -108.21, collected Nov 14 at 10:20 AM, pH 7.4, and turbidity 3.2 NTU.",
+    "bar": "Trek · Water sampling",
+    "title": "Sampling point 2",
+    "sub": "Dry Creek Pad · offline",
+    "pill": [
+      "Saved",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Location",
+        "39.97, -108.21"
+      ],
+      [
+        "Time",
+        "Nov 14 · 10:20 AM"
+      ],
+      [
+        "pH",
+        "7.4"
+      ],
+      [
+        "Turbidity",
+        "3.2 NTU"
+      ]
+    ]
+  },
+  "samplingResult": {
+    "alt": "Water sample WS-2614 from sampling point 2 at Dry Creek Pad, with its field record and lab result linked by sample ID: collected Nov 14 at 10:20 AM, pH 7.4, turbidity 3.2 NTU, chloride 18 mg/L, and benzene below the 0.5 µg/L reporting limit.",
+    "bar": "Water analysis · WS-2614",
+    "title": "Sampling point 2",
+    "sub": "Dry Creek Pad",
+    "pill": [
+      "Linked",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Sample ID",
+        "WS-2614",
+        "ok"
+      ],
+      [
+        "Collected",
+        "Nov 14 · 10:20 AM"
+      ],
+      [
+        "pH",
+        "7.4"
+      ],
+      [
+        "Turbidity",
+        "3.2 NTU"
+      ],
+      [
+        "Chloride",
+        "18 mg/L"
+      ],
+      [
+        "Benzene",
+        "< 0.5 µg/L"
+      ]
+    ]
   }
 }
