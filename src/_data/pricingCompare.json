@@ -21,7 +21,7 @@
           "rows": [
             {
               "title": "GHG Reporting",
-              "body": "A prebuilt subpart W and subpart C program on top of your tier's calculations, ready for e-GGRT.",
+              "body": "Subpart W and subpart C, ready for e-GGRT.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -31,7 +31,7 @@
             },
             {
               "title": "Leak Detection & Repair",
-              "body": "Survey rounds, repair clocks, and Delay of Repair on one record.",
+              "body": "Surveys, repair clocks, and Delay of Repair.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -41,7 +41,7 @@
             },
             {
               "title": "Remediation",
-              "body": "Release sites from spill report to closure, with lab results against cleanup standards.",
+              "body": "Release sites from spill report to closure.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -61,7 +61,7 @@
             },
             {
               "title": "Stormwater",
-              "body": "BMP inspections by permit, with corrective actions routed by due date.",
+              "body": "BMP inspections and fixes, by permit.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -78,7 +78,7 @@
           "rows": [
             {
               "title": "Asset Data Standards",
-              "body": "One reference data library for each class's attributes and units.",
+              "body": "One reference data library for every class.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -88,7 +88,7 @@
             },
             {
               "title": "Capital Planning",
-              "body": "Condition, criticality, and book value ranked into a replacement plan.",
+              "body": "Condition, criticality, and book value, ranked.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -98,7 +98,7 @@
             },
             {
               "title": "Pipeline Integrity",
-              "body": "Valves, crossings, test stations, and anodes on 49 CFR 192 and 195 intervals.",
+              "body": "Components on 49 CFR 192 and 195 intervals.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -118,7 +118,7 @@
             },
             {
               "title": "Well Integrity",
-              "body": "Bradenhead monitoring and annual tests under ECMC Rule 419, prepared as Form 17 data.",
+              "body": "Bradenhead tests under ECMC Rule 419.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -135,7 +135,7 @@
           "rows": [
             {
               "title": "Health & Safety",
-              "body": "Incidents classified under OSHA 1904, with Forms 300, 300A, and 301.",
+              "body": "Incidents under OSHA 1904, with Forms 300, 300A, and 301.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -145,7 +145,7 @@
             },
             {
               "title": "Management of Change",
-              "body": "Change requests and approvals under 1910.119(l), locked on close.",
+              "body": "Requests and approvals under 1910.119(l).",
               "tiers": [
                 "no",
                 "Add-on",
@@ -155,7 +155,7 @@
             },
             {
               "title": "Process Hazard Analysis",
-              "body": "Checklist sessions, recommendations to closure, and five-year revalidation.",
+              "body": "Checklist sessions through five-year revalidation.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -165,7 +165,7 @@
             },
             {
               "title": "Safety Equipment",
-              "body": "Inspections, bump tests, calibrations, and fit tests by due date.",
+              "body": "Inspections, tests, and calibrations by due date.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -176,7 +176,7 @@
           ]
         }
       ],
-      "intro": "Each program comes prebuilt: its workflows, forms, and regulatory logic, ready to use as it is or adjusted to your input. Trek is included. Each program is a flat annual fee, whatever your user count."
+      "intro": "Each program comes prebuilt, with Trek, at a flat annual fee whatever your user count."
     },
     {
       "name": "Asset record",
@@ -188,7 +188,7 @@
           "rows": [
             {
               "title": "Asset registry",
-              "body": "Hierarchy, condition, location, and depreciation, with barcode, QR, and RFID tags.",
+              "body": "Hierarchy, condition, location, and depreciation, with scannable tags.",
               "tiers": [
                 "yes",
                 "yes",
@@ -197,7 +197,7 @@
             },
             {
               "title": "Attributes & linked assets",
-              "body": "Ready-made attributes per asset class, and links between related assets.",
+              "body": "Ready-made attributes by class, and linked assets.",
               "tiers": [
                 "yes",
                 "yes",
@@ -206,7 +206,7 @@
             },
             {
               "title": "One data model",
-              "body": "Every record links to the asset it describes, on one schema.",
+              "body": "Every record links to its asset.",
               "tiers": [
                 "yes",
                 "yes",
@@ -224,7 +224,7 @@
             },
             {
               "title": "Documents",
-              "body": "Drawings, permits, photos, and manuals filed on the asset and versioned.",
+              "body": "Drawings, permits, and photos, versioned on the asset.",
               "tiers": [
                 "yes",
                 "yes",
@@ -234,7 +234,7 @@
             },
             {
               "title": "Contacts & companies",
-              "body": "Employees, crews, and vendors linked to their assets and work.",
+              "body": "Employees, crews, and vendors, linked to their work.",
               "tiers": [
                 "yes",
                 "yes",
@@ -252,7 +252,7 @@
             },
             {
               "title": "Open-format export",
-              "body": "Every record, at any time, not only at renewal.",
+              "body": "Every record, at any time.",
               "tiers": [
                 "yes",
                 "yes",
@@ -261,7 +261,7 @@
             },
             {
               "title": "Criticality & condition scoring",
-              "body": "Safety, operational, and regulatory impact set inspection frequency and priority.",
+              "body": "Scores that set inspection frequency and priority.",
               "tiers": [
                 "no",
                 "yes",
@@ -286,7 +286,7 @@
           "rows": [
             {
               "title": "Compliance obligations",
-              "body": "Permit and rule requirements mapped to sites, assets, and the exact citation.",
+              "body": "Requirements mapped to assets and citations.",
               "tiers": [
                 "yes",
                 "yes",
@@ -295,7 +295,7 @@
             },
             {
               "title": "Permit limits & deviations",
-              "body": "Title V and minor-source limits, rolling 12-month totals, and deviation records.",
+              "body": "Rolling 12-month totals and deviation records.",
               "tiers": [
                 "yes",
                 "yes",
@@ -304,7 +304,7 @@
             },
             {
               "title": "Sector requirement libraries",
-              "body": "Swap the rule set by sector on the same engine.",
+              "body": "A rule set for each sector.",
               "tiers": [
                 "yes",
                 "yes",
@@ -313,7 +313,7 @@
             },
             {
               "title": "Electronic reporting",
-              "body": "Agency formats for EPA e-GGRT, state inventories, and other portals.",
+              "body": "Formats for EPA e-GGRT, state inventories, and other portals.",
               "tiers": [
                 "no",
                 "yes",
@@ -329,7 +329,7 @@
           "rows": [
             {
               "title": "Telemetry",
-              "body": "Sensor and instrument readings on the asset, for meter-based PMs and emissions.",
+              "body": "Sensor readings on the asset, for PMs and emissions.",
               "tiers": [
                 "no",
                 "no",
@@ -338,7 +338,7 @@
             },
             {
               "title": "Reading quality flags",
-              "body": "Mark a reading estimated, an error, or overridden; the original stays.",
+              "body": "Mark or override a reading; the original stays.",
               "tiers": [
                 "no",
                 "no",
@@ -359,7 +359,7 @@
           "rows": [
             {
               "title": "Custom forms",
-              "body": "Inspections and checklists with photos, GPS, signatures, and asset pick lists.",
+              "body": "Inspections with photos, GPS, and signatures.",
               "tiers": [
                 "1 form",
                 "yes",
@@ -368,7 +368,7 @@
             },
             {
               "title": "Conditional logic",
-              "body": "Follow-up questions appear only when an answer calls for them.",
+              "body": "Follow-up questions appear when needed.",
               "tiers": [
                 "yes",
                 "yes",
@@ -377,7 +377,7 @@
             },
             {
               "title": "Validation rules",
-              "body": "Required fields and allowed ranges checked as entries are made.",
+              "body": "Required fields and allowed ranges.",
               "tiers": [
                 "yes",
                 "yes",
@@ -386,7 +386,7 @@
             },
             {
               "title": "Versions pushed to the field",
-              "body": "Each change saves a version and reaches everyone who fills in the form.",
+              "body": "Each change reaches every device.",
               "tiers": [
                 "yes",
                 "yes",
@@ -395,7 +395,7 @@
             },
             {
               "title": "AI form builder",
-              "body": "Upload today's PDF, image, or spreadsheet and get a digital form.",
+              "body": "Upload a PDF, image, or spreadsheet, and get a form.",
               "tiers": [
                 "yes",
                 "yes",
@@ -404,7 +404,7 @@
             },
             {
               "title": "Translated forms",
-              "body": "Forms in many languages, with answers translated back for reports.",
+              "body": "Answers translated back for reports.",
               "tiers": [
                 "yes",
                 "yes",
@@ -413,7 +413,7 @@
             },
             {
               "title": "Public forms",
-              "body": "Opened from a QR code or link, with no login.",
+              "body": "Opened from a QR code, with no login.",
               "tiers": [
                 "yes",
                 "yes",
@@ -429,7 +429,7 @@
           "rows": [
             {
               "title": "Tasks",
-              "body": "Inspections, maintenance, and compliance actions, assigned and tracked to close.",
+              "body": "Work assigned and tracked to close.",
               "tiers": [
                 "yes",
                 "yes",
@@ -474,7 +474,7 @@
             },
             {
               "title": "Reviewer sign-off",
-              "body": "A named reviewer's sign-off on the form closes the task.",
+              "body": "A named reviewer closes the task.",
               "tiers": [
                 "yes",
                 "yes",
@@ -508,7 +508,7 @@
             },
             {
               "title": "Work orders",
-              "body": "Schedule, assign, and close out work with parts, labor, and photos.",
+              "body": "Schedule, assign, and close, with parts and labor.",
               "tiers": [
                 "no",
                 "no",
@@ -517,7 +517,7 @@
             },
             {
               "title": "Parts & inventory",
-              "body": "Stock by storage location, drawn down by the work orders that use it.",
+              "body": "Stock by location, drawn down by work orders.",
               "tiers": [
                 "no",
                 "no",
@@ -533,7 +533,7 @@
           "rows": [
             {
               "title": "Workflow rules",
-              "body": "No-code rules that route work, notify by email and SMS, and escalate.",
+              "body": "No-code rules that route, notify, and escalate.",
               "tiers": [
                 "no",
                 {
@@ -545,7 +545,7 @@
             },
             {
               "title": "Data quality checks",
-              "body": "Values that fail a check go to their owner before any report.",
+              "body": "Failed values go to their owner first.",
               "tiers": [
                 "no",
                 "no",
@@ -575,7 +575,7 @@
           "rows": [
             {
               "title": "Emissions calculations",
-              "body": "Criteria, HAP, and GHG by source, rolled up from unit to site.",
+              "body": "Criteria, HAP, and GHG, from unit to site.",
               "tiers": [
                 "yes",
                 "yes",
@@ -584,7 +584,7 @@
             },
             {
               "title": "Emission factors",
-              "body": "AP-42, GHG, criteria, and HAP factors and properties per asset.",
+              "body": "AP-42, GHG, criteria, and HAP factors per asset.",
               "tiers": [
                 "yes",
                 "yes",
@@ -593,7 +593,7 @@
             },
             {
               "title": "Calculation library",
-              "body": "No-code calculations with traceable inputs, from AP-42 and GHG libraries.",
+              "body": "No-code calculations with traceable inputs.",
               "tiers": [
                 "yes",
                 "yes",
@@ -602,7 +602,7 @@
             },
             {
               "title": "Point-in-time limits",
-              "body": "The limit in force on the date the work was done.",
+              "body": "The limit in force on the date of the work.",
               "tiers": [
                 "yes",
                 "yes",
@@ -628,7 +628,7 @@
           "rows": [
             {
               "title": "Reports",
-              "body": "No-code reports from source data, in tables, pivots, maps, calendars, and charts.",
+              "body": "No-code tables, pivots, maps, calendars, and charts.",
               "tiers": [
                 "5 reports",
                 "yes",
@@ -637,7 +637,7 @@
             },
             {
               "title": "Dashboards",
-              "body": "Live views by role, from field technician to corporate lead.",
+              "body": "Live views by role.",
               "tiers": [
                 "2 dashboards",
                 "yes",
@@ -664,7 +664,7 @@
             },
             {
               "title": "Public report links",
-              "body": "Chosen reports shared without login, limited to an IP allow list.",
+              "body": "Shared without login, limited to an IP allow list.",
               "tiers": [
                 "yes",
                 "yes",
@@ -703,7 +703,7 @@
             },
             {
               "title": "Report Assistant",
-              "body": "Type the report as a sentence; AI sets the source, filters, and sort.",
+              "body": "Type a sentence, and get the report.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -721,7 +721,7 @@
             },
             {
               "title": "Anomaly Assistant",
-              "body": "Drift and upsets flagged on every sensor, around the clock.",
+              "body": "Drift flagged on every sensor, around the clock.",
               "tiers": [
                 "no",
                 "no",
@@ -733,7 +733,7 @@
             },
             {
               "title": "Compliance Assistant",
-              "body": "A permit or rule broken into requirements and linked to assets.",
+              "body": "A permit broken into requirements, linked to assets.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -769,7 +769,7 @@
             },
             {
               "title": "AI controls",
-              "body": "AI runs only where you turn it on and never trains shared models.",
+              "body": "AI runs only where you turn it on.",
               "tiers": [
                 "yes",
                 "yes",
@@ -793,7 +793,7 @@
             },
             {
               "title": "ERP & production accounting",
-              "body": "One- or two-way sync of asset tags, cost, and allocations.",
+              "body": "One- or two-way sync.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -802,7 +802,7 @@
             },
             {
               "title": "GIS",
-              "body": "Spatial assets on a map, with geographic context on the record.",
+              "body": "Assets on a map.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -829,7 +829,7 @@
             },
             {
               "title": "API & webhooks",
-              "body": "A documented API and webhooks for building on the record.",
+              "body": "A documented API and webhooks.",
               "tiers": [
                 "no",
                 "Add-on",
@@ -874,7 +874,7 @@
             },
             {
               "title": "Audit trail",
-              "body": "Every create, edit, sync, and sign-off, with user, time, and prior value.",
+              "body": "Every change, with user, time, and prior value.",
               "tiers": [
                 "yes",
                 "yes",
@@ -910,7 +910,7 @@
             },
             {
               "title": "24/7 monitoring",
-              "body": "Continuous threat detection, and notice within 1 hour of a SEV-1 incident.",
+              "body": "Threat detection, and SEV-1 notice within 1 hour.",
               "tiers": [
                 "yes",
                 "yes",
@@ -919,7 +919,7 @@
             },
             {
               "title": "Role-based access",
-              "body": "Permissions by site and function, down to record and field.",
+              "body": "By site and function, down to the field.",
               "tiers": [
                 "no",
                 "yes",
@@ -928,7 +928,7 @@
             },
             {
               "title": "Security documentation",
-              "body": "Controls mapped to NIST SP 800-171 and 800-53, for vendor review.",
+              "body": "Controls mapped to NIST SP 800-171 and 800-53.",
               "tiers": [
                 "no",
                 "yes",
@@ -990,7 +990,7 @@
           "rows": [
             {
               "title": "Trek offline app",
-              "body": "Tasks, forms, and asset scans on iOS, Android, and Windows, without signal.",
+              "body": "Tasks, forms, and scans, without signal.",
               "tiers": [
                 "no",
                 {
@@ -1002,7 +1002,7 @@
             },
             {
               "title": "Device encryption & wipe",
-              "body": "Offline records encrypted on the device; lost devices wiped remotely.",
+              "body": "Encrypted on the device; lost devices wiped.",
               "tiers": [
                 "no",
                 {
@@ -1119,7 +1119,7 @@
           "rows": [
             {
               "title": "Implementation",
-              "body": "Account setup and configuration: on your own, or by us for a one-time fee.",
+              "body": "On your own, or by us for a one-time fee.",
               "tiers": [
                 "Self-directed",
                 "Optional",
@@ -1128,7 +1128,7 @@
             },
             {
               "title": "Data migration",
-              "body": "Load records with bulk import, or have us map and load them.",
+              "body": "Load it yourself, or have us do it.",
               "tiers": [
                 "Self-directed",
                 "Optional",

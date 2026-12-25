@@ -5,13 +5,13 @@
       "url": "/industry",
       "intro": {
         "title": "Built for the regulations you answer to",
-        "text": "Asset and compliance management for oil and gas, municipalities, defense, and infrastructure.",
+        "text": "Asset and compliance management for your sector.",
         "more": "All industries"
       },
       "children": [
         { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, tanks, and pipelines to PHMSA and EPA rules" },
         { "label": "Defense", "url": "/defense", "image": "/static/img/menu/defense.webp", "blurb": "Custody, condition, and location on every asset" },
-        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers on one asset model" },
+        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers" },
         { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, mains, and fleets, from condition to capital plan" }
       ]
     },
@@ -20,7 +20,7 @@
       "url": "/programs",
       "intro": {
         "title": "Programs for compliance and engineering",
-        "text": "Survey rounds, repair clocks, failure history, and capital plans, on the same record as your assets.",
+        "text": "Fourteen prebuilt programs on one asset record.",
         "more": "All programs"
       },
       "groups": ["Environmental", "Engineering", "Process safety & health"],
@@ -46,7 +46,7 @@
       "url": "/platform",
       "intro": {
         "title": "One platform for assets, field work, and compliance",
-        "text": "Every inspection, reading, and permit on the asset it belongs to.",
+        "text": "Every inspection, reading, and permit on its asset.",
         "more": "Platform overview"
       },
       "groups": ["Asset record", "Field & work", "Data & reporting", "Platform"],
@@ -74,7 +74,7 @@
       "url": "/resources",
       "intro": {
         "title": "Rule maps, registers, and field guides",
-        "text": "References for operations, engineering, and compliance teams, each with a PDF to keep.",
+        "text": "For operations, engineering, and compliance, each with a PDF.",
         "more": "All resources"
       },
       "children": [

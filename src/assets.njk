@@ -8,7 +8,7 @@ pageClass: page--spacious
 tour: true
 cta:
   heading: "See your asset list in one registry."
-  text: "Thirty minutes on the asset list you keep today, and the inspections, work orders, and permits behind it."
+  text: "Thirty minutes on the asset list you keep today."
   second: { button: "See the platform", url: "/platform" }
 videos: ["managing-assets"]
 ---
@@ -18,7 +18,7 @@ videos: ["managing-assets"]
 <section class="hero hero--light hero--stripes">
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">One registry for every asset. <span>Every inspection, work order, and environmental permit filed on the asset it covers.</span></h1>
+      <h1 class="headline-run">One registry for every asset. <span>Every inspection, work order, and permit on the asset it covers.</span></h1>
     </div>
     {#- Panel stack (.hero-screen--stack): the record screen with six smaller panels from the same asset record
         fading in and out slowly, one every 6 s, at one fixed spot over its lower left corner. Panels come from the same demo asset; re-export them with the screen. -#}
@@ -45,12 +45,12 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One asset list for operations, engineering, and compliance. <span>When each keeps its own copy, none of them agree.</span></h2>
+      <h2 class="headline-run">One asset list for every team. <span>The same record, so the numbers match.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Operations</h3><p>Crews can't inspect or repair an asset that isn't listed. Every inspection, reading, and work order files on the asset it covers.</p></li>
-      <li><h3>Engineering</h3><p>Reliability engineering starts with the registry. Failure history, runtime, and book value on each asset show what underperforms and what to replace.</p></li>
-      <li><h3>Compliance</h3><p>Regulators cite the asset: the tank, the engine, the outfall. If it isn't in the registry, its inspections aren't scheduled and its emissions aren't counted.</p></li>
+      <li><h3>Operations</h3><p>Crews find the asset, do the work, and the record updates.</p></li>
+      <li><h3>Engineering</h3><p>Failure history, runtime, and book value show what to repair or replace.</p></li>
+      <li><h3>Compliance</h3><p>Rules sit on the asset, so inspections get scheduled and emissions get counted.</p></li>
     </ul>
   </div>
 </section>
@@ -58,15 +58,15 @@ videos: ["managing-assets"]
 <section class="statement statement--photo">
   <img class="statement-photo" src="/static/img/assets/statement-turbine.webp" srcset="/static/img/assets/statement-turbine-800.webp 800w, /static/img/assets/statement-turbine-1200.webp 1200w, /static/img/assets/statement-turbine.webp 1920w" sizes="(max-width: 47.99rem) 90vw, 1440px" width="1920" height="1080" loading="lazy" alt="">
   <div class="container">
-    <p>No asset without a <em>record</em>.</p>
-    <p>An inspection, work order, or permit is only as good as the asset it's filed against.</p>
+    <p>A <em>record</em> for every asset.</p>
+    <p>Good inspections, work orders, and permits start there.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The asset record in 90 seconds. <span>Ten stops, from nameplate details to emissions and book value. Pick one to jump there.</span></h2>
+      <h2 class="headline-run">The asset record in 90 seconds. <span>Pick a stop to jump there.</span></h2>
     </div>
     {#- Chapter times (data-t, data-tour-end) were read from the cuts in managing-assets.mp4; re-time them if the video
         changes. The child pages' demo values come from the same video and telemetry-and-anomaly-detection.mp4. -#}
@@ -99,7 +99,7 @@ videos: ["managing-assets"]
     {#- Outcome: the 437th Maintenance Squadron's tool tracking figures, worded and credited as on /defense and /platform;
         its tools are assets on the registry, checked in and out against it. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every asset accounted for. <span>What changed when the US Air Force's 437th Maintenance Squadron tracked its tools on the registry.</span></h2>
+      <h2 class="headline-run">Every asset accounted for. <span>Results from the US Air Force's 437th Maintenance Squadron.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">92%</p><p>reduction in tool check-in transaction time</p><p class="stat-source">437th Maintenance Squadron, US Air Force</p></li>
@@ -174,7 +174,7 @@ videos: ["managing-assets"]
 <section class="section" id="record-deeper">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Everything else on the asset record. <span>Sensor data, environmental obligations, and engineering documents.</span></h2>
+      <h2 class="headline-run">Also on the asset record. <span>Sensor data, obligations, and documents.</span></h2>
     </div>
     {#- One card per Platform page but this one, in the Platform menu's order, with its menu icon and its nav.json blurb; the name and line sit inside
         the tile (.rail-card-body); the round arrow link sits in a notch cut from its corner. The art variants are styles, not topics. -#}
@@ -303,7 +303,7 @@ videos: ["managing-assets"]
             <img class="rail-card-icon" src="/static/img/icons/menu/ai.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Applied AI</h3>
-              <p>AI Assistants that run on governed, traceable history.</p>
+              <p>AI Assistants that work from a traceable history.</p>
             </div>
           </div>
           <a class="rail-card-go" href="/ai"><span class="visually-hidden">See Applied AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -333,7 +333,7 @@ videos: ["managing-assets"]
             <img class="rail-card-icon" src="/static/img/icons/menu/trek.svg#thin" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Trek</h3>
-              <p>Assetas in your pocket for field crews.</p>
+              <p>The field app for your crews, online or offline.</p>
             </div>
           </div>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

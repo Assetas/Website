@@ -7,7 +7,7 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See your valves, crossings, and anodes on one schedule."
-  text: "Thirty minutes on your component list, your CP surveys, and the intervals they run on."
+  text: "Thirty minutes on your components and their intervals."
 ---
 {#- Pipeline integrity program page (Program system), for pipeline and corrosion engineers at gathering and
     transmission operators. Order: poster hero; rule strip; why Assetas (plain-card rail, auto-advancing); the intervals
@@ -41,7 +41,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every component inside its interval. <span>Pipeline integrity software that ties each valve, crossing, test station, and anode to its PHMSA interval.</span></h2>
+      <h2 class="headline-run">Every component inside its interval. <span>Pipeline integrity software built on PHMSA's intervals.</span></h2>
     </div>
     {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
     <div class="rail rail--plain" role="group" aria-label="Why Assetas for pipeline integrity" data-rail-auto="4">
@@ -63,7 +63,7 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Both clocks tracked</h3>
-          <p>Calendar-year and maximum-interval deadlines run per component, so nothing lapses.</p>
+          <p>Calendar-year and maximum-interval deadlines run per component, so every interval stays current.</p>
           <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
@@ -86,13 +86,13 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Two deadlines on every component. <span>PHMSA sets a calendar-year rule and a maximum interval. The registry tracks both.</span></h2>
+      <h2 class="headline-run">Two deadlines on every component. <span>A calendar-year rule and a maximum interval.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">15 months</p><p>maximum between gas valve inspections, at least once each calendar year</p><p class="stat-source">49 CFR 192.745</p></li>
       <li><p class="stat">7½ months</p><p>maximum between hazardous liquid mainline valve inspections, twice each calendar year</p><p class="stat-source">49 CFR 195.420</p></li>
       <li><p class="stat">2½ months</p><p>maximum between rectifier checks, six times each calendar year</p><p class="stat-source">49 CFR 192.465(b)</p></li>
-      <li><p class="stat">39 months</p><p>maximum between atmospheric corrosion inspections of onshore pipe, at least every 3 calendar years</p><p class="stat-source">49 CFR 192.481</p></li>
+      <li><p class="stat">39 months</p><p>maximum between atmospheric corrosion inspections, at least every 3 calendar years</p><p class="stat-source">49 CFR 192.481</p></li>
     </ul>
   </div>
 </section>
@@ -104,7 +104,7 @@ cta:
     <div class="rail rail--cases" role="group" aria-label="Pipeline components">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Five kinds of component, five schedules. <span>Each one located on the line, with the test it owes and every reading behind it.</span></h2>
+          <h2 class="headline-run">Five kinds of component, five schedules. <span>Each with its test and its readings.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
@@ -124,23 +124,23 @@ cta:
       </ol>
       <ul class="rail-track" tabindex="0">
         <li class="case-slide" id="pi-cp">
-          <div class="case-copy"><h3>CP surveys against the criterion</h3><p>Pipe-to-soil on and instant-off potentials captured in <a class="text-link" href="/trek">Trek</a> at each test station, once each calendar year, and checked against your criterion, such as −850 mV, as they are saved.</p></div>
+          <div class="case-copy"><h3>CP surveys against the criterion</h3><p>Pipe-to-soil potentials in <a class="text-link" href="/trek">Trek</a>, once each calendar year, checked against your criterion, such as −850 mV.</p></div>
           <div class="case-art">{#- Stand-in photo (Unsplash photo-1693907986952-3cd372e4c9d8) until the real screen: CP survey: pipe-to-soil on and instant-off potentials by test station, readings less negative than −850 mV flagged -#}<img src="/static/img/pipeline-integrity/stand-in-buried-valves-excavation.webp" srcset="/static/img/pipeline-integrity/stand-in-buried-valves-excavation-800.webp 800w, /static/img/pipeline-integrity/stand-in-buried-valves-excavation.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 448px" width="1200" height="750" loading="lazy" alt="Blue-coated pipe and valves exposed in an excavation."></div>
         </li>
         <li class="case-slide" id="pi-rectifiers">
-          <div class="case-copy"><h3>Rectifiers and anodes before they fail</h3><p>Rectifier amperage and voltage six times a year, read on site or remotely. Anode output trended per bed, so a falling trend becomes a task before the potentials drop.</p></div>
+          <div class="case-copy"><h3>Rectifiers and anodes, read and trended</h3><p>Rectifiers read six times a year. A falling anode trend becomes a task.</p></div>
           <div class="case-art">{#- Stand-in photo (Unsplash photo-1612438137269-70c848e102e1) until the real screen: Rectifier readings and galvanic anode output trend with a replacement task -#}<img src="/static/img/pipeline-integrity/stand-in-pipe-in-trench.webp" width="1200" height="750" loading="lazy" alt="Crew members working on a coated steel pipe laid in a trench."></div>
         </li>
         <li class="case-slide" id="pi-valves">
-          <div class="case-copy"><h3>Valves operated on time</h3><p>Each valve's inspection and partial operation, with its position and condition, due by calendar year and maximum interval: 15 months for gas, 7½ for liquid mainline valves.</p></div>
+          <div class="case-copy"><h3>Valves operated on time</h3><p>Inspected and partially operated inside 15 months for gas, and 7½ for liquid mainline valves.</p></div>
           <div class="case-art">{#- Stand-in photo (Unsplash photo-1773186704394-919b2aa3179a) until the real screen: Valve inspection: partially operated, position, condition, next due -#}<img src="/static/img/pipeline-integrity/stand-in-gas-riser-valve.webp" width="1200" height="750" loading="lazy" alt="A yellow gas line riser with its valve beside a concrete wall."></div>
         </li>
         <li class="case-slide" id="pi-crossings">
-          <div class="case-copy"><h3>Crossings and casings</h3><p>Road, rail, and water crossings with their depth of cover, casing isolation checks, and line markers, each tied to its station number and photographed in place.</p></div>
+          <div class="case-copy"><h3>Crossings and casings</h3><p>Depth of cover, casing isolation, and line markers, by station number.</p></div>
           <div class="case-art">{#- Stand-in photo (Unsplash photo-1705694313748-c0f25c7e2ffd) until the real screen: Road crossing: depth of cover, casing isolation check, line markers -#}<img src="/static/img/pipeline-integrity/stand-in-petroleum-pipeline-marker.webp" width="1200" height="750" loading="lazy" alt="A petroleum pipeline warning marker on a post at the edge of a grassy right-of-way."></div>
         </li>
         <li class="case-slide" id="pi-atmospheric">
-          <div class="case-copy"><h3>Exposed pipe, every 3 years</h3><p>Soil-to-air interfaces, pipe supports, and spans inspected for atmospheric corrosion inside 39 months, with the coating repair that follows on the same record.</p></div>
+          <div class="case-copy"><h3>Exposed pipe, every 3 years</h3><p>Supports and spans inspected inside 39 months, with the coating repair on record.</p></div>
           <div class="case-art">{#- Stand-in photo (Unsplash photo-1714901423336-1884cd3fb50f) until the real screen: Atmospheric corrosion inspection at a pipe support, with a coating repair task -#}<img src="/static/img/pipeline-integrity/stand-in-pipelines-forest.webp" width="1200" height="750" loading="lazy" alt="Two large pipelines on supports through a forest corridor."></div>
         </li>
       </ul>
@@ -151,15 +151,15 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A low reading becomes a repair. <span>Workflow Automation opens the work and tracks the deadline.</span></h2>
+      <h2 class="headline-run">A low reading becomes a repair. <span>With its deadline tracked.</span></h2>
     </div>
     {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--formats.stat-row--start, as on /workflows): words, not stats, as on /industrial-hygiene. The
         6-month plan and 15-month completion are 192.465(d), onshore gas transmission only. -#}
     <ul class="stat-row stat-row--formats stat-row--start">
-      <li><p class="stat-word">Trigger</p><p>A pipe-to-soil potential less negative than your criterion, or a rectifier reading out of range.</p></li>
-      <li><p class="stat-word">Condition</p><p>Line type, segment, or test station. On onshore gas transmission, the remedial plan and permits are due within 6 months.</p></li>
-      <li><p class="stat-word">Action</p><p>A remedial task on the segment, the corrosion engineer notified, and a retest scheduled after the repair.</p></li>
-      <li><p class="stat-word">Escalation</p><p>Up to your integrity manager as the repair nears its deadline: before the next test, and on gas transmission within 15 months of the reading.</p></li>
+      <li><p class="stat-word">Trigger</p><p>A potential less negative than your criterion, or a rectifier out of range.</p></li>
+      <li><p class="stat-word">Condition</p><p>Line type, segment, or test station. Gas transmission plans and permits are due in 6 months.</p></li>
+      <li><p class="stat-word">Action</p><p>A repair task, the corrosion engineer notified, and a retest scheduled.</p></li>
+      <li><p class="stat-word">Escalation</p><p>Up to your integrity manager before the next test, or within 15 months on gas transmission.</p></li>
     </ul>
     <p><a class="text-action" href="/workflows">See Workflows</a></p>
   </div>
@@ -169,11 +169,11 @@ cta:
   <div class="container split split--top">
     <div>
       <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Records for the life of the line. <span>192.491 and 195.589 keep many corrosion records while the pipeline is in service. The registry files each on its component.</span></h2>
+        <h2 class="headline-run">Records for the life of the line. <span>As 192.491 and 195.589 ask.</span></h2>
       </div>
       <ul class="feature-runs feature-runs--stack">
-        <li><h3>One history per component</h3><p>Every survey, inspection, and repair at a test station or valve, across years and crews, on one timeline.</p></li>
-        <li><h3>Contractor data on your record</h3><p>Your CP contractor captures in Trek, or their survey export maps to your test stations.</p></li>
+        <li><h3>One history per component</h3><p>Every survey, inspection, and repair on one timeline.</p></li>
+        <li><h3>Contractor data on your record</h3><p>Your CP contractor captures in Trek, or exports their survey.</p></li>
         <li><h3>Ready for the PHMSA inspector</h3><p>Readings, criteria, and remedial actions export by line, segment, or date range.</p></li>
       </ul>
     </div>
@@ -187,11 +187,11 @@ cta:
   <div class="container">
     {#- A resource panel, as on /ldar: the pipeline integrity register (/pipeline-integrity-register, in the Resources menu) and its Excel register. Keep the as-of month in step with that page. -#}
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Know every interval and who enforces it. <span>Our register covers 49 CFR 192 and 195, the federal gathering rules, and seven oil states, as of December 2026.</span></h2>
+      <h2 class="headline-run statement-panel-title">Know every interval and who enforces it. <span>Federal and state rules, as of December 2026.</span></h2>
       <ul class="statement-facts">
-        <li><h3>Federal requirements</h3><p>Corrosion control, integrity management, NDE, direct assessment, and CP criteria, each with its interval and record.</p></li>
-        <li><h3>Gathering lines</h3><p>Types A, B, C, and R, and regulated rural liquid gathering, with what applies to each.</p></li>
-        <li><h3>State rules</h3><p>Flowline and gathering rules in Colorado, Texas, New Mexico, North Dakota, Oklahoma, Wyoming, and Pennsylvania.</p></li>
+        <li><h3>Federal requirements</h3><p>Corrosion control, integrity management, and CP criteria, with intervals.</p></li>
+        <li><h3>Gathering lines</h3><p>Types A, B, C, and R, and regulated rural liquid gathering.</p></li>
+        <li><h3>State rules</h3><p>Colorado, Texas, New Mexico, North Dakota, Oklahoma, Wyoming, and Pennsylvania.</p></li>
       </ul>
       <div class="button-row">
         <a class="button button--accent" href="/pipeline-integrity-register">See the pipeline integrity register</a>
@@ -204,29 +204,29 @@ cta:
 <section class="section">
   <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What corrosion engineers ask. <span>The short answers, before the demo.</span></h2>
+      <h2 class="headline-run">What corrosion engineers ask. <span>The short answers.</span></h2>
     </div>
     {#- Stacking cards (.faq-stack in main.css), as on /telemetry: every answer open. -#}
     <ol class="faq-stack">
       <li class="faq-card" style="--i: 0">
         <h3>Does this cover gathering lines?</h3>
-        <p>Yes. Regulated and unregulated gathering, transmission, and hazardous liquid lines share one registry; each segment carries the requirements that apply to it.</p>
+        <p>Yes. Gathering, transmission, and hazardous liquid lines share one registry, each with its own requirements.</p>
       </li>
       <li class="faq-card" style="--i: 1">
         <h3>Is this an integrity management program?</h3>
-        <p>Assetas holds the inspection and test records your integrity management program draws on. Your threat assessment and risk model stay yours.</p>
+        <p>Assetas holds the inspection and test records. Your threat assessment and risk model stay yours.</p>
       </li>
       <li class="faq-card" style="--i: 2">
         <h3>Can we load components from GIS or alignment sheets?</h3>
-        <p>Bring an export of your components, and we will show you how it maps to lines, stations, and types.</p>
+        <p>Yes. Bring an export, and we'll show you how it maps.</p>
       </li>
       <li class="faq-card" style="--i: 3">
         <h3>Can our CP contractor's survey data come in?</h3>
-        <p>Yes. Contractors can capture readings in Trek, or bring their survey export and we will map it to your test stations.</p>
+        <p>Yes. They can capture readings in Trek, or send a survey export.</p>
       </li>
       <li class="faq-card" style="--i: 4">
         <h3>What will our IT team need to review?</h3>
-        <p>Assetas runs on Microsoft Azure with Zero Trust controls: TLS 1.3 in transit (TLS 1.2 fallback) and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management. <a href="/security">See security &amp; data residency</a>.</p>
+        <p>Assetas runs on Microsoft Azure with Zero Trust controls, encryption, SSO with MFA, and audit logs. <a href="/security">See security &amp; data residency</a>.</p>
       </li>
     </ol>
   </div>

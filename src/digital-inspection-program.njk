@@ -9,7 +9,7 @@ resource:
   cover: "Digital inspection program: a 90-day plan"
   question: "How do you get inspections off paper?"
   asOf: "December 2026"
-  format: "PDF, 12 pages"
+  format: "PDF, 10 pages"
   covers: "Operations, maintenance, and EHS teams moving field inspections off paper and spreadsheets"
   pdf: /static/files/digital-inspection-program.pdf
   related: ["/reliability-engineering", "/ldar-rule-map", "/spcc-rule-map"]
@@ -31,12 +31,12 @@ resource:
     - ["questions", "What operations leads ask"]
 article:
   brief:
-    run: "A tablet doesn't fix an inspection program. A failed answer that becomes assigned work does."
-    problem: "The clipboard, the photo, and the repair live in three places. A year later nobody can match them to one asset."
-    works: "One form per round, tied to the asset. A failed answer opens the work order, and the record keeps the form version it was filled in on."
-    start: "Pick one program that turns up a lot of findings. Put one person in charge, and time a week of paper rounds before you change anything."
+    run: "An inspection program works when every failed answer becomes assigned work."
+    problem: "The clipboard, the photo, and the repair belong together, on one asset."
+    works: "One form per round, tied to the asset. A failed answer opens the work order."
+    start: "Pick one program with a lot of findings. Time a week of paper rounds first."
   research:
-    run: "Three state highway agencies timed their inspectors before and after a mobile tool. The largest gain was finding the record again."
+    run: "Three state highway agencies timed inspectors before and after a mobile tool."
     study:
       heading: "Past observations an agency could find by location"
       rows:
@@ -44,13 +44,13 @@ article:
         - ["Minnesota, old process", "6.1%", 6.1]
         - ["Texas, old process", "18.0%", 18]
         - ["All three, mobile tool", "100%", 100, "key"]
-      note: "Highway construction inspection with one commercial tool, tested by the agencies in 2014. Your rounds differ, so time your own."
+      note: "Highway construction inspection with one commercial tool, 2014. Time your own rounds."
       source: "WSDOT report WA-RD 840.2, 2015"
       url: "https://www.wsdot.wa.gov/research/reports/fullreports/840.2.pdf"
     findings:
       - figure: "1.78 h"
         text: "saved per inspector per day, with 2.75 times as much information recorded."
-        do: "Time a week of paper rounds first. Without that number you can't show the saving."
+        do: "Time a week of paper rounds first. You'll need that number to show the saving."
         source: "WSDOT report WA-RD 840.2, 2015"
         url: "https://www.wsdot.wa.gov/research/reports/fullreports/840.2.pdf"
       - figure: "55% → 92%"
@@ -60,21 +60,21 @@ article:
         url: "https://www.wsdot.wa.gov/research/reports/fullreports/840.2.pdf"
       - figure: "31–86%"
         text: "of known cracks were found by 30 trained bridge inspectors on the same test pieces."
-        do: "Put a photo of the defect beside the question, and require one back. The form can't make people see, but it can show them what to look for."
+        do: "Put a photo of the defect beside the question, and require one back."
         source: "Campbell and others, Purdue University, 2019"
         url: "https://doi.org/10.5703/1288284317104"
     idea:
       title: "Plant a known defect"
-      text: "A completed form only proves that someone filled it in. Test whether they looked. Once a quarter, tag a harmless, supervisor-approved defect on one round, such as a missing label or an expired extinguisher tag. Count how many rounds pass before someone reports it. That number tells you more about your program than a 98% completion rate."
+      text: "Once a quarter, tag a harmless, supervisor-approved defect on one round, such as a missing label. Count how many rounds pass before someone reports it. It shows how closely people look."
   steps:
-    run: "The full 90-day plan is above. These four steps get it started and keep it going."
+    run: "The full 90-day plan is above. Start with these four."
     list:
-      - ["Time a paper round", "Follow one round from the first reading to the closed repair. Write down every minute and every retype."]
-      - ["Pick the pilot", "One program, one crew, and one person in charge. Tell crews nobody gets written up for old problems they report."]
-      - ["Run it for 90 days", "Track eight numbers, then make the go/no-go call. Pull the pilot's paper the day it passes."]
-      - ["Move program by program", "Run the same checks on each one. For every form you add, merge or drop another."]
+      - ["Time a paper round", "Follow one round from first reading to closed repair. Count the minutes and the retypes."]
+      - ["Pick the pilot", "One program, one crew, and one person in charge."]
+      - ["Run it for 90 days", "Track eight numbers, then make the go/no-go call."]
+      - ["Move program by program", "For every form you add, merge or drop another."]
   check:
-    pull: "Pull five failed answers from last quarter. Tick a box only if it holds for all five."
+    pull: "Pull five failed answers from last quarter."
     items:
       - "Each one names the asset, the inspector, the time, and the place."
       - "A photo shows the defect."
@@ -83,7 +83,7 @@ article:
       - "You can see the form version the inspector filled in."
 cta:
   heading: "See a failed inspection open its own work order."
-  text: "Thirty minutes on one of your inspection forms: the Smart Form, the failed answer, the work order it opens, and the closed repair."
+  text: "Thirty minutes on one of your forms, from failed answer to closed repair."
   second:
     button: "See how Smart Forms work"
     url: /forms
@@ -112,7 +112,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">A 90-day plan for digital inspections. <span>What to set up, who does it, what to test, and when to pull the clipboards.</span></h1>
+      <h1 class="headline-run">A 90-day plan for digital inspections. <span>What to set up, who does it, and what to test.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -125,40 +125,40 @@ cta:
 <section class="section" id="pillars">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Crews write it down, and then it gets lost. <span>It goes missing between the clipboard, the spreadsheet, and the asset, and the repair waits.</span></h2>
+      <h2 class="headline-run">Four things to get right. <span>So the repair starts sooner.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
-      <li><p class="stat">90</p><p>days to a go/no-go decision, on one or two programs that turn up plenty of findings.</p></li>
-      <li><p class="stat">20%</p><p>of your forms first: the ones with the most risk. The rest follow once the pilot works.</p></li>
+      <li><p class="stat">90</p><p>days to a go/no-go decision, on one or two programs.</p></li>
+      <li><p class="stat">20%</p><p>of your forms first: the ones with the most risk.</p></li>
       <li><p class="stat">3</p><p>risk tiers for forms, and one team that approves every change.</p></li>
       <li><p class="stat">24 h</p><p>to fix a form in an emergency. Five business days for a normal change.</p></li>
     </ul>
     <div class="rule-table" style="margin-top: var(--space-5)">
       <table>
-        <thead><tr><th scope="col">Area</th><th scope="col">Get this right</th><th scope="col">What goes wrong if you don't</th><th scope="col">What to measure</th></tr></thead>
+        <thead><tr><th scope="col">Area</th><th scope="col">Get this right</th><th scope="col">The gap it closes</th><th scope="col">What to measure</th></tr></thead>
         <tbody>
-          <tr><td class="rule-name"><strong>1. Data</strong></td><td>Record it once, at the asset</td><td>Paper on a screen: free text, missing photos, and gaps an auditor will find</td><td>Records complete the first time; time from field to system</td></tr>
-          <tr><td class="rule-name"><strong>2. Process</strong></td><td>Work orders that open on their own, go to a named person, and work offline</td><td>Findings nobody owns; rounds lost where there's no signal</td><td>Time to assign a work order; offline records that arrive whole</td></tr>
-          <tr><td class="rule-name"><strong>3. Tools</strong></td><td>One asset record, and one current version of each form</td><td>Side spreadsheets; every crew with its own copy of the form</td><td>Records on the current form; failed or duplicate transfers</td></tr>
-          <tr><td class="rule-name"><strong>4. People</strong></td><td>Short forms, fair expectations, and a field lead crews can go to</td><td>Pencil-whipping; crews going back to paper</td><td>Rounds done in the app; office time per round</td></tr>
+          <tr><td class="rule-name"><strong>1. Data</strong></td><td>Record it once, at the asset</td><td>Free text, missing photos, and incomplete records</td><td>Records complete the first time; time from field to system</td></tr>
+          <tr><td class="rule-name"><strong>2. Process</strong></td><td>Work orders that open on their own, go to a named person, and work offline</td><td>Findings without an owner; rounds waiting on signal</td><td>Time to assign a work order; offline records that arrive whole</td></tr>
+          <tr><td class="rule-name"><strong>3. Tools</strong></td><td>One asset record, and one current version of each form</td><td>Side spreadsheets; more than one copy of the form</td><td>Records on the current form; failed or duplicate transfers</td></tr>
+          <tr><td class="rule-name"><strong>4. People</strong></td><td>Short forms, fair expectations, and a field lead crews can go to</td><td>Rushed forms; crews going back to paper</td><td>Rounds done in the app; office time per round</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Here's the test: does a failed answer become assigned, dated work on the right asset, without anyone retyping it?</p>
+    <p class="note-ref">The test: does a failed answer become assigned, dated work without anyone retyping it?</p>
   </div>
 </section>
 
 <section class="section" id="closed-loop">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Every finding should end in a fix. <span>Six things the system has to do. Test each one in a demo. Miss one and findings slip through.</span></h2>
+      <h2 class="headline-run statement-panel-title">Every finding should end in a fix. <span>Six things to test in a demo.</span></h2>
       <ol class="rule-flow" data-play-once>
-        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Data</span></p><h3>Record it at the asset</h3><p>Write it once, standing at the equipment. The asset record fills in the tag, location, criticality, and last inspection, so nobody types them again.</p></li>
-        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Data</span></p><h3>No incomplete forms</h3><p>Require the photo, GPS, and signature. Ask a follow-up when an answer calls for one, and check readings against a range. An incomplete form can't be submitted.</p></li>
-        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Process</span></p><h3>A failed answer opens the work</h3><p>A reading out of range opens a work order, flags the asset, and starts the escalation clock. Nobody has to read the form first.</p></li>
-        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Process</span></p><h3>The right person gets it</h3><p>Work goes out by asset, area, and certification, to one inspector or a crew. It works the same way every time.</p></li>
-        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Process</span></p><h3>Works a full shift offline</h3><p>Assets and forms are stored on the device. Photos and records wait there for signal, the crew can see what hasn't synced, and a sync never overwrites a field entry.</p></li>
-        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Tools</span></p><h3>The record keeps its history</h3><p>Each record keeps the form version, the signature, and the deadline it was filled in under. Nobody has to rebuild the audit trail later.</p></li>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Data</span></p><h3>Record it at the asset</h3><p>Write it once, at the equipment. The asset record fills in the rest.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Data</span></p><h3>No incomplete forms</h3><p>Require the photo, GPS, and signature. Check readings against a range.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Process</span></p><h3>A failed answer opens the work</h3><p>A reading out of range opens a work order and starts the clock.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Process</span></p><h3>The right person gets it</h3><p>Work goes out by asset, area, and certification.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Process</span></p><h3>Works a full shift offline</h3><p>Records wait on the device for signal, and the crew can see what hasn't synced.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Tools</span></p><h3>The record keeps its history</h3><p>Each record keeps the form version, signature, and deadline it was filled in under.</p></li>
       </ol>
     </div>
   </div>
@@ -167,13 +167,13 @@ cta:
 <section class="section" id="people">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Make the honest answer the quick one. <span>Crews pencil-whip forms that waste their time. Keep forms short, and make it safe to report a problem.</span></h2>
+      <h2 class="headline-run">Make the honest answer the quick one. <span>Short forms, and visible repairs.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Keep it short</h3><p>Use yes/no buttons and pick lists instead of typing, and ask for more only when an answer fails. If a question makes people guess, fix it or drop it.</p></li>
-      <li><h3>Let crews set the layout</h3><p>Compliance and engineering decide what gets asked and how long records are kept. Field leads decide the order, and flag the offline problems crews run into.</p></li>
-      <li><h3>No blame for old problems</h3><p>Set a start date, and tell crews nobody gets written up for a problem that was there before it. They'll report what they find if it won't be pinned on them.</p></li>
-      <li><h3>Show them it got fixed</h3><p>Let crews see what happened to each finding and how long it took. When findings vanish into a binder, people stop reporting them.</p></li>
+      <li><h3>Keep it short</h3><p>Use yes/no buttons and pick lists. Ask for more only when an answer fails.</p></li>
+      <li><h3>Let crews set the layout</h3><p>Compliance and engineering decide what gets asked. Field leads decide the order.</p></li>
+      <li><h3>No blame for old problems</h3><p>Set a start date. Problems from before it can be reported freely.</p></li>
+      <li><h3>Show them it got fixed</h3><p>Let crews see what happened to each finding, and they keep reporting.</p></li>
     </ul>
   </div>
 </section>
@@ -181,19 +181,19 @@ cta:
 <section class="section" id="platforms">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Know which kind of software you need. <span>Inspection software comes in two kinds, and both do real work. Decide which one fits before you compare features.</span></h2>
+      <h2 class="headline-run">Know which kind of software you need. <span>Decide before you compare features.</span></h2>
     </div>
     <ul class="statement-facts">
-      <li><h3>Built around the asset</h3><p>Forms, workflows, and compliance deadlines all sit on one asset record. It fits when you need each asset's regulatory history: LDAR, SPCC, GHG, MOC, pipeline integrity.</p></li>
-      <li><h3>Built around the job</h3><p>Dispatch, crews with several techs, and a two-way link to your service desk or CRM. It fits when the job and the customer ticket matter most.</p></li>
+      <li><h3>Built around the asset</h3><p>Forms, workflows, and deadlines on one asset record. It fits LDAR, SPCC, GHG, MOC, and pipeline integrity.</p></li>
+      <li><h3>Built around the job</h3><p>Dispatch, larger crews, and a link to your service desk. It fits when the job ticket matters most.</p></li>
     </ul>
     <div class="rule-table" style="margin-top: var(--space-4)">
       <table>
         <thead><tr><th scope="col">What to compare</th><th scope="col">Built around the asset</th><th scope="col">Built around the job</th><th scope="col">What it means for you</th></tr></thead>
         <tbody>
-          <tr><td class="rule-name"><strong>What it's built on</strong></td><td>The asset registry, compliance programs, and regulatory deadlines</td><td>Field service jobs, crews, and links to other business systems</td><td>If each asset's regulatory history matters most, go with the first. If the job ticket does, go with the second.</td></tr>
-          <tr><td class="rule-name"><strong>In the field</strong></td><td>Offline forms tied to the asset's history</td><td>Mobile forms tied to the job, with several techs on one ticket</td><td>Either way, decide early which devices and OS versions you'll support. Photo and sync speed depend on them.</td></tr>
-          <tr><td class="rule-name"><strong>Building and controlling forms</strong></td><td>Form building, version control, and security by form, section, and field</td><td>Guided workflow building, automatic reports, and analytics</td><td>Either way, put one team in charge of form changes. Otherwise every crew ends up with its own copy.</td></tr>
+          <tr><td class="rule-name"><strong>What it's built on</strong></td><td>The asset registry, compliance programs, and regulatory deadlines</td><td>Field service jobs, crews, and links to other business systems</td><td>Asset history matters most: the first. The job ticket does: the second.</td></tr>
+          <tr><td class="rule-name"><strong>In the field</strong></td><td>Offline forms tied to the asset's history</td><td>Mobile forms tied to the job, with several techs on one ticket</td><td>Either way, decide early which devices you'll support.</td></tr>
+          <tr><td class="rule-name"><strong>Building and controlling forms</strong></td><td>Form building, version control, and security by form, section, and field</td><td>Guided workflow building, automatic reports, and analytics</td><td>Either way, put one team in charge of form changes.</td></tr>
           <tr><td class="rule-name"><strong>AI</strong></td><td>AI that works on the asset record, forms in several languages, and workflow triggers</td><td>Job summaries, analytics, and two-way connections</td><td>Either way, a person signs any AI output used for compliance.</td></tr>
         </tbody>
       </table>
@@ -203,11 +203,11 @@ cta:
       <li><strong>Where does a submitted record live:</strong> on an asset, or on a job?</li>
       <li><strong>Can a record submit without</strong> its required photo, GPS, or signature?</li>
       <li><strong>When a form changes,</strong> which version do last year's records show?</li>
-      <li><strong>What does the crew see</strong> after a full shift offline? Where are the pending records and photos?</li>
+      <li><strong>What does the crew see</strong> after a full shift offline?</li>
       <li><strong>What opens when an answer fails,</strong> who gets it, and when does it escalate?</li>
       <li><strong>Who can change a form,</strong> and who can see or edit each section and field?</li>
       <li><strong>What does AI write,</strong> and who signs it before it counts for compliance?</li>
-      <li><strong>How do records reach your ERP or CMMS,</strong> and can a repeated sync create a duplicate?</li>
+      <li><strong>How do records reach your ERP or CMMS,</strong> and can a sync create a duplicate?</li>
     </ol>
     <p class="note-ref">Assetas is built around the asset. Ask every vendor these questions, including us.</p>
   </div>
@@ -216,7 +216,7 @@ cta:
 <section class="section" id="roadmap">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Four phases in nine months. <span>Set it up, test it on a pilot, then move everyone over and pull the paper. The day-90 go/no-go decides whether phase three starts.</span></h2>
+      <h2 class="headline-run">Four phases in nine months. <span>Set up, pilot, move over, improve.</span></h2>
     </div>
     <figure class="gantt" style="--span: 270; --tick: 30" data-play-once>
       <ol>
@@ -233,10 +233,10 @@ cta:
       <table>
         <thead><tr><th scope="col">Phase</th><th scope="col">What gets done</th><th scope="col">Done when</th></tr></thead>
         <tbody>
-          <tr><td class="rule-name"><strong>1. Set up</strong></td><td>Clean up the 20% of forms with the most risk; settle asset IDs, what proof each form needs, and who can see and edit what</td><td>Asset IDs settled; a form request in for every pilot form</td></tr>
-          <tr><td class="rule-name"><strong>2. Run the pilot</strong></td><td>Configure automatic work orders and escalations; run one or two programs that turn up plenty of findings, offline included</td><td>Go/no-go passed; pilot paper gone</td></tr>
-          <tr><td class="rule-name"><strong>3. Move everyone over</strong></td><td>Move the remaining checklists, send form updates to every device, get rid of paper and spreadsheets, and train supervisors to review what failed or ran late</td><td>No round in the program still on paper; supervisors working from the list of problems</td></tr>
-          <tr><td class="rule-name"><strong>4. Adjust and review</strong></td><td>Adjust limits using what crews have found, check translations and AI summaries, and run a compliance review</td><td>Compliance review closed out; limits checked against real findings</td></tr>
+          <tr><td class="rule-name"><strong>1. Set up</strong></td><td>Clean up the 20% of forms with the most risk; settle asset IDs, proof, and access</td><td>Asset IDs settled; a form request in for every pilot form</td></tr>
+          <tr><td class="rule-name"><strong>2. Run the pilot</strong></td><td>Configure work orders and escalations; run one or two programs, offline included</td><td>Go/no-go passed; pilot paper gone</td></tr>
+          <tr><td class="rule-name"><strong>3. Move everyone over</strong></td><td>Move the remaining checklists, update every device, and train supervisors</td><td>No round in the program still on paper; supervisors working from the list of problems</td></tr>
+          <tr><td class="rule-name"><strong>4. Adjust and review</strong></td><td>Adjust limits, check translations and AI summaries, and run a compliance review</td><td>Compliance review closed out; limits checked against real findings</td></tr>
         </tbody>
       </table>
     </div>
@@ -246,7 +246,7 @@ cta:
 <section class="section" id="first-90-days">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Ten jobs, one owner each. <span>The jobs overlap, but only one role answers for each.</span></h2>
+      <h2 class="headline-run">Ten jobs, one owner each. <span>One role answers for each.</span></h2>
     </div>
     <figure class="gantt" style="--span: 90; --tick: 15" data-play-once>
       <ol>
@@ -262,7 +262,7 @@ cta:
         <li style="--i: 9" class="is-end"><span class="gantt-name">Go/no-go, then pull the paper</span><span class="gantt-track" style="--from: 80; --to: 90"><span class="gantt-bar"></span><span class="gantt-when">80–90</span></span></li>
       </ol>
       <div class="gantt-scale" aria-hidden="true"><span></span><span><span>Day 0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span></span></div>
-      <figcaption>Days from the start. The amber bar is the field pilot. The hatched bar is the weekly review, which carries on after day 90.</figcaption>
+      <figcaption>Days from the start. The amber bar is the pilot. The hatched bar is the weekly review.</figcaption>
     </figure>
     <div class="rule-table raci" style="margin-top: var(--space-4)">
       <table>
@@ -293,15 +293,15 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref"><span class="raci-chip raci-a">A</span> Answers for it and signs off. <span class="raci-chip raci-r">R</span> Responsible for doing the work. <span class="raci-chip raci-ar">A/R</span> both. <span class="raci-chip raci-c">C</span> Consulted before. <span class="raci-chip raci-i">I</span> Informed after.</p>
-    <p class="note-ref">Roles: <b>SM</b> senior manager, <b>PL</b> program lead, <b>ER</b> EHS and regulatory, <b>EN</b> engineering and asset data, <b>IT</b> information technology and security, <b>FS</b> field supervisors, <b>FT</b> field technicians and leads. On a small team one person covers several roles. Keep one A per row.</p>
+    <p class="note-ref"><span class="raci-chip raci-a">A</span> Answers for it. <span class="raci-chip raci-r">R</span> Does the work. <span class="raci-chip raci-ar">A/R</span> both. <span class="raci-chip raci-c">C</span> Consulted before. <span class="raci-chip raci-i">I</span> Informed after.</p>
+    <p class="note-ref"><b>SM</b> senior manager, <b>PL</b> program lead, <b>ER</b> EHS and regulatory, <b>EN</b> engineering and asset data, <b>IT</b> information technology and security, <b>FS</b> field supervisors, <b>FT</b> field technicians and leads. Keep one A per row.</p>
   </div>
 </section>
 
 <section class="section" id="kpis">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Know your numbers before you start. <span>Measure day 0, then check the pilot at 30, 60, and 90 days. These are starting targets to adjust, not results.</span></h2>
+      <h2 class="headline-run">Know your numbers before you start. <span>Measure day 0, then 30, 60, and 90.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -314,26 +314,26 @@ cta:
           <tr><td>Tools</td><td class="rule-name"><strong>Records on the current form</strong></td><td>Records submitted on the current released version</td><td>Count the copies in the trucks</td><td>100% (pilot)</td><td>100% (pilot)</td><td>100% (in scope)</td></tr>
           <tr><td>Tools</td><td class="rule-name"><strong>Failed or duplicate transfers</strong></td><td>Records that fail or duplicate on the way to your other systems</td><td>No link to other systems yet</td><td>&lt; 3.0%</td><td>&lt; 1.0%</td><td>&lt; 0.5%</td></tr>
           <tr><td>People</td><td class="rule-name"><strong>Rounds done in the app</strong></td><td>Rounds in the program completed in the app</td><td>0%</td><td>≥ 60%</td><td>≥ 85%</td><td>≥ 95%</td></tr>
-          <tr><td>People</td><td class="rule-name"><strong>Office time per round</strong></td><td>Minutes spent retyping, chasing, and filing each round</td><td>Time a sample of rounds</td><td colspan="3">Set from your day-0 timing, and report the change</td></tr>
+          <tr><td>People</td><td class="rule-name"><strong>Office time per round</strong></td><td>Minutes spent retyping, following up, and filing each round</td><td>Time a sample of rounds</td><td colspan="3">Set from your day-0 timing, and report the change</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="note-ref">These are targets, not promises. Adjust each one for your programs, crews, and coverage. If you didn't measure it on day 0, you can't show it improved by day 90, so start timing before the pilot does.</p>
+    <p class="note-ref">Starting targets, not promises. Adjust each one for your programs and crews.</p>
   </div>
 </section>
 
 <section class="section" id="form-governance">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One team approves every form. <span>When two crews edit the same checklist, you soon have two checklists. A small form review team, led by engineering and EHS, approves every version.</span></h2>
+      <h2 class="headline-run">One team approves every form. <span>So every crew has the same version.</span></h2>
     </div>
     <ul class="statement-facts">
-      <li><h3><span class="tier tier--critical">Tier 1</span></h3><p><b>Regulatory and safety-critical.</b> Forms you'd show an inspector, such as <a href="/ldar">LDAR</a>, <a href="/spcc">SPCC</a>, <a href="/ghg">GHG</a>, and <a href="/moc">MOC</a>. EHS signs off before release.</p></li>
+      <li><h3><span class="tier tier--critical">Tier 1</span></h3><p><b>Regulatory and safety-critical.</b> <a href="/ldar">LDAR</a>, <a href="/spcc">SPCC</a>, <a href="/ghg">GHG</a>, and <a href="/moc">MOC</a>. EHS signs off before release.</p></li>
       <li><h3><span class="tier tier--standard">Tier 2</span></h3><p><b>Operations and equipment condition.</b> Rounds, equipment checks, and readings that lead to maintenance work.</p></li>
-      <li><h3><span class="tier tier--info">Tier 3</span></h3><p><b>Troubleshooting and one-offs.</b> Forms built to chase a problem or collect data once. Lighter review, same version control.</p></li>
+      <li><h3><span class="tier tier--info">Tier 3</span></h3><p><b>Troubleshooting and one-offs.</b> Lighter review, same version control.</p></li>
     </ul>
     <ul class="statement-facts" style="margin-top: var(--space-4)">
-      <li><h3>24 hours</h3><p>Emergency fix: a wrong limit, a broken required field, or a changed rule that can't wait.</p></li>
+      <li><h3>24 hours</h3><p>Emergency fix: a wrong limit, a broken field, or a changed rule.</p></li>
       <li><h3>5 business days</h3><p>Normal change, from request to release on every device.</p></li>
       <li><h3>Quarterly</h3><p>Form cleanup: merge duplicates, drop unused forms, and check each form's tier.</p></li>
       <li><h3>v1.0, v1.1, v2.0</h3><p>A number on every version. Each record keeps the version it was filled in on.</p></li>
@@ -349,14 +349,14 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">An example. Rule of thumb: if the change affects what a complete record needs, or how a result is judged, it's major. If it only changes how a question reads, it's minor.</p>
+    <p class="note-ref">An example. If the change affects the record or the result, it's major. If it only changes the wording, it's minor.</p>
     <h3 style="margin-top: var(--space-5)">The form request: settle five things before anyone builds</h3>
     <ol class="checklist">
-      <li><strong>The basics.</strong> Form ID, new form or change, risk tier, the rule it answers to, who signs off, who builds it, and the dates.</li>
-      <li><strong>The assets.</strong> Which asset types it's for, what fills in from the asset record, who does the round, and which languages it needs.</li>
-      <li><strong>The questions and the proof.</strong> Required fields and ranges, follow-up questions, photo, GPS, and signature rules, and which defects fail the inspection.</li>
-      <li><strong>What happens next.</strong> What opens a work order, when it escalates, how offline entries sync, who can see or edit each field, and where AI is used.</li>
-      <li><strong>Sign-off.</strong> Offline test results, EHS sign-off, a check that a repeated sync doesn't create duplicates, and the review team's decision.</li>
+      <li><strong>The basics.</strong> Form ID, risk tier, rule, sign-off, builder, and dates.</li>
+      <li><strong>The assets.</strong> Asset types, what fills in from the record, who does the round, and languages.</li>
+      <li><strong>The questions and the proof.</strong> Required fields, ranges, photo, GPS, and signature rules.</li>
+      <li><strong>What happens next.</strong> What opens a work order, when it escalates, who sees each field, and where AI is used.</li>
+      <li><strong>Sign-off.</strong> Offline test, EHS sign-off, duplicate check, and the team's decision.</li>
     </ol>
   </div>
 </section>
@@ -364,11 +364,11 @@ cta:
 <section class="section" id="readiness">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The checklist, 30 days at a time. <span>Finish each block before you call it done. If an item is still open, move the date and keep the item.</span></h2>
+      <h2 class="headline-run">The checklist, 30 days at a time. <span>Finish each block before the next.</span></h2>
     </div>
     <h3>Days 0–30: set up</h3>
     <ol class="checklist">
-      <li><strong>Write the plan on one page,</strong> and tell crews old problems won't be held against them.</li>
+      <li><strong>Write the plan on one page,</strong> and share it with the crews.</li>
       <li><strong>Pick the 20% of forms</strong> with the most risk.</li>
       <li><strong>Settle the asset IDs</strong> the pilot forms will use.</li>
       <li><strong>Configure permissions by role,</strong> down to the section and field.</li>
@@ -383,7 +383,7 @@ cta:
     </ol>
     <h3 style="margin-top: var(--space-5)">Days 61–90: run it and decide</h3>
     <ol class="checklist">
-      <li><strong>Run part of the pilot offline,</strong> on purpose, and check which form version each record kept.</li>
+      <li><strong>Run part of the pilot offline,</strong> and check each record's form version.</li>
       <li><strong>Go over the problems every week</strong> with field supervisors.</li>
       <li><strong>Finish the compliance review</strong> of the pilot records.</li>
       <li><strong>Make the go/no-go call,</strong> and pull the pilot's paper.</li>
@@ -396,19 +396,19 @@ cta:
 <section class="section" id="assetas">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Where Assetas fits. <span>We can show you each of the six in a demo, plus access and AI. The last column is what you'll need to decide.</span></h2>
+      <h2 class="headline-run">Where Assetas fits. <span>We can show you each one in a demo.</span></h2>
     </div>
     <div class="rule-table">
       <table>
         <thead><tr><th scope="col">What you need</th><th scope="col">In Assetas</th><th scope="col">What you decide</th></tr></thead>
         <tbody>
-          <tr><td class="rule-name"><strong>Record it at the asset</strong></td><td>Pick the asset and the <a href="/forms">Smart Form</a> fills in its location, criticality, and last inspection. Each answer files on the asset with its photo, GPS, and timestamp.</td><td>Which assets and details to load before the pilot</td></tr>
+          <tr><td class="rule-name"><strong>Record it at the asset</strong></td><td>The <a href="/forms">Smart Form</a> fills in from the asset, and each answer files on it.</td><td>Which assets and details to load before the pilot</td></tr>
           <tr><td class="rule-name"><strong>No incomplete forms</strong></td><td>Required fields and conditional logic: a Yes on “Leak observed?” opens a required leak rate.</td><td>The proof each form needs, set in the form request</td></tr>
-          <tr><td class="rule-name"><strong>A failed answer opens the work</strong></td><td>A failed answer opens its corrective action through <a href="/workflows">Workflow Automation</a>: assigned to an owner, due on a date, and escalated if it slips.</td><td>Limits, due dates, and who it escalates to</td></tr>
-          <tr><td class="rule-name"><strong>The right person gets it</strong></td><td>Rules send work by tag, location, role, criticality, or requirement type, to named owners on one <a href="/tasks">task list</a>.</td><td>Areas, and who covers them</td></tr>
-          <tr><td class="rule-name"><strong>Works a full shift offline</strong></td><td><a href="/trek">Trek</a> runs on iOS, Android, and Windows with no signal. The outbox syncs every record when coverage returns.</td><td>Which devices and OS versions; photo limits</td></tr>
-          <tr><td class="rule-name"><strong>The record keeps its history</strong></td><td>Each form change saves a new version and goes to every device; records keep the version they were filled in on, with a full <a href="/compliance">audit trail</a>.</td><td>Who's on the review team, and how fast changes go out</td></tr>
-          <tr><td class="rule-name"><strong>Access and AI</strong></td><td>Security at the form, section, and field level. Forms in over 100 languages. <a href="/ai">AI Assistants</a> advise; a person approves anything that affects compliance status.</td><td>Who signs AI-assisted records</td></tr>
+          <tr><td class="rule-name"><strong>A failed answer opens the work</strong></td><td>A failed answer opens its corrective action through <a href="/workflows">Workflow Automation</a>.</td><td>Limits, due dates, and who it escalates to</td></tr>
+          <tr><td class="rule-name"><strong>The right person gets it</strong></td><td>Rules send work to named owners on one <a href="/tasks">task list</a>.</td><td>Areas, and who covers them</td></tr>
+          <tr><td class="rule-name"><strong>Works a full shift offline</strong></td><td><a href="/trek">Trek</a> runs on iOS, Android, and Windows with no signal, then syncs.</td><td>Which devices and OS versions; photo limits</td></tr>
+          <tr><td class="rule-name"><strong>The record keeps its history</strong></td><td>Each change saves a new version, with a full <a href="/compliance">audit trail</a>.</td><td>Who's on the review team, and how fast changes go out</td></tr>
+          <tr><td class="rule-name"><strong>Access and AI</strong></td><td>Access by form, section, and field. Over 100 languages. <a href="/ai">AI Assistants</a> advise, and a person approves.</td><td>Who signs AI-assisted records</td></tr>
         </tbody>
       </table>
     </div>
@@ -418,35 +418,35 @@ cta:
 <section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What operations leads ask. <span>Six questions that come up in the first planning meeting.</span></h2>
+      <h2 class="headline-run">What operations leads ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Which forms go first?</summary>
-        <div><p>The 20% with the most risk, in one or two programs that turn up findings often. Tier 1 regulatory forms are usually there. You need findings to test whether repairs get opened and closed.</p></div>
+        <div><p>The 20% with the most risk, in one or two programs with frequent findings. Tier 1 forms are usually there.</p></div>
       </details>
       <details>
         <summary>Do we have to clean the whole asset registry first?</summary>
-        <div><p>No. Settle the IDs for the assets on the pilot forms, in days 15 to 30. Clean up the rest as each program moves over in phase three.</p></div>
+        <div><p>Only the assets on the pilot forms. Clean up the rest as each program moves over.</p></div>
       </details>
       <details>
         <summary>What happens to records filed on an old version of a form?</summary>
-        <div><p>Nothing. Each record keeps the version it was filled in on, so an auditor sees the questions the inspector actually answered.</p></div>
+        <div><p>They stay as filed. Each record keeps the version it was filled in on.</p></div>
       </details>
       <details>
         <summary>How do we test crews with no signal?</summary>
-        <div><p>Run part of the pilot offline on purpose, for full shifts, with photos. After the sync, check every record and photo against the device. Nothing lost and nothing duplicated is a day-90 target.</p></div>
+        <div><p>Run full shifts offline, with photos. Then check every record against the device.</p></div>
       </details>
       <details>
         <summary>Can AI fill in or summarize inspection records?</summary>
-        <div><p>It can translate and summarize, and it can flag what needs a look. Any AI output used for compliance needs a named person's sign-off, written into the form request.</p></div>
+        <div><p>It can translate, summarize, and flag. AI output used for compliance needs a named person's sign-off.</p></div>
       </details>
       <details>
         <summary>When do we stop accepting paper?</summary>
-        <div><p>For the pilot programs, at the day-90 go/no-go. For the rest, during phase three, program by program, once each passes the same checks.</p></div>
+        <div><p>For the pilot programs, at the day-90 go/no-go. For the rest, once each passes the same checks.</p></div>
       </details>
     </div>
-    <p class="note-ref">Programs named as examples: LDAR, SPCC, GHG reporting, management of change, and PHMSA pipeline integrity. This guide is about running the program; it does not interpret any rule. Check each rule's current text for the records it requires.</p>
+    <p class="note-ref">Programs are named as examples. This guide doesn't interpret any rule. Check each rule's current text.</p>
   </div>
 </section>
 

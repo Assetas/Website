@@ -25,60 +25,60 @@ resource:
     - ["questions", "What LDAR leads ask"]
 article:
   brief:
-    run: "One site can answer to a federal rule, a state rule, a BLM lease, and a permit. This map shows which ones reach yours."
-    problem: "The same tank battery can fall under OOOOb, a state rule, and BLM 3179. Each has its own method, interval, and repair clock."
-    works: "Match every rule to the site once. Plan surveys around the shortest interval, and file each leak on the component it came from."
-    start: "Find your segment in the tables, read the status, then open the source. Build your site list from the rows that apply."
+    run: "One site can answer to several rules. This map shows which ones reach yours."
+    problem: "Each rule has its own method, interval, and repair clock."
+    works: "Match every rule to the site once, and plan around the shortest interval."
+    start: "Find your segment, read the status, and open the source."
   research:
-    run: "Field studies now compare what ground surveys find with what aircraft see at the same sites. The difference shows where to add a second look."
+    run: "Studies now compare ground surveys with what aircraft see."
     study:
       heading: "Methane found at the same 326 sites"
       rows:
         - ["Ground LDAR surveys", "1×", 8.33]
         - ["Aerial, without combustion and intentional vents", "4×", 33.3, "key"]
         - ["Aerial, all sources", "12×", 100]
-      note: "Ground survey total set to 1. British Columbia sites, so read the pattern and expect a different number on yours."
+      note: "Ground survey total set to 1. British Columbia sites, so expect a different number on yours."
       source: "Wilde, Tyner, and Johnson, ACS ES&T Air, 2025"
       url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12624710/"
     findings:
       - figure: "86%"
-        text: "of the sources found on foot were under 0.5 kg/h. The average source found from the air was 11 kg/h."
-        do: "Keep the component survey for small leaks. Add a site-level method, such as a flyover or a monitor, for the few large ones."
+        text: "of the sources found on foot were under 0.5 kg/h. The average from the air was 11 kg/h."
+        do: "Keep the component survey, and add a flyover or a monitor for the few large ones."
         source: "Wilde, Tyner, and Johnson, 2025"
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12624710/"
       - figure: "~50%"
-        text: "of methane in a New Mexico Permian study area (37 to 73%) came from sources above 100 kg/h. Eighteen of them ran through the whole campaign."
-        do: "Log a start, a stop, and the equipment for every large release. A repeat then shows up in the asset's history."
+        text: "of methane in a New Mexico Permian study area (37 to 73%) came from sources above 100 kg/h."
+        do: "Log a start, a stop, and the equipment for every large release."
         source: "Cusworth and others, Nature Communications, 2026"
         url: "https://doi.org/10.1038/s41467-026-68804-7"
       - figure: "5–0"
-        text: "was New Mexico's vote on December 18, 2026 to adopt a methane rule with its own super-emitter program."
-        do: "Name who answers a third-party notice, and how fast. State programs may outlast the federal one EPA has proposed to drop."
+        text: "was New Mexico's vote on December 18, 2026 to adopt its own super-emitter program."
+        do: "Name who answers a third-party notice, and how fast."
         source: "Western Environmental Law Center, 2026"
         url: "https://westernlaw.org/community-and-environmental-groups-celebrate-new-mexicos-adoption-of-nation-leading-methane-rule/"
     idea:
       title: "Rank your repeat leakers"
-      text: "The Canadian authors ask regulators to require a persistent identifier for each component. You can start without a rule. Tag every leaker once, keep the tag through each repair, and list the ten components with the most repeat leaks each quarter. Then ask engineering to design one of them out."
+      text: "Tag every leaker once, and keep the tag through each repair. Each quarter, list the ten components with the most repeat leaks, and ask engineering to design one out."
   steps:
-    run: "Each of these four steps is worth doing by itself. Start with a single field."
+    run: "Four steps. Start with one field."
     list:
-      - ["Match ten sites to the map", "Take one field. For each site, write down the segment, the state, the lease, and every row that applies."]
-      - ["Set one calendar", "For each site, take the shortest survey interval that applies, and the method each rule accepts. Schedule from that."]
-      - ["Run the clock on repairs", "Give each finding a first-attempt date and a repair date from its rule. Route delay of repair to the person who can approve it."]
-      - ["Compare two methods", "Fly or monitor a sample of sites you surveyed on foot. Explain every large source the ground crew didn't find."]
+      - ["Match ten sites to the map", "Write down each site's segment, state, lease, and rules."]
+      - ["Set one calendar", "Take the shortest interval and an accepted method for each site."]
+      - ["Run the clock on repairs", "Give each finding a first-attempt date and a repair date."]
+      - ["Compare two methods", "Fly or monitor a sample of sites you surveyed on foot."]
   check:
-    pull: "Pull five closed leaks from last year. Tick a box only if it holds for all five."
+    pull: "Pull five closed leaks from last year."
     items:
-      - "The leak names one component, with an ID that was on it at the last survey."
+      - "The leak names one component, with an ID."
       - "The record says which rule set the survey and the repair deadline."
       - "The method, the instrument, and its calibration are on the record."
       - "The first attempt, the repair, and the verification each have a date and a name."
       - "A leak repaired late has a delay-of-repair reason, and someone signed it."
   fit:
-    run: "The map tells you what applies. Assetas runs it on each site and keeps the proof."
+    run: "The map tells you what applies. Assetas runs it on each site."
     points:
-      - ["Rules matched to each site", "Repair and verification deadlines run against the federal and state rules that apply to that facility type."]
-      - ["Leaks filed on the component", "Readings, photos, time, and location are captured in Trek, online or offline, and stay with the component."]
+      - ["Rules matched to each site", "Repair and verification deadlines follow each facility's rules."]
+      - ["Leaks filed on the component", "Readings, photos, time, and location captured in Trek, on the component."]
       - ["Ready to export", "The same records feed the OOOOb annual report, subpart W, and state inventories."]
     links: [["LDAR", "/ldar"], ["Programs", "/programs"]]
 cta:
@@ -100,7 +100,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Which leak rules reach your sites. <span>Federal and state LDAR rules by segment, as of December 2026.</span></h1>
+      <h1 class="headline-run">Which leak rules reach your sites. <span>By segment, as of December 2026.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -113,21 +113,21 @@ cta:
 <section class="section" id="segments">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Rules by segment. <span>Federal rules in force or being revised, and the states on this map that write their own. Many other states adopt the federal rules by reference.</span></h2>
+      <h2 class="headline-run">Rules by segment. <span>Federal rules, and the states that write their own.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
-      <li><p class="stat">3</p><p>federal LDAR rules reach upstream well sites, tank batteries, and centralized production. 11 states add their own.</p></li>
-      <li><p class="stat">7</p><p>federal LDAR rules reach midstream gathering, gas plants, transmission, storage, and terminals. 14 states add their own.</p></li>
+      <li><p class="stat">3</p><p>federal LDAR rules reach upstream sites. 11 states add their own.</p></li>
+      <li><p class="stat">7</p><p>federal LDAR rules reach midstream sites. 14 states add their own.</p></li>
       <li><p class="stat">4</p><p>federal LDAR rules reach downstream refineries and petrochemical plants. 11 states add their own.</p></li>
     </ul>
-    <p class="note-ref">Subpart W (40 CFR 98.233(q)) turns leak survey results into reported emissions. EPA proposed in September 2025 to suspend it until reporting year 2034; reporting year 2025 reports are due March 10, 2027.</p>
+    <p class="note-ref">Subpart W (40 CFR 98.233(q)) turns survey results into reported emissions. Reporting year 2025 reports are due March 10, 2027.</p>
   </div>
 </section>
 
 <section class="section section--surface" id="federal">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Federal rules. <span>EPA's 2007 LDAR guide counted 25 federal standards that require a formal Method 21 program, most of them for chemical plants. These are the ones that reach oil and gas, plus the methane, BLM, and PHMSA rules written since.</span></h2>
+      <h2 class="headline-run">Federal rules. <span>The ones that reach oil and gas.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -278,7 +278,7 @@ cta:
 <section class="section" id="state">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">State rules. <span>States that set their own LDAR requirements on top of the federal rules.</span></h2>
+      <h2 class="headline-run">State rules. <span>On top of the federal ones.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -505,32 +505,32 @@ cta:
 <section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What LDAR leads ask. <span>Six questions that come up when more than one rule reaches a site.</span></h2>
+      <h2 class="headline-run">What LDAR leads ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Two rules reach the same site. Which one wins?</summary>
-        <div><p>Usually both apply, each on its own terms. Plan around the shortest interval, and meet the stricter repair deadline. Then check whether one program accepts another: the notes in the tables name the ones we found, such as Louisiana's consolidated program.</p></div>
+        <div><p>Usually both apply. Plan around the shortest interval, and meet the stricter repair deadline. The notes name programs that accept each other.</p></div>
       </details>
       <details>
         <summary>Should we wait for EPA to finish changing OOOOb?</summary>
-        <div><p>No. OOOOb is in force, and several of its deadlines fall on January 22, 2027. Comments on the October 2026 proposal closed on December 18, 2026, and we found no final rule. Plan on the current text, and keep the proposal beside it.</p></div>
+        <div><p>No. OOOOb is in force, with several deadlines on January 22, 2027. We found no final rule on the October 2026 proposal, so plan on the current text.</p></div>
       </details>
       <details>
         <summary>Can flyovers or continuous monitors replace ground surveys?</summary>
-        <div><p>Under OOOOb, partly. Section 60.5398b allows periodic screening or continuous monitoring with a method EPA has approved. State rules set their own terms. Screening finds the large sources; a component survey still finds the small ones.</p></div>
+        <div><p>Under OOOOb, partly. Section 60.5398b allows periodic screening or continuous monitoring with an EPA-approved method. State rules set their own terms.</p></div>
       </details>
       <details>
         <summary>What did New Mexico adopt in December 2026?</summary>
-        <div><p>A state super-emitter program, with third-party notices and deadlines to investigate and repair, and zero-emission pneumatic controllers by January 1, 2031. The August draft set the line at 50 kg/h, half the federal figure. Check the final text for the threshold and the effective date.</p></div>
+        <div><p>A state super-emitter program, and zero-emission pneumatic controllers by January 1, 2031. Check the final text for the threshold and effective date.</p></div>
       </details>
       <details>
         <summary>Is subpart W an LDAR rule?</summary>
-        <div><p>No. It is a reporting rule that uses your survey results. A leak counts as open from the last survey, or January 1, to the survey that found it. More surveys mean fewer days counted.</p></div>
+        <div><p>No. It's a reporting rule that uses your survey results. More surveys mean fewer days counted.</p></div>
       </details>
       <details>
         <summary>What does a survey record need to hold up in an inspection?</summary>
-        <div><p>The site, date, surveyor, method, and instrument, with its calibration or verification. Then each finding on its component, with the repair attempts, the verification, and any delay of repair. The recordkeeping section of each rule lists the exact fields.</p></div>
+        <div><p>The site, date, surveyor, method, and instrument, then each finding with its repair and verification. Each rule lists the exact fields.</p></div>
       </details>
     </div>
   </div>

@@ -7,7 +7,7 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See a finding reach its owner."
-  text: "Thirty minutes on one finding from your field: its rule, its owner, and its escalation path."
+  text: "Thirty minutes on one finding, its owner, and its escalation path."
   second: { button: "See the platform", url: "/platform" }
 ---
 {% from "partials/shot.njk" import shot %}
@@ -45,7 +45,7 @@ cta:
   </div>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Every finding routed to the person who fixes it. <span>Workflow Automation opens the work order, assigns it, and escalates it when it runs late.</span></h1>
+      <h1 class="headline-run">Every finding routed to the person who fixes it. <span>Workflow Automation opens, assigns, and escalates the work.</span></h1>
     </div>
   </div>
 </section>
@@ -53,12 +53,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Work stalls in the handoff. <span>A finding sent by email or radio waits on whoever reads it. A rule sends it straight to its owner.</span></h2>
+      <h2 class="headline-run">A clean handoff, every time. <span>Each finding goes straight to its owner.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Communication that reaches the crew</h3><p>Each notice goes to the person the rule names, with the asset, the reading, and the photo attached. No forwarded emails, no lost threads.</p></li>
-      <li><h3>Accountability on the record</h3><p>Every work order and task has one owner, a due date, and an escalation path. Who knew, who acted, and when is logged as it happens.</p></li>
-      <li><h3>Fewer steps from finding to fix</h3><p>Rules replace the re-keying, the chasing, and the status calls, so the repair starts when the inspection is submitted.</p></li>
+      <li><h3>Communication that reaches the crew</h3><p>Each notice carries the asset, the reading, and the photo.</p></li>
+      <li><h3>Accountability on the record</h3><p>Every job has one owner and a due date. Each step is logged.</p></li>
+      <li><h3>Fewer steps from finding to fix</h3><p>The repair starts when the inspection is submitted.</p></li>
     </ul>
   </div>
 </section>
@@ -66,30 +66,30 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every rule has four parts. <span>Set up without code, and logged every time it runs.</span></h2>
+      <h2 class="headline-run">Every rule has four parts. <span>No code, and every run is logged.</span></h2>
     </div>
     <ul class="stat-row stat-row--formats stat-row--start">
-      <li><p class="stat-word">Trigger</p><p>An inspection finding, a form answer, a limit threshold, or an overdue work order.</p></li>
+      <li><p class="stat-word">Trigger</p><p>A finding, a form answer, a limit, or an overdue work order.</p></li>
       <li><p class="stat-word">Condition</p><p>Tag, location, role, criticality, or requirement type.</p></li>
-      <li><p class="stat-word">Action</p><p>Open a work order or task, assign it, notify, or start another path.</p></li>
-      <li><p class="stat-word">Escalation</p><p>Up the chain or across to a specialist, when a deadline nears or a priority calls for it.</p></li>
+      <li><p class="stat-word">Action</p><p>Open work, assign it, notify, or start another path.</p></li>
+      <li><p class="stat-word">Escalation</p><p>Up the chain or to a specialist, by deadline or priority.</p></li>
     </ul>
     <div class="approach approach--solo">
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Trigger: the inspection logs a finding. <span>An LDAR inspection at Elm Ridge Gas Plant logs four findings, and the rule for LDAR findings picks up each tagged component.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Trigger: the inspection logs a finding. <span>An LDAR inspection at Elm Ridge Gas Plant logs four.</span></h3></div>
           {{ shot(shots.rulesTriggers, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Condition: the right tags, place, and role. <span>All four tagged components sit at Elm Ridge Gas Plant, so the rule routes the repair to the field technician who covers that plant.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Condition: the right tags, place, and role. <span>The rule finds the technician who covers that plant.</span></h3></div>
           {{ shot(shots.assignmentRouting, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Action: a work order, assigned and announced. <span>WO-33915 opens for M. Ortega with all four tags, due in 7 days, and the supervisor is notified. Each step is written to the log with its time.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Action: a work order, assigned and announced. <span>WO-33915 opens for M. Ortega, due in 7 days.</span></h3></div>
           {{ shot(shots.auditTrail, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 3">
-          <div class="approach-step-head"><span class="approach-num">4</span><h3>Escalation: by priority. <span>Two of four repairs done by Nov 20 on a PSM-covered unit, so the rule escalates to the ops manager and brings in the air quality engineer. When the auditor asks who knew what and when, it's written down.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Escalation: by priority. <span>Two of four repairs done by Nov 20, so the ops manager is notified.</span></h3></div>
           {{ shot(shots.escalationPaths, "approach-shot") }}
         </li>
       </ol>
@@ -104,7 +104,7 @@ cta:
     <div class="rail rail--cases" role="group" aria-label="Where workflows run">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Any record can start a workflow. <span>Platform data, digital forms, maintenance signals, deadlines, and transfers run on the same rules.</span></h2>
+          <h2 class="headline-run">Any record can start a workflow. <span>Data, forms, sensors, deadlines, and transfers.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous">
@@ -122,15 +122,15 @@ cta:
       </ol>
       <ul class="rail-track" tabindex="0">
         <li class="case-slide" id="wf-platform">
-          <div class="case-copy"><h3>Platform data</h3><p>Imported and calculated data is transformed, processed, and checked as it lands. A value that fails a quality check goes to its owner before it reaches a report.</p></div>
+          <div class="case-copy"><h3>Platform data</h3><p>A value that fails a check goes to its owner before any report.</p></div>
           <div class="case-art">{{ shot(shots.caseDataCheck, "") }}</div>
         </li>
         <li class="case-slide" id="wf-forms">
-          <div class="case-copy"><h3>Digital forms</h3><p>A failed inspection or a field observation hands environmental's finding to operations for the fix, then back to environmental to verify and close it, on one record.</p></div>
+          <div class="case-copy"><h3>Digital forms</h3><p>A failed inspection goes to operations to fix, then environmental to verify.</p></div>
           <div class="case-art">{{ shot(shots.caseLdarFinding, "") }}</div>
         </li>
         <li class="case-slide" id="wf-maintenance">
-          <div class="case-copy"><h3>Preventive &amp; condition-based maintenance</h3><p>Runtime hours open preventive work at their interval; sensor codes and alarms open condition-based work when the reading calls for it.</p></div>
+          <div class="case-copy"><h3>Preventive &amp; condition-based maintenance</h3><p>Runtime hours open preventive work. Sensor alarms open condition-based work.</p></div>
           <div class="case-art">{{ shot(shots.caseMaintenance, "") }}</div>
         </li>
       </ul>
@@ -138,10 +138,10 @@ cta:
     {#- The starts the three slides don't show (findings and form close-out are slide 2 and the steps above). This took
         in the old gray "Wherever the work starts" band, which repeated the rail. -#}
     <ul class="feature-runs">
-      <li><h3>Overdue work orders</h3><p>The assignee is notified as the due date nears; the work order escalates if it slips.</p></li>
+      <li><h3>Overdue work orders</h3><p>The assignee gets a reminder. Late work escalates.</p></li>
       <li><h3>Regulatory deadlines</h3><p>Submissions route for review and sign-off as their due dates approach.</p></li>
       <li><h3>Asset transfers</h3><p>A transfer request starts dispatch, permitting, and sign-off from the same event.</p></li>
-      <li><h3>Compliance close-out</h3><p>The escalation and close-out history becomes the audit trail a submission relies on.</p></li>
+      <li><h3>Compliance close-out</h3><p>The escalation and close-out history is your audit trail.</p></li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/forms">See Smart Forms</a><a class="text-action" href="/tasks">See Tasks</a><a class="text-action" href="/compliance">See Compliance</a><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/trek">See Trek</a></p>
   </div>
@@ -160,7 +160,7 @@ cta:
       /tasks. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Less chasing, fewer late work orders. <span>What clients measured with their leak tracking and work orders on Assetas.</span></h2>
+      <h2 class="headline-run">Fewer late work orders, less time tracking leaks. <span>What clients measured on Assetas.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p><p class="stat-source">Laramie Energy, Assetas client time study, 2025</p></li>

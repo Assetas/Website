@@ -8,7 +8,7 @@ compare: true
 cta:
   grid: true
   heading: "See the tier and add‑ons your operation needs."
-  text: "Tell us your user count, your sites, and the rules you report to, and we'll recommend a tier and add-ons and quote it."
+  text: "Tell us your users, sites, and rules, and we'll quote it."
   button: "Get a quote"
   url: "/contact?topic=sales#contact"
   second:
@@ -26,7 +26,7 @@ cta:
     shared with home's pricing teaser; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
 <section class="hero hero--navy hero--run" data-play-once>
   <div class="container">
-    <h1 class="headline-run">One license for the asset, the inspection, and the filing. <span>Per-user pricing, with one data model and audit trail on every tier.</span></h1>
+    <h1 class="headline-run">One license for the asset, the inspection, and the filing. <span>Priced per user.</span></h1>
   </div>
   <svg class="alpha-logo alpha-logo--hero" viewBox="1590 -41 520 520" aria-hidden="true" focusable="false" data-play-once>
     {%- include "partials/alpha-logo-paths.njk" %}
@@ -36,7 +36,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Three tiers, one record. <span>Standard is free compliance software. Professional and Enterprise add modules, integrations, and administration controls.</span></h2>
+      <h2 class="headline-run">Three tiers, one record. <span>Standard is free compliance software. Paid tiers add modules.</span></h2>
     </div>
     {% include "partials/price-cards.njk" %}
   </div>
@@ -45,12 +45,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
-      <h2 class="headline-run">Enterprise replaces three systems with one license. <span>Asset management, environmental compliance, and field inspection, without three logins and three renewals. Professional covers all but work orders and parts.</span></h2>
+      <h2 class="headline-run">Enterprise replaces three systems with one license. <span>One login and one renewal.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Asset management</h3><p>Registry, criticality scoring, and recurring maintenance, with work orders and parts on Enterprise. What a CMMS does, on the same record as your permits.</p></li>
-      <li><h3>Environmental compliance</h3><p>Permit limits, emissions calculations, and electronic reporting to EPA e-GGRT. What an EHS system does, starting from the asset that emits.</p></li>
-      <li><h3>Field inspection</h3><p>Custom forms with photos, GPS, and signatures, filed on the asset they check. Offline capture in Trek is included on Enterprise, and comes with any program on Professional.</p></li>
+      <li><h3>Asset management</h3><p>Registry, criticality, and maintenance, with work orders and parts on Enterprise. What a CMMS does.</p></li>
+      <li><h3>Environmental compliance</h3><p>Permit limits, emissions, and electronic reporting to EPA e-GGRT. What an EHS system does.</p></li>
+      <li><h3>Field inspection</h3><p>Custom forms with photos, GPS, and signatures. Trek is included on Enterprise, and with any program on Professional.</p></li>
     </ul>
   </div>
 </section>
@@ -58,15 +58,15 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The essentials come with every tier, free included. <span>One data model, a full audit trail, encryption, backups, and open export of your own data.</span></h2>
+      <h2 class="headline-run">The essentials come with every tier, Standard included. <span>Your data stays yours.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>One data model</h3><p>Every tier runs on the same asset schema. Higher tiers add modules to it.</p></li>
-      <li><h3>Complete audit trail</h3><p>Every create, edit, sync, and sign-off logged with the user, timestamp, and prior value. Kept 1 year, or multi-year windows on Enterprise.</p></li>
-      <li><h3>Requirements on the record</h3><p>Permit conditions and regulatory obligations mapped to sites and assets, with intervals, limits, and due dates.</p></li>
-      <li><h3>Your data, exportable</h3><p>Full export in open formats at any time. Bulk-import your registry from a CMMS, ERP, or spreadsheet.</p></li>
-      <li><h3>Encryption &amp; MFA</h3><p>Data encrypted in transit and at rest, with multi-factor sign-in, on every tier.</p></li>
-      <li><h3>Backups across regions</h3><p>Point-in-time recovery replicated across paired Azure regions: a recovery point of 15 minutes or less, recovery in 4 hours or less.</p></li>
+      <li><h3>One data model</h3><p>Every tier runs on the same asset schema.</p></li>
+      <li><h3>Complete audit trail</h3><p>Every change logged. Kept 1 year, or longer on Enterprise.</p></li>
+      <li><h3>Requirements on the record</h3><p>Permit conditions on sites and assets, with limits and due dates.</p></li>
+      <li><h3>Your data, exportable</h3><p>Full export in open formats, plus bulk import.</p></li>
+      <li><h3>Encryption &amp; MFA</h3><p>Encryption in transit and at rest, with multi-factor sign-in.</p></li>
+      <li><h3>Backups across regions</h3><p>Replicated across paired Azure regions. Recovery in 4 hours or less.</p></li>
     </ul>
   </div>
 </section>
@@ -76,12 +76,12 @@ cta:
     {#- What sets the price, on home's statement panel run full width as the page's one gray band
         (.statement-panel--band): the four things a quote is built from, as /telemetry's row of words,
         left-aligned (.stat-row--formats.stat-row--start), each from the comparison's commitment, minimum, add-on, and quota rows. -#}
-      <h2 class="headline-run statement-panel-title">Four things set your price. <span>Bring these to the first call and we can quote it. Implementation, if you want our help, is quoted separately.</span></h2>
+      <h2 class="headline-run statement-panel-title">Four things set your price. <span>Bring these to the first call.</span></h2>
       <ul class="stat-row stat-row--formats stat-row--start">
-        <li><p class="stat-word">Users</p><p>A rate per licensed user, on an annual contract. Everyone who signs in counts. Enterprise starts at 25 users.</p></li>
+        <li><p class="stat-word">Users</p><p>A rate per licensed user, on an annual contract. Enterprise starts at 25 users.</p></li>
         <li><p class="stat-word">Tier</p><p>Which modules, integrations, and administration controls your teams need.</p></li>
-        <li><p class="stat-word">Add-ons</p><p>Any of 14 prebuilt programs on either paid tier, each with its workflows, forms, and Trek; Trek on its own, SSO, integrations, and AI services on Professional. Each is a flat annual fee. Enterprise can add residency and custom hosting.</p></li>
-        <li><p class="stat-word">Usage</p><p>Each tier sets storage and message quotas, and Enterprise sets AI token and anomaly tag quotas. More storage, tokens, and tags are add-ons.</p></li>
+        <li><p class="stat-word">Add-ons</p><p>14 prebuilt programs, each a flat annual fee with Trek. Trek alone, SSO, integrations, and AI on Professional. Residency and custom hosting on Enterprise.</p></li>
+        <li><p class="stat-word">Usage</p><p>Each tier sets its storage, message, and AI quotas. More is an add-on.</p></li>
       </ul>
   </div>
 </section>
@@ -89,7 +89,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Laramie Energy took its field crews off paper. <span>Digital inspections, maintenance tickets, environmental compliance, and incident reports. Offline in Trek and in nine months.</span></h2>
+      <h2 class="headline-run">Laramie Energy took its field crews off paper. <span>Offline in Trek, in nine months.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">23,000+</p><p>digital forms submitted in one year</p></li>
@@ -105,7 +105,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Compare every capability. <span>Pick a group to see what each tier includes, with its quotas and add-ons.</span></h2>
+      <h2 class="headline-run">Compare every capability. <span>Pick a group.</span></h2>
     </div>
     {% include "partials/pricing-compare.html" %}
   </div>
@@ -115,28 +115,28 @@ cta:
   <div class="container">
     {#- FAQ (.faq, as /security), five questions at most; the compare table answers the rest. Every answer restates a row of the compare table or a line on /security. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What buyers and procurement ask. <span>Contracts, licenses, add-ons, setup, and support, before the first call.</span></h2>
+      <h2 class="headline-run">What buyers and procurement ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details>
         <summary>What are the contract terms?</summary>
-        <div><p>Professional and Enterprise are annual contracts, priced per licensed user a month and billed a year in advance: $720 a user on Professional, $1,080 on Enterprise. There is no monthly term. Enterprise has a 25-user minimum. Standard is free for up to 5 users, with no term. Public agencies pay the same prices and can buy by purchase order, RFP, or bid.</p></div>
+        <div><p>Annual contracts, billed a year in advance: $720 a user on Professional, $1,080 on Enterprise with a 25-user minimum. Standard is free for up to 5 users. Public agencies can buy by purchase order, RFP, or bid.</p></div>
       </details>
       <details>
         <summary>Who needs a license?</summary>
-        <div><p>Everyone who signs in: crews, contractors, reviewers, and people who only view reports. Each license is one named person's for the annual term, so the audit trail shows who did the work. It isn't shared across shifts or reassigned mid-term. Public forms, opened from a QR code or link, need no login.</p></div>
+        <div><p>Everyone who signs in, including contractors and report viewers. Each license is one named person's for the year. Public forms need no login.</p></div>
       </details>
       <details>
         <summary>What does a program add-on include, and how is it priced?</summary>
-        <div><p>A prebuilt program: its workflows, forms, and regulatory logic, ready to use as it is or adjusted to your input. On Professional, Trek comes with it. Each program is a flat annual fee, whatever your user count. The features a program draws on, such as emissions calculations, e-GGRT reporting, and criticality scoring, stay in the tiers as listed. Work orders, parts, telemetry, and workflow rules of your own are on Enterprise.</p></div>
+        <div><p>Its workflows, forms, and rules, at a flat annual fee whatever your user count. On Professional, Trek comes with it. Work orders, parts, and telemetry are on Enterprise.</p></div>
       </details>
       <details>
         <summary>Who sets it up, and how long does it take?</summary>
-        <div><p>You can set it up yourself, have us implement it for a one-time fee, or keep us on for ongoing managed services. Training is a paid service. Most rollouts take a few weeks to a few months, depending on your sites, records, and programs.</p></div>
+        <div><p>Set it up yourself, or have us do it for a one-time fee. Training is a paid service. Most rollouts take a few weeks to a few months.</p></div>
       </details>
       <details>
         <summary>What support do we get?</summary>
-        <div><p>Every tier has email and in-app tickets during weekday business hours, with after-hours cover for critical outages. Professional and Enterprise add a named contact. Enterprise also has phone support, committed response times, and an escalation path.</p></div>
+        <div><p>Every tier has email and in-app support on weekdays. Professional and Enterprise add a named contact, and Enterprise adds phone support and committed response times.</p></div>
       </details>
     </div>
   </div>

@@ -8,7 +8,7 @@ burst: true
 cta:
   streams: true
   heading: "See your compliance status, live."
-  text: "Thirty minutes on your permits, inspection intervals, and filings, and the records that prove each one."
+  text: "Thirty minutes on your permits, your filings, and the records behind them."
   second:
     button: "See the platform"
     url: "/platform"
@@ -24,7 +24,7 @@ videos: ["importing-compliance-regulations"]
   {% include "partials/hero-streams.njk" %}
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Every permit mapped to its assets. <span>Regulatory compliance with an owner, a due date, and the evidence on every obligation.</span></h1>
+      <h1 class="headline-run">Every permit mapped to its assets. <span>Each obligation has an owner, a due date, and evidence.</span></h1>
     </div>
     <div class="hero-visual">
       {{ shot(shots.requirementMapping, "") }}
@@ -43,7 +43,7 @@ videos: ["importing-compliance-regulations"]
           <source src="/static/video/importing-compliance-regulations.mp4" type="video/mp4">
         </video>
       </div>
-      <p class="film-caption">Upload a permit or rule, and AI extracts each requirement with its type, interval, and start date.</p>
+      <p class="film-caption">Upload a permit, and AI extracts each requirement.</p>
     </div>
   </div>
 </section>
@@ -52,12 +52,12 @@ videos: ["importing-compliance-regulations"]
   {#- Why: the three places a compliance record breaks before an audit, each with what Assetas does about it. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Where the proof breaks down. <span>Assetas is regulatory compliance software that closes three common gaps.</span></h2>
+      <h2 class="headline-run">Three common gaps, closed. <span>Regulatory compliance software with one set of numbers.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>A condition no one owns</h3><p>Permit conditions get buried in a PDF. In Assetas each one is on the asset it governs, with an owner and a due date.</p></li>
-      <li><h3>Evidence no one can find</h3><p>The inspection happened, but the photo is on a phone and the form is in a binder. Here both are filed against the citation they satisfy.</p></li>
-      <li><h3>Numbers that don't match</h3><p>A figure re-keyed into three filings can drift three ways. Here every filing reads the same record.</p></li>
+      <li><h3>An owner on every condition</h3><p>Each permit condition sits on its asset, with an owner.</p></li>
+      <li><h3>Evidence in one place</h3><p>Forms and photos filed together, against the citation.</p></li>
+      <li><h3>Numbers that match</h3><p>Every filing reads the same record.</p></li>
     </ul>
   </div>
 </section>
@@ -65,7 +65,7 @@ videos: ["importing-compliance-regulations"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One registry for every obligation. <span>Open the tank battery and see every permit, plan, and inventory it answers to.</span></h2>
+      <h2 class="headline-run">One registry for every obligation. <span>Open a tank battery and see every permit on it.</span></h2>
     </div>
     {#- Registry stage (.registry in main.css): a field photo with the asset's record card at its left. The card leads
         with the source asset; a cyan spine threads its four linked records (permit, inventory, SPCC plan, flare status).
@@ -179,7 +179,7 @@ videos: ["importing-compliance-regulations"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run section-head--center">
-      <h2 class="headline-run">Captured once. Sent in every agency's format. <span>Assetas sends the same record to each agency as the machine-readable file it requires.</span></h2>
+      <h2 class="headline-run">Captured once. Sent in every agency's format. <span>One record, one file for each agency.</span></h2>
     </div>
     {#- The formats, as a stat row of words (data-count="off"), then the burst (.burst in main.css, static/js/burst.js):
         the source asset at the bottom, rays out to where its data goes, five of them labeled. Keep the labels to
@@ -188,7 +188,7 @@ videos: ["importing-compliance-regulations"]
       <li><p class="stat-word">XML</p><p>Built to the agency's published schema, as EPA's e-GGRT expects.</p></li>
       <li><p class="stat-word">JSON</p><p>Structured feeds for agency and partner systems.</p></li>
       <li><p class="stat-word">EDD</p><p>Electronic data deliverables in the format each agency publishes.</p></li>
-      <li><p class="stat-word">XLS</p><p>Agency-mapped templates, for the reviewer who still wants a spreadsheet.</p></li>
+      <li><p class="stat-word">XLS</p><p>Agency-mapped templates, for reviewers who work in a spreadsheet.</p></li>
     </ul>
     <figure class="burst" data-loop>
       <canvas class="burst-canvas" aria-hidden="true"></canvas>
@@ -212,10 +212,10 @@ videos: ["importing-compliance-regulations"]
         365 days (bradenhead, AVO, LDAR, blowdowns, state forms, maintenance), 33% less field inspection time, and
         Form 17 data reported directly to the state regulator. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Audit-ready by default, not rebuilt when the auditor calls. <span>Laramie Energy files every inspection on the asset it covers and reports to its state regulator from the same record.</span></h2>
+      <h2 class="headline-run">Audit-ready by default, all year. <span>Laramie Energy reports to its state regulator from one record.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">23,000+</p><p>digital forms submitted in one year, from bradenhead and leak inspections to state forms</p><p class="stat-source">Laramie Energy</p></li>
+      <li><p class="stat">23,000+</p><p>digital forms submitted in one year</p><p class="stat-source">Laramie Energy</p></li>
       <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">Laramie Energy</p></li>
     </ul>
     <p class="chapter-links"><a class="text-action text-action--doc" href="/static/files/smart-forms-case-study.pdf">Read the Laramie Energy case study&nbsp;↗</a></p>
@@ -225,32 +225,32 @@ videos: ["importing-compliance-regulations"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Compliance by sector. <span>One platform, with a requirement library for each sector.</span></h2>
+      <h2 class="headline-run">Compliance by sector. <span>A requirement library for each one.</span></h2>
     </div>
     {#- Bento (.bento--split, text cards): 60/40, then 40/60; the wide cards tinted. -#}
     <ul class="bento bento--split">
       <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
         <h3>Oil &amp; Gas</h3>
-        <p>Integrity intervals, tank inspections, and spill prevention provisions tracked against the assets they govern, with the survey, reading, or repair record attached to the asset.</p>
+        <p>Integrity intervals, tank inspections, and spill prevention, tracked by asset.</p>
         <a class="text-action" href="/oilandgas">Explore oil &amp; gas</a>
       </li>
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span>
         <h3>Municipalities &amp; Utilities</h3>
-        <p>Sampling schedules, discharge limits, and permit conditions connected to the assets that produce them, so a state audit and an annual report draw from the same record.</p>
+        <p>Sampling, discharge limits, and permits, ready for the audit and annual report.</p>
         <a class="text-action" href="/municipality">Explore municipalities</a>
       </li>
       <li class="bento-card bento-card--text">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
         <h3>Defense</h3>
-        <p>Custody, condition, and location maintained against the standard your inspectors apply, with a complete chain of custody behind every asset record.</p>
+        <p>Custody, condition, and location, with a full chain of custody.</p>
         <a class="text-action" href="/defense">Explore defense</a>
       </li>
       <li class="bento-card bento-card--text bento-card--wide bento-card--tint">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span>
         <h3>Infrastructure</h3>
-        <p>One requirement set per site and jurisdiction, managed across the portfolio from one place.</p>
+        <p>One requirement set per site and jurisdiction, all managed from one place.</p>
         <a class="text-action" href="/infrastructure">Explore infrastructure</a>
       </li>
     </ul>
@@ -262,14 +262,14 @@ videos: ["importing-compliance-regulations"]
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Compliance work we've done. <span>Twelve programs our clients run on Assetas, from the site permit to the annual inventory.</span></h2>
+      <h2 class="headline-run">Compliance work we've done. <span>Twelve programs our clients run on Assetas.</span></h2>
     </div>
     {#- Program grid (.program-grid in main.css). The list of programs was confirmed Dec 4, 2026. A tile whose program has its own page links to it with the round arrow. -#}
     <ul class="program-grid">
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true"></span>
         <h3>Site permits</h3>
-        <p>Air, water, and land-use permits, each condition tied to the asset it governs.</p>
+        <p>Air, water, and land-use permits, tied to assets.</p>
       </li>
       <li class="program-tile">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>

@@ -7,7 +7,7 @@ pageClass: page--spacious
 landscape: true
 cta:
   heading: "See your data move between systems."
-  text: "Thirty minutes with an engineer on your systems: who owns each fact, which way it moves, and the method that carries it."
+  text: "Thirty minutes with an engineer on how your systems connect."
   button: "Talk to an engineer"
   second: { button: "Read the API reference ↗", url: "https://api.assetas.com/scalar/" }
 ---
@@ -48,7 +48,7 @@ cta:
   {% include "partials/hero-tide.njk" %}
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Asset data every system can use. <span>An open REST API and webhooks that connect your systems and workflows.</span></h1>
+      <h1 class="headline-run">Asset data every system can use. <span>An open REST API and webhooks.</span></h1>
       <p><a class="text-action text-action--doc" href="https://api.assetas.com/scalar/">Read the API reference&nbsp;↗</a></p>
     </div>
     <div class="hero-visual" data-nosnippet>
@@ -60,12 +60,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Data stalls at the handoff. <span>When systems can't talk, people re-key.</span></h2>
+      <h2 class="headline-run">What makes data easy to share. <span>One owner, one asset, and its full history.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Strategy: one owner per fact</h3><p>A cost lives in the ERP and a finding lives in the field record. Settle that first, and every sync has one right answer.</p></li>
-      <li><h3>Interoperability: one asset</h3><p>Systems can keep their own names, screens, and schedules. They need to mean the same compressor when they trade a reading or a work order.</p></li>
-      <li><h3>Lifecycle: full history</h3><p>A value outlives the system that captured it. Its source, date, corrections, and links should travel with it until the asset retires, and after.</p></li>
+      <li><h3>Source: one owner per fact</h3><p>Cost lives in the ERP. Findings live in the field record.</p></li>
+      <li><h3>Interoperability: one asset</h3><p>Systems keep their own names, and mean the same compressor.</p></li>
+      <li><h3>Lifecycle: full history</h3><p>A value keeps its source, date, and corrections until the asset retires.</p></li>
     </ul>
   </div>
 </section>
@@ -76,17 +76,17 @@ cta:
       <h2 class="headline-run">Give every fact one owner. <span>Then let every other system read it.</span></h2>
     </div>
     <dl class="spec-sheet">
-      <div class="spec-row"><dt>Cost, procurement, and asset tags <span>Owned by the ERP</span></dt><dd>Synced onto the asset under its equipment number, so the field sees the tag and finance never re-keys it.</dd></div>
-      <div class="spec-row"><dt>Readings <span>Owned by SCADA and the historian</span></dt><dd>Pulled on a schedule onto the asset they describe, where maintenance and emissions can use them.</dd></div>
-      <div class="spec-row"><dt>Location <span>Owned by GIS</span></dt><dd>Matched by feature ID, so the map and the work order point at the same valve.</dd></div>
-      <div class="spec-row"><dt>Condition, work, and evidence <span>Owned by Assetas</span></dt><dd>Captured once in the field, then read by the ERP, the warehouse, and the regulator's report.</dd></div>
-      <div class="spec-row"><dt>Trends across all of it <span>Owned by your data warehouse</span></dt><dd>Fed only the records that changed, with the IDs that join them to everything else you keep there.</dd></div>
+      <div class="spec-row"><dt>Cost, procurement, and asset tags <span>Owned by the ERP</span></dt><dd>Synced by equipment number, so finance never re-keys it.</dd></div>
+      <div class="spec-row"><dt>Readings <span>Owned by SCADA and the historian</span></dt><dd>Pulled on a schedule, onto the asset they describe.</dd></div>
+      <div class="spec-row"><dt>Location <span>Owned by GIS</span></dt><dd>Matched by feature ID, so map and work order agree.</dd></div>
+      <div class="spec-row"><dt>Condition, work, and evidence <span>Owned by Assetas</span></dt><dd>Captured once in the field, then read everywhere.</dd></div>
+      <div class="spec-row"><dt>Trends across all of it <span>Owned by your data warehouse</span></dt><dd>Fed only the records that changed, with their IDs.</dd></div>
     </dl>
     {#- Real screen from the user: a scheduled job that pulls Myriota's modules (satellite IoT) in as assets. -#}
     <div class="split" style="margin-top: var(--space-5)">
       <div>
         <h3>Read it from the owner</h3>
-        <p>Myriota keeps the list of its satellite IoT modules, so Assetas asks Myriota. Set the URL, method, authorization, and paging once, and each module comes in as an asset. Test the connection and view the data before you map a field.</p>
+        <p>Assetas reads your satellite IoT modules from Myriota. Each one comes in as an asset.</p>
       </div>
       <figure class="shot-frame"><img src="/static/img/api/myriota-api-properties.webp" srcset="/static/img/api/myriota-api-properties-800.webp 800w, /static/img/api/myriota-api-properties.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="807" loading="lazy" alt="A scheduled job's API properties in Assetas: data type Asset, a GET request to Myriota's modules endpoint, no authorization or body, time zone UTC, and buttons to test the connection and view the data."></figure>
     </div>
@@ -96,7 +96,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Make two systems talk. <span>Name the connection, map it, test it, and get an alert if it fails.</span></h2>
+      <h2 class="headline-run">Make two systems talk. <span>Name it, map it, test it.</span></h2>
     </div>
     {#- Setting up a connection in four steps, two to a row: the step, the facts a developer needs, the real screen, then
         what it settles. -#}
@@ -108,7 +108,7 @@ cta:
           <figure class="shot-frame"><img src="/static/img/api/webhook-details.webp" srcset="/static/img/api/webhook-details-800.webp 800w, /static/img/api/webhook-details.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="466" loading="lazy" alt="The details of a webhook job in Assetas: Myriota Webhook v2, type Myriota FlexSense Webhook, managed by Jane Roberts, with its own api.assetas.com URL and a start date of June 13, 2025."></figure>
         </div>
         <h3 class="h4">Every connection has an owner</h3>
-        <p>A webhook job gets its own URL, a start date, and a named person who manages it. The sender needs an API key too, so the URL alone won't run the job.</p>
+        <p>A webhook job gets its own URL, start date, and manager. The sender needs an API key too.</p>
       </li>
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel">
@@ -117,7 +117,7 @@ cta:
           <figure class="shot-frame"><img src="/static/img/api/device-telemetry-mappings.webp" srcset="/static/img/api/device-telemetry-mappings-800.webp 800w, /static/img/api/device-telemetry-mappings.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="788" loading="lazy" alt="Ten field mappings in Assetas from a field device to telemetry: the device ID to the asset ID, telemetry and collection dates, and device temperature, battery voltage, analog sensor, pulse counter, and digital input values, with rules such as Ignore if Blank and Skip Row if Not Matched."></figure>
         </div>
         <h3 class="h4">Every field has a rule</h3>
-        <p>Match the device to its asset, then map each value to telemetry with its unit. Each mapping says what to do with a blank or a miss. From there, a reading can open <a class="text-link" href="/work">condition-based work</a>.</p>
+        <p>Match the device to its asset, then map each value with its unit. A reading can then open <a class="text-link" href="/work">condition-based work</a>.</p>
       </li>
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel">
@@ -126,7 +126,7 @@ cta:
           <figure class="shot-frame"><img src="/static/img/api/webhook-testing.webp" srcset="/static/img/api/webhook-testing-800.webp 800w, /static/img/api/webhook-testing.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="305" loading="lazy" alt="The Testing panel of a webhook job in Assetas: a box for a webhook data payload and a Run button."></figure>
         </div>
         <h3 class="h4">Test before the sender goes live</h3>
-        <p>Paste a payload and run the job by hand. You see how your mappings handle a message before the other system sends its first.</p>
+        <p>Paste a payload, run the job by hand, and see the result first.</p>
       </li>
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel">
@@ -135,7 +135,7 @@ cta:
           <figure class="shot-frame"><img src="/static/img/api/job-execution-log.webp" srcset="/static/img/api/job-execution-log-800.webp 800w, /static/img/api/job-execution-log.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="452" loading="lazy" alt="Recent executions of a scheduled job in Assetas: five runs, each with its start and end time, a duration under a second, the status Successfully Completed, and seven log entries."></figure>
         </div>
         <h3 class="h4">Errors arrive with the details</h3>
-        <p>When a run fails, you get an email, and the system logs hold the detailed information. Errors are tracked, and the logs come packaged for whoever has to fix it.</p>
+        <p>When a run fails, you get an email and a full log.</p>
       </li>
     </ul>
   </div>
@@ -144,21 +144,21 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">The links travel too. <span>Every work order still knows its asset, crew, and proof.</span></h2>
+      <h2 class="headline-run">The links travel too. <span>Every work order knows its asset, crew, and proof.</span></h2>
     </div>
     {#- One chain through the API, asset to proof: each level is a real relation in the v2 schemas. -#}
     <ol class="levels" aria-label="From an asset to its proof, through the API">
       <li style="--l: 0" class="is-key"><span class="levels-n">01</span><b>The asset</b><span>Engine AGC-ENG224, with its parent facility, attributes, and locations</span></li>
-      <li style="--l: 1"><span class="levels-n">02</span><b>Its readings and lab results</b><span>Telemetry by asset ID, and analyses that name the assets they sampled</span></li>
-      <li style="--l: 2"><span class="levels-n">03</span><b>The work they led to</b><span>Tasks that name their assets, with status, due date, and close date</span></li>
-      <li style="--l: 3"><span class="levels-n">04</span><b>Who did it, and with what</b><span>Labor hours by role, parts, and contacts on the task</span></li>
-      <li style="--l: 4"><span class="levels-n">05</span><b>The proof</b><span>Documents and form answers, linked back to the task and the asset</span></li>
+      <li style="--l: 1"><span class="levels-n">02</span><b>Its readings and lab results</b><span>Telemetry and analyses, by asset</span></li>
+      <li style="--l: 2"><span class="levels-n">03</span><b>The work they led to</b><span>Tasks with status and dates</span></li>
+      <li style="--l: 3"><span class="levels-n">04</span><b>Who did it, and with what</b><span>Labor, parts, and contacts</span></li>
+      <li style="--l: 4"><span class="levels-n">05</span><b>The proof</b><span>Documents and form answers</span></li>
     </ol>
     {#- Real screen, cropped at the left edge to drop a cut-off menu button. -#}
     <div class="split" style="margin-top: var(--space-5)">
       <div>
         <h3>Tags tie readings to the asset</h3>
-        <p>The same engine lists its telemetry tags, each with a type, units, and a time zone. Every reading the API returns names its asset, type, and unit, so the next system knows what was measured, and on which machine.</p>
+        <p>Every reading names its asset, type, and unit, so the next system knows what was measured.</p>
       </div>
       <figure class="shot-frame"><img src="/static/img/api/asset-telemetry-tags.webp" srcset="/static/img/api/asset-telemetry-tags-800.webp 800w, /static/img/api/asset-telemetry-tags.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="609" loading="lazy" alt="Telemetry tags on the engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in °F, and a digital sensor count, each with its tag name and time zone."></figure>
     </div>
@@ -170,26 +170,26 @@ cta:
     <div class="statement-panel">
       <h2 class="headline-run statement-panel-title">From capture to retirement. <span>Six stages, one record.</span></h2>
       <ol class="rule-flow" data-play-once>
-        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Jobs, webhooks, forms</span></p><h3>Capture once</h3><p>Data enters where it's made: a field form, a historian pull, a file, or another system's webhook. Mappings put it on the right asset.</p></li>
-        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>externalId</span></p><h3>Identify</h3><p>Every record can carry the ID its source system uses, so a match is a lookup, not a guess on the name.</p></li>
-        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>assets, tasks, documents</span></p><h3>Put to work</h3><p>A reading opens a work order. A <a class="text-link" href="/analysis">lab result</a> feeds a calculation. Each use points back at the same record.</p></li>
-        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>estimated, invalid, override</span></p><h3>Correct in the open</h3><p>Mark a reading estimated or invalid, or override it. The original value stays beside the correction, and the API returns both.</p></li>
-        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>changedAfterDate</span></p><h3>Share the change</h3><p>A correction gets a new change date, so the next sync carries it to every system that asks what's new.</p></li>
-        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>retiredDate, inactiveDate</span></p><h3>Retire, don't erase</h3><p>Assets carry in-service and retired dates, and their properties carry active dates. Last year's report can still use last year's values.</p></li>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Jobs, webhooks, forms</span></p><h3>Capture once</h3><p>A form, a historian, a file, or a webhook puts data on the right asset.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>externalId</span></p><h3>Identify</h3><p>Every record can carry the ID its source system uses.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>assets, tasks, documents</span></p><h3>Put to work</h3><p>A reading opens a work order. A <a class="text-link" href="/analysis">lab result</a> feeds a calculation.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>estimated, invalid, override</span></p><h3>Correct in the open</h3><p>Mark a reading or override it. The API returns both values.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>changedAfterDate</span></p><h3>Share the change</h3><p>The next sync carries the correction to every system.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>retiredDate, inactiveDate</span></p><h3>Retire, don't erase</h3><p>Assets keep their in-service and retired dates, so old reports still add up.</p></li>
       </ol>
       {#- Stage 04 in full: the three kinds of exception (from the user, Dec 22, 2026), then one on a real screen; the facility's name and photo are blurred. -#}
       <div style="margin-top: var(--space-5); max-width: 44rem">
         <h3>Exceptions stay on the record</h3>
-        <p>Sensors shift, meters drift, and final numbers arrive after the month closes. Assetas handles each exception with full documentation and a <a class="text-link" href="/workflows">workflow</a> behind it.</p>
+        <p>Sensors shift and final numbers arrive late. Assetas documents each exception, with a <a class="text-link" href="/workflows">workflow</a> behind it.</p>
       </div>
       <ul class="feature-runs feature-runs--thirds" style="margin-top: var(--space-4)">
-        <li><h4>One-time corrections</h4><p>Override a single reading by hand. The original value, the reason, and the time of the change stay with it.</p></li>
-        <li><h4>Prior period adjustments</h4><p>Correct a reading from a closed period under its own date. Its change date is new, so the next sync carries the adjustment.</p></li>
-        <li><h4>Estimated vs. reconciled</h4><p>Run the day on intraday readings marked estimated. When the reconciled value comes in, every system can tell which one it has.</p></li>
+        <li><h4>One-time corrections</h4><p>Override a reading by hand. The original, the reason, and the time stay with it.</p></li>
+        <li><h4>Prior period adjustments</h4><p>Correct a closed period under its own date. The next sync carries it.</p></li>
+        <li><h4>Estimated vs. reconciled</h4><p>Mark intraday readings estimated, then replace them when the final value arrives.</p></li>
       </ul>
       <div class="split" style="margin-top: var(--space-5)">
         <div>
-          <p>One correction, start to finish: the sensor said 31 °F, someone found it had shifted out of place, marked the reading invalid, and entered 35. Any system that asks for changes gets both numbers.</p>
+          <p>One correction: the sensor said 31 °F, and the right value was 35. Any system that asks gets both numbers.</p>
           {#- The screen's reading as GET /Telemetry returns it: real field names from the v2 schema and the screen's values,
               trimmed (IDs, dates, and the asset left out). -#}
           <figure class="code-sample">
@@ -217,19 +217,19 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Pick the right method. <span>It depends on who needs to know, and how soon.</span></h2>
+      <h2 class="headline-run">Pick the right method. <span>By who needs to know, and how soon.</span></h2>
     </div>
     <dl class="spec-sheet spec-sheet--code">
-      <div class="spec-row"><dt>Assetas asks <span>The source has the data and a schedule will do</span></dt><dd><p><code>Scheduled job</code> <code>API</code> <code>Database</code> <code>File</code></p><p>Assetas pulls from the source and maps each field onto the record.</p></dd></div>
-      <div class="spec-row"><dt>The other system tells <span>Timing matters</span></dt><dd><p><code>POST /Webhook/{id}</code> <code>Form-encoded or raw</code> <code>Up to 1 MB</code></p><p>The sender posts the event, and the job behind the webhook runs. It answers 200 when the payload is processed, or 400 when the payload is rejected or the import fails.</p></dd></div>
-      <div class="spec-row"><dt>The other system asks <span>It keeps its own copy</span></dt><dd><p><code>GET /Tasks</code> <code>changedAfterDate</code> <code>skipItems</code> <code>maxItems</code></p><p>Your ERP asks for work orders changed since its last run and gets the labor and parts on each. Ten record types work the same way, as JSON: assets, analyses, contacts, documents, evaluations, forms, parts, reports, tasks, and telemetry. A page holds up to 1,000 records, or 5,000 for documents and telemetry.</p></dd></div>
-      <div class="spec-row"><dt>Everyone needs the same answer <span>The number is already defined</span></dt><dd><p><code>GET /Reports/{id}</code> <code>parameters</code> <code>timeZoneId</code></p><p>A saved <a class="text-link" href="/reporting">report's</a> rows, up to 10,000 a call. The dashboard and your BI tool read one definition.</p></dd></div>
-      <div class="spec-row"><dt>Every conversation <span>Who's allowed to listen</span></dt><dd><p><code>X-API-Key</code> <code>HTTPS only</code></p><p>Rate-limited keys from your account settings. A plain-HTTP request is refused, not redirected.</p></dd></div>
+      <div class="spec-row"><dt>Assetas asks <span>The source has the data and a schedule will do</span></dt><dd><p><code>Scheduled job</code> <code>API</code> <code>Database</code> <code>File</code></p><p>Assetas pulls from the source and maps each field.</p></dd></div>
+      <div class="spec-row"><dt>The other system tells <span>Timing matters</span></dt><dd><p><code>POST /Webhook/{id}</code> <code>Form-encoded or raw</code> <code>Up to 1 MB</code></p><p>The sender posts the event, and the job runs. It answers 200 when processed, or 400 when rejected.</p></dd></div>
+      <div class="spec-row"><dt>The other system asks <span>It keeps its own copy</span></dt><dd><p><code>GET /Tasks</code> <code>changedAfterDate</code> <code>skipItems</code> <code>maxItems</code></p><p>Your ERP asks for what changed since its last run. Ten record types work the same way, as JSON, with up to 1,000 records a page (5,000 for documents and telemetry).</p></dd></div>
+      <div class="spec-row"><dt>Everyone needs the same answer <span>The number is already defined</span></dt><dd><p><code>GET /Reports/{id}</code> <code>parameters</code> <code>timeZoneId</code></p><p>A saved <a class="text-link" href="/reporting">report's</a> rows, up to 10,000 a call.</p></dd></div>
+      <div class="spec-row"><dt>Every conversation <span>Who's allowed to listen</span></dt><dd><p><code>X-API-Key</code> <code>HTTPS only</code></p><p>Rate-limited keys from your account settings.</p></dd></div>
     </dl>
     <div class="split" style="margin-top: var(--space-5)">
       <div>
         <h3>You hold the keys</h3>
-        <p>Give each system its own key: a name, an expiration date, and switches for what it can reach, such as analyses, assets, contacts, and documents. Turn one off without touching the others. Send it in the <span style="white-space: nowrap">X-API-Key</span> header, because URLs end up in logs.</p>
+        <p>Give each system its own key, with an expiration date and only the access it needs. Send it in the <span style="white-space: nowrap">X-API-Key</span> header.</p>
       </div>
       <figure class="shot-frame"><img src="/static/img/api/api-key-permissions.webp" srcset="/static/img/api/api-key-permissions-800.webp 800w, /static/img/api/api-key-permissions.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="1001" loading="lazy" alt="The settings of a new API key in Assetas: its name, an Enabled switch, an expiration date of June 21, 2027, and a switch each for analyses, assets, contacts, and documents."></figure>
     </div>
@@ -237,7 +237,7 @@ cta:
     <div class="resource-get resource-get--api">
       <div>
         <h3>Read every endpoint</h3>
-        <p>The reference lists each endpoint, parameter, and field, with request samples. The OpenAPI 3.1 document behind it is ready for your client generator or API tool.</p>
+        <p>Every endpoint, parameter, and field, with samples and an OpenAPI 3.1 document.</p>
         <p class="spec-sheet--code"><code>https://api.assetas.com</code> <code>v2</code> <code>REST</code> <code>JSON</code> <code>OpenAPI 3.1</code></p>
       </div>
       <div class="button-row">
@@ -258,27 +258,27 @@ cta:
     <div class="faq">
       <details>
         <summary>Do we have to replace our ERP or historian?</summary>
-        <div><p>No. Each keeps the facts it owns. Assetas syncs with the ERP one way or both ways, takes readings from the historian, and holds the field record they share.</p></div>
+        <div><p>No. Keep them both. Assetas syncs with the ERP and reads from the historian.</p></div>
       </details>
       <details>
         <summary>How do we keep our data warehouse current?</summary>
-        <div><p>Run a scheduled sync that passes the time of its last run as changedAfterDate, in UTC, and pages through each list. Join on the Assetas ID or your own external ID.</p></div>
+        <div><p>Run a scheduled sync with changedAfterDate set to its last run, in UTC. Join on the Assetas ID or your own.</p></div>
       </details>
       <details>
         <summary>Can other systems write to Assetas?</summary>
-        <div><p>Yes, through a scheduled job: an inbound webhook, a pull from your API or database, or a file import, each with its field mappings. The REST endpoints themselves only read.</p></div>
+        <div><p>Yes, through a scheduled job: a webhook, a pull, or a file import. The REST endpoints only read.</p></div>
       </details>
       <details>
         <summary>How does a webhook sender authenticate?</summary>
-        <div><p>With an API key in the X-API-Key header, over HTTPS. A sender that can't set headers can pass it as an apiKey query parameter, but URLs are often logged, so use the header where you can. A missing or invalid key gets a 401.</p></div>
+        <div><p>With an API key in the X-API-Key header, over HTTPS. A missing or invalid key gets a 401.</p></div>
       </details>
       <details>
         <summary>What happens to our data if we leave?</summary>
-        <div><p>It goes with you. Every plan includes export of every record in open formats, at any time.</p></div>
+        <div><p>It goes with you. Every plan includes export of every record in open formats.</p></div>
       </details>
       <details>
         <summary>Which plans include the API?</summary>
-        <div><p>The API and webhooks are an add-on on Professional and included on Enterprise. See <a class="text-link" href="/pricing">pricing</a>.</p></div>
+        <div><p>They're an add-on on Professional and included on Enterprise. See <a class="text-link" href="/pricing">pricing</a>.</p></div>
       </details>
     </div>
   </div>

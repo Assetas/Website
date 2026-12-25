@@ -10,7 +10,7 @@ resource:
   cover: "One asset registry for 40 CFR 98"
   question: "Which equipment does Part 98 count?"
   asOf: "December 2026"
-  format: "PDF, 22 pages"
+  format: "PDF, 20 pages"
   covers: "Upstream and midstream assets under 40 CFR 98 subparts C, W, NN, PP, and UU"
   pdf: /static/files/ghg-asset-registry.pdf
   related: ["/emissions-inventory-requirements", "/ldar-rule-map", "/reliability-engineering"]
@@ -20,7 +20,7 @@ resource:
     - ["brief", "In brief"]
     - ["research", "What the research says"]
     - ["status", "Where the rules stand"]
-    - ["fragmentation", "Why two lists stop matching"]
+    - ["fragmentation", "Where two lists drift apart"]
     - ["hierarchy", "Five equipment levels"]
     - ["attributes", "What to record on each asset"]
     - ["classes", "Equipment classes"]
@@ -35,48 +35,48 @@ resource:
     - ["questions", "What GHG reporting leads ask"]
 article:
   brief:
-    run: "Part 98 may shrink. The controllers, tanks, and compressors it counts will still be on the pad, and other rules read them too."
-    problem: "Maintenance keeps one equipment list and EHS keeps another. The annual report gets built on whichever was updated last."
-    works: "One registry that holds the Part 98 inputs on each asset. When a work order changes the equipment, closing it changes the registry."
-    start: "Take one pad. Check its controllers, tanks, and compressors against the register below, and count the inputs you don't have."
+    run: "Part 98 may shrink. The equipment it counts stays, and other rules read it too."
+    problem: "Maintenance and EHS keep separate equipment lists. The annual report needs them to match."
+    works: "One registry with the Part 98 inputs on each asset, updated when a work order closes."
+    start: "Take one pad, check it against the register, and count the gaps."
   research:
-    run: "Operators and universities have started publishing inventories corrected by measurement. The gap sits in events and in sources the older counts left out."
+    run: "Inventories corrected by measurement show where to look: events and newer sources."
     study:
       heading: "Methane from 19 midstream sites"
       rows:
         - ["As reported", "100", 71.4]
         - ["Corrected with measurements", "140", 100, "key"]
-      note: "Reported total set to 100. Two Appalachian operators who took part by choice, so don't scale the gap to your own fleet."
+      note: "Reported total set to 100. Two Appalachian operators who took part by choice, so your gap will differ."
       source: "Gases (MDPI), 2026"
       url: "https://www.mdpi.com/2673-5628/6/3/44"
     findings:
       - figure: "94.9%"
-        text: "of modeled emissions came from events of 15 kg/h or more. Nearly half of all events were smaller, and together held about 5%."
-        do: "Give each large event a start, a stop, and a cause, on the asset that vented."
+        text: "of modeled emissions came from events of 15 kg/h or more."
+        do: "Give each large event a start, a stop, and a cause."
         source: "Gases (MDPI), 2026"
         url: "https://www.mdpi.com/2673-5628/6/3/44"
       - figure: "+29.3%"
-        text: "for compressors against the federal report, partly because crankcase venting wasn't a required source in the 2022 data."
-        do: "Record engine type, crankcase vent, and mode hours now. The 2024 revisions ask for all three."
+        text: "for compressors against the federal report, partly from crankcase venting."
+        do: "Record engine type, crankcase vent, and mode hours now."
         source: "Gases (MDPI), 2026"
         url: "https://www.mdpi.com/2673-5628/6/3/44"
       - figure: "100 kg/h"
-        text: "is the super-emitter line in current research, and subpart W's line for an other large release event (98.233(y))."
-        do: "Flag any event that could cross it, so one record answers EPA and a third-party notice."
+        text: "is the super-emitter line, and subpart W's line for an other large release event (98.233(y))."
+        do: "Flag any event that could cross it."
         source: "Cusworth and others, Nature Communications, 2026"
         url: "https://doi.org/10.1038/s41467-026-68804-7"
     idea:
       title: "Keep two numbers, and explain the gap"
-      text: "File the number the rule prescribes. Beside it, keep a second estimate corrected by your own flyovers, monitors, and event logs. Each quarter, write one line on the largest difference. When a buyer, a lender, or a regulator shows up with a satellite image, you'll already have the explanation."
+      text: "File the number the rule prescribes. Beside it, keep a second estimate corrected by your own flyovers, monitors, and event logs, with one line each quarter on the largest difference."
   steps:
     run: "Four steps that hold whether or not EPA finalizes its proposal."
     list:
-      - ["Count one pad", "Walk a single pad with the class table. Note each device's type, its supply gas, and where it vents."]
-      - ["Give every input an owner", "Sort the missing inputs by who changes them: operations, EHS, or engineering. Name one person for each."]
-      - ["Set up three work orders", "Configure controller retrofits, tank changes, and compressor rerates to update the registry before they can close."]
+      - ["Count one pad", "Note each device's type, supply gas, and vent."]
+      - ["Give every input an owner", "Sort them by owner: operations, EHS, or engineering."]
+      - ["Set up three work orders", "Set up retrofits, tank changes, and rerates to update the registry before they close."]
       - ["Reproduce last year's report", "Rebuild one facility's subpart W result from the registry. Turn every difference into a check."]
   check:
-    pull: "Pull five devices from last year's subpart W count. Tick a box only if it holds for all five."
+    pull: "Pull five devices from last year's subpart W count."
     items:
       - "The device is on the pad, and its type matches the count."
       - "It has a facility, a sub-basin, and an industry segment."
@@ -86,13 +86,13 @@ article:
   fit:
     run: "One asset record, read by maintenance and by the Part 98 calculation."
     points:
-      - ["Registry and calculation together", "Work orders, inspections, and GHG calculations share the asset, so a closed retrofit changes the count."]
+      - ["Registry and calculation together", "Work orders and GHG calculations share the asset, so a closed retrofit changes the count."]
       - ["The method stays with the result", "Each figure stores its equation, inputs, and factor version, and traces back to the reading."]
       - ["Other rules, same equipment", "Permits, state inventories, and OOOOb read the same controllers, tanks, and flares."]
     links: [["GHG Reporting", "/ghg"], ["Emissions", "/emissions"], ["Assets", "/assets"]]
 cta:
   heading: "See a controller retrofit reach the GHG report."
-  text: "Thirty minutes on one of your equipment classes: the asset record, the work order that changes it, and the subpart W inputs it feeds."
+  text: "Thirty minutes on one equipment class and the subpart W inputs it feeds."
   second:
     button: "See how GHG reporting works"
     url: /ghg
@@ -117,7 +117,7 @@ cta:
     Wording: plain, operator to operator (Dec 2026).
     Order: hero with the cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
     the `article` front matter, its studies read Dec 24, 2026); where the rules stand (key dates, then the status table);
-    why two lists stop matching; the five equipment levels; what to record on each asset; equipment classes (thresholds, then the class
+    where two lists drift apart; the five equipment levels; what to record on each asset; equipment classes (thresholds, then the class
     table); keeping it current (rule-flow); inputs by subpart (type bars and key); the register (one group per
     subpart, the first open); ten checks (checklist); who owns what; the shared close (partials/resource-work.njk: four
     steps, five records, where Assetas fits); questions; sources; closing band. -#}
@@ -127,7 +127,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">40 CFR 98 inputs mapped to your equipment. <span>One registry for maintenance and GHG reporting, corrected for the 2024 subpart W revisions.</span></h1>
+      <h1 class="headline-run">40 CFR 98 inputs mapped to your equipment. <span>One registry for maintenance and GHG reporting.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -140,13 +140,13 @@ cta:
 <section class="section" id="status">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Report on the rule in force. Plan for the one proposed. <span>As of December 2026, the 2024 subpart W revisions apply and RY2025 reports are due March 10, 2027. EPA's proposal to end most reporting is not final.</span></h2>
+      <h2 class="headline-run">Report on the rule in force. Plan for the one proposed. <span>As of December 2026.</span></h2>
     </div>
     <ul class="statement-facts">
-      <li><h3>January 22, 2027</h3><p>OOOOb leak, storage vessel, process controller, and control device dates, and the OOOOc state plan deadline (90 FR 55671).</p></li>
-      <li><h3>March 10, 2027</h3><p>RY2025 GHGRP reports due, every subpart, the first year under the 2024 subpart W revisions (98.3(b)(6)).</p></li>
+      <li><h3>January 22, 2027</h3><p>OOOOb leak, vessel, controller, and control device dates, and the OOOOc state plan deadline (90 FR 55671).</p></li>
+      <li><h3>March 10, 2027</h3><p>RY2025 GHGRP reports due, the first under the 2024 subpart W revisions (98.3(b)(6)).</p></li>
       <li><h3>March 31, 2027</h3><p>RY2026 reports due under the general deadline, unless a final rule removes them (98.3(b)).</p></li>
-      <li><h3>RY2034</h3><p>Where the proposal would restart subpart W, and the first year the Waste Emissions Charge can apply (90 FR 44591; Pub. L. 119-21).</p></li>
+      <li><h3>RY2034</h3><p>Where the proposal would restart subpart W, and the first Waste Emissions Charge year (90 FR 44591; Pub. L. 119-21).</p></li>
     </ul>
     <div class="rule-table" style="margin-top: var(--space-4)">
       <table>
@@ -159,20 +159,20 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Whatever EPA finalizes, the equipment doesn't change. OOOOb and OOOOc, state inventories, and permits read the same controllers, tanks, compressors, and flares, so the registry is worth building either way. Sources: <a href="https://www.federalregister.gov/documents/2025/09/16/2025-17923/reconsideration-of-the-greenhouse-gas-reporting-program" target="_blank" rel="noopener">the reconsideration proposal&nbsp;↗</a>, <a href="https://www.ecfr.gov/current/title-40/section-98.3" target="_blank" rel="noopener">40 CFR 98.3&nbsp;↗</a>, and <a href="https://www.federalregister.gov/documents/2024/05/14/2024-08988" target="_blank" rel="noopener">the 2024 subpart W rule&nbsp;↗</a>.</p>
+    <p class="note-ref">OOOOb and OOOOc, state inventories, and permits read the same equipment, so the registry is worth building either way. Sources: <a href="https://www.federalregister.gov/documents/2025/09/16/2025-17923/reconsideration-of-the-greenhouse-gas-reporting-program" target="_blank" rel="noopener">the reconsideration proposal&nbsp;↗</a>, <a href="https://www.ecfr.gov/current/title-40/section-98.3" target="_blank" rel="noopener">40 CFR 98.3&nbsp;↗</a>, and <a href="https://www.federalregister.gov/documents/2024/05/14/2024-08988" target="_blank" rel="noopener">the 2024 subpart W rule&nbsp;↗</a>.</p>
   </div>
 </section>
 
 <section class="section" id="fragmentation">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Two lists stop matching. <span>Maintenance works from the CMMS, EHS from a spreadsheet. A rerate, an instrument-air conversion, or a shut-in reaches one and not the other.</span></h2>
+      <h2 class="headline-run">Two lists drift apart. <span>One registry closes four gaps.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Nobody notices the change</h3><p>A controller converted to instrument air stays in the subpart W count. A new tank goes in, and nobody records which control device it vents to. Nobody finds out until the verifier asks.</p></li>
-      <li><h3>Last year's list is short</h3><p>The 2024 revisions added sources: large release events, crankcase venting, combustion slip, mud degassing, thief hatches, and dump valves. An inventory copied forward misses them.</p></li>
-      <li><h3>The same visit, twice</h3><p>The technician who closed the retrofit and the consultant who counts devices in January stand at the same pad. One of those trips is wasted.</p></li>
-      <li><h3>Rebuilt at year-end</h3><p>When the counts live outside the asset record, every report starts with matching two lists. Capture once, report from the same record, and that step goes away.</p></li>
+      <li><h3>Changes that reach one list</h3><p>A controller converted to air, or a new tank, gets recorded the day the work closes.</p></li>
+      <li><h3>Sources added in 2024</h3><p>Add large release events, crankcase venting, combustion slip, mud degassing, thief hatches, and dump valves.</p></li>
+      <li><h3>The same visit, twice</h3><p>The technician and the consultant stand at the same pad. One trip can cover both.</p></li>
+      <li><h3>Rebuilt at year-end</h3><p>Capture once, report from the same record, and skip matching two lists.</p></li>
     </ul>
   </div>
 </section>
@@ -180,39 +180,39 @@ cta:
 <section class="section" id="hierarchy">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Get the equipment levels right first. <span>Use the same five in every basin and station. A count then adds up to the facility EPA defines, with no spreadsheet in between.</span></h2>
+      <h2 class="headline-run">Get the equipment levels right first. <span>Use the same five everywhere.</span></h2>
     </div>
     <ol class="levels" aria-label="The asset hierarchy">
-      <li style="--l: 0"><span class="levels-n">01</span><b>Enterprise or basin</b><span>Permian, DJ, Haynesville. For onshore production and gathering and boosting, the EPA facility is everything you operate in one basin, so the e-GGRT ID sits here.</span></li>
-      <li style="--l: 1"><span class="levels-n">02</span><b>Facility, site, or pad</b><span>Cedar Creek Pad 4, Central Gathering Station B. State permit numbers, and the e-GGRT ID for a gas plant or a facility in another segment.</span></li>
+      <li style="--l: 0"><span class="levels-n">01</span><b>Enterprise or basin</b><span>For onshore production and gathering and boosting, the EPA facility is the basin, so the e-GGRT ID sits here.</span></li>
+      <li style="--l: 1"><span class="levels-n">02</span><b>Facility, site, or pad</b><span>State permit numbers, and the e-GGRT ID for a gas plant or other segment.</span></li>
       <li style="--l: 2"><span class="levels-n">03</span><b>Process system</b><span>Compression, separation, vapor recovery, dehydration, CO₂ handling</span></li>
       <li style="--l: 3"><span class="levels-n">04</span><b>Parent asset</b><span>Reciprocating compressor 2, condensate tank 1, CO₂ injection header</span></li>
-      <li style="--l: 4" class="is-key"><span class="levels-n">05</span><b>Regulated component</b><span>A pneumatic controller, a PRV, rod packing, a custody transfer meter: where most inputs live</span></li>
+      <li style="--l: 4" class="is-key"><span class="levels-n">05</span><b>Regulated component</b><span>A controller, a PRV, rod packing, or a meter</span></li>
     </ol>
-    <p class="note-ref">Basin means the AAPG geologic province, and the sub-basin category is county crossed with formation type (40 CFR 98.238). Put both on the well and pad, and keep the industry segment, one of the 10 in 98.230(a), on the facility.</p>
+    <p class="note-ref">Basin means the AAPG geologic province, and the sub-basin category is county crossed with formation type (40 CFR 98.238). Keep the industry segment (98.230(a)) on the facility.</p>
   </div>
 </section>
 
 <section class="section" id="attributes">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One record, three kinds of information. <span>Decide the minimum for each equipment class. Each field has one owner and one way to change it.</span></h2>
+      <h2 class="headline-run">One record, three kinds of information. <span>Each field has one owner.</span></h2>
     </div>
     <ul class="formulas">
       <li>
         <h3>What it is</h3>
         <p class="card-tag">Changed by MOC</p>
-        <p><b>Make, model, serial, install date, GPS, and nameplate rating:</b> maximum rated heat input and horsepower, seal type, internal volume, engine type. Engineering owns it.</p>
+        <p><b>Make, model, serial, install date, GPS, and nameplate rating.</b> Engineering owns it.</p>
       </li>
       <li>
         <h3>How it's running</h3>
         <p class="card-tag">Changed by work</p>
-        <p><b>Status, run hours, mode hours, pressures and temperatures, PM schedule, criticality, and failure history.</b> Operations and maintenance own it, through work orders and SCADA.</p>
+        <p><b>Status, run hours, pressures, PM schedule, and failure history.</b> Operations and maintenance own it.</p>
       </li>
       <li>
         <h3>How it's reported</h3>
         <p class="card-tag">Changed by review</p>
-        <p><b>Which subparts apply, industry segment, source type, method and tier, linked control device, meter IDs, and survey history.</b> EHS owns it, and signs off each change.</p>
+        <p><b>Subparts, segment, source type, method, control device, meter IDs, and survey history.</b> EHS owns it.</p>
       </li>
     </ul>
   </div>
@@ -221,10 +221,10 @@ cta:
 <section class="section" id="classes">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Thresholds decide the method. <span>A handful of numbers move a source from factors to measurement or simulation. Each one has to be on the asset, not in someone's memory.</span></h2>
+      <h2 class="headline-run">Thresholds decide the method. <span>Keep each number on the asset.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
-      <li><p class="stat">25,000</p><p>metric tons CO₂e a year: the reporting threshold for subpart W and combustion-only facilities (98.2(a); 98.231).</p></li>
+      <li><p class="stat">25,000</p><p>metric tons CO₂e a year: the reporting threshold (98.2(a); 98.231).</p></li>
       <li><p class="stat">6 scfh</p><p>separates continuous low bleed from high bleed pneumatic devices (98.6).</p></li>
       <li><p class="stat">0.4</p><p>MMscfd of glycol dehydrator throughput, at or above which simulation is required (98.233(e)).</p></li>
       <li><p class="stat">100</p><p>kg/hr of CH₄ at any point makes a release an “other large release event” (98.233(y)).</p></li>
@@ -240,21 +240,21 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Pneumatics carry two separate fields. Subpart W counts devices by bleed type; OOOOb and OOOOc regulate process controllers, with the zero-emission standard for new sources from January 22, 2027 and an interim low-bleed standard until then (90 FR 55671). A controller can be compliant under one and still counted under the other.</p>
+    <p class="note-ref">Pneumatics carry two fields. Subpart W counts devices by bleed type; OOOOb and OOOOc regulate process controllers, with zero emissions for new sources from January 22, 2027 (90 FR 55671).</p>
   </div>
 </section>
 
 <section class="section" id="current">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Keep it current as you work. <span>Six things your crews already do. Record each one on the asset, and the inventory stays up to date.</span></h2>
+      <h2 class="headline-run statement-panel-title">Keep it current as you work. <span>Six things your crews already do.</span></h2>
       <ol class="rule-flow" data-play-once>
-        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Work order</span></p><h3>Close the retrofit on the device</h3><p>The controller's type, supply, and method change on the day the work closes. Converted to instrument air, its hours in service stop that day.</p></li>
-        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Leak survey</span></p><h3>Log every leaker by component</h3><p>Method and date set the k factor. Repair and delay of repair go on the same component, for OOOOb and state LDAR, not for Part 98.</p></li>
-        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Events</span></p><h3>Timestamp what vents</h3><p>Compressor mode changes, blowdowns, unloadings, unlit flare periods, open hatches, and stuck dump valves, each an event on its asset.</p></li>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Work order</span></p><h3>Close the retrofit on the device</h3><p>The controller's type and method change the day the work closes.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Leak survey</span></p><h3>Log every leaker by component</h3><p>Method and date set the k factor. Repair dates go here too, for OOOOb and state LDAR, not for Part 98.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Events</span></p><h3>Timestamp what vents</h3><p>Blowdowns, unloadings, unlit flares, open hatches, and stuck dump valves, each on its asset.</p></li>
         <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>MOC</span></p><h3>Sign off what changes the count</h3><p>Additions, rerates, relocations, and retirements, with engineering approval and an effective date the inventory reads.</p></li>
-        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Gas analysis</span></p><h3>Link each analysis to what it represents</h3><p>A new analysis applies to its sub-basin or facility from its date. The old one stays with the results it fed.</p></li>
-        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Year end</span></p><h3>Add up the counts</h3><p>Well status changes, major equipment, devices by type, and pipeline miles add up from the asset records for each facility, not from a separate list.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>Gas analysis</span></p><h3>Link each analysis to what it represents</h3><p>A new analysis applies from its date. The old one stays with its results.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Year end</span></p><h3>Add up the counts</h3><p>Wells, equipment, devices, and pipeline miles add up from the asset records.</p></li>
       </ol>
     </div>
   </div>
@@ -263,7 +263,7 @@ cta:
 <section class="section" id="inputs">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">{{ p98.inputs | length }} inputs, most of them captured in the field. <span>The inputs an asset registry has to hold for the five subparts, by data type. Factors are the small part; operational data is the work.</span></h2>
+      <h2 class="headline-run">{{ p98.inputs | length }} inputs, most of them captured in the field. <span>By data type, for five subparts.</span></h2>
     </div>
     {%- set maxBar = bySub["W"] | length %}
     <figure class="type-bars">
@@ -290,14 +290,14 @@ cta:
       <li><h3>{{ t.name }}</h3><p>{{ t.blurb }}</p></li>
       {%- endfor %}
     </ul>
-    <p class="note-ref">Left out on purpose: subpart W segments outside upstream and midstream (offshore, distribution, LNG, underground storage) and transmission pipeline blowdowns, EOR injection pump blowdowns and EOR hydrocarbon liquids, subpart C steam for solid-fuel boilers, subpart PP biomass and direct air capture data, and the full reporting data elements of 98.236. IDs such as W-07 number this register's rows; EPA equations and tables always carry “Eq.” or “Table.”</p>
+    <p class="note-ref">Left out on purpose: subpart W segments outside upstream and midstream (offshore, distribution, LNG, underground storage), transmission pipeline and EOR blowdowns, subpart C steam for solid-fuel boilers, subpart PP biomass and direct air capture, and the full data elements of 98.236. IDs such as W-07 are this register's own; EPA equations and tables carry “Eq.” or “Table.”</p>
   </div>
 </section>
 
 <section class="section" id="register">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
-      <h2 class="headline-run">Every input, its citation, and where to record it. <span>Grouped by subpart, corrected against the eCFR in December 2026. The Excel register has the same rows, with filters.</span></h2>
+      <h2 class="headline-run">Every input, its citation, and where to record it. <span>By subpart. The Excel register has filters.</span></h2>
     </div>
     <div class="register">
       {%- for s in p98.subparts %}
@@ -330,14 +330,14 @@ cta:
 <section class="section" id="validation">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Catch a gap the day it happens. <span>Run these ten checks on every change, so a missing input shows up on the asset before the verifier finds it.</span></h2>
+      <h2 class="headline-run">Catch a gap the day it happens. <span>Run these ten checks on every change.</span></h2>
     </div>
     <ol class="checklist">
       <li><strong>Every active gas-driven controller</strong> has a subpart W type, a vent destination, and a method.</li>
-      <li><strong>Every tank</strong> has its control routing, and any control device it names exists on the record.</li>
-      <li><strong>Every flare</strong> has a tier, and a Tier 2 flare shows no monitoring lapse of 15 days or more.</li>
-      <li><strong>Every reciprocating engine</strong> has an engine type, and those over 1 mmBtu/hr or 130 hp have a crankcase venting entry.</li>
-      <li><strong>Every glycol dehydrator</strong> at 0.4 MMscfd or more has simulation inputs, including measured feed water content.</li>
+      <li><strong>Every tank</strong> has its control routing, and the device exists on the record.</li>
+      <li><strong>Every flare</strong> has a tier, with no Tier 2 monitoring lapse of 15 days or more.</li>
+      <li><strong>Every reciprocating engine</strong> over 1 mmBtu/hr or 130 hp has a crankcase venting entry.</li>
+      <li><strong>Every glycol dehydrator</strong> at 0.4 MMscfd or more has simulation inputs.</li>
       <li><strong>Every compressor</strong> has mode hours and an as-found measurement this year.</li>
       <li><strong>Every leaker</strong> carries the survey method that sets its k factor.</li>
       <li><strong>Every well</strong> has an API number and a sub-basin category.</li>
@@ -350,7 +350,7 @@ cta:
 <section class="section" id="governance">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One owner for every field. <span>Whoever changes the equipment owns the record of it. Three numbers show whether the registry is keeping up.</span></h2>
+      <h2 class="headline-run">One owner for every field. <span>Three numbers show if the registry keeps up.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -365,11 +365,11 @@ cta:
       </table>
     </div>
     <ul class="feature-runs" style="margin-top: var(--space-4)">
-      <li><h3>Complete records</h3><p>Active regulated assets with every required emissions field filled in, as a share of all active regulated assets. Report it by facility each quarter.</p></li>
-      <li><h3>Surveys on schedule</h3><p>Intermittent device surveys, leak surveys, and compressor measurements done by their due date, as a share of those due.</p></li>
-      <li><h3>MOC changes recorded on time</h3><p>Changes that reach the registry within 30 days of their effective date, as a share of all changes approved.</p></li>
+      <li><h3>Complete records</h3><p>Active regulated assets with every required field filled in, by facility each quarter.</p></li>
+      <li><h3>Surveys on schedule</h3><p>Device surveys, leak surveys, and compressor measurements done on time.</p></li>
+      <li><h3>MOC changes recorded on time</h3><p>Changes that reach the registry within 30 days.</p></li>
     </ul>
-    <p class="note-ref">Use pick lists for every field a rule defines: subpart W device type, compressor mode, flare tier, industry segment, sub-basin formation type. Free text in those fields throws off the counts.</p>
+    <p class="note-ref">Use pick lists for every field a rule defines, such as device type, compressor mode, and flare tier.</p>
   </div>
 </section>
 
@@ -378,36 +378,36 @@ cta:
 <section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What GHG reporting leads ask. <span>On scope, the proposal, and which record holds what.</span></h2>
+      <h2 class="headline-run">What GHG reporting leads ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Is the registry worth building if EPA finalizes the reconsideration?</summary>
-        <div><p>The proposal isn't final, and RY2025 reports are due March 10, 2027 under the 2024 revisions (98.3(b)(6)). If it is finalized as proposed, subpart W reporting would resume for RY2034. Meanwhile OOOOb and OOOOc, state inventories, and permits read the same equipment.</p></div>
+        <div><p>Yes. OOOOb, state inventories, and permits read the same equipment. The proposal isn't final, and RY2025 reports are due March 10, 2027 (98.3(b)(6)).</p></div>
       </details>
       <details>
         <summary>Which facility does a well pad belong to?</summary>
-        <div><p>For onshore production and gathering and boosting, the facility is everything under common control in one basin (98.238), so pads roll up to the basin. A gas plant or a transmission compressor station is its own facility.</p></div>
+        <div><p>For onshore production and gathering and boosting, it's everything under common control in one basin (98.238). A gas plant or transmission station is its own facility.</p></div>
       </details>
       <details>
         <summary>Are tank capacity and horsepower Part 98 inputs?</summary>
-        <div><p>Tank capacity isn't; keep it for the registry and the permit. Horsepower isn't a subpart C input, which works from maximum rated heat input, but it sets subpart W crankcase venting: reciprocating engines over 1 mmBtu/hr or 130 hp (98.233(ee)).</p></div>
+        <div><p>Tank capacity isn't. Horsepower isn't for subpart C, but it sets subpart W crankcase venting: engines over 1 mmBtu/hr or 130 hp (98.233(ee)).</p></div>
       </details>
       <details>
         <summary>Do leak repair dates change subpart W emissions?</summary>
-        <div><p>No. Under the leak-survey method, a leak runs from the prior survey, or January 1, to the survey that found it (98.233(q)). Repair dates and delay of repair belong to OOOOb and state LDAR records.</p></div>
+        <div><p>No. A leak runs from the prior survey, or January 1, to the survey that found it (98.233(q)). Repair dates belong to OOOOb and state LDAR.</p></div>
       </details>
       <details>
         <summary>How do subpart W and OOOOb treat the same controller?</summary>
-        <div><p>Differently. Subpart W counts natural-gas-driven devices by bleed type and method. OOOOb and OOOOc set a standard for process controllers. Keep both on the controller's record, each with its own date.</p></div>
+        <div><p>Differently. Subpart W counts devices by bleed type. OOOOb and OOOOc set a standard for controllers. Keep both on the record.</p></div>
       </details>
       <details>
         <summary>Does the Waste Emissions Charge change any of this?</summary>
-        <div><p>Not before 2034. Congress disapproved the implementing rule in March 2025, and Public Law 119-21 limits the charge to emissions reported for 2034 and later (CAA 136(g)).</p></div>
+        <div><p>Not before 2034. Congress disapproved the rule in March 2025, and Public Law 119-21 limits the charge to 2034 and later (CAA 136(g)).</p></div>
       </details>
       <details>
         <summary>Is this every input in the five subparts?</summary>
-        <div><p>No. It covers what an asset registry has to hold for upstream and midstream operators. Segments such as offshore, distribution, and LNG, and the full reporting data elements of 98.236, are out of scope. Read the rule text for your segments before you rely on the list.</p></div>
+        <div><p>No. It covers upstream and midstream operators. Offshore, distribution, LNG, and the full data elements of 98.236 are out of scope.</p></div>
       </details>
     </div>
     <p class="note-ref">Sources: 40 CFR Part 98 on the <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-C/part-98" target="_blank" rel="noopener">eCFR&nbsp;↗</a>; the 2024 subpart W revisions, <a href="https://www.federalregister.gov/documents/2024/05/14/2024-08988" target="_blank" rel="noopener">89 FR 42062&nbsp;↗</a>; the GHGRP reconsideration proposal, <a href="https://www.federalregister.gov/documents/2025/09/16/2025-17923/reconsideration-of-the-greenhouse-gas-reporting-program" target="_blank" rel="noopener">90 FR 44591&nbsp;↗</a>; the RY2025 deadline, <a href="https://www.federalregister.gov/documents/2026/10/14/2026-20982/extending-the-reporting-deadline-under-the-greenhouse-gas-reporting-rule-for-reporting-year-2025-to" target="_blank" rel="noopener">91 FR 65112&nbsp;↗</a>; OOOOb and OOOOc dates, <a href="https://www.federalregister.gov/documents/2025/12/03/2025-21788" target="_blank" rel="noopener">90 FR 55671&nbsp;↗</a>. The rule text governs; this register doesn't reproduce it.</p>

@@ -6,7 +6,7 @@ permalink: /asset-data-standards.html
 pageClass: page--spacious
 cta:
   heading: "See your asset list held to one standard."
-  text: "Bring an export of one equipment class. We'll walk through the names, the gaps, and the attributes it should carry."
+  text: "Bring an export of one equipment class, and we'll walk through it."
 ---
 {#- Asset data standards and reference data library page (Program system, Engineering group), for asset information
     managers, engineering, and maintenance leads merging asset lists or taking over a new facility. Not oil & gas: the
@@ -73,7 +73,7 @@ cta:
 <section class="section" id="why">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">You already pay for not having a standard. <span>NIST put the cost of facility information that doesn't carry over at $15.8 billion a year, most of it paid by owners after handover.</span></h2>
+      <h2 class="headline-run">Why a shared standard matters. <span>NIST put the cost of lost facility information at $15.8 billion a year.</span></h2>
     </div>
     <figure class="cost-split">
       <figcaption class="cost-split-total">$15.8 billion a year, by who pays and when</figcaption>
@@ -99,7 +99,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A reference data library, one card per class. <span>Each card lists what the record must carry, in which unit, and who needs it.</span></h2>
+      <h2 class="headline-run">A reference data library, one card per class. <span>What the record must carry, and who needs it.</span></h2>
     </div>
     <fieldset class="library">
       <legend class="visually-hidden">Choose an equipment class</legend>
@@ -165,8 +165,8 @@ cta:
           <table>
             <thead><tr><th scope="col">Attribute</th><th scope="col">Unit or choices</th><th scope="col">Why it's on the card</th><th scope="col">Who needs it</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Rated heat input</th><td>mmBtu/hr</td><td>Sizes the unit for the plant, 40 CFR 98, and the state inventory</td><td><span class="need need--ops">Ops</span><span class="need need--rule">Compliance</span></td></tr>
-              <tr><th scope="row">Fuels burned</th><td>Natural gas, diesel, digester gas</td><td>Each fuel is reported on its own, so each needs its own meter or record</td><td><span class="need need--rule">Compliance</span></td></tr>
+              <tr><th scope="row">Rated heat input</th><td>mmBtu/hr</td><td>Sizes the unit for the plant, 40 CFR 98, and the state</td><td><span class="need need--ops">Ops</span><span class="need need--rule">Compliance</span></td></tr>
+              <tr><th scope="row">Fuels burned</th><td>Natural gas, diesel, digester gas</td><td>Each fuel is reported on its own</td><td><span class="need need--rule">Compliance</span></td></tr>
               <tr><th scope="row">Control device</th><td>None, low-NOx burner, flue gas recirculation</td><td>Named in the Title V application and credited in the inventory</td><td><span class="need need--rule">Compliance</span></td></tr>
               <tr><th scope="row">Last tune-up</th><td>Date, result</td><td>Keeps the fuel bill down, and boiler rules ask for it</td><td><span class="need need--ops">Ops</span><span class="need need--rule">Compliance</span></td></tr>
             </tbody>
@@ -177,7 +177,7 @@ cta:
           <table>
             <thead><tr><th scope="col">Attribute</th><th scope="col">Unit or choices</th><th scope="col">Why it's on the card</th><th scope="col">Who needs it</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Discharge point code</th><td>001, 002</td><td>One code on the SWPPP site map, the sample label, and the DMR</td><td><span class="need need--rule">Compliance</span></td></tr>
+              <tr><th scope="row">Discharge point code</th><td>001, 002</td><td>One code for the site map, the sample, and the DMR</td><td><span class="need need--rule">Compliance</span></td></tr>
               <tr><th scope="row">Area drained</th><td>Acres</td><td>Shows which yard to walk when a sample comes back high</td><td><span class="need need--ops">Ops</span><span class="need need--rule">Compliance</span></td></tr>
               <tr><th scope="row">Controls upstream</th><td>Basin, swale, oil-water separator</td><td>Each one is an asset with its own inspections and repairs</td><td><span class="need need--ops">Ops</span><span class="need need--rule">Compliance</span></td></tr>
               <tr><th scope="row">Receiving water</th><td>Name, impaired or not</td><td>Can add monitoring for the pollutant the water is impaired for</td><td><span class="need need--rule">Compliance</span></td></tr>
@@ -186,23 +186,23 @@ cta:
         </article>
       </div>
     </fieldset>
-    <p class="note-ref">Example cards. Assetas comes with ready-made attributes for each asset class, and you set the rest to match your own standard.</p>
+    <p class="note-ref">Example cards. Start with ours, and set the rest to match your standard.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Pick the standard that answers the question. <span>No single one covers it all, so most owners borrow a piece from each.</span></h2>
+      <h2 class="headline-run">Pick the standard that answers the question. <span>Most owners borrow a piece from each.</span></h2>
     </div>
     <dl class="spec-sheet">
-      <div class="spec-row"><dt>How do we manage the data?<span>ISO 55013:2024</span></dt><dd>Guidance on treating asset data as an asset: who owns it, how good it has to be, and which decisions it supports. It supplements ISO 55001.</dd></div>
-      <div class="spec-row"><dt>What do we call it?<span>IEC 81346, and ISA-5.1 for instruments</span></dt><dd>IEC 81346 names a thing by what it does, what it's part of, and where it sits. ISA-5.1 builds an instrument tag from what it measures and what it does, so an FC is a flow controller on every drawing.</dd></div>
-      <div class="spec-row"><dt>What kind of thing is it?<span>UNIFORMAT II, ASTM E1557</span></dt><dd>A classification of building elements and sitework, common in public facilities and their cost estimates.</dd></div>
-      <div class="spec-row"><dt>How did it fail?<span>ISO 14224:2016</span></dt><dd>What to record about the equipment, the failure, and the repair, so failures can be counted across sites. Written for petroleum and gas, and a sound starting point for any <a class="text-link" href="/reliability">failure code list</a>.</dd></div>
-      <div class="spec-row"><dt>What shape is it in?<span>NASSCO PACP, ASTM D6433</span></dt><dd>PACP codes what the camera sees in a sewer and grades it 1 to 5. ASTM D6433 scores pavement 0 to 100. Both feed the <a class="text-link" href="/capital-planning">capital plan</a>.</dd></div>
-      <div class="spec-row"><dt>Where does it sit between the plant and the ERP?<span>ISA-95</span></dt><dd>One hierarchy from enterprise and site down to the work unit, shared by the control system and the business system.</dd></div>
-      <div class="spec-row"><dt>How does the project hand it over?<span>COBie</span></dt><dd>A structured list of a building's spaces and equipment, delivered as data in place of boxes of binders.</dd></div>
+      <div class="spec-row"><dt>How do we manage the data?<span>ISO 55013:2024</span></dt><dd>Guidance on treating data as an asset. It supplements ISO 55001.</dd></div>
+      <div class="spec-row"><dt>What do we call it?<span>IEC 81346, and ISA-5.1 for instruments</span></dt><dd>IEC 81346 names a thing by what it does and where it sits. ISA-5.1 builds an instrument tag, so FC is a flow controller.</dd></div>
+      <div class="spec-row"><dt>What kind of thing is it?<span>UNIFORMAT II, ASTM E1557</span></dt><dd>A classification of building elements and sitework, common in public facilities.</dd></div>
+      <div class="spec-row"><dt>How did it fail?<span>ISO 14224:2016</span></dt><dd>What to record about equipment, failures, and repairs. A sound start for any <a class="text-link" href="/reliability">failure code list</a>.</dd></div>
+      <div class="spec-row"><dt>What shape is it in?<span>NASSCO PACP, ASTM D6433</span></dt><dd>PACP grades sewers 1 to 5. ASTM D6433 scores pavement 0 to 100. Both feed the <a class="text-link" href="/capital-planning">capital plan</a>.</dd></div>
+      <div class="spec-row"><dt>Where does it sit between the plant and the ERP?<span>ISA-95</span></dt><dd>One hierarchy from enterprise down to the work unit.</dd></div>
+      <div class="spec-row"><dt>How does the project hand it over?<span>COBie</span></dt><dd>A building's spaces and equipment, delivered as data.</dd></div>
     </dl>
   </div>
 </section>
@@ -210,7 +210,7 @@ cta:
 <section class="section" id="mandated">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Part of your data standard is already law. <span>Five programs ask for many of the same fields under different names. Capture them once and report to all five.</span></h2>
+      <h2 class="headline-run">Part of your data standard is already law. <span>Five programs ask for many of the same fields.</span></h2>
     </div>
     {#- Each cell is the program's own term for the field, with its citation in the head or the note below. “Not named” means the
         program doesn't name that field for the asset; it isn't a claim that the site has no such duty. -#}
@@ -244,7 +244,7 @@ cta:
 <section class="section section--flush-top" id="registries">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Six rules ask for the equipment list itself. <span>If the nameplate data is already on your record, most of the form is done.</span></h2>
+      <h2 class="headline-run">Six rules ask for the equipment list itself. <span>Your nameplate data fills most of the form.</span></h2>
     </div>
     <ul class="plates">
       <li class="plate">
@@ -284,36 +284,36 @@ cta:
         <p class="plate-cite">40 CFR 60.4214(a). The initial notification for non-emergency engines over 3,000 hp, and some smaller ones.</p>
       </li>
     </ul>
-    <p class="note-ref">A summary of the main fields, read December 22, 2026. Each rule sets who is covered and has the full list. For information only, not legal advice.</p>
+    <p class="note-ref">A summary, read December 22, 2026. Each rule has the full list. For information only, not legal advice.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One standard, two kinds of excellence. <span>The attribute that gets the right part on the truck is often the one the auditor asks for.</span></h2>
+      <h2 class="headline-run">One standard, two kinds of excellence. <span>For the crew and the auditor.</span></h2>
     </div>
     <p class="twin-head" aria-hidden="true"><span>Operational excellence</span><span>Compliance excellence</span></p>
     <ul class="twin">
       <li>
         <h3>One tag, one serial number</h3>
-        <p class="twin-ops"><b>Operational excellence</b>A tech scans the tag and opens the right pump's history, not its twin's across the room.</p>
-        <p class="twin-rule"><b>Compliance excellence</b>Federally funded equipment needs a record with its serial number, cost, acquisition date, location, use, and condition. 2 CFR 200.313(d)(1)</p>
+        <p class="twin-ops"><b>Operational excellence</b>A tech scans the tag and sees the pump's history.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>Serial number, cost, date, and location for federally funded equipment. 2 CFR 200.313(d)(1)</p>
       </li>
       <li>
         <h3>Attributes with units</h3>
-        <p class="twin-ops"><b>Operational excellence</b>The planner orders the right seal from the record, without a trip out to read the nameplate.</p>
-        <p class="twin-rule"><b>Compliance excellence</b>Tank gallons and engine horsepower feed the spill plan and the emissions inventory from the same field.</p>
+        <p class="twin-ops"><b>Operational excellence</b>The planner orders the right seal from the record.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>Tank gallons and engine horsepower feed the spill plan and the inventory.</p>
       </li>
       <li>
         <h3>Place in the hierarchy</h3>
-        <p class="twin-ops"><b>Operational excellence</b>Downtime and cost roll up from component to site without anyone re-sorting a spreadsheet.</p>
-        <p class="twin-rule"><b>Compliance excellence</b>An auditor can go from the permit to the unit to the inspection, and back.</p>
+        <p class="twin-ops"><b>Operational excellence</b>Downtime and cost roll up from component to site.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>An auditor can go from permit to unit to inspection.</p>
       </li>
       <li>
         <h3>Status kept current</h3>
-        <p class="twin-ops"><b>Operational excellence</b>No PMs go out on a pump that was scrapped two summers ago.</p>
-        <p class="twin-rule"><b>Compliance excellence</b>A physical inventory reconciled with the property records at least every two years, for equipment bought with federal awards. 2 CFR 200.313(d)(2)</p>
+        <p class="twin-ops"><b>Operational excellence</b>PMs go out only on equipment that's still in service.</p>
+        <p class="twin-rule"><b>Compliance excellence</b>A physical inventory every two years for equipment bought with federal awards. 2 CFR 200.313(d)(2)</p>
       </li>
     </ul>
   </div>
@@ -341,13 +341,13 @@ cta:
     </div>
     <div>
       <div class="section-head section-head--run section-head--flush">
-        <h2 class="headline-run">Stop bad data at the door. <span>The cheapest day to fix a missing serial number is the day the contractor is still on site and unpaid.</span></h2>
+        <h2 class="headline-run">Check the data before you accept it. <span>While the contractor is still on site.</span></h2>
       </div>
       <ul class="feature-runs feature-runs--stack">
-        <li><h3>At handover</h3><p>Compare the contractor's list with your classes before acceptance, and send back what doesn't match.</p></li>
-        <li><h3>In the field</h3><p>Required fields and allowed ranges on the <a class="text-link" href="/forms">form</a> are checked as the crew types, offline included.</p></li>
-        <li><h3>Every day after</h3><p>On Enterprise, a <a class="text-link" href="/workflows">data quality check</a> sends a value that fails to its owner before any report uses it.</p></li>
-        <li><h3>For the list you have now</h3><p>A field evaluation walks the site, confirms what's there, and fills in what the old list never had.</p></li>
+        <li><h3>At handover</h3><p>Compare the contractor's list with your classes before acceptance.</p></li>
+        <li><h3>In the field</h3><p>Required fields and ranges on the <a class="text-link" href="/forms">form</a> are checked as the crew types.</p></li>
+        <li><h3>Every day after</h3><p>On Enterprise, a <a class="text-link" href="/workflows">data quality check</a> sends a failed value to its owner.</p></li>
+        <li><h3>For the list you have now</h3><p>A field evaluation confirms what's there, and fills in the rest.</p></li>
       </ul>
     </div>
   </div>
@@ -357,7 +357,7 @@ cta:
   <div class="container">
     {#- Water Mission's figures as on /assets and in its case study. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One registry in 57 countries. <span>Water Mission keeps its safe-water systems on one asset registry, with each system's status, maintenance, and history.</span></h2>
+      <h2 class="headline-run">One registry in 57 countries. <span>Water Mission keeps its safe-water systems on Assetas.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
       <li><p class="stat">34,632</p><p>maintainable assets</p><p class="stat-source">Water Mission on Assetas</p></li>
@@ -370,32 +370,32 @@ cta:
 <section class="section">
   <div class="container faq-split">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What asset data managers ask. <span>The short answers, before the demo.</span></h2>
+      <h2 class="headline-run">What asset data managers ask. <span>The short answers.</span></h2>
     </div>
     <ol class="faq-stack">
       <li class="faq-card" style="--i: 0">
         <h3>What is a reference data library?</h3>
-        <p>The agreed list of equipment classes, with the attributes, units, and allowed values each one carries. Anyone adding an asset picks from it, so two people describe the same pump the same way.</p>
+        <p>The agreed list of equipment classes, with the attributes, units, and allowed values for each.</p>
       </li>
       <li class="faq-card" style="--i: 1">
         <h3>Do we have to adopt an ISO standard?</h3>
-        <p>No. Bring the standard you have, even if it's a tab in a spreadsheet. ISO 55013 is guidance, and it's a good checklist for what yours leaves out.</p>
+        <p>No. Bring the standard you have. ISO 55013 is a good checklist for gaps to fill.</p>
       </li>
       <li class="faq-card" style="--i: 2">
         <h3>What happens to our old tag numbers?</h3>
-        <p>Keep them. An asset holds its alternate name and the IDs other systems use, so a search on the old number still finds it.</p>
+        <p>Keep them. Assets hold alternate names and other systems' IDs, so a search still finds them.</p>
       </li>
       <li class="faq-card" style="--i: 3">
         <h3>Can it match the ERP?</h3>
-        <p>Yes. <a href="/data-integration">Data Integration</a> syncs one way or both ways, so tags, cost, and procurement data agree. You decide which system owns each field.</p>
+        <p>Yes. <a href="/data-integration">Data Integration</a> syncs one way or both, and you decide which system owns each field.</p>
       </li>
       <li class="faq-card" style="--i: 4">
         <h3>How do we start with 40,000 assets?</h3>
-        <p>One class at a time, starting with the one you argue about most. Bulk import and open-format export are on every plan, so you can pull the list out, fix it, and load it back.</p>
+        <p>One class at a time, starting with the one that has the most open questions. Bulk import and export are on every plan.</p>
       </li>
       <li class="faq-card" style="--i: 5">
         <h3>What if the rule changes?</h3>
-        <p>Keep the field. EPA has proposed ending most greenhouse gas reporting, but a boiler's rated heat input still goes to the state inventory. A field that several programs use outlives any one of them.</p>
+        <p>Keep the field. A field that several programs use outlives any one of them.</p>
       </li>
     </ol>
   </div>

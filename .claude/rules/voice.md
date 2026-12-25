@@ -28,11 +28,13 @@ Operations, maintenance, and EHS/compliance leads at oil and gas operators, muni
 
 ## Voice
 
+**Brief comes first.** Visitors skim, so every block has to make sense at a glance: one point each, the fewest words that keep it true. Cut a sentence that repeats its heading, and leave the detail to the guides and the FAQ.
+
 An operator who has been through an audit: confident, plain, specific, a little dry. Not a software marketer.
 
-- **The reader's problem first,** then what Assetas does about it.
+- **Neutral or positive.** Lead with what the reader gets. When a problem has to be named, state it as a gap to close or room to improve, without blame or alarm ("The gap to close is agreed limits.").
 - **Name the real thing:** berm, wellhead, work order, PE stamp, 40 CFR 98 subpart W, NPDES, DoDI 4151.22. Never "solutions".
-- **Short declarative sentences.** Most run 8 to 18 words; split one that passes 25. Fragments are fine ("One data model. Full audit trail.").
+- **Short declarative sentences.** Most run 5 to 12 words; split one that passes 18. Fragments are fine ("One data model. Full audit trail.").
 - **Say the point, not its opposite.** Marketing copy avoids "this, not that": "Every incident reported from the scene." replaced "The clock starts at the incident, not the paperwork." Keep a contrast that gives the reader a fact, as the guides do ("for OOOOb and state LDAR, not for Part 98").
 - **"You" is the reader, "we" is Assetas.** The companies we serve are "clients"; "customers" are the clients' own.
 - **Contractions** are normal (it's, don't, you've), except where a guide restates a rule.
@@ -66,15 +68,16 @@ Word counts are what the site runs today: the usual length, then the most to all
 
 | Element | Words | Pattern |
 |---|---|---|
-| Headline run (every H1 and section head) | Statement 6, up to 10. Span 15, up to 25 | A bold sentence-case statement ending in a period, then its explanation in a softer `<span>` |
+| Headline run (every H1 and section head) | Statement 6, up to 10. Span 7, up to 12 | A bold sentence-case statement ending in a period, then a short follow-on in a softer `<span>` |
 | H1, Home and Platform | Same | A plain statement of what the reader gets ("One registry for every asset."), then a span naming the records, work, or rules. Two short statements also work ("Run your assets. Prove your compliance."). Never the old "Where X meets Y." |
 | H1, Program | Same | Two parallel claims ("Every BMP inspected. <span>Every fix closed before the next storm.</span>") |
 | H1, Resources | Same | The rule or topic, then its scope |
 | Rule-tag strip head | 6, up to 10 | The statement alone ("Built on the permits your sites hold.") |
 | FAQ head | Same as a run | Names who asks ("What security reviewers ask."), never "FAQ" |
 | H3, card title | 1 to 5 | A sentence-case noun phrase, no period |
-| Card text | 20, up to 30 | 1–2 sentences: what it does and for whom |
-| Closing band | Heading 8, up to 12. Text 16, up to 25 | A "See …" sentence naming what the demo will show ("See a PHA from setup to sign-off."), then one sentence |
+| Card text | 11, up to 16 | One sentence, or two short ones: what it does |
+| FAQ answer | 17, up to 30 | The answer first, then the one fact that backs it. It has to fit the question as asked |
+| Closing band | Heading 8, up to 12. Text 11, up to 15 | A "See …" sentence naming what the demo will show ("See a PHA from setup to sign-off."), then one sentence |
 | Menu intro (`nav.json`) | | A sentence-case statement, no period, then one sentence |
 | Button | 2 to 4 | Sentence case. Main: "Book a demo" → `/contact?topic=demo#contact`. Second: "See the platform" or a specific "See how it works". Technical pages may use "Talk to an engineer"; `/pricing` uses "Get a quote". Add a label only when none fits |
 | Link | | Says where it goes ("Explore oil & gas"). A "Learn more" needs a `visually-hidden` suffix naming its target. Links to documents or other sites end with ↗ |

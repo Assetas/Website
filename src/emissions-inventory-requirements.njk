@@ -30,50 +30,50 @@ resource:
     - ["questions", "What air permitting leads ask"]
 article:
   brief:
-    run: "Every state asks for last year's emissions, each in its own way. The engines, tanks, and flares behind the answers don't change."
-    problem: "Each state sets its own threshold, pollutants, system, and date. Many teams rebuild the unit list every winter to answer."
-    works: "Keep each unit's permit, throughput, hours, and factor on one record. Then each state's form is the same numbers in a different format."
-    start: "Find your states on the map and open their rows. Put each due date and reporting system on one calendar."
+    run: "Every state asks for last year's emissions, each in its own way."
+    problem: "Each state sets its own threshold, system, and date."
+    works: "Keep each unit's permit, throughput, hours, and factor on one record."
+    start: "Find your states on the map, and put each due date on one calendar."
   research:
-    run: "Measurements keep finding more than inventories report. Often the cause is an old assumption that nobody went back to check."
+    run: "Measurements often come in higher than inventories. Check the oldest assumptions first."
     study:
       heading: "Methane a flare leaves unburned"
       rows:
         - ["Assumed by most inventories", "2%", 20]
         - ["Measured over three US basins", "8.9%", 89, "key"]
-      note: "Bars on a scale of 0 to 10%. Destruction assumed at 98%, measured at 91.1%, with unlit flares counted. Methane only: file with the efficiency your permit and state accept."
+      note: "Bars on a scale of 0 to 10%. Destruction assumed at 98%, measured at 91.1%, with unlit flares counted. Methane only."
       source: "Plant and others, Science, 2022"
       url: "https://eao.stanford.edu/publications/journal-articles/inefficient-and-unlit-natural-gas-flares-both-emit-large-quantities"
     findings:
       - figure: "49 of 57"
-        text: "recent oil and gas studies found inventories below what the air showed, in a 2025 review."
-        do: "Expect the question. Keep the method, the factor, and its date beside every number you file."
+        text: "recent oil and gas studies found inventories below what the air showed."
+        do: "Keep the method, factor, and date beside every number you file."
         source: "Helmig, Earth's Future, 2025"
         url: "https://doi.org/10.1029/2025EF006534"
       - figure: "1977"
-        text: "is the year of the offshore report behind the drilling-mud factor in EPA's oil and gas tool. One 2025 study measured far more VOC from a synthetic mud."
-        do: "List any unit whose factor is older than its equipment. Ask the state about a test or a site-specific factor for the largest."
+        text: "is the year of the offshore report behind the drilling-mud factor in EPA's oil and gas tool."
+        do: "List any unit whose factor is older than its equipment, and ask the state about a test."
         source: "ES&T study of Broomfield, Colorado, 2025"
         url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12756904/"
       - figure: "1 filing"
-        text: "in EPA's CAERS can meet a state's rule and the federal AERR, and give the Toxics Release Inventory a head start."
-        do: "Check whether your state subscribes. Set up unit IDs once, so they match across every program."
+        text: "in EPA's CAERS can meet a state's rule and the federal AERR."
+        do: "Check whether your state subscribes, and set up unit IDs once."
         source: "EPA, CAERS"
         url: "https://www.epa.gov/combined-air-emissions-reporting/combined-air-emissions-reporting-system-caers"
     idea:
       title: "Close the inventory every month"
-      text: "Finance doesn't build the year in March, and neither should you. At each month-end, close throughput, run hours, and control downtime for every unit, and explain any swing over 20%. The person who remembers the outage still works there and still remembers it. By filing season you have eleven closed months and one to go."
+      text: "At each month-end, close throughput, run hours, and control downtime for every unit, and explain any swing over 20%. By filing season you have eleven closed months and one to go."
   steps:
     run: "Four steps toward a filing that takes days instead of a season."
     list:
-      - ["Build the calendar", "One line per state and site: due date, system, threshold, and who certifies. Note any date the permit sets instead."]
-      - ["Match up one site's units", "Match last year's filing to the permit and to what's on the pad. Fix the units that appear in only one."]
-      - ["Close one month", "Collect fuel, throughput, and hours for every unit at that site. Each gap you find is one you won't chase in March."]
-      - ["File from the record", "Run the next inventory from the closed months. Compare it to last year, and write down each large change."]
+      - ["Build the calendar", "One line per state and site: due date, system, threshold, and who certifies."]
+      - ["Match up one site's units", "Match last year's filing to the permit and to what's on the pad."]
+      - ["Close one month", "Collect fuel, throughput, and hours for every unit at that site."]
+      - ["File from the record", "Run the next inventory from closed months, and note each large change."]
   check:
-    pull: "Pull five emission units from last year's inventory. Tick a box only if it holds for all five."
+    pull: "Pull five emission units from last year's inventory."
     items:
-      - "The unit is on the pad, on the permit, and on the inventory under one ID."
+      - "The unit has one ID on the pad, the permit, and the inventory."
       - "Its throughput and hours trace to a meter, a log, or a run-time tag."
       - "The emission factor has a source, an edition, and a reason."
       - "Control device downtime was subtracted, with dates."
@@ -82,12 +82,12 @@ article:
     run: "The register tells you what each state wants. Assetas holds the units behind the answer."
     points:
       - ["One record per unit", "Throughput, control efficiency, schedule, and source classification, with potential to emit beside actuals."]
-      - ["The method kept with the number", "AP-42 and other methods store their factor and version, and a result that fails validation is marked before filing."]
-      - ["The agency's format", "The same data goes out in the format each destination requires, from the state portal to e-GGRT."]
+      - ["The method kept with the number", "Each method stores its factor and version, and failed results are marked before filing."]
+      - ["The agency's format", "The same data goes out in each destination's format."]
     links: [["Emissions", "/emissions"], ["Reporting", "/reporting"]]
 cta:
   heading: "See a state inventory built from the asset record."
-  text: "Thirty minutes on one facility: the emission units, their throughput and run hours, and the inventory they roll up to."
+  text: "Thirty minutes on one facility and the inventory it rolls up to."
   second:
     button: "See how Emissions works"
     url: /emissions
@@ -125,7 +125,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">State emissions inventory rules, all 50 states. <span>Who reports, what's due, and when, with the rule and the agency's own page for each.</span></h1>
+      <h1 class="headline-run">State emissions inventory rules, all 50 states. <span>Who reports, what's due, and when.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -138,7 +138,7 @@ cta:
 <section class="section" id="due-dates">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">{{ n1 + n2 }} states want last year's numbers by April 30. <span>Each tile links to its state's row. Where a state sets more than one date, the map shows the Title V or electronic-filing date.</span></h2>
+      <h2 class="headline-run">{{ n1 + n2 }} states want last year's numbers by April 30. <span>Each tile links to its state's row.</span></h2>
     </div>
     {%- set tileTone = ei.tones %}
     {%- set tileKey = [] %}
@@ -149,7 +149,7 @@ cta:
     <ul class="stat-row stat-row--spectrum" style="margin-top: var(--space-5)">
       <li><p class="stat">{{ n1 }}</p><p>states set the main deadline between February 1 and March 31.</p></li>
       <li><p class="stat">{{ n2 }}</p><p>states set it in April, most on April 1, 15, or 30.</p></li>
-      <li><p class="stat">{{ nSleis }}</p><p>states take the inventory in SLEIS. Others use CAERS or their own portal, and Illinois still takes paper.</p></li>
+      <li><p class="stat">{{ nSleis }}</p><p>states take the inventory in SLEIS. Others use CAERS or their own portal.</p></li>
       <li><p class="stat">{{ n5 }}</p><p>states set the date in a request each year. Read the letter when it comes.</p></li>
     </ul>
   </div>
@@ -158,20 +158,20 @@ cta:
 <section class="section" id="layers">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One set of numbers, three layers of rules. <span>EPA sets what states owe the National Emissions Inventory. The state rule or your permit sets what you owe the state, and it usually reaches further.</span></h2>
+      <h2 class="headline-run">One set of numbers, three layers of rules. <span>EPA, the state, and your permit.</span></h2>
     </div>
     <ol class="levels" aria-label="From the National Emissions Inventory down to the emission unit">
       <li style="--l: 0"><span class="levels-n">01</span><b>National Emissions Inventory</b><span>EPA's national compilation, built from what the states submit</span></li>
-      <li style="--l: 1"><span class="levels-n">02</span><b>AERR, 40 CFR 51 subpart A</b><span>What states owe EPA: Type A point sources every year, all point sources at the Table 1 thresholds every third year (2026 data is a triennial year)</span></li>
-      <li style="--l: 2" class="is-key"><span class="levels-n">03</span><b>The state rule, your permit, or a written request</b><span>What you owe: who reports, which pollutants, the format, and the date. Often lower thresholds than the AERR, and HAPs and GHGs as well</span></li>
-      <li style="--l: 3"><span class="levels-n">04</span><b>Local air agency</b><span>Some counties and districts run their own programs: the California air districts, Clark and Washoe Counties, Allegheny County, and others</span></li>
-      <li style="--l: 4"><span class="levels-n">05</span><b>Your emission units</b><span>Engines, heaters, tanks, dehydrators, flares, and fugitive components: where every number starts</span></li>
+      <li style="--l: 1"><span class="levels-n">02</span><b>AERR, 40 CFR 51 subpart A</b><span>What states owe EPA: Type A point sources every year, and all at the Table 1 thresholds every third year</span></li>
+      <li style="--l: 2" class="is-key"><span class="levels-n">03</span><b>The state rule, your permit, or a written request</b><span>What you owe, often with lower thresholds than the AERR</span></li>
+      <li style="--l: 3"><span class="levels-n">04</span><b>Local air agency</b><span>The California air districts, Clark and Washoe Counties, Allegheny County, and others</span></li>
+      <li style="--l: 4"><span class="levels-n">05</span><b>Your emission units</b><span>Engines, heaters, tanks, dehydrators, flares, and fugitives</span></li>
     </ol>
     <ul class="feature-runs" style="margin-top: var(--space-4)">
-      <li><h3>Inventory and emission statement</h3><p>Clean Air Act section 182(a)(3)(B) requires emission statements from NOx and VOC sources in ozone nonattainment areas. Many states fold them into the annual inventory.</p></li>
-      <li><h3>Minor sources aren't exempt by default</h3><p>Kansas takes every Class I and II facility, Oklahoma any process at 0.1 ton, Missouri every permit by rule. Others ask minor sources every third year or on request.</p></li>
-      <li><h3>The permit can move the date</h3><p>New Mexico, North Dakota, and Oregon let the permit set the date. Texas can set another in writing. Read both before you plan the year.</p></li>
-      <li><h3>The inventory sets the fee</h3><p>Kansas, Kentucky, Montana, Vermont, and West Virginia bill air fees from the inventory data. A wrong number costs money as well as credibility.</p></li>
+      <li><h3>Inventory and emission statement</h3><p>Clean Air Act section 182(a)(3)(B) requires them from NOx and VOC sources in ozone nonattainment areas.</p></li>
+      <li><h3>Minor sources aren't exempt by default</h3><p>Kansas takes every Class I and II facility, Oklahoma any process at 0.1 ton, and Missouri every permit by rule.</p></li>
+      <li><h3>The permit can move the date</h3><p>New Mexico, North Dakota, and Oregon let the permit set the date. Texas can set another in writing.</p></li>
+      <li><h3>The inventory sets the fee</h3><p>Kansas, Kentucky, Montana, Vermont, and West Virginia bill air fees from it.</p></li>
     </ul>
   </div>
 </section>
@@ -179,7 +179,7 @@ cta:
 <section class="section" id="oil-gas">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Where the rules name oil &amp; gas. <span>Colorado now wants equipment-level data from wells to gas plants. Pennsylvania splits unconventional from conventional. Utah and Wyoming run their own oil and gas cycles.</span></h2>
+      <h2 class="headline-run">Where the rules name oil &amp; gas. <span>Colorado, Pennsylvania, Utah, Wyoming, and others.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -196,21 +196,21 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Wyoming's Upper Green River Basin winter inventory covers February 1 to March 31 and is due by June 30, on top of the annual report. West Virginia handles upstream well sites as nonpoint sources, so DAQ estimates them; gas plants and compressor stations still report as point sources.</p>
+    <p class="note-ref">Wyoming's Upper Green River Basin winter inventory covers February 1 to March 31 and is due by June 30. West Virginia estimates upstream well sites itself; gas plants and compressor stations still report.</p>
   </div>
 </section>
 
 <section class="section" id="build">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Build the inventory from the asset record. <span>Six steps that hold in every state. The format and the date change; the work underneath doesn't.</span></h2>
+      <h2 class="headline-run statement-panel-title">Build the inventory from the asset record. <span>Six steps that hold in every state.</span></h2>
       <ol class="rule-flow" data-play-once>
-        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Units</span></p><h3>List every emission unit</h3><p>Engines, heaters, tanks, dehydrators, flares, and fugitive components, including permit-exempt equipment where the state asks for it, as Colorado now does.</p></li>
-        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Permit</span></p><h3>Tie each unit to its permit</h3><p>The permit and condition, the source classification code, the control device, and potential to emit beside actuals. PTE decides which threshold you're held to.</p></li>
-        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Activity</span></p><h3>Record throughput and run hours</h3><p>Fuel, throughput, run hours, and operating schedule per unit, for the whole year. A month with no value is a gap the agency will find.</p></li>
-        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Method</span></p><h3>Apply the factor the state accepts</h3><p>Stack test, CEMS, manufacturer data, or AP-42, as the state's instructions allow. Record which factor, which edition, and why.</p></li>
-        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>QA</span></p><h3>Check before anyone signs</h3><p>Compare to last year and to PTE, look for missing periods and units, and explain every large change before the reviewer asks.</p></li>
-        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Submit</span></p><h3>Certify, submit, and keep the file</h3><p>The responsible official certifies; you submit in the state's system. Title V permits require monitoring records kept at least five years (40 CFR 70.6(a)(3)(ii)(B)).</p></li>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>Units</span></p><h3>List every emission unit</h3><p>Engines, heaters, tanks, dehydrators, flares, and fugitives, with permit-exempt equipment where the state asks.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>Permit</span></p><h3>Tie each unit to its permit</h3><p>The permit, the source classification code, the control device, and PTE beside actuals.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>Activity</span></p><h3>Record throughput and run hours</h3><p>Fuel, throughput, and run hours per unit, for every month.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>Method</span></p><h3>Apply the factor the state accepts</h3><p>Stack test, CEMS, manufacturer data, or AP-42. Record which, and why.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>QA</span></p><h3>Check before anyone signs</h3><p>Compare to last year and to PTE, and explain every large change.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Submit</span></p><h3>Certify, submit, and keep the file</h3><p>The responsible official certifies. Keep Title V monitoring records at least five years (40 CFR 70.6(a)(3)(ii)(B)).</p></li>
       </ol>
     </div>
   </div>
@@ -219,7 +219,7 @@ cta:
 <section class="section" id="register">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
-      <h2 class="headline-run">The 50-state register. <span>Grouped by due date, as on the map. Each row gives the program, who must report, the date, the system, the citation, and the pages we read. A note marks anything to confirm with the agency.</span></h2>
+      <h2 class="headline-run">The 50-state register. <span>By due date. A note marks anything to confirm with the agency.</span></h2>
     </div>
     <div class="register">
       {%- for g in ei.groups %}
@@ -253,7 +253,7 @@ cta:
       </details>
       {%- endfor %}
     </div>
-    <p class="note-ref" id="ei-dc">The District of Columbia isn't covered in this edition. Local air agencies can set their own rules, forms, and dates: where one has jurisdiction, its rule governs, so check it as well as the state's.</p>
+    <p class="note-ref" id="ei-dc">The District of Columbia isn't covered in this edition. Local air agencies can set their own rules and dates.</p>
   </div>
 </section>
 
@@ -262,35 +262,35 @@ cta:
 <section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What air permitting leads ask. <span>Six questions we hear when a site plans its first inventory, or its first one in a new state.</span></h2>
+      <h2 class="headline-run">What air permitting leads ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Is the emission statement the same as the emissions inventory?</summary>
-        <div><p>Not in law. Emission statements come from Clean Air Act section 182(a)(3)(B): NOx and VOC sources in ozone nonattainment areas report actual emissions each year, and a state may waive sources under 25 tpy. The inventory is broader. Many states, including New Hampshire, Ohio, and Oregon, collect both in one filing.</p></div>
+        <div><p>Not in law. Emission statements cover NOx and VOC sources in ozone nonattainment areas (section 182(a)(3)(B)). The inventory is broader, and many states collect both in one filing.</p></div>
       </details>
       <details>
         <summary>We're a minor source. Do we report?</summary>
-        <div><p>Often, yes. Kansas, Oklahoma, Missouri, and Illinois reach permitted minor sources every year. Nebraska, Iowa, and Wyoming ask them every third year or on request. Check the rule and your permit, not only the AERR thresholds.</p></div>
+        <div><p>Often, yes. Kansas, Oklahoma, Missouri, and Illinois reach permitted minor sources every year. Check the rule and your permit.</p></div>
       </details>
       <details>
         <summary>Which year is a triennial year?</summary>
-        <div><p>2026 data, reported in 2027, is an AERR triennial year, so states collect from more point sources than usual. Alaska, Arkansas, Georgia, and Mississippi say so on their own pages. The next is 2029.</p></div>
+        <div><p>2026 data, reported in 2027, is an AERR triennial year, so states collect from more point sources. The next is 2029.</p></div>
       </details>
       <details>
         <summary>Does the state inventory include greenhouse gases?</summary>
-        <div><p>In some states. Maine, New Mexico, Massachusetts, and Colorado's ONGAEIR collect GHGs with the criteria pollutants, and California's CTR covers facilities that report GHGs to CARB. It is a separate filing from EPA's 40 CFR 98 report, so keep both on the same unit data.</p></div>
+        <div><p>In some states, including Maine, New Mexico, Massachusetts, and Colorado. It's a separate filing from EPA's 40 CFR 98 report.</p></div>
       </details>
       <details>
         <summary>Our permit and the state rule give different dates. Which wins?</summary>
-        <div><p>Read both. Several rules defer to the permit (New Mexico, North Dakota, Oregon), and Texas can set another date in writing. If they conflict and the rule doesn't say, ask the agency in writing and keep the answer.</p></div>
+        <div><p>Read both. Several rules defer to the permit. If they conflict, ask the agency in writing and keep the answer.</p></div>
       </details>
       <details>
         <summary>Does a county or district rule replace the state's?</summary>
-        <div><p>Where a local agency has jurisdiction, it can. The California air districts take CTR data first, Clark and Washoe Counties run their own programs in Nevada, and Allegheny County sources report to the county. Confirm who holds your permit.</p></div>
+        <div><p>Where a local agency has jurisdiction, it can, as in the California air districts and Clark, Washoe, and Allegheny Counties.</p></div>
       </details>
     </div>
-    <p class="note-ref">Federal references: Air Emissions Reporting Requirements (40 CFR 51 subpart A), Clean Air Act section 182(a)(3)(B), Title V operating permits (40 CFR 70), and the Greenhouse Gas Reporting Program (40 CFR 98). State citations are in the register. Rules and dates change: check the agency's current page and your permit before you file.</p>
+    <p class="note-ref">Federal references: 40 CFR 51 subpart A, Clean Air Act section 182(a)(3)(B), 40 CFR 70, and 40 CFR 98. Rules and dates change: check the agency's current page and your permit before you file.</p>
   </div>
 </section>
 

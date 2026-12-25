@@ -27,49 +27,49 @@ resource:
     - ["questions", "What facility and environmental managers ask"]
 article:
   brief:
-    run: "A spill plan describes a facility on one day. Nine steps keep the plan and the facility the same."
-    problem: "Tanks move, contents change, and berms settle. The plan on the shelf still describes the site the engineer walked."
-    works: "Keep one list of containers, berms, and inspections. A change in the field then starts the six-month amendment clock by itself."
-    start: "Add up your shell capacity. Then hold the nine steps against your plan, and find the date of its last five-year review."
+    run: "Nine steps keep the plan and the facility the same."
+    problem: "Tanks move, contents change, and berms settle. The plan has to keep up."
+    works: "Keep one list of containers, berms, and inspections."
+    start: "Add up your shell capacity, then find the date of your last five-year review."
   research:
-    run: "Most facilities EPA inspects fall short, and trained inspectors miss more than you'd expect. Both are reasons to look hard at the routine inspection."
+    run: "Two sources point to the same place to improve: the routine inspection."
     study:
       heading: "Known cracks found by 30 trained inspectors"
       rows:
         - ["Lowest inspector", "31%", 31]
         - ["Average inspector", "65%", 65, "key"]
         - ["Highest inspector", "86%", 86]
-      note: "Hands-on visual inspection of the same painted steel specimens. This was a bridge test, not a tank test. Read it as a caution on any visual check."
+      note: "Hands-on visual inspection of the same painted steel. A bridge test, not a tank test."
       source: "Campbell and others, Purdue University, 2019"
       url: "https://doi.org/10.5703/1288284317104"
     findings:
       - figure: "92.8%"
-        text: "of the SPCC facilities EPA inspected in fiscal 2022 were out of compliance that day. EPA picks the sites it thinks carry the most risk."
+        text: "of the SPCC facilities EPA inspected in fiscal 2022 were out of compliance that day. EPA picks higher-risk sites."
         do: "Check your own sites against the nine steps first, and date each fix."
         source: "EPA, FY 2025 budget justification"
         url: "https://www.epa.gov/system/files/documents/2024-04/fy25-cj-10-oil-spill.pdf"
       - figure: "11 of 18"
-        text: "tank overfills in a Chemical Safety Board count, 1972 to 2014, ended in a vapor cloud fire or explosion. EPA points to failed alarms and missed maintenance."
+        text: "tank overfills in a Chemical Safety Board count, 1972 to 2014, ended in a fire or explosion."
         do: "Test every high-level alarm on a schedule, and log each test on its tank."
         source: "EPA Technical Alert 540-S-24-001, 2024"
         url: "https://www.epa.gov/system/files/documents/2024-08/failure-of-overfill-prevention-at-substantial-harm-oil-facilities-tech-alert_508-compliant_07_23_2024_draft-final.pdf"
       - figure: "2026"
-        text: "EPA proposed more options for defining waters of the United States in September. SPCC's “navigable waters” uses that definition (§112.2)."
-        do: "Write down how you judged whether oil could reach water. When the rule is final, you'll recheck one page."
+        text: "EPA proposed more options for defining waters of the United States in September."
+        do: "Write down how you judged whether oil could reach water."
         source: "91 FR 57284, supplemental proposal"
         url: "https://www.federalregister.gov/citation/91-FR-57284"
     idea:
       title: "Inspect the berm in the rain"
-      text: "Containment gets checked on dry days and used on wet ones. After the first storm over an inch, send someone to each berm for ten minutes. Photograph the water line, the drain valve, and any low spot. You'll learn your real freeboard. If you drain the water, log that too, because §112.8(c)(3)(iv) asks for the record."
+      text: "After the first storm over an inch, spend ten minutes at each berm. Photograph the water line, the drain valve, and any low spot. If you drain the water, log it: §112.8(c)(3)(iv) asks for the record."
   steps:
-    run: "Four steps, from a count you can do at your desk to a plan that stays current."
+    run: "Four steps to a plan that stays current."
     list:
-      - ["Count the capacity", "List every container of 55 gallons or more by site, with its shell capacity. Include generators and transformers."]
+      - ["Count the capacity", "List every container of 55 gallons or more, with generators and transformers."]
       - ["Walk one site with the plan", "Compare the facility diagram with what's on the ground. Every difference is a possible amendment."]
-      - ["Measure the containment", "Check each berm against its largest container, plus freeboard. Send short ones to repair with the height they need."]
-      - ["Put the clocks on a calendar", "Set the five-year review, annual briefing, and integrity tests per site, and tie tank changes to the six-month amendment."]
+      - ["Measure the containment", "Check each berm against its largest container, plus freeboard."]
+      - ["Put the clocks on a calendar", "Set the five-year review, annual briefing, and integrity tests per site."]
   check:
-    pull: "Pull five containers from five sites. Tick a box only if it holds for all five."
+    pull: "Pull five containers from five sites."
     items:
       - "The container is on the plan's list, with the right contents and capacity."
       - "Its containment has a calculation that uses the largest container there now."
@@ -80,12 +80,12 @@ article:
     run: "The PE certifies the plan. Assetas keeps the record behind it current."
     points:
       - ["Every container an asset", "Tanks, generators, transformers, and berms each hold their capacity, containment, and inspection history."]
-      - ["Containment checked on the spot", "Measurements taken in Trek give a pass or fail, and a short berm goes to repair with the height it needs."]
+      - ["Containment checked on the spot", "Trek measurements give a pass or fail, and the height a short berm needs."]
       - ["A plan from the record", "Site descriptions and calc sheets assemble on your template, current as of the last inspection."]
     links: [["SPCC", "/spcc"], ["Trek", "/trek"]]
 cta:
   heading: "See a containment check become a PE-ready plan."
-  text: "Thirty minutes on your tanks, your sites, and your template, from pass/fail to the draft plan."
+  text: "Thirty minutes on your tanks, from pass or fail to the draft plan."
   second:
     button: "See how SPCC works"
     url: /spcc
@@ -104,7 +104,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">40 CFR 112 in nine steps. <span>The SPCC rule, from the 1,320-gallon threshold to the five-year review.</span></h1>
+      <h1 class="headline-run">40 CFR 112 in nine steps. <span>From the 1,320-gallon threshold to the five-year review.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -117,11 +117,11 @@ cta:
 <section class="section" id="clocks">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Four numbers run the program. <span>A threshold and three clocks. Miss one and the plan on the shelf stops matching the facility.</span></h2>
+      <h2 class="headline-run">Four numbers run the program. <span>One threshold and three clocks.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
       <li><p class="stat">1,320 gal</p><p>of aboveground oil storage, counting containers of 55 gallons or more.</p><p class="stat-source">40 CFR 112.1(d)(2)</p></li>
-      <li><p class="stat">6 months</p><p>to amend the plan after a change that affects discharge potential, and six more to implement it.</p><p class="stat-source">40 CFR 112.5(a)</p></li>
+      <li><p class="stat">6 months</p><p>to amend the plan after a change, and six more to implement it.</p><p class="stat-source">40 CFR 112.5(a)</p></li>
       <li><p class="stat">5 years</p><p>at most between documented plan reviews, whether or not anything changed.</p><p class="stat-source">40 CFR 112.5(b)</p></li>
       <li><p class="stat">3 years</p><p>to keep each signed inspection and test record with the plan.</p><p class="stat-source">40 CFR 112.7(e)</p></li>
     </ul>
@@ -131,17 +131,17 @@ cta:
 <section class="section" id="rule-map">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Know what the rule asks, step by step. <span>40 CFR 112 from applicability to the five-year review, with the citation for each step, as of December 2026.</span></h2>
+      <h2 class="headline-run statement-panel-title">Know what the rule asks, step by step. <span>40 CFR 112, as of December 2026.</span></h2>
       <ol class="rule-flow" data-play-once>
-        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>§112.1</span></p><h3>Applicability</h3><p>More than 1,320 gallons aboveground or 42,000 gallons completely buried, counting containers of 55 gallons or more, where a discharge could reach navigable waters.</p></li>
-        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>§112.3, §112.7</span></p><h3>Written plan</h3><p>Prepared in writing and implemented: the facility diagram with each container and its contents, and the direction, rate, and quantity of a predicted discharge.</p></li>
-        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>§112.3(d), §112.6</span></p><h3>PE certification</h3><p>A Professional Engineer certifies the plan. A qualified facility, 10,000 gallons or less aboveground with no discharge over the limits in three years, may self-certify.</p></li>
-        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.7(c), §112.8, §112.9</span></p><h3>Secondary containment</h3><p>Containment wherever oil could escape, and bulk storage sized for the largest container plus freeboard. Qualified oil-filled equipment may use §112.7(k) inspections instead.</p></li>
-        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>§112.7(e), §112.8(c)(6)</span></p><h3>Inspections &amp; tests</h3><p>Each aboveground container tested or inspected for integrity on a regular schedule and after material repairs, with records signed and kept for three years.</p></li>
-        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>§112.7(f)</span></p><h3>Training</h3><p>Oil-handling personnel trained on the equipment that prevents discharges, and a discharge prevention briefing at least once a year.</p></li>
-        <li style="--i: 6"><p class="rule-flow-meta"><span>07</span><span>§112.5(a), (c)</span></p><h3>Amendments</h3><p>A change that materially affects the potential for a discharge: the amendment prepared within six months and implemented within six more, technical ones PE-certified.</p></li>
-        <li style="--i: 7"><p class="rule-flow-meta"><span>08</span><span>§112.5(b)</span></p><h3>Five-year review</h3><p>The plan reviewed and evaluated at least once every five years, documented and signed, whether or not it changes.</p></li>
-        <li style="--i: 8"><p class="rule-flow-meta"><span>09</span><span>§112.3(e), §112.4</span></p><h3>On site and reported</h3><p>A complete copy at a facility attended four hours a day. A discharge over 1,000 gallons, or two over 42 gallons in a year, reported to EPA within 60 days.</p></li>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>§112.1</span></p><h3>Applicability</h3><p>Over 1,320 gallons aboveground or 42,000 completely buried, in containers of 55 gallons or more, where a discharge could reach navigable waters.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>§112.3, §112.7</span></p><h3>Written plan</h3><p>In writing and implemented, with a facility diagram and the predicted discharge.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>§112.3(d), §112.6</span></p><h3>PE certification</h3><p>A PE certifies the plan. A facility with 10,000 gallons or less aboveground and a clean three years may self-certify.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.7(c), §112.8, §112.9</span></p><h3>Secondary containment</h3><p>Bulk storage sized for the largest container plus freeboard. Qualified oil-filled equipment may use §112.7(k) instead.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>§112.7(e), §112.8(c)(6)</span></p><h3>Inspections &amp; tests</h3><p>Each aboveground container tested on a regular schedule and after repairs, with signed records kept three years.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>§112.7(f)</span></p><h3>Training</h3><p>Oil-handling personnel trained, with a discharge prevention briefing every year.</p></li>
+        <li style="--i: 6"><p class="rule-flow-meta"><span>07</span><span>§112.5(a), (c)</span></p><h3>Amendments</h3><p>Prepared within six months of a change that affects discharge, and implemented within six more.</p></li>
+        <li style="--i: 7"><p class="rule-flow-meta"><span>08</span><span>§112.5(b)</span></p><h3>Five-year review</h3><p>The plan reviewed, documented, and signed at least every five years.</p></li>
+        <li style="--i: 8"><p class="rule-flow-meta"><span>09</span><span>§112.3(e), §112.4</span></p><h3>On site and reported</h3><p>A complete copy on site. A discharge over 1,000 gallons, or two over 42 in a year, reported to EPA within 60 days.</p></li>
       </ol>
     </div>
   </div>
@@ -150,22 +150,22 @@ cta:
 <section class="section" id="applies">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Add up your tanks first. <span>Whether the rule applies depends on shell capacity, not on what's in the tank today. Four checks settle it.</span></h2>
+      <h2 class="headline-run">Add up your tanks first. <span>Shell capacity decides, not the fill level.</span></h2>
     </div>
     <ol class="rule-flow">
-      <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>§112.1(d)(2)(ii)</span></p><h3>List every container of 55 gallons or more</h3><p>Tanks, drums, generator belly tanks, oil-filled transformers and breakers, and mobile refuelers. Smaller containers don't count.</p></li>
-      <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>§112.1(d)(2)(i)</span></p><h3>Add up aboveground shell capacity</h3><p>Over 1,320 gallons and the rule applies, if step four also holds. Use shell capacity, not the fill level.</p></li>
-      <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>§112.1(d)(2)(i)</span></p><h3>Add up completely buried capacity</h3><p>Over 42,000 gallons counts on its own. Tanks under the federal UST rules (40 CFR 280 or an approved state program) are left out.</p></li>
-      <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.1(b), (d)(1)(i)</span></p><h3>Could a discharge reach navigable waters?</h3><p>Judged by location alone, without counting containment or other manmade structures that would hold the oil. EPA has proposed a new definition of the waters covered; it is not final.</p></li>
+      <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>§112.1(d)(2)(ii)</span></p><h3>List every container of 55 gallons or more</h3><p>Tanks, drums, generator belly tanks, transformers, and mobile refuelers.</p></li>
+      <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>§112.1(d)(2)(i)</span></p><h3>Add up aboveground shell capacity</h3><p>Over 1,320 gallons and the rule applies, if step four also holds.</p></li>
+      <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>§112.1(d)(2)(i)</span></p><h3>Add up completely buried capacity</h3><p>Over 42,000 gallons counts on its own. Tanks under the federal UST rules are left out.</p></li>
+      <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.1(b), (d)(1)(i)</span></p><h3>Could a discharge reach navigable waters?</h3><p>Judged by location alone, without counting containment. EPA's new definition of covered waters is proposed, not final.</p></li>
     </ol>
-    <p class="note-ref">Oil includes petroleum, fuel oil, lubricants, animal fats, and vegetable oils. Permanently closed containers and wastewater treatment at some facilities are excluded; the exclusions are in §112.1(d).</p>
+    <p class="note-ref">Oil includes petroleum, fuel oil, lubricants, animal fats, and vegetable oils. The exclusions are in §112.1(d).</p>
   </div>
 </section>
 
 <section class="section" id="qualified">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Self-certify, or call the PE. <span>Smaller facilities with a clean three-year record can certify their own plan under §112.6. The tier depends on the largest container.</span></h2>
+      <h2 class="headline-run">Self-certify, or call the PE. <span>The tier depends on the largest container.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -177,22 +177,22 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Also check §112.20. A facility that transfers oil over water to or from vessels with 42,000 gallons or more of capacity, or that holds 1 million gallons or more and meets a further condition (such as a reportable discharge of 10,000 gallons or more in five years), needs a Facility Response Plan.</p>
+    <p class="note-ref">Also check §112.20. A facility that transfers oil over water with 42,000 gallons or more, or holds 1 million gallons or more and meets a further condition, needs a Facility Response Plan.</p>
   </div>
 </section>
 
 <section class="section" id="containment">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Containment has one question to answer. <span>Will it hold the largest container, with freeboard for rain? §112.8(c)(2) asks it of bulk storage and §112.9(c)(2) of production tank batteries.</span></h2>
+      <h2 class="headline-run">Containment has one question to answer. <span>Will it hold the largest container, plus rain?</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Start from the largest container</h3><p>Inside each berm, dike, or containment area, read from the current asset list. A swapped generator changes the answer.</p></li>
-      <li><h3>Add freeboard for precipitation</h3><p>The rule asks for enough to contain rain. Document the storm you sized for and where the number came from.</p></li>
-      <li><h3>Record the height it needs</h3><p>A berm that falls short goes to repair with the height to reach, not a note that says "check berm".</p></li>
-      <li><h3>Oil-filled equipment</h3><p>Transformers and similar qualified equipment can use an inspection program and an oil spill contingency plan under §112.7(k) in place of containment.</p></li>
-      <li><h3>Integrity inspections</h3><p>Shop-built and field-erected tanks are tested to industry standards, such as STI SP001 or API 653, on the schedule the PE sets in the plan.</p></li>
-      <li><h3>Keep the records three years</h3><p>Signed by the inspector or supervisor and kept with the plan, so the records match what the plan says you do.</p></li>
+      <li><h3>Start from the largest container</h3><p>Inside each berm or dike, from the current asset list.</p></li>
+      <li><h3>Add freeboard for precipitation</h3><p>Document the storm you sized for, and its source.</p></li>
+      <li><h3>Record the height it needs</h3><p>A berm that falls short goes to repair with the height it has to reach.</p></li>
+      <li><h3>Oil-filled equipment</h3><p>Can use inspections and a contingency plan under §112.7(k) in place of containment.</p></li>
+      <li><h3>Integrity inspections</h3><p>Tested to standards such as STI SP001 or API 653, on the plan's schedule.</p></li>
+      <li><h3>Keep the records three years</h3><p>Signed, and kept with the plan.</p></li>
     </ul>
   </div>
 </section>
@@ -202,28 +202,28 @@ cta:
 <section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What facility and environmental managers ask. <span>Short answers on the rule itself. For how Assetas runs the program, see <a href="/spcc">SPCC</a>.</span></h2>
+      <h2 class="headline-run">What facility and environmental managers ask. <span>About the rule. For the software, see <a href="/spcc">SPCC</a>.</span></h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Do generators and transformers count toward 1,320 gallons?</summary>
-        <div><p>Yes. Generator fuel tanks and oil-filled operational equipment count when they hold 55 gallons or more. Qualified oil-filled equipment can meet §112.7(k) instead of building containment.</p></div>
+        <div><p>Yes, when they hold 55 gallons or more. Qualified oil-filled equipment can meet §112.7(k) instead of building containment.</p></div>
       </details>
       <details>
         <summary>When does a change trigger an amendment?</summary>
-        <div><p>When it materially affects the potential for a discharge: a new or replaced tank, a change in contents, a new transfer area, or a change to containment. Prepare it within six months and implement it within six more; a PE certifies technical amendments.</p></div>
+        <div><p>When it affects the potential for a discharge, such as a new tank or a change in contents. You have six months to amend, and six more to implement. A PE certifies technical amendments.</p></div>
       </details>
       <details>
         <summary>Does a five-year review mean a new plan?</summary>
-        <div><p>No. Review and evaluate the plan at least every five years, sign and date the record, and amend it only if more effective, field-proven technology would significantly reduce the chance of a discharge.</p></div>
+        <div><p>No. Review it at least every five years, sign and date the record, and amend it only if better field-proven technology would significantly reduce the chance of a discharge.</p></div>
       </details>
       <details>
         <summary>What has to be reported, and to whom?</summary>
-        <div><p>Under §112.4, a single discharge of more than 1,000 gallons, or more than 42 gallons in each of two discharges within 12 months, goes to the EPA Regional Administrator within 60 days. Immediate release notifications to the National Response Center are a separate obligation.</p></div>
+        <div><p>One discharge of more than 1,000 gallons, or two of more than 42 gallons within 12 months, goes to EPA within 60 days (§112.4). Immediate calls to the National Response Center are separate.</p></div>
       </details>
       <details>
         <summary>Do states add their own rules?</summary>
-        <div><p>Many do, through aboveground storage tank programs, fire codes, and state spill rules. This map covers the federal rule only.</p></div>
+        <div><p>Many do, through tank programs, fire codes, and spill rules. This map covers the federal rule only.</p></div>
       </details>
     </div>
   </div>

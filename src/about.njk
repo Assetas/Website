@@ -11,14 +11,14 @@ leakhunt: true
     A warmer voice than the product pages: practitioners, driven by hard problems, who like each other.
     Order: white hero (.hero--team: a centered headline run over prints of work trips and team days, .prints: a
     random hand of five to seven on each visit); our story, beside a field photo (.photo-card); by the numbers
-    (.figures-band, navy, the figures in the light spectrum); the problems that drive us (.statement-panel--figure,
-    beside the magazine cover that set us on them, cited under it); how we work (.feature-runs: clients, not customers; never finished;
+    (.figures-band, navy, the figures in the light spectrum); the work that drives us (.statement-panel--figure,
+    beside the magazine cover that set us on them, cited under it); how we work (.feature-runs: clients, not customers; always improving;
     service first); and have fun (.leak-hunt, the Leak hunt game). The first three figures also show on home: change both together. The +86 NPS figure stays off until it has a source. The
     "Meet the team" tile grid and the team quote rail are off until there are a real roster and real quotes; both are
     in git history. No closing band: the page ends on the game; the header keeps the call to action. -#}
 <section class="hero hero--light hero--team">
   <div class="container">
-    <h1 class="headline-run">We did the work before we built the software. <span>Operators, compliance practitioners, and research engineers. Here's where the work has taken us.</span></h1>
+    <h1 class="headline-run">We did the work before we built the software. <span>Operators, compliance practitioners, and research engineers.</span></h1>
     {#- Prints (.prints, prints.js): all 16 photos are here, work trips captioned by site and place, team days by
         event, no company names. data-kind marks team days. Without JavaScript the six without hidden show as a row of
         prints; prints.js deals a random five to seven (at least two team days) onto a table, and "Shuffle"
@@ -51,9 +51,9 @@ leakhunt: true
 <section class="section">
   <div class="container split">
     <div>
-      <h2 class="headline-run">20 years in the field and on the filings. <span>We ran environmental compliance programs for oil and gas long before we wrote any software.</span></h2>
-      <p>Job after job, we hit the same wall: operations and compliance kept different records, and the people in the field got tools made for a desk.</p>
-      <p>In 2017 we started building what we'd wanted on every one of those jobs: one record that the crew at the asset and the team writing the report both work from. We're still the same people. We still get out to the sites, and we still think like practitioners.</p>
+      <h2 class="headline-run">20 years in the field and on the filings. <span>Then we wrote the software.</span></h2>
+      <p>On every job, operations and compliance kept different records. We saw a gap to close.</p>
+      <p>In 2017 we started building one record for the crew and the report. We still get out to the sites.</p>
       <p class="chapter-links"><a class="text-action" href="/platform">See what we built</a></p>
     </div>
     <figure class="photo-card"><img src="/static/img/about/field-work-vernal-utah.webp" width="528" height="704" alt="Three people in hard hats walking across the gravel yard of a gas facility" loading="lazy"><figcaption>Field work in Vernal, Utah</figcaption></figure>
@@ -62,7 +62,7 @@ leakhunt: true
 
 <section class="section figures-band">
   <div class="container">
-    <h2 class="headline-run">By the numbers. <span>Two decades in the field, and what we've built since.</span></h2>
+    <h2 class="headline-run">By the numbers. <span>Two decades in the field.</span></h2>
     <ul class="stat-row stat-row--spectrum stat-row--spectrum-light">
       <li><p class="stat">20</p><p>years building compliance programs for oil and gas before Assetas</p></li>
       <li><p class="stat">40</p><p>of the top 100 U.S. oil and gas companies served</p></li>
@@ -78,11 +78,11 @@ leakhunt: true
   <div class="container">
     <div class="statement-panel statement-panel--figure">
       <div>
-        <h2 class="headline-run statement-panel-title">The problems that drive us. <span>And the technologists who took on big ones before us.</span></h2>
+        <h2 class="headline-run statement-panel-title">The work that drives us. <span>And the technologists before us.</span></h2>
       <ul class="statement-facts">
-        <li><h3>Responsible energy production</h3><p>Producing more energy with less pollution takes more than a report. It takes watching output and emissions together, asset by asset.</p></li>
-        <li><h3>Pollution controlled at the source</h3><p>Air pollution crosses fences and borders, and once it leaves the site, no one owns it. The place to control it is the tank, the engine, or the valve it came from.</p></li>
-        <li><h3>The people in the field</h3><p>Operators in the plant and in the field keep assets running around the clock, in any weather. They deserve more than a tally book and Excel: digital tools built for where they work.</p></li>
+        <li><h3>Responsible energy production</h3><p>More energy with less pollution, watched asset by asset.</p></li>
+        <li><h3>Pollution controlled at the source</h3><p>The best place to control pollution is where it starts.</p></li>
+        <li><h3>The people in the field</h3><p>Operators keep assets running around the clock. They deserve tools built for the field.</p></li>
       </ul>
       </div>
       <figure class="statement-panel-figure">
@@ -99,9 +99,9 @@ leakhunt: true
       <h2 class="headline-run">How we work.</h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Clients, not customers</h3><p>A sale ends. We stay accountable to our clients long after it, the same way we do to each other.</p></li>
-      <li><h3>Never finished</h3><p>Rules, technology, and your needs change, so we keep improving the product. Version 7 is here, and the next is underway.</p></li>
-      <li><h3>Service first</h3><p>We have no outside investors to answer to. We answer to our clients, and serving them well is how we grow.</p></li>
+      <li><h3>Clients, not customers</h3><p>The sale is the start. We stay accountable long after it.</p></li>
+      <li><h3>Always improving</h3><p>Rules and technology change, so we keep improving. Version 7 is here.</p></li>
+      <li><h3>Service first</h3><p>With no outside investors, we answer to our clients.</p></li>
     </ul>
   </div>
 </section>
@@ -118,7 +118,7 @@ leakhunt: true
       <canvas class="leak-hunt-canvas" width="960" height="540" aria-label="Leak hunt: a game where you click to stop methane leaks rising from a well pad"></canvas>
       <div class="leak-hunt-panel">
         <p class="leak-hunt-title">Leak hunt</p>
-        <p class="leak-hunt-text">Aim with the mouse or a finger and click to fire a repair burst. Each leak that escapes counts against your permit limit of 10.</p>
+        <p class="leak-hunt-text">Aim and click to repair a leak. Each one that escapes counts against your permit limit of 10.</p>
         <button class="button leak-hunt-start" type="button" hidden>Start</button>
         <noscript><p class="leak-hunt-text">The game needs JavaScript.</p></noscript>
       </div>

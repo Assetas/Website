@@ -10,8 +10,8 @@ resource:
   cover: "Pipeline integrity requirements register"
   question: "What's due on this line, and when?"
   asOf: "December 2026"
-  format: "PDF, 39 pages"
-  covers: "49 CFR 192 and 195 corrosion and integrity rules, federal gathering lines, flowline and gathering rules in seven oil states, and who regulates in all 50"
+  format: "PDF, 38 pages"
+  covers: "49 CFR 192 and 195, gathering lines, seven oil states, and who regulates in all 50"
   pdf: /static/files/pipeline-integrity-register.pdf
   related: ["/ldar-rule-map", "/spcc-rule-map", "/reliability-engineering"]
   xlsx: /static/files/pipeline-integrity-register.xlsx
@@ -35,49 +35,49 @@ resource:
     - ["sources", "Sources"]
 article:
   brief:
-    run: "Each row says what's required, how often, and which record proves it. Filter it to your lines and use it as a checklist."
-    problem: "Every task carries two clocks, and each clock belongs to a component. A spreadsheet kept by line hides the one that's late."
-    works: "Keep the requirement, the component, and the record together. When an inspector cites a row, you can pull the reading that answers it."
-    start: "Filter the Excel register to your line type. Match every row to a procedure and to the last record that proves it."
+    run: "Each row says what's required, how often, and which record proves it."
+    problem: "Every task carries two clocks, and each clock belongs to a component."
+    works: "Keep the requirement, the component, and the record together."
+    start: "Filter the Excel register to your line type, and match every row to a record."
   research:
-    run: "PHMSA's 2026 rulemaking leans on one idea: assess the pipe you have before you dig it up or replace it."
+    run: "PHMSA's 2026 rulemaking leans on one idea: assess the pipe before you dig."
     study:
       heading: "What the same yearly spend could cover"
       rows:
         - ["Pipe replaced after class changes", "&lt; 75 mi", 0.3]
         - ["Lines made ready for in-line tools", "5,000 mi", 20]
         - ["Lines assessed by in-line tools", "25,000 mi", 100, "key"]
-      note: "Three uses of the $200 to $300 million a year that gas transmission operators spent replacing pipe. An estimate by pipeline associations, quoted by PHMSA."
+      note: "Three uses of the $200 to $300 million a year spent replacing gas transmission pipe. A pipeline association estimate, quoted by PHMSA."
       source: "Class location final rule, 91 FR 1608, 2026"
       url: "https://www.federalregister.gov/citation/91-FR-1608"
     findings:
       - figure: "29 of 31"
-        text: "dents one operator analyzed in detail had 25 years of life or more, in comments PHMSA cites for its repair criteria proposal."
-        do: "Where the rule allows an engineering assessment, keep it on the anomaly with its inputs. It decides the next dig."
+        text: "dents one operator analyzed had 25 years of life or more, in comments PHMSA cites."
+        do: "Where the rule allows an engineering assessment, keep it on the anomaly."
         source: "91 FR 42272, July 2026"
         url: "https://www.federalregister.gov/citation/91-FR-42272"
       - figure: "25%+"
-        text: "of reported incidents in 2024 were corrosion, against about 18% historically, by one industry report on PHMSA data."
-        do: "List the test stations that read low two years running. Fix the cause before the next survey."
+        text: "of reported incidents in 2024 were corrosion, against about 18% historically."
+        do: "List the test stations that read low two years running."
         source: "AMPP report, Pipeline & Gas Journal, 2026"
         url: "https://pgjonline.com/news/2026/march/ampp-report-finds-corrosion-behind-growing-share-of-us-pipeline-incidents"
       - figure: "24 months"
-        text: "is what you have after a class change to confirm, test, or lower the MAOP. A fourth route opened in March 2026."
-        do: "Finish the class location study early, so you choose the route instead of running out of time for it."
+        text: "is what you have after a class change to confirm, test, or lower the MAOP."
+        do: "Finish the class location study early, so you have time to choose the route."
         source: "49 CFR 192.611, eCFR"
         url: "https://www.ecfr.gov/current/title-49/section-192.611"
     idea:
       title: "Keep a dig log"
-      text: "Every excavation tests the tool that sent you there. Log what the in-line inspection called and what the crew measured, side by side: depth, length, and clock position. After 20 digs you'll know how far to trust each tool on your own pipe. That record sets your tolerance, and it decides the next vendor contract."
+      text: "Log what the in-line inspection called and what the crew measured, side by side: depth, length, and clock position. After 20 digs, you'll know how far to trust each tool on your own pipe."
   steps:
     run: "Four steps from a long register to a short list of what's due."
     list:
-      - ["Filter to your lines", "Open the workbook and keep your line type and state. Delete nothing: mark rows that don't apply, and say why."]
-      - ["Find the proof", "For each remaining row, link the last record. Rows with no record are your first work list."]
-      - ["Set both clocks", "Load the calendar rule and the maximum gap for each test station, rectifier, bond, and valve."]
-      - ["Audit yourself", "Have someone outside the program pick ten rows and ask for the record. Time how long each one takes."]
+      - ["Filter to your lines", "Keep your line type and state. Mark rows that don't apply, and say why."]
+      - ["Find the proof", "Link the last record to each row. Rows without one are your work list."]
+      - ["Set both clocks", "Load the calendar rule and maximum gap for each component."]
+      - ["Audit yourself", "Have someone outside the program pick ten rows and ask for the record."]
   check:
-    pull: "Pull five test stations that read low last year. Tick a box only if it holds for all five."
+    pull: "Pull five test stations that read low last year."
     items:
       - "The reading names its criterion, such as −0.85 V, and both on and instant-off values."
       - "The remedial plan is dated inside the clock for that line type."
@@ -93,7 +93,7 @@ article:
     links: [["Pipeline Integrity", "/pipeline-integrity"], ["Trek", "/trek"]]
 cta:
   heading: "See your test stations and rectifiers on both clocks."
-  text: "Thirty minutes on your component list, your CP surveys, and the 49 CFR 192 and 195 intervals they run on."
+  text: "Thirty minutes on your component list and its intervals."
   second:
     button: "Explore pipeline integrity"
     url: /pipeline-integrity
@@ -137,7 +137,7 @@ cta:
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Pipeline integrity rules, requirement by requirement. <span>49 CFR 192 and 195 for gas and liquid lines, the gathering rules by type, and the state rules for lines PHMSA doesn't reach.</span></h1>
+      <h1 class="headline-run">Pipeline integrity rules, requirement by requirement. <span>49 CFR 192 and 195, gathering, and state rules.</span></h1>
     </div>
     <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
   </div>
@@ -150,7 +150,7 @@ cta:
 <section class="section" id="key">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Rules, standards, and practice, kept apart. <span>Every row names its citation and its basis, so you can tell what an inspector can cite from what is good engineering.</span></h2>
+      <h2 class="headline-run">Rules, standards, and practice, kept apart. <span>Every row names its citation and its basis.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum">
       <li><p class="stat">{{ reg.federal | length }}</p><p>federal requirements from Parts 192 and 195, the standards they incorporate, and anode practice.</p></li>
@@ -159,19 +159,19 @@ cta:
       <li><p class="stat">{{ reg.jurisdiction | length }}</p><p>jurisdictions mapped to who inspects intrastate gas and hazardous liquid lines.</p></li>
     </ul>
     <ul class="feature-runs">
-      <li><h3>{{ basisPill("Regulatory") }}</h3><p>A federal or state rule with the force of law. {{ reg.basisCounts["Regulatory"] }} of the federal rows. An inspector can cite it.</p></li>
-      <li><h3>{{ basisPill("Standard") }}</h3><p>A consensus standard (ASME, API, AMPP). Binding only where a rule incorporates it, as 192.7 and 195.3 do for many.</p></li>
-      <li><h3>{{ basisPill("Industry practice") }}</h3><p>How the work is commonly done, such as anode life and sizing. Not required by rule; use it to back up a design.</p></li>
-      <li><h3>{{ basisPill("Guidance") }}</h3><p>Published agency guidance, such as the USACE cathodic protection manual. Useful to read, but an inspector can't cite it.</p></li>
+      <li><h3>{{ basisPill("Regulatory") }}</h3><p>A federal or state rule, {{ reg.basisCounts["Regulatory"] }} of the federal rows. An inspector can cite it.</p></li>
+      <li><h3>{{ basisPill("Standard") }}</h3><p>A consensus standard (ASME, API, AMPP), binding where a rule incorporates it.</p></li>
+      <li><h3>{{ basisPill("Industry practice") }}</h3><p>How the work is commonly done. Not required by rule.</p></li>
+      <li><h3>{{ basisPill("Guidance") }}</h3><p>Published agency guidance. Useful, but not citable.</p></li>
     </ul>
-    <p class="note-ref">Each row gives an ID, the requirement, its detail and thresholds, the timing, the record that proves it, the citation, and a link to the source. The Excel register carries the same rows, ready to filter by line type, state, or basis.</p>
+    <p class="note-ref">Each row gives the requirement, thresholds, timing, record, citation, and source. The Excel register filters by line type, state, or basis.</p>
   </div>
 </section>
 
 <section class="section" id="clocks">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Two clocks on every task. <span>A count per calendar year and a maximum gap between tasks. Miss either one and the task is late. These are the longest gaps the rules allow.</span></h2>
+      <h2 class="headline-run">Two clocks on every task. <span>A count per calendar year, and a maximum gap.</span></h2>
     </div>
     {#- Months on a 120-month scale; labels sit just past each bar, so the longest bar stays under 80% of the track. -#}
     <figure class="gantt" style="--span: 120; --tick: 24" data-play-once>
@@ -188,7 +188,7 @@ cta:
         <li style="--i: 9"><span class="gantt-name">Cyclic fatigue revalidation</span><span class="gantt-track" style="--from: 0; --to: 90"><span class="gantt-bar"></span><span class="gantt-when">90 mo</span></span></li>
       </ol>
       <div class="gantt-scale" aria-hidden="true"><span></span><span><span>0</span><span>24</span><span>48</span><span>72</span><span>96</span><span>120 mo</span></span></div>
-      <figcaption>Maximum gap between tasks, in months. The amber bar is the one every protected line owes: the annual CP survey.</figcaption>
+      <figcaption>Maximum gap between tasks, in months. The amber bar is the annual CP survey.</figcaption>
     </figure>
     <div class="rule-table" style="margin-top: var(--space-4)">
       <table>
@@ -209,31 +209,31 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">A survey done in January and again in December of the next year meets the calendar rule and breaks the 15-month gap. Track both dates per test station, rectifier, and bond, not per line.</p>
+    <p class="note-ref">A January survey, then one in December of the next year, meets the calendar rule and breaks the 15-month gap. Track both dates per component.</p>
   </div>
 </section>
 
 <section class="section" id="repair">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">From finding to fix. <span>Most of these clocks start at the test that found the problem, not the day someone reads the report.</span></h2>
+      <h2 class="headline-run statement-panel-title">From finding to fix. <span>Most clocks start at the test that found it.</span></h2>
       <ol class="rule-flow" data-play-once>
-        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>192.465(d)</span></p><h3>Low CP on gas transmission</h3><p>Remedial plan and permits within 6 months. Done by the earliest of the next test, 15 months, or 6 months after permits. Other gas lines: promptly.</p></li>
-        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>192.465(f)</span></p><h3>Low reading at a test station</h3><p>Find the cause. If it is systemic, run a close interval survey both ways at about 5 ft, current interrupted, then confirm protection is restored.</p></li>
-        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>192.461(f)–(h)</span></p><h3>Coating after a backfill</h3><p>1,000 ft or more of backfill: DCVG or ACVG within 6 months. Severe damage (over 60% DCVG, 70 dBµV ACVG) repaired within 6 months.</p></li>
-        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>192.473(c)</span></p><h3>AC interference</h3><p>100 A/m² or more: a remedial plan, permits within 6 months, and the fix within 15 months of the survey or 6 months after permits.</p></li>
-        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>195.452(h)</span></p><h3>Liquid anomalies in an HCA</h3><p>Discovery within 180 days of the assessment. Then immediate, 60-day, or 180-day conditions, with pressure reduced or the line shut down for immediate ones.</p></li>
-        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>192.491, 195.589</span></p><h3>Keep the proof</h3><p>Test records for 5 years at least. Annual CP surveys and unprotected pipe evaluations for the life of the pipeline, as are gas CP and anode maps. Liquid maps stay current.</p></li>
+        <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>192.465(d)</span></p><h3>Low CP on gas transmission</h3><p>Remedial plan and permits within 6 months. Done by the next test, 15 months, or 6 months after permits. Other gas lines: promptly.</p></li>
+        <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>192.465(f)</span></p><h3>Low reading at a test station</h3><p>Find the cause. If it's systemic, run a close interval survey at about 5 ft, then confirm protection.</p></li>
+        <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>192.461(f)–(h)</span></p><h3>Coating after a backfill</h3><p>1,000 ft or more: DCVG or ACVG within 6 months, and severe damage repaired within 6 months.</p></li>
+        <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>192.473(c)</span></p><h3>AC interference</h3><p>100 A/m² or more: a plan and permits within 6 months, and the fix within 15 months of the survey or 6 months after permits.</p></li>
+        <li style="--i: 4"><p class="rule-flow-meta"><span>05</span><span>195.452(h)</span></p><h3>Liquid anomalies in an HCA</h3><p>Discovery within 180 days of the assessment, then immediate, 60-day, or 180-day conditions.</p></li>
+        <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>192.491, 195.589</span></p><h3>Keep the proof</h3><p>Test records for 5 years at least. Annual CP surveys and gas CP maps for the life of the pipeline.</p></li>
       </ol>
     </div>
-    <p class="note-ref">Pending: in July 2026 PHMSA proposed new anomaly response criteria for gas transmission and hazardous liquid lines, based on failure pressure ratio (91 FR 42272). Comments on the December 2026 advisory committee meetings close January 4, 2027 (91 FR 85291). The clocks above stay in force until a final rule.</p>
+    <p class="note-ref">Pending: PHMSA proposed new anomaly response criteria in July 2026 (91 FR 42272). Comments close January 4, 2027 (91 FR 85291). The clocks above stay in force until a final rule.</p>
   </div>
 </section>
 
 <section class="section" id="class-change">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">When the class changes, choose early. <span>New buildings near a line can move it from Class 1 to Class 3. You have 24 months to confirm or revise the MAOP (192.611(d)).</span></h2>
+      <h2 class="headline-run">When the class changes, choose early. <span>You have 24 months to confirm or revise the MAOP (192.611(d)).</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -246,14 +246,14 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">The fourth route took effect March 16, 2026 (91 FR 1608, corrected at 91 FR 31979). Its first deadline is March 16, 2028, or 24 months after the class change, whichever is later. It isn't open to gathering or distribution lines, and direct assessment can't be used. Replacing the pipe is still an option. Rows GIM-19 to GIM-21 carry the details.</p>
+    <p class="note-ref">The fourth route took effect March 16, 2026 (91 FR 1608, corrected at 91 FR 31979). Its first deadline is March 16, 2028, or 24 months after the class change, whichever is later. It isn't open to gathering or distribution lines. See rows GIM-19 to GIM-21.</p>
   </div>
 </section>
 
 <section class="section" id="federal">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">{{ reg.federal | length }} federal requirements in {{ reg.groups | length }} groups. <span>Parts 192 and 195 as the eCFR read on December 17, 2026, the standards they incorporate, and the anode practice they leave to you.</span></h2>
+      <h2 class="headline-run">{{ reg.federal | length }} federal requirements in {{ reg.groups | length }} groups. <span>Parts 192 and 195, as of December 17, 2026.</span></h2>
     </div>
     <div class="register">
       {%- for g in reg.groups %}
@@ -280,14 +280,14 @@ cta:
       </details>
       {%- endfor %}
     </div>
-    <p class="note-ref">Standards incorporated by reference, such as AMPP (NACE) SP0169, SP0502, SP0204, and SP0102, API 1163 and 1104, and ASME B31.8S, are named here, not reproduced. Buy the current editions, and check which edition 192.7 and 195.3 incorporate. Several change on January 1, 2027, SP0502 and SP0206 among them (91 FR 48300 to 48307).</p>
+    <p class="note-ref">Standards incorporated by reference, such as AMPP (NACE) SP0169, API 1163, and ASME B31.8S, are named here, not reproduced. Several change on January 1, 2027 (91 FR 48300 to 48307).</p>
   </div>
 </section>
 
 <section class="section" id="gathering">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
-      <h2 class="headline-run">Gathering is regulated by type. <span>Location, diameter, and stress decide which Part 192 or 195 duties a gathering line carries. Production flowlines carry none: they answer to the state.</span></h2>
+      <h2 class="headline-run">Gathering is regulated by type. <span>Production flowlines answer to the state.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -341,7 +341,7 @@ cta:
 <section class="section" id="jurisdiction">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Who inspects your intrastate lines. <span>PHMSA's CY2026 certification list, state by state. Pick a state to jump to its row, or to its rules where this register has them.</span></h2>
+      <h2 class="headline-run">Who inspects your intrastate lines. <span>PHMSA's CY2026 list. Pick a state.</span></h2>
     </div>
     {%- set tileTone = reg.tones %}
     {%- set tileKey = reg.toneKey %}
@@ -364,14 +364,14 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Certification under 49 U.S.C. 60105 lets a state inspect and enforce the federal rules on intrastate lines. Under a 60106 agreement, listed here only for municipal gas operators in California, Colorado, and Virginia, the state inspects and PHMSA enforces. Certification covers only what the state agency has jurisdiction over: it does not mean the state regulates gathering or flowlines. Where the regulator reads “State pipeline safety program”, PHMSA's list does not name the agency; check the state's own site. Source: <a href="https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2026-11/2026-Appendix-F-State-Program-Certification-Agreement-Status.pdf" target="_blank" rel="noopener">PHMSA Appendix F, CY2026&nbsp;↗</a>.</p>
+    <p class="note-ref">Certification under 49 U.S.C. 60105 lets a state inspect and enforce the federal rules on intrastate lines. Under a 60106 agreement (municipal gas in California, Colorado, and Virginia), the state inspects and PHMSA enforces. It does not mean the state regulates gathering or flowlines. Where the regulator reads “State pipeline safety program”, PHMSA's list does not name the agency. Source: <a href="https://www.phmsa.dot.gov/sites/phmsa.dot.gov/files/2026-11/2026-Appendix-F-State-Program-Certification-Agreement-Status.pdf" target="_blank" rel="noopener">PHMSA Appendix F, CY2026&nbsp;↗</a>.</p>
   </div>
 </section>
 
 <section class="section" id="states">
   <div class="container">
     <div class="section-head section-head--run section-head--wide">
-      <h2 class="headline-run">Seven oil states, read rule by rule. <span>Flowlines and non-DOT gathering sit below PHMSA's reach, so the state decides what they owe. Where a state has no rule on a topic, the register says so.</span></h2>
+      <h2 class="headline-run">Seven oil states, read rule by rule. <span>For flowlines and non-DOT gathering.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -394,7 +394,7 @@ cta:
         </tbody>
       </table>
     </div>
-    <p class="note-ref">Partly: the state rule covers some of these lines, such as crude and produced water gathering but not flowlines (North Dakota), unconventional-well lines only (Pennsylvania), or gas gathering only (New Mexico). The IDs point to the rows below. Lines PHMSA regulates follow the federal rows in every state.</p>
+    <p class="note-ref">Partly: the state rule covers some of these lines (North Dakota gathering but not flowlines, Pennsylvania unconventional-well lines, New Mexico gas gathering). The IDs point to the rows below.</p>
     <ul class="feature-runs" style="margin-top: var(--space-5)">
       {%- for m in reg.stateMeta %}
       <li><h3><a href="#pi-{{ m.code | lower }}">{{ m.name }}</a></h3><p>{{ m.summary }}</p></li>
@@ -425,14 +425,14 @@ cta:
       </details>
       {%- endfor %}
     </div>
-    <p class="note-ref">State rows were read on December 21, 2026 from each agency's published rules, or from the Cornell LII copy where the official site refused automated access; the Excel register gives the version read for every row. Federal amendments reach adopting states on their own schedule (Pennsylvania 60 days after the federal effective date).</p>
+    <p class="note-ref">State rows were read on December 21, 2026, from each agency's rules or the Cornell LII copy. The Excel register gives the version read for every row. Federal amendments reach states on their own schedule.</p>
   </div>
 </section>
 
 <section class="section" id="components">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What to keep on the asset record. <span>{{ reg.components | length }} component types and what an integrity program needs to know about each, with the rule that asks for it.</span></h2>
+      <h2 class="headline-run">What to keep on the asset record. <span>{{ reg.components | length }} component types, with the rule behind each.</span></h2>
     </div>
     <div class="rule-table">
       <table>
@@ -457,32 +457,32 @@ cta:
 <section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What integrity leads ask. <span>Short answers on scope, gathering, and how current the register is.</span></h2>
+      <h2 class="headline-run">What integrity leads ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details open>
         <summary>Does PHMSA regulate our production flowlines?</summary>
-        <div><p>No. Part 192 gathering begins where API RP 80, as limited by 192.8(a), says production ends, and 195.1(b)(8) excepts onshore production, flow lines included. Flowlines answer to the state: Colorado has a full flowline program; Oklahoma and Wyoming reach flowlines mainly through spill reporting.</p></div>
+        <div><p>No. Part 192 begins where API RP 80 says production ends (192.8(a)), and 195.1(b)(8) excepts onshore production. Flowlines answer to the state.</p></div>
       </details>
       <details>
         <summary>What do we owe on Type R gathering?</summary>
-        <div><p>Part 191 reporting only: an OPID, incident notice within 1 hour, a written incident report on Form PHMSA F 7100.2-2 within 30 days, and an annual report on F 7100.2-3 by March 15. No Part 192 safety duties, though a state can add its own, as Texas does with permits and fees.</p></div>
+        <div><p>Part 191 reporting only: an OPID, incident notice within 1 hour, a written report within 30 days, and an annual report by March 15. A state can add its own duties, as Texas does.</p></div>
       </details>
       <details>
         <summary>Which CP criterion applies?</summary>
-        <div><p>For gas, Appendix D to Part 192: −0.85 V to copper-copper sulfate, a 300 mV shift, or 100 mV of polarization, with IR drop considered. For liquids, the AMPP (NACE) SP0169 criteria that 195.571 incorporates. Record which criterion each reading was judged against.</p></div>
+        <div><p>For gas, Appendix D to Part 192: −0.85 V to copper-copper sulfate, a 300 mV shift, or 100 mV of polarization. For liquids, SP0169, through 195.571. Record which one you used.</p></div>
       </details>
       <details>
         <summary>Does state certification mean the state regulates our gathering?</summary>
-        <div><p>Not by itself. Certification covers what the state agency has jurisdiction over. California's PUC excludes non-utility gathering, and Oklahoma and Pennsylvania can't be stricter than the federal rules. Read the state's own rules, starting with the seven above.</p></div>
+        <div><p>Not by itself. Certification covers only what the state agency has jurisdiction over. Read the state's own rules.</p></div>
       </details>
       <details>
         <summary>How current is this?</summary>
-        <div><p>Federal rows were checked against the eCFR as of December 17, 2026, updated standards take effect January 1, 2027, and state rows were read on December 21, 2026. Rows marked “Confirm with the agency” could not be checked against the official text. Check the current rule before you act on any row.</p></div>
+        <div><p>Federal rows as of December 17, 2026, and state rows as of December 21, 2026. Check the current rule before you act on any row.</p></div>
       </details>
       <details>
         <summary>Can we work from the spreadsheet?</summary>
-        <div><p>Yes. The Excel register holds every table on this page, with IDs, basis, citations, and source links, ready to filter by line type, state, or interval. Use it as a checklist against your own procedures and component list.</p></div>
+        <div><p>Yes. The Excel register holds every table here, with filters.</p></div>
       </details>
     </div>
   </div>
@@ -491,7 +491,7 @@ cta:
 <section class="section" id="sources">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every row traces to a source. <span>The rule text, the standard, or the agency page the row was read from, with what each one supports.</span></h2>
+      <h2 class="headline-run">Every row traces to a source. <span>The rule, the standard, or the agency page.</span></h2>
     </div>
     <div class="register">
       <details open>

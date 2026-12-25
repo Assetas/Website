@@ -8,7 +8,7 @@ rail: true
 hampel: true
 cta:
   heading: "See the AI Assistants work on your data."
-  text: "Thirty minutes on your sensor tags, permits, and field notes, and what each Assistant reads from them."
+  text: "Thirty minutes on your data, and what each Assistant reads from it."
   second: { button: "Talk to an engineer", url: "/contact" }
   ribbon: true
 ---
@@ -28,7 +28,7 @@ cta:
 <section class="hero hero--light hero--assist" data-loop>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Six AI Assistants for your asset and compliance data. <span>They flag anomalies, read permits and field notes, and show their sources.</span></h1>
+      <h1 class="headline-run">Six AI Assistants for your asset and compliance data. <span>They flag, read, and show their sources.</span></h1>
     </div>
     <div class="assist" data-nosnippet role="group" aria-label="Six AI Assistants at work, one at a time: a record goes in, a finding comes out for review">
       <div class="assist-heads" aria-hidden="true">
@@ -100,7 +100,7 @@ cta:
       band follows the swing and flags the jump. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">More data than your team can read. <span>SCADA tags, field notes, and permit conditions pile up. Fixed limits in a spreadsheet catch some of it and miss the rest.</span></h2>
+      <h2 class="headline-run">Get more from the data you collect. <span>AI reads sensors, notes, and permits together.</span></h2>
     </div>
     <table class="versus">
       <caption class="visually-hidden">Min/max flags in a spreadsheet versus AI Assistants on the record</caption>
@@ -139,9 +139,9 @@ cta:
           <td class="versus-b">Each tag's normal learned from its own history, and kept current.</td>
         </tr>
         <tr>
-          <td class="versus-a">Silent on drift that stays inside the limits, noisy on every normal swing.</td>
+          <td class="versus-a">Misses drift inside the limits</td>
           <th scope="row" class="versus-mid"><span>What gets flagged</span></th>
-          <td class="versus-b">What breaks the pattern, inside the limits or not, with the expected value beside it.</td>
+          <td class="versus-b">Flags what breaks the pattern, with the expected value</td>
         </tr>
         <tr>
           <td class="versus-a">Numbers only: field notes, permits, and photos go unread.</td>
@@ -151,7 +151,7 @@ cta:
         <tr>
           <td class="versus-a">A flag waits until someone opens the file.</td>
           <th scope="row" class="versus-mid"><span>Who sees it</span></th>
-          <td class="versus-b">Each flag goes to the person who acts on it, filed on the asset.</td>
+          <td class="versus-b">Each flag goes to the person who acts on it.</td>
         </tr>
       </tbody>
     </table>
@@ -172,7 +172,7 @@ cta:
       anomaly detection figures worded and sourced exactly as on /telemetry. -#}
   <div class="container">
     <div class="section-head section-head--split">
-      <h2 class="headline-run headline-run--split">What a missed warning costs. <span>Industry surveys from 2025 put a price on unplanned downtime.</span></h2>
+      <h2 class="headline-run headline-run--split">What an early warning is worth. <span>Unplanned downtime, priced in 2025 surveys.</span></h2>
     </div>
     <figure class="proof-photo"><img src="/static/img/ai/missed-warning-crew.webp" width="1200" height="675" loading="lazy" alt="Two engineers in hard hats and high-visibility vests on an unfinished steel bridge deck high in a limestone gorge, where the span stops short in midair; a third photographs it from the edge."></figure>
     <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -196,12 +196,12 @@ cta:
     <div class="approach approach--tight approach--wide-cards">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ai/lead-regression-chart.webp" srcset="/static/img/ai/lead-regression-chart-800.webp 800w, /static/img/ai/lead-regression-chart-1200.webp 1200w, /static/img/ai/lead-regression-chart.webp 2000w" sizes="(max-width: 47.99rem) 90vw, 1728px" width="2000" height="1290" loading="lazy" alt="">
-        <h2 class="headline-run">Each Assistant does one job. <span>It works on your own records, shows its sources, and leaves the decision to a person.</span></h2>
+        <h2 class="headline-run">Each Assistant does one job. <span>It shows its sources, and a person decides.</span></h2>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Assetas Assistant. <span>Ask it about anything in the system. It looks up a record, or works through a harder question, like whether ENG-224 at your facility falls under NSPS JJJJ, from the engine's record, your permits, and the rule.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Asset records, permits, the requirement register, and regulation text</dd><dt>For you</dt><dd>One answer from records you'd otherwise open one by one, with its sources and any missing data named</dd><dt>For your company</dt><dd>Regulatory know-how on hand for the whole team, not only your most senior engineer</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Assetas Assistant. <span>Ask it anything, like whether ENG-224 falls under NSPS JJJJ.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Asset records, permits, the requirement register, and regulation text</dd><dt>For you</dt><dd>One answer, with its sources and any missing data named</dd><dt>For your company</dt><dd>Regulatory know-how on hand for the whole team</dd></dl>
           <a class="text-action" href="/platform">See the platform</a>
           <div class="approach-shot shot-seq" data-loop>
             <div class="shot-seq-screen shot-seq-1">
@@ -222,13 +222,13 @@ cta:
           </div>
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Anomaly Assistant. <span>It learns each tag's normal from its own history and watches around the clock. When a reading breaks the pattern, it flags it, so nobody sets and resets fixed thresholds.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>For you</dt><dd>An early flag with the expected value beside the reading, while a drift is still a work order</dd><dt>For your company</dt><dd>Fewer surprise shutdowns, and sensor data your reports can stand on</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Anomaly Assistant. <span>It learns each tag's normal and flags what breaks the pattern.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>SCADA, historian, and IIoT tags</dd><dt>For you</dt><dd>An early flag, while the fix is still a work order</dd><dt>For your company</dt><dd>Fewer surprise shutdowns, and sensor data your reports can stand on</dd></dl>
           <a class="text-action" href="/telemetry">See Telemetry</a>
           <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/anomaly-expected-value.jpg" width="1280" height="722" aria-label="Natural Gas Withdrawal by State, monthly mcf from 1991: each month's reading in blue against its expected value in gray, a readout of both for a month, and a zoom into the 1994 to 1997 step."><source src="/static/video/anomaly-expected-value.mp4" type="video/mp4"></video>
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads what your crews write in inspection notes, work orders, and surveys, and picks up the urgency a checkbox never shows: a leak, a smell, a near miss.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads crew notes and picks up a leak, a smell, or a near miss.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>For you</dt><dd>The worrying note in front of a supervisor the day it's written</dd><dt>For your company</dt><dd>Early warning on safety concerns, from notes you already collect</dd></dl>
           <a class="text-action" href="/forms">See Smart Forms</a>
           <div class="approach-shot shot-pan" data-loop>
@@ -237,8 +237,8 @@ cta:
           </div>
         </li>
         <li class="approach-step" style="--i: 3">
-          <div class="approach-step-head"><span class="approach-num">4</span><h3>Compliance Assistant. <span>Upload a permit and it pulls out every condition: PTE limits, intervals, due dates, and monitoring duties. Each one cites its page and condition number, ready for your review.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Your uploaded permits and regulation text</dd><dt>For you</dt><dd>A compliance calendar with automated checks, without retyping 80 conditions by hand</dd><dt>For your company</dt><dd>Limits watched against live data, with notice before a threshold, not after an exceedance</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Compliance Assistant. <span>Upload a permit, and it lists every condition with its page.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Your uploaded permits and regulation text</dd><dt>For you</dt><dd>A compliance calendar with automated checks, without retyping 80 conditions by hand</dd><dt>For your company</dt><dd>Limits watched against live data, with notice before a limit is reached</dd></dl>
           <a class="text-action" href="/compliance">See Compliance</a>
           <div class="approach-shot shot-pan shot-pan--click" data-loop>
             <img class="shot-pan-a" src="/static/img/ai/permit-compliance-item.webp" width="1473" height="1547" loading="lazy" alt="The Elm Ridge Refinery general permit in Assetas: active, issued July 23, 2025, managed by Fred Logevall, with 80 requirements, starting with I.A.1, condensate tank batteries eligibility.">
@@ -249,14 +249,14 @@ cta:
           </div>
         </li>
         <li class="approach-step" style="--i: 4">
-          <div class="approach-step-head"><span class="approach-num">5</span><h3>Report Assistant. <span>Describe the report you want in a sentence. It picks the data source, columns, filters, and sort, shows its work, and builds the report for you to check, adjust, and save.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Your request in plain English, and the records it names</dd><dt>For you</dt><dd>The list you need, like active Colorado engines of 500 hp or more, without a query builder or a ticket to IT</dd><dt>For your company</dt><dd>Reports built by the people who need them, from the same record the auditor sees</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Report Assistant. <span>Describe the report in a sentence, then check it and save.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Your request in plain English, and the records it names</dd><dt>For you</dt><dd>The list you need, without a query builder or a ticket to IT</dd><dt>For your company</dt><dd>Reports built by the people who need them</dd></dl>
           <a class="text-action" href="/reporting">See Reporting</a>
           <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/building-a-report-with-ai.jpg" width="1280" height="720" aria-label="One typed sentence asks for active Colorado engines of 500 hp or more in service since 2008. The Report Assistant shows its data source, filters, and sort, previews the matching engines, and saves the report with a photo of each."><source src="/static/video/building-a-report-with-ai.mp4" type="video/mp4"></video>
         </li>
         <li class="approach-step approach-step--tall" style="--i: 5">
-          <div class="approach-step-head"><span class="approach-num">6</span><h3>Reality Capture Assistant. <span>Take a photo in the field. It identifies the equipment, reads the stencil ID, serial number, make, and model, notes the GPS position, and matches it to your asset list.</span></h3></div>
-          <dl class="approach-io"><dt>Reads</dt><dd>Text, equipment type, counts, and location in field photos</dd><dt>For you</dt><dd>Asset records filled in from a photo, with no typing on a tailgate</dd><dt>For your company</dt><dd>An asset inventory that matches the field, with every mismatch flagged for review</dd></dl>
+          <div class="approach-step-head"><span class="approach-num">6</span><h3>Reality Capture Assistant. <span>Take a photo, and it reads the tag and finds the asset.</span></h3></div>
+          <dl class="approach-io"><dt>Reads</dt><dd>Text, equipment type, counts, and location in field photos</dd><dt>For you</dt><dd>Asset records filled in from a photo</dd><dt>For your company</dt><dd>An inventory that matches the field</dd></dl>
           <a class="text-action" href="/assets">See the asset registry</a>
           <div class="approach-shot shot-seq shot-detect" data-loop>
             <div class="shot-seq-screen">
@@ -289,29 +289,29 @@ cta:
       attributes, and unique identifiers across the utility"). Recheck the OSDU member counts when you edit. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Good AI starts with good data. <span>Defense, oil and gas, and electric utilities all put the data first.</span></h2>
+      <h2 class="headline-run">Good AI starts with good data. <span>Defense, energy, and utilities agree.</span></h2>
     </div>
     <ul class="top-cards">
       <li class="top-card top-card--narrow">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span>
         <h3>Department of Defense</h3>
-        <p>The 2020 DoD Data Strategy calls data a strategic asset and sets seven goals: visible, accessible, understandable, linked, trustworthy, interoperable, and secure. It expects AI training data to rank among its most valuable digital assets.</p>
+        <p>The 2020 DoD Data Strategy calls data a strategic asset and sets seven goals for it.</p>
         <a class="text-action text-action--doc" href="https://media.defense.gov/2020/Oct/08/2002514180/-1/-1/0/DOD-DATA-STRATEGY.PDF" target="_blank" rel="noopener">Read the DoD Data Strategy&nbsp;↗</a>
       </li>
       <li class="top-card top-card--narrow">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span>
         <h3>Oil &amp; gas operators</h3>
-        <p>Through The Open Group OSDU Forum, 190 organizations, 16 major oil operators among them, build on one open data model and API standard, the foundation the Forum names for analytics and AI.</p>
+        <p>190 organizations build on the OSDU Forum's one open data model.</p>
         <a class="text-action text-action--doc" href="https://www.opengroup.org/osdu-forum/" target="_blank" rel="noopener">See the OSDU Forum&nbsp;↗</a>
       </li>
       <li class="top-card top-card--narrow">
         <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/energy.svg' | url }})" aria-hidden="true"></span>
         <h3>Electric utilities</h3>
-        <p>The Common Information Model describes grid networks, asset information, operating procedures, and market data in one consistent way, so planning, operations, and business systems share one set of identifiers.</p>
+        <p>Utilities describe the grid with one Common Information Model.</p>
         <a class="text-action text-action--doc" href="https://pnnldoc.pnnl.gov/main/publications/external/technical_reports/PNNL-32679.pdf" target="_blank" rel="noopener">Read the PNNL primer&nbsp;↗</a>
       </li>
     </ul>
-    <p class="section-foot"><b>Assetas starts there.</b> One data model for assets, readings, inspections, and permits, with a full audit trail, before any Assistant reads it.</p>
+    <p class="section-foot"><b>Assetas starts there.</b> One data model and a full audit trail, before any Assistant reads it.</p>
   </div>
 </section>
 
@@ -323,7 +323,7 @@ cta:
       it shows finished: the whole band, all three flags, and the readout for the first outlier. -#}
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Outliers, judged by their neighbors. <span>How anomaly detection works, starting with a Hampel identifier.</span></h2>
+      <h2 class="headline-run">Outliers, judged by their neighbors. <span>How anomaly detection works.</span></h2>
     </div>
     {%- set ex = hampelChart.example %}
     <figure class="hampel" data-hampel data-loop>
@@ -393,24 +393,24 @@ cta:
       <li>
         <h3>Take a window</h3>
         <p class="hampel-formula"><var>W</var><sub><var>i</var></sub> = { <var>x</var><sub><var>i</var>&minus;4</sub>, &hellip;, <var>x</var><sub><var>i</var>+4</sub> }</p>
-        <p>Nine readings: the one on trial and four on each side. The window slides one reading at a time.</p>
+        <p>Nine readings: the one on trial and four on each side.</p>
       </li>
       <li>
         <h3>Find the middle and the spread</h3>
         <p class="hampel-formula"><var>m</var><sub><var>i</var></sub> = median(<var>W</var><sub><var>i</var></sub>)</p>
         <p class="hampel-formula">MAD<sub><var>i</var></sub> = median(|<var>x</var><sub><var>j</var></sub> &minus; <var>m</var><sub><var>i</var></sub>|)</p>
         <p class="hampel-formula"><var>&sigma;&#770;</var><sub><var>i</var></sub> = 1.4826 &times; MAD<sub><var>i</var></sub></p>
-        <p>The median absolute deviation (MAD) is a spread a spike can't inflate. The 1.4826 turns it into a standard deviation for normally distributed noise.</p>
+        <p>The median absolute deviation (MAD) is a spread a spike can't inflate. The 1.4826 scales it to a standard deviation.</p>
       </li>
       <li>
         <h3>Test the reading</h3>
         <p class="hampel-formula">|<var>x</var><sub><var>i</var></sub> &minus; <var>m</var><sub><var>i</var></sub>| &gt; 3 <var>&sigma;&#770;</var><sub><var>i</var></sub> &rarr; flag</p>
-        <p>Past three scaled MADs, the reading is flagged for review. Its original value stays in the history.</p>
+        <p>Past three scaled MADs, the reading is flagged. Its original value stays.</p>
       </li>
     </ol>
     <ul class="hampel-notes">
-      <li><h3>Why the median, not the mean</h3><p>A spike drags a mean toward it and widens a standard deviation, which helps it hide. The median and the MAD hold until half the window is bad.</p></li>
-      <li><h3>A real change isn't an outlier</h3><p>When the level shifts and stays, the median moves with it once most of the window sits at the new level, so the new normal isn't flagged.</p></li>
+      <li><h3>Why the median, not the mean</h3><p>A spike drags a mean toward it. The median holds until half the window is bad.</p></li>
+      <li><h3>A real change isn't an outlier</h3><p>When the level shifts and stays, the median moves with it, so the new normal isn't flagged.</p></li>
     </ul>
   </div>
 </section>
@@ -427,7 +427,7 @@ cta:
     <div class="rail rail--cases rail--uses rail--plain rail--tinted" role="group" aria-label="AI safeguards">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Your data stays yours. <span>The safeguards in our Responsible Use of AI policy, built into the product.</span></h2>
+          <h2 class="headline-run">Your data stays yours. <span>Our Responsible Use of AI policy, built in.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
@@ -442,52 +442,52 @@ cta:
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/key.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Opt-in only</h3>
-          <p>AI Assistants run only where you turn them on, in your company account settings and in each user's settings. No Assistant reads your records until you do.</p>
+          <p>No Assistant reads your records until you turn it on.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Data security</h3>
-          <p>Every model runs inside Assetas' isolated Azure environment, under the platform's role-based access. No client data goes to a model vendor or a public AI endpoint.</p>
+          <p>Every model runs inside Assetas' isolated Azure environment. No client data goes to a model vendor.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">No shared training</h3>
-          <p>Assistants read only your own data, under your agreement. It never trains a shared or base model and is never combined with another client's.</p>
+          <p>Your data never trains a shared model and is never combined with another client's.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Human oversight</h3>
-          <p>Every Assistant advises; none decides. A person approves anything that affects compliance status, money, or a worker's safety or employment.</p>
+          <p>Every Assistant advises. A person approves anything that matters to compliance, money, or people.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Originals kept</h3>
-          <p>A flagged reading can be marked estimated, error, or overridden. The original value stays in the history.</p>
+          <p>Mark or override any flagged reading. The original stays.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/submit.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Editable before it runs</h3>
-          <p>An AI-built report shows the data it picked, with a confidence level, and stays editable before it's saved.</p>
+          <p>An AI-built report shows its data and confidence before you save it.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/risk-controls.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Model governance</h3>
-          <p>Only established models from U.S.-headquartered providers, each approved before production and changed through the same peer review as any release.</p>
+          <h3 class="rail-card-name">Approved models</h3>
+          <p>Only established models from U.S.-headquartered providers, approved before production.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Accuracy &amp; fairness</h3>
-          <p>Models are validated before release and monitored after. Assistants that flag people's work get a yearly review for consistent treatment.</p>
+          <p>Models are validated before release and monitored after.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/ai-node.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Transparency</h3>
-          <p>AI output is labeled where it isn't obvious. AI never monitors a person covertly or impersonates anyone.</p>
+          <h3 class="rail-card-name">Labeled output</h3>
+          <p>AI output is labeled where it isn't obvious.</p>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/permits.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Annual review</h3>
-          <p>The policy extends our NIST SP 800-171 controls to AI, and is reviewed every year and after any material change.</p>
+          <p>Our NIST SP 800-171 controls extend to AI, reviewed every year.</p>
         </li>
       </ul>
     </div>

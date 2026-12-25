@@ -10,7 +10,7 @@ cta:
   heading: "See the systems you run today in one data model."
   text: "Thirty minutes on your industry, your systems, and your field work."
 ---
-{#- Platform overview, the problem first. Order: a desk hero of real screens; the logo ticker; why (the problem each
+{#- Platform overview, the gap first. Order: a desk hero of real screens; the logo ticker; why (the gap each
     platform page opens with, as feature runs); the loop from warning sign to report (infographic); what changed for
     clients (.rail--cases, one slide per client story on the site); the module rail in the gray band, one card per
     Platform page in the Platform menu's order; the navy
@@ -18,7 +18,7 @@ cta:
 <section class="hero hero--light hero--desk" data-play-once data-loop>
   <div class="container">
     <div class="hero-copy">
-      <h1 class="headline-run">Operational excellence on one platform. <span>Assets, telemetry, compliance, and a digital workforce on one data model.</span></h1>
+      <h1 class="headline-run">Operational excellence on one platform. <span>Assets, work, and compliance on one data model.</span></h1>
     </div>
   </div>
   {#- Screens from the product (demo account), cut out with transparent corners. -#}
@@ -48,15 +48,15 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- Why: the problem each platform page opens with, in its own words, then what that module does about it. -#}
+    {#- Why: the gap each platform page opens with, in its own words, then what that module does about it. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every team keeps its own asset list. <span>Operations, engineering, and compliance each work from a copy, and none of them agree. One operations and compliance platform replaces them all.</span></h2>
+      <h2 class="headline-run">One asset list for every team. <span>Operations, engineering, and compliance on the same record.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Assets missing from the list</h3><p>Without a record, an asset has no inspections scheduled and no emissions counted. Assetas files every inspection, work order, and permit on the asset it covers. <a class="text-action" href="/assets">See the asset registry</a></p></li>
-      <li><h3>Paper in the field</h3><p>Clipboards get retyped at the office, late. Smart Forms capture each answer once in Trek, offline, and file it on its asset. <a class="text-action" href="/forms">See Smart Forms</a></p></li>
-      <li><h3>Too many readings to watch</h3><p>One bad reading can skew an emissions calculation or hide a failing machine. Anomaly detection checks each tag against its expected range and alerts your staff. <a class="text-action" href="/telemetry">See Telemetry</a></p></li>
-      <li><h3>Every agency, its own portal</h3><p>Each one also wants its own file format. Assetas captures the data once and sends it in the format each agency needs. <a class="text-action" href="/compliance">See Compliance</a></p></li>
+      <li><h3>Every asset on the list</h3><p>Every inspection, work order, and permit files on its asset. <a class="text-action" href="/assets">See the asset registry</a></p></li>
+      <li><h3>Field records entered once</h3><p>Crews answer once in Trek, even offline. <a class="text-action" href="/forms">See Smart Forms</a></p></li>
+      <li><h3>Every reading checked</h3><p>Anomaly detection checks each tag and alerts your staff. <a class="text-action" href="/telemetry">See Telemetry</a></p></li>
+      <li><h3>One record for every agency</h3><p>Capture the data once. Send it in each agency's format. <a class="text-action" href="/compliance">See Compliance</a></p></li>
     </ul>
   </div>
 </section>
@@ -64,13 +64,13 @@ cta:
 <section class="section section--wash">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">From the first warning sign to the emissions report. <span>Crews close the work at the asset, and operations, engineering, and compliance report from the same data.</span></h2>
+      <h2 class="headline-run">From the first warning sign to the emissions report. <span>One record carries it the whole way.</span></h2>
     </div>
     {#- Drawn, not filmed: the chart shapes and figures are illustrative (confirmed Dec 4, 2026). Timing and parts: "Infographic" in main.css. -#}
     <div class="infographic" data-play-once data-loop>
       <div class="infographic-panels">
         <figure class="infographic-panel">
-          <h3 class="infographic-title">The P-F interval on rotating equipment. <span>Condition drops long before a pump or compressor stops. Inspect inside the P-F interval and the repair stays planned work.</span></h3>
+          <h3 class="infographic-title">The P-F interval on rotating equipment. <span>Inspect early, and the repair stays planned work.</span></h3>
           {#- P-F curve: condition against time for a pump, fan or compressor bearing, y = 40 + 132 t³. The warning signs
               follow the order most P-F illustrations use (ultrasound, vibration, oil analysis, audible noise, heat to
               touch); the spacing is illustrative, since real intervals vary by failure mode. -#}
@@ -105,7 +105,7 @@ cta:
           </div>
         </figure>
         <figure class="infographic-panel">
-          <h3 class="infographic-title">Native connectors, one data model. <span>SCADA, historians, production accounting, GIS, Microsoft Graph, and your EAM or ERP land on the same asset record, in one schema.</span></h3>
+          <h3 class="infographic-title">Native connectors, one data model. <span>SCADA, historians, GIS, and ERP feed the same record.</span></h3>
           <div class="infographic-stage">
             <div class="infographic-screen">
               <svg viewBox="0 0 320 214" role="img" aria-label="SCADA and IIoT, data historians, production accounting, GIS, Microsoft Graph, and EAM or ERP systems all flow into one asset record; GIS, Microsoft Graph, and EAM or ERP sync both ways.">
@@ -140,7 +140,7 @@ cta:
           </div>
         </figure>
         <figure class="infographic-panel">
-          <h3 class="infographic-title">ML flags instrument drift. <span>Univariate anomaly detection checks each tag against its expected range, using default models or ones tuned to the asset. A reading outside the range opens a work order.</span></h3>
+          <h3 class="infographic-title">ML flags instrument drift. <span>A reading outside its range opens a work order.</span></h3>
           <div class="infographic-stage">
             <div class="infographic-screen">
               <svg viewBox="0 0 320 214" role="img" aria-label="An instrument reading tracks inside its expected range, then drifts below it. Machine learning flags the reading as outside the expected range and a work order opens on the same record.">
@@ -163,7 +163,7 @@ cta:
           </div>
         </figure>
         <figure class="infographic-panel">
-          <h3 class="infographic-title">Repair and collect data at the asset. <span>Crews close the work order at the asset, offline if needed. Readings, photos, GPS, and sign-off land on the record that raised it.</span></h3>
+          <h3 class="infographic-title">Repair and collect data at the asset. <span>Readings, photos, GPS, and sign-off, online or offline.</span></h3>
           <div class="infographic-stage">
             <div class="infographic-screen">
               <svg viewBox="0 0 320 214" role="img" aria-label="A work order for a pump bearing replacement on a phone checklist: lock out and tag out, replace the drive-end bearing, record vibration after start-up, and capture photo, GPS, and sign-off. Each step is checked off, then the work order closes and syncs to the asset record.">
@@ -184,7 +184,7 @@ cta:
           </div>
         </figure>
         <figure class="infographic-panel">
-          <h3 class="infographic-title">Emissions from the same record. <span>Fuel, flare, and leak data roll up to emissions as readings arrive, checked against permit limits and ready for the subpart W report.</span></h3>
+          <h3 class="infographic-title">Emissions from the same record. <span>Fuel, flare, and leak data, checked against permit limits.</span></h3>
           <div class="infographic-stage">
             <div class="infographic-screen">
               <svg viewBox="0 0 320 214" role="img" aria-label="Monthly greenhouse gas emissions in tonnes of CO2 equivalent for January to June, calculated from field readings, against a dashed permit limit. May comes close to the limit and is flagged. The totals are ready for the subpart W report.">
@@ -218,13 +218,13 @@ cta:
 <section class="section">
   <div class="container">
     {#- Results (.rail--cases with the /industry outcomes panel): one slide per client story already on the site, the
-        problem first, what changed, and the client's own figures with their source. Laramie Energy from /forms and
+        gap first, what changed, and the client's own figures with their source. Laramie Energy from /forms and
         static/files/smart-forms-case-study.pdf (Aug 2025); Water Mission from /assets; the 437th MXS from /defense.
         Keep them in step with those pages. -#}
     <div class="rail rail--cases" role="group" aria-label="Client results">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">What changed for our clients. <span>The problem, the modules they used, and the results.</span></h2>
+          <h2 class="headline-run">What changed for our clients. <span>Where they started, and the results.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous client">
@@ -245,7 +245,7 @@ cta:
           <div class="case-copy">
             <h3>Laramie Energy</h3>
             <p>Colorado field crews ran inspections, maintenance tickets, and incident reports on paper.</p>
-            <p>In nine months they moved off it: forms run offline in Trek on Smart Forms and Tasks, routed by Workflow Automation, and filed on the asset.</p>
+            <p>In nine months, forms moved to Trek: offline, and filed on the asset.</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -260,8 +260,8 @@ cta:
         <li class="case-slide" id="result-air-force">
           <div class="case-copy">
             <h3>US Air Force</h3>
-            <p>Flightline maintenance runs where the network doesn't, and a single untracked tool can compromise a mission.</p>
-            <p>Every tool checked in and out on the record, online or offline, with a full chain of custody: who had it, when, and where.</p>
+            <p>Every tool has to be accounted for, beyond the network.</p>
+            <p>Every tool checked in and out, with who had it, when, and where.</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -275,8 +275,8 @@ cta:
         <li class="case-slide" id="result-water-mission">
           <div class="case-copy">
             <h3>Water Mission</h3>
-            <p>Safe-water systems in 57 countries, each one running, offline, or waiting on maintenance.</p>
-            <p>One registry holds every system with its status, maintenance, and history. “Assetas allows us to see the status of every system in real time, whether it's running, offline, or needs maintenance.”</p>
+            <p>Safe-water systems in 57 countries, each with its own status.</p>
+            <p>One registry holds every system. “Assetas allows us to see the status of every system in real time, whether it's running, offline, or needs maintenance.”</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -296,7 +296,7 @@ cta:
 <section class="section section--surface" id="modules">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">One registry of what you own and how you run it. <span>Assets, field inspections, maintenance, telemetry, and compliance on one platform.</span></h2>
+      <h2 class="headline-run">One registry for what you own and run. <span>Assets, inspections, maintenance, telemetry, and compliance.</span></h2>
     </div>
     {#- One card per Platform menu page, as home's .rail--plain cards: the menu icon in brand blue (a CSS mask through
         --icon, set with the url filter), the name, one or two short lines, and the round arrow link in the notched corner. -#}
@@ -313,25 +313,25 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Assets</h3>
-          <p>One registry: nameplate data, hierarchy, history, and the rules each asset falls under.</p>
+          <p>Nameplate data, hierarchy, history, and rules for each asset.</p>
           <a class="rail-card-go" href="/assets"><span class="visually-hidden">Explore Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Compliance</h3>
-          <p>Permits, conditions, and findings tracked against the rule, with live status by site.</p>
+          <p>Permits, conditions, and findings, with live status by site.</p>
           <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/documents.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Documents</h3>
-          <p>Drawings, specifications, and permits uploaded once and filed on every asset, task, and form they belong to.</p>
+          <p>Drawings, specifications, and permits, filed where they're used.</p>
           <a class="rail-card-go" href="/documents"><span class="visually-hidden">Explore Documents</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Telemetry</h3>
-          <p>SCADA and historian feeds on the asset, watched against each one's own baseline.</p>
+          <p>SCADA and historian feeds, watched against a baseline.</p>
           <a class="rail-card-go" href="/telemetry"><span class="visually-hidden">See Telemetry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
@@ -343,31 +343,31 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/tasks.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Tasks</h3>
-          <p>Work scheduled from the asset, owned by one person, and closed with the form that proves it.</p>
+          <p>Scheduled from the asset, and owned by one person.</p>
           <a class="rail-card-go" href="/tasks"><span class="visually-hidden">See Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/work.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Work</h3>
-          <p>Each asset's plan by criticality: corrective, preventive, or predictive, with its parts and labor.</p>
+          <p>Maintenance plans by criticality, with parts and labor.</p>
           <a class="rail-card-go" href="/work"><span class="visually-hidden">Explore Work</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Workflows</h3>
-          <p>Work orders routed to the right crew, and overdue items escalated before they become findings.</p>
+          <p>Work orders to the right crew. Late ones escalate.</p>
           <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflows</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/analysis.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Analysis</h3>
-          <p>Gas, soil, water, and waste lab results on the asset or site, read by emissions and limit checks.</p>
+          <p>Gas, soil, water, and waste results on the asset.</p>
           <a class="rail-card-go" href="/analysis"><span class="visually-hidden">Explore Analysis</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/api.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">API</h3>
-          <p>A REST API and webhooks that let your systems and workflows share one set of facts.</p>
+          <p>A REST API and webhooks for your systems.</p>
           <a class="rail-card-go" href="/api"><span class="visually-hidden">See the API</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
@@ -385,25 +385,25 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/ai.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Applied AI</h3>
-          <p>AI Assistants that read the structured record: sensor feeds, notes, permits, and photos.</p>
+          <p>AI that reads your sensor feeds, notes, and permits.</p>
           <a class="rail-card-go" href="/ai"><span class="visually-hidden">See Applied AI</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/data-integration.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Data Integration</h3>
-          <p>Two-way sync with SAP, Maximo, PI, and ArcGIS, plus an open REST API and webhooks.</p>
+          <p>Two-way sync with SAP, Maximo, PI, and ArcGIS.</p>
           <a class="rail-card-go" href="/data-integration"><span class="visually-hidden">Explore Data Integration</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Security</h3>
-          <p>Zero Trust on Microsoft Azure: TLS 1.3 in transit (TLS 1.2 fallback), AES-256 at rest, SSO with MFA.</p>
+          <p>Zero Trust on Microsoft Azure, encrypted, with SSO and MFA.</p>
           <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/trek.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Trek</h3>
-          <p>The field app for iOS, Android, and Windows. Rounds run offline and sync to the record.</p>
+          <p>The field app for iOS, Android, and Windows, online or offline.</p>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
@@ -417,14 +417,14 @@ cta:
       19+ countries: the cities in a recent-connections export (18 countries, rows stopping at 11.9° N) plus the US.
       80%: the lost-tool figure on /defense, in its wording. -#}
   <div class="container">
-    <h2 class="headline-run">Proven in the field. <span>Supporting wells in Colorado, pipelines across North America, and Air Force maintenance.</span></h2>
+    <h2 class="headline-run">Proven in the field. <span>Wells, pipelines, and Air Force maintenance.</span></h2>
     <ul class="stat-wave-stats">
       <li><p class="stat">33%</p><p>less field inspection time</p><p class="stat-source">Laramie Energy</p></li>
       <li><p class="stat">19+</p><p>countries where crews sign in to Assetas</p><p class="stat-source">Assetas sign-in records, Nov 2026</p></li>
       <li><p class="stat">80%</p><p>reduction in lost tool search time</p><p class="stat-source">437th Maintenance Squadron, US Air Force</p></li>
     </ul>
   </div>
-  <div class="container stat-wave-credit"><p>Assetas conducting field testing with USAF 60th MXG on a C-5M Super Galaxy.</p></div>
+  <div class="container stat-wave-credit"><p>Field testing with USAF 60th MXG on a C-5M Super Galaxy.</p></div>
 </section>
 
 {% include "partials/cta-band.njk" %}

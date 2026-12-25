@@ -1,6 +1,6 @@
 {#- The opening of every Resources guide, right after the download panel (partials/resource-get.njk). Two sections with
     the same heads on all eight guides, filled from the page's `article` front matter:
-      #brief     "In brief."                 article.brief: run (the span), problem, works, start (one or two sentences each)
+      #brief     "In brief."                 article.brief: run (the span), problem (headed "The gap"), works, start (one or two sentences each)
       #research  "What the research says."   article.research: run (the span), then
                    study     heading, rows [[label, value, width in %, "key" for the amber bar], ...], note, source, url:
                              one drawn comparison (.study, main.css "Resources"), widths in proportion to the values
@@ -16,7 +16,7 @@
       <h2 class="headline-run">In brief. <span>{{ a.brief.run | safe }}</span></h2>
     </div>
     <ul class="statement-facts">
-      <li><h3>The problem</h3><p>{{ a.brief.problem | safe }}</p></li>
+      <li><h3>The gap</h3><p>{{ a.brief.problem | safe }}</p></li>
       <li><h3>What works</h3><p>{{ a.brief.works | safe }}</p></li>
       <li><h3>Where to start</h3><p>{{ a.brief.start | safe }}</p></li>
     </ul>

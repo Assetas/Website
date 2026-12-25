@@ -7,7 +7,7 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See your safety equipment and exposure readings in one place."
-  text: "Thirty minutes on your unit list and what's due on it this month."
+  text: "Thirty minutes on your unit list and what's due."
 ---
 {#- Safety Equipment program page (Program system; URL kept as /industrial-hygiene), for EHS and safety leads at oil & gas operators.
     Order: light sign hero (.hero--sign: a gray gradient blending into a fire extinguisher sign); rule strip; why Assetas (plain-card rail, auto-advancing); proof (stat row); five equipment types and exposure with their intervals (feature runs); the failed-test workflow (rule anatomy, the words row as on /workflows); how it works (bento, 50/50 rows, text above each screen: equipment, then exposure);
@@ -36,7 +36,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every unit ready when the crew reaches for it. <span>Safety equipment inspection and calibration in one registry, on schedules that run themselves.</span></h2>
+      <h2 class="headline-run">Every unit ready when the crew reaches for it. <span>Safety equipment inspection and calibration in one registry.</span></h2>
     </div>
     {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
     <div class="rail rail--plain" role="group" aria-label="Why Assetas for safety equipment" data-rail-auto="4">
@@ -52,31 +52,31 @@ cta:
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">One registry</h3>
-          <p>Every extinguisher, AED, H2S monitor, PID, FID, and respirator in one list, with its serial number, location or wearer, and next due date. No spreadsheet per site.</p>
+          <p>Every unit in one list, with its location or wearer and next due date.</p>
           <a class="rail-card-go" href="/assets"><span class="visually-hidden">Explore Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Nothing slips past due</h3>
-          <p>Inspections, bump tests, calibrations, and fit tests dispatched by due date. An overdue unit escalates before it turns into a finding.</p>
+          <h3 class="rail-card-name">Every test by its due date</h3>
+          <p>Tests go out by due date, and escalate before they're late.</p>
           <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflows</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/capture.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Proof captured at the unit</h3>
-          <p>Scan the tag, run the test, and Trek records who tested it, where, and when, with photos and GPS coordinates. Online or offline, at the plant or the field office.</p>
+          <p>Scan the tag, run the test, and Trek records it. Online or offline.</p>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Out of service, on the record</h3>
-          <p>A unit that fails its bump test or has an expired AED pad is marked out of service, with a task to repair or replace it assigned to an owner.</p>
+          <p>A failed unit is marked out of service, and its repair is assigned.</p>
           <a class="rail-card-go" href="/tasks"><span class="visually-hidden">See Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Ready when the auditor calls</h3>
-          <p>Hand over a site's inspections, calibrations, and fit tests as they happened. Audit-ready by default.</p>
+          <p>Hand over a site's tests as they happened. Audit-ready by default.</p>
           <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
@@ -87,7 +87,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Inspectors check the gear and the exposure. <span>Respiratory protection is among OSHA's most-cited standards, and benzene and noise each have a level that starts a program.</span></h2>
+      <h2 class="headline-run">Inspectors check the gear and the exposure. <span>Benzene and noise each have a level that starts a program.</span></h2>
     </div>
     <ul class="stat-row stat-row--spectrum" data-count="off">
       <li><p class="stat">No. 6</p><p>Respiratory protection on OSHA's most-cited standards, fiscal year 2026 (preliminary)</p><p class="stat-source">OSHA, 29 CFR 1910.134</p></li>
@@ -101,15 +101,15 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A dead sensor looks like clean air. <span>An H2S monitor that skipped its bump test reads zero either way. The test record is what tells them apart.</span></h2>
+      <h2 class="headline-run">A bump test proves the sensor works. <span>A failed sensor reads zero, just like clean air.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Fire extinguishers</h3><p>Monthly visual inspection, annual maintenance, and hydrostatic tests on the 5- or 12-year interval for the extinguishing agent. 29 CFR 1910.157(e) and (f), and NFPA 10.</p></li>
-      <li><h3>AEDs</h3><p>Readiness checks on the manufacturer's schedule, and pad and battery expiration dates on each unit, from the field office lobby to the plant control room.</p></li>
-      <li><h3>H2S and multi-gas monitors</h3><p>A bump test before each day's use and calibration on the manufacturer's interval, as OSHA's SHIB 09-30-2013 recommends.</p></li>
-      <li><h3>PIDs and FIDs</h3><p>The analyzers behind LDAR surveys at your gas plants: a response time test before first use, calibration precision every 3 months, and response factors below 10. EPA Method 21.</p></li>
-      <li><h3>Respirators</h3><p>Medical evaluation and an annual fit test per wearer, and monthly inspection of emergency-use units such as SCBA. 29 CFR 1910.134(e), (f), and (h).</p></li>
-      <li><h3>Benzene and noise</h3><p>Benzene monitoring from the 0.5 ppm action level, and a hearing conservation program with annual audiograms from an 85 dBA 8-hour average, on calibrated instruments. 29 CFR 1910.1028 and 1910.95.</p></li>
+      <li><h3>Fire extinguishers</h3><p>Monthly inspection, annual maintenance, and hydrostatic tests every 5 or 12 years. 29 CFR 1910.157(e) and (f), and NFPA 10.</p></li>
+      <li><h3>AEDs</h3><p>Readiness checks, plus pad and battery dates on each unit.</p></li>
+      <li><h3>H2S and multi-gas monitors</h3><p>A bump test before each day's use, as OSHA's SHIB 09-30-2013 recommends.</p></li>
+      <li><h3>PIDs and FIDs</h3><p>Response time, calibration precision every 3 months, and response factors below 10. EPA Method 21.</p></li>
+      <li><h3>Respirators</h3><p>Medical evaluation, annual fit test, and monthly SCBA checks. 29 CFR 1910.134(e), (f), and (h).</p></li>
+      <li><h3>Benzene and noise</h3><p>Monitoring from 0.5 ppm benzene, and hearing conservation from an 85 dBA 8-hour average. 29 CFR 1910.1028 and 1910.95.</p></li>
     </ul>
   </div>
 </section>
@@ -117,14 +117,14 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">A failed test takes the unit out of service. <span>Workflow Automation changes its status, assigns the repair, and alerts the people who need to know.</span></h2>
+      <h2 class="headline-run">A failed test takes the unit out of service. <span>And assigns the repair.</span></h2>
     </div>
     {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--formats.stat-row--start, as on /workflows): words, not stats. -#}
     <ul class="stat-row stat-row--formats stat-row--start">
-      <li><p class="stat-word">Trigger</p><p>A failed bump test or calibration, captured in Trek or imported from a docking station.</p></li>
+      <li><p class="stat-word">Trigger</p><p>A failed bump test or calibration, from Trek or a docking station.</p></li>
       <li><p class="stat-word">Condition</p><p>Unit type, site, or the person the unit is assigned to.</p></li>
-      <li><p class="stat-word">Action</p><p>Status set to Out of Service, a repair or replacement task assigned, and the owner notified.</p></li>
-      <li><p class="stat-word">Escalation</p><p>Up to the site supervisor or your safety lead if the task nears its due date.</p></li>
+      <li><p class="stat-word">Action</p><p>Status set to Out of Service, the repair assigned, and the owner notified.</p></li>
+      <li><p class="stat-word">Escalation</p><p>Up to the supervisor or safety lead as the due date nears.</p></li>
     </ul>
     <p><a class="text-action" href="/workflows">See Workflows</a></p>
   </div>
@@ -133,34 +133,34 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Everything about a unit in one place. <span>Its schedule, results, readings, and location.</span></h2>
+      <h2 class="headline-run">Everything about a unit in one place. <span>Schedule, results, and location.</span></h2>
     </div>
     <ul class="bento bento--split bento--halves">
       <li class="bento-card bento-card--full bento-card--split">
         <div class="bento-card-text">
           <h3 class="h4">Every unit on its own record</h3>
-          <p>Model, serial number, in-service date, status, photo, and the QR tag crews scan, for each extinguisher, AED, H2S monitor, PID, FID, and respirator.</p>
+          <p>Model, serial number, status, photo, and QR tag for each unit.</p>
         </div>
         <div class="bento-card-shot"><figure class="shot-frame shot-frame--tall"><img src="/static/img/industrial-hygiene/h2s-detector-record.webp" width="1242" height="1251" loading="lazy" alt="An asset record in Assetas for DRM-BWC2H-317, an H2S detector of type Direct-Reading Monitors: status Active, model Honeywell BWC2-H, serial number 120-03-4515, in service since July 20, 2026, with a photo of the yellow monitor in a gloved hand and its QR tag."></figure></div>
       </li>
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Calibration dates and an owner on every unit</h3>
-        <p>Last and next full calibration on each H2S monitor, PID, and FID, with the person responsible for it. Results, certificates, and documentation linked to each unit's record.</p>
+        <p>Last and next calibration, who owns it, and the certificates.</p>
         <figure class="shot-frame"><img src="/static/img/industrial-hygiene/h2s-detector-calibration.webp" width="1239" height="1186" loading="lazy" alt="The H2S detector's record in Assetas, continued: Safety Information with the last full calibration test on August 10, 2026 and the next due February 10, 2027, no locations, and one associated contact, Jane Roberts, active staff in Facilities Maintenance."></figure>
       </li>
       <li class="bento-card">
         <h3 class="h4">Fixed and portable hazard monitoring</h3>
-        <p>Fixed and portable benzene monitors, gas and flame detection cameras, and noise monitors feed their readings to each unit's record. 29 CFR 1910.1028 and 1910.95.</p>
+        <p>Benzene, gas, flame, and noise readings on each unit's record. 29 CFR 1910.1028 and 1910.95.</p>
         {#- Photo of an RKI GX-6000 portable multi-gas monitor with PID, supplied and cleared by the user, until the real screen: a fixed monitor's record (benzene, gas and flame camera, or noise) with its readings against the limit -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/industrial-hygiene/portable-gas-monitor.webp" width="1200" height="750" loading="lazy" alt="A worker in a hard hat holding a portable multi-gas monitor with a sampling probe, its screen reading CO, H2S, oxygen, methane, and VOCs."></figure>
       </li>
       <li class="bento-card">
         <h3 class="h4">Exposure alarms that reach your industrial hygienist</h3>
-        <p>Readings and alarms from the personal H2S monitors your crews wear flow into Assetas. A high or STEL alarm lands on the unit's record and notifies your industrial hygienist, with the reading, time, and wearer.</p>
+        <p>A high or STEL alarm from a personal H2S monitor notifies your industrial hygienist, with the reading and wearer.</p>
         {#- Stand-in photo (Unsplash photo-1744301062835-b5b8fd23251b) until the real screen: H2S STEL alarm on a personal monitor's record, with the reading, time, wearer, and the industrial hygienist notified -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/industrial-hygiene/stand-in-refinery-gas-monitor.webp" width="1200" height="750" loading="lazy" alt="A refinery worker in a hard hat and hearing protection with a personal gas monitor clipped to the chest, the process units behind."></figure>
       </li>
       <li class="bento-card">
         <h3 class="h4">Every change on an immutable log</h3>
-        <p>Who inspected, tested, or reassigned each unit, and when, with the prior value kept. Exportable by site or date range.</p>
+        <p>Who tested or reassigned each unit, and when. Export by site or date.</p>
         {#- .shot-mark (main.css): positions are the 648 px image's pixels / 6.48, in cqw. Real Demo Sandbox record: two inspections on the Associated Forms table. -#}
         <div class="shot-mark" data-loop style="--stop-1: 90cqw; --stop-2: 100.3cqw">
           <div class="shot-mark-page">
@@ -177,36 +177,36 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What industrial hygienists ask. <span>The short answers, before the demo.</span></h2>
+      <h2 class="headline-run">What industrial hygienists ask. <span>The short answers.</span></h2>
     </div>
     <div class="faq">
       <details>
         <summary>Can units be assigned to people instead of locations?</summary>
-        <div><p>Yes. A personal H2S monitor or respirator follows its wearer; an extinguisher or AED stays on its site. Both keep their location history.</p></div>
+        <div><p>Yes. A monitor or respirator follows its wearer. An extinguisher or AED stays on its site.</p></div>
       </details>
       <details>
         <summary>Can intervals differ by manufacturer and model?</summary>
-        <div><p>Yes. Calibration and maintenance intervals are set per model, so each unit's next due date follows its own manufacturer.</p></div>
+        <div><p>Yes. Intervals are set per model, so each unit follows its own manufacturer.</p></div>
       </details>
       <details>
         <summary>Can we load results from our docking stations?</summary>
-        <div><p>Yes. Import the export from your docking station or calibration vendor, and each result lands on its unit's record. Bring a sample file to the demo and we will load it.</p></div>
+        <div><p>Yes. Import the export from your docking station or vendor, and each result lands on its unit.</p></div>
       </details>
       <details>
         <summary>Which monitors can feed readings into Assetas?</summary>
-        <div><p>Fixed and portable gas monitors, gas and flame detection cameras, and noise instruments, through your historian, a spreadsheet export, or by hand. Each reading lands on the unit's record, where <a href="/telemetry">anomaly detection</a> flags what is out of range.</p></div>
+        <div><p>Gas monitors, detection cameras, and noise instruments, by historian, spreadsheet, or hand. <a href="/telemetry">Anomaly detection</a> flags what's out of range.</p></div>
       </details>
       <details>
         <summary>Who gets an alarm, and how?</summary>
-        <div><p>You choose per unit or site: the crew on site, the supervisor, your industrial hygienist. Each alert goes out by text message and is logged on the unit's record.</p></div>
+        <div><p>You choose per unit or site. Alerts go out by text and are logged on the unit's record.</p></div>
       </details>
       <details>
         <summary>Does this cover vendor-serviced extinguishers?</summary>
-        <div><p>Yes. Annual maintenance and hydrostatic tests by your vendor are recorded on each unit, with the vendor's tag date.</p></div>
+        <div><p>Yes. Your vendor's annual maintenance and hydrostatic tests are recorded on each unit.</p></div>
       </details>
       <details>
         <summary>What will our IT team need to review?</summary>
-        <div><p>Assetas runs on Microsoft Azure with Zero Trust controls: TLS 1.3 in transit (TLS 1.2 fallback) and AES-256 at rest, SAML and Entra ID single sign-on with MFA enforced on privileged roles, and immutable audit logs. Trek deploys through Intune or your endpoint management, and data captured offline stays encrypted on the device. <a href="/security">See security &amp; data residency</a>.</p></div>
+        <div><p>Assetas runs on Microsoft Azure with Zero Trust controls, encryption, SSO with MFA, and audit logs. <a href="/security">See security &amp; data residency</a>.</p></div>
       </details>
     </div>
   </div>

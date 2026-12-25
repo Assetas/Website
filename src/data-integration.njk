@@ -6,7 +6,7 @@ permalink: /data-integration.html
 pageClass: page--spacious
 cta:
   heading: "See your ERP and Assetas on one asset record."
-  text: "Thirty minutes with an engineer on the systems you run: what syncs, which way, and on what schedule."
+  text: "Thirty minutes with an engineer on the systems you run."
   button: "Talk to an engineer"
   second: { button: "See the platform", url: "/platform" }
   streams: true
@@ -32,7 +32,7 @@ cta:
   {% include "partials/hero-streams.njk" %}
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Your systems in sync with one record. <span>Two-way data integration with the ERP, historian, GIS, and identity systems you run, plus an open API.</span></h1>
+      <h1 class="headline-run">Your systems in sync with one record. <span>Two-way data integration and an open API.</span></h1>
     </div>
     <div class="hero-visual" data-nosnippet>
       <div class="mock" role="img" aria-label="One asset in two systems: compressor K-101 at Elm Ridge Gas Plant, with its SAP equipment number 10004521 kept as its external ID. Asset tag and cost sync from SAP to Assetas, the work order and its parts and labor sync from Assetas back to SAP, and run hours arrive from the PI historian. Last sync 6:00 AM, 3 changes.">
@@ -57,12 +57,12 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Your data is never locked in. <span>It moves both ways, keeps your IDs, and exports whenever you want it.</span></h2>
+      <h2 class="headline-run">Your data stays portable. <span>Sync it, keep your IDs, and export any time.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Sync one way or both</h3><p>The ERP keeps cost and procurement; Assetas keeps the field record. Asset tags, work orders, and costs sync one way or both, so each system holds what it's best at.</p></li>
-      <li><h3>Your IDs travel with the record</h3><p>Every record and every child row carries an external ID, so the SAP equipment number or the PI tag stays the key in both systems.</p></li>
-      <li><h3>Yours to take, any time</h3><p>Bulk-import your registry from a CMMS, ERP, or spreadsheet, and export every record in open formats at any time.</p></li>
+      <li><h3>Sync one way or both</h3><p>The ERP keeps cost. Assetas keeps the field record. Both stay in sync.</p></li>
+      <li><h3>Your IDs travel with the record</h3><p>Your SAP equipment number or PI tag stays the key.</p></li>
+      <li><h3>Yours to take, any time</h3><p>Import from a CMMS, ERP, or spreadsheet. Export in open formats.</p></li>
     </ul>
   </div>
 </section>
@@ -70,7 +70,7 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Connected to the systems you already run. <span>Control systems feed the record, enterprise systems sync with it both ways, and sign-in uses your directory.</span></h2>
+      <h2 class="headline-run">Connected to the systems you already run. <span>Control, enterprise, and sign-in systems.</span></h2>
     </div>
     {#- Integration map (.arch, documented in main.css): the industry pages' map, across sectors. Each system named
         here is already named on /oilandgas, /municipality, /defense or /infrastructure; keep them in step. -#}
@@ -85,7 +85,7 @@ cta:
 
       <div class="arch-hub" style="grid-area: hub">
         <p class="arch-tier">Assetas</p>
-        <h3>One unifying record</h3>
+        <h3>One asset record</h3>
         <ul class="tags tags--on-dark"><li>Assets</li><li>Analyses</li><li>Documents</li><li>Tasks</li><li>Smart Forms</li><li>Telemetry</li><li>Compliance</li></ul>
       </div>
 
@@ -106,7 +106,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Web APIs and webhooks, both ways. <span>Pull from outside APIs, databases, and files, and let other systems push in or read out.</span></h2>
+      <h2 class="headline-run">Web APIs and webhooks, both ways. <span>Pull data in, or let other systems push it.</span></h2>
       <ul class="tags"><li>Assets</li><li>Analyses</li><li>Contacts</li><li>Documents</li><li>Evaluations</li><li>Forms</li><li>Parts</li><li>Reports</li><li>Tasks</li><li>Telemetry</li></ul>
     </div>
     {#- Bento, in three rows: data in (a web API call and its field mappings), push in and read out (webhook and the
@@ -116,12 +116,12 @@ cta:
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/open-meteo-api-call.webp" width="1100" height="754" loading="lazy" alt="A scheduled job in Assetas, Open-Meteo API Call: its API properties pull telemetry with a GET request from the Open-Meteo weather archive, with no authorization and a JSON body, and telemetry outside an asset's service dates not allowed."></figure></div>
         <h3 class="h4">Pull from any web API</h3>
-        <p>A scheduled job calls the outside API, here Open-Meteo's weather archive, and writes what comes back as telemetry on the asset.</p>
+        <p>A scheduled job calls the outside API and saves readings on the asset.</p>
       </li>
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/open-meteo-mappings.webp" width="1027" height="704" loading="lazy" alt="The Open-Meteo job's five mappings: fixed values for telemetry type Windspeed, unit mph, and the asset ID, the response's time field to the active date, and windspeed_10m_max to the numeric value."></figure></div>
         <h3 class="h4">Map each field onto the record</h3>
-        <p>Point each response field at a record field, or set a fixed value: wind speed, in mph, on one asset, at the reading's time.</p>
+        <p>Match each response field to a record field.</p>
       </li>
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel" aria-hidden="true">
@@ -130,17 +130,17 @@ cta:
           <p class="mock-label">Runs the scheduled job</p>
         </div>
         <h3 class="h4">Push in by webhook</h3>
-        <p>Another system posts to a webhook URL, and the scheduled job behind it runs right away, so data arrives when it changes, not on the next pull.</p>
+        <p>Another system posts to a webhook, and the job runs right away.</p>
       </li>
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel"><figure class="shot-frame"><img src="/static/img/data-integration/assetas-api-call.webp" width="898" height="516" loading="lazy" alt="A scheduled job's API properties in Assetas: data type Asset, a GET request to the Assetas API's assets endpoint, authorized with an API key."></figure></div>
         <h3 class="h4">Read out through the Assetas API</h3>
-        <p>Ten record types over <a class="text-link" href="/api">the Assetas API</a>, with their child rows, filtered by created or changed date, so a nightly sync pulls only yesterday's changes.</p>
+        <p>Ten record types over <a class="text-link" href="/api">the Assetas API</a>, filtered by date.</p>
       </li>
       <li class="bento-card bento-card--full">
         <div class="mock mock--panel"><figure class="shot-frame shot-frame--sized" style="--shot-w: calc(71.32% - 51px)"><img src="/static/img/data-integration/tank-throughput-file-import.webp" width="1569" height="754" loading="lazy" alt="A scheduled job in Assetas importing Tank Throughput.xlsx: five mappings from the spreadsheet's columns to the asset ID, telemetry type, date and time, value, and unit of measure, with Trim Spaces, Ignore if Blank, Ignore if Contains End, and Process Array rules."></figure></div>
         <h3 class="h4">Import flat files with the same mappings</h3>
-        <p>Map a spreadsheet's columns onto the record, with rules such as Trim Spaces and Ignore if Blank. Tank throughput lands as telemetry on each tank.</p>
+        <p>Match spreadsheet columns to the record, and clean them on the way in.</p>
       </li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/api">See the API</a><a class="text-action text-action--doc" href="https://api.assetas.com/scalar/">Read the API reference&nbsp;↗</a><a class="text-action" href="/reporting">See Reporting</a><a class="text-action" href="/security">See Security</a></p>
@@ -156,27 +156,27 @@ cta:
     <div class="faq">
       <details>
         <summary>Do integrations run both ways?</summary>
-        <div><p>Yes, where it makes sense. ERP and production accounting sync one way or both ways, so asset tags, cost, and allocations match. Readings come in from SCADA and historians, and platform data goes out to your data warehouse or lake.</p></div>
+        <div><p>Yes. ERP and production accounting sync one way or both. SCADA and historians feed readings in.</p></div>
       </details>
       <details>
         <summary>How do records stay matched across systems?</summary>
-        <div><p>By your own IDs. Every record and child row carries an external ID, so the equipment number or tag from the source system stays the key on both sides.</p></div>
+        <div><p>By your own IDs. The source system's equipment number or tag stays the key.</p></div>
       </details>
       <details>
         <summary>Can we sync only the changes?</summary>
-        <div><p>Yes. Every API list filters by created or changed date and pages through results, so a scheduled sync pulls only what changed since the last run.</p></div>
+        <div><p>Yes. Every API list filters by created or changed date.</p></div>
       </details>
       <details>
         <summary>Can another system push data into Assetas?</summary>
-        <div><p>Yes. It posts to an inbound webhook, form-encoded or raw up to 1 MB, and the scheduled job behind that webhook runs right away.</p></div>
+        <div><p>Yes. It posts to an inbound webhook, up to 1 MB, and the job runs right away.</p></div>
       </details>
       <details>
         <summary>Can we take all our data with us?</summary>
-        <div><p>Yes, on every plan. Export every record in open formats at any time.</p></div>
+        <div><p>Yes, on every plan, in open formats.</p></div>
       </details>
       <details>
         <summary>Which plans include integrations?</summary>
-        <div><p>SCADA and historian connections are on Enterprise, with telemetry. ERP, GIS, Microsoft Graph, the data warehouse, and the API and webhooks are add-ons on Professional and included on Enterprise. Bulk import and open-format export are on every plan. See <a class="text-link" href="/pricing">pricing</a>.</p></div>
+        <div><p>Enterprise includes them all. On Professional, all but SCADA and historian are add-ons. Bulk import and export are on every plan. See <a class="text-link" href="/pricing">pricing</a>.</p></div>
       </details>
     </div>
   </div>

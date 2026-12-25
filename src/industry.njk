@@ -7,18 +7,18 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See Assetas on assets like yours."
-  text: "Thirty minutes on your sector, the rules you report to, and the records you file today."
+  text: "Thirty minutes on your sector, its rules, and your records."
 ---
 {% from "partials/shot.njk" import shot %}
 {#- Industry hub (Home system), for operations and EHS leads choosing their sector.
-    Order: navy gear hero; the gaps every sector shares, the problem first (plain-card rail, auto-advancing, each card
+    Order: navy gear hero; the gaps every sector shares, the gap first (plain-card rail, auto-advancing, each card
     linked to the module that closes it); the four sectors (bento, each linked to its page); proof band; the record in three
-    steps (.approach); what changed in each sector, the problem, the fix, and the client figures (.rail--cases, one slide
+    steps (.approach); what changed in each sector, the gap, the fix, and the client figures (.rail--cases, one slide
     per industry page); client quotes (.rail--quotes, as on home); closing band. -#}
 <section class="hero hero--navy hero--gears" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
-    <h1 class="headline-run">One system for every asset you answer for. <span>Asset and compliance software for oil and gas, municipalities, defense, and infrastructure.</span></h1>
+    <h1 class="headline-run">One system for every asset you answer for. <span>Asset and compliance software for your sector.</span></h1>
   </div>
   <div class="container hero-credit"><p>Source: Assetas at Travis AFB</p></div>
 </section>
@@ -26,7 +26,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Different rules. The same gaps. <span>Paper in the field, data in silos, and deadlines in someone's calendar. Every sector we serve starts here.</span></h2>
+      <h2 class="headline-run">Different rules. The same gaps to close. <span>Every sector we serve starts here.</span></h2>
     </div>
     {#- The gaps every sector shares, as plain cards (auto-advancing), each linked to the module that closes it. -#}
     <div class="rail rail--plain" role="group" aria-label="The gaps every sector shares" data-rail-auto="4">
@@ -41,32 +41,32 @@ cta:
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/disconnected.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">No signal in the field</h3>
-          <p>Well pads, flight lines, and pump stations rarely have coverage. Trek captures offline and syncs to the asset record when signal returns.</p>
+          <h3 class="rail-card-name">Work without a signal</h3>
+          <p>Trek works out of coverage, then syncs when signal returns.</p>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Clipboards and re-keying</h3>
-          <p>Paper inspections get typed in late, if at all. Smart Forms capture each answer once, timestamped and geotagged, on the asset it describes.</p>
+          <h3 class="rail-card-name">Inspections entered once</h3>
+          <p>Crews enter each answer once, on the asset it describes.</p>
           <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Data in silos</h3>
-          <p>SCADA, ERP, GIS, and the maintenance system each hold a piece. Assetas puts readings, work orders, and permits on one data model.</p>
+          <h3 class="rail-card-name">Data in one place</h3>
+          <p>Readings, work orders, and permits on one data model.</p>
           <a class="rail-card-go" href="/platform"><span class="visually-hidden">See the platform</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">Deadlines in a calendar</h3>
-          <p>Inspection intervals, PMs, and permit renewals live with whoever remembers them. Workflow Automation dispatches each by due date and escalates what's late.</p>
+          <h3 class="rail-card-name">Deadlines on schedule</h3>
+          <p>Due dates everyone can see. Late work escalates.</p>
           <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflows</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
-          <h3 class="rail-card-name">The audit scramble</h3>
-          <p>Evidence gets pulled from binders and inboxes the week before. Assetas maps every record to the rule it satisfies, so you're audit-ready by default.</p>
+          <h3 class="rail-card-name">Evidence ready to show</h3>
+          <p>Records map to the rule as the work gets done.</p>
           <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </article>
       </div>
@@ -77,14 +77,14 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Built for the rules you answer to. <span>Pick your industry to see the regulations and records behind it.</span></h2>
+      <h2 class="headline-run">Built for the rules you answer to. <span>Pick your industry.</span></h2>
     </div>
     {#- The four industry pages as a bento (.bento--sectors, .bento-card--sector), two cards a row, half each, each with its name and
         blurb as one headline run at the top, the rules that sector reports to as tags (each named on its page), a
         round arrow link in the top corner, and a photo at the foot, every photo toned alike (.sector-photo). Each blurb is that page's blurb in the Industry menu (nav.json); keep them in step. -#}
     <ul class="bento bento--sectors" role="list">
       <li class="bento-card bento-card--sector">
-        <h3 class="headline-run">Oil &amp; Gas. <span>Wells, tanks, and pipelines, tracked to PHMSA and EPA rules.</span></h3>
+        <h3 class="headline-run">Oil &amp; Gas. <span>Wells, tanks, and pipelines, to PHMSA and EPA rules.</span></h3>
         <ul class="tags" aria-label="Regulations"><li>PHMSA</li><li>NSPS OOOOb</li><li>40 CFR 98</li><li>SPCC</li></ul>
         <a class="rail-card-go" href="/oilandgas"><span class="visually-hidden">Explore oil &amp; gas</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="sector-photo"><img src="/static/img/industry/sector-oil-gas.webp" width="1200" height="800" alt="Above-ground natural gas line on a concrete pipe support at a metering station" loading="lazy" decoding="async"></div>
@@ -120,20 +120,20 @@ cta:
     <div class="approach">
       <div class="approach-lead">
         <img class="approach-photo" src="/static/img/ldar/industrial-pipe-structure.webp" width="1200" height="800" loading="lazy" alt="">
-        <h2 class="headline-run">Capture once, report from the same record. <span>The field, the asset, and the filing, in three steps.</span></h2>
+        <h2 class="headline-run">Capture once, report from the same record. <span>In three steps.</span></h2>
         <a class="text-action" href="/platform">See the platform</a>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>Equip a digital workforce with offline, timestamped, geotagged capture on a phone or tablet.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>On a phone or tablet, even offline.</span></h3></div>
           {{ shot(shots.offlineCapture, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits on the asset they describe. No re-keying.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits.</span></h3></div>
           {{ shot(shots.oneDataModel, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector runs its own rule set on the same record.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector has its own rule set.</span></h3></div>
           {{ shot(shots.sectors, "approach-shot") }}
         </li>
       </ol>
@@ -143,7 +143,7 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- Sector by sector (.rail--cases, as on /workflows): each slide sums up its industry page, the problem first, then
+    {#- Sector by sector (.rail--cases, as on /workflows): each slide sums up its industry page, the gap first, then
         what Assetas puts on the record, with that page's client figures in the gray panel (.case-art--outcomes) and a
         link to the page. The figures and their sources are the industry pages' own, each figure with its own source
         (the 33% is Laramie Energy's case study, the 45% theirs from the client time study, the 53% an unnamed client's); keep them in step. The
@@ -152,7 +152,7 @@ cta:
     <div class="rail rail--cases" role="group" aria-label="Outcomes by sector">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">What changed, sector by sector. <span>The problem, what Assetas put on the record, and the results clients measured.</span></h2>
+          <h2 class="headline-run">What changed, sector by sector. <span>Where each started, and the results.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous sector">
@@ -173,8 +173,8 @@ cta:
         <li class="case-slide" id="sector-oil-gas">
           <div class="case-copy">
             <h3>Oil &amp; Gas</h3>
-            <p>Operations, engineering, and compliance each keep their own copy of the asset list, so none of them agree, and every filing starts from a spreadsheet.</p>
-            <p>Assetas keeps one registry of wells, compressors, tanks, and pipeline segments, with sensor tags, inspections, and work orders on each, and every reading mapped to the citation it satisfies.</p>
+            <p>Three teams often keep three asset lists, matched by hand before each filing.</p>
+            <p>One registry of wells, compressors, tanks, and pipelines, with every reading mapped to its rule.</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -188,8 +188,8 @@ cta:
         <li class="case-slide" id="sector-municipalities">
           <div class="case-copy">
             <h3>Municipalities</h3>
-            <p>Public works, utilities, transit, and parks each run their own systems. Deferred maintenance grows faster than budgets can clear it, and leadership has no single view of the backlog.</p>
-            <p>Assetas scores every road segment, main, and structure from digital inspections, puts crews' work orders on their phones, and ties each capital project to the assets it touches, for the CIP and GASB 34.</p>
+            <p>Public works, utilities, transit, and parks each run their own systems.</p>
+            <p>Every road, main, and structure scored, with work orders on crews' phones and costs ready for the CIP.</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="tags" aria-label="Regulations"><li>SDWA</li><li>NPDES</li><li>GASB 34</li></ul>
@@ -199,8 +199,8 @@ cta:
         <li class="case-slide" id="sector-defense">
           <div class="case-copy">
             <h3>Defense</h3>
-            <p>Flightlines and hardened facilities work without a network, command needs FMC, PMC, and NMC status on every line item, and a single untracked tool can compromise a mission.</p>
-            <p>Assetas records custody, condition, and location on every asset, works offline and syncs when the link returns, and keeps maintenance records aligned to DoDI 4151.22.</p>
+            <p>Work runs without a network, and every tool has to be accounted for.</p>
+            <p>Custody, condition, and location on every asset, online or offline, aligned to DoDI 4151.22.</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="stat-row stat-row--spectrum" data-count="off">
@@ -214,8 +214,8 @@ cta:
         <li class="case-slide" id="sector-infrastructure">
           <div class="case-copy">
             <h3>Infrastructure</h3>
-            <p>Capital decisions get made from inspection reports months old and condition scores never standardized, while GIS, ERP, and inspection apps each hold a piece of the portfolio.</p>
-            <p>Assetas runs one asset model across sites: telemetry in, inspections mapped, work orders dispatched, and requirements tracked per jurisdiction, from FHWA to NPDES and NERC CIP.</p>
+            <p>Good capital decisions need current condition scores on one scale.</p>
+            <p>One asset model across sites, with requirements tracked by jurisdiction.</p>
           </div>
           <div class="case-art case-art--outcomes">
             <ul class="tags" aria-label="Regulations"><li>FHWA</li><li>NBI bridges</li><li>NERC CIP</li><li>PFAS MCL</li></ul>
@@ -230,7 +230,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">In our clients' words. <span>Defense, oil and gas, and water operators on what changed.</span></h2>
+      <h2 class="headline-run">In our clients' words. <span>What changed for them.</span></h2>
     </div>
     {#- Client quotes (.rail--quotes), one per sector: keep the first two in step with home, whose third slide is another client. -#}
     <div class="rail rail--quotes" role="group" aria-label="Client stories">

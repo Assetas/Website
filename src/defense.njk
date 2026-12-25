@@ -7,7 +7,7 @@ pageClass: page--spacious
 rail: true
 cta:
   heading: "See custody, condition, and location on every asset."
-  text: "Our defense program office knows ATO processes, sole-source procurement, and operational requirements, and responds within one business day."
+  text: "Our defense team knows ATO and sole-source procurement, and responds within one business day."
 videos: ["managing-assets"]
 ---
 {% from "partials/shot.njk" import shot %}
@@ -19,7 +19,7 @@ videos: ["managing-assets"]
 <section class="hero hero--navy hero--gears hero--defense" data-loop>
   {% include "partials/hero-gears.njk" %}
   <div class="container">
-    <h1 class="headline-run">Mission-ready assets. Audit-ready records. <span>Custody, condition, and location for every DoD asset, online or off.</span></h1>
+    <h1 class="headline-run">Mission-ready assets. Audit-ready records. <span>For every DoD asset, online or off.</span></h1>
     <ul class="tags tags--on-dark"><li>ITAR Compliant</li><li>DoD Sole Source</li><li>SBIR Recipient</li><li>Azure Government</li><li>CAGE 8GBZ0</li><li>UEI KTAML4LMLKV6</li></ul>
   </div>
 </section>
@@ -46,15 +46,15 @@ videos: ["managing-assets"]
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
-          <div class="approach-step-head"><span class="approach-num">1</span><h3>Captured with no signal. <span>Inspections and work orders filed on a field device in a hardened facility, then synced with their original time when the network returns.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Captured with no signal. <span>Synced later, with the original time.</span></h3></div>
           {{ shot(shots.offlineCapture, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 1">
-          <div class="approach-step-head"><span class="approach-num">2</span><h3>Mapped to your standard. <span>Air Force AFI and DoD audit requirements configured once for the installation, then applied to every record.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Mapped to your standard. <span>Air Force AFI and DoD audit requirements, set once.</span></h3></div>
           {{ shot(shots.defenseRules, "approach-shot") }}
         </li>
         <li class="approach-step" style="--i: 2">
-          <div class="approach-step-head"><span class="approach-num">3</span><h3>Ready for inspection. <span>Self-inspection checklists, reviews, and reports tracked by due date and status, so the evidence is on file before the inspector asks.</span></h3></div>
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Ready for inspection. <span>Self-inspections and reports tracked by due date.</span></h3></div>
           {{ shot(shots.defenseStatus, "approach-shot") }}
         </li>
       </ol>
@@ -65,12 +65,12 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--split">
-      <h2 class="headline-run headline-run--split">Every installation, accountable. <span>Asset accountability means every building, vehicle, and utility system has a record, an owner, and a history.</span></h2>
+      <h2 class="headline-run headline-run--split">Every installation, accountable. <span>Asset accountability: a record, an owner, and a history.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span><h3>Installation registry</h3><p>Every facility, utility system, vehicle, and piece of equipment with its condition, maintenance history, and warranty, searchable by building number, system type, or mission criticality.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>DPW work orders</h3><p>Service orders issued, tracked, and closed digitally, from routine PM to emergency repair, with contractor performance tracked against IDIQ and MATOC task orders.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Utility systems</h3><p>Electrical distribution, water, natural gas, and steam readings across the installation, with outage alerts before a failure reaches the mission.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span><h3>Installation registry</h3><p>Every facility, system, and vehicle, with its condition and warranty.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>DPW work orders</h3><p>Service orders from routine PM to emergency repair, tracked against IDIQ and MATOC task orders.</p></li>
+      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Utility systems</h3><p>Electrical, water, gas, and steam readings, with early outage alerts.</p></li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/workflows">See Workflows</a><a class="text-action" href="/trek">See Trek, the mobile app</a></p>
   </div>
@@ -79,12 +79,12 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Know what's NMC, why, and until when. <span>Assetas ties each maintenance requirement to its parts and their supply status.</span></h2>
+      <h2 class="headline-run">Know what's NMC, why, and until when. <span>Every requirement tied to its parts.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Parts &amp; inventory</h3><p>NSN-based inventory, bench stock, and shop stock lists, tied to unit maintenance and connected to DLA supply chain data.</p></li>
-      <li><h3>Readiness to supply</h3><p>Every NMC asset linked to its open parts requisition. Commanders see what is down, what part it needs, and when the part arrives.</p></li>
-      <li><h3>Supply status</h3><p>EDD on every open requisition, backorder status, and substitute NSNs at the unit level, without a status call to the supply room.</p></li>
+      <li><h3>Parts &amp; inventory</h3><p>NSN-based inventory and bench stock, connected to DLA data.</p></li>
+      <li><h3>Readiness to supply</h3><p>What's down, what part it needs, and when it arrives.</p></li>
+      <li><h3>Supply status</h3><p>EDD, backorder status, and substitute NSNs, by unit.</p></li>
     </ul>
   </div>
 </section>
@@ -92,11 +92,11 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">Readiness status on every line item. <span>Assetas tracks FMC, PMC, and NMC status, and anomaly detection flags degradation before it pulls an asset off the line.</span></h2>
+      <h2 class="headline-run statement-panel-title">Readiness status on every line item. <span>FMC, PMC, and NMC, with wear flagged early.</span></h2>
       <ul class="statement-facts">
         <li><h3>Commander's dashboard</h3><p>Briefing reports built from the record, as live dashboards and scheduled reports.</p></li>
-        <li><h3>PMCS &amp; scheduled maintenance</h3><p>PMCS intervals by mileage, hours, and calendar, synced to operator and mechanic task lists. No missed intervals.</p></li>
-        <li><h3>DoDI 4151.22</h3><p>Records, intervals, and reporting formats aligned to Army, Navy, Air Force, and Marine Corps maintenance standards.</p></li>
+        <li><h3>PMCS &amp; scheduled maintenance</h3><p>PMCS by mileage, hours, and calendar, on operator and mechanic task lists.</p></li>
+        <li><h3>DoDI 4151.22</h3><p>Aligned to Army, Navy, Air Force, and Marine Corps standards.</p></li>
       </ul>
       <p class="chapter-links"><a class="text-action" href="/reporting">See Reporting</a></p>
     </div>
@@ -129,7 +129,7 @@ videos: ["managing-assets"]
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Connected to the systems you already run. <span>Your directory, utility controls, maintenance systems, and supply data feed the same record.</span></h2>
+      <h2 class="headline-run">Connected to the systems you already run. <span>Directory, controls, maintenance, and supply.</span></h2>
     </div>
     {#- Integration map (.arch, documented in main.css): the /oilandgas map with the installation's systems; every
         product named here is named on /oilandgas or earlier on this page. -#}
@@ -144,7 +144,7 @@ videos: ["managing-assets"]
 
       <div class="arch-hub" style="grid-area: hub">
         <p class="arch-tier">Assetas</p>
-        <h3>One unifying record</h3>
+        <h3>One asset record</h3>
         <ul class="tags tags--on-dark"><li>Assets</li><li>Smart Forms</li><li>Tasks</li><li>Workflows</li><li>Compliance</li><li>Reporting</li></ul>
       </div>
 
@@ -162,7 +162,7 @@ videos: ["managing-assets"]
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Stay inspection-ready from the same record. <span>Every standard and audit requirement mapped to the asset it governs.</span></h2>
+      <h2 class="headline-run">Stay inspection-ready from the same record. <span>Every requirement on the asset it governs.</span></h2>
     </div>
     {#- The obligations an installation answers to, as a bento: the tool-tracking photo on the first wide card, each card
         with the standards it answers to as tags. -#}
@@ -170,7 +170,7 @@ videos: ["managing-assets"]
       <li class="bento-card bento-card--wide">
         <img class="bento-card-media bento-card-media--crop" src="/static/img/home/air-force-tool-tracking.webp" width="1920" height="1440" alt="An airman in a camouflage uniform scans equipment with a handheld barcode scanner in an aircraft hangar." loading="lazy">
         <h3>Tools &amp; equipment</h3>
-        <p>Every tool and piece of support equipment scanned in and out, with who holds it, where, and since when. Missing items show before the shift ends.</p>
+        <p>Every tool scanned in and out, with who holds it and where.</p>
         <ul class="tags" aria-label="Standards"><li>Tool control</li><li>Chain of custody</li></ul>
       </li>
       <li class="bento-card bento-card--text bento-card--tint">
@@ -182,13 +182,13 @@ videos: ["managing-assets"]
       <li class="bento-card bento-card--wide bento-card--text">
         <span class="menu-tile" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
         <h3>Inspections &amp; audit</h3>
-        <p>Self-inspection checklists and audit findings tied to the asset and the requirement, with the review and sign-off behind each one in the <a class="text-link" href="/compliance">compliance record</a>.</p>
+        <p>Checklists and findings tied to the asset, in the <a class="text-link" href="/compliance">compliance record</a>.</p>
         <ul class="tags" aria-label="Standards"><li>Air Force AFI</li><li>DoD audit</li></ul>
       </li>
       <li class="bento-card bento-card--text">
         <span class="menu-tile" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
         <h3>Data security</h3>
-        <p>Deployed on Microsoft Azure Government, isolated from commercial Azure. Infrastructure controls inherited from Azure's annual SOC 2 Type II audits; application controls mapped to NIST SP 800-171. See <a class="text-link" href="/security">Security</a>.</p>
+        <p>Deployed on Microsoft Azure Government, with controls mapped to NIST SP 800-171. See <a class="text-link" href="/security">Security</a>.</p>
         <ul class="tags" aria-label="Standards"><li>NIST 800-171</li><li>ITAR</li></ul>
       </li>
     </ul>
@@ -201,7 +201,7 @@ videos: ["managing-assets"]
     <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Who works from the record">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">One record for every echelon. <span>Command, maintenance, supply, and the installation work from the same asset list.</span></h2>
+          <h2 class="headline-run">One record for every echelon. <span>The same asset list for all.</span></h2>
         </div>
         <div class="rail-controls">
           <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
@@ -216,43 +216,43 @@ videos: ["managing-assets"]
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Commanders</h3>
-          <p>FMC, PMC, and NMC status by line item, with the reason and the return date, ready for the morning briefing.</p>
+          <p>FMC, PMC, and NMC by line item, for the morning briefing.</p>
           <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Maintenance supervisors</h3>
-          <p>PMCS and scheduled work open at the right interval. Overdue items escalate to their owner.</p>
+          <p>PMCS and scheduled work open at the right interval.</p>
           <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflows</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Tool crib &amp; supply</h3>
-          <p>Custody, location, and condition for every tool and part, with check-in and check-out on the record.</p>
+          <p>Custody, location, and condition for every tool and part.</p>
           <a class="rail-card-go" href="/assets"><span class="visually-hidden">See the asset registry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Installation DPW</h3>
-          <p>Facility inspections and service orders built from your own checklists, each saved to the building or system.</p>
+          <p>Facility inspections and service orders, from your own checklists.</p>
           <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/trek.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Maintainers</h3>
-          <p>Work orders and inspections in Trek on the flightline or in a hardened facility, timestamped and synced when the network returns.</p>
+          <p>Work orders in Trek on the flightline, synced when the network returns.</p>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Environmental &amp; inspection</h3>
-          <p>Self-inspections, permits, and audit findings on the assets they cover, with the evidence behind each.</p>
+          <p>Self-inspections, permits, and findings, with their evidence.</p>
           <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
           <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">IT &amp; cyber</h3>
-          <p>Azure Government with inherited SOC 2 infrastructure controls, application controls mapped to NIST 800-171, and sign-on through your directory.</p>
+          <p>Azure Government, mapped to NIST 800-171, with your directory's sign-on.</p>
           <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
       </ul>

@@ -16,7 +16,7 @@
   {%- set ctaUrl = cta.url or ('/contact' if (cta.button and cta.button != "Book a demo") else '/contact?topic=demo#contact') %}
   <div class="container">
     <h2>{{ cta.heading or "See your operations and compliance on one record." }}</h2>
-    <p class="lead">{{ cta.text or "Thirty minutes. Your industry, your regulatory context, and your questions." }}</p>
+    <p class="lead">{{ cta.text or "Thirty minutes on your sites, your rules, and your questions." }}</p>
     {%- if cta.second %}
     <div class="button-row">
       <a class="button button--accent" href="{{ ctaUrl }}">{{ cta.button or "Book a demo" }}</a>
