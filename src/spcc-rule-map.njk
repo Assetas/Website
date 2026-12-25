@@ -7,18 +7,82 @@ pageClass: page--spacious
 resource:
   kind: "Rule map"
   cover: "SPCC rule map: 40 CFR 112 in nine steps"
+  question: "Does the spill plan still match the site?"
   asOf: "December 2026"
   format: "PDF, 1 page"
   covers: "Any facility storing oil above the threshold: tank batteries, bases, hospitals, data centers, utilities"
   pdf: /static/files/spcc-rule-map.pdf
   related: ["/ldar-rule-map", "/pipeline-integrity-register", "/emissions-inventory-requirements"]
   toc:
+    - ["brief", "In brief"]
+    - ["research", "What the research says"]
     - ["clocks", "The four clocks"]
     - ["rule-map", "The rule in nine steps"]
     - ["applies", "Does the rule apply?"]
     - ["qualified", "Tier I, Tier II, or PE"]
     - ["containment", "The containment check"]
-    - ["questions", "What facility managers ask"]
+    - ["put-to-work", "Put it to work"]
+    - ["five-records", "Test it on five records"]
+    - ["assetas", "Where Assetas fits"]
+    - ["questions", "What facility and environmental managers ask"]
+article:
+  brief:
+    run: "A spill plan describes a facility on one day. Nine steps keep the plan and the facility the same."
+    problem: "Tanks move, contents change, and berms settle. The plan on the shelf still describes the site the engineer walked."
+    works: "Keep one list of containers, berms, and inspections. A change in the field then starts the six-month amendment clock by itself."
+    start: "Add up your shell capacity. Then hold the nine steps against your plan, and find the date of its last five-year review."
+  research:
+    run: "Most facilities EPA inspects fall short, and trained eyes miss more than a program assumes. Both point at the routine inspection."
+    study:
+      heading: "Known cracks found by 30 trained inspectors"
+      rows:
+        - ["Lowest inspector", "31%", 31]
+        - ["Average inspector", "65%", 65, "key"]
+        - ["Highest inspector", "86%", 86]
+      note: "Hands-on visual inspection of the same painted steel specimens. This was a bridge test, not a tank test. Read it as a caution on any visual check."
+      source: "Campbell and others, Purdue University, 2019"
+      url: "https://doi.org/10.5703/1288284317104"
+    findings:
+      - figure: "92.8%"
+        text: "of the SPCC facilities EPA inspected in fiscal 2022 were out of compliance that day. EPA picks the sites it thinks carry the most risk."
+        do: "Inspect yourself against the nine steps first, and date each fix."
+        source: "EPA, FY 2025 budget justification"
+        url: "https://www.epa.gov/system/files/documents/2024-04/fy25-cj-10-oil-spill.pdf"
+      - figure: "11 of 18"
+        text: "tank overfills in a Chemical Safety Board count, 1972 to 2014, ended in a vapor cloud fire or explosion. EPA points to failed alarms and missed maintenance."
+        do: "Test every high-level alarm on a schedule, and log each test on its tank."
+        source: "EPA Technical Alert 540-S-24-001, 2024"
+        url: "https://www.epa.gov/system/files/documents/2024-08/failure-of-overfill-prevention-at-substantial-harm-oil-facilities-tech-alert_508-compliant_07_23_2024_draft-final.pdf"
+      - figure: "2026"
+        text: "EPA proposed more options for defining waters of the United States in September. SPCC's “navigable waters” uses that definition (§112.2)."
+        do: "Write down how you judged whether oil could reach water. When the rule is final, you'll recheck one page."
+        source: "91 FR 57284, supplemental proposal"
+        url: "https://www.federalregister.gov/citation/91-FR-57284"
+    idea:
+      title: "Inspect the berm in the rain"
+      text: "Containment gets checked on dry days and used on wet ones. After the first storm over an inch, send someone to each berm for ten minutes. Photograph the water line, the drain valve, and any low spot. You'll learn your real freeboard. If you drain the water, log that too, because §112.8(c)(3)(iv) asks for the record."
+  steps:
+    run: "Four steps, from a count you can do at your desk to a plan that stays current."
+    list:
+      - ["Count the capacity", "List every container of 55 gallons or more by site, with its shell capacity. Include generators and transformers."]
+      - ["Walk one site with the plan", "Compare the facility diagram with what's on the ground. Every difference is a possible amendment."]
+      - ["Measure the containment", "Check each berm against its largest container, plus freeboard. Send short ones to repair with the height they need."]
+      - ["Put the clocks on a calendar", "Set the five-year review, annual briefing, and integrity tests per site, and tie tank changes to the six-month amendment."]
+  check:
+    pull: "Pull five containers from five sites. Tick a box only if it holds for all five."
+    items:
+      - "The container is on the plan's list, with the right contents and capacity."
+      - "Its containment has a calculation that uses the largest container there now."
+      - "Its last inspection is signed and less than one interval old."
+      - "Anything found at that inspection has a closed repair with a date."
+      - "The plan was reviewed within five years, and the review is signed."
+  fit:
+    run: "The PE certifies the plan. Assetas keeps the record behind it current."
+    points:
+      - ["Every container an asset", "Tanks, generators, transformers, and berms each hold their capacity, containment, and inspection history."]
+      - ["Containment checked at capture", "Measurements taken in Trek give a pass or fail, and a short berm goes to repair with the height it needs."]
+      - ["A plan from the record", "Site descriptions and calc sheets assemble on your template, current as of the last inspection."]
+    links: [["SPCC", "/spcc"], ["Trek", "/trek"]]
 cta:
   heading: "See a containment check become a PE-ready plan."
   text: "Thirty minutes on your tanks, your sites, and your template, from pass/fail to the draft plan."
@@ -27,10 +91,12 @@ cta:
     url: /spcc
 ---
 {#- Resources rule map (Resources system), moved here from /spcc's rule map section in Dec 2026; /spcc keeps a panel
-    linking to it. Order: hero with the guide's cover; download panel and contents; the four clocks; the rule map
+    linking to it. Order: hero with the guide's cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
+    the `article` front matter, its studies read Dec 24, 2026); the four clocks; the rule map
     (#rule-map: the nine steps in .rule-flow); does the rule apply (a counting how-to); qualified facility tiers;
-    the containment check; FAQ; closing band.
-    The PDF (static/files/spcc-rule-map.pdf) is a one-page infographic drawn by tools/spcc-rule-map-pdf.mjs from
+    the containment check; the shared close (partials/resource-work.njk: four
+    steps, five records, where Assetas fits); FAQ; closing band.
+    The PDF covers the nine steps and the clocks, not the shared sections. It (static/files/spcc-rule-map.pdf) is a one-page infographic drawn by tools/spcc-rule-map-pdf.mjs from
     #rule-map on this page: its h2 span holds the as-of month and its .rule-flow the nine steps. The four clocks repeat
     the tool's CLOCKS. After any change to a step, a clock, or the as-of month, build, rerun the tool, and commit the PDF.
     Every figure checked against 40 CFR part 112 on Dec 15, 2026 (112.1(d)(2), 112.3(d), (e) and (g), 112.4, 112.5,
@@ -45,6 +111,8 @@ cta:
 </section>
 
 {% include "partials/resource-get.njk" %}
+
+{% include "partials/resource-brief.njk" %}
 
 <section class="section" id="clocks">
   <div class="container">
@@ -88,7 +156,7 @@ cta:
       <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>§112.1(d)(2)(ii)</span></p><h3>List every container of 55 gallons or more</h3><p>Tanks, drums, generator belly tanks, oil-filled transformers and breakers, and mobile refuelers. Smaller containers don't count.</p></li>
       <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>§112.1(d)(2)(i)</span></p><h3>Add up aboveground shell capacity</h3><p>Over 1,320 gallons and the rule applies, if step four also holds. Use shell capacity, not the fill level.</p></li>
       <li style="--i: 2"><p class="rule-flow-meta"><span>03</span><span>§112.1(d)(2)(i)</span></p><h3>Add up completely buried capacity</h3><p>Over 42,000 gallons counts on its own. Tanks under the federal UST rules (40 CFR 280 or an approved state program) are left out.</p></li>
-      <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.1(b), (d)(1)(i)</span></p><h3>Could a discharge reach navigable waters?</h3><p>Judged by location alone, without counting containment or other manmade structures that would hold the oil.</p></li>
+      <li style="--i: 3"><p class="rule-flow-meta"><span>04</span><span>§112.1(b), (d)(1)(i)</span></p><h3>Could a discharge reach navigable waters?</h3><p>Judged by location alone, without counting containment or other manmade structures that would hold the oil. EPA has proposed a new definition of the waters covered; it is not final.</p></li>
     </ol>
     <p class="note-ref">Oil includes petroleum, fuel oil, lubricants, animal fats, and vegetable oils. Permanently closed containers and wastewater treatment at some facilities are excluded; the exclusions are in §112.1(d).</p>
   </div>
@@ -128,6 +196,8 @@ cta:
     </ul>
   </div>
 </section>
+
+{% include "partials/resource-work.njk" %}
 
 <section class="section" id="questions">
   <div class="container">

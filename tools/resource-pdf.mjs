@@ -69,7 +69,7 @@ main .section--surface { background: none !important; }
 main .section-head .headline-run, main .statement-panel-title { font-size: 30px !important; }
 .statement-panel { padding: 28px 32px !important; }
 h2, h3, summary, .section-head { break-after: avoid; }
-li, tr, figure, .resource-get, .formulas > li, .levels li, .register > details > summary, .faq details, .gantt, .mdt, .ci, .tile-map, .checklist li { break-inside: avoid; }
+li, tr, figure, .idea, .self-check, .resource-get, .formulas > li, .levels li, .register > details > summary, .faq details, .gantt, .mdt, .ci, .tile-map, .checklist li { break-inside: avoid; }
 .register > details { break-inside: auto; }
 .register > details > summary::after, .faq summary::after { content: none !important; }
 .rule-table, .strategy-table, .formula-eq { overflow: visible !important; }
@@ -91,6 +91,11 @@ main .section--tint { background: none !important; }
 .principles { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 16px !important; }
 .principles li { padding: 18px 20px !important; box-shadow: none !important; }
 .principles svg { max-width: 170px !important; margin-bottom: 10px !important; }
+.research { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) !important; }
+.study { position: static !important; }
+.idea { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) !important; }
+.self-check { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) !important; }
+.self-check-score { display: none !important; }  /* nothing to count on paper */
 [data-pdf-break] { break-before: page; }  /* a section that starts a page in the PDF */
 body:has(.exhibit) .section-head, body:has(.exhibit) .section-head .headline-run { max-width: none !important; }
 body:has(.exhibit) .pdf-end { margin-top: 16px; }

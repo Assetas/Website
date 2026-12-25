@@ -8,14 +8,17 @@ registerFilter: true
 resource:
   kind: "Register"
   cover: "One asset registry for 40 CFR 98"
+  question: "Which equipment does Part 98 count?"
   asOf: "December 2026"
-  format: "PDF, 18 pages"
+  format: "PDF, 21 pages"
   covers: "Upstream and midstream assets under 40 CFR 98 subparts C, W, NN, PP, and UU"
   pdf: /static/files/ghg-asset-registry.pdf
   related: ["/emissions-inventory-requirements", "/ldar-rule-map", "/reliability-engineering"]
   xlsx: /static/files/ghg-asset-registry-inputs.xlsx
   landscape: true
   toc:
+    - ["brief", "In brief"]
+    - ["research", "What the research says"]
     - ["status", "Where the rules stand"]
     - ["fragmentation", "Why two lists drift"]
     - ["hierarchy", "The hierarchy"]
@@ -26,7 +29,67 @@ resource:
     - ["register", "The inputs register"]
     - ["validation", "Validation rules"]
     - ["governance", "Owners and KPIs"]
-    - ["questions", "Questions"]
+    - ["put-to-work", "Put it to work"]
+    - ["five-records", "Test it on five records"]
+    - ["assetas", "Where Assetas fits"]
+    - ["questions", "What GHG reporting leads ask"]
+article:
+  brief:
+    run: "Part 98 may shrink. The controllers, tanks, and compressors it counts will still be on the pad, and other rules read them too."
+    problem: "Maintenance keeps one equipment list and EHS keeps another. The annual report gets built on whichever was updated last."
+    works: "One registry that holds the Part 98 inputs on each asset, and changes when the work order that changed the asset closes."
+    start: "Take one pad. Check its controllers, tanks, and compressors against the register below, and count the inputs you don't have."
+  research:
+    run: "Operators and universities have started publishing inventories corrected by measurement. The gap sits in events and in sources the older counts left out."
+    study:
+      heading: "Methane from 19 midstream sites"
+      rows:
+        - ["As reported", "100", 71.4]
+        - ["Corrected with measurements", "140", 100, "key"]
+      note: "Reported total set to 100. Two Appalachian operators who took part by choice, so don't scale the gap to your own fleet."
+      source: "Gases (MDPI), 2026"
+      url: "https://www.mdpi.com/2673-5628/6/3/44"
+    findings:
+      - figure: "94.9%"
+        text: "of modeled emissions came from events of 15 kg/h or more. Nearly half of all events were smaller, and together held about 5%."
+        do: "Give each large event a start, a stop, and a cause, on the asset that vented."
+        source: "Gases (MDPI), 2026"
+        url: "https://www.mdpi.com/2673-5628/6/3/44"
+      - figure: "+29.3%"
+        text: "for compressors against the federal report, partly because crankcase venting wasn't a required source in the 2022 data."
+        do: "Record engine type, crankcase vent, and mode hours now. The 2024 revisions ask for all three."
+        source: "Gases (MDPI), 2026"
+        url: "https://www.mdpi.com/2673-5628/6/3/44"
+      - figure: "100 kg/h"
+        text: "is the super-emitter line in current research, and subpart W's line for an other large release event (98.233(y))."
+        do: "Flag any event that could cross it, so one record answers EPA and a third-party notice."
+        source: "Cusworth and others, Nature Communications, 2026"
+        url: "https://doi.org/10.1038/s41467-026-68804-7"
+    idea:
+      title: "Keep two numbers, and explain the gap"
+      text: "File the number the rule prescribes. Beside it, keep a second estimate corrected by your own flyovers, monitors, and event logs. Each quarter, write one line on the largest difference. When a buyer, a lender, or a regulator shows up with a satellite image, you'll already have the explanation."
+  steps:
+    run: "Four steps that hold whether or not EPA finalizes its proposal."
+    list:
+      - ["Count one pad", "Walk a single pad with the class table. Note each device's type, its supply gas, and where it vents."]
+      - ["Give every input an owner", "Sort the missing inputs by who changes them: operations, EHS, or engineering. Name one person for each."]
+      - ["Wire three work orders", "Controller retrofits, tank changes, and compressor rerates each update the registry before they can close."]
+      - ["Reproduce last year's report", "Rebuild one facility's subpart W result from the registry. Every difference is a rule for the validation list."]
+  check:
+    pull: "Pull five devices from last year's subpart W count. Tick a box only if it holds for all five."
+    items:
+      - "The device is on the pad, and its type matches the count."
+      - "It has a facility, a sub-basin, and an industry segment."
+      - "Its method is named, with the measurement or factor behind it."
+      - "A change made last year reached the registry within 30 days."
+      - "Its hours in service came from a record, not from an assumed 8,760."
+  fit:
+    run: "One asset record, read by maintenance and by the Part 98 calculation."
+    points:
+      - ["Registry and calculation together", "Work orders, inspections, and GHG calculations share the asset, so a closed retrofit changes the count."]
+      - ["The method stays with the result", "Each figure stores its equation, inputs, and factor version, and traces back to the reading."]
+      - ["Other rules, same equipment", "Permits, state inventories, and OOOOb read the same controllers, tanks, and flares."]
+    links: [["GHG Reporting", "/ghg"], ["Emissions", "/emissions"], ["Assets", "/assets"]]
 cta:
   heading: "See a controller retrofit reach the GHG report."
   text: "Thirty minutes on one of your equipment classes: the asset record, the work order that changes it, and the subpart W inputs it feeds."
@@ -51,10 +114,12 @@ cta:
     `resource.format` if the page count moves. Recheck the status section whenever EPA acts on 90 FR 44591, on the
     2024 subpart W reconsideration (RIN 2060-AW97), or on OOOOb/OOOOc dates; keep it in step with the FAQs on /ghg and
     /emissions.
-    Order: hero with the cover; download panel and contents; where the rules stand (key dates, then the status table);
+    Order: hero with the cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
+    the `article` front matter, its studies read Dec 24, 2026); where the rules stand (key dates, then the status table);
     why two lists drift; the hierarchy (levels); dual-purpose attributes; equipment classes (thresholds, then the class
     table); keeping it current (rule-flow); inputs by subpart (type bars and key); the register (one group per
-    subpart, the first open); validation rules (checklist); owners and KPIs; questions; sources; closing band. -#}
+    subpart, the first open); validation rules (checklist); owners and KPIs; the shared close (partials/resource-work.njk: four
+    steps, five records, where Assetas fits); questions; sources; closing band. -#}
 {%- set p98 = part98Inputs %}
 {%- set bySub = p98.inputs | groupby("subpart") %}
 {%- set byTypeAll = p98.inputs | groupby("type") %}
@@ -68,6 +133,8 @@ cta:
 </section>
 
 {% include "partials/resource-get.njk" %}
+
+{% include "partials/resource-brief.njk" %}
 
 <section class="section" id="status">
   <div class="container">
@@ -189,7 +256,6 @@ cta:
         <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Year end</span></p><h3>Roll the counts up</h3><p>Well status changes, major equipment, devices by type, and pipeline miles roll up from the hierarchy per facility, not from a separate list.</p></li>
       </ol>
     </div>
-    <p class="note-ref">In Assetas, the <a href="/assets">registry</a>, work orders, inspections, and <a href="/ghg">GHG calculations</a> share one asset record, and each result stores its method, equation, and factor version. See how the same record feeds permits and inventories on <a href="/emissions">Emissions</a>.</p>
   </div>
 </section>
 
@@ -305,6 +371,8 @@ cta:
     <p class="note-ref">Use controlled lists for every field a rule defines: subpart W device type, compressor mode, flare tier, industry segment, sub-basin formation type. Free text in those fields breaks the roll-up.</p>
   </div>
 </section>
+
+{% include "partials/resource-work.njk" %}
 
 <section class="section" id="questions">
   <div class="container">

@@ -49,7 +49,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 | `/spcc-rule-map`: a step, a clock, or the as-of date | Update the date on `/spcc`, build, and run `node tools/spcc-rule-map-pdf.mjs` |
 | Any other Resources guide, or a case study with a PDF (`/asset-data-quality-case-study`, `/laramie-energy-case-study`) | Build, run `node tools/resource-pdf.mjs <slug>`, set the page count in its `resource.format`, and commit the PDF |
 | A register's data file (`_data/part98Inputs.json`, `emissionsInventory.json`, `pipelineRegister.json`) | Run `node tools/resource-xlsx.mjs <name>`, then the PDF as above |
-| A Resources guide added or renamed | Its `nav.json` entry; the `/resources` cards follow the menu |
+| A Resources guide added or renamed | Its `nav.json` entry, its `resource.question`, and a tile scene in `tools/library-art.mjs` (run it with the slug); the `/resources` tiles follow the menu |
 | A client quote or figure | Every page that uses it, its `*-case-study` page included: one quote, one wording |
 | A Trek version | Publish a `trek-v*` GitHub Release, then update `trekRelease` in `_data/site.js` |
 

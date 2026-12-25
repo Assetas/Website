@@ -4,10 +4,12 @@ title: "Compliance & Reliability Resources | Assetas"
 description: "Free rule maps, registers, and field guides: LDAR and SPCC rule maps, 40 CFR 98 inputs, state emissions inventories, pipeline integrity, and reliability."
 permalink: /resources.html
 pageClass: page--spacious
-resource:
-  kind: "Library"
-  cover: "Rule maps, registers, and field guides"
-  asOf: "December 2026"
+proof:
+  figure: "86%"
+  text: "of the methane sources a ground survey found were under 0.5 kg/h. The average source found from the air was 11 kg/h."
+  source: "ACS ES&T Air, 2025, at 326 sites"
+  label: "What it means for LDAR"
+  url: /ldar-rule-map#research
 cta:
   heading: "See a rule map become a working program."
   text: "Thirty minutes on the rules your sites answer to and the records that prove it."
@@ -15,62 +17,101 @@ cta:
     button: "See the platform"
     url: /platform
 ---
-{#- Resources hub (Resources system): the landing page of the Resources menu. The hero's cover reads the `resource`
-    front matter above. The cards are built from nav.json (the Resources menu's children, in menu order) and each
-    page's own `resource` front matter (kind, asOf, format, xlsx), so a new guide only needs its menu entry and
-    its page: a page whose kind is "Field guide" lands in the guides group, any other kind in the rule maps and
-    registers group. Each card is partials/resource-card.njk: the page's drawn cover tinted by kind, then its kind, label, line, and formats. -#}
-<section class="hero hero--light hero--resource">
-  <div class="container hero-split">
-    <div class="hero-copy">
-      <h1 class="headline-run">Compliance rule maps and field guides. <span>Free references for operations, engineering, and compliance teams, each with a PDF to keep.</span></h1>
-    </div>
-    <div class="doc-stack">{% include "partials/doc-cover.njk" %}</div>
-  </div>
-</section>
+{#- Resources hub: the landing page of the Resources menu. The hero (.hero--shelf, main.css "Shelf") is a navy
+    field with a staggered headline, then a mosaic in three columns: art tiles, art tiles set lower, and a wide column
+    with the collection card, the "tell us" box, a study figure (`proof` above: keep it in step with the finding in
+    /ldar-rule-map's front matter), and the remaining tiles. Below it, a list of every guide with its direct downloads.
+    Everything is built from nav.json (the Resources menu's children, in menu order) and each page's own `resource`
+    front matter (kind, question, covers, asOf, pdf, xlsx). A new guide needs its menu entry, its page, a
+    `resource.question`, and its art: a scene in tools/library-art.mjs, which writes static/img/resources/<slug>.webp. -#}
+{%- set guides = [] %}
+{%- for item in nav.header %}{% if item.url == "/resources" %}{% for child in item.children %}
+{%- for p in collections.all %}{% if (p.url | cleanUrl) == child.url and p.data.resource %}{% if guides.push({ child: child, r: p.data.resource }) %}{% endif %}{% endif %}{% endfor %}
+{%- endfor %}{% endif %}{% endfor %}
 
-{%- macro cards(guides) %}
-<ul class="resource-cards">
-  {%- for item in nav.header %}{% if item.url == "/resources" %}
-  {%- for child in item.children %}
-  {%- for p in collections.all %}{% if (p.url | cleanUrl) == child.url and p.data.resource %}
-  {%- set r = p.data.resource %}
-  {%- set isGuide = r.kind == "Field guide" %}
-  {%- if isGuide == guides %}
-  {% include "partials/resource-card.njk" %}
-  {%- endif %}
-  {%- endif %}{% endfor %}
-  {%- endfor %}
-  {%- endif %}{% endfor %}
-</ul>
+{%- macro tiles(list, column) %}
+{%- for g in list %}{% if loop.index0 % 3 == column %}
+<article class="shelf-tile">
+  <img src="/static/img/resources{{ g.child.url }}.webp" srcset="/static/img/resources{{ g.child.url }}-600.webp 600w, /static/img/resources{{ g.child.url }}.webp 1000w" sizes="(max-width: 63.99rem) 50vw, 400px" alt="" width="1000" height="1250"{% if loop.index0 > 1 %} loading="lazy"{% endif %}>
+  <div class="shelf-tile-body">
+    <p class="shelf-kicker">{{ g.r.kind }}</p>
+    <h2><a href="{{ g.child.url }}">{{ g.r.question }}<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a></h2>
+  </div>
+</article>
+{%- endif %}{% endfor %}
 {%- endmacro %}
 
-<section class="section section--flush-top" id="rule-maps">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Rule maps and registers. <span>What the rules ask, with the citation and source for every row. The registers come as Excel workbooks too.</span></h2>
+<section class="hero hero--shelf">
+  <div class="container"><div class="shelf-grid">
+    <div class="shelf-head">
+      <h1 class="headline-run"><b>Know the rule.</b> <b>Prove the work.</b> <span>Free compliance rule maps, registers, and field guides for operations, engineering, and compliance teams.</span></h1>
+      <a class="shelf-go" href="#all-guides"><span class="visually-hidden">Go to the list of every guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
     </div>
-    {{ cards(false) }}
-  </div>
+    <div class="shelf-col">{{ tiles(guides, 0) }}</div>
+    <div class="shelf-col shelf-col--low">{{ tiles(guides, 1) }}</div>
+    <div class="shelf-col shelf-col--wide">
+      <article class="shelf-feature">
+        <p class="shelf-kicker">Collection</p>
+        <h2>One asset record, {{ guides | length }} ways to use it</h2>
+        <div class="shelf-collage" aria-hidden="true" data-nosnippet>
+          {%- for g in guides %}
+          <img src="/static/img/resources{{ g.child.url }}-600.webp" alt="" width="600" height="750" loading="lazy">
+          {%- if loop.index0 < 4 %}
+          <div class="shelf-sheet{% if g.r.kind == 'Register' %} shelf-sheet--register{% elif g.r.kind == 'Rule map' %} shelf-sheet--map{% endif %}">{% set resource = g.r %}{% include "partials/doc-cover.njk" %}</div>
+          {%- endif %}
+          {%- endfor %}
+        </div>
+        <a class="shelf-button" href="#all-guides">Browse every guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </article>
+      <article class="shelf-ask">
+        <h2>Need a rule we haven't mapped?</h2>
+        <p>Tell us which one, and the sites it reaches.</p>
+        <a class="shelf-button" href="/contact#contact">Suggest a guide <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a>
+      </article>
+      {{ tiles(guides, 2) }}
+      <article class="shelf-proof">
+        <p class="shelf-kicker">From the research</p>
+        <p class="shelf-proof-figure">{{ proof.figure }}</p>
+        <p>{{ proof.text }}</p>
+        <p class="stat-source">{{ proof.source }}</p>
+        <p><a class="text-action" href="{{ proof.url }}">{{ proof.label }}</a></p>
+      </article>
+    </div>
+  </div></div>
 </section>
 
-<section class="section" id="guides">
+<section class="section" id="all-guides">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Field guides. <span>How to run the program behind the rule: the roadmap, the roles, and the math.</span></h2>
+      <h2 class="headline-run">Every guide, and what it covers. <span>Read it on the page, or take the PDF to the field. The registers come as Excel workbooks too.</span></h2>
     </div>
-    {{ cards(true) }}
+    <ul class="shelf-list">
+      {%- for g in guides %}
+      <li>
+        <p class="shelf-list-kind">{{ g.r.kind }}<small>Checked {{ g.r.asOf }}</small></p>
+        <div>
+          <h3><a href="{{ g.child.url }}">{{ g.child.label }}</a></h3>
+          <p>{{ g.r.covers }}</p>
+        </div>
+        <p class="shelf-list-files"><a href="{{ g.r.pdf }}" download>PDF<span class="visually-hidden"> of {{ g.child.label }}</span></a>{% if g.r.xlsx %}<a href="{{ g.r.xlsx }}" download>Excel<span class="visually-hidden"> workbook for {{ g.child.label }}</span></a>{% endif %}</p>
+      </li>
+      {%- endfor %}
+    </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Free, with no form to fill out. <span>Each guide is the page you're reading, printed.</span></h2>
+      <h2 class="headline-run">Free, with no form to fill out. <span>Every guide follows the same order, so you can find the part you need.</span></h2>
     </div>
     <ul class="feature-runs">
       <li><h3>Cited, row by row</h3><p>Every requirement names its citation and links the source we read, so you can check it against the current text in a minute.</p></li>
       <li><h3>Dated</h3><p>Each guide shows the month we last checked it. Rules move; the date tells you how far to trust a row.</p></li>
+      <li><h3>Built to use</h3><p>Each one ends with four steps, from this week to this year, and a check you can run on five of your own records.</p></li>
+      <li><h3>Built to use</h3><p>Each one ends with four steps, from this week to this year, and a check you can run on five of your own records.</p></li>
+      <li><h3>Built to use</h3><p>Each one ends with four steps, from this week to this year, and a check you can run on five of your own records.</p></li>
+      <li><h3>Built to use</h3><p>Each one ends with four steps, from this week to this year, and a check you can run on five of your own records.</p></li>
       <li><h3>Yours to adapt</h3><p>Print the PDF for the field, filter the Excel register by state or rule, and build your own checklists from either.</p></li>
     </ul>
     <p class="disclaimer" style="margin-top: var(--space-4)"><strong>For information only. Not legal, regulatory, engineering, or consulting advice.</strong> These resources summarize rules, standards, and practice as Assetas read them on the date each one shows. They create no advisory relationship, and you use them at your own discretion. Check the current text, your permits, and your own counsel, consultant, or engineer before you act on anything in them.</p>

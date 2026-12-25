@@ -8,20 +8,83 @@ registerFilter: true
 resource:
   kind: "Register"
   cover: "State emissions inventory requirements"
+  question: "What does each state want, and when?"
   asOf: "December 2026"
-  format: "PDF, 14 pages"
+  format: "PDF, 17 pages"
   covers: "Annual emissions inventories and emission statements in all 50 states, with oil and gas programs"
   pdf: /static/files/emissions-inventory-requirements.pdf
   related: ["/ghg-asset-registry", "/ldar-rule-map", "/spcc-rule-map"]
   xlsx: /static/files/emissions-inventory-requirements.xlsx
   landscape: true
   toc:
+    - ["brief", "In brief"]
+    - ["research", "What the research says"]
     - ["due-dates", "When each state wants it"]
     - ["layers", "How the layers fit"]
     - ["oil-gas", "Oil & gas programs"]
     - ["build", "Build it from the asset record"]
     - ["register", "The 50-state register"]
+    - ["put-to-work", "Put it to work"]
+    - ["five-records", "Test it on five records"]
+    - ["assetas", "Where Assetas fits"]
     - ["questions", "What air permitting leads ask"]
+article:
+  brief:
+    run: "Every state asks for last year's emissions, each in its own way. The engines, tanks, and flares behind the answers don't change."
+    problem: "Each state sets its own threshold, pollutants, system, and date. Many teams rebuild the unit list every winter to answer."
+    works: "Keep each unit's permit, throughput, hours, and factor on one record. A state's form then becomes a matter of format."
+    start: "Find your states on the map and open their rows. Put each due date and reporting system on one calendar."
+  research:
+    run: "Measurements keep finding more than inventories report. Often the cause is an old assumption that nobody went back to check."
+    study:
+      heading: "Methane a flare leaves unburned"
+      rows:
+        - ["Assumed by most inventories", "2%", 20]
+        - ["Measured over three US basins", "8.9%", 89, "key"]
+      note: "Bars on a scale of 0 to 10%. Destruction assumed at 98%, measured at 91.1%, with unlit flares counted. Methane only: file with the efficiency your permit and state accept."
+      source: "Plant and others, Science, 2022"
+      url: "https://eao.stanford.edu/publications/journal-articles/inefficient-and-unlit-natural-gas-flares-both-emit-large-quantities"
+    findings:
+      - figure: "49 of 57"
+        text: "recent oil and gas studies found inventories below what the air showed, in a 2025 review."
+        do: "Expect the question. Keep the method, the factor, and its date beside every number you file."
+        source: "Helmig, Earth's Future, 2025"
+        url: "https://doi.org/10.1029/2025EF006534"
+      - figure: "1977"
+        text: "is the year of the offshore report behind the drilling-mud factor in EPA's oil and gas tool. One 2025 study measured far more VOC from a synthetic mud."
+        do: "List any unit whose factor is older than its equipment. Ask the state about a test or a site-specific factor for the largest."
+        source: "ES&T study of Broomfield, Colorado, 2025"
+        url: "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12756904/"
+      - figure: "1 filing"
+        text: "in EPA's CAERS can meet a state's rule and the federal AERR, and give the Toxics Release Inventory a head start."
+        do: "Check whether your state subscribes. Set up unit IDs once, so they match across every program."
+        source: "EPA, CAERS"
+        url: "https://www.epa.gov/combined-air-emissions-reporting/combined-air-emissions-reporting-system-caers"
+    idea:
+      title: "Close the inventory every month"
+      text: "Finance doesn't build the year in March, and neither should you. At each month-end, close throughput, run hours, and control downtime for every unit, and explain any swing over 20%. The person who remembers the outage still works there and still remembers it. By filing season you have eleven closed months and one to go."
+  steps:
+    run: "Four steps toward a filing that takes days instead of a season."
+    list:
+      - ["Build the calendar", "One line per state and site: due date, system, threshold, and who certifies. Note any date the permit sets instead."]
+      - ["Reconcile one site's units", "Match last year's filing to the permit and to what's on the pad. Fix the units that appear in only one."]
+      - ["Close one month", "Collect fuel, throughput, and hours for every unit at that site. Each gap you find is one you won't chase in March."]
+      - ["File from the record", "Run the next inventory from the closed months. Compare it to last year, and write down each large change."]
+  check:
+    pull: "Pull five emission units from last year's inventory. Tick a box only if it holds for all five."
+    items:
+      - "The unit is on the pad, on the permit, and on the inventory under one ID."
+      - "Its throughput and hours trace to a meter, a log, or a run-time tag."
+      - "The emission factor has a source, an edition, and a reason."
+      - "Control device downtime was subtracted, with dates."
+      - "Someone other than the preparer could rebuild the number from the file."
+  fit:
+    run: "The register tells you what each state wants. Assetas holds the units behind the answer."
+    points:
+      - ["One record per unit", "Throughput, control efficiency, schedule, and source classification, with potential to emit beside actuals."]
+      - ["The method kept with the number", "AP-42 and other methods store their factor and version, and a result that fails validation is marked before filing."]
+      - ["The agency's format", "The same data goes out in the format each destination requires, from the state portal to e-GGRT."]
+    links: [["Emissions", "/emissions"], ["Reporting", "/reporting"]]
 cta:
   heading: "See a state inventory built from the asset record."
   text: "Thirty minutes on one facility: the emission units, their throughput and run hours, and the inventory they roll up to."
@@ -46,9 +109,11 @@ cta:
     The PDF is this page, printed by tools/resource-pdf.mjs (landscape); the workbook comes from
     `node tools/resource-xlsx.mjs emissionsInventory`. After any change to the data or the page: build, rerun both,
     and update `resource.format` if the page count moves.
-    Order: hero with the register's cover; download panel and contents; due-date tile map and stat row; the federal,
+    Order: hero with the register's cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
+    the `article` front matter, its studies read Dec 24, 2026); due-date tile map and stat row; the federal,
     state, and local layers; oil & gas programs; building the inventory from the asset record; the 50-state register
-    by due-date group; questions; closing band. -#}
+    by due-date group; the shared close (partials/resource-work.njk: four
+    steps, five records, where Assetas fits); questions; closing band. -#}
 {%- set ei = emissionsInventory %}
 {%- set n1 = 0 %}{% set n2 = 0 %}{% set n5 = 0 %}{% set nSleis = 0 %}
 {%- for s in ei.states %}
@@ -67,6 +132,8 @@ cta:
 </section>
 
 {% include "partials/resource-get.njk" %}
+
+{% include "partials/resource-brief.njk" %}
 
 <section class="section" id="due-dates">
   <div class="container">
@@ -146,7 +213,6 @@ cta:
         <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>Submit</span></p><h3>Certify, submit, and keep the file</h3><p>The responsible official certifies; you submit in the state's system. Title V permits require monitoring records kept at least five years (40 CFR 70.6(a)(3)(ii)(B)).</p></li>
       </ol>
     </div>
-    <p class="note-ref">In Assetas, each unit holds its throughput, control efficiency, schedule, and source classification, with criteria pollutants, VOC, and HAPs calculated per unit and potential to emit beside actuals. AP-42 methods serve the permits and state inventories that read the same equipment, and results that fail validation are marked invalid before filing. <a href="/emissions">See how Emissions works</a>.</p>
   </div>
 </section>
 
@@ -190,6 +256,8 @@ cta:
     <p class="note-ref" id="ei-dc">The District of Columbia isn't covered in this edition. Local air agencies can set their own rules, forms, and dates: where one has jurisdiction, its rule governs, so check it as well as the state's.</p>
   </div>
 </section>
+
+{% include "partials/resource-work.njk" %}
 
 <section class="section" id="questions">
   <div class="container">

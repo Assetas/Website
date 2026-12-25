@@ -19,12 +19,14 @@ A new page takes the system of its menu group. Start from the model page.
 | Home | home, `/industry` and its four pages, `/pricing`, `/contact`, `/about`, and the `*-case-study` pages | home | Navy: `.hero--engine` on home, `.hero--navy` on `/industry`, its pages, and `/pricing`. White `.hero--light` on the rest |
 | Program | `/programs` and its menu | `/ldar` | `.hero--poster.hero--product`: a photo under a navy scrim. `/ghg` washes its photo blue; `/industrial-hygiene` is light gray (`.hero--sign`) |
 | Platform | `/platform` and its menu | `/assets` | White `.hero--light` with a real screen or a drawing, plus a per-page variant. Dark `.hero--night` on `/telemetry`, `/emissions`, and `/trek`; navy `.hero--data` on `/reporting` |
-| Resources | `/resources` and its menu, the two rule maps included | `/reliability-engineering` | White `.hero--light.hero--resource` with the drawn cover of the guide's PDF (`partials/doc-cover.njk`), then `partials/resource-get.njk`: the download panel and the disclaimer |
+| Resources | `/resources` and its menu, the two rule maps included | `/reliability-engineering` | White `.hero--light.hero--resource` with the drawn cover of the guide's PDF (`partials/doc-cover.njk`). `/resources` is navy: `.hero--shelf`, a mosaic of art tiles |
 
 In all four:
 - `pageClass: page--spacious`. White sections, with at most one light gray band.
 - Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead. Heroes share one type size and have no call-to-action button.
 - The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form) and `/about` (its game).
+
+**Every Resources guide has the same order:** `resource-get.njk` (download panel, disclaimer), `resource-brief.njk` (in brief, research, one idea to try), the guide's own sections, `resource-work.njk` (four steps, a five-record check, where Assetas fits), then a "What … ask." FAQ. The shared parts read the page's `article` front matter. Each guide needs a tile scene in `tools/library-art.mjs`.
 
 Outside the menus: `/privacy` and `/terms` take the white hero and no closing band. The case studies are linked from the client stories. `/design-system` is noindex.
 

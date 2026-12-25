@@ -1,0 +1,59 @@
+{#- The opening of every Resources guide, right after the download panel (partials/resource-get.njk). Two sections with
+    the same heads on all eight guides, filled from the page's `article` front matter:
+      #brief     "In brief."                 article.brief: run (the span), problem, works, start (one or two sentences each)
+      #research  "What the research says."   article.research: run (the span), then
+                   study     heading, rows [[label, value, width in %, "key" for the amber bar], ...], note, source, url:
+                             one drawn comparison (.study, main.css "Resources"), widths in proportion to the values
+                   findings  three of { figure, text, do, source, url }: a sourced figure and what to do about it
+                   idea      { title, text }: one practice to try that goes past what the rule or the usual program asks
+    Every figure needs a source we have read, named with its year, and the limits of the study said in the note.
+    The closing half of the pattern is partials/resource-work.njk. It prints in every PDF except the two rule maps', which their own
+    tools draw. -#}
+{%- set a = article %}
+<section class="section section--flush-top" id="brief">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">In brief. <span>{{ a.brief.run | safe }}</span></h2>
+    </div>
+    <ul class="statement-facts">
+      <li><h3>The problem</h3><p>{{ a.brief.problem | safe }}</p></li>
+      <li><h3>What works</h3><p>{{ a.brief.works | safe }}</p></li>
+      <li><h3>Where to start</h3><p>{{ a.brief.start | safe }}</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="research">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What the research says. <span>{{ a.research.run | safe }}</span></h2>
+    </div>
+    {%- set s = a.research.study %}
+    <div class="research">
+      <figure class="study" data-play-once>
+        <h3>{{ s.heading | safe }}</h3>
+        <ul>
+          {%- for row in s.rows %}
+          <li style="--i: {{ loop.index0 }}"{% if row[3] == "key" %} class="is-key"{% endif %}><span class="study-label">{{ row[0] | safe }}</span><b>{{ row[1] | safe }}</b><span class="study-track" aria-hidden="true"><span style="--w: {{ row[2] }}%"></span></span></li>
+          {%- endfor %}
+        </ul>
+        <figcaption>{{ s.note | safe }} <a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.source | safe }}&nbsp;&#8599;</a></figcaption>
+      </figure>
+      <ul class="findings">
+        {%- for f in a.research.findings %}
+        <li>
+          <p class="findings-figure">{{ f.figure | safe }}</p>
+          <p>{{ f.text | safe }}</p>
+          <p class="findings-do"><b>What to do.</b> {{ f.do | safe }}</p>
+          <p class="stat-source"><a href="{{ f.url }}" target="_blank" rel="noopener">{{ f.source | safe }}&nbsp;&#8599;</a></p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <div class="idea">
+      <p class="idea-label">One idea to try</p>
+      <h3>{{ a.research.idea.title | safe }}</h3>
+      <p>{{ a.research.idea.text | safe }}</p>
+    </div>
+  </div>
+</section>

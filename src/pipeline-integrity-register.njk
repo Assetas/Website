@@ -8,24 +8,89 @@ registerFilter: true
 resource:
   kind: "Register"
   cover: "Pipeline integrity requirements register"
+  question: "What's due on this line, and when?"
   asOf: "December 2026"
-  format: "PDF, 36 pages"
+  format: "PDF, 39 pages"
   covers: "49 CFR 192 and 195 corrosion and integrity rules, federal gathering lines, flowline and gathering rules in seven oil states, and who regulates in all 50"
   pdf: /static/files/pipeline-integrity-register.pdf
   related: ["/ldar-rule-map", "/spcc-rule-map", "/reliability-engineering"]
   xlsx: /static/files/pipeline-integrity-register.xlsx
   landscape: true
   toc:
+    - ["brief", "In brief"]
+    - ["research", "What the research says"]
     - ["key", "How to read the register"]
     - ["clocks", "The clocks that set the calendar"]
     - ["repair", "From finding to fix"]
+    - ["class-change", "After a class change"]
     - ["federal", "Federal requirements"]
     - ["gathering", "Gathering lines by type"]
     - ["jurisdiction", "Who inspects where"]
     - ["states", "Oil-state rules"]
     - ["components", "Components to track"]
-    - ["sources", "Sources"]
+    - ["put-to-work", "Put it to work"]
+    - ["five-records", "Test it on five records"]
+    - ["assetas", "Where Assetas fits"]
     - ["questions", "What integrity leads ask"]
+    - ["sources", "Sources"]
+article:
+  brief:
+    run: "Each row says what's owed, how often, and which record proves it. Filter it to your lines and use it as a checklist."
+    problem: "Every task carries two clocks, and each clock belongs to a component. A spreadsheet kept by line hides the one that's late."
+    works: "Hold the requirement, the component, and the record together. Each reading then answers a row an inspector can cite."
+    start: "Filter the Excel register to your line type. Match every row to a procedure and to the last record that proves it."
+  research:
+    run: "PHMSA's 2026 rulemaking leans on one idea: assess the pipe you have before you dig it up or replace it."
+    study:
+      heading: "What the same yearly spend could cover"
+      rows:
+        - ["Pipe replaced after class changes", "&lt; 75 mi", 0.3]
+        - ["Lines made ready for in-line tools", "5,000 mi", 20]
+        - ["Lines assessed by in-line tools", "25,000 mi", 100, "key"]
+      note: "Three uses of the $200 to $300 million a year that gas transmission operators spent replacing pipe. An estimate by pipeline associations, quoted by PHMSA."
+      source: "Class location final rule, 91 FR 1608, 2026"
+      url: "https://www.federalregister.gov/citation/91-FR-1608"
+    findings:
+      - figure: "29 of 31"
+        text: "dents one operator analyzed in detail had 25 years of life or more, in comments PHMSA cites for its repair criteria proposal."
+        do: "Where the rule allows an engineering assessment, keep it on the anomaly with its inputs. It decides the next dig."
+        source: "91 FR 42272, July 2026"
+        url: "https://www.federalregister.gov/citation/91-FR-42272"
+      - figure: "25%+"
+        text: "of reported incidents in 2024 were corrosion, against about 18% historically, by one industry report on PHMSA data."
+        do: "List the test stations that read low two years running. Fix the cause before the next survey."
+        source: "AMPP report, Pipeline & Gas Journal, 2026"
+        url: "https://pgjonline.com/news/2026/march/ampp-report-finds-corrosion-behind-growing-share-of-us-pipeline-incidents"
+      - figure: "24 months"
+        text: "is what you have after a class change to confirm, test, or lower the MAOP. A fourth route opened in March 2026."
+        do: "Finish the class location study early, so you choose the route instead of running out of time for it."
+        source: "49 CFR 192.611, eCFR"
+        url: "https://www.ecfr.gov/current/title-49/section-192.611"
+    idea:
+      title: "Keep a dig ledger"
+      text: "Every excavation tests the tool that sent you there. Log what the in-line inspection called and what the crew measured, side by side: depth, length, and clock position. After 20 digs you'll know how far to trust each tool on your own pipe. That record sets your tolerance, and it decides the next vendor contract."
+  steps:
+    run: "Four steps from a long register to a short list of what's due."
+    list:
+      - ["Filter to your lines", "Open the workbook and keep your line type and state. Delete nothing: mark rows that don't apply, and say why."]
+      - ["Find the proof", "For each remaining row, link the last record. Rows with no record are your first work list."]
+      - ["Set both clocks", "Load the calendar rule and the maximum gap for each test station, rectifier, bond, and valve."]
+      - ["Audit yourself", "Have someone outside the program pick ten rows and ask for the record. Time how long each one takes."]
+  check:
+    pull: "Pull five test stations that read low last year. Tick a box only if it holds for all five."
+    items:
+      - "The reading names its criterion, such as −0.85 V, and both on and instant-off values."
+      - "The remedial plan is dated inside the clock for that line type."
+      - "The repair has a closing reading at the same station."
+      - "The last two surveys are less than 15 months apart."
+      - "You can open all of it from the station, without asking the contractor."
+  fit:
+    run: "The register names what's owed. Assetas schedules it by component and keeps the reading."
+    points:
+      - ["One component registry", "Valves, crossings, test stations, rectifiers, and anodes, located by line, station, and GPS."]
+      - ["Both clocks tracked", "Calendar-year and maximum-interval deadlines run per component, and a low reading opens the repair."]
+      - ["Ready for the inspector", "Readings, criteria, and remedial actions export by line, segment, or date range."]
+    links: [["Pipeline Integrity", "/pipeline-integrity"], ["Trek", "/trek"]]
 cta:
   heading: "See your test stations and rectifiers on both clocks."
   text: "Thirty minutes on your component list, your CP surveys, and the 49 CFR 192 and 195 intervals they run on."
@@ -38,16 +103,18 @@ cta:
     src/_data/pipelineRegister.json, which also feeds the Excel workbook (tools/resource-xlsx.mjs pipelineRegister).
     The PDF is this page, printed landscape by tools/resource-pdf.mjs, which opens every .register group: after any
     change, build, rerun both tools, and update `resource.format` if the page count moves.
-    Order: hero with the register's cover; download panel and contents; how to read it (counts, the Basis key); the
+    Order: hero with the register's cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
+    the `article` front matter, its studies read Dec 24, 2026); how to read it (counts, the Basis key); the
     clocks (a .gantt of the longest gaps the rules allow, then the clock table); from finding to fix (remediation
-    clocks as a .rule-flow); the federal register (.register, one group per category, first open); gathering lines
+    clocks as a .rule-flow); the four routes after a class location change; the federal register (.register, one group per category, first open); gathering lines
     (what applies by type, then the 18 federal gathering rows); who inspects where (tile map and the 51-row
     jurisdiction table); oil-state rules (at a glance, the seven states in brief, then one group per state, each
-    <details> carrying the tile map's anchor #pi-xx); components to track (and where Assetas fits, in the words of
-    /pipeline-integrity only); sources; FAQ; closing band.
+    <details> carrying the tile map's anchor #pi-xx); components to track; the shared close (partials/resource-work.njk: four
+    steps, five records, where Assetas fits); its `fit` keeps to the words of
+    /pipeline-integrity; FAQ; sources; closing band.
     Anchors: tiles link to #pi-<state>. The seven researched states' groups carry #pi-co etc.; their jurisdiction rows
     carry #pj-co etc. Every other state's jurisdiction row carries #pi-<state>, so every tile lands on a row.
-    Sources and checks: the federal rows come from Assetas's pipeline integrity requirements register (126 rows),
+    Sources and checks: the federal rows come from Assetas's pipeline integrity requirements register (126 rows), plus GIM-19 to GIM-21 on class location changes (192.611, added Dec 24, 2026),
     spot-checked against the eCFR (Title 49 up to date as of Dec 17, 2026) on Dec 21, 2026: 192.243(d), 192.461(f)-(i),
     192.465(a)-(f), 192.473(c), 192.477, 192.481, 192.491, 192.903, 192.917(e)(2), 192.921(d)-(g), 192.939,
     195.452(h) and (j), 195.573, 195.579, 195.583, 195.589, and for gathering 191.3, 192.8, 192.9, 195.11, 195.50.
@@ -77,6 +144,8 @@ cta:
 </section>
 
 {% include "partials/resource-get.njk" %}
+
+{% include "partials/resource-brief.njk" %}
 
 <section class="section" id="key">
   <div class="container">
@@ -157,6 +226,27 @@ cta:
         <li style="--i: 5"><p class="rule-flow-meta"><span>06</span><span>192.491, 195.589</span></p><h3>Keep the proof</h3><p>Test records for 5 years at least. Annual CP surveys and unprotected pipe evaluations for the life of the pipeline, as are gas CP and anode maps. Liquid maps stay current.</p></li>
       </ol>
     </div>
+    <p class="note-ref">Pending: in July 2026 PHMSA proposed new anomaly response criteria for gas transmission and hazardous liquid lines, based on failure pressure ratio (91 FR 42272). Comments on the December 2026 advisory committee meetings close January 4, 2027 (91 FR 85291). The clocks above stay in force until a final rule.</p>
+  </div>
+</section>
+
+<section class="section" id="class-change">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">When the class changes, choose early. <span>New buildings near a line can move it from Class 1 to Class 3. You have 24 months to confirm or revise the MAOP (192.611(d)).</span></h2>
+    </div>
+    <div class="rule-table">
+      <table>
+        <thead><tr><th scope="col">Route</th><th scope="col">What it takes</th><th scope="col">When it fits</th><th scope="col">Citation</th></tr></thead>
+        <tbody>
+          <tr><td class="rule-name"><strong>Use a past pressure test</strong></td><td>A test of at least 8 hours. The new MAOP is 0.667 times the test pressure in Class 3, within 60% of SMYS.</td><td>The line was tested high enough, and you have the chart.</td><td><code class="cite">192.611(a)(1)</code></td></tr>
+          <tr><td class="rule-name"><strong>Lower the pressure</strong></td><td>MAOP reduced until hoop stress fits the new class.</td><td>The line has capacity to spare.</td><td><code class="cite">192.611(a)(2)</code></td></tr>
+          <tr><td class="rule-name"><strong>Test it now</strong></td><td>A new subpart J test, with MAOP set by the same class factors.</td><td>The line can come out of service, and the pipe can take the pressure.</td><td><code class="cite">192.611(a)(3)</code></td></tr>
+          <tr><td class="rule-name"><strong>Manage its integrity</strong><span class="tier tier--info">New in 2026</span></td><td>Subpart O plus added work on an eligible Class 3 segment: an in-line baseline, a test at 1.25 times MAOP, complete pipe records, rupture-mitigation valves, and closer surveys and patrols.</td><td>The segment takes in-line tools, and has no bare pipe, wrinkle bends, lap-welded seam, or past leak or rupture from cracking nearby.</td><td><code class="cite">192.611(a)(4)</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note-ref">The fourth route took effect March 16, 2026 (91 FR 1608, corrected at 91 FR 31979). Its first deadline is March 16, 2028, or 24 months after the class change, whichever is later. It isn't open to gathering or distribution lines, and direct assessment can't be used. Replacing the pipe is still an option. Rows GIM-19 to GIM-21 carry the details.</p>
   </div>
 </section>
 
@@ -190,7 +280,7 @@ cta:
       </details>
       {%- endfor %}
     </div>
-    <p class="note-ref">Standards incorporated by reference, such as AMPP (NACE) SP0169, SP0502, SP0204, and SP0102, API 1163 and 1104, and ASME B31.8S, are named here, not reproduced. Buy the current editions, and check which edition 192.7 and 195.3 incorporate.</p>
+    <p class="note-ref">Standards incorporated by reference, such as AMPP (NACE) SP0169, SP0502, SP0204, and SP0102, API 1163 and 1104, and ASME B31.8S, are named here, not reproduced. Buy the current editions, and check which edition 192.7 and 195.3 incorporate. Several change on January 1, 2027, SP0502 and SP0206 among them (91 FR 48300 to 48307).</p>
   </div>
 </section>
 
@@ -359,40 +449,10 @@ cta:
         </tbody>
       </table>
     </div>
-    <ul class="feature-runs" style="margin-top: var(--space-5)">
-      <li><h3>One component registry</h3><p>In Assetas, valves, crossings, test stations, and anodes are located by line, station, and GPS.</p></li>
-      <li><h3>Both clocks tracked</h3><p>Calendar-year and maximum-interval deadlines run per component, so nothing lapses.</p></li>
-      <li><h3>Ready for the PHMSA inspector</h3><p>Readings, criteria, and remedial actions export by line, segment, or date range. <a href="/pipeline-integrity">See Pipeline Integrity</a></p></li>
-    </ul>
   </div>
 </section>
 
-<section class="section" id="sources">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every row traces to a source. <span>The rule text, the standard, or the agency page the row was read from, with what each one supports.</span></h2>
-    </div>
-    <div class="register">
-      <details open>
-        <summary>Sources <small>{{ reg.sources | length }} documents</small></summary>
-        <div class="rule-table">
-          <table>
-            <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">What it supports</th></tr></thead>
-            <tbody>
-              {%- for s in reg.sources %}
-              <tr>
-                <td class="rule-id">{{ s.n }}</td>
-                <td class="rule-src"><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.source }}&nbsp;↗</a></td>
-                <td class="rule-what">{{ s.supports }}</td>
-              </tr>
-              {%- endfor %}
-            </tbody>
-          </table>
-        </div>
-      </details>
-    </div>
-  </div>
-</section>
+{% include "partials/resource-work.njk" %}
 
 <section class="section" id="questions">
   <div class="container">
@@ -418,11 +478,38 @@ cta:
       </details>
       <details>
         <summary>How current is this?</summary>
-        <div><p>Federal rows were checked against the eCFR as of December 17, 2026, and state rows were read on December 21, 2026. Rows marked “Confirm with the agency” could not be checked against the official text. Check the current rule before you act on any row.</p></div>
+        <div><p>Federal rows were checked against the eCFR as of December 17, 2026, updated standards take effect January 1, 2027, and state rows were read on December 21, 2026. Rows marked “Confirm with the agency” could not be checked against the official text. Check the current rule before you act on any row.</p></div>
       </details>
       <details>
         <summary>Can we work from the spreadsheet?</summary>
         <div><p>Yes. The Excel register holds every table on this page, with IDs, basis, citations, and source links, ready to filter by line type, state, or interval. Use it as a checklist against your own procedures and component list.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every row traces to a source. <span>The rule text, the standard, or the agency page the row was read from, with what each one supports.</span></h2>
+    </div>
+    <div class="register">
+      <details open>
+        <summary>Sources <small>{{ reg.sources | length }} documents</small></summary>
+        <div class="rule-table">
+          <table>
+            <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">What it supports</th></tr></thead>
+            <tbody>
+              {%- for s in reg.sources %}
+              <tr>
+                <td class="rule-id">{{ s.n }}</td>
+                <td class="rule-src"><a href="{{ s.url }}" target="_blank" rel="noopener">{{ s.source }}&nbsp;↗</a></td>
+                <td class="rule-what">{{ s.supports }}</td>
+              </tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
       </details>
     </div>
   </div>

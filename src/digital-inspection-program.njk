@@ -7,12 +7,15 @@ pageClass: page--spacious
 resource:
   kind: "Field guide"
   cover: "Digital inspection program: a 90-day plan"
+  question: "How do you get inspections off paper?"
   asOf: "December 2026"
-  format: "PDF, 9 pages"
+  format: "PDF, 12 pages"
   covers: "Operations, maintenance, and EHS teams moving field inspections off paper and spreadsheets"
   pdf: /static/files/digital-inspection-program.pdf
   related: ["/reliability-engineering", "/ldar-rule-map", "/spcc-rule-map"]
   toc:
+    - ["brief", "In brief"]
+    - ["research", "What the research says"]
     - ["pillars", "Four pillars"]
     - ["closed-loop", "What closed loop means"]
     - ["people", "Adoption by design"]
@@ -22,7 +25,62 @@ resource:
     - ["kpis", "KPI targets to set"]
     - ["form-governance", "Form governance"]
     - ["readiness", "The readiness checklist"]
+    - ["put-to-work", "Put it to work"]
+    - ["five-records", "Test it on five records"]
     - ["assetas", "Where Assetas fits"]
+    - ["questions", "What operations leads ask"]
+article:
+  brief:
+    run: "A tablet doesn't fix an inspection program. A failed answer that becomes assigned work does."
+    problem: "The clipboard, the photo, and the repair live in three places. A year later nobody can match them to one asset."
+    works: "One form per round, tied to the asset, that opens the corrective work itself and keeps the version it was filled on."
+    start: "Choose one program with frequent findings, name its owner, and time a week of rounds on paper before you change anything."
+  research:
+    run: "Three state highway agencies timed their inspectors before and after a mobile tool. The largest gain was finding the record again."
+    study:
+      heading: "Past observations an agency could find by location"
+      rows:
+        - ["Washington, old process", "1.8%", 1.8]
+        - ["Minnesota, old process", "6.1%", 6.1]
+        - ["Texas, old process", "18.0%", 18]
+        - ["All three, mobile tool", "100%", 100, "key"]
+      note: "Highway construction inspection with one commercial tool, tested by the agencies in 2014. Your rounds differ, so time your own."
+      source: "WSDOT report WA-RD 840.2, 2015"
+      url: "https://www.wsdot.wa.gov/research/reports/fullreports/840.2.pdf"
+    findings:
+      - figure: "1.78 h"
+        text: "saved per inspector per day, with 2.75 times as much information recorded."
+        do: "Time-study a week of paper rounds first. Without that number you can't show the saving."
+        source: "WSDOT report WA-RD 840.2, 2015"
+        url: "https://www.wsdot.wa.gov/research/reports/fullreports/840.2.pdf"
+      - figure: "55% → 92%"
+        text: "of Washington's daily reports were in within 24 hours, before and after."
+        do: "Set a same-day target for every round, and give supervisors the list of late ones."
+        source: "WSDOT report WA-RD 840.2, 2015"
+        url: "https://www.wsdot.wa.gov/research/reports/fullreports/840.2.pdf"
+      - figure: "31–86%"
+        text: "of known cracks were found by 30 trained bridge inspectors on the same test pieces."
+        do: "Put a photo of the defect beside the question, and require one back. The form can't make people see, but it can show them what to look for."
+        source: "Campbell and others, Purdue University, 2019"
+        url: "https://doi.org/10.5703/1288284317104"
+    idea:
+      title: "Plant a known defect"
+      text: "Every completeness chart assumes the inspector saw the problem. Test it. Once a quarter, tag a harmless, supervisor-approved defect on one round, such as a missing label or an expired extinguisher tag. Count how many rounds pass before someone reports it. That number tells you more about your program than a 98% completion rate."
+  steps:
+    run: "The 90-day plan above is the full version. These four moves start it and keep it going."
+    list:
+      - ["Time a paper round", "Follow one round from the first reading to the closed repair. Write down every minute and every retype."]
+      - ["Pick the pilot", "One program, one crew, one accountable owner, and a dated amnesty for old deficiencies."]
+      - ["Run to the gate", "Ninety days, eight measures, and one go/no-go decision. Retire the pilot's paper the day it passes."]
+      - ["Move program by program", "Repeat the same checks for each one. Merge or drop a form for every form you add."]
+  check:
+    pull: "Pull five failed answers from last quarter. Tick a box only if it holds for all five."
+    items:
+      - "Each one names the asset, the inspector, the time, and the place."
+      - "A photo shows the defect."
+      - "A work order opened without anyone retyping the finding."
+      - "The repair closed, with a date, and links back to the inspection."
+      - "You can see the form version the inspector filled in."
 cta:
   heading: "See a paper round become a closed loop."
   text: "Thirty minutes on one of your inspection forms: the Smart Form, the failed answer, the work order it opens, and the record it closes on."
@@ -40,11 +98,13 @@ cta:
     stop at what /forms, /trek, /workflows, /tasks, /compliance, and /ai already say. Regulatory programs (LDAR, SPCC,
     GHG, MOC, PHMSA) appear only as examples of Tier 1 forms. The PDF is this page, printed by tools/resource-pdf.mjs:
     after any change, build, rerun it, and update `resource.format` if the page count moves.
-    Order: hero with the guide's cover; download panel and contents; four pillars (stat row and table); closed loop
+    Order: hero with the guide's cover; download panel and contents; the shared opening (partials/resource-brief.njk, from the
+    `article` front matter, its studies read Dec 24, 2026); four pillars (stat row and table); closed loop
     (six properties as a .rule-flow in a statement panel); adoption (people); buyer's checklist (archetype table and
     vendor questions); roadmap (.gantt in days, span 270, and the phase table); the 90-day pilot (.gantt in days, span
     90, then the RACI with its key); KPI targets; form governance (tiers, change SLAs, a worked version history, the
-    intake checklist); readiness checklist by 30-day block; where Assetas fits; FAQ; closing band.
+    intake checklist); readiness checklist by 30-day block; the shared four steps and five-record check (partials/resource-work.njk);
+    where Assetas fits (this page's own section, so `article` has no `fit`); FAQ; closing band.
     Gantt labels sit past each bar's end; a bar that reaches the end of its scale is .is-end (label before the bar)
     or .is-ongoing (label inside). -#}
 <section class="hero hero--light hero--resource">
@@ -57,6 +117,8 @@ cta:
 </section>
 
 {% include "partials/resource-get.njk" %}
+
+{% include "partials/resource-brief.njk" %}
 
 <section class="section" id="pillars">
   <div class="container">
@@ -327,6 +389,8 @@ cta:
   </div>
 </section>
 
+{% include "partials/resource-work.njk" %}
+
 <section class="section" id="assetas">
   <div class="container">
     <div class="section-head section-head--run">
@@ -349,7 +413,7 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">What operations leads ask. <span>Six questions that come up in the first planning meeting, and the answer this guide gives.</span></h2>

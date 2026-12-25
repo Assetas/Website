@@ -1,0 +1,65 @@
+{#- The closing half of every Resources guide, after its own sections and before its questions (the opening is
+    partials/resource-brief.njk, which documents the rest of the `article` front matter). Three sections, with the same
+    heads on all eight guides:
+      #put-to-work   "Put it to work."           article.steps: run, and four [title, text] for this week, this month,
+                                                 this quarter, and this year
+      #five-records  "Test it on five records."  article.check: pull (which five records), items (five checks). The boxes
+                                                 can be ticked and CSS counts them (.self-check); nothing is stored or
+                                                 sent. The scoring is the same on every guide. On paper the count is
+                                                 left out and the boxes print empty
+      #assetas       "Where Assetas fits."       article.fit: run, three [title, text], and links [[label, url], ...].
+                                                 Say only what the linked pages already say. A guide whose own section
+                                                 has id "assetas" (/digital-inspection-program) leaves `fit` out -#}
+{%- set a = article %}
+{%- set when = ["This week", "This month", "This quarter", "This year"] %}
+<section class="section" id="put-to-work">
+  <div class="container">
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Put it to work. <span>{{ a.steps.run | safe }}</span></h2>
+      <ol class="rule-flow rule-flow--fours" data-play-once>
+        {%- for step in a.steps.list %}
+        <li style="--i: {{ loop.index0 }}"><p class="rule-flow-meta"><span>{{ when[loop.index0] }}</span></p><h3>{{ step[0] | safe }}</h3><p>{{ step[1] | safe }}</p></li>
+        {%- endfor %}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="five-records">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Test it on five records. <span>{{ a.check.pull | safe }}</span></h2>
+    </div>
+    <div class="self-check">
+      <ol>
+        {%- for item in a.check.items %}
+        <li><label><input type="checkbox" autocomplete="off"><span>{{ item | safe }}</span></label></li>
+        {%- endfor %}
+      </ol>
+      <div class="self-check-key">
+        <p class="self-check-score" aria-hidden="true"> of 5</p>
+        <dl>
+          <div><dt>5 of 5</dt><dd>The program works on paper and in the field. Widen the sample to 20.</dd></div>
+          <div><dt>3 or 4</dt><dd>The work gets done and part of the proof is lost. Fix the missing field first.</dd></div>
+          <div><dt>2 or fewer</dt><dd>The program depends on what people remember. Start with this week's step.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+{%- if a.fit %}
+
+<section class="section" id="assetas">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Where Assetas fits. <span>{{ a.fit.run | safe }}</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      {%- for p in a.fit.points %}
+      <li><h3>{{ p[0] | safe }}</h3><p>{{ p[1] | safe }}</p></li>
+      {%- endfor %}
+    </ul>
+    <p class="note-ref">See it on {% for l in a.fit.links %}<a class="text-link" href="{{ l[1] }}">{{ l[0] | safe }}</a>{% if not loop.last %}{% if a.fit.links | length > 2 %},{% endif %} {% if loop.revindex == 2 %}and {% endif %}{% endif %}{% endfor %}.</p>
+  </div>
+</section>
+{%- endif %}

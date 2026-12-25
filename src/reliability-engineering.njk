@@ -7,12 +7,15 @@ pageClass: page--spacious
 resource:
   kind: "Field guide"
   cover: "Reliability engineering for upstream & midstream"
+  question: "Why does the same part keep failing?"
   asOf: "December 2026"
-  format: "PDF, 13 pages"
+  format: "PDF, 15 pages"
   covers: "Midsize E&P and midstream fleets: wells, compressors, pumps, and gas plants"
   pdf: /static/files/reliability-engineering-guide.pdf
   related: ["/water-reliability", "/digital-inspection-program", "/pipeline-integrity-register"]
   toc:
+    - ["brief", "In brief"]
+    - ["research", "What the research says"]
     - ["principles", "Five principles"]
     - ["ceiling", "Design sets the ceiling"]
     - ["roadmap", "Ten phases in twelve months"]
@@ -27,6 +30,69 @@ resource:
     - ["governance", "Roles and incentives"]
     - ["twelve-months", "What good looks like"]
     - ["system-of-record", "Which system owns what"]
+    - ["put-to-work", "Put it to work"]
+    - ["five-records", "Test it on five records"]
+    - ["assetas", "Where Assetas fits"]
+    - ["questions", "What reliability leads ask"]
+article:
+  brief:
+    run: "A fleet will teach you how it fails. Every repair has to say what broke, why, and where the hours went."
+    problem: "Work orders close with “repaired” in the notes. The cost is booked, the cause is lost, and the same part fails again."
+    works: "One asset class, coded close-outs, and four timestamps. All ten phases read from those records."
+    start: "Pick 50 or more similar units and run the 30-day plan below. You'll have a first scorecard within the month."
+  research:
+    run: "AI can now read years of old work orders. A 2026 study shows how far to trust it, and where the text gives it nothing to read."
+    study:
+      heading: "How often a reviewer approved the AI's label"
+      rows:
+        - ["System code", "94.8%", 94.8]
+        - ["Maintenance type", "87.3%", 87.3]
+        - ["Action taken", "85.6%", 85.6]
+        - ["Failure mode", "77.5%", 77.5, "key"]
+      note: "One assessor checked 800 of 16,316 records from 280 wind turbines, so read approval as a guide to accuracy, not a measure of it. A preprint, and a different machine."
+      source: "Malyi and others, arXiv 2605.31281, 2026"
+      url: "https://arxiv.org/abs/2605.31281"
+    findings:
+      - figure: "21%"
+        text: "of those records didn't say enough for any failure mode to be assigned."
+        do: "Fix the close-out form before you buy the model. No model recovers a cause that nobody wrote down."
+        source: "Malyi and others, 2026"
+        url: "https://arxiv.org/html/2605.31281"
+      - figure: "0.46 → 0.80"
+        text: "was the gain in failure mode score (F1, out of 1) when a general model was trained on labeled records."
+        do: "Treat coded close-outs as training data, and start building your own set now."
+        source: "Stewart, Hodkiewicz, and Li, arXiv, 2023"
+        url: "https://arxiv.org/abs/2309.08181"
+      - figure: "88%"
+        text: "less time went into tagging work orders with an AI assistant. Expert labels still gave the more accurate failure rates."
+        do: "Use AI on the backlog, and people on the A assets."
+        source: "Lutz and others, arXiv, 2023"
+        url: "https://arxiv.org/abs/2311.04064"
+    idea:
+      title: "Let AI suggest, and score how often crews agree"
+      text: "Have the model propose a component and a failure mode when the technician finishes typing. The technician accepts or corrects it in one tap. Publish the agreement rate each week by asset class. Low agreement points at a code list that doesn't fit the equipment. Fix the list before you fit a curve."
+  steps:
+    run: "The roadmap above takes a year. These four moves keep it honest."
+    list:
+      - ["Read 20 closed work orders", "Count how many name a component and a cause. That percentage is your baseline."]
+      - ["Run the 30-day plan", "One fleet, one form, one crew, four timestamps, and a scorecard at the end."]
+      - ["Change one thing", "Use the first findings to stock a part, move an interval, or call a vendor. Tell the crews what their codes changed."]
+      - ["Take the case to the budget", "Put a deferment cost on the worst component class, and ask for the fix with your own failure rate behind it."]
+  check:
+    pull: "Pull five corrective work orders from one asset class. Tick a box only if it holds for all five."
+    items:
+      - "The record names the component that failed, below the equipment tag."
+      - "It has a failure mode and a cause, chosen from a list."
+      - "It shows when the unit failed, was found, was dispatched, and ran again."
+      - "The parts used were issued to the work order."
+      - "You can say what the outage cost in deferred production."
+  fit:
+    run: "Assetas holds the coded events, the hours, and the history. Your engineers draw the conclusions."
+    points:
+      - ["Work planned by criticality", "Maintenance plans, work orders, parts, and failure history sit on the asset they belong to."]
+      - ["Coded in the field", "Smart Forms capture component, mode, and cause in Trek, offline, with photos and timestamps."]
+      - ["Condition beside history", "SCADA readings load on the same asset, with out-of-range values flagged for review."]
+    links: [["Work", "/work"], ["Telemetry", "/telemetry"], ["Smart Forms", "/forms"]]
 cta:
   heading: "See a failure close-out become a failure rate."
   text: "Thirty minutes on one asset class: the close-out form, the four timestamps, and the reports they feed."
@@ -41,11 +107,13 @@ cta:
     failures 0.92x to 1.09x), B10 (-ln 0.9 = 0.10536), MTTF by the gamma function, the 54-hour outage arithmetic, and
     ISO 14224's levels (nine in the standard, six used here). The PDF is this page, printed by tools/resource-pdf.mjs:
     after any change, build, rerun it, and update `resource.format` if the page count moves.
-    Order: hero with the guide's cover; download panel and contents; principles; the ceiling (two availabilities);
+    Order: hero with the guide's cover; download panel and contents; the shared opening (partials/resource-brief.njk, from
+    the `article` front matter, its studies read Dec 24, 2026); principles; the ceiling (two availabilities);
     roadmap (Gantt and the ten phases); first 30 days; failure coding (close-out sequence and a worked record); the
     downtime bar; strategy (five questions and the class table); envelopes; spares and response; measurement cascade;
     analysis loop (Weibull, pooling chart, tool boundary); governance; twelve-month checklist; risks; system of record;
-    scoping questions; standards; closing band. -#}
+    the shared close (partials/resource-work.njk: four
+    steps, five records, where Assetas fits); scoping questions; standards; closing band. -#}
 <section class="hero hero--light hero--resource">
   <div class="container hero-split">
     <div class="hero-copy">
@@ -56,6 +124,8 @@ cta:
 </section>
 
 {% include "partials/resource-get.njk" %}
+
+{% include "partials/resource-brief.njk" %}
 
 <section class="section" id="principles">
   <div class="container">
@@ -486,10 +556,12 @@ cta:
   </div>
 </section>
 
-<section class="section">
+{% include "partials/resource-work.njk" %}
+
+<section class="section" id="questions">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What reliability leads ask first. <span>Six scoping questions. Each one sets a pilot boundary or a configuration, not the method.</span></h2>
+      <h2 class="headline-run">What reliability leads ask. <span>Six scoping questions. Each one sets a pilot boundary or a configuration, not the method.</span></h2>
     </div>
     <div class="faq">
       <details open>

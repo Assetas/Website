@@ -5226,7 +5226,105 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .toc a:hover, .hero--light .toc a:hover { color: var(--color-link); }
 .hero--light .toc a { color: var(--color-text); }  /* a contents list in a light hero (/privacy) keeps its dark text, not the hero's link blue */
 
-/* Resource cards (/resources): one card per guide, a small drawn cover at the top (the hero's .doc-cover at card size,
+/* Shelf (/resources): a navy field with a staggered headline over a mosaic in three columns. The first two hold the
+   guides' art tiles (static/img/resources, drawn by tools/library-art.mjs), the second set lower; the wide third runs
+   from the top of the field with the collection card, the "tell us" box, more tiles, and a study figure. Below 64rem
+   the columns dissolve into one two-column grid. Each tile's title sits on a scrim at its foot, and its link covers
+   the tile. .shelf-list under it names every guide with its downloads. */
+.hero.hero--shelf { padding-block: var(--space-band) var(--space-section); background: linear-gradient(180deg, var(--color-dark), var(--color-dark-deep) 45rem); }
+.hero.hero--shelf::before { content: none; }
+.shelf-grid { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.shelf-col { display: contents; }
+.shelf-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); padding-bottom: var(--space-4); }
+.hero--shelf h1.headline-run { flex: 1 1 18rem; max-width: 46rem; margin: 0; font-size: var(--text-run-hero); }
+.shelf-head h1 b { display: block; font-size: 1.2em; white-space: nowrap; line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; }
+.shelf-head h1 b + b { margin-left: clamp(0.6em, 8vw - 1em, 1.6em); }
+.hero .shelf-head h1 span { display: block; max-width: 27em; margin-top: 1.4em; font-size: var(--text-lead); line-height: 1.45; font-weight: 400; letter-spacing: 0; }
+.hero .shelf-go { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--color-on-fill-line); transition: background 0.2s var(--ease), color 0.2s var(--ease); }
+.shelf-go svg { width: 1.6rem; height: 1.6rem; }
+.shelf-go svg, .shelf-button svg, .shelf-tile h2 svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.hero .shelf-go:hover { background: var(--color-amber); color: var(--color-text); }
+.shelf-kicker { margin: 0; font-size: var(--text-small); line-height: 1.3; letter-spacing: 0.04em; text-transform: uppercase; }
+.shelf-tile { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-width: 0; min-height: 15rem; overflow: hidden; border-radius: var(--radius-sm); background: var(--color-dark); }
+.shelf-tile > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform 0.6s var(--ease); }
+.shelf-tile::after { content: ""; position: absolute; inset: 20% 0 0; z-index: -1; background: linear-gradient(180deg, transparent, var(--color-scrim-mid) 52%, var(--color-scrim-deep)); }
+.shelf-tile-body { display: grid; gap: 0.6rem; width: 100%; padding: var(--space-2); }
+.shelf-tile h2 { margin: 0; font-size: clamp(1rem, 0.75rem + 1.1vw, 1.3rem); line-height: 1.32; font-weight: 650; letter-spacing: -0.01em; text-wrap: balance; }
+.shelf-tile h2 a { text-decoration: none; }
+.shelf-tile h2 a::after { content: ""; position: absolute; inset: 0; }
+.shelf-tile h2 svg { display: inline-block; width: 0.5em; height: 0.75em; margin-left: 0.5em; stroke-width: 2.6; transition: transform 0.2s var(--ease); }
+.shelf-tile:hover > img { transform: scale(1.04); }
+.shelf-tile:hover h2 svg { transform: translateX(0.25em); }
+.shelf-tile:focus-within { outline: 3px solid var(--color-focus-on-dark); outline-offset: 2px; }
+.shelf-tile h2 a:focus-visible { outline: none; }
+.shelf-feature, .shelf-ask, .shelf-proof { grid-column: 1 / -1; min-width: 0; padding: var(--space-3); border-radius: var(--radius-sm); }
+.shelf-feature { display: flex; flex-direction: column; overflow: hidden; background: linear-gradient(180deg, var(--color-dark), var(--color-brand-deep) 88%); }
+.shelf-feature h2 { max-width: 12em; margin: 0.75rem 0 var(--space-3); font-size: clamp(1.75rem, 1.2rem + 2vw, 2.6rem); line-height: 1.16; font-weight: 350; letter-spacing: -0.02em; }
+.shelf-button { display: inline-flex; align-items: center; gap: 0.6rem; align-self: flex-start; padding: 0.8rem 1.2rem; border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--text-small); font-weight: 600; text-decoration: none; }
+.hero a.shelf-button { color: var(--color-text); }
+.hero a.shelf-button:hover { background: var(--color-amber); }
+.shelf-button svg { width: 1.1rem; height: 1.1rem; }
+/* The collage: every guide's art and four drawn covers, overlapped on a 12-column grid and bled off both edges. */
+.shelf-collage { flex: 1; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(12, minmax(1.9rem, 1fr)); margin: 0 calc(-1 * var(--space-3)) var(--space-3); }
+.shelf-collage > * { position: relative; width: 100%; height: 100%; min-width: 0; min-height: 0; contain: size; aspect-ratio: auto; box-shadow: var(--shadow-raised); }
+.shelf-collage > img { object-fit: cover; object-position: 50% 40%; }
+.shelf-collage > .shelf-sheet { z-index: 2; container-type: inline-size; }
+.shelf-sheet .doc-cover { border: 0; border-radius: 0; font-size: 4.4cqi; box-shadow: none; }
+.shelf-sheet .doc-cover-band { background: linear-gradient(170deg, var(--tone, var(--color-dark)), var(--color-dark-deep)); }
+.shelf-sheet--map { --tone: var(--color-brand-muted); }
+.shelf-sheet--register { --tone: var(--color-brand-deep); }
+.shelf-collage > img:nth-of-type(1) { grid-area: 1 / 2 / 6 / 5; }
+.shelf-collage > img:nth-of-type(2) { grid-area: 1 / 5 / 5 / 9; z-index: 1; }
+.shelf-collage > img:nth-of-type(3) { grid-area: 2 / 10 / 7 / 13; }
+.shelf-collage > img:nth-of-type(4) { grid-area: 4 / 1 / 9 / 4; z-index: 1; }
+.shelf-collage > img:nth-of-type(5) { grid-area: 5 / 4 / 9 / 9; z-index: 1; }
+.shelf-collage > img:nth-of-type(6) { grid-area: 6 / 9 / 11 / 13; }
+.shelf-collage > img:nth-of-type(7) { grid-area: 8 / 2 / 13 / 6; }
+.shelf-collage > img:nth-of-type(8) { grid-area: 9 / 7 / 13 / 11; z-index: 1; }
+.shelf-collage > .shelf-sheet:nth-of-type(1) { grid-area: 1 / 8 / 6 / 11; }
+.shelf-collage > .shelf-sheet:nth-of-type(2) { grid-area: 3 / 3 / 7 / 6; }
+.shelf-collage > .shelf-sheet:nth-of-type(3) { grid-area: 7 / 8 / 11 / 10; }
+.shelf-collage > .shelf-sheet:nth-of-type(4) { grid-area: 7 / 5 / 12 / 8; }
+.shelf-ask { display: grid; justify-items: center; align-content: center; gap: var(--space-2); padding-block: var(--space-4); background: var(--color-brand-muted); text-align: center; }
+.shelf-ask h2 { max-width: 16em; margin: 0; font-size: var(--text-h3); line-height: 1.25; font-weight: 500; }
+.shelf-ask p { margin: 0; }
+.shelf-ask .shelf-button { align-self: auto; }
+.shelf-proof { display: grid; align-content: center; gap: var(--space-1); background: var(--color-on-fill-tint); }
+.shelf-proof p { margin: 0; }
+.shelf-proof .shelf-proof-figure { font-size: clamp(3.25rem, 2.5rem + 3vw, 5rem); line-height: 1; font-weight: 700; letter-spacing: -0.04em; color: var(--color-accent-on-dark); }
+.hero .shelf-proof .stat-source { color: var(--color-on-dark); }
+@media (min-width: 64rem) {
+  .shelf-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.52fr); grid-template-rows: auto 1fr; }
+  .shelf-head { grid-column: 1 / 3; padding: var(--space-1) var(--space-3) var(--space-4) 0; }
+  .shelf-head { flex-wrap: nowrap; }
+  .shelf-head h1 b { font-size: clamp(3.25rem, 0.5rem + 4.6vw, 4.75rem); }
+  .shelf-head h1 b + b { margin-left: 1.6em; }
+  .shelf-col { display: flex; flex-direction: column; gap: 0.75rem; }
+  .shelf-col--low { padding-top: var(--space-4); }
+  .shelf-tile { aspect-ratio: 4 / 5; }
+  .shelf-col--low > .shelf-tile { aspect-ratio: 1; }
+  .shelf-col--low > .shelf-tile:nth-child(2) { aspect-ratio: 4 / 5; }
+  .shelf-col > .shelf-tile:last-child { flex: 1 0 auto; }  /* the last tile takes up what's left, so the columns end together */
+  .shelf-col--wide { grid-column: 3; grid-row: 1 / 3; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; }
+  .shelf-feature { min-height: 46rem; }
+  .shelf-tile-body { padding: var(--space-3); }
+}
+.shelf-list { list-style: none; margin: 0; padding: 0; }
+.shelf-list li { display: grid; gap: var(--space-1) var(--space-4); padding-block: var(--space-3); border-top: 1px solid var(--color-border-input); }
+.shelf-list li:last-child { border-bottom: 1px solid var(--color-border-input); }
+.shelf-list p { margin: 0; }
+.shelf-list-kind { font-size: var(--text-small); font-weight: 600; color: var(--color-accent-text); }
+.shelf-list-kind small { display: block; font-size: var(--text-note); font-weight: 400; color: var(--color-muted); }
+.shelf-list h3 { margin: 0 0 0.25rem; font-size: var(--text-h4); }
+.shelf-list h3 a { color: var(--color-text); text-decoration: none; }
+.shelf-list h3 a:hover { color: var(--color-link); text-decoration: underline; }
+.shelf-list div p { max-width: 44rem; color: var(--color-muted); }
+.shelf-list-files { display: flex; gap: var(--space-1); }
+.shelf-list-files a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: 1rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-sm); font-size: var(--text-small); font-weight: 600; color: var(--color-text); text-decoration: none; }
+.shelf-list-files a:hover { border-color: var(--color-brand); color: var(--color-link); }
+@media (min-width: 48rem) { .shelf-list li { grid-template-columns: 11rem minmax(0, 1fr) auto; align-items: center; } }
+
+/* Resource cards (partials/resource-related.njk): one card per guide, a small drawn cover at the top (the hero's .doc-cover at card size,
    its band tinted per kind with --tone), then the kind, the title as a link over the whole card, one line, and the
    formats. Three to a row from 64rem. */
 .resource-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
@@ -5245,6 +5343,57 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .resource-card h3 a::after { content: ""; position: absolute; inset: 0; }  /* the whole card is the link */
 .resource-card-body p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 .resource-card-formats { margin-top: auto !important; padding-top: var(--space-2); color: var(--color-text) !important; font-weight: 500; }
+
+/* The article pattern every guide shares (partials/resource-brief.njk and resource-work.njk). "What the research says":
+   one drawn comparison (.study) beside three sourced findings (.findings), then one idea to try (.idea). The study's
+   bars are in proportion to their values (--w); .is-key marks the row the text is about in amber. With data-play-once
+   the bars grow from the left, one after another; at rest they show whole. */
+.research { display: grid; gap: var(--space-4) var(--space-5); }
+@media (min-width: 64rem) { .research { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; } }
+.study { margin: 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-section-alt); }
+@media (min-width: 64rem) { .study { position: sticky; top: calc(var(--sticky-top) + var(--space-3)); } }
+.study h3 { margin: 0 0 var(--space-3); font-size: var(--text-h4); line-height: 1.25; color: var(--color-dark); }
+.study ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+.study li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.4rem var(--space-2); }
+.study-label { font-size: var(--text-small); line-height: 1.35; color: var(--color-body); }
+.study b { font-size: var(--text-h4); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--color-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.study-track { grid-column: 1 / -1; height: 0.9rem; border-radius: var(--radius-pill); background: var(--color-bg); overflow: hidden; }
+.study-track > span { display: block; width: var(--w); min-width: 0.35rem; height: 100%; border-radius: var(--radius-pill); background: var(--color-brand-muted); transform-origin: left; }
+.study li.is-key .study-track > span { background: var(--color-amber); }
+.study figcaption { margin-top: var(--space-3); font-size: var(--text-note); line-height: 1.5; color: var(--color-muted); }
+.study.is-armed .study-track > span { transform: scaleX(0); }
+.study.is-armed.is-in .study-track > span { transform: none; transition: transform 0.8s var(--ease) calc(var(--i, 0) * 150ms); }
+.findings { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.findings li { display: grid; gap: 0.6rem var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--color-border-input); }
+@media (min-width: 48rem) { .findings li { grid-template-columns: 9.5rem minmax(0, 1fr); } .findings li > :not(.findings-figure) { grid-column: 2; } .findings-figure { grid-row: 1 / span 3; } }
+.findings p { margin: 0; line-height: 1.5; }
+.findings .findings-figure { font-size: var(--text-h3); line-height: 1.1; letter-spacing: -0.03em; color: var(--color-accent-text); font-variant-numeric: tabular-nums; }
+.findings-do { color: var(--color-muted); }
+.findings-do b { color: var(--color-text); font-weight: 600; }
+.findings .stat-source { font-size: var(--text-note); }
+:is(.study figcaption, .findings .stat-source) a { color: var(--color-accent-text); }
+.idea { margin-top: var(--space-4); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--color-dark); display: grid; gap: var(--space-1) var(--space-4); }
+@media (min-width: 64rem) { .idea { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); grid-template-rows: auto 1fr; } .idea > p:last-child { grid-column: 2; grid-row: 1 / span 2; } }
+.idea-label { margin: 0; font-size: var(--text-small); font-weight: 600; color: var(--color-amber); }
+.idea h3 { margin: 0; font-size: var(--text-h4); line-height: 1.25; color: var(--color-on-fill); }
+.idea > p:last-child { margin: 0; line-height: 1.6; color: var(--color-on-dark); }
+.rule-flow--fours { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+@media (min-width: 64rem) { .rule-flow--fours { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Self-check ("Test it on five records"): five real checkboxes that CSS counters add up, so no script runs and nothing
+   is stored. The score sits after the list in the source, as a counter only sees the boxes before it. */
+.self-check { counter-reset: self-check; display: grid; gap: var(--space-4) var(--space-5); }
+@media (min-width: 64rem) { .self-check { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; } }
+.self-check ol { list-style: none; margin: 0; padding: 0; }
+.self-check li { border-top: 1px solid var(--color-border-input); }
+.self-check li:last-child { border-bottom: 1px solid var(--color-border-input); }
+.self-check label { display: flex; gap: var(--space-2); padding: var(--space-2) 0; line-height: 1.5; color: var(--color-text); cursor: pointer; }
+.self-check input { flex: none; width: 1.4rem; height: 1.4rem; margin: 0.1rem 0 0; accent-color: var(--color-button); }
+.self-check input:checked { counter-increment: self-check; }
+.self-check-score { margin: 0 0 var(--space-2); font-size: var(--text-h3); line-height: 1; letter-spacing: -0.02em; color: var(--color-muted); }
+.self-check-score::before { content: counter(self-check); font-size: var(--text-stat-row); color: var(--color-accent-text); font-variant-numeric: tabular-nums; }
+.self-check dl { margin: 0; display: grid; gap: var(--space-2); }
+.self-check dt { font-weight: 600; color: var(--color-text); }
+.self-check dd { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 
 /* Checklist (/digital-inspection-program readiness, /reliability-engineering "What good looks like"): items with a
    drawn check box (icons/check-box.svg as a mask, in the accent), two columns from 48rem. Not interactive. */

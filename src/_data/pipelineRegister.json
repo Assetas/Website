@@ -17,8 +17,8 @@
   {
    "key": "gim",
    "name": "Gas transmission integrity management",
-   "scope": "49 CFR 192 subpart O",
-   "count": 18
+   "scope": "49 CFR 192 subpart O, 192.611",
+   "count": 21
   },
   {
    "key": "hlq",
@@ -46,7 +46,7 @@
   }
  ],
  "basisCounts": {
-  "Regulatory": 120,
+  "Regulatory": 123,
   "Standard": 2,
   "Guidance": 1,
   "Industry practice": 3
@@ -994,7 +994,7 @@
    "category": "Gas transmission integrity management",
    "topic": "High consequence area identification",
    "requirement": "Identify high consequence areas and document the method used",
-   "detail": "Use method (1) or (2) of the 192.903 definition and describe in the IM program which method applies to each portion of the system, including the potential impact radius where used. Potential impact radius is r = 0.69 × √(p × d²), in feet, with p the MAOP in psig and d the diameter in inches (0.69 is the factor for natural gas).",
+   "detail": "Use method (1) or (2) of the 192.903 definition and describe in the IM program which method applies to each portion of the system, including the potential impact radius where used. Potential impact radius is r = 0.69 × √(p × d²), in feet, with p the MAOP in psig and d the diameter in inches (0.69 is the factor for natural gas). Since March 16, 2026, any Class 3 segment whose MAOP is confirmed under 192.611(a)(4) is an HCA under either method.",
    "appliesTo": "Gas transmission pipelines",
    "timing": "At program development; reevaluate when conditions change",
    "record": "HCA identification documentation and PIR calculations",
@@ -1238,6 +1238,48 @@
    "record": "IM records set",
    "citation": "49 CFR 192.947",
    "url": "https://www.ecfr.gov/current/title-49/section-192.947",
+   "basis": "Regulatory"
+  },
+  {
+   "id": "GIM-19",
+   "group": "gim",
+   "category": "Gas transmission integrity management",
+   "topic": "Class location change",
+   "requirement": "Confirm or revise the MAOP when a segment's class location changes",
+   "detail": "Where hoop stress no longer fits the present class, confirm the MAOP from a prior 8-hour test (0.8, 0.667, or 0.555 times test pressure in Class 2, 3, or 4), reduce the pressure, retest under subpart J, or, for an eligible Class 3 segment, use the integrity management alternative in (a)(4). The confirmed MAOP may not exceed the one in place before the change.",
+   "appliesTo": "Gas transmission segments whose class location has changed",
+   "timing": "Within 24 months of the class location change",
+   "record": "Class location study, test records, and MAOP confirmation",
+   "citation": "49 CFR 192.609, 192.611(a), (b), (d)",
+   "url": "https://www.ecfr.gov/current/title-49/section-192.611",
+   "basis": "Regulatory"
+  },
+  {
+   "id": "GIM-20",
+   "group": "gim",
+   "category": "Gas transmission integrity management",
+   "topic": "Class 3 IM alternative: initial program",
+   "requirement": "Complete the initial requirements for an eligible Class 3 segment",
+   "detail": "Baseline assessment of the inspection area, with immediate and one-year conditions remediated; a subpart J test to at least 1.25 times MAOP; traceable, verifiable, and complete pipe records; rupture-mitigation valves on both sides; CP test stations no more than 1/2 mile apart; a depth of cover survey; a coating survey where triggered; and notice to PHMSA. Not eligible: bare pipe, wrinkle bends, lap-welded seams, a longitudinal joint factor below 1.0, or an in-service leak or rupture from cracking on the segment or on similar pipe within 5 miles.",
+   "appliesTo": "Eligible Class 3 segments (192.3) that can be assessed with an in-line tool; not gathering or distribution",
+   "timing": "By March 16, 2028, or within 24 months of the class location change, whichever is later",
+   "record": "Records of every action taken, kept for the life of the pipeline",
+   "citation": "49 CFR 192.3, 192.611(a)(4)(i), (iii), (v)",
+   "url": "https://www.ecfr.gov/current/title-49/section-192.611",
+   "basis": "Regulatory"
+  },
+  {
+   "id": "GIM-21",
+   "group": "gim",
+   "category": "Gas transmission integrity management",
+   "topic": "Class 3 IM alternative: recurring program",
+   "requirement": "Run the recurring surveys, patrols, and reassessments on the segment",
+   "detail": "Close interval survey at 5 ft spacing or less, current interrupted; right-of-way patrols; leakage surveys; class location study; gas quality limits of 3 percent CO₂, 7 lb of water per MMcf, and 1 grain of H₂S per 100 cubic feet; line markers within sight of each other, replaced within 30 days; shorted casings cleared within 1 year; crack examination whenever pipe is exposed and coating removed; and reassessment under subpart O. No direct assessment. After an in-service leak or rupture, the MAOP must be confirmed another way within 24 months.",
+   "appliesTo": "Class 3 segments with MAOP confirmed under 192.611(a)(4)",
+   "timing": "Close interval survey every 7 calendar years, 90 months at most; patrols monthly, 45 days at most; leakage surveys 4 times a year, 4½ months at most; class study each calendar year, 15 months at most",
+   "record": "Survey, patrol, leakage, and class study records, kept for the life of the pipeline",
+   "citation": "49 CFR 192.611(a)(4)(ii) to (vii)",
+   "url": "https://www.ecfr.gov/current/title-49/section-192.611",
    "basis": "Regulatory"
   },
   {
@@ -5577,6 +5619,12 @@
    "url": "https://www.puc.pa.gov/pipeline-safety/jurisdiction-regulations/",
    "supports": "Pennsylvania PUC jurisdiction over gathering, DEP well-site pipeline rules, and PA One Call.",
    "n": 28
+  },
+  {
+   "source": "Class location change final rule, 91 FR 1608 (January 14, 2026), corrected at 91 FR 31979",
+   "url": "https://www.federalregister.gov/citation/91-FR-1608",
+   "supports": "The integrity management alternative for eligible Class 3 segments in 192.611(a)(4), and the change to the 192.903 definition.",
+   "n": 29
   }
  ],
  "workbook": {
