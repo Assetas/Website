@@ -66,15 +66,20 @@ main .section, .page--spacious .section { padding-block: 26px !important; }
 main .section--flush-top { padding-top: 0 !important; }
 main .section--surface { background: none !important; }
 .page--spacious .section-head, .section-head { margin-bottom: 20px !important; }
+/* Guides: reserve 100px under each section heading, so it never ends a page alone. Chromium ignores break-after before a grid. */
+body:not(:has(.exhibit)) .section-head { padding-bottom: 120px !important; margin-bottom: -100px !important; }
+body:not(:has(.exhibit)) .section-head + * { margin-top: 0 !important; }  /* or its margin would add to the gap */
 main .section-head .headline-run, main .statement-panel-title { font-size: 30px !important; }
 .statement-panel { padding: 28px 32px !important; }
-h2, h3, summary, .section-head { break-after: avoid; }
+h2, h3, summary, .section-head { break-inside: avoid; break-after: avoid; }  /* a heading stays whole, and with what it introduces */
 li, tr, figure, .idea, .self-check, .resource-get, .formulas > li, .levels li, .register > details > summary, .faq details, .gantt, .mdt, .ci, .tile-map, .checklist li { break-inside: avoid; }
+.feature-runs > li::before { top: 0 !important; }  /* the amber tick sits 2px above its item, which would leave it on the page before */
 .register > details { break-inside: auto; }
 .register > details > summary::after, .faq summary::after { content: none !important; }
 .rule-table, .strategy-table, .formula-eq { overflow: visible !important; }
 .rule-table table, .strategy-table table { min-width: 0 !important; }
 .rule-table thead { display: table-header-group; }
+:is(.rule-table, .strategy-table) tbody:first-of-type tr:first-child { break-before: avoid; }  /* column headings never end a page without a row */
 .rule-table table, .strategy-table table { font-size: 14px !important; line-height: 1.4 !important; }
 .rule-table :is(th, td) { padding: 7px 10px !important; }
 figure.exhibit { break-inside: auto; margin-top: 28px !important; }
