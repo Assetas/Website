@@ -36,6 +36,7 @@
         { "label": "Reliability", "url": "/reliability", "icon": "menu/reliability.svg", "blurb": "Failure codes, RCM, and MTBF by model", "group": "Engineering" },
         { "label": "Well Integrity", "url": "/bradenhead", "icon": "menu/bradenhead.svg", "blurb": "Bradenhead tests on schedule, ready to file", "group": "Engineering" },
         { "label": "Health & Safety", "url": "/health-safety", "icon": "menu/health-safety.svg", "blurb": "Incidents recorded under OSHA 1904", "group": "Process safety & health" },
+        { "label": "Lockout/Tagout", "url": "/lockout-tagout", "icon": "menu/lockout.svg", "blurb": "Procedures and annual checks by machine", "group": "Process safety & health" },
         { "label": "Management of Change", "url": "/moc", "icon": "menu/moc.svg", "blurb": "Changes routed and approved under PSM", "group": "Process safety & health" },
         { "label": "Process Hazard Analysis", "url": "/pha", "icon": "menu/pha.svg", "blurb": "From session to closed recommendations", "group": "Process safety & health" },
         { "label": "Safety Equipment", "url": "/industrial-hygiene", "icon": "menu/safety-equipment.svg", "blurb": "Extinguishers and AEDs on schedule", "group": "Process safety & health" }

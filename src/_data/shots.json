@@ -824,5 +824,105 @@
         "< 0.5 µg/L"
       ]
     ]
+  },
+  "lockoutProcedure": {
+    "alt": "Energy control procedure LOTO-118 for high service pump P-3 at Cedar Flat Water Plant, current, with four energy sources to control: the 480 V motor at breaker MCC-2, the 120 V space heater at panel LP-1, water pressure at valves V-31 and V-32, and stored pressure at drain D-7. Verify by trying the start, then metering 0 V. The annual inspection is due March 4.",
+    "bar": "Energy control procedure · LOTO-118",
+    "title": "High service pump P-3",
+    "sub": "Cedar Flat Water Plant · 4 energy sources",
+    "pill": [
+      "Current",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Motor, 480 V",
+        "Breaker MCC-2"
+      ],
+      [
+        "Space heater, 120 V",
+        "Panel LP-1"
+      ],
+      [
+        "Water pressure",
+        "Valves V-31, V-32"
+      ],
+      [
+        "Stored pressure",
+        "Drain D-7"
+      ],
+      [
+        "Verify",
+        "Try start, meter 0 V",
+        "ok"
+      ],
+      [
+        "Annual inspection",
+        "Due Mar 4",
+        "now"
+      ]
+    ]
+  },
+  "lockoutIsolation": {
+    "alt": "Isolation points for high service pump P-3 at Cedar Flat Water Plant, four of four isolated, each with a photo: breaker MCC-2 open, panel LP-1 breaker 12 open, suction valve V-31 closed, and discharge valve V-32 closed.",
+    "bar": "Trek · Isolation points",
+    "title": "High service pump P-3",
+    "sub": "A photo on each point",
+    "pill": [
+      "4 of 4",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Breaker MCC-2",
+        "Open",
+        "ok"
+      ],
+      [
+        "Panel LP-1, breaker 12",
+        "Open",
+        "ok"
+      ],
+      [
+        "Suction valve V-31",
+        "Closed",
+        "ok"
+      ],
+      [
+        "Discharge valve V-32",
+        "Closed",
+        "ok"
+      ]
+    ]
+  },
+  "lockoutVerify": {
+    "alt": "Lockout record in Trek for high service pump P-3 at Cedar Flat Water Plant, captured offline and verified: two breakers and two valves locked at 8:12 AM, pressure released to 0 psi at drain D-7 at 8:19 AM, and the start tried at 8:23 AM with no start and 0 V on the meter.",
+    "bar": "Trek · Lockout record",
+    "title": "High service pump P-3",
+    "sub": "Cedar Flat Water Plant · Offline",
+    "pill": [
+      "Verified",
+      "ok"
+    ],
+    "steps": [
+      [
+        "Locks applied",
+        "2 breakers, 2 valves",
+        "8:12 AM",
+        "ok"
+      ],
+      [
+        "Pressure released",
+        "Drain D-7 at 0 psi",
+        "8:19 AM",
+        "ok"
+      ],
+      [
+        "Start tried",
+        "No start, 0 V on the meter",
+        "8:23 AM",
+        "ok"
+      ]
+    ]
   }
 }

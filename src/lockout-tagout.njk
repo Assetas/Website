@@ -1,0 +1,264 @@
+---
+layout: layouts/base.njk
+title: "Lockout/Tagout (LOTO) Software for 1910.147 | Assetas"
+description: "Lockout/tagout procedures on each machine under OSHA 1910.147: energy sources, isolation steps, group locks, training dates, and certified annual inspections."
+permalink: /lockout-tagout.html
+pageClass: page--spacious
+rail: true
+cta:
+  heading: "See one procedure go from lockout to annual inspection."
+  text: "Thirty minutes on your machines, procedures, and inspection dates."
+---
+{% from "partials/shot.njk" import shot %}
+{#- Lockout/Tagout program page (Program system), for maintenance and EHS leads at any site with machines to service:
+    water and wastewater, public works, defense installations, and data centers first. Order: poster hero with a drawn
+    procedure; rule strip; why Assetas (plain-card rail); why it matters (stat row); what the standard asks for (feature
+    runs in thirds); one lockout in five steps (approach); the four facts on the annual certification (the words row, on
+    the page's one gray band); sectors (icon runs, oil & gas last); Water Mission's story, as on /infrastructure; FAQ; closing band.
+    Sources, read Dec 25, 2026:
+    - 29 CFR 1910.147 on osha.gov: (a)(1)(ii) scope, (c)(4) procedures and the eight-condition note, (c)(6) periodic
+      inspection and its certification, (c)(7) training, (d) and (e) the sequence, (f)(2) outside personnel, (f)(3) group
+      lockout, (f)(4) shift changes. The rule sets no retention period for the certifications, so the page claims none.
+    - OSHA Fact Sheet DEP FS-3529, 12/2022: 120 fatalities, 50,000 injuries, 24 workdays; it also names 1910.333.
+    - 29 CFR 1910.269(d): power generation has its own lockout procedures, inspected at least annually.
+    - osha.gov/top10citedstandards, updated Oct 5, 2026: No. 3, preliminary, Oct 1, 2025 to Aug 31, 2026. Recheck when
+      the final list is out; /industrial-hygiene quotes the same list.
+    - osha.gov/stateplans: 22 plans cover private and public workers, 7 cover public workers only (29 in all).
+    Product facts restate /assets, /documents, /forms, /tasks, /workflows, and /trek. Assetas does not control or replace
+    a physical lock: keep the page saying so. The pump, plant, and times in the drawn cards are sample data.
+    Linked from the menu only: it is not one of the fourteen prebuilt programs counted in the menu and on /programs and
+    /pricing, so nothing here calls it prebuilt or an add-on. -#}
+<section class="hero hero--poster hero--product">
+  <div class="hero-bg" aria-hidden="true">
+    <img fetchpriority="high" src="/static/img/assets/statement-turbine.webp" srcset="/static/img/assets/statement-turbine-800.webp 800w, /static/img/assets/statement-turbine-1200.webp 1200w, /static/img/assets/statement-turbine.webp 1920w" sizes="100vw" width="1920" height="1080" alt="">
+  </div>
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Every machine with its own lockout procedure. <span>Every procedure inspected each year.</span></h1>
+    </div>
+    <div class="hero-visual">
+      {{ shot(shots.lockoutProcedure, "") }}
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container strip">
+    <h2>Lockout/tagout, mapped to the OSHA standard.</h2>
+    <ul class="tile-tags">
+      <li>OSHA ● 29 CFR 1910.147</li><li>OSHA ● 29 CFR 1910.333</li><li>OSHA ● 29 CFR 1910.269(d)</li><li>Annual inspection</li><li>Group lockout</li><li>Contractors</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Why Assetas as a plain-card rail (rail.js): arrows, keys, and mouse drag. -#}
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Why Assetas for lockout/tagout">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">The procedure sits on the machine it isolates. <span>Lockout/tagout software on one asset record.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="rail-track" tabindex="0">
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Found at the machine</h3>
+          <p>Scan the machine's QR code to open its record and procedure.</p>
+          <a class="rail-card-go" href="/assets"><span class="visually-hidden">Explore Assets</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Each step on record</h3>
+          <p>Isolation points, photos, and signatures, captured in order on one form.</p>
+          <a class="rail-card-go" href="/forms"><span class="visually-hidden">Explore Smart Forms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Inspections on schedule</h3>
+          <p>Each annual inspection opens as a task, and escalates before it's late.</p>
+          <a class="rail-card-go" href="/tasks"><span class="visually-hidden">See Tasks</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/moc.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Current after a change</h3>
+          <p>A new motor or valve sends the procedure back for review.</p>
+          <a class="rail-card-go" href="/moc"><span class="visually-hidden">See Management of Change</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+        <article class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/disconnected.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Works below grade</h3>
+          <p>Procedures and forms open offline in the vault, then sync.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Lockout protects the people who service machines. <span>OSHA estimates what compliance prevents.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">120</p><p>deaths prevented each year by complying with the standard</p><p class="stat-source">OSHA Fact Sheet 3529, December 2022</p></li>
+      <li><p class="stat">50,000</p><p>injuries prevented each year by complying with the standard</p><p class="stat-source">OSHA Fact Sheet 3529, December 2022</p></li>
+      <li><p class="stat">24 days</p><p>of work lost, on average, after a hazardous energy injury</p><p class="stat-source">OSHA Fact Sheet 3529, December 2022</p></li>
+      <li><p class="stat">No. 3</p><p>on OSHA's most-cited standards, fiscal year 2026 (preliminary)</p><p class="stat-source">OSHA, 29 CFR 1910.147</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Six things the standard asks for. <span>Each one is a record on the machine or the person.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>A written procedure</h3><p>Steps to shut down, isolate, secure, and test the machine. 1910.147(c)(4).</p></li>
+      <li><h3>An annual inspection</h3><p>Done by an authorized employee other than the one using the procedure. 1910.147(c)(6).</p></li>
+      <li><h3>Training on file</h3><p>Each employee's name and training dates, kept up to date. 1910.147(c)(7).</p></li>
+      <li><h3>Group lockout</h3><p>One employee in charge, and a personal lock for each worker. 1910.147(f)(3).</p></li>
+      <li><h3>Contractors</h3><p>You and the contractor share your lockout procedures with each other. 1910.147(f)(2).</p></li>
+      <li><h3>Shift changes</h3><p>Lockout handed from one shift to the next without a break. 1910.147(f)(4).</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- The order of 1910.147(d) and (e): prepare, shut down, isolate, apply devices, release stored energy, verify, restore. -#}
+    <div class="approach approach--tight">
+      <div class="approach-lead">
+        <img class="approach-photo" src="/static/img/industry/sector-municipalities.webp" width="1170" height="876" loading="lazy" alt="">
+        <h2 class="headline-run">One lockout in five steps. <span>Prepare, isolate, lock, verify, restore.</span></h2>
+        <a class="text-action" href="/forms">Explore Smart Forms</a>
+      </div>
+      <ol class="approach-steps">
+        <li class="approach-step" style="--i: 0">
+          <div class="approach-step-head"><span class="approach-num">1</span><h3>Prepare. <span>Read every energy source before shutdown.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/documents.svg' | url }})"></span></div>
+        </li>
+        <li class="approach-step" style="--i: 1">
+          <div class="approach-step-head"><span class="approach-num">2</span><h3>Isolate. <span>Each breaker and valve, with its photo.</span></h3></div>
+          <div class="approach-art">{{ shot(shots.lockoutIsolation) }}</div>
+        </li>
+        <li class="approach-step" style="--i: 2">
+          <div class="approach-step-head"><span class="approach-num">3</span><h3>Lock and tag. <span>Every device names the worker who applied it.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/lockout.svg' | url }})"></span></div>
+        </li>
+        <li class="approach-step" style="--i: 3">
+          <div class="approach-step-head"><span class="approach-num">4</span><h3>Verify. <span>Release stored energy, then try the start.</span></h3></div>
+          <div class="approach-art">{{ shot(shots.lockoutVerify) }}</div>
+        </li>
+        <li class="approach-step" style="--i: 4">
+          <div class="approach-step-head"><span class="approach-num">5</span><h3>Restore. <span>Clear the area, remove the locks, and tell the crew.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/check-box.svg' | url }})"></span></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Four facts certify the annual inspection. <span>The standard names them, and one form captures them.</span></h2>
+    </div>
+    {#- The words row (.stat-row--spectrum.stat-row--formats, as on /workflows): words, not stats. The four are 1910.147(c)(6)(ii)'s. -#}
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
+      <li><p class="stat-word">Machine</p><p>The equipment the procedure was used on, from the registry.</p></li>
+      <li><p class="stat-word">Date</p><p>The day of the inspection, timestamped in Trek.</p></li>
+      <li><p class="stat-word">Employees</p><p>Everyone included in the inspection, by name.</p></li>
+      <li><p class="stat-word">Inspector</p><p>The person who performed it, with a signature.</p></li>
+    </ul>
+    <p><a class="text-action" href="/reporting">See Reporting</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">For every crew that services a machine. <span>Treatment plants, public works, bases, and data centers.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/water-reliability.svg' | url }})" aria-hidden="true"></span><h3>Water &amp; wastewater</h3><p>Pumps, mixers, and blowers at <a class="text-link" href="/infrastructure">treatment plants</a> and lift stations.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works</h3><p>Compactors, conveyors, and balers across <a class="text-link" href="/municipality">city and county</a> yards.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p>Boilers, air handlers, and hangar doors, building by building, on <a class="text-link" href="/defense">one registry</a>.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Data centers</h3><p>Chillers, pumps, and generators, serviced by your crew or a <a class="text-link" href="/tasks">contractor</a>.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/work.svg' | url }})" aria-hidden="true"></span><h3>Transit &amp; fleet shops</h3><p>Escalators, vehicle lifts, and wash systems on the same <a class="text-link" href="/work">maintenance plan</a>.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span><h3>Gas plants</h3><p>Compressors and pumps, beside their <a class="text-link" href="/moc">MOC</a> and <a class="text-link" href="/pha">PHA</a> records.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    {#- Water Mission, word for word as on /infrastructure. It speaks to the registry, not to lockout: keep the head saying so. -#}
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">A registry that holds every machine. <span>Water Mission runs its safe-water systems on Assetas.</span></h2>
+    </div>
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“Assetas allows us to see the status of every system <em>in real time</em>, whether it's running, offline, or needs maintenance.”</blockquote>
+          <figcaption>George Greene IV, PE, CEO, Water Mission</figcaption>
+        </div>
+      </figure>
+      <div>
+        <p class="story-stats-label">Water Mission on Assetas: safe-water systems in 57 countries</p>
+        <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+          <li><p class="stat">34,632</p><p>maintainable assets</p></li>
+          <li><p class="stat">2,700</p><p>projects</p></li>
+          <li><p class="stat">57</p><p>countries</p></li>
+        </ul>
+        <p class="chapter-links"><a class="text-action" href="/water-mission-case-study">Read the Water Mission story</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What maintenance and safety leads ask. <span>The short answers.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Does every machine need a written procedure?</summary>
+        <div><p>Yes, unless it meets all eight conditions in the note to 1910.147(c)(4)(i). A single energy source is one of them.</p></div>
+      </details>
+      <details>
+        <summary>Can we bring the procedures we have?</summary>
+        <div><p>Yes. File each one on its machine, or upload it and let AI build the <a class="text-link" href="/forms">Smart Form</a>.</p></div>
+      </details>
+      <details>
+        <summary>Does Assetas replace the physical lock?</summary>
+        <div><p>No. The lock, the tag, and the test stay at the machine. Assetas keeps the procedure, the steps taken, and the inspections.</p></div>
+      </details>
+      <details>
+        <summary>Does OSHA cover city and county crews?</summary>
+        <div><p>Yes, in the 29 states and territories with an OSHA-approved State Plan. Federal OSHA doesn't cover state and local government workers elsewhere.</p></div>
+      </details>
+      <details>
+        <summary>Which work falls outside 1910.147?</summary>
+        <div><p>Construction, maritime, agriculture, electric utility installations, and oil and gas well drilling and servicing. Power generation follows 1910.269(d).</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero Trust controls, encryption, SSO with MFA, and audit logs. <a href="/security">See security &amp; data residency</a>.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}
