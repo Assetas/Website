@@ -5455,9 +5455,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .mdt.is-armed.is-in .mdt-seg { opacity: 1; transform: none; transition: opacity 0.5s var(--ease) calc(var(--i, 0) * 250ms), transform 0.5s var(--ease) calc(var(--i, 0) * 250ms); }
 
 /* Uptime timeline (.uptime, /reliability-engineering): one unit's running and down hours to scale (--h, hours), brackets
-   above for MTBF and MTBM, and the outage opened up below in the downtime bar's own segments (.mdt-bar). .uptime-terms
+   above for MTBF and MTBM, and a tag below on each stop in the color of its band. .uptime-zoom opens the outage up in
+   the downtime bar's own segments (.mdt-bar), on hashed gray fanning out from the outage's bands to a panel --w wide,
+   narrower than the timeline so it reads as a close-up; .uptime-note heads the panel. .uptime-terms
    then works out each acronym from the same hours, three to a row, so the third column holds the two availabilities.
-   Phones: the outage's segments keep only their hours, and .uptime-legend names them. data-play-once: the hours fill
+   Below 64rem the outage's segments keep only their hours, and .uptime-legend names them. data-play-once: the hours fill
    left to right. The hours total 1,000, which .uptime-span--all and .uptime-zoom rely on (946 and 54). */
 .uptime { margin: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
 .uptime p { margin: 0; }
@@ -5473,21 +5475,34 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .uptime-run { display: grid; place-items: center; background: var(--color-arc); color: var(--color-text); font-size: var(--text-small); font-weight: 600; }
 .uptime-bar > .uptime-stop { min-width: 4px; }
 .uptime-down { background: linear-gradient(90deg, var(--color-dark) 0 11.1%, var(--color-brand-muted) 11.1% 37%, var(--color-amber) 37% 88.9%, var(--color-brand) 88.9%); }  /* the bar below, in small */
-.uptime-zoom { position: relative; height: 4.5rem; font-size: var(--text-label); font-weight: 600; color: var(--color-text); }
-.uptime-zoom::before { content: ""; position: absolute; inset: 0; background: var(--color-surface); clip-path: polygon(94.6% 0, 100% 0, 100% 100%, 0 100%); }
-.uptime-zoom > span { position: absolute; line-height: 1.3; }
-.uptime-planned { top: 0.35rem; left: 47.3%; transform: translateX(-50%); }
-.uptime-failed { bottom: 0.5rem; right: 0.75rem; }
-.uptime .mdt-bar { border-radius: 0 0 var(--radius) var(--radius); }
-.uptime .mdt-seg { gap: 0.3rem; }
+.uptime-zoom { --w: 88%; --fan: 5.25rem; --pad: 0.6rem; position: relative; z-index: 0; padding: var(--fan) var(--pad) var(--pad) calc(100% - var(--w) + var(--pad)); }
+.uptime-zoom::before, .uptime-zoom::after { content: ""; position: absolute; inset: 0; z-index: -1; clip-path: polygon(94.6% 0, 100% 0, 100% 100%, calc(100% - var(--w)) 100%, calc(100% - var(--w)) calc(var(--fan) - var(--pad))); }
+.uptime-zoom::before { background: var(--color-line-gray); }  /* the outline, 1.5px showing around the hashed layer */
+.uptime-zoom::after { background: repeating-linear-gradient(135deg, var(--color-chart) 0 1.5px, var(--color-mist) 1.5px 9px); clip-path: polygon(calc(94.6% + 1.5px) 1.5px, calc(100% - 1.5px) 1.5px, calc(100% - 1.5px) calc(100% - 1.5px), calc(100% - var(--w) + 1.5px) calc(100% - 1.5px), calc(100% - var(--w) + 1.5px) calc(var(--fan) - var(--pad) + 1.5px)); }
+.uptime-tag { position: absolute; top: 0.6rem; padding: 0.2rem 0.6rem; border-radius: var(--radius-sm); background: var(--tag); color: var(--color-on-fill); font-size: var(--text-label); font-weight: 600; line-height: 1.4; white-space: nowrap; }
+.uptime-tag::before { content: ""; position: absolute; bottom: 100%; left: var(--at, 50%); translate: -50% 0; border: 0.4rem solid transparent; border-top: 0; border-bottom-color: var(--tag); }  /* points at its band */
+.uptime-tag--planned { --tag: var(--color-brand); --at: 89%; left: 47.3%; translate: -89% 0; }  /* left of its band on narrow screens, clear of the failure tag */
+.uptime-tag--failed { --tag: var(--color-dark); --at: 89%; left: 94.9%; translate: -89% 0; }  /* on the first band, where the failure starts */
+@media (max-width: 26rem) { .uptime-tag { padding-inline: 0.25rem; font-size: var(--text-mock); } }
+.uptime p.uptime-note { width: fit-content; margin-bottom: 0.5rem; padding: 0.15rem 0.5rem; border-radius: var(--radius-sm); background: var(--color-mist); font-size: var(--text-label); line-height: 1.4; color: var(--color-body); }  /* plain gray behind the words, clear of the hash lines */
+.uptime-note b { color: var(--color-text); }
+.uptime .mdt-bar { height: 2.75rem; }
+.uptime .mdt-seg { gap: 0.3rem; padding-inline: 0.15rem; align-items: center; }
+.uptime .mdt-seg > span { text-wrap: balance; }
 .uptime .mdt-seg em { font-style: normal; }
+.uptime .mdt-seg b, .uptime .mdt-seg em { display: none; }
 .uptime sub { line-height: 0; }
-.uptime-legend { display: none; }
-@media (max-width: 47.99rem) {
-  .uptime .mdt-bar { height: 2.75rem; }
-  .uptime .mdt-seg { padding-inline: 0.3rem; align-items: center; }
-  .uptime .mdt-seg b, .uptime .mdt-seg em { display: none; }
-  .uptime-legend { display: grid; grid-template-columns: 1fr 1fr; margin-top: var(--space-2); }
+.uptime-legend { grid-template-columns: 1fr 1fr; margin-top: var(--space-2); }
+@media (min-width: 64rem) {
+  .uptime-zoom { --w: 64%; --pad: 0.75rem; }
+  .uptime-tag--planned { --at: 50%; translate: -50% 0; }
+  .uptime-tag--failed { --at: 66%; translate: -66% 0; }
+  .uptime p.uptime-note { font-size: var(--text-small); }
+  .uptime .mdt-bar { height: 5rem; }
+  .uptime .mdt-seg { padding-inline: 0.5rem; align-items: flex-start; }
+  .uptime .mdt-seg b { display: block; }
+  .uptime .mdt-seg em { display: inline; }
+  .uptime-legend { display: none; }
 }
 .uptime-terms { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; }
 @media (min-width: 48rem) { .uptime-terms { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
