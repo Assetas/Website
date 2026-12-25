@@ -25,18 +25,20 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Different rules. The same gaps to close. <span>Every sector we serve starts here.</span></h2>
-    </div>
-    {#- The gaps every sector shares, as plain cards (auto-advancing), each linked to the module that closes it. -#}
-    <div class="rail rail--plain" role="group" aria-label="The gaps every sector shares" data-rail-auto="4">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    {#- The gaps every sector shares, as plain cards, each linked to the module that closes it. -#}
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="The gaps every sector shares">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Different rules. The same gaps to close. <span>Every sector we serve starts here.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -126,15 +128,15 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Capture it in the field. <span>On a phone or tablet, even offline.</span></h3></div>
-          {{ shot(shots.offlineCapture, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.offlineCapture) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Keep it on the asset. <span>Sensor tags, inspections, work orders, and permits.</span></h3></div>
-          {{ shot(shots.oneDataModel, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.oneDataModel) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>File it to your rules. <span>Each sector has its own rule set.</span></h3></div>
-          {{ shot(shots.sectors, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.sectors) }}</div>
         </li>
       </ol>
     </div>
@@ -229,18 +231,20 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">In our clients' words. <span>What changed for them.</span></h2>
-    </div>
     {#- Client quotes (.rail--quotes), one per sector: keep the first two in step with home, whose third slide is another client. -#}
     <div class="rail rail--quotes" role="group" aria-label="Client stories">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Next story">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">In our clients' words. <span>What changed for them.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Previous story">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Next story">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <figure class="quote-slide" id="story-air-force">

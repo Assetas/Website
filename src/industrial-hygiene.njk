@@ -35,18 +35,20 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every unit ready when the crew reaches for it. <span>Safety equipment inspection and calibration in one registry.</span></h2>
-    </div>
-    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
-    <div class="rail rail--plain" role="group" aria-label="Why Assetas for safety equipment" data-rail-auto="4">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    {#- Why Assetas as a plain-card rail (rail.js): arrows, keys, and mouse drag. -#}
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Why Assetas for safety equipment">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Every unit ready when the crew reaches for it. <span>Safety equipment inspection and calibration in one registry.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -119,8 +121,8 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">A failed test takes the unit out of service. <span>And assigns the repair.</span></h2>
     </div>
-    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--formats.stat-row--start, as on /workflows): words, not stats. -#}
-    <ul class="stat-row stat-row--formats stat-row--start">
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--spectrum.stat-row--formats, as on /workflows): words, not stats. -#}
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Trigger</p><p>A failed bump test or calibration, from Trek or a docking station.</p></li>
       <li><p class="stat-word">Condition</p><p>Unit type, site, or the person the unit is assigned to.</p></li>
       <li><p class="stat-word">Action</p><p>Status set to Out of Service, the repair assigned, and the owner notified.</p></li>
@@ -175,7 +177,7 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
       <h2 class="headline-run">What industrial hygienists ask. <span>The short answers.</span></h2>
     </div>

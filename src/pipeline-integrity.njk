@@ -10,10 +10,10 @@ cta:
   text: "Thirty minutes on your components and their intervals."
 ---
 {#- Pipeline integrity program page (Program system), for pipeline and corrosion engineers at gathering and
-    transmission operators. Order: poster hero; rule strip; why Assetas (plain-card rail, auto-advancing); the intervals
+    transmission operators. Order: poster hero; rule strip; why Assetas (plain-card rail); the intervals
     (stat row); the components, one per card (case rail with tabs; the stand-in photos wait for real screens); the
     deficiency workflow (rule anatomy, the words row as on /workflows, on the page's one gray band); records for the life of the
-    line (split with a photo); the register panel (Resources); FAQ (stacking cards, .faq-split); closing band. Intervals and the remedial-action clock
+    line (split with a photo); the register panel (Resources); FAQ (.faq-split); closing band. Intervals and the remedial-action clock
     checked against the eCFR (49 CFR 192.465, 192.481, 192.491, 192.745, 195.420, 195.573, 195.589) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product">
   <div class="hero-bg" aria-hidden="true">
@@ -40,18 +40,20 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every component inside its interval. <span>Pipeline integrity software built on PHMSA's intervals.</span></h2>
-    </div>
-    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
-    <div class="rail rail--plain" role="group" aria-label="Why Assetas for pipeline integrity" data-rail-auto="4">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    {#- Why Assetas as a plain-card rail (rail.js): arrows, keys, and mouse drag. -#}
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Why Assetas for pipeline integrity">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Every component inside its interval. <span>Pipeline integrity software built on PHMSA's intervals.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -153,9 +155,9 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">A low reading becomes a repair. <span>With its deadline tracked.</span></h2>
     </div>
-    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--formats.stat-row--start, as on /workflows): words, not stats, as on /industrial-hygiene. The
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--spectrum.stat-row--formats, as on /workflows): words, not stats, as on /industrial-hygiene. The
         6-month plan and 15-month completion are 192.465(d), onshore gas transmission only. -#}
-    <ul class="stat-row stat-row--formats stat-row--start">
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Trigger</p><p>A potential less negative than your criterion, or a rectifier out of range.</p></li>
       <li><p class="stat-word">Condition</p><p>Line type, segment, or test station. Gas transmission plans and permits are due in 6 months.</p></li>
       <li><p class="stat-word">Action</p><p>A repair task, the corrosion engineer notified, and a retest scheduled.</p></li>
@@ -206,29 +208,28 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">What corrosion engineers ask. <span>The short answers.</span></h2>
     </div>
-    {#- Stacking cards (.faq-stack in main.css), as on /telemetry: every answer open. -#}
-    <ol class="faq-stack">
-      <li class="faq-card" style="--i: 0">
-        <h3>Does this cover gathering lines?</h3>
-        <p>Yes. Gathering, transmission, and hazardous liquid lines share one registry, each with its own requirements.</p>
-      </li>
-      <li class="faq-card" style="--i: 1">
-        <h3>Is this an integrity management program?</h3>
-        <p>Assetas holds the inspection and test records. Your threat assessment and risk model stay yours.</p>
-      </li>
-      <li class="faq-card" style="--i: 2">
-        <h3>Can we load components from GIS or alignment sheets?</h3>
-        <p>Yes. Bring an export, and we'll show you how it maps.</p>
-      </li>
-      <li class="faq-card" style="--i: 3">
-        <h3>Can our CP contractor's survey data come in?</h3>
-        <p>Yes. They can capture readings in Trek, or send a survey export.</p>
-      </li>
-      <li class="faq-card" style="--i: 4">
-        <h3>What will our IT team need to review?</h3>
-        <p>Assetas runs on Microsoft Azure with Zero Trust controls, encryption, SSO with MFA, and audit logs. <a href="/security">See security &amp; data residency</a>.</p>
-      </li>
-    </ol>
+    <div class="faq">
+      <details>
+        <summary>Does this cover gathering lines?</summary>
+        <div><p>Yes. Gathering, transmission, and hazardous liquid lines share one registry, each with its own requirements.</p></div>
+      </details>
+      <details>
+        <summary>Is this an integrity management program?</summary>
+        <div><p>Assetas holds the inspection and test records. Your threat assessment and risk model stay yours.</p></div>
+      </details>
+      <details>
+        <summary>Can we load components from GIS or alignment sheets?</summary>
+        <div><p>Yes. Bring an export, and we'll show you how it maps.</p></div>
+      </details>
+      <details>
+        <summary>Can our CP contractor's survey data come in?</summary>
+        <div><p>Yes. They can capture readings in Trek, or send a survey export.</p></div>
+      </details>
+      <details>
+        <summary>What will our IT team need to review?</summary>
+        <div><p>Assetas runs on Microsoft Azure with Zero Trust controls, encryption, SSO with MFA, and audit logs. <a href="/security">See security &amp; data residency</a>.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 

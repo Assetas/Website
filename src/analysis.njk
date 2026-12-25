@@ -142,28 +142,35 @@ cta:
 
 <section class="section">
   <div class="container">
-    {#- Sampling workflow, in the approach block (as /pha and /ghg) as text-only steps (.approach--text), with no lead photo yet. The steps are the workflow
+    {#- Sampling workflow, in the approach block (as /pha and /ghg) over a lab photo (Unsplash photo-1583912372325-0c5be28e3590, shared with /remediation), a screen
+        or picture per step: the outfall monitoring task on /tasks, then in Trek, and its outfall photo. The steps are the workflow
         Assetas gave for this page: pre-drill surface water sampling from the requirement to the lab result. -#}
-    <div class="approach approach--tight approach--text">
+    <div class="approach approach--tight">
       <div class="approach-lead">
+        <img class="approach-photo" src="/static/img/remediation/stand-in-analytical-lab.webp" width="1200" height="750" loading="lazy" alt="">
         <h2 class="headline-run">From the requirement to the lab report. <span>Pre-drill water sampling as one workflow.</span></h2>
         <a class="text-action" href="/workflows">See Workflows</a>
       </div>
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>The requirement goes on the calendar. <span>On the <a class="text-link" href="/compliance">compliance calendar</a> before the rig arrives.</span></h3></div>
+          <div class="approach-art approach-art--screen"><img src="/static/img/home/flow/compliance-requirement.webp" srcset="/static/img/home/flow/compliance-requirement-800.webp 800w, /static/img/home/flow/compliance-requirement.webp 1504w" sizes="(max-width: 47.99rem) 70vw, 416px" width="1504" height="1499" loading="lazy" alt="Requirement I.A.1. Condensate tank batteries eligibility: an operational limit from 2025-07-23, with one limit, a rolling 12-month VOC total of at most 4.20 tons a year that opens a corrective action task, and two associated assets."></div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>A task goes to the sampler. <span>One <a class="text-link" href="/tasks">task</a> per sampling point, with a due date.</span></h3></div>
+          <div class="approach-art approach-art--screen"><img src="/static/img/tasks/task-outfall-monitoring.webp" width="848" height="1080" loading="lazy" alt="An inspection task in Assetas, conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, normal priority, in progress, due 2026-12-03, with the Stormwater Construction Inspection form attached, the Manager, Environmental Services (a contractor) as reviewer, and Roberts, Jane (staff) as primary assignee."></div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>The field data goes on the task. <span>Location, time, pH, and turbidity, in <a class="text-link" href="/trek">Trek</a>.</span></h3></div>
+          <div class="approach-art approach-art--screen"><img src="/static/img/trek/shift-task.webp" width="760" height="1417" loading="lazy" alt="Trek task: conduct monthly wet bacterial monitoring at Valencia WRP Outfall 100, due 12/3/2026, normal priority, in progress, an inspection 830 miles away, with the Manager, Environmental Services as reviewer and Roberts, Jane as primary assignee, its Stormwater Construction Inspection form to fill out, a photo button, and a Close out task button."></div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Every grab gets its sample ID. <span>Trek labels it and keeps its chain of custody.</span></h3></div>
+          <figure class="shot-slot shot-slot--photo"><img src="/static/img/trek/shift-outfall-photo.webp" width="760" height="570" loading="lazy" alt="Water discharging from a concrete stormwater outfall into a stream after a storm, below a chain-link fence."></figure>
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>The lab result joins the field record. <span>The sample ID links them.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/testing.svg' | url }})"></span></div>
         </li>
       </ol>
     </div>
@@ -176,18 +183,18 @@ cta:
       <h2 class="headline-run">Sample once, use the result everywhere. <span>Every team reads the same numbers.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/pipeline-integrity.svg' | url }})" aria-hidden="true"></span><h3>Custody transfer and leak detection</h3><p>GC compositions checked against the pipeline's quality spec.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/emissions.svg' | url }})" aria-hidden="true"></span><h3>Emissions calculations</h3><p>Mole fractions go into each <a class="text-link" href="/emissions">emissions</a> calculation, traceable to the sample.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/pha.svg' | url }})" aria-hidden="true"></span><h3>Process safety</h3><p>Composition and H2S content for the <a class="text-link" href="/pha">PHA</a> team.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Environmental monitoring</h3><p>Results checked against the <a class="text-link" href="/compliance">permit limit</a> as they arrive.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/tasks.svg' | url }})" aria-hidden="true"></span><h3>Follow-up work</h3><p>An exceedance opens a <a class="text-link" href="/tasks">task</a> to resample or correct.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span><h3>Reports and the API</h3><p>Trend results in <a class="text-link" href="/reporting">Reporting</a>, or pull them over the <a class="text-link" href="/data-integration">API</a>.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/pipeline-integrity.svg' | url }})" aria-hidden="true"></span><h3>Custody transfer and leak detection</h3><p>GC compositions checked against the pipeline's quality spec.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/emissions.svg' | url }})" aria-hidden="true"></span><h3>Emissions calculations</h3><p>Mole fractions go into each <a class="text-link" href="/emissions">emissions</a> calculation, traceable to the sample.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/pha.svg' | url }})" aria-hidden="true"></span><h3>Process safety</h3><p>Composition and H2S content for the <a class="text-link" href="/pha">PHA</a> team.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Environmental monitoring</h3><p>Results checked against the <a class="text-link" href="/compliance">permit limit</a> as they arrive.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/tasks.svg' | url }})" aria-hidden="true"></span><h3>Follow-up work</h3><p>An exceedance opens a <a class="text-link" href="/tasks">task</a> to resample or correct.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span><h3>Reports and the API</h3><p>Trend results in <a class="text-link" href="/reporting">Reporting</a>, or pull them over the <a class="text-link" href="/data-integration">API</a>.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     {#- FAQ for search depth: every answer restates this page, /ghg, /remediation, /pricing or the API document. -#}
     <div class="section-head section-head--run">
       <h2 class="headline-run">What environmental managers ask. <span>How samples, results, and lab reports are kept.</span></h2>

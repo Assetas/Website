@@ -17,8 +17,8 @@ cta:
     The schedule hero (headline beside the My Tasks screen, over a planner's board that keeps drawing itself in, with a pause button); what a
     task carries, led by the problem (three runs, on the page's one gray band); six kinds of task (the /forms
     horizontal stack, .hstack); where tasks come from, linked to each source's page; the planner's features (plain
-    rail); the same task in other sectors, each linked to its page; the outcome (a sourced client figure) over two
-    client stories (the /assets carousel); FAQ; the closing band. The product screens are from the demo account, shared with home's film (img/home/flow);
+    rail); the same task in other sectors, each linked to its page; the outcome (a sourced client figure beside
+    the /spcc hero photo) over two client stories (the /assets carousel); FAQ; the closing band. The product screens are from the demo account, shared with home's film (img/home/flow);
     re-export them together. The escalation and handoff cards are /workflows' drawn cards (img/workflows). -#}
 <section class="hero hero--light hero--schedule" data-loop>
   {% include "partials/hero-schedule.njk" %}
@@ -56,9 +56,6 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every kind of work, one task record. <span>Maintenance, compliance, and inspections, handled the same way.</span></h2>
-    </div>
     {#- The /forms horizontal stack (.hstack in main.css, static/js/hstack.js), each stage in its own tones, amber for the
         escalation. Real screens from the demo account (img/tasks, imported 848 px wide; Trek 555), except panel 1,
         the hero's My Tasks screen, and panel 5, /workflows' drawn escalation card (sample data). Panel 4 is a
@@ -66,13 +63,18 @@ cta:
         slides in and pans down. .hstack--screens widens and outlines the screens; the tall task screens (--pan) pan
         down and back; the Trek phone stays still. Every moving panel takes data-loop for a pause button. -#}
     <div class="hstack hstack--screens" role="group" aria-label="Kinds of tasks in Assetas">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-hstack="prev" aria-label="Previous task">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-hstack="next" aria-label="Next task">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Every kind of work, one task record. <span>Maintenance, compliance, and inspections, handled the same way.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-hstack="prev" aria-label="Previous task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-hstack="next" aria-label="Next task">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <ol class="hstack-track" tabindex="0">
         <li class="hstack-slide" style="--tone-a: var(--color-dark); --tone-b: var(--color-brand-muted)">
@@ -129,31 +131,33 @@ cta:
     {#- Each source in the words its own page uses; keep them in step with /workflows, /compliance, /bradenhead and
         /telemetry. -#}
     <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Preventive schedules</h3><p>Preventive work opens on each asset as it comes due.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span><h3>Inspection findings</h3><p>A failed <a class="text-link" href="/forms">Smart Form</a> answer opens its corrective action.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Permit limits</h3><p>Exceeding a <a class="text-link" href="/compliance">permit requirement</a> opens a corrective action.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span><h3>Agency deadlines</h3><p>ECMC Form 17, due 10 days after a <a class="text-link" href="/bradenhead">bradenhead test</a>, gets an owner.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Sensor alarms</h3><p>A vibration alarm opens work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>Rules and escalation</h3><p><a class="text-link" href="/workflows">Workflow Automation</a> routes each task and escalates it near the due date.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Preventive schedules</h3><p>Preventive work opens on each asset as it comes due.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span><h3>Inspection findings</h3><p>A failed <a class="text-link" href="/forms">Smart Form</a> answer opens its corrective action.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span><h3>Permit limits</h3><p>Exceeding a <a class="text-link" href="/compliance">permit requirement</a> opens a corrective action.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span><h3>Agency deadlines</h3><p>ECMC Form 17, due 10 days after a <a class="text-link" href="/bradenhead">bradenhead test</a>, gets an owner.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Sensor alarms</h3><p>A vibration alarm opens work on the asset that <a class="text-link" href="/telemetry">raised it</a>.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>Rules and escalation</h3><p><a class="text-link" href="/workflows">Workflow Automation</a> routes each task and escalates it near the due date.</p></li>
     </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Built for the people who plan the work. <span>Planners, supervisors, and contractors.</span></h2>
-    </div>
     {#- Feature cards in home's plain rail (.rail--plain, rail.js): the planner's side of tasks. A card links only where
         a page shows the feature. -#}
-    <div class="rail rail--plain" role="group" aria-label="Tasks features">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Tasks features">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Built for the people who plan the work. <span>Planners, supervisors, and contractors.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -214,12 +218,12 @@ cta:
     {#- One example per sector, each in the words its own page uses: /municipality, /defense, /infrastructure,
         /stormwater, /industrial-hygiene, /spcc. Keep them in step. Oil & gas last: the outcome and first story below are already its. -#}
     <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works fleets</h3><p>Mileage, engine hours, and alarms open <a class="text-link" href="/municipality">fleet work orders</a>.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">DPW service orders</a>, from routine PM to emergency repair.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Treatment plants &amp; substations</h3><p>Run hours open the <a class="text-link" href="/infrastructure">preventive work order</a>. An alarm opens a condition-based one.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p><a class="text-link" href="/stormwater">Deficiencies</a> go to the crew or contractor that owns the site.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>A <a class="text-link" href="/industrial-hygiene">failed bump test</a> takes the unit out of service and assigns the repair.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span><h3>Wellsites</h3><p>LDAR leak repairs and <a class="text-link" href="/spcc">SPCC berm repairs</a>, sent straight from the inspection.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-municipalities.svg' | url }})" aria-hidden="true"></span><h3>Public works fleets</h3><p>Mileage, engine hours, and alarms open <a class="text-link" href="/municipality">fleet work orders</a>.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-defense.svg' | url }})" aria-hidden="true"></span><h3>Defense installations</h3><p><a class="text-link" href="/defense">DPW service orders</a>, from routine PM to emergency repair.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-infrastructure.svg' | url }})" aria-hidden="true"></span><h3>Treatment plants &amp; substations</h3><p>Run hours open the <a class="text-link" href="/infrastructure">preventive work order</a>. An alarm opens a condition-based one.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span><h3>Stormwater BMPs</h3><p><a class="text-link" href="/stormwater">Deficiencies</a> go to the crew or contractor that owns the site.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/safety-equipment.svg' | url }})" aria-hidden="true"></span><h3>Safety equipment</h3><p>A <a class="text-link" href="/industrial-hygiene">failed bump test</a> takes the unit out of service and assigns the repair.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/sector-oil-gas.svg' | url }})" aria-hidden="true"></span><h3>Wellsites</h3><p>LDAR leak repairs and <a class="text-link" href="/spcc">SPCC berm repairs</a>, sent straight from the inspection.</p></li>
     </ul>
   </div>
 </section>
@@ -227,12 +231,17 @@ cta:
 <section class="section">
   <div class="container">
     {#- Outcome: the client time study figure also on /industry and /oilandgas, credited the same way. -#}
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Fewer late work orders. <span>Late work shows up early.</span></h2>
+    <div class="split">
+      <div>
+        <div class="section-head section-head--run">
+          <h2 class="headline-run">Fewer late work orders. <span>Late work shows up early.</span></h2>
+        </div>
+        <ul class="stat-row stat-row--spectrum" data-count="off">
+          <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+        </ul>
+      </div>
+      <figure class="shot-slot shot-slot--photo"><img src="/static/img/spcc/berm-inspection.webp" srcset="/static/img/spcc/berm-inspection-800.webp 800w, /static/img/spcc/berm-inspection.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 640px" width="1200" height="899" loading="lazy" alt="A worker in a hard hat reading a tablet between a used oil tank and its piping."></figure>
     </div>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
-    </ul>
     {#- Two client stories in the /assets story carousel (.rail--stories, rail.js), copied word for word (the Water Mission one with its video link): the quote that names
         tracking tasks, and a water client for the sectors beyond oil & gas. Keep each in step with /assets. -#}
     <div class="rail rail--stories" role="group" aria-label="Client stories" data-rail-auto="4" data-rail-drag="off">
@@ -284,7 +293,7 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     {#- FAQ for search depth: every answer restates what this page, /workflows, /trek, /stormwater or /pricing already says. -#}
     <div class="section-head section-head--run">
       <h2 class="headline-run">What maintenance planners ask. <span>How tasks are scheduled, worked, and closed.</span></h2>

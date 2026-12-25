@@ -47,15 +47,15 @@ videos: ["managing-assets"]
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Captured with no signal. <span>Synced later, with the original time.</span></h3></div>
-          {{ shot(shots.offlineCapture, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.offlineCapture) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Mapped to your standard. <span>Air Force AFI and DoD audit requirements, set once.</span></h3></div>
-          {{ shot(shots.defenseRules, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.defenseRules) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Ready for inspection. <span>Self-inspections and reports tracked by due date.</span></h3></div>
-          {{ shot(shots.defenseStatus, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.defenseStatus) }}</div>
         </li>
       </ol>
     </div>
@@ -64,13 +64,13 @@ videos: ["managing-assets"]
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--split">
-      <h2 class="headline-run headline-run--split">Every installation, accountable. <span>Asset accountability: a record, an owner, and a history.</span></h2>
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every installation, accountable. <span>Asset accountability: a record, an owner, and a history.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--icons">
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span><h3>Installation registry</h3><p>Every facility, system, and vehicle, with its condition and warranty.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>DPW work orders</h3><p>Service orders from routine PM to emergency repair, tracked against IDIQ and MATOC task orders.</p></li>
-      <li><span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Utility systems</h3><p>Electrical, water, gas, and steam readings, with early outage alerts.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span><h3>Installation registry</h3><p>Every facility, system, and vehicle, with its condition and warranty.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span><h3>DPW work orders</h3><p>Service orders from routine PM to emergency repair, tracked against IDIQ and MATOC task orders.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/telemetry.svg' | url }})" aria-hidden="true"></span><h3>Utility systems</h3><p>Electrical, water, gas, and steam readings, with early outage alerts.</p></li>
     </ul>
     <p class="chapter-links"><a class="text-action" href="/assets">See the asset registry</a><a class="text-action" href="/workflows">See Workflows</a><a class="text-action" href="/trek">See Trek, the mobile app</a></p>
   </div>
@@ -174,19 +174,19 @@ videos: ["managing-assets"]
         <ul class="tags" aria-label="Standards"><li>Tool control</li><li>Chain of custody</li></ul>
       </li>
       <li class="bento-card bento-card--text bento-card--tint">
-        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/readiness.svg' | url }})" aria-hidden="true"></span>
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/readiness.svg' | url }})" aria-hidden="true"></span>
         <h3>Maintenance management</h3>
         <p>Intervals, records, and reporting formats for each service's maintenance standard.</p>
         <ul class="tags" aria-label="Standards"><li>DoDI 4151.22</li><li>PMCS</li></ul>
       </li>
       <li class="bento-card bento-card--wide bento-card--text">
-        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
         <h3>Inspections &amp; audit</h3>
         <p>Checklists and findings tied to the asset, in the <a class="text-link" href="/compliance">compliance record</a>.</p>
         <ul class="tags" aria-label="Standards"><li>Air Force AFI</li><li>DoD audit</li></ul>
       </li>
       <li class="bento-card bento-card--text">
-        <span class="menu-tile" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})" aria-hidden="true"></span>
         <h3>Data security</h3>
         <p>Deployed on Microsoft Azure Government, with controls mapped to NIST SP 800-171. See <a class="text-link" href="/security">Security</a>.</p>
         <ul class="tags" aria-label="Standards"><li>NIST 800-171</li><li>ITAR</li></ul>
@@ -214,43 +214,43 @@ videos: ["managing-assets"]
       </div>
       <ul class="rail-track" tabindex="0">
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Commanders</h3>
           <p>FMC, PMC, and NMC by line item, for the morning briefing.</p>
           <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/workflows.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Maintenance supervisors</h3>
           <p>PMCS and scheduled work open at the right interval.</p>
           <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflows</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Tool crib &amp; supply</h3>
           <p>Custody, location, and condition for every tool and part.</p>
           <a class="rail-card-go" href="/assets"><span class="visually-hidden">See the asset registry</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Installation DPW</h3>
           <p>Facility inspections and service orders, from your own checklists.</p>
           <a class="rail-card-go" href="/forms"><span class="visually-hidden">See Smart Forms</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/trek.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/trek.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Maintainers</h3>
           <p>Work orders in Trek on the flightline, synced when the network returns.</p>
           <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">Environmental &amp; inspection</h3>
           <p>Self-inspections, permits, and findings, with their evidence.</p>
           <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
         <li class="rail-card rail-card--plain">
-          <span class="menu-tile" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/security.svg' | url }})" aria-hidden="true"></span>
           <h3 class="rail-card-name">IT &amp; cyber</h3>
           <p>Azure Government, mapped to NIST 800-171, with your directory's sign-on.</p>
           <a class="rail-card-go" href="/security"><span class="visually-hidden">See Security</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>

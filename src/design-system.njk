@@ -99,10 +99,20 @@ rail: true
 
 <section class="section section--flush-top">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Section heads are headline runs. <span>A bold statement, then its explanation in the softer voice at the same size. No eyebrows.</span></h2>
-    </div>
-    <div class="rail rail--plain" role="group" aria-label="Example cards">
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Example cards">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Section heads are headline runs. <span>A bold statement, then its explanation in the softer voice at the same size. No eyebrows.</span></h2>
+        </div>
+        <div class="rail-controls">
+            <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+        </div>
+      </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
           <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/assets.svg' | url }})" aria-hidden="true"></span>
@@ -134,6 +144,58 @@ rail: true
   </div>
 </section>
 
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Amber tick on a hairline. <span>Feature runs: a bold point running into its line. Icons are optional.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--icons">
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>First point</h3><p>One line, ending in a period.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span><h3>Second point</h3><p>The icon gradient steps along the row.</p></li>
+      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/submit.svg' | url }})" aria-hidden="true"></span><h3>Third point</h3><p>A closing link takes its own line.</p><a class="text-action" href="#">Example link</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Spectrum words. <span>Stages or formats, set like the figures.</span></h2>
+    </div>
+    <ul class="stat-row stat-row--spectrum stat-row--formats" data-count="off">
+      <li><p class="stat-word">Trigger</p><p>One word, then one short line.</p></li>
+      <li><p class="stat-word">Condition</p><p>Four across on desktop.</p></li>
+      <li><p class="stat-word">Action</p><p>Each takes the next gradient.</p></li>
+      <li><p class="stat-word">Escalation</p><p>They stack on phones.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Stacking cards. <span>The head holds still while the cards slide over each other.</span></h2>
+    </div>
+    <ol class="faq-stack">
+      <li class="faq-card" style="--i: 0"><h3>First card</h3><p>A spectrum number, a name, and a line.</p></li>
+      <li class="faq-card" style="--i: 1"><h3>Second card</h3><p>Each card takes a little more ice.</p></li>
+      <li class="faq-card" style="--i: 2"><h3>Third card</h3><p>The step cards (.approach) are the same idea with a picture in each.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Every FAQ is an accordion. <span>Beside its head.</span></h2>
+    </div>
+    <div class="faq">
+      <details><summary>A question, as a client asks it?</summary><div><p>The answer, in a sentence or two.</p></div></details>
+      <details><summary>Another question?</summary><div><p>Another answer.</p></div></details>
+    </div>
+  </div>
+</section>
+
 <section class="section section--surface">
   <div class="container">
     <ul class="price-cards">
@@ -158,15 +220,15 @@ rail: true
       <figcaption><b>Name or unit,</b> role and client</figcaption>
       <a class="text-action" href="#">Story link</a>
     </figure>
-    <ul class="stat-row" data-count="off">
-      <li><p class="stat">92%</p><p>Stat row: numbers split by thin rules, not boxed</p></li>
-      <li><p class="stat">80%</p><p>With the label under each figure</p></li>
+    <ul class="stat-row stat-row--spectrum" data-count="off">
+      <li><p class="stat">92%</p><p>Spectrum stat: light figures, the gradient stepping along the row</p></li>
+      <li><p class="stat">80%</p><p>A hairline on the left, the label under each figure</p></li>
     </ul>
   </div>
 </section>
 
 <section class="section">
-  <div class="container contact-lines">
+  <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">Form parts. <span>From /contact: framed choice buttons, fields with the label inside, and a pair of bento cards. Its hero, the beacon, is on <a href="/contact">/contact</a>.</span></h2>
     </div>

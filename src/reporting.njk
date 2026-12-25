@@ -154,17 +154,19 @@ videos: ["building-a-report-with-ai"]
 {#- Each tile's drawing is an inline SVG on one 160 x 90 grid, sample shapes only; its classes (.va-*) are in main.css. -#}
 <section class="section section--surface">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">One definition, ten views. <span>Pick the one that reads best.</span></h2>
-    </div>
     <div class="rail rail--views" role="group" aria-label="Report views" data-rail-auto="3.5">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll views left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll views right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One definition, ten views. <span>Pick the one that reads best.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll views left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll views right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <ul class="rail-track" tabindex="0">
       <li class="program-tile">
@@ -470,7 +472,7 @@ videos: ["building-a-report-with-ai"]
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     {#- FAQ (Dec 4, 2026, for search depth): every answer restates what this page already says. -#}
     <div class="section-head section-head--run">
       <h2 class="headline-run">What report owners ask. <span>How reports are built, checked, scheduled, and shared.</span></h2>

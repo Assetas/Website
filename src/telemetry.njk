@@ -19,7 +19,7 @@ videos: ["telemetry-and-anomaly-detection"]
     (.hero--night), where /compliance draws light streams; the film rises into it; the burst becomes an intake (.intake: each feed's signal merging on one asset)
     and comes before the stage; the stage is a drawn anomaly chart (.registry--chart) where /compliance has
     a field photo; then the plain feature rail (as on /forms), the readings' uses on the gray band, the proof figures on a dark
-    grid band (.stat-wave--grid) after the benefits they back, the FAQ as stacking cards (.faq-stack), and the closing band.
+    grid band (.stat-wave--grid) after the benefits they back, the FAQ beside its head (.faq-split), and the closing band.
     Every figure is the primary generator's demo record from telemetry-and-anomaly-detection.mp4, except the two proof figures, each credited in its .stat-source. -#}
 <section class="hero hero--night hero--film">
   {#- A pump jack against live charts (decorative; created by Assetas). -#}
@@ -52,14 +52,14 @@ videos: ["telemetry-and-anomaly-detection"]
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run section-head--center">
+    <div class="section-head section-head--run">
       <h2 class="headline-run">A reading means more on its asset. <span>See how each one is running.</span></h2>
     </div>
     {#- What every reading carries, as a stat row of words (data-count="off"), then the intake (.intake in main.css): one
         lane per source, each drawing its own kind of signal (a steady wave, a spiky trace, monthly steps, batched rows,
         the odd hand entry) scrolling right into curves that merge on the asset's record card. The signals are drawn,
         not data; the card's daily tags, their values, and its OEE score and timestamp are sample values (the demo record's tags are monthly). Keep the lanes to sources the page names. -#}
-    <ul class="stat-row stat-row--formats">
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Tag</p><p>The parent asset and sensor tag.</p></li>
       <li><p class="stat-word">Reading</p><p>The time series values and timestamp.</p></li>
       <li><p class="stat-word">Unit</p><p>The unit of measure.</p></li>
@@ -207,18 +207,20 @@ videos: ["telemetry-and-anomaly-detection"]
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">After the flag. <span>Tune the check, correct the reading, or open work.</span></h2>
-    </div>
     {#- Feature cards in the plain rail (.rail--plain, rail.js), as on /forms: what happens after a reading is flagged. -#}
-    <div class="rail rail--plain" role="group" aria-label="After a reading is flagged">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="After a reading is flagged">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">After the flag. <span>Tune the check, correct the reading, or open work.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -296,26 +298,24 @@ videos: ["telemetry-and-anomaly-detection"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">What engineers ask about telemetry. <span>The short answers, before the demo.</span></h2>
     </div>
-    {#- Stacking cards (.faq-stack in main.css): every answer open, each card sticking a little lower than the one
-        before, so they pile up as the page scrolls. -#}
-    <ol class="faq-stack">
-      <li class="faq-card" style="--i: 0">
-        <h3>Which systems can feed it?</h3>
-        <p>SCADA, IIoT sensors, production accounting, Trek forms, and spreadsheets. You can also enter readings by hand.</p>
-      </li>
-      <li class="faq-card" style="--i: 1">
-        <h3>What does the anomaly check actually do?</h3>
-        <p>A model learns each tag's normal pattern and sets upper and lower limits. Anything outside is flagged.</p>
-      </li>
-      <li class="faq-card" style="--i: 2">
-        <h3>Does a flagged reading get deleted?</h3>
-        <p>It stays on the record. Mark it or override it, and the original is kept.</p>
-      </li>
-      <li class="faq-card" style="--i: 3">
-        <h3>Can our analysts pull the data?</h3>
-        <p>Yes: in reports, on dashboards, and through the REST API.</p>
-      </li>
-    </ol>
+    <div class="faq">
+      <details>
+        <summary>Which systems can feed it?</summary>
+        <div><p>SCADA, IIoT sensors, production accounting, Trek forms, and spreadsheets. You can also enter readings by hand.</p></div>
+      </details>
+      <details>
+        <summary>What does the anomaly check actually do?</summary>
+        <div><p>A model learns each tag's normal pattern and sets upper and lower limits. Anything outside is flagged.</p></div>
+      </details>
+      <details>
+        <summary>Does a flagged reading get deleted?</summary>
+        <div><p>It stays on the record. Mark it or override it, and the original is kept.</p></div>
+      </details>
+      <details>
+        <summary>Can our analysts pull the data?</summary>
+        <div><p>Yes: in reports, on dashboards, and through the REST API.</p></div>
+      </details>
+    </div>
   </div>
 </section>
 

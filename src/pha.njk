@@ -40,18 +40,20 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Sessions, findings, and revalidation in one place. <span>PHA software from the session to closure.</span></h2>
-    </div>
-    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
-    <div class="rail rail--plain" role="group" aria-label="Why Assetas for process hazard analysis" data-rail-auto="4">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    {#- Why Assetas as a plain-card rail (rail.js): arrows, keys, and mouse drag. -#}
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Why Assetas for process hazard analysis">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Sessions, findings, and revalidation in one place. <span>PHA software from the session to closure.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -123,6 +125,7 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Set up the session. <span>Team, method, and scope.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})"></span></div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Work the checklist. <span>Record consequences, safeguards, and recommendations.</span></h3></div>
@@ -134,9 +137,11 @@ cta:
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Close. <span>Section 5 captures the supporting evidence, verification, and sign-off.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})"></span></div>
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Revalidate. <span>At least every five years.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})"></span></div>
         </li>
       </ol>
     </div>
@@ -148,8 +153,8 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">A recommendation becomes a dated task. <span>1910.119(e)(5) asks for a written schedule.</span></h2>
     </div>
-    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--formats.stat-row--start, as on /workflows): words, not stats, as on /industrial-hygiene. -#}
-    <ul class="stat-row stat-row--formats stat-row--start">
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--spectrum.stat-row--formats, as on /workflows): words, not stats, as on /industrial-hygiene. -#}
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Trigger</p><p>A recommendation saved with its owner and due date.</p></li>
       <li><p class="stat-word">Condition</p><p>Unit, responsible party, or the session it came from.</p></li>
       <li><p class="stat-word">Action</p><p>A task to the owner, and a notice to the staff on that unit.</p></li>
@@ -160,7 +165,7 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
       <h2 class="headline-run">What PHA facilitators ask. <span>The short answers.</span></h2>
     </div>

@@ -11,7 +11,7 @@ cta:
 {#- Management of Change program page (Program system), for process safety engineers and PSM coordinators. Order:
     poster hero; rule strip; why Assetas (bento of text cards, .bento--split, wide cards tinted); the five things
     (l)(2) requires before a change (stacking cards beside their head, .faq-split); the form's four-step flow (approach,
-    the real MOC request screen on step 1); what follows approval (the words row as on /workflows, .stat-row--formats.stat-row--start, each citing its paragraph, on the page's one
+    the real MOC request screen on step 1); what follows approval (the words row as on /workflows, .stat-row--spectrum.stat-row--formats, each citing its paragraph, on the page's one
     gray band); FAQ beside its head (.faq-split with the plain .faq); closing band. The flow follows the Assetas Content
     Pack Documentation, Management of Change. Rule text checked against the eCFR (29 CFR 1910.119(i), (l), and (o);
     40 CFR 68.75) on Dec 10, 2026. -#}
@@ -78,7 +78,7 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Five things to settle before a change. <span>From 1910.119(l)(2) and 68.75(b).</span></h2>
     </div>
-    {#- Stacking cards (.faq-stack in main.css), as on /telemetry: one card per (l)(2) consideration, in the rule's order. -#}
+    {#- Stacking cards (.faq-stack in main.css), as on /emissions: one card per (l)(2) consideration, in the rule's order. -#}
     <ol class="faq-stack">
       <li class="faq-card" style="--i: 0">
         <h3>Technical basis</h3>
@@ -115,7 +115,7 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Request. <span>The requester fills in the basis and the impact.</span></h3></div>
-          <img class="approach-shot" src="/static/img/forms/screen-moc-request.webp" width="848" height="1077" loading="lazy" alt="A Management of Change (MOC) Request Form in Trek: request date, requested by, and the nature of change (equipment install, equipment transfer, process change, procedure change, or other), with a button to add more conditions.">
+          <div class="approach-art approach-art--screen"><img src="/static/img/forms/screen-moc-request.webp" width="848" height="1077" loading="lazy" alt="A Management of Change (MOC) Request Form in Trek: request date, requested by, and the nature of change (equipment install, equipment transfer, process change, procedure change, or other), with a button to add more conditions."></div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Approve. <span>One after another, or all at once.</span></h3></div>
@@ -127,6 +127,7 @@ cta:
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Archive. <span>Locked, and ready for an audit.</span></h3></div>
+          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/lock.svg' | url }})"></span></div>
         </li>
       </ol>
     </div>
@@ -138,7 +139,7 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Four more steps after approval. <span>Each is a task on the MOC.</span></h2>
     </div>
-    <ul class="stat-row stat-row--formats stat-row--start">
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Train</p><p>Operators, maintenance, and contractors informed and trained before start-up.</p><p class="stat-source">1910.119(l)(3)</p></li>
       <li><p class="stat-word">Update</p><p>Safety information and procedures updated to match the process.</p><p class="stat-source">1910.119(l)(4) and (l)(5)</p></li>
       <li><p class="stat-word">Review</p><p>A pre-startup safety review when the change is significant.</p><p class="stat-source">1910.119(i)(1)</p></li>

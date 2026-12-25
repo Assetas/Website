@@ -44,7 +44,7 @@ cta:
 <section class="section">
   <div class="container">
     {#- Use case rail (.rail--uses, as on /trek): copy cards, each led by a small line icon; arrows and mouse drag. -#}
-    <div class="rail rail--cases rail--uses" role="group" aria-label="Why Assetas for stormwater">
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Why Assetas for stormwater">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
           <h2 class="headline-run">Inspections, BMPs, and fixes in one place. <span>Stormwater inspection software, organized by site.</span></h2>
@@ -59,20 +59,34 @@ cta:
         </div>
       </div>
       <ul class="rail-track" tabindex="0">
-        <li class="case-slide">
-          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><h3>Inspections on schedule</h3><p>Routine and post-storm inspections, sent to the right crew. <a class="text-link" href="/workflows">See Workflows</a></p></div>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Inspections on schedule</h3>
+          <p>Routine and post-storm inspections, sent to the right crew.</p>
+          <a class="rail-card-go" href="/workflows"><span class="visually-hidden">See Workflows</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="case-slide">
-          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a4 4 0 0 1-.5-8 5.5 5.5 0 0 1 10.6 1.5A3.5 3.5 0 0 1 17 16"/><path d="M9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><h3>Storms that start the clock</h3><p>A 0.25-inch storm opens an inspection, due within 24 hours.</p></div>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/stormwater.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Storms that start the clock</h3>
+          <p>A 0.25-inch storm opens an inspection, due within 24 hours.</p>
         </li>
-        <li class="case-slide">
-          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11Z"/><circle cx="12" cy="10" r="2"/></svg><h3>Captured at the outfall</h3><p>Photos and GPS at each BMP and outfall. <a class="text-link" href="/trek">See Trek</a></p></div>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Captured at the outfall</h3>
+          <p>Photos and GPS at each BMP and outfall.</p>
+          <a class="rail-card-go" href="/trek"><span class="visually-hidden">See Trek</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="case-slide">
-          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Fixes with due dates</h3><p>Each fix has an owner and a permit deadline. <a class="text-link" href="/compliance">See Compliance</a></p></div>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/tasks.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Fixes with due dates</h3>
+          <p>Each fix has an owner and a permit deadline.</p>
+          <a class="rail-card-go" href="/compliance"><span class="visually-hidden">See Compliance</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
-        <li class="case-slide">
-          <div class="case-copy"><svg class="case-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg><h3>A plan that stays current</h3><p>SWMP and SWPPP maps and BMP lists, straight from the record. <a class="text-link" href="/reporting">See Reporting</a></p></div>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/documents.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">A plan that stays current</h3>
+          <p>SWMP and SWPPP maps and BMP lists, straight from the record.</p>
+          <a class="rail-card-go" href="/reporting"><span class="visually-hidden">See Reporting</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </li>
       </ul>
     </div>
@@ -153,7 +167,7 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
       <h2 class="headline-run">What stormwater coordinators ask. <span>The short answers.</span></h2>
     </div>

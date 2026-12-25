@@ -43,18 +43,20 @@ cta:
 
 <section class="section">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">One project record, from the spill report to sign-off. <span>Remediation and reclamation project software.</span></h2>
-    </div>
-    {#- Why Assetas as a plain-card rail (rail.js): auto-advances every 4 s and holds on hover or focus; arrows and mouse drag. -#}
-    <div class="rail rail--plain" role="group" aria-label="Why Assetas for remediation and reclamation" data-rail-auto="4">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    {#- Why Assetas as a plain-card rail (rail.js): arrows, keys, and mouse drag. -#}
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Why Assetas for remediation and reclamation">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One project record, from the spill report to sign-off. <span>Remediation and reclamation project software.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">
@@ -120,8 +122,8 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">An exceedance becomes the next task. <span>Workflow Automation flags it and assigns the follow-up.</span></h2>
     </div>
-    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--formats.stat-row--start, as on /workflows): words, not stats, as on /industrial-hygiene. -#}
-    <ul class="stat-row stat-row--formats stat-row--start">
+    {#- Rule anatomy (Trigger, Condition, Action, Escalation) in the words row (.stat-row--spectrum.stat-row--formats, as on /workflows): words, not stats, as on /industrial-hygiene. -#}
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Trigger</p><p>A lab result over its cleanup standard.</p></li>
       <li><p class="stat-word">Condition</p><p>Jurisdiction, site phase, or the consultant who manages the site.</p></li>
       <li><p class="stat-word">Action</p><p>The sample flagged on the map, a follow-up assigned, and the consultant notified.</p></li>
@@ -169,7 +171,7 @@ cta:
 </section>
 
 <section class="section">
-  <div class="container">
+  <div class="container faq-split">
     <div class="section-head section-head--run">
       <h2 class="headline-run">What remediation managers ask. <span>The short answers.</span></h2>
     </div>

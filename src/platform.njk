@@ -53,10 +53,10 @@ cta:
       <h2 class="headline-run">One asset list for every team. <span>Operations, engineering, and compliance on the same record.</span></h2>
     </div>
     <ul class="feature-runs">
-      <li><h3>Every asset on the list</h3><p>Every inspection, work order, and permit files on its asset. <a class="text-action" href="/assets">See the asset registry</a></p></li>
-      <li><h3>Field records entered once</h3><p>Crews answer once in Trek, even offline. <a class="text-action" href="/forms">See Smart Forms</a></p></li>
-      <li><h3>Every reading checked</h3><p>Anomaly detection checks each tag and alerts your staff. <a class="text-action" href="/telemetry">See Telemetry</a></p></li>
-      <li><h3>One record for every agency</h3><p>Capture the data once. Send it in each agency's format. <a class="text-action" href="/compliance">See Compliance</a></p></li>
+      <li><h3>Every asset on the list</h3><p>Every inspection, work order, and permit files on its asset.</p><a class="text-action" href="/assets">See the asset registry</a></li>
+      <li><h3>Field records entered once</h3><p>Crews answer once in Trek, even offline.</p><a class="text-action" href="/forms">See Smart Forms</a></li>
+      <li><h3>Every reading checked</h3><p>Anomaly detection checks each tag and alerts your staff.</p><a class="text-action" href="/telemetry">See Telemetry</a></li>
+      <li><h3>One record for every agency</h3><p>Capture the data once. Send it in each agency's format.</p><a class="text-action" href="/compliance">See Compliance</a></li>
     </ul>
   </div>
 </section>
@@ -295,19 +295,21 @@ cta:
 
 <section class="section section--surface" id="modules">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">One registry for what you own and run. <span>Assets, inspections, maintenance, telemetry, and compliance.</span></h2>
-    </div>
     {#- One card per Platform menu page, as home's .rail--plain cards: the menu icon in brand blue (a CSS mask through
         --icon, set with the url filter), the name, one or two short lines, and the round arrow link in the notched corner. -#}
-    <div class="rail rail--plain rail--outlined" role="group" aria-label="Platform modules">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    <div class="rail rail--cases rail--uses rail--plain rail--outlined" role="group" aria-label="Platform modules">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">One registry for what you own and run. <span>Assets, inspections, maintenance, telemetry, and compliance.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card rail-card--plain">

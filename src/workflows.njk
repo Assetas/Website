@@ -16,7 +16,7 @@ cta:
     as a stat row of words; one LDAR inspection (Elm Ridge Gas Plant, four findings) followed through the four parts of
     the rule (Trigger, Condition, Action, Escalation) in home's sticky approach cards (.approach), each with its drawn
     card; any record can start a workflow (case rail, then the other starts as points, and the module links); the navy
-    statement over the arc drawing; the outcome (two sourced client figures); the closing band. No gray band.
+    statement over the arc drawing; the outcome (/ldar's client story: Laramie Energy's quote beside two sourced figures); the closing band. No gray band.
     Every drawn card is sample data (Elm Ridge Gas Plant, tags LDR-1042 to LDR-1078, WO-33915, M. Ortega, Nov 17 to 18). -#}
 <section class="hero hero--light hero--network" data-loop>
   {#- The network drawing (supplied Dec 3, 2026) behind the hero; each span pulses one colored hub, its color, place
@@ -68,7 +68,7 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every rule has four parts. <span>No code, and every run is logged.</span></h2>
     </div>
-    <ul class="stat-row stat-row--formats stat-row--start">
+    <ul class="stat-row stat-row--spectrum stat-row--formats">
       <li><p class="stat-word">Trigger</p><p>A finding, a form answer, a limit, or an overdue work order.</p></li>
       <li><p class="stat-word">Condition</p><p>Tag, location, role, criticality, or requirement type.</p></li>
       <li><p class="stat-word">Action</p><p>Open work, assign it, notify, or start another path.</p></li>
@@ -78,19 +78,19 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Trigger: the inspection logs a finding. <span>An LDAR inspection at Elm Ridge Gas Plant logs four.</span></h3></div>
-          {{ shot(shots.rulesTriggers, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.rulesTriggers) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Condition: the right tags, place, and role. <span>The rule finds the technician who covers that plant.</span></h3></div>
-          {{ shot(shots.assignmentRouting, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.assignmentRouting) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Action: a work order, assigned and announced. <span>WO-33915 opens for M. Ortega, due in 7 days.</span></h3></div>
-          {{ shot(shots.auditTrail, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.auditTrail) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Escalation: by priority. <span>Two of four repairs done by Nov 20, so the ops manager is notified.</span></h3></div>
-          {{ shot(shots.escalationPaths, "approach-shot") }}
+          <div class="approach-art">{{ shot(shots.escalationPaths) }}</div>
         </li>
       </ol>
     </div>
@@ -162,10 +162,18 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Fewer late work orders, less time tracking leaks. <span>What clients measured on Assetas.</span></h2>
     </div>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
-      <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p><p class="stat-source">Laramie Energy, Assetas client time study, 2025</p></li>
-      <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
-    </ul>
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“[Assetas] has … made it much easier to stay ahead of ever-changing regulations.”</blockquote>
+          <figcaption>Laramie Energy, Colorado</figcaption>
+        </div>
+      </figure>
+      <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+        <li><p class="stat">45%</p><p>less time tracking LDAR and AVO leaks</p><p class="stat-source">Laramie Energy, Assetas client time study, 2025</p></li>
+        <li><p class="stat">53%</p><p>reduction in late work orders</p><p class="stat-source">Independent producer in the Rockies, Assetas client time study, 2025</p></li>
+      </ul>
+    </div>
   </div>
 </section>
 

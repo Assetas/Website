@@ -35,13 +35,28 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
 - **Color:** white pages, navy header, dark bands and footer, steel blue closing band (home's, `cta.tint`, fades into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
 - **Font:** Inter only, self-hosted.
-- **Section heads:** `main.css` sets their width. `.section-head--wide` is for a long run that would wrap into a tall block.
-- **Plain rail cards** (`.rail-card--plain`): a card whose topic has a page links to it with the round arrow (`.rail-card-go`). `main.css` sets icon height and text rows for the whole rail.
-- **Art cards** (the platform rails on home and `/assets`): a Platform page each, with its menu icon in white (`#thin`). `/assets` shows every page but its own; home shows a chosen set in its own order. Neighbors never share a background.
-- **Icons:** draw them as masks from `--icon`, filled by the spectrum gradients that step along a row. Only art cards use an `<img>`.
+- **Section heads:** always left, never centered or split into two columns. `main.css` sets their width. `.section-head--wide` is for a long run that would wrap into a tall block.
+- **Icons:** `img/icons/*.svg` share the menu icons' drawing: a 24-unit grid, a 1.5 stroke, round ends. Draw a new one the same way, and show it as a mask (`.rail-card-glyph` with `--icon`), filled by the spectrum gradients that step along a row. Only art cards use an `<img>`.
+- **Links:** a link that closes a card, run, or section is a `.text-action` chevron on its own line. `.text-link` is for words inside a sentence.
+
+Build a page from these shared styles before you draw anything new. Each looks the same on every page:
+
+| Style | Use it for | Class |
+|---|---|---|
+| Card rail | Four or more topics, roles, or modules | `.rail--cases.rail--uses.rail--plain` with `.rail-card--plain`: the head left and the arrows right on one row (`.rail-cases-head`), icon top left, name and line at the foot. A card whose topic has a page links to it with the round arrow (`.rail-card-go`) |
+| Art cards | The platform rails on home and `/assets` | The same rail, with `.rail-card` on a drawn background and the page's white menu icon. `/assets` shows every page but its own; home shows a chosen set in its own order. Neighbors never share a background |
+| Amber tick on a hairline | Two to six short points | `.feature-runs`, with `--icons` when each point has one, or `--stack` beside a picture |
+| Spectrum stat | Client results, deadlines, limits | `.stat-row--spectrum` |
+| Spectrum words | Stages or formats | `.stat-row--spectrum.stat-row--formats` |
+| Stacking cards | A process in order | `.approach` with a photo lead and a picture per step: a drawing or screen in `.approach-art`, a photo in `.shot-slot`. `.faq-split` with `.faq-stack` for steps in words |
+| Bento | Capabilities that each have something to show | `.bento`, `.top-cards` |
+| Client story | A client quote with that client's figures, or figures that each name their own client | `.story` with `.story-quote` and `.stat-row--stack.stat-row--spectrum` |
+| Statement panel | One claim that leads to a guide or another page | `.statement-panel`: buttons to a guide or a download, chevron links to a page |
+| FAQ | Every FAQ outside the Resources guides | `.faq-split` with the `.faq` accordion |
 
 ## Motion
 
+- Card rails move only when the visitor moves them. A carousel that shows one story or screen at a time may step on by itself (`data-rail-auto`).
 - `data-play-once` plays an element when it scrolls into view.
 - `data-loop` adds a pause button. Use it on any motion longer than 5 s (WCAG 2.2.2), and never hide the button while something moves.
 - Without JS or with reduced motion, everything shows finished and still.

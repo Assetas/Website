@@ -20,7 +20,7 @@ cta:
     across the grid as it comes into view (no pause button: it lasts under 5 s), and the footer's animated alpha logo in brand blue, a third of it below the
     hero, with the grid laid on the logo's frame); the three tiers
     (.price-cards with a gray foot, on white, each foot naming the teams the tier is built for and what it adds); the three systems one
-    license replaces (.feature-runs--thirds: CMMS, EHS compliance, inspection app; only Enterprise covers all three); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); one client's results (/laramie-energy-case-study's figures: keep them in step); the feature comparison (a compact table: a sticky tier head, section heads named as the menus' groups, and a collapsible group per Platform page, program group, and plan terms); the questions buyers and
+    license replaces (.feature-runs--thirds: CMMS, EHS compliance, inspection app; only Enterprise covers all three); what every tier keeps (.feature-runs); what sets the price (.statement-panel--band: home's integrations panel, full width); one client's results (/laramie-energy-case-study's figures: keep them in step); the feature comparison (a compact table: a sticky tier head, section heads named as the menus' groups, and a collapsible group per Platform page, program group, and plan terms); a client story from /assets; the questions buyers and
     procurement ask (.faq, as /security); closing band.
     Every figure and line here comes from _data/pricingCompare.json. The tier cards are partials/price-cards.njk,
     shared with home's pricing teaser; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. -#}
@@ -75,9 +75,9 @@ cta:
   <div class="container">
     {#- What sets the price, on home's statement panel run full width as the page's one gray band
         (.statement-panel--band): the four things a quote is built from, as /telemetry's row of words,
-        left-aligned (.stat-row--formats.stat-row--start), each from the comparison's commitment, minimum, add-on, and quota rows. -#}
+        left-aligned (.stat-row--spectrum.stat-row--formats), each from the comparison's commitment, minimum, add-on, and quota rows. -#}
       <h2 class="headline-run statement-panel-title">Four things set your price. <span>Bring these to the first call.</span></h2>
-      <ul class="stat-row stat-row--formats stat-row--start">
+      <ul class="stat-row stat-row--spectrum stat-row--formats">
         <li><p class="stat-word">Users</p><p>A rate per licensed user, on an annual contract. Enterprise starts at 25 users.</p></li>
         <li><p class="stat-word">Tier</p><p>Which modules, integrations, and administration controls your teams need.</p></li>
         <li><p class="stat-word">Add-ons</p><p>14 prebuilt programs, each a flat annual fee with Trek. Trek alone, SSO, integrations, and AI on Professional. Residency and custom hosting on Enterprise.</p></li>
@@ -111,8 +111,30 @@ cta:
   </div>
 </section>
 
-<section class="section">
+<section class="section" aria-label="Client story">
   <div class="container">
+    {#- A client story, word for word from /assets, between the table and the FAQ. Keep it in step with /assets. -#}
+    <div class="story">
+      <figure class="story-quote">
+        <div class="story-glass">
+          <blockquote>“Over my 25 years in the oil and gas industry, I've used numerous systems to manage data, generate reports, deploy field inspections, and track tasks. Assetas is by far the <em>most comprehensive and user-friendly</em> tool I've encountered.”</blockquote>
+          <figcaption>Director of Environment and Air Quality, Mid-Con E&amp;P company</figcaption>
+        </div>
+      </figure>
+      <div>
+        <p class="story-stats-label">A Mid-Con E&amp;P company on Assetas</p>
+        <ul class="stat-row stat-row--stack stat-row--spectrum" data-count="off">
+          <li><p class="stat">$12B</p><p>in assets</p></li>
+          <li><p class="stat">1,114</p><p>gas compressors</p></li>
+          <li><p class="stat">4,334</p><p>storage tanks</p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
     {#- FAQ (.faq, as /security), five questions at most; the compare table answers the rest. Every answer restates a row of the compare table or a line on /security. -#}
     <div class="section-head section-head--run">
       <h2 class="headline-run">What buyers and procurement ask. <span>The short answers.</span></h2>

@@ -173,24 +173,26 @@ videos: ["managing-assets"]
 
 <section class="section" id="record-deeper">
   <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Also on the asset record. <span>Sensor data, obligations, and documents.</span></h2>
-    </div>
     {#- One card per Platform page but this one, in the Platform menu's order, with its menu icon and its nav.json blurb; the name and line sit inside
         the tile (.rail-card-body); the round arrow link sits in a notch cut from its corner. The art variants are styles, not topics. -#}
-    <div class="rail rail--story" role="group" aria-label="What the asset record holds">
-      <div class="rail-controls">
-        <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
-        </button>
-        <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-        </button>
+    <div class="rail rail--cases rail--uses" role="group" aria-label="What the asset record holds">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Also on the asset record. <span>Sensor data, obligations, and documents.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
       </div>
       <div class="rail-track" tabindex="0">
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--documentation">
-            <img class="rail-card-icon" src="/static/img/icons/menu/compliance.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/compliance.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Compliance</h3>
               <p>Permits and findings tracked against the rules.</p>
@@ -200,7 +202,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--forms">
-            <img class="rail-card-icon" src="/static/img/icons/menu/documents.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/documents.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Documents</h3>
               <p>Drawings, permits, and manuals filed on the asset they belong to.</p>
@@ -210,7 +212,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--timeline">
-            <img class="rail-card-icon" src="/static/img/icons/menu/telemetry.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/telemetry.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Telemetry</h3>
               <p>Sensor feeds with anomaly detection.</p>
@@ -220,7 +222,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--association">
-            <img class="rail-card-icon" src="/static/img/icons/menu/forms.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/forms.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Smart Forms</h3>
               <p>Offline forms with photos, GPS, and signatures.</p>
@@ -230,7 +232,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--compliance">
-            <img class="rail-card-icon" src="/static/img/icons/menu/tasks.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/tasks.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Tasks</h3>
               <p>Scheduled, assigned, and closed out on the asset.</p>
@@ -240,7 +242,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--location">
-            <img class="rail-card-icon" src="/static/img/icons/menu/work.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/work.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Work</h3>
               <p>Maintenance plans by criticality, from preventive to predictive.</p>
@@ -250,7 +252,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--telemetry">
-            <img class="rail-card-icon" src="/static/img/icons/menu/workflows.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/workflows.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Workflows</h3>
               <p>Route work orders and escalate overdue items.</p>
@@ -260,7 +262,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--anomaly">
-            <img class="rail-card-icon" src="/static/img/icons/menu/analysis.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/analysis.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Analysis</h3>
               <p>Gas, soil, water, and waste lab results on the sampled asset.</p>
@@ -270,7 +272,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--compliance">
-            <img class="rail-card-icon" src="/static/img/icons/menu/api.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/api.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">API</h3>
               <p>Asset data other systems can read, with its links and history.</p>
@@ -280,7 +282,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--attributes">
-            <img class="rail-card-icon" src="/static/img/icons/menu/emissions.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/emissions.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Emissions</h3>
               <p>GHG inventory and permit limits from field records.</p>
@@ -290,7 +292,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--documentation">
-            <img class="rail-card-icon" src="/static/img/icons/menu/reporting.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/reporting.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Reporting</h3>
               <p>Audit-ready reports from asset and field data.</p>
@@ -300,7 +302,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--association">
-            <img class="rail-card-icon" src="/static/img/icons/menu/ai.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/ai.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Applied AI</h3>
               <p>AI Assistants that work from a traceable history.</p>
@@ -310,7 +312,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--timeline">
-            <img class="rail-card-icon" src="/static/img/icons/menu/data-integration.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/data-integration.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Data Integration</h3>
               <p>Two-way sync with your ERP and historian, plus an open API.</p>
@@ -320,7 +322,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--depreciation">
-            <img class="rail-card-icon" src="/static/img/icons/menu/security.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/security.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Security</h3>
               <p>Zero Trust on Azure, mapped to NIST 800-171.</p>
@@ -330,7 +332,7 @@ videos: ["managing-assets"]
         </article>
         <article class="rail-card">
           <div class="rail-card-media rail-card-media--location">
-            <img class="rail-card-icon" src="/static/img/icons/menu/trek.svg#thin" width="64" height="64" alt="">
+            <img class="rail-card-icon" src="/static/img/icons/menu/trek.svg" width="64" height="64" alt="">
             <div class="rail-card-body">
               <h3 class="rail-card-title">Trek</h3>
               <p>The field app for your crews, online or offline.</p>
