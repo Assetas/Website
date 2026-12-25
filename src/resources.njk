@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Compliance & Reliability Resources | Assetas"
-description: "Free rule maps, registers, and field guides: LDAR and SPCC rule maps, 40 CFR 98 inputs, state emissions inventories, pipeline integrity, and reliability."
+description: "Rule maps, registers, and field guides: LDAR and SPCC rule maps, 40 CFR 98 inputs, state emissions inventories, pipeline integrity, and reliability."
 permalink: /resources.html
 pageClass: page--spacious
 proof:
@@ -18,7 +18,7 @@ cta:
     url: /platform
 ---
 {#- Resources hub: the landing page of the Resources menu. The hero (.hero--shelf, main.css "Shelf") is a navy
-    field with a staggered headline, then a mosaic in three columns: art tiles, art tiles set lower, and a wide column
+    field with the hero headline run, then a mosaic in three columns: art tiles, art tiles set lower, and a wide column
     with the collection card, the "tell us" box, a study figure (`proof` above: keep it in step with the finding in
     /ldar-rule-map's front matter), and the remaining tiles. Below it, a list of every guide with its direct downloads.
     Everything is built from nav.json (the Resources menu's children, in menu order) and each page's own `resource`
@@ -32,11 +32,12 @@ cta:
 {%- macro tiles(list, column) %}
 {%- for g in list %}{% if loop.index0 % 3 == column %}
 <article class="shelf-tile">
-  <img src="/static/img/resources{{ g.child.url }}.webp" srcset="/static/img/resources{{ g.child.url }}-600.webp 600w, /static/img/resources{{ g.child.url }}.webp 1000w" sizes="(max-width: 63.99rem) 50vw, 400px" alt="" width="1000" height="1250"{% if loop.index0 > 1 %} loading="lazy"{% endif %}>
+  <div class="shelf-tile-media"><img src="/static/img/resources{{ g.child.url }}.webp" srcset="/static/img/resources{{ g.child.url }}-600.webp 600w, /static/img/resources{{ g.child.url }}.webp 1000w" sizes="(max-width: 63.99rem) 50vw, 400px" alt="" width="1000" height="1250"{% if loop.index0 > 1 %} loading="lazy"{% endif %}></div>
   <div class="shelf-tile-body">
     <p class="shelf-kicker">{{ g.r.kind }}</p>
-    <h2><a href="{{ g.child.url }}">{{ g.r.question }}<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8"/></svg></a></h2>
+    <h2><a href="{{ g.child.url }}">{{ g.r.question }}</a></h2>
   </div>
+  <span class="rail-card-go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
 </article>
 {%- endif %}{% endfor %}
 {%- endmacro %}
@@ -44,7 +45,7 @@ cta:
 <section class="hero hero--shelf">
   <div class="container"><div class="shelf-grid">
     <div class="shelf-head">
-      <h1 class="headline-run"><b>Know the rule.</b> <b>Prove the work.</b> <span>Free compliance rule maps, registers, and field guides for operations, engineering, and compliance teams.</span></h1>
+      <h1 class="headline-run">Rule maps, registers, and field guides <span>that help your teams get more from every asset.</span></h1>
       <a class="shelf-go" href="#all-guides"><span class="visually-hidden">Go to the list of every guide</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a>
     </div>
     <div class="shelf-col">{{ tiles(guides, 0) }}</div>
@@ -88,7 +89,7 @@ cta:
     <ul class="shelf-list">
       {%- for g in guides %}
       <li>
-        <p class="shelf-list-kind">{{ g.r.kind }}<small>Checked {{ g.r.asOf }}</small></p>
+        <p class="shelf-list-kind">{{ g.r.kind }}</p>
         <div>
           <h3><a href="{{ g.child.url }}">{{ g.child.label }}</a></h3>
           <p>{{ g.r.covers }}</p>
@@ -103,7 +104,7 @@ cta:
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Free, with no form to fill out. <span>Every guide follows the same order, so you can find the part you need.</span></h2>
+      <h2 class="headline-run">Open to read, with no form to fill out. <span>Every guide follows the same order, so you can find the part you need.</span></h2>
     </div>
     <ul class="feature-runs">
       <li><h3>Cited, row by row</h3><p>Every requirement names its citation and links the source we read, so you can check it against the current text in a minute.</p></li>
