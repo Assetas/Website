@@ -28,6 +28,7 @@ SITE_ENV=production npm run build    # what CI deploys: root URLs, indexable, GA
 npm run clean                        # delete _site/
 npm run check                        # broken links and assets, pages wider than 390 px, the 404 page
 node tools/audit.mjs                 # titles, descriptions, headings, alt text, external links
+node tools/digitize.mjs <src> <dest>       # turn a photo into the half photo, half drawing pictures
 node tools/import-media.mjs <src> <dest>   # import every image and video with this; needs ffmpeg
 ```
 

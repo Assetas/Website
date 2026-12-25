@@ -17,7 +17,7 @@ A new page takes the system of its menu group. Start from the model page.
 | System | Pages | Model | Hero |
 |---|---|---|---|
 | Home | home, `/industry` and its four pages, `/pricing`, `/contact`, `/about`, and the `*-case-study` pages | home | Navy: `.hero--engine` on home, `.hero--navy` on `/industry`, its pages, and `/pricing`. White `.hero--light` on the rest |
-| Program | `/programs` and its menu | `/ldar` | `.hero--poster.hero--product`: a photo under a navy scrim. `/ghg` washes its photo blue; `/industrial-hygiene` is light gray (`.hero--sign`) |
+| Program | `/programs` and its menu | `/ldar` | `.hero--poster.hero--product`: a photo under a navy scrim. Nine open on a half photo, half drawing: behind the copy under a blue gradient (`.hero--digitized`), or framed beside it on `/moc`, `/pha`, and `/pipeline-integrity`. `/ghg` washes its photo blue; `/industrial-hygiene` is light gray (`.hero--sign`) |
 | Platform | `/platform` and its menu | `/assets` | White `.hero--light` with a real screen or a drawing, plus a per-page variant. Dark `.hero--night` on `/telemetry`, `/emissions`, and `/trek`; navy `.hero--data` on `/reporting` |
 | Resources | `/resources` and its menu, the two rule maps included | `/reliability-engineering` | White `.hero--light.hero--resource` with the drawn cover of the guide's PDF (`partials/doc-cover.njk`). `/resources` is navy: `.hero--shelf`, a mosaic of art tiles |
 
@@ -64,5 +64,6 @@ Build a page from these shared styles before you draw anything new. Each looks t
 ## Images and video
 
 - **Phone images:** a raster image shown well below its width on phones gets copies at 800w (and 1200w when the original is 1500w or wider), made from the original with sharp at quality 80, and a `srcset` with `sizes` set to how wide it really shows: `(max-width: 47.99rem) <phone width>, <desktop px>`.
+- **Digitized pictures:** `img/digitized/` holds photos that turn into a yellow line drawing halfway across, photo on the left. Make one with `node tools/digitize.mjs`, whose header documents the settings in `tools/digitize.json`. Use each picture on one page only.
 - **Videos:** `<video autoplay muted loop playsinline controls poster="…" width="1280" height="720">`, alone in a `<div class="media media--video">`, which sets the size. Keep `controls`, and never use `preload="none"`. The `/ai` Assistant cards and home's film have their own frames.
 - **Snippets:** hero mock-ups full of sample data carry `data-nosnippet`, so search results never quote them. Wrap SVG art in a `.nosnippet` div.

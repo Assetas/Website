@@ -1270,6 +1270,16 @@ main > .cta-band--grid:last-child::after {
   .hero--poster::after { background: var(--poster-top), linear-gradient(100deg, var(--color-scrim-deep) 0%, var(--color-scrim-mid) 42%, var(--color-scrim-edge) 100%); }
 }
 @media (min-width: 48rem) { .hero--poster .hero-copy { max-width: calc(200% / 3); } }  /* two thirds of the container; the scrim's mid stop sits under its right edge */
+/* Digitized photo (.hero--digitized, with .hero--product): a picture from tools/digitize.mjs, a photograph on the left
+   that turns into a yellow line drawing on the right. The scrim is lighter than the poster's, and past the copy it turns
+   from navy to a thin brand blue, so both halves show. Its first two stops keep the headline at 3 : 1 or better over the
+   photo. A headline with no picture beside it (/programs) runs further right, so there the scrim follows its width. */
+.hero--digitized { --digitized-deep: color-mix(in srgb, var(--color-dark) 86%, transparent); --digitized-mid: color-mix(in srgb, var(--color-dark) 76%, transparent); --digitized-from: 40%; --digitized-to: 62%; --digitized-edge: color-mix(in srgb, var(--color-brand-deep) 14%, transparent); }
+.hero--digitized::after { background: var(--poster-top), linear-gradient(180deg, var(--digitized-deep) 0%, var(--digitized-mid) 50%, var(--digitized-edge) 100%); }
+@media (min-width: 64rem) {
+  .hero--digitized::after { background: var(--poster-top), linear-gradient(100deg, var(--digitized-deep) 0%, var(--digitized-mid) var(--digitized-from), color-mix(in srgb, var(--color-brand-deep) 30%, transparent) var(--digitized-to), var(--digitized-edge) 100%); }
+  .hero--digitized:not(:has(.hero-split)) { --digitized-from: max(48%, 50rem); --digitized-to: max(62%, 60rem); }
+}
 /* Blue photo (.hero--blue-photo, /ghg): a black-and-white photo washed in brand blue (multiply) in place of the
    navy scrim, so the machinery shows through: navy behind the headline on the left, lighter blue to the right. The top
    fades into the menu bar's navy, so header and hero read as one block. */
@@ -2341,11 +2351,16 @@ main > .cta-band--grid:last-child::after {
 .hero--gears .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); }
 .hero--gears .tags { margin-top: var(--space-3); }  /* the segments or credentials under the headline run (/infrastructure, /defense), with .tags--on-dark */
 /* Sector photo heroes (/municipality, /defense, /infrastructure, over .hero--gears for the gradient, HUD, headline run
-   and pause button): the sector's photo from /industry's bento in place of the airlifter, so each industry page opens
-   like /oilandgas. The photos are 1200 px wide; the gradient keeps them soft on wide screens. */
+   and pause button): the sector's photo from /industry's bento (/infrastructure has a data center of its own) in place
+   of the airlifter, so each industry page opens like /oilandgas. The bento photos are 1200 px wide; the gradient keeps them soft on wide screens. */
 .hero.hero--gears.hero--municipal { background-image: url("../img/industry/sector-municipalities.webp"); background-position: 60% 50%; }
 .hero.hero--gears.hero--defense { background-image: url("../img/industry/sector-defense.webp"); background-position: 60% 55%; }
-.hero.hero--gears.hero--infra { background-image: url("../img/industry/sector-infrastructure.webp"); background-position: 60% 50%; }
+.hero.hero--gears.hero--infra { background-image: url("../img/digitized/data-center.webp"); background-position: 60% 50%; }  /* half photo, half drawing (tools/digitize.mjs), so no HUD and no pause button */
+.hero--infra::after { background: linear-gradient(180deg, var(--color-dark) 0%, transparent 28%), linear-gradient(90deg, var(--color-dark-deep) 0%, color-mix(in srgb, var(--color-dark) 78%, transparent) max(42%, 44rem), color-mix(in srgb, var(--color-brand-deep) 34%, transparent) max(62%, 58rem), color-mix(in srgb, var(--color-brand-deep) 16%, transparent) max(100%, 70rem)); }  /* the stops follow the headline's width, so it keeps 3 : 1 on every screen */
+@media (max-width: 47.99rem) {
+  .hero.hero--gears.hero--infra { background-image: url("../img/digitized/data-center-1200.webp"); }
+  .hero--infra::after { background: linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 72%, transparent) 30%, color-mix(in srgb, var(--color-dark) 64%, transparent) 65%, color-mix(in srgb, var(--color-brand-deep) 30%, transparent) 100%); }
+}
 /* Digital-twin hero (/oilandgas, with .hero--gears for the gradient, headline run and pause button): the
    scene is the station image and HUD in partials/hero-twin.njk, which documents its parts. The card frames, gauges,
    trend panel and callouts stay up; their data loops on one 24 s cycle (--tw-cycle) with no blank frame: the trend line
