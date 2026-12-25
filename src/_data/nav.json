@@ -78,7 +78,7 @@
         "more": "All resources"
       },
       "children": [
-        { "label": "Digital Inspections", "url": "/digital-inspection-program", "icon": "menu/roadmap.svg", "blurb": "A 90-day plan from paper to closed loop" },
+        { "label": "Digital Inspections", "url": "/digital-inspection-program", "icon": "menu/roadmap.svg", "blurb": "A 90-day plan to get rounds off paper" },
         { "label": "Emissions Inventories", "url": "/emissions-inventory-requirements", "icon": "menu/inventory.svg", "blurb": "Annual inventory rules in all 50 states" },
         { "label": "GHG Asset Registry", "url": "/ghg-asset-registry", "icon": "menu/registry.svg", "blurb": "40 CFR 98 inputs mapped to the asset" },
         { "label": "Leak Detection Rule Map", "url": "/ldar-rule-map", "icon": "menu/ldar.svg", "blurb": "Federal and state leak rules by segment" },

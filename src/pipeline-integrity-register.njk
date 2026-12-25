@@ -35,9 +35,9 @@ resource:
     - ["sources", "Sources"]
 article:
   brief:
-    run: "Each row says what's owed, how often, and which record proves it. Filter it to your lines and use it as a checklist."
+    run: "Each row says what's required, how often, and which record proves it. Filter it to your lines and use it as a checklist."
     problem: "Every task carries two clocks, and each clock belongs to a component. A spreadsheet kept by line hides the one that's late."
-    works: "Hold the requirement, the component, and the record together. Each reading then answers a row an inspector can cite."
+    works: "Keep the requirement, the component, and the record together. When an inspector cites a row, you can pull the reading that answers it."
     start: "Filter the Excel register to your line type. Match every row to a procedure and to the last record that proves it."
   research:
     run: "PHMSA's 2026 rulemaking leans on one idea: assess the pipe you have before you dig it up or replace it."
@@ -67,7 +67,7 @@ article:
         source: "49 CFR 192.611, eCFR"
         url: "https://www.ecfr.gov/current/title-49/section-192.611"
     idea:
-      title: "Keep a dig ledger"
+      title: "Keep a dig log"
       text: "Every excavation tests the tool that sent you there. Log what the in-line inspection called and what the crew measured, side by side: depth, length, and clock position. After 20 digs you'll know how far to trust each tool on your own pipe. That record sets your tolerance, and it decides the next vendor contract."
   steps:
     run: "Four steps from a long register to a short list of what's due."
@@ -85,7 +85,7 @@ article:
       - "The last two surveys are less than 15 months apart."
       - "You can open all of it from the station, without asking the contractor."
   fit:
-    run: "The register names what's owed. Assetas schedules it by component and keeps the reading."
+    run: "The register lists what's required. Assetas schedules it by component and keeps the reading."
     points:
       - ["One component registry", "Valves, crossings, test stations, rectifiers, and anodes, located by line, station, and GPS."]
       - ["Both clocks tracked", "Calendar-year and maximum-interval deadlines run per component, and a low reading opens the repair."]
@@ -161,8 +161,8 @@ cta:
     <ul class="feature-runs">
       <li><h3>{{ basisPill("Regulatory") }}</h3><p>A federal or state rule with the force of law. {{ reg.basisCounts["Regulatory"] }} of the federal rows. An inspector can cite it.</p></li>
       <li><h3>{{ basisPill("Standard") }}</h3><p>A consensus standard (ASME, API, AMPP). Binding only where a rule incorporates it, as 192.7 and 195.3 do for many.</p></li>
-      <li><h3>{{ basisPill("Industry practice") }}</h3><p>How the work is commonly done, such as anode life and sizing. Not required by rule; use it to defend a design.</p></li>
-      <li><h3>{{ basisPill("Guidance") }}</h3><p>Published agency guidance, such as the USACE cathodic protection manual. Useful context, never a citation.</p></li>
+      <li><h3>{{ basisPill("Industry practice") }}</h3><p>How the work is commonly done, such as anode life and sizing. Not required by rule; use it to back up a design.</p></li>
+      <li><h3>{{ basisPill("Guidance") }}</h3><p>Published agency guidance, such as the USACE cathodic protection manual. Useful to read, but an inspector can't cite it.</p></li>
     </ul>
     <p class="note-ref">Each row gives an ID, the requirement, its detail and thresholds, the timing, the record that proves it, the citation, and a link to the source. The Excel register carries the same rows, ready to filter by line type, state, or basis.</p>
   </div>
@@ -216,7 +216,7 @@ cta:
 <section class="section" id="repair">
   <div class="container">
     <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">From finding to fix. <span>Most remediation clocks start at the test that found the problem, not the day someone reads the report.</span></h2>
+      <h2 class="headline-run statement-panel-title">From finding to fix. <span>Most of these clocks start at the test that found the problem, not the day someone reads the report.</span></h2>
       <ol class="rule-flow" data-play-once>
         <li style="--i: 0"><p class="rule-flow-meta"><span>01</span><span>192.465(d)</span></p><h3>Low CP on gas transmission</h3><p>Remedial plan and permits within 6 months. Done by the earliest of the next test, 15 months, or 6 months after permits. Other gas lines: promptly.</p></li>
         <li style="--i: 1"><p class="rule-flow-meta"><span>02</span><span>192.465(f)</span></p><h3>Low reading at a test station</h3><p>Find the cause. If it is systemic, run a close interval survey both ways at about 5 ft, current interrupted, then confirm protection is restored.</p></li>
@@ -432,11 +432,11 @@ cta:
 <section class="section" id="components">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">What to hold on the asset record. <span>{{ reg.components | length }} component types and the attributes an integrity program draws on, each tied to the rule that asks for it.</span></h2>
+      <h2 class="headline-run">What to keep on the asset record. <span>{{ reg.components | length }} component types and what an integrity program needs to know about each, with the rule that asks for it.</span></h2>
     </div>
     <div class="rule-table">
       <table>
-        <thead><tr><th scope="col">Component</th><th scope="col">What to hold on the record</th><th scope="col">Group</th><th scope="col">Related rule</th></tr></thead>
+        <thead><tr><th scope="col">Component</th><th scope="col">What to keep on the record</th><th scope="col">Group</th><th scope="col">Related rule</th></tr></thead>
         <tbody>
           {%- for c in reg.components %}
           <tr>

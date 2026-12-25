@@ -37,6 +37,7 @@ An operator who has been through an audit: confident, plain, specific, a little 
 - **"You" is the reader, "we" is Assetas.** The companies we serve are "clients"; "customers" are the clients' own.
 - **Contractions** are normal (it's, don't, you've), except where a guide restates a rule.
 - **AI is a tool that works on the record:** say what each model does and what data it reads.
+- **Plain words, one operator to another.** Not the consultant's, the MBA's, or the software vendor's. Say compliance review, not defensibility audit; clean up or merge forms, not rationalize; no blame for old problems, not amnesty; configure, not wire up; daily and monthly reports, not a cascade or a horizon. Also skip governance, charter, workstream, stewardship, taxonomy, archetype, cadence, gate, KPI, and new acronyms for a team or a meeting. Keep trade and rule terms (MTBF, bad actor, MOC, remediation).
 - **No exclamation marks or hype:** best-in-class, cutting-edge, revolutionary, unlock, empower, leverage, game-changer, seamless, streamline, elevate, easily.
 
 **Themes.** Each page speaks to the ones it serves (the footer line names the three teams instead):
