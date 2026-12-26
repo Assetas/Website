@@ -4121,6 +4121,34 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .approach-art--screen > img { width: 100%; max-width: 26rem; height: auto; border-radius: var(--radius) var(--radius) 0 0; box-shadow: var(--shadow-soft); }
 .approach-art--icon > .rail-card-glyph { width: 6rem; height: 6rem; }
 @media (max-width: 63.99rem) { .approach-art { margin-left: 0; } .approach-art--icon { display: none; } }
+/* Wide art (.approach--wide-art, /moc): each art panel spans the whole card, under the number too, so a landscape screen's
+   text stays readable; on desktop a screen or drawing scales to show whole in the room left under the run. */
+.approach--wide-art .approach-art { margin-left: 0; padding: var(--space-2); }
+.approach--wide-art .approach-art > img { max-width: 100%; border-radius: var(--radius-sm); box-shadow: var(--shadow-soft); }
+@media (min-width: 64rem) {
+  .approach--wide-art .approach-art { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
+  .approach--wide-art .approach-art > img { width: auto; max-height: 100%; }
+  .approach--wide-art .approach-art > .moc-flow { height: 100%; }
+  .approach--wide-art .approach-step:last-child > .approach-art { place-items: start center; }  /* the last card is taller than the screen when pinned: its picture starts at the top, so its foot shows */
+}
+@media (max-width: 39.99rem) { .approach--wide-art .approach-art { padding: var(--space-1); } }
+/* MOC flowchart (.moc-flow, /moc step 1): navy start, ice data input, amber decision, white reviewers, blue approval,
+   green confirmation. The dashed line is a request sent back. */
+.moc-flow { display: block; width: 100%; max-width: 30rem; height: auto; }
+.moc-flow text { font-family: var(--font-body); font-size: 14px; font-weight: 600; text-anchor: middle; fill: var(--color-text); }
+.moc-flow .moc-on-fill { fill: var(--color-on-fill); }
+.moc-flow .moc-note { font-size: 12.5px; font-weight: 500; fill: var(--color-muted); }
+.moc-lines path { fill: none; stroke: var(--color-survey-line); stroke-width: 1.5; stroke-linejoin: round; marker-end: url(#moc-tip); }
+.moc-lines .moc-join { marker-end: none; }
+.moc-lines .moc-back { stroke-dasharray: 4 4; }
+#moc-tip path { fill: var(--color-survey-line); }
+.moc-start { fill: var(--color-dark); }
+.moc-data { fill: var(--color-surface); stroke: var(--color-brand); stroke-width: 1.5; }
+.moc-decide { fill: var(--color-status-warn-bg); stroke: var(--color-amber-warm); stroke-width: 1.5; }
+.moc-review { fill: var(--color-bg); stroke: var(--color-brand); stroke-width: 1.5; }
+.moc-out { fill: var(--color-bg); stroke: var(--color-line-gray); }
+.moc-approve { fill: var(--color-button); }
+.moc-done { fill: var(--color-ok); }
 .approach-step > .text-action { align-self: start; margin: var(--space-1) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }
