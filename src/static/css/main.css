@@ -4199,6 +4199,28 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .moc-out { fill: var(--color-bg); stroke: var(--color-line-gray); }
 .moc-approve { fill: var(--color-button); }
 .moc-done { fill: var(--color-ok); }
+/* Leak repair flowchart (.leak-flow, /ldar): five boxes of one size and corner, in a tinted gradient by kind: blue for a
+   form, amber for a task, green for the closed record. Two text styles only, the title and everything else, all left
+   aligned. The dashed line is a leak repaired on the spot, which skips the repair task. Drawn twice, since a wide
+   drawing's text is too small on a phone: .leak-flow-wide from 64rem, .leak-flow-tall below it. */
+.leak-flow { margin: 0; }
+.leak-flow svg { display: block; width: 100%; height: auto; }
+.leak-flow .leak-flow-wide { display: none; }
+.leak-flow .leak-flow-tall { max-width: 26rem; }
+@media (min-width: 64rem) { .leak-flow .leak-flow-wide { display: block; } .leak-flow .leak-flow-tall { display: none; } }
+.leak-flow text { font-family: var(--font-body); font-size: 14px; font-weight: 500; fill: var(--color-muted); }
+.leak-flow .leak-flow-title { font-size: 16px; font-weight: 700; fill: var(--color-text); }
+.leak-flow-lines path { fill: none; stroke: var(--color-survey-line); stroke-width: 1.5; stroke-linejoin: round; }
+.leak-flow-lines .leak-flow-dash { stroke-dasharray: 5 5; }
+.leak-flow-tip path { fill: var(--color-survey-line); }
+.leak-flow-tint--form, .leak-flow-box--form { --tone: var(--color-brand); }
+.leak-flow-tint--task, .leak-flow-box--task { --tone: var(--color-amber); }
+.leak-flow-tint--done, .leak-flow-box--done { --tone: var(--color-ok); }
+.leak-flow linearGradient stop { stop-color: color-mix(in srgb, var(--tone) 18%, var(--color-bg)); }
+.leak-flow linearGradient stop + stop { stop-color: color-mix(in srgb, var(--tone) 5%, var(--color-bg)); }
+.leak-flow-box { stroke: color-mix(in srgb, var(--tone) 40%, var(--color-bg)); }
+.leak-flow figcaption { margin-top: var(--space-3); max-width: 48rem; font-size: var(--text-note); line-height: 1.5; color: var(--color-muted); }
+.leak-flow + .feature-runs { margin-top: var(--space-5); }
 .approach-step > .text-action { align-self: start; margin: var(--space-1) 0 0 calc(var(--num-col) + var(--num-gap)); font-size: var(--text-small); }
 @media (min-width: 64rem) {
   .approach { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); }

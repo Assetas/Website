@@ -12,7 +12,8 @@ cta:
 {% from "partials/shot.njk" import shot %}
 {#- LDAR program page (Program system, the model page), for LDAR coordinators and environmental leads at oil & gas
     operators. Order: poster hero (a leak record over the Trek form); the oil & gas logo ticker; the exposure (spectrum
-    stat row beside the survey canvas, survey.js); how it works (bento); what survey frequency is worth (leak clock,
+    stat row beside the survey canvas, survey.js); how it works (bento); from leak to verified repair
+    (flowchart, on Colorado's deadlines); what survey frequency is worth (leak clock,
     Equation W-30); the rule map as a resource; the outcome (Laramie Energy's quote and three of its own figures, each
     with its source); FAQ; closing band. The 33% and the 23,000+ forms are Laramie Energy's, from static/files/smart-forms-case-study.pdf
     (Aug 2025); the 45% is Laramie's too, from the client time study, credited as on /industry and /oilandgas. Keep
@@ -148,6 +149,75 @@ cta:
         <h3 class="h4">Exported from the running record</h3>
         <p>Emissions tracked monthly and mapped to agency reporting formats.</p>
       </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="leak-to-repair">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">One path from leak to verified repair. <span>The same tasks for LDAR and AVO, on Colorado's deadlines.</span></h2>
+    </div>
+    {#- The LDAR and AVO task logic as a flowchart (.leak-flow in main.css), drawn twice: across for desktop, down for
+        phones and tablets. Keep the two in step. Clocks checked on Dec 28, 2026 against Colorado Regulation 7
+        (5 CCR 1001-9, version effective Nov 18, 2026), Part B, Section II.E.7: first attempt within 5 working days and
+        repair within 30, both from discovery (a), and remonitoring within 15 working days of the repair by an approved
+        instrument method, so never by AVO (c). It has no exemption for a leak repaired on the spot, hence the dashed
+        line. The caption's 5-day repair is II.E.7.b, for the leaks in II.E.6.f and g. -#}
+    {%- set leakFlowAlt = "Flowchart of leak repair tasks. An LDAR or AVO inspection form finds a leak by OGI, Method 21, or AVO. If it is not repaired, a repair task is created for that leak, with a first attempt due in 5 working days. The task opens a leak repair form, with the repair done in 30 working days. If the repair is not yet verified, a second task is created to verify it with OGI or Method 21 in 15 working days, and it opens the form again. A leak repaired on the spot goes straight to that verify task. Once verified, the leak is closed, with its dates, method, and results kept on one record." %}
+    {#- One set of boxes for both drawings: tone, kind, title, two lines. -#}
+    {%- set leakNodes = [
+      ["form", "Form", "LDAR or AVO inspection", "OGI, Method 21, or AVO", "finds a leak to repair"],
+      ["task", "Task", "Repair the leak", "One task per leak", "First attempt: 5 working days"],
+      ["form", "Form", "Leak repair", "Repair method and dates", "Done in 30 working days"],
+      ["task", "Task", "Verify the repair", "With OGI or Method 21", "Done in 15 working days"],
+      ["done", "Record", "Leak closed", "Dates, method, and results", "kept on one record"]
+    ] %}
+    {%- macro leakNode(n, x, y, id) %}
+        <rect class="leak-flow-box leak-flow-box--{{ n[0] }}" x="{{ x }}" y="{{ y }}" width="228" height="116" rx="14" fill="url(#leak-{{ n[0] }}-{{ id }})"/>
+        <text x="{{ x + 18 }}" y="{{ y + 28 }}">{{ n[1] }}</text><text class="leak-flow-title" x="{{ x + 18 }}" y="{{ y + 49 }}">{{ n[2] }}</text><text x="{{ x + 18 }}" y="{{ y + 78 }}">{{ n[3] }}</text><text x="{{ x + 18 }}" y="{{ y + 98 }}">{{ n[4] }}</text>
+    {%- endmacro %}
+    <figure class="leak-flow">
+      <svg class="leak-flow-wide" viewBox="0 0 1200 328" role="img" aria-label="{{ leakFlowAlt }}">
+        <defs>
+          <marker class="leak-flow-tip" id="leak-tip-wide" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker>
+          {%- for tone in ["form", "task", "done"] %}
+          <linearGradient class="leak-flow-tint--{{ tone }}" id="leak-{{ tone }}-wide" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>
+          {%- endfor %}
+        </defs>
+        <g class="leak-flow-lines" marker-end="url(#leak-tip-wide)">
+          <path d="M230 60H322"/><path d="M552 60H644"/><path d="M874 60H966"/>
+          <path d="M664 118V208"/><path d="M788 210V120"/>
+          <path class="leak-flow-dash" d="M20 118V268H644"/>
+        </g>
+        {%- for at in [[2, 2], [324, 2], [646, 2], [646, 210], [968, 2]] %}{{ leakNode(leakNodes[loop.index0], at[0], at[1], "wide") }}{% endfor %}
+        <text x="236" y="50">Not repaired</text><text x="558" y="50">Opens form</text><text x="880" y="50">Verified</text>
+        <text x="674" y="169">Not yet verified</text><text x="798" y="169">Opens form</text>
+        <text x="30" y="258">Repaired on the spot</text>
+      </svg>
+      <svg class="leak-flow-tall" viewBox="0 0 350 766" role="img" aria-label="{{ leakFlowAlt }}">
+        <defs>
+          <marker class="leak-flow-tip" id="leak-tip-tall" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 8 4 0 8Z"/></marker>
+          {%- for tone in ["form", "task", "done"] %}
+          <linearGradient class="leak-flow-tint--{{ tone }}" id="leak-{{ tone }}-tall" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient>
+          {%- endfor %}
+        </defs>
+        <g class="leak-flow-lines" marker-end="url(#leak-tip-tall)">
+          <path d="M180 118V164"/><path d="M180 282V328"/>
+          <path d="M54 446V492"/><path d="M180 494V448"/>
+          <path d="M264 388H286V706H266"/>
+          <path class="leak-flow-dash" d="M36 60H16V552H34"/>
+        </g>
+        {%- for at in [[36, 2], [36, 166], [36, 330], [36, 494], [36, 648]] %}{{ leakNode(leakNodes[loop.index0], at[0], at[1], "tall") }}{% endfor %}
+        <text x="26" y="146">Repaired on the spot</text><text x="190" y="146">Not repaired</text><text x="190" y="310">Opens form</text>
+        <text x="64" y="474">Not yet verified</text><text x="190" y="474">Opens form</text><text x="294" y="556">Verified</text>
+      </svg>
+      <figcaption>Time allotment from Colorado Regulation 7, Part B, Section II.E.7, as of December 2026. Some leaks at well sites within 1,000 feet of occupied areas, or in disproportionately impacted communities, must be repaired in 5 working days.</figcaption>
+    </figure>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>Assigned by route</h3><p>Pumpers, foremen, and the LDAR planner see each task in Trek.</p></li>
+      <li><h3>Escalated by email</h3><p>A reminder goes out before the due date, an escalation on it.</p></li>
+      <li><h3>Summarized daily</h3><p>One LDAR email by area, clean inspections included.</p></li>
     </ul>
   </div>
 </section>
