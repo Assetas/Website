@@ -1,0 +1,144 @@
+---
+layout: layouts/base.njk
+title: "Bradenhead Test Form for Colorado Form 17 | Assetas"
+description: "A bradenhead test form for Colorado Form 17: tubing and casing pressures every 5 minutes for 30 minutes, flow, and samples, with the ECMC rule behind each part."
+permalink: /bradenhead-test-form.html
+pageClass: page--spacious
+cta:
+  heading: "See this test on your own wells."
+  text: "Thirty minutes on your well list, this form, and Form 17."
+  second:
+    button: "See Smart Forms"
+    url: /forms
+---
+{#- A form page (Platform system), on the model of /spcc-inspection-form, whose comment explains the order. /bradenhead is
+    the program page and holds Rule 419's clocks; this page is about the form.
+    The questions are those of the public form "COGCC Bradenhead Form 17" (Form/CreateType/88522567…), rechecked Dec 28,
+    2026: general information, then a Light report (starting and ending pressures) or a Full one (a bradenhead test and an
+    intermediate casing test, each read at 0, 5, 10, 15, 20, 25, and 30 minutes). A Yes to a gas sample opens the cylinder
+    number; a Yes to a liquid sample opens the fluid type and characteristic. Light and Full are the form's own names, not
+    ECMC's. Recheck the page when that form changes; drop the COGCC sentence in the note once the form says ECMC.
+    Screens: img/forms/library-bradenhead-*.webp, phone-width captures of the public form with sample answers, never
+    submitted.
+    Rules checked Dec 28, 2026 in 2 CCR 404-1 (Cornell LII): 419.a.(2) (exposed valves), 419.b.(4) (the 30% threshold),
+    419.b.(5) (5 years), 419.c (annual test, Form 17), 420 (10 days). The 5-minute readings, the flow types, and the order of
+    the tests are in the agency's Bradenhead Testing Instructions (Oct 18, 2018), which are guidance, steps 8, 9, and 13.
+    December 31 is from ECMC's operator guidance, as on /bradenhead. -#}
+<section class="hero hero--light hero--stripes">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Seven readings in 30 minutes. <span>A bradenhead test form for Colorado Form 17.</span></h1>
+    </div>
+    <div class="hero-visual hero-visual--form">
+      <img src="/static/img/forms/library-bradenhead-reading.webp" width="860" height="1220" fetchpriority="high" alt="The first reading of a bradenhead test on a phone: tubing, production, intermediate, and surface casing pressures in psig, and the bradenhead flow.">
+    </div>
+  </div>
+</section>
+
+<section class="statement statement--qr">
+  <div class="container">
+    <div>
+      <p>Open it on your phone.</p>
+      <p>Pick Light or Full, and see what it asks.</p>
+      <p class="statement-qr-note">No login needed. <a href="https://app.assetas.com/Form/CreateType/88522567-384c-4c42-8df1-08d99fe0c75a">Open the bradenhead test form&nbsp;&#8599;</a></p>
+    </div>
+    <div class="qr-card">
+      <p class="qr-card-label">Scan to try it</p>
+      <img src="/static/img/forms/qr-bradenhead.webp" width="395" height="395" loading="lazy" alt="QR code that opens the Well Bradenhead Test form in Assetas.">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What the form asks. <span>A light report or a full one.</span></h2>
+    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row"><dt>General information<span>Rule 419.a and 419.c</span></dt><dd><ul>
+        <li>Operator, well name, and API number</li>
+        <li>Date of the test</li>
+        <li>Buried valve? Open valve?</li>
+        <li>Number of casing strings</li>
+        <li>Report type: Light or Full</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Light report<span>Start and end</span></dt><dd>Starting and ending pressures for the tubing and each casing, then the bradenhead flow.</dd></div>
+      <div class="spec-row"><dt>Full report: bradenhead<span>ECMC instructions, step 8</span></dt><dd><ul>
+        <li>Who ran the test</li>
+        <li>Readings at 0, 5, 10, 15, 20, 25, and 30 minutes</li>
+        <li>Tubing, production, intermediate, and surface casing pressures</li>
+        <li>Flow: continuous, surge, whisper, down to zero, or none</li>
+      </ul></dd></div>
+      <div class="spec-row"><dt>Full report: intermediate casing<span>ECMC instructions, step 13</span></dt><dd>The same seven readings, with the flow from the intermediate casing.</dd></div>
+      <div class="spec-row"><dt>Samples<span>Rule 420</span></dt><dd>Gas or liquid, the cylinder number, and the fluid's type and character.</dd></div>
+    </dl>
+    <p class="note-ref">Rules are in 2 CCR 404-1, and the steps in the agency's 2018 test instructions, checked December 2026. The form says COGCC, ECMC's name until 2023. For information only, not advice.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Each answer opens the next. <span>Then the deadline gets an owner.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>The report</h3><p>Light asks for two sets of pressures. Full opens all seven.</p></li>
+        <li><h3>The sample</h3><p>A Yes to gas asks for the cylinder number. A Yes to liquid asks what it is.</p></li>
+        <li><h3>The follow-up</h3><p>In your account, a high reading opens a <a class="text-link" href="/tasks">task</a> with an owner and a due date.</p></li>
+      </ul>
+    </div>
+    <div class="hero-visual hero-visual--form">
+      <img src="/static/img/forms/library-bradenhead-sample.webp" width="860" height="1000" loading="lazy" alt="The form after a Yes to gas and liquid samples: new fields ask for the cylinder number, the fluid type, and its characteristic.">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Where the form fits. <span>From the wellhead to Form 17.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>The program</h3><p>Every well's annual test and monthly readings on one calendar.</p><a class="text-action" href="/bradenhead">See Well Integrity</a></li>
+      <li><h3>The wellhead</h3><p>Pressures saved offline, timestamped, and geotagged.</p><a class="text-action" href="/trek">See Trek</a></li>
+      <li><h3>More forms</h3><p>SPCC tank checks and daily compressor rounds.</p><a class="text-action" href="/form-library">See the form library</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container faq-split">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">What well testers ask. <span>The short answers.</span></h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>Does it file Form 17 with ECMC?</summary>
+        <div><p>No. It captures the test data for Form 17, and your staff reviews and submits it.</p></div>
+      </details>
+      <details>
+        <summary>When is Form 17 due?</summary>
+        <div><p>Within 10 days of completing the test, under Rule 420. ECMC's guidance sets December 31 for each year's test.</p></div>
+      </details>
+      <details>
+        <summary>What counts as a high reading?</summary>
+        <div><p>More than 30% of the surface casing shoe's depth in feet, read as psig. Rule 419.b.(4) lets a Commission order set it lower.</p></div>
+      </details>
+      <details>
+        <summary>Why does it ask about a buried valve?</summary>
+        <div><p>Rule 419.a.(2) keeps valves used for annular pressure exposed. A Yes shows which wells need work.</p></div>
+      </details>
+      <details>
+        <summary>Can we change the questions?</summary>
+        <div><p>Yes, in the form designer, without code. Each change saves a new version and reaches every device.</p></div>
+      </details>
+      <details>
+        <summary>Does it work without signal?</summary>
+        <div><p>Yes, <a href="/trek">in Trek</a>. The form saves on the device and syncs when coverage returns.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}

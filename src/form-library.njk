@@ -11,9 +11,8 @@ cta:
     button: "See Smart Forms"
     url: /forms
 ---
-{#- The form library (Platform system): the public Smart Forms a visitor can open without a login, one card each. A form
-    with its own page (model: /spcc-inspection-form) links to that page; the others open the form itself until theirs
-    is built. Order: white hero with the Create Form list clicked open, Environmental then Inspections (.shot-clicks);
+{#- The form library (Platform system): the public Smart Forms a visitor can open without a login, one card each,
+    linked to the form's own page (model: /spcc-inspection-form). A form without a page yet opens the form itself. Order: white hero with the Create Form list clicked open, Environmental then Inspections (.shot-clicks);
     the forms, each with its QR code (.top-cards, thirds); placeholders for the forms still to come (hidden); what every
     form does; the panel for a visitor's own form; closing band.
     List a form only while its link opens without a login (check it signed out). Employee Injury is left out: its
@@ -59,7 +58,7 @@ cta:
         <h3>Well Bradenhead Test</h3>
         <p>Colorado Form 17 test data. The full report takes pressures every 5 minutes.</p>
         <div class="top-card-scan">
-          <a class="text-action text-action--doc" href="https://app.assetas.com/Form/CreateType/88522567-384c-4c42-8df1-08d99fe0c75a">Open the form&nbsp;&#8599;<span class="visually-hidden">: Well Bradenhead Test</span></a>
+          <a class="text-action" href="/bradenhead-test-form">See the form<span class="visually-hidden">: Well Bradenhead Test</span></a>
           <img src="/static/img/forms/qr-bradenhead.webp" width="395" height="395" loading="lazy" alt="QR code that opens the Well Bradenhead Test form in Assetas.">
         </div>
       </li>
@@ -68,7 +67,7 @@ cta:
         <h3>Daily Compressor Inspection</h3>
         <p>Fluids, filters, belts, and drain traps. A fault asks for its failure mode and cause.</p>
         <div class="top-card-scan">
-          <a class="text-action text-action--doc" href="https://app.assetas.com/Form/CreateType/15d17055-d362-46c1-1c1d-08dc0b2508c0">Open the form&nbsp;&#8599;<span class="visually-hidden">: Daily Compressor Inspection</span></a>
+          <a class="text-action" href="/compressor-inspection-form">See the form<span class="visually-hidden">: Daily Compressor Inspection</span></a>
           <img src="/static/img/forms/qr-compressor.webp" width="395" height="395" loading="lazy" alt="QR code that opens the Daily Compressor Inspection form in Assetas.">
         </div>
       </li>
