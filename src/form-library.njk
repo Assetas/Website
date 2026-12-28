@@ -1,0 +1,138 @@
+---
+layout: layouts/base.njk
+title: "Inspection Form Library for Oil & Gas | Assetas"
+description: "Inspection forms for oil and gas: SPCC tank checks under 40 CFR 112, Colorado Form 17 bradenhead tests, and daily compressor rounds, open without a login."
+permalink: /form-library.html
+pageClass: page--spacious
+cta:
+  heading: "See your own checklist on a phone."
+  text: "Thirty minutes on one of your forms, from paper to the field."
+  second:
+    button: "See Smart Forms"
+    url: /forms
+---
+{#- The form library (Platform system): the public Smart Forms a visitor can open without a login, one card each. A form
+    with its own page (model: /spcc-inspection-form) links to that page; the others open the form itself until theirs
+    is built. Order: white hero with the Create Form list clicked open, Environmental then Inspections (.shot-clicks);
+    the forms, each with its QR code (.top-cards, thirds); placeholders for the forms still to come (hidden); what every
+    form does; the panel for a visitor's own form; closing band.
+    List a form only while its link opens without a login (check it signed out). Employee Injury, on /forms, is left out:
+    its link asked for a login on Dec 28, 2026. The three QR codes were decoded and opened the same day.
+    Facts from the public forms on Dec 26: Bradenhead's full report has readings at 0, 5, 10, 15, 20, 25, and 30
+    minutes; Compressor shows a failure mode and root cause list after a fault. Screens: img/forms/library-card-*.webp,
+    phone-width captures of those forms, and library-create-1 to -3, the app's Create Form screens cut to one size and
+    lined up, so only the list changes between them. The bradenhead form still says COGCC, ECMC's name until 2023. -#}
+<section class="hero hero--light hero--stripes">
+  <div class="container hero-split">
+    <div class="hero-copy">
+      <h1 class="headline-run">Real inspection forms, ready to open. <span>For tanks, wells, and compressors.</span></h1>
+    </div>
+    <div class="hero-visual">
+      <div class="shot-clicks" data-loop>
+        <img class="shot-clicks-1" src="/static/img/forms/library-create-1.webp" width="1246" height="1380" fetchpriority="high" alt="Create Form in Assetas: a searchable list of forms grouped by category, from Environmental and Health &amp; Safety to Inspections, Maintenance, and Permit.">
+        <img class="shot-clicks-2" src="/static/img/forms/library-create-2.webp" width="1246" height="1380" alt="The Environmental category open, with four forms: a Colorado bradenhead test, a fugitive emissions inspection, spill prevention, and a stormwater corrective action report.">
+        <img class="shot-clicks-3" src="/static/img/forms/library-create-3.webp" width="1246" height="1380" alt="The Inspections category open, 20 forms, starting with backflow devices, bradenhead pressure, compressors, and daily crane checks.">
+        <span class="shot-scroll-tap" aria-hidden="true"></span>
+        <svg class="shot-scroll-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.3 L11.6 21.6 L14.6 20.2 L11.6 14 L17.8 14 Z"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Pick a form. <span>Each one opens in your browser, without a login.</span></h2>
+    </div>
+    <ul class="top-cards">
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel top-card-panel--form"><img src="/static/img/forms/library-card-spcc.webp" width="860" height="940" loading="lazy" alt="The SPCC inspection form on a phone, opening with the inspector, the date and start time, and the site."></div>
+        <h3>SPCC Inspection</h3>
+        <p>Nine checks on tanks, valves, gauges, and spill kits, cited to 40 CFR 112.</p>
+        <div class="top-card-scan">
+          <a class="text-action" href="/spcc-inspection-form">See the form<span class="visually-hidden">: SPCC Inspection</span></a>
+          <img src="/static/img/forms/qr-spcc.webp" width="395" height="395" loading="lazy" alt="QR code that opens the SPCC inspection form in Assetas.">
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel top-card-panel--form"><img src="/static/img/forms/library-card-bradenhead.webp" width="860" height="940" loading="lazy" alt="The Colorado Form 17 bradenhead test form on a phone, opening with who entered it, the date, and the operator."></div>
+        <h3>Well Bradenhead Test</h3>
+        <p>Colorado Form 17 test data. The full report takes pressures every 5 minutes.</p>
+        <div class="top-card-scan">
+          <a class="text-action text-action--doc" href="https://app.assetas.com/Form/CreateType/88522567-384c-4c42-8df1-08d99fe0c75a">Open the form&nbsp;&#8599;<span class="visually-hidden">: Well Bradenhead Test</span></a>
+          <img src="/static/img/forms/qr-bradenhead.webp" width="395" height="395" loading="lazy" alt="QR code that opens the Well Bradenhead Test form in Assetas.">
+        </div>
+      </li>
+      <li class="top-card top-card--narrow">
+        <div class="top-card-panel top-card-panel--form"><img src="/static/img/forms/library-card-compressor.webp" width="860" height="940" loading="lazy" alt="The daily compressor inspection form on a phone, opening with the compressor tag, the inspector, and the start time."></div>
+        <h3>Daily Compressor Inspection</h3>
+        <p>Fluids, filters, belts, and drain traps. A fault asks for its failure mode and cause.</p>
+        <div class="top-card-scan">
+          <a class="text-action text-action--doc" href="https://app.assetas.com/Form/CreateType/15d17055-d362-46c1-1c1d-08dc0b2508c0">Open the form&nbsp;&#8599;<span class="visually-hidden">: Daily Compressor Inspection</span></a>
+          <img src="/static/img/forms/qr-compressor.webp" width="395" height="395" loading="lazy" alt="QR code that opens the Daily Compressor Inspection form in Assetas.">
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{#- Forms without a public link yet: placeholders, named after the app's Create Form list. When a form opens without a
+    login, give it a card above with its QR code and take its line out here. Hidden for now: set showSoon to true to show
+    the section, and remove it when the list is empty. -#}
+{%- set showSoon = false %}
+{%- set soon = [
+  ["Fugitive Emissions Inspection", "Environmental"],
+  ["Stormwater Corrective Action", "Environmental"],
+  ["Employee Injury", "Health & Safety"],
+  ["Safety Observation", "Health & Safety"],
+  ["Vehicle Incident", "Health & Safety"],
+  ["Property Damage", "Health & Safety"],
+  ["Daily Crane Inspection", "Inspections"],
+  ["Backflow Device", "Inspections"],
+  ["Equipment Maintenance", "Inspections"]
+] %}
+{%- if showSoon %}
+<section class="section section--surface">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">More forms to try. <span>Their codes are on the way.</span></h2>
+    </div>
+    <ul class="qr-cards qr-cards--soon">
+      {%- for name, category in soon %}
+      <li class="qr-card">
+        <h3>{{ name }}</h3>
+        <p>{{ category }}</p>
+        <div class="shot-slot"><b>QR code</b>Coming soon</div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Built for the crew, filed for the office. <span>What every form does in your account.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--thirds">
+      <li><h3>The next question</h3><p>An answer opens the questions that follow from it.</p></li>
+      <li><h3>Offline capture</h3><p>Crews fill it in without signal, and it syncs later.</p><a class="text-action" href="/trek">See Trek</a></li>
+      <li><h3>An owner for the fix</h3><p>A failed answer opens a task with an owner and a due date.</p><a class="text-action" href="/workflows">See Workflows</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="statement-panel">
+      <h2 class="headline-run statement-panel-title">Bring the form you use now. <span>AI builds it from your PDF, image, or spreadsheet.</span></h2>
+      <div class="button-row">
+        <a class="button button--accent" href="/forms">See how forms are built</a>
+        <a class="button button--outline" href="/digital-inspection-program">Read the inspection guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% include "partials/cta-band.njk" %}
