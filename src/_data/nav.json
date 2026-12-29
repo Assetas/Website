@@ -128,7 +128,6 @@
         { "label": "About", "url": "/about" },
         { "label": "Careers", "url": "/careers" },
         { "label": "Resources", "url": "/resources" },
-        { "label": "Pricing", "url": "/pricing" },
         { "label": "Contact", "url": "/contact" },
         { "label": "Book a demo", "url": "/contact?topic=demo#contact" }
       ]
