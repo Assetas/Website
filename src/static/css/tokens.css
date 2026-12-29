@@ -148,7 +148,7 @@
   --color-sketch-guide-blue: rgb(0 109 255 / 0.3);    /* construction lines of the blue mark (/pricing hero), read on navy and on white */
   --color-amber-glow: rgb(255 194 26 / 0.55);         /* glow around the telemetry trace */
   --color-ok: #1b7348;            /* status green, text and dots on white: 5.9:1, 5.3:1 on its tint (/security cards) */
-  --color-ok-tint: #e5f2eb;       /* status pill behind --color-ok */
+  --color-ok-tint: #e5f2eb;       /* status tag behind --color-ok */
   --color-scrim: rgb(0 0 0 / 0.55);              /* behind captions on photos */
   --color-overlay: rgb(2 27 78 / 0.45);          /* dims the page behind the open menu */
 
@@ -185,7 +185,7 @@
   --color-hud-band: rgb(111 216 255 / 0.16); /* expected range behind the bars */
   --card-glow: radial-gradient(ellipse 90% 110% at 50% 100%, var(--color-section-alt), var(--color-bg) 80%); /* drawing area in outlined cards: the survey glow, lighter */
 
-  /* Rule status pills (/ldar-rule-map): text on its own tint */
+  /* Rule status tags (/ldar-rule-map): text on its own tint */
   --color-status-ok: #1d6b35;     /* in force: 5.7:1 on its tint */
   --color-status-ok-bg: #e5f3e9;
   --color-status-warn: #7a5000;   /* changing or partly delayed: 6.4:1 on its tint */
@@ -261,8 +261,8 @@
   --radius: 0.875rem;             /* 14px: small panels */
   --radius-lg: 1.75rem;           /* 28px: cards, panels, media */
   --radius-xl: 2rem;              /* 32px: testimonial card */
-  --radius-pill: 999px;           /* tags, chips, round icon buttons */
-  --radius-sm: 0.375rem;          /* 6px: buttons, button-like switches, form fields */
+  --radius-round: 999px;          /* round icon buttons and the ends of thin bars; never a tag or a button with words */
+  --radius-sm: 0.375rem;          /* 6px: buttons, button-like switches, form fields, tags, chips */
   --radius-print: 0.25rem;        /* 4px: the paper corners of a photo print (/about) */
   --sticky-top: 5rem;            /* height of the sticky site header (80px): where pinned parts stop */
   --step-strip: 7rem;           /* how much of a stacked step card stays showing: its number and two lines of its headline run */

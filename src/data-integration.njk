@@ -12,6 +12,7 @@ cta:
   streams: true
   deep: true
 ---
+{% from "partials/netmap.njk" import netmap %}
 {#- In the Platform menu as Data Integration (menu/data-integration.svg), with an art card on home's platform rail and
     the /assets story rail and a plain card on /platform. Its hero borrows /compliance's streams (.hero--streams).
     Data Integration: how data moves in and out of Assetas, both ways. The belief (interoperability: your data moves
@@ -75,34 +76,20 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Connected to the systems you already run. <span>Control, enterprise, and sign-in systems.</span></h2>
     </div>
-    {#- Integration map as an IT network diagram (.netmap, documented in main.css): the industry pages' .arch map, across
-        sectors. Assetas is the rack, one unit per module; each group of systems is a subnet. Each system named here is
-        already named on /oilandgas, /municipality, /defense or /infrastructure; keep them in step. Each node opens with
-        its maker's logo (img/software/, from the makers' own sites and Wikimedia Commons; the protocols show the body that
-        owns them); a node that names no product (.is-generic) takes one of our icons. -#}
-    <div class="netmap" data-loop>
-      <div class="netmap-zone netmap-zone--bus" style="grid-area: sec; --icon: url({{ '/static/img/icons/key.svg' | url }})"><p class="netmap-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="netmap-nodes"><li><img src="/static/img/software/microsoft-entra.webp" alt="" width="26" height="18">Microsoft Entra ID</li><li><img src="/static/img/software/microsoft.webp" alt="" width="26" height="18">Microsoft Graph</li><li><img src="/static/img/software/azure.webp" alt="" width="26" height="18">Azure Government</li><li><img src="/static/img/software/okta.webp" alt="" width="26" height="18">SAML / Okta</li></ul></div>
-      <div class="netmap-link netmap-link--v netmap-link--two" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
-
-      <div class="netmap-zone" style="grid-area: scada; --icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})"><p class="netmap-tier">Field · OT</p><h3>SCADA &amp; historian</h3><ul class="netmap-nodes"><li><img src="/static/img/software/aveva.webp" alt="" width="26" height="18">AVEVA PI</li><li><img src="/static/img/software/aveva.webp" alt="" width="26" height="18">Wonderware</li><li><img src="/static/img/software/opc.webp" alt="" width="26" height="18">OPC UA</li><li><img src="/static/img/software/modbus.webp" alt="" width="26" height="18">Modbus</li><li><img src="/static/img/software/dnp3.webp" alt="" width="26" height="18">DNP3</li><li><img src="/static/img/software/ignition.webp" alt="" width="26" height="18">Ignition</li><li><img src="/static/img/software/rockwell.webp" alt="" width="26" height="18">FactoryTalk</li></ul></div>
-      <div class="netmap-link netmap-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
-      <div class="netmap-zone" style="grid-area: well; --icon: url({{ '/static/img/icons/menu/bradenhead.svg' | url }})"><p class="netmap-tier">Field · Production</p><h3>Well data &amp; production</h3><ul class="netmap-nodes"><li><img src="/static/img/software/peloton.webp" alt="" width="26" height="18">WellView</li><li><img src="/static/img/software/ifs.webp" alt="" width="26" height="18">IFS Merrick</li><li><img src="/static/img/software/enertia.webp" alt="" width="26" height="18">Enertia</li><li><img src="/static/img/software/quorum.webp" alt="" width="26" height="18">Quorum WellEz</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/menu/bradenhead.svg' | url }})">Production accounting</li></ul></div>
-      <div class="netmap-link netmap-link--two" style="grid-area: l2"><span>Wells, volumes, allocations</span></div>
-
-      <div class="netmap-rack" style="grid-area: hub">
-        <p class="netmap-tier">Assetas</p>
-        <h3>One asset record</h3>
-        <ul class="netmap-units"><li>Assets</li><li>Analyses</li><li>Documents</li><li>Tasks</li><li>Smart Forms</li><li>Telemetry</li><li>Compliance</li></ul>
-      </div>
-
-      <div class="netmap-link netmap-link--two" style="grid-area: r1"><span>Assets, work orders, parts, costs</span></div>
-      <div class="netmap-zone" style="grid-area: erp; --icon: url({{ '/static/img/icons/server.svg' | url }})"><p class="netmap-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="netmap-nodes"><li><img src="/static/img/software/sap.webp" alt="" width="26" height="18">SAP EAM</li><li><img src="/static/img/software/ibm.webp" alt="" width="26" height="18">IBM Maximo</li><li><img src="/static/img/software/oracle.webp" alt="" width="26" height="18">Oracle EAM</li><li><img src="/static/img/software/hexagon.webp" alt="" width="26" height="18">Hexagon EAM</li><li><img src="/static/img/software/peloton.webp" alt="" width="26" height="18">SiteView</li></ul></div>
-      <div class="netmap-link netmap-link--two" style="grid-area: r2"><span>Locations and files</span></div>
-      <div class="netmap-zone" style="grid-area: gis; --icon: url({{ '/static/img/icons/map-layers.svg' | url }})"><p class="netmap-tier">Engineering</p><h3>GIS &amp; documents</h3><ul class="netmap-nodes"><li><img src="/static/img/software/esri.webp" alt="" width="26" height="18">Esri ArcGIS</li><li><img src="/static/img/software/sharepoint.webp" alt="" width="26" height="18">SharePoint</li><li><img src="/static/img/software/microsoft.webp" alt="" width="26" height="18">Microsoft 365</li></ul></div>
-
-      <div class="netmap-link netmap-link--v netmap-link--two" style="grid-area: lreg"><span>Records and tables</span></div>
-      <div class="netmap-zone netmap-zone--bus netmap-zone--rows" style="grid-area: reg; --icon: url({{ '/static/img/icons/database.svg' | url }})"><p class="netmap-tier">Analytics</p><h3>Data &amp; reporting</h3><ul class="netmap-nodes"><li class="is-generic" style="--icon: url({{ '/static/img/icons/database.svg' | url }})">Data warehouse or lake</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})">BI tools</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/link-assets.svg' | url }})">REST API</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/submit.svg' | url }})">Electronic data delivery</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/menu/reporting.svg' | url }})">Data dashboards</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/menu/documents.svg' | url }})">Stakeholder reports</li></ul></div>
-    </div>
+    {#- Network map (partials/netmap.njk), across sectors. Each system named here is already named on /oilandgas,
+        /municipality, /defense or /infrastructure; keep them in step. -#}
+    {{ netmap({
+      left: [
+        { tier: "Field · OT", title: "SCADA & historian", icon: "sensor-feeds", link: "Tags and readings", flow: "in", items: ["AVEVA PI", "Wonderware", "OPC UA", "Modbus", "DNP3", "Ignition", "FactoryTalk"] },
+        { tier: "Field · Production", title: "Well data & production", icon: "menu/bradenhead", link: "Wells, volumes, allocations", items: ["WellView", "IFS Merrick", "Enertia", "Quorum WellEz", "Production accounting"] }
+      ],
+      units: ["Assets", "Analyses", "Documents", "Tasks", "Smart Forms", "Telemetry", "Compliance"],
+      right: [
+        { tier: "Enterprise", title: "Asset & ERP", icon: "server", link: "Assets, work orders, parts, costs", items: ["SAP EAM", "IBM Maximo", "Oracle EAM", "Hexagon EAM", "SiteView"] },
+        { tier: "Engineering", title: "GIS & documents", icon: "map-layers", link: "Locations and files", items: ["Esri ArcGIS", "SharePoint", "Microsoft 365"] }
+      ],
+      bottom: { tier: "Analytics", title: "Data & reporting", icon: "database", link: "Records and tables", rows: true, items: [["Data warehouse or lake", "database"], ["BI tools", "aggregate"], ["REST API", "link-assets"], ["Electronic data delivery", "submit"], ["Data dashboards", "menu/reporting"], ["Stakeholder reports", "menu/documents"]] }
+    }) }}
   </div>
 </section>
 

@@ -378,7 +378,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .fan--relay .fan-source { position: relative; }
 .fan--relay:has(> .loop-toggle) .fan-source::after { content: ""; position: absolute; inset: -1.5px; border: 2px solid var(--color-amber); border-radius: inherit; opacity: 0; pointer-events: none; animation: fan-ripple 2s ease-out 1.6s infinite; }
 .fan--relay .fan-out { position: relative; }
-.fan--relay .fan-out::after { content: "Sent"; position: absolute; top: var(--space-2); right: var(--space-3); padding: 0.1rem 0.5rem; border-radius: 999px; background: var(--color-amber); color: var(--color-dark); font-size: 0.75rem; font-weight: 700; opacity: 0; transform: scale(0.6); }
+.fan--relay .fan-out::after { content: "Sent"; position: absolute; top: var(--space-2); right: var(--space-3); padding: 0.1rem 0.5rem; border-radius: var(--radius-sm); background: var(--color-amber); color: var(--color-dark); font-size: 0.75rem; font-weight: 700; opacity: 0; transform: scale(0.6); }
 .fan--relay:has(> .loop-toggle) .fan-out { animation: fan-hit 8s var(--ease) calc(1.6s + var(--i) * 2s) infinite both; }
 .fan--relay:has(> .loop-toggle) .fan-out::after { animation: fan-stamp 8s var(--ease) calc(1.6s + var(--i) * 2s) infinite both; }
 .fan--relay:is(.is-paused, .is-offscreen) :is(.fan-comet, .fan-lines path, .fan-source::after, .fan-out, .fan-out::after) { animation-play-state: paused; }
@@ -401,7 +401,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @keyframes fan-stamp { 0%, 13% { opacity: 0; transform: scale(0.6); } 16% { opacity: 1; transform: scale(1.1); } 18%, 26% { opacity: 1; transform: scale(1); } 30%, 100% { opacity: 0; transform: scale(1); } }
 
 /* Berm check (/spcc, "Containment has one question to answer."): the largest tank drains into its containment, the level stops
-   below the required line (largest tank plus freeboard), and the result pill appears. data-play-once plays it
+   below the required line (largest tank plus freeboard), and the result tag appears. data-play-once plays it
    once on scroll-in; at rest it shows the drained, passing state. */
 .berm-check { margin: 0 auto var(--space-4); max-width: 46rem; padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-section-alt); }
 .berm-check svg { display: block; width: 100%; height: auto; }
@@ -415,7 +415,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .berm-check-key::before { content: ""; display: inline-block; width: 1.4em; height: 0.3em; margin-right: 0.5em; border-radius: 2px; vertical-align: 0.2em; }
 .berm-check-key--req::before { background: repeating-linear-gradient(90deg, var(--color-amber) 0 0.5em, transparent 0.5em 0.8em); }
 .berm-check-key--oil::before { height: 0.8em; vertical-align: -0.05em; background: var(--color-brand); }
-.berm-check-result { margin-left: auto; padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); background: var(--color-status-ok-bg); color: var(--color-status-ok); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.berm-check-result { margin-left: auto; padding: 0.3rem 0.8rem; border-radius: var(--radius-sm); background: var(--color-status-ok-bg); color: var(--color-status-ok); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .berm-check.is-armed .berm-check-oil { transform: none; }
 .berm-check.is-armed .berm-check-pool { transform: scaleY(0); }
 .berm-check.is-armed .berm-check-result { opacity: 0; transform: scale(0.8); }
@@ -453,7 +453,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .shadow-board-tool { fill: var(--color-text); transform-box: fill-box; }
 .shadow-board-grip { fill: var(--color-amber); }
 .shadow-board figcaption { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); margin-top: var(--space-1); font-size: var(--text-small); color: var(--color-muted); }
-.shadow-board-status { padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); background: var(--color-status-ok-bg); color: var(--color-status-ok); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.shadow-board-status { padding: 0.3rem 0.8rem; border-radius: var(--radius-sm); background: var(--color-status-ok-bg); color: var(--color-status-ok); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .shadow-board.is-armed .shadow-board-tool { opacity: 0; transform: translateY(-70px) rotate(-6deg); }
 .shadow-board.is-armed .shadow-board-status { opacity: 0; }
 .shadow-board.is-armed.is-in .shadow-board-tool { opacity: 1; transform: none; transition: opacity 0.2s, transform 0.6s var(--ease-spring); transition-delay: calc(0.2s + var(--i) * 220ms); }
@@ -489,7 +489,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Ice rounded panel, and a row of panels underneath it */
 .panel { background: var(--color-surface); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-4) var(--space-3); }
 
-/* Capability block: heading + rows of "pill label | description", next to an image */
+/* Capability block: heading + rows of "tag label | description", next to an image */
 .capability { display: grid; gap: var(--space-4); align-items: center; margin-top: var(--space-5); }
 @media (min-width: 56rem) {
   .capability { grid-template-columns: 1fr 1fr; }
@@ -510,7 +510,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Small outlined tags */
 .tags { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.tags li { padding: 0.25rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--text-small); font-weight: 500; }
+.tags li { padding: 0.25rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--text-small); font-weight: 500; }
 @media (max-width: 39.99rem) { .tags li { padding: 0.2rem 0.6rem; font-size: var(--text-label); } }  /* phones: a long list (a dozen authorities) stays about half as tall, each tag on one line */
 
 /* White tags (on ice sections) */
@@ -522,7 +522,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* FAQ with <details> (no JavaScript) */
 .faq { display: grid; gap: 0.4rem; max-width: 46rem; }
-.faq details { background: var(--color-surface); border-radius: var(--radius-lg); }
+.faq details { background: var(--color-surface); border-radius: var(--radius); }
 .faq summary { display: flex; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; color: var(--color-text); font-size: var(--text-small); list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; color: var(--color-body); }
@@ -585,60 +585,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .tag-groups > div { padding: var(--space-3) var(--space-2); background: var(--color-bg); border: 1.5px solid var(--color-border); border-radius: var(--radius-lg); }
 .tag-groups h3 { font-family: var(--font-body); font-size: var(--text-small); font-weight: 600; text-transform: uppercase; margin: 0; }
 .tag-groups .tags li { background: var(--color-bg); border-color: var(--color-body); }
-/* Integration map (/oilandgas "Connected to the systems you already run."): an enterprise architecture view. Assetas
-   as the navy hub (its modules), inset from the rows it spans; system groups as white cards around
-   it, each tagged with its tier (.arch-tier); identity on top and agencies below (--layer), centered over the hub at a side card's width. The
-   .arch-link cells between them draw a dashed line in --color-line-gray with arrowheads (--in: toward the hub from the
-   left; --out: down from the hub; --two: both ends; --v: vertical) and a small label naming what crosses.
-   Place each item with grid-area (sec, lsec, scada, l1, well, l2, hub, r1, erp, r2, gis, lreg, reg). Phones: the hub,
-   then the groups, in one column; 48rem: groups in pairs; 64rem: the full map with its links. /data-integration draws
-   the same map as a network diagram, .netmap below. */
-.arch { display: grid; gap: var(--space-2); grid-template-areas: "sec" "hub" "scada" "well" "erp" "gis" "reg"; }
-.arch-link { display: none; }
-.arch-tier { margin: 0 0 0.15rem; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
-.arch-group { min-width: 0; padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
-.arch-group h3, .arch-hub h3 { margin: 0; font-size: var(--text-body); line-height: 1.3; }
-.arch-group .tags { margin-top: var(--space-2); }
-.arch-group .tags li { font-size: var(--text-label); }  /* real integration names, not placeholder labels: the readable small size */
-.arch-hub { display: flex; flex-direction: column; min-width: 0; padding: var(--space-4) var(--space-3) var(--space-3); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); box-shadow: var(--shadow-raised); }
-.arch-hub .arch-tier { color: var(--color-amber); }
-.arch-hub h3 { font-size: var(--text-h4); line-height: 1.25; color: var(--color-on-fill); }
-.arch-hub .tags { margin: var(--space-2) 0 0; }
-.arch-hub .tags li { font-size: var(--text-mock); }
-@media (min-width: 48rem) {
-  .arch { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "sec sec" "hub hub" "scada erp" "well gis" "reg reg"; }
-  .arch-group--layer { display: grid; grid-template-columns: 14rem minmax(0, 1fr); column-gap: var(--space-3); align-items: center; }
-  .arch-group--layer .arch-tier { grid-column: 1; }
-  .arch-group--layer h3 { grid-column: 1; }
-  .arch-group--layer .tags { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
-}
-@media (min-width: 64rem) {
-  .arch { column-gap: 0; row-gap: var(--space-2); grid-template-columns: minmax(0, 1fr) 8.5rem minmax(0, 0.8fr) 8.5rem minmax(0, 1fr);
-    grid-template-areas: "sec sec sec sec sec" ". . lsec . ." "scada l1 hub r1 erp" "well l2 hub r2 gis" ". . lreg . ." "reg reg reg reg reg"; }
-  .arch-link { display: block; position: relative; min-height: 4.5rem; background: repeating-linear-gradient(90deg, var(--color-line-gray) 0 6px, transparent 6px 11px) center / calc(100% - 4px) 2px no-repeat; }
-  .arch-link--v { margin-block: calc(-1 * var(--space-2)); min-height: 5rem; background-image: repeating-linear-gradient(180deg, var(--color-line-gray) 0 6px, transparent 6px 11px); background-size: 2px calc(100% - 4px); }
-  .arch-hub { justify-content: center; margin-block: var(--space-4); padding-top: var(--space-3); }  /* smaller than the two rows it spans; the side lines still meet it at each row center */
-  .arch-link--above { margin-bottom: calc(-1 * (var(--space-2) + var(--space-4))); }  /* the vertical lines reach the inset hub */
-  .arch-link--below { margin-top: calc(-1 * (var(--space-2) + var(--space-4))); }
-  .arch-group--layer { display: block; justify-self: center; width: calc((100% - 17rem) / 2.8); }  /* as wide as a side card (one 1fr of the 2.8fr left after the two 8.5rem link columns), centered over the hub */
-  .arch-group--layer .tags { margin-top: var(--space-2); }
-  .arch-link::before, .arch-link::after { position: absolute; width: 10px; height: 10px; background: var(--color-line-gray); }
-  .arch-link:is(.arch-link--in, .arch-link--two)::after { content: ""; right: 0; top: calc(50% - 5px); clip-path: polygon(0 0, 100% 50%, 0 100%); }
-  .arch-link--two::before { content: ""; left: 0; top: calc(50% - 5px); clip-path: polygon(100% 0, 0 50%, 100% 100%); }
-  .arch-link--v:is(.arch-link--out, .arch-link--two)::after { right: auto; top: auto; bottom: 0; left: calc(50% - 5px); clip-path: polygon(0 0, 100% 0, 50% 100%); }
-  .arch-link--v.arch-link--two::before { left: calc(50% - 5px); top: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .arch-link--v.arch-link--out::after { content: ""; }
-  .arch-link span { position: absolute; left: var(--space-1); right: var(--space-1); bottom: calc(50% + 0.5rem); font-size: var(--text-label); font-weight: 600; line-height: 1.25; text-align: center; color: var(--color-muted); }
-  .arch-link--v span { left: calc(50% + var(--space-2)); right: auto; bottom: auto; top: 50%; transform: translateY(-50%); white-space: nowrap; text-align: left; }
-}
-/* Network map (/data-integration "Connected to the systems you already run."): the .arch map drawn as an IT network
-   diagram on white paper, over a grid that opens out from the rack (::before). Assetas is a navy server rack (.netmap-rack) with one unit per module (.netmap-units).
+/* Network map (/data-integration and the four industry pages, "Connected to the systems you already run."; markup in
+   partials/netmap.njk): an IT network diagram on white paper, over a grid of Fibonacci squares, sides 1 to 21, in a block
+   that repeats (::before). Assetas is a navy server rack (.netmap-rack) with one unit per module (.netmap-units).
    Each group of systems is a subnet (.netmap-zone): a white card, hairline and light shadow, with its tier on the top line, its icon (--icon) and
    name, and its systems as nodes wired to a trunk down the middle, or to a bus across the top (--bus, the identity and
    analytics subnets). The .netmap-link cells are the cables: --two is a pair, one lane each way; --in runs from the
    left to the rack; --out runs down from it; --v is vertical. Amber packets run each lane the way the data goes and the
    rack's lights blink (data-loop, so a pause button sits in the corner); without JS or with reduced motion the arrowheads
-   alone give the direction. Place each item with grid-area, as .arch does. Below 64rem: one column, the rack under the
+   alone give the direction. The partial places each item with grid-area. Below 64rem: one column, the rack under the
    identity subnet and the rest hanging off a cable down the left, still, each with its cable's label above it. */
 .netmap {
   --cable: var(--color-chart-highlight);
@@ -649,7 +604,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   border: 1px solid var(--color-border); border-radius: var(--radius-lg); color: var(--color-muted); box-shadow: var(--shadow-soft);
   isolation: isolate; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--color-arc), transparent) var(--color-bg);
 }
-.netmap::before { content: ""; position: absolute; z-index: -1; inset: 4.25rem 0 0; background: var(--color-chart-highlight); opacity: 0.55; -webkit-mask: url("../img/data-integration/network-grid.svg") center top / 100% 60rem; mask: url("../img/data-integration/network-grid.svg") center top / 100% 60rem; }  /* the uneven grid: it starts behind the top subnet, so no line shows above that card */
+.netmap::before { content: ""; position: absolute; z-index: -1; inset: -1px 0 0; background: var(--color-chart-highlight); opacity: 0.55; -webkit-mask: url("../img/data-integration/network-grid.svg") center top / 340px 210px; mask: url("../img/data-integration/network-grid.svg") center top / 340px 210px; }  /* the Fibonacci grid: 10px to a unit, whole pixels so its lines stay sharp. It starts at the top of the frame, 1px up so the frame's border stands in for its first line */
 .netmap h3 { margin: 0; font-size: var(--text-body); line-height: 1.3; color: var(--color-text); }
 .netmap ul { list-style: none; margin: 0; padding: 0; }
 .netmap-tier { margin: 0; font-size: var(--text-label); font-weight: 700; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
@@ -704,7 +659,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .netmap-zone--rows .netmap-nodes { grid-template-columns: repeat(3, auto); grid-auto-flow: row; row-gap: 0.75rem; }  /* two rows of three: the stubs drop from the bus through the first row to the second */
 }
 @media (min-width: 64rem) {
-  .netmap::before { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
   .netmap { padding: var(--space-4) var(--space-3); grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 0.85fr) 7.5rem minmax(0, 1fr);
     grid-template-areas: ". sec sec sec ." ". . lsec . ." "scada l1 hub r1 erp" "well l2 hub r2 gis" ". . lreg . ." ". reg reg reg ."; }
   .netmap-zone { padding-inline: var(--space-2); }
@@ -790,7 +744,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .signal-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-amber); opacity: 0; }
 .signal-labels { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
 .signal-tag { font-size: var(--text-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-on-fill); font-feature-settings: "tnum"; }
-.signal-readout { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3rem 0.75rem; border-radius: var(--radius-pill); background: var(--color-amber); color: var(--color-text); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.signal-readout { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3rem 0.75rem; border-radius: var(--radius-sm); background: var(--color-amber); color: var(--color-text); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .signal-readout::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--color-text); }
 .signal-live { animation: signal-draw 2.2s cubic-bezier(0.3, 0, 0.4, 1) 0.3s both; }
 .signal-lost { animation: signal-draw 1s linear 2.5s both; }
@@ -808,7 +762,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .ticket-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--color-dark); }
 .ticket-head p { margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .ticket-id { color: var(--color-accent-on-dark); font-feature-settings: "tnum"; }
-.ticket-status { padding: 0.2rem 0.7rem; border: 1.5px solid var(--color-amber); border-radius: var(--radius-pill); color: var(--color-accent-on-dark); }
+.ticket-status { padding: 0.2rem 0.7rem; border: 1.5px solid var(--color-amber); border-radius: var(--radius-sm); color: var(--color-accent-on-dark); }
 .ticket-body { padding: var(--space-3); }
 .ticket-body h2 { margin-bottom: var(--space-2); }
 .ticket-fields { margin: 0; }
@@ -1053,7 +1007,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .plan-group td { text-align: center; font-size: var(--text-small); font-weight: 500; color: var(--color-text); }
 .plan-group td.is-yes svg { width: 1.15rem; height: 1.15rem; vertical-align: -0.2em; fill: none; stroke: var(--color-accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 .plan-group td.is-no { color: var(--color-muted); }
-.plan-addon { display: inline-block; padding: 0.05rem 0.55rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); font-size: var(--text-label); color: var(--color-body); }
+.plan-addon { display: inline-block; padding: 0.05rem 0.55rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-sm); font-size: var(--text-label); color: var(--color-body); }
 .plan-group sup, .plan-notes sup { line-height: 0; }
 .plan-group sup a { margin-left: 2px; color: var(--color-accent-text); text-decoration: none; }
 .plan-notes { padding-top: var(--space-3); }
@@ -1080,7 +1034,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .plan-table.is-switchable .plan-group tbody th { width: 64%; }
 }
 
-/* Rule table (/ldar-rule-map): one row per rule, a dot per segment it reaches, a status pill and sources.
+/* Rule table (/ldar-rule-map): one row per rule, a dot per segment it reaches, a status tag and sources.
    Scrolls sideways inside its frame on narrow screens. */
 /* position: relative keeps the cells' absolutely positioned .visually-hidden labels inside the scroller, so they can't widen the page on phones. */
 .rule-table { position: relative; overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
@@ -1104,7 +1058,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .strategy-table thead th:first-child { width: 11rem; }
 @media (max-width: 47.99rem) { .strategy-table :is(th, td) { padding-inline: var(--space-2); } .strategy-table thead th:first-child { width: 7.5rem; } .strategy-table thead th[class]::before { left: var(--space-2); } }  /* phones: a narrower pinned label column leaves room for the strategy in view */
 .strategy-table thead th > span:not(.visually-hidden) { display: block; margin-top: 0.3rem; font-size: var(--text-small); font-weight: 400; line-height: 1.4; color: var(--color-muted); }
-.strategy-table thead th[class]::before { content: ""; position: absolute; left: var(--space-3); top: var(--space-3); width: var(--space-4); height: 4px; border-radius: var(--radius-pill); background: var(--tone); }
+.strategy-table thead th[class]::before { content: ""; position: absolute; left: var(--space-3); top: var(--space-3); width: var(--space-4); height: 4px; border-radius: var(--radius-round); background: var(--tone); }
 .strategy-table-c { --tone: var(--color-chart); }
 .strategy-table-b { --tone: var(--color-chart-highlight); }
 .strategy-table-a { --tone: var(--color-brand); }
@@ -1123,7 +1077,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .rule-state { min-width: 13rem; }
 .rule-dot { display: inline-block; width: 0.8rem; height: 0.8rem; border: 2px solid var(--color-border-input); border-radius: 50%; }
 .rule-dot.is-on { border-color: var(--color-accent); background: var(--color-accent); }
-.rule-status { display: inline-block; padding: 0.15em var(--space-1); border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 600; white-space: nowrap; }
+.rule-status { display: inline-block; padding: 0.15em var(--space-1); border-radius: var(--radius-sm); font-size: var(--text-label); font-weight: 600; white-space: nowrap; }
 .rule-status--ok { color: var(--color-status-ok); background: var(--color-status-ok-bg); }
 .rule-status--warn { color: var(--color-status-warn); background: var(--color-status-warn-bg); }
 .rule-status--off { color: var(--color-status-off); background: var(--color-status-off-bg); }
@@ -1427,7 +1381,7 @@ main > .cta-band--grid:last-child::after {
 .rail-track.is-dragging a { pointer-events: none; }
 .rail-controls { display: flex; justify-content: flex-end; gap: var(--space-1); margin-bottom: var(--space-2); }
 .rail-btn {
-  width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--radius-pill);
+  width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--radius-round);
   border: 1.5px solid var(--color-border); background: var(--color-bg); color: var(--color-text);
   display: grid; place-items: center; cursor: pointer;
   transition: background 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.2s var(--ease);
@@ -1924,7 +1878,7 @@ main > .cta-band--grid:last-child::after {
 }
 @media (min-width: 64rem) { .hero-schedule { top: 0; height: 100%; } }
 .hero-schedule > span { position: absolute; top: calc(4% + var(--r) * 9.4%); left: calc(var(--x) * 1%); width: calc(var(--w) * 1%); height: 1.25rem; }  /* the marker's height; the bar runs through its middle */
-.hero-schedule > span::before { content: ""; position: absolute; left: 0; right: 0; top: 0.25rem; height: 0.75rem; border-radius: 999px; background: var(--tone); transform-origin: left center; }
+.hero-schedule > span::before { content: ""; position: absolute; left: 0; right: 0; top: 0.25rem; height: 0.75rem; border-radius: var(--radius-round); background: var(--tone); transform-origin: left center; }
 .hero-schedule > .is-done::before { background: color-mix(in srgb, var(--tone) 35%, var(--color-bg)); }
 .hero-schedule > span::after {
   content: ""; position: absolute; top: 0; left: calc(100% + 0.3rem); width: 1.25rem; height: 1.25rem; border-radius: 50%; background: var(--tone);
@@ -1980,13 +1934,13 @@ main > .cta-band--grid:last-child::after {
 /* Assist hero (/ai; any .hero--light): the headline over a drawn relay that shows one AI Assistant at a time. Under
    three small heads, each centered over its column: one record on the left (.assist-sources), the six Assistants as round icon nodes on a center
    spine (.assist-nodes), and one finding for review on the right (.assist-findings: the Assistant's name, what it
-   found, and a status pill). Each column holds all six lanes stacked in one place, and only the current lane's card
+   found, and a status tag). Each column holds all six lanes stacked in one place, and only the current lane's card
    shows. Thin wires (an SVG stretched over the stage, preserveAspectRatio none, kept crisp with non-scaling-stroke)
    fan from the record card to each node and back in to the finding card; the nodes sit at --y, the same heights as
    the wire ends. The node icons are the menu icons (one 24-unit line family), each fitted whole inside its circle.
    Motion (18 s, data-loop): the lanes take turns, 3 s each (--i). The record fades in, its wire turns blue, an amber
    comet runs to the node (stroke-dash on a pathLength of 1), the node fills brand blue with an amber ring while the
-   others stay dim, a second comet runs out, and the finding fades in as its pill pops; then both cards give way to
+   others stay dim, a second comet runs out, and the finding fades in as its tag pops; then both cards give way to
    the next lane. It moves only once menu.js has added the pause button and holds while paused or offscreen; without
    JS or with reduced motion it shows the first lane, still. Phones show the record over its finding, no wires. */
 .hero.hero--assist { padding-bottom: var(--space-section); }
@@ -2002,7 +1956,7 @@ main > .cta-band--grid:last-child::after {
 .assist-findings li { bottom: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.15rem var(--space-2); border-color: color-mix(in srgb, var(--color-amber) 55%, var(--color-border)); }
 .assist-sources b, .assist-name { display: block; font-size: var(--text-label); font-weight: 600; color: var(--color-accent-text); }
 .assist-name, .assist-out { grid-column: 1; }
-.assist-pill { grid-column: 2; grid-row: 1 / span 2; padding: 0.2em 0.7em; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); font-weight: 600; }
+.assist-pill { grid-column: 2; grid-row: 1 / span 2; padding: 0.2em 0.7em; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); font-weight: 600; }
 /* Still: the first lane only */
 .assist-sources li:not(:first-child), .assist-findings li:not(:first-child) { opacity: 0; }
 @media (min-width: 48rem) {
@@ -2587,9 +2541,9 @@ main > .cta-band--grid:last-child::after {
 .mock-body--split { display: grid; gap: var(--space-3); align-items: start; }
 @media (min-width: 40rem) { .mock-body--split { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 .mock-stack { display: grid; gap: var(--space-1); justify-items: start; }
-.mock-line { display: block; width: var(--w, 100%); height: 0.5rem; border-radius: var(--radius-pill); background: var(--color-border); }
+.mock-line { display: block; width: var(--w, 100%); height: 0.5rem; border-radius: var(--radius-round); background: var(--color-border); }
 .mock-fields { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem var(--space-2); align-items: center; width: 100%; margin-top: var(--space-1); color: var(--color-muted); }
-.mock-chip { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-weight: 600; white-space: nowrap; justify-self: start; }
+.mock-chip { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-accent-text); font-weight: 600; white-space: nowrap; justify-self: start; }
 .mock-chip--amber { background: var(--color-amber); color: var(--color-text); }
 .mock-chip--muted { background: var(--color-section-alt); color: var(--color-muted); }  /* a low rank or an idle state (/work's C-ranked asset) */
 .capability-media > .mock + .mock { margin-top: var(--space-3); }  /* two cards stacked in one media column (/work criticality) */
@@ -2614,7 +2568,7 @@ main > .cta-band--grid:last-child::after {
 .drawn-strong { font-weight: 700; }
 .drawn-sub, .drawn-note, .drawn-rows dt { color: var(--color-muted); }
 .drawn-note { border-top: 1px solid var(--color-border); padding-top: var(--space-1); }
-.drawn-pill { flex: none; padding: 0.1em 0.7em; border-radius: var(--radius-pill); font-weight: 700; white-space: nowrap; }
+.drawn-pill { flex: none; padding: 0.1em 0.7em; border-radius: var(--radius-sm); font-weight: 700; white-space: nowrap; }
 .drawn-pill--ok { background: var(--color-ok-tint); color: var(--color-ok); }
 .drawn-pill--now { background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); }
 .drawn-pill--idle { background: var(--color-section-alt); color: var(--color-muted); }
@@ -2630,15 +2584,15 @@ main > .cta-band--grid:last-child::after {
 .drawn-rows .drawn-now { color: var(--color-amber-deep); }
 .drawn .drawn-maps { display: grid; gap: var(--space-2); }
 .drawn-maps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
-.drawn-rule { justify-self: start; width: fit-content; padding: 0.1em 0.6em; border-radius: var(--radius); background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); font-weight: 700; }
+.drawn-rule { justify-self: start; width: fit-content; padding: 0.1em 0.6em; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); font-weight: 700; }
 .drawn .drawn-feeds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
-.drawn-feeds li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-section-alt); font-weight: 600; }
+.drawn-feeds li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-section-alt); font-weight: 600; }
 .drawn .drawn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
 .drawn-stats li { padding: var(--space-1); border-radius: var(--radius); background: var(--color-section-alt); color: var(--color-muted); }
 .drawn-stats b { display: block; color: var(--color-text); font-size: var(--text-small); }
 .drawn .drawn-bars { display: grid; gap: var(--space-1); }
 .drawn-bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem var(--space-1); --bar: var(--color-ok); }
-.drawn-bars i { grid-column: 1 / -1; height: 0.5rem; border-radius: var(--radius-pill); background: linear-gradient(90deg, var(--bar) var(--v), var(--color-section-alt) var(--v)); }
+.drawn-bars i { grid-column: 1 / -1; height: 0.5rem; border-radius: var(--radius-round); background: linear-gradient(90deg, var(--bar) var(--v), var(--color-section-alt) var(--v)); }
 .drawn-bars .drawn-bar--now { --bar: var(--color-amber-warm); }
 .drawn-bars .drawn-bar--alert { --bar: var(--color-error); }
 .drawn-bars .drawn-bar--alert b { color: var(--color-error); }
@@ -2658,11 +2612,11 @@ main > .cta-band--grid:last-child::after {
 }
 .mock-shot { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: 62% 18%; border-radius: var(--radius); }
 .mock-shot-frame { position: relative; }
-.mock-stamp { position: absolute; left: var(--space-1); bottom: var(--space-1); padding: 0.15em var(--space-1); border-radius: var(--radius-pill); background: var(--color-scrim); color: var(--color-on-fill); font-size: var(--text-mock); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mock-stamp { position: absolute; left: var(--space-1); bottom: var(--space-1); padding: 0.15em var(--space-1); border-radius: var(--radius-sm); background: var(--color-scrim); color: var(--color-on-fill); font-size: var(--text-mock); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Rule matching above a due-date timeline: the facility type and state pick the rule that sets each clock */
 .mock-label { margin: 0 0 var(--space-1); font-size: var(--text-mock); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
 .mock-rules { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-1); }
-.mock-rules li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem var(--space-1); padding: 0.4rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-muted); font-weight: 500; }
+.mock-rules li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem var(--space-1); padding: 0.4rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-muted); font-weight: 500; }
 .mock-rules b { font-weight: 700; }
 .mock-rules--flush { margin-bottom: 0; }  /* the list ends the card (/work criticality ranking) */
 .mock-rules .is-match { border-color: var(--color-accent); background: var(--color-surface); color: var(--color-text); }
@@ -2678,7 +2632,7 @@ main > .cta-band--grid:last-child::after {
 .mock-timeline--due li:not(:last-child)::after { top: calc(50% + 0.5rem); height: calc(100% + var(--space-2) - 1rem); }
 .mock-timeline--due li span { font-weight: 500; color: var(--color-muted); }
 .mock-timeline--due li span.mock-chip { color: var(--color-text); font-weight: 600; }
-.mock-track { display: block; width: 100%; height: 0.5rem; border-radius: var(--radius-pill); background: var(--color-border); overflow: hidden; }
+.mock-track { display: block; width: 100%; height: 0.5rem; border-radius: var(--radius-round); background: var(--color-border); overflow: hidden; }
 .mock-track span { display: block; width: var(--w); height: 100%; background: var(--color-amber); }
 /* Threshold bar (.mock-limit, /ghg "Threshold in view"): a running total on the track against a limit. --w (the
    total) and --limit are shares of the track's scale, set on .mock-limit. A navy cross line marks the limit, its
@@ -2693,7 +2647,7 @@ main > .cta-band--grid:last-child::after {
 .mock-limit-value { position: absolute; top: 0; left: var(--w); transform: translateX(-50%); }
 .mock-limit + .mock-fields--filled { margin-top: var(--space-2); padding-top: var(--space-3); border-top: 1px solid var(--color-border); }  /* the facility's attributes under the bar (/ghg), split from it by a rule */
 .mock-tree { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
-.mock-tree li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-weight: 600; color: var(--color-muted); }
+.mock-tree li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); font-weight: 600; color: var(--color-muted); }
 .mock-tree li:nth-child(2) { margin-left: var(--space-2); }
 .mock-tree li:nth-child(3) { margin-left: var(--space-4); }
 .mock-tree li:nth-child(4) { margin-left: calc(var(--space-4) + var(--space-2)); }
@@ -2705,7 +2659,7 @@ main > .cta-band--grid:last-child::after {
 .mock-export { display: grid; gap: var(--space-3); }
 @media (min-width: 48rem) { .mock-export { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); } }
 .mock-reports { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-1); }
-.mock-reports li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) 10em; gap: 0.2rem var(--space-2); align-items: center; padding: 0.4rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius); color: var(--color-muted); font-weight: 500; }
+.mock-reports li { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr) 10em; gap: 0.2rem var(--space-2); align-items: center; padding: 0.4rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-muted); font-weight: 500; }
 .mock-reports b { color: var(--color-text); font-weight: 700; }
 .mock-reports .mock-chip { justify-self: end; }
 @media (max-width: 40rem) {
@@ -2776,7 +2730,7 @@ main > .cta-band--grid:last-child::after {
 .bento-card--tint { border-color: transparent; background: var(--color-surface); }
 /* Versus table (/ai "Drowning in data"): A against B, point for point, as a real table. Each side's cells make one
    panel: A (the old way) on light gray in muted text, B (Assetas) on ice in full text. The middle column carries a thin
-   rule with each row's label as a pill on it, and a navy "vs" badge at the top. Each side is headed by a mini-chart of
+   rule with each row's label as a tag on it, and a navy "vs" badge at the top. Each side is headed by a mini-chart of
    the same sample feed and its title; each point, centered on its row's label, is marked: a gray cross for A, a brand check for B (circles drawn
    from tokens, the marks masked). Phones keep A and B side by side, each row's label spanning both above them and each mark above its point. */
 .versus { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; line-height: 1.45; }
@@ -2797,7 +2751,7 @@ main > .cta-band--grid:last-child::after {
 .versus tbody td.versus-b::before { background: var(--color-brand); }
 .versus tbody td.versus-b::after { --mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 6.5l2.6 2.6L10 3.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background: var(--color-on-fill); }
 .versus .versus-mid { text-align: center; vertical-align: middle; background: linear-gradient(var(--color-border), var(--color-border)) center / 1px 100% no-repeat; }
-.versus tbody th.versus-mid span { display: inline-block; padding: 0.3em 0.8em; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--text-label); font-weight: 600; line-height: 1.3; color: var(--color-text); }
+.versus tbody th.versus-mid span { display: inline-block; padding: 0.3em 0.8em; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--text-label); font-weight: 600; line-height: 1.3; color: var(--color-text); }
 .versus-vs { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-inline: auto; border-radius: 50%; background: var(--color-dark); color: var(--color-amber); font-weight: 700; letter-spacing: 0.02em; box-shadow: 0 0 0 0.4rem var(--color-bg), var(--shadow-soft); }  /* amber, the accent on navy */
 .versus-title { display: block; margin-top: var(--space-2); font-size: var(--text-h4); font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
 .versus-a .versus-title { color: var(--color-muted); }
@@ -2893,7 +2847,7 @@ main > .cta-band--grid:last-child::after {
 .month-bars-col.is-peak .month-bars-val { color: var(--color-accent-text); }
 .month-bars-col.is-partial .month-bars-bar { background: repeating-linear-gradient(135deg, var(--color-chart) 0 3px, transparent 3px 6px); box-shadow: inset 0 0 0 1px var(--color-chart); }
 .month-bars-col small { position: absolute; top: calc(100% + 0.35rem); left: 50%; transform: translateX(-50%); font-size: var(--text-micro); color: var(--color-muted); white-space: nowrap; }
-.month-bars-note { position: absolute; right: 50%; bottom: calc(var(--v) / var(--max) * 100% + 1.6rem); padding: 0.15rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-surface); font-size: var(--text-micro); font-weight: 600; color: var(--color-accent-text); white-space: nowrap; }
+.month-bars-note { position: absolute; right: 50%; bottom: calc(var(--v) / var(--max) * 100% + 1.6rem); padding: 0.15rem 0.5rem; border-radius: var(--radius-sm); background: var(--color-surface); font-size: var(--text-micro); font-weight: 600; color: var(--color-accent-text); white-space: nowrap; }
 .month-bars.is-armed .month-bars-bar { transition: transform 0.5s var(--ease) calc(0.2s + var(--i) * 0.25s); }
 .month-bars.is-armed:not(.is-in) .month-bars-bar { transform: scaleY(0); }
 .month-bars.is-armed :is(.month-bars-val, .month-bars-note) { transition: opacity 0.3s var(--ease) calc(0.6s + var(--i) * 0.25s); }
@@ -3004,7 +2958,7 @@ main > .cta-band--grid:last-child::after {
 .shot-steps-step { position: absolute; inset: 0; margin: 0; background: var(--color-bg); opacity: 0; }
 .shot-steps-step:first-child { opacity: 1; }
 .shot-steps-step > img { display: block; width: 100%; height: auto; max-width: none; }
-.shot-steps-step > figcaption { position: absolute; left: var(--space-2); top: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); border-radius: var(--radius-pill); background: var(--color-dark); box-shadow: var(--shadow-soft); font-size: var(--text-small); font-weight: 600; line-height: 1.3; color: var(--color-bg); }
+.shot-steps-step > figcaption { position: absolute; left: var(--space-2); top: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-dark); box-shadow: var(--shadow-soft); font-size: var(--text-small); font-weight: 600; line-height: 1.3; color: var(--color-bg); }
 @container (max-width: 30rem) { .shot-steps-step > figcaption { left: var(--space-1); top: var(--space-1); max-width: calc(100% - 2 * var(--space-1)); padding: 0.25rem 0.6rem; font-size: var(--text-label); } }  /* a phone-width frame: the caption keeps off most of the screen */
 .shot-steps .loop-toggle { top: auto; bottom: var(--space-2); z-index: 3; }
 .shot-steps:has(> .loop-toggle) .shot-steps-step { animation: shot-steps-step 10s linear calc(var(--i) * 5s) infinite both; }
@@ -3148,7 +3102,7 @@ main > .cta-band--grid:last-child::after {
 .chain-rows > div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-1); }
 .chain-rows dt { color: var(--color-muted); }
 .chain-rows dd { margin: 0; font-weight: 600; color: var(--color-text); }
-.chain-chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: var(--radius-pill); font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.02em; vertical-align: middle; color: var(--color-ok); background: var(--color-ok-tint); }
+.chain-chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: var(--radius-sm); font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.02em; vertical-align: middle; color: var(--color-ok); background: var(--color-ok-tint); }
 .chain-chip--due { color: var(--color-muted); background: var(--color-section-alt); }
 /* The drawing: a band at the top of the card on the ice surface, the line art centered in it */
 .chain-art { flex: none; height: 7rem; padding: var(--space-2); border-bottom: 1px solid var(--color-border); border-radius: var(--radius-lg) var(--radius-lg) 0 0; background: var(--card-glow); }
@@ -3177,7 +3131,7 @@ main > .cta-band--grid:last-child::after {
 .chain-stops li { display: flex; justify-content: space-between; gap: var(--space-1); padding: 0.55rem 0.5rem; border-bottom: 1px solid var(--color-border); }
 .chain-stops li > span:last-child { color: var(--color-muted); }
 .chain-stops .is-done > span:last-child { color: var(--color-ok); font-weight: 700; }
-.chain-stops .is-now { border-radius: var(--radius); border-color: transparent; background: var(--color-surface); font-weight: 700; color: var(--color-text); }
+.chain-stops .is-now { border-radius: var(--radius-sm); border-color: transparent; background: var(--color-surface); font-weight: 700; color: var(--color-text); }
 .chain-stops .is-now > span:last-child { color: var(--color-accent-text); }
 /* The full record: tabs, the drawing beside the name and hierarchy, connections, and an inspection table */
 .chain-card--record { padding: var(--space-3) var(--space-3) var(--space-3); }
@@ -3229,7 +3183,7 @@ main > .cta-band--grid:last-child::after {
 .ways-duo-bg { fill: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg)); }
 .ways-duo-fg { fill: none; stroke: var(--color-accent-hover); stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
 .ways-list h3 { position: relative; margin: 0 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; }
-.ways-list h3::before { content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.2em; width: 3px; height: 1em; border-radius: var(--radius-pill); background: var(--color-amber); }  /* amber: a mark, never text, on white */
+.ways-list h3::before { content: ""; position: absolute; left: calc(-1 * var(--space-3)); top: 0.2em; width: 3px; height: 1em; border-radius: var(--radius-round); background: var(--color-amber); }  /* amber: a mark, never text, on white */
 .ways-list p { margin: 0; max-width: 30rem; line-height: 1.5; color: var(--color-muted); }
 .ways-art { position: relative; width: 100%; max-width: 30rem; justify-self: center; }
 .ways-art > svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -3333,13 +3287,13 @@ main > .cta-band--grid:last-child::after {
 .leak-clock figcaption { font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
 .top-card .leak-clock-label { margin-bottom: var(--space-1); font-size: var(--text-small); }
 .leak-clock-label b { color: var(--color-text); font-weight: 600; }
-.leak-clock-track { position: relative; display: block; height: 0.75rem; border-radius: var(--radius-pill); background: var(--color-surface); }
-.leak-clock-fill { position: absolute; top: 0; bottom: 0; left: var(--from); right: calc(100% - var(--to)); border-radius: var(--radius-pill); background: var(--color-amber); }
+.leak-clock-track { position: relative; display: block; height: 0.75rem; border-radius: var(--radius-round); background: var(--color-surface); }
+.leak-clock-fill { position: absolute; top: 0; bottom: 0; left: var(--from); right: calc(100% - var(--to)); border-radius: var(--radius-round); background: var(--color-amber); }
 .leak-clock-track i { position: absolute; top: 50%; left: var(--at); width: 2px; height: 1.25rem; border-radius: 1px; background: var(--color-text); transform: translate(-50%, -50%); }
 .leak-clock-axis { display: flex; justify-content: space-between; font-size: var(--text-label); color: var(--color-muted); }
 .top-card .leak-clock-key { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); font-size: var(--text-label); }
 .leak-clock-key span { display: inline-flex; align-items: center; gap: 0.4em; }
-.leak-clock-key-open::before { content: ""; width: 1.25em; height: 0.6em; border-radius: var(--radius-pill); background: var(--color-amber); }
+.leak-clock-key-open::before { content: ""; width: 1.25em; height: 0.6em; border-radius: var(--radius-round); background: var(--color-amber); }
 .leak-clock-key-survey::before { content: ""; width: 2px; height: 1em; border-radius: 1px; background: var(--color-text); }
 .section--dark .headline-run span { color: var(--color-on-dark-muted); }
 
@@ -3397,7 +3351,7 @@ main > .cta-band--grid:last-child::after {
 .dash-col small { position: absolute; top: calc(100% + 0.3rem); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: var(--text-micro); color: var(--color-muted); }
 
 /* The tiles' drawings */
-.dash-meter { position: relative; display: block; height: 0.4rem; border-radius: var(--radius-pill); background: var(--color-surface); }
+.dash-meter { position: relative; display: block; height: 0.4rem; border-radius: var(--radius-round); background: var(--color-surface); }
 .dash-meter > span { position: absolute; inset: 0 auto 0 0; width: var(--to); border-radius: inherit; background: linear-gradient(90deg, var(--color-accent), var(--color-accent-hover)); transform-origin: left; }
 .dash-meter::after { content: ""; position: absolute; right: 0; top: -0.2rem; bottom: -0.2rem; width: 2px; background: var(--color-text); }  /* the goal */
 .dash-spark { display: block; width: 100%; height: 1.5rem; overflow: visible; }
@@ -3500,7 +3454,7 @@ main > .cta-band--grid:last-child::after {
 
 /* Calc sheet (/ghg "Every tonne shows its work"): one event worked through as an engineer would check it, on the gray
    stage of the /spcc plan sheet: the rule and equation, each input with the record it came from, the steps, and the
-   result. The result pill appears once on scroll-in (data-play-once); at rest it shows.
+   result. The result tag appears once on scroll-in (data-play-once); at rest it shows.
    The stage holds a card rail (.rail--calc, rail.js) of five labeled slides (.calc-slide), one in view at a time:
    the calc sheet (the method), then four product screens (.calc-frame-shot): the calculation group, one
    calculation's inputs and equation, the emission list, where an amber ring (.calc-ring) circles the result
@@ -3534,7 +3488,7 @@ main > .cta-band--grid:last-child::after {
 .calc-steps b { color: var(--color-text); }
 .calc-result { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1); padding-top: var(--space-2); border-top: 2px solid var(--color-rule); }
 .calc-result p { margin: 0; color: var(--color-muted); }
-.calc-result b { padding: 0.3rem 0.8rem; border-radius: var(--radius-pill); background: var(--color-text); color: var(--color-on-fill); font-size: var(--text-body); font-weight: 800; font-variant-numeric: tabular-nums; }
+.calc-result b { padding: 0.3rem 0.8rem; border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-on-fill); font-size: var(--text-body); font-weight: 800; font-variant-numeric: tabular-nums; }
 .calc-slide.is-armed .calc-result b { opacity: 0; transform: scale(0.85); }
 .calc-slide.is-armed.is-in .calc-result b { opacity: 1; transform: none; transition: opacity 0.3s 0.8s, transform 0.4s 0.8s var(--ease-spring); }
 @media (max-width: 40rem) { .calc-stage { padding: var(--space-2); } .calc-sheet { padding: var(--space-2); } }  /* phones: room for the source column */
@@ -3736,7 +3690,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .tour.is-live .tour-chapters li:not(.is-active) .tour-title { display: none; }  /* live, only the playing chapter shows its detail line */
 .tour-chapters .is-active > .tour-step { background: var(--color-surface); }
 .tour-chapters .is-active > .tour-step :is(.tour-time, .tour-topic) { color: var(--color-accent-text); font-weight: 600; }
-.tour-chapters .is-active::after { content: ""; position: absolute; left: calc(var(--space-2) * 2 + 2.75rem); right: var(--space-2); bottom: 0.25rem; height: 2px; border-radius: var(--radius-pill); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / var(--p, 0%) 100% no-repeat, var(--color-border); }
+.tour-chapters .is-active::after { content: ""; position: absolute; left: calc(var(--space-2) * 2 + 2.75rem); right: var(--space-2); bottom: 0.25rem; height: 2px; border-radius: var(--radius-round); background: linear-gradient(var(--color-accent), var(--color-accent)) 0 0 / var(--p, 0%) 100% no-repeat, var(--color-border); }
 @media (min-width: 40rem) and (max-width: 63.99rem) {
   .tour-chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; }
 }
@@ -3863,7 +3817,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .survey-toggle {
   position: absolute; top: var(--space-2); right: var(--space-2); width: 2.5rem; height: 2.5rem; padding: 0;
   display: grid; place-items: center; cursor: pointer; color: var(--color-text);
-  border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg);
+  border: 1px solid var(--color-border); border-radius: var(--radius-round); background: var(--color-bg);
   transition: border-color 0.2s var(--ease);
 }
 .survey-toggle:hover { border-color: var(--color-border-input); }
@@ -3880,7 +3834,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .report-run-frames > li { position: relative; grid-area: 1 / 1; min-height: 0; }
 .report-run-frames > li:not(:last-child) { opacity: 0; }
 .report-run-frames img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-.report-run-press { position: absolute; border: 2px solid var(--color-amber); border-radius: var(--radius); opacity: 0; pointer-events: none; }
+.report-run-press { position: absolute; border: 2px solid var(--color-amber); border-radius: var(--radius-sm); opacity: 0; pointer-events: none; }
 .report-run-steps { list-style: none; margin: 0; padding: var(--space-2); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); border-top: 1px solid var(--color-border); background: var(--color-bg); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
 .report-run-steps li:not(:last-child)::after { content: "→"; margin-left: var(--space-2); color: var(--color-border-input); }  /* on the label before it, so a wrapped row never starts with an arrow */
 .report-run-steps li:last-child { color: var(--color-accent-text); }
@@ -4362,7 +4316,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    sample sensor feed on a white card. A top bar names the tag and keys the marks; the chart holds the readings (gray
    line, navy dots), the median (brand blue) and its band of three scaled MADs (ice, dashed edge), and a ring and label
    in the detection red on each flagged reading; under it, the readout gives the current window's readings as chips and
-   its numbers, the verdict as a pill. Three numbered steps follow, each with its formula on an ice strip, then two notes
+   its numbers, the verdict as a tag. Three numbered steps follow, each with its formula on an ice strip, then two notes
    on an ice panel. While the script runs (.is-running) an amber window steps along the feed and a curtain in the card's
    white hides the band and median ahead of it (the grid lies over the curtain, so it always shows); at the end (.is-done) the window lifts and the whole band shows. Without
    the script everything shows finished. The pause button sits in the top bar's right end. */
@@ -4370,7 +4324,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hampel-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-2); padding-right: 3.25rem; font-size: var(--text-small); }  /* clear of the pause button */
 .hampel-tag { margin: 0; color: var(--color-muted); }
 .hampel-tag b { margin-right: 0.35em; color: var(--color-text); }
-.hampel-tag span { margin-left: 0.5em; padding: 0.1em 0.6em; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); font-weight: 600; }
+.hampel-tag span { margin-left: 0.5em; padding: 0.1em 0.6em; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); font-weight: 600; }
 .hampel-legend { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; color: var(--color-muted); }
 .hampel-key::before { content: ""; display: inline-block; width: 1.1em; height: 0.7em; margin-right: 0.4em; vertical-align: -0.05em; border-radius: 2px; }
 .hampel-key--reading::before { height: 2px; vertical-align: 0.25em; background: var(--color-chart); }
@@ -4413,7 +4367,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hampel-stats > div { display: grid; gap: 0.1rem; }
 .hampel-stats dt { font-size: var(--text-label); color: var(--color-muted); }
 .hampel-stats dd { margin: 0; font-weight: 600; color: var(--color-text); }
-.hampel-score b { margin-left: 0.4em; padding: 0.05em 0.6em; border-radius: var(--radius-pill); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); }
+.hampel-score b { margin-left: 0.4em; padding: 0.05em 0.6em; border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-accent-text); font-size: var(--text-label); }
 .hampel-score.is-flagged b { background: var(--color-detect-label); color: var(--color-on-fill); }
 :is(.hampel, .hampel-steps) var { font-style: italic; }
 :is(.hampel, .hampel-steps) sub { font-size: 0.7em; }
@@ -4539,7 +4493,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .registry-rows--chips { grid-template-columns: var(--cols); gap: 0.35em 0.8em; }
 .registry-rows--chips li { grid-template-columns: none; gap: 0; align-content: start; }
 /* --flag: one label, and its answer in the bar column */
-.registry-bar { height: 0.5em; border-radius: var(--radius-pill); background: var(--color-hud-band); overflow: hidden; }
+.registry-bar { height: 0.5em; border-radius: var(--radius-round); background: var(--color-hud-band); overflow: hidden; }
 .registry-bar > span { display: block; width: calc(var(--v) * 100%); height: 100%; border-radius: inherit; background: var(--color-hud-link); transform-origin: 0 50%; }
 @media (min-width: 64rem) {
   .registry { position: relative; display: block; container-type: inline-size; }
@@ -4605,7 +4559,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 /* Burst (/compliance "Captured once. Sent in every agency's format."; static/js/burst.js), after Stripe's ray fan: a
    wide panel with a warm amber core at the bottom center fading through light blue to white, the source asset as a
-   navy pill at the core, and the canvas rays above it. The script places the destination labels at their rays' tips
+   navy tag at the core, and the canvas rays above it. The script places the destination labels at their rays' tips
    (.is-live, from 35rem); without it, or on phones, they wrap in a row near the top. The data-loop pause button sits
    top right. Above it, the formats in a stat row of words (.stat-row--spectrum.stat-row--formats, also the rule anatomy on
    /workflows and the Program pages): the spectrum stat row with a word in place of each figure, a size smaller. */
@@ -4615,10 +4569,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
               radial-gradient(ellipse 70% 105% at 50% 100%, color-mix(in srgb, var(--color-chart-highlight) 55%, transparent), color-mix(in srgb, var(--color-chart-highlight) 20%, transparent) 60%, transparent 85%),
               var(--color-bg); }
 .burst-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.burst-source { position: absolute; z-index: 1; left: 50%; bottom: var(--space-3); margin: 0; display: flex; align-items: center; gap: 0.6em; padding: 0.55em 1.2em 0.55em 0.8em; transform: translateX(-50%); border-radius: var(--radius-pill); background: var(--color-dark); color: var(--color-on-fill); font-weight: 700; white-space: nowrap; box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--color-amber-light) 55%, transparent); }
+.burst-source { position: absolute; z-index: 1; left: 50%; bottom: var(--space-3); margin: 0; display: flex; align-items: center; gap: 0.6em; padding: 0.55em 1.2em 0.55em 0.8em; transform: translateX(-50%); border-radius: var(--radius-sm); background: var(--color-dark); color: var(--color-on-fill); font-weight: 700; white-space: nowrap; box-shadow: 0 0 0 0.4em color-mix(in srgb, var(--color-amber-light) 55%, transparent); }
 .burst-source-dot { width: 0.7em; height: 0.7em; border-radius: 50%; background: var(--color-amber); }
 .burst-ends { position: absolute; z-index: 1; left: var(--space-2); right: var(--space-2); top: var(--space-3); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); }
-.burst-ends li { padding: 0.3em 0.85em; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-size: var(--text-small); font-weight: 600; color: var(--color-text); white-space: nowrap; }
+.burst-ends li { padding: 0.3em 0.85em; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); font-size: var(--text-small); font-weight: 600; color: var(--color-text); white-space: nowrap; }
 .burst.is-live .burst-ends { inset: 0; display: block; }
 .burst.is-live .burst-ends li { position: absolute; transform: translate(-50%, calc(-100% - 0.7em)); }
 .burst .loop-toggle { top: var(--space-2); right: var(--space-2); z-index: 2; }
@@ -4669,7 +4623,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .intake-mark { position: absolute; top: var(--space-3); right: var(--space-3); width: 1.75rem; height: auto; }  /* the Assetas alpha mark, upper right */
 .intake-asset .intake-asset-sub { margin-top: 0.2em; font-size: var(--text-small); color: var(--color-on-dark-muted); }
 .intake-tags { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: var(--space-1); font-size: var(--text-label); }
-.intake-tags li { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.2em var(--space-1); padding: 0.45em 0.7em; border: 1px solid var(--color-hud-band); border-radius: var(--radius); }
+.intake-tags li { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0.2em var(--space-1); padding: 0.45em 0.7em; border: 1px solid var(--color-hud-band); border-radius: var(--radius-sm); }
 .intake-tags b { font-weight: 700; overflow-wrap: anywhere; }
 .intake-tags span { color: var(--color-hud-link); font-weight: 600; }
 .intake-tags strong { color: var(--color-on-fill); font-weight: 700; }  /* the reading, before its unit */
@@ -4790,7 +4744,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .spec-row dd { margin: 0; color: var(--color-body); }
 .spec-row dd ul:not(.tags) { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
 .spec-row dd ul:not(.tags) > li { position: relative; padding-left: var(--space-3); }
-.spec-row dd ul:not(.tags) > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: var(--space-2); height: 2px; border-radius: var(--radius-pill); background: var(--color-amber); }
+.spec-row dd ul:not(.tags) > li::before { content: ""; position: absolute; left: 0; top: 0.72em; width: var(--space-2); height: 2px; border-radius: var(--radius-round); background: var(--color-amber); }
 .section--dark .spec-sheet { border-top-color: var(--color-on-fill-line); }
 .section--dark .spec-row { border-bottom-color: var(--color-on-fill-line); }
 .section--dark .spec-row dt { color: var(--color-on-fill); }
@@ -4949,7 +4903,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .eyebrow a:hover { text-decoration: underline; text-underline-offset: 0.2em; }
 .mock-reports b, .mock-fields--filled dd { overflow-wrap: anywhere; }
 .mock-sources { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.mock-sources li { padding: 0.15rem 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius-pill); background: var(--color-bg); font-weight: 600; color: var(--color-muted); }
+.mock-sources li { padding: 0.15rem 0.6rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); font-weight: 600; color: var(--color-muted); }
 
 .bento-card .text-action { margin-top: auto; padding-top: var(--space-2); }
 
@@ -5194,14 +5148,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 }
 
 /* Security posture card (/security hero, .posture inside a .mock): the drawn card that replaced its screenshot. A
-   headline row with an overall status pill, three figures, then one row per control, each a dot, a name and its detail,
-   and a status pill. With data-play-once the rows check in one after another (the dot fills, the pill appears), then
-   the overall pill; about 2.5 s, so no pause button. Without JS or with reduced motion it shows finished. */
+   headline row with an overall status tag, three figures, then one row per control, each a dot, a name and its detail,
+   and a status tag. With data-play-once the rows check in one after another (the dot fills, the tag appears), then
+   the overall tag; about 2.5 s, so no pause button. Without JS or with reduced motion it shows finished. */
 .posture { display: grid; gap: var(--space-3); padding: var(--space-3); font-size: var(--text-small); text-align: left; }
 .posture-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: var(--space-1) var(--space-2); }
 .posture-title { margin: 0; font-weight: 700; font-size: var(--text-h4); line-height: 1.25; color: var(--color-text); }
 .posture-sub { margin: 0.2rem 0 0; color: var(--color-muted); }
-.posture-pill { display: inline-block; padding: 0.2rem 0.75rem; border-radius: var(--radius-pill); background: var(--color-ok-tint); color: var(--color-ok); font-weight: 700; white-space: nowrap; }
+.posture-pill { display: inline-block; padding: 0.2rem 0.75rem; border-radius: var(--radius-sm); background: var(--color-ok-tint); color: var(--color-ok); font-weight: 700; white-space: nowrap; }
 .posture-figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); margin: 0; padding-bottom: var(--space-3); border-bottom: 1px solid var(--color-border); }
 .posture-figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.2rem; }
 .posture-figures dt { color: var(--color-muted); line-height: 1.3; }
@@ -5411,10 +5365,10 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .disclaimer { max-width: none; padding: var(--space-2) var(--space-3); border-left: 3px solid var(--color-amber); border-radius: 0 var(--radius) var(--radius) 0; background: var(--color-surface); color: var(--color-body); font-size: var(--text-note); line-height: 1.55; }
 .disclaimer strong { color: var(--color-text); font-weight: 650; }
 /* In this guide: the page's sections as numbered links, two or three columns from 48rem. */
-/* Register filter (register-filter.js): a pill fixed to the foot of the screen. */
-.register-filter { position: fixed; inset: auto var(--space-2) var(--space-2) auto; z-index: 40; display: flex; align-items: center; gap: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); font-size: var(--text-small); }
+/* Register filter (register-filter.js): a bar fixed to the foot of the screen. */
+.register-filter { position: fixed; inset: auto var(--space-2) var(--space-2) auto; z-index: 40; display: flex; align-items: center; gap: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); background: var(--color-bg); border: 1px solid var(--color-border-input); border-radius: var(--radius); box-shadow: var(--shadow-float); font-size: var(--text-small); }
 .register-filter[hidden] { display: none; }
-.register-filter input { flex: 1; min-width: 0; width: 14rem; padding: 0.4rem 0.75rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-pill); font: inherit; font-size: 1rem; color: var(--color-text); background: var(--color-bg); }  /* 1rem: iOS zooms smaller fields */
+.register-filter input { flex: 1; min-width: 0; width: 14rem; padding: 0.4rem 0.75rem; border: 1px solid var(--color-border-input); border-radius: var(--radius-sm); font: inherit; font-size: 1rem; color: var(--color-text); background: var(--color-bg); }  /* 1rem: iOS zooms smaller fields */
 .register-filter p { margin: 0; white-space: nowrap; color: var(--color-muted); }
 .register-filter p:empty { display: none; }
 .register-filter a { color: var(--color-accent-text); font-weight: 600; }
@@ -5562,8 +5516,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .study li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.4rem var(--space-2); }
 .study-label { font-size: var(--text-small); line-height: 1.35; color: var(--color-body); }
 .study b { font-size: var(--text-h4); font-weight: 500; line-height: 1; letter-spacing: -0.02em; color: var(--color-dark); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.study-track { grid-column: 1 / -1; height: 0.9rem; border-radius: var(--radius-pill); background: var(--color-bg); overflow: hidden; }
-.study-track > span { display: block; width: var(--w); min-width: 0.35rem; height: 100%; border-radius: var(--radius-pill); background: var(--color-brand-muted); transform-origin: left; }
+.study-track { grid-column: 1 / -1; height: 0.9rem; border-radius: var(--radius-round); background: var(--color-bg); overflow: hidden; }
+.study-track > span { display: block; width: var(--w); min-width: 0.35rem; height: 100%; border-radius: var(--radius-round); background: var(--color-brand-muted); transform-origin: left; }
 .study li.is-key .study-track > span { background: var(--color-amber); }
 .study figcaption { margin-top: var(--space-3); font-size: var(--text-note); line-height: 1.5; color: var(--color-muted); }
 .study.is-armed .study-track > span { transform: scaleX(0); }
@@ -5616,11 +5570,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .gantt li, .gantt-scale { display: grid; gap: 0.3rem var(--space-2); align-items: center; }
 @media (min-width: 48rem) { .gantt li, .gantt-scale { grid-template-columns: 15rem minmax(0, 1fr); } }
 .gantt-name { font-size: var(--text-small); font-weight: 600; color: var(--color-text); line-height: 1.3; }
-.gantt-track { position: relative; height: 1.9rem; border-radius: var(--radius-pill); background: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px calc(100% * var(--tick) / var(--span))); }
-.gantt-bar { position: absolute; top: 0.2rem; bottom: 0.2rem; left: calc(100% * var(--from) / var(--span)); width: calc(100% * (var(--to) - var(--from)) / var(--span)); min-width: 0.6rem; border-radius: var(--radius-pill); background: var(--color-brand-muted); transform-origin: left; }
-/* The label: just past the bar end, in muted text; a bar that runs to the end of the scale (.is-ongoing) carries it inside, on a navy pill. */
+.gantt-track { position: relative; height: 1.9rem; border-radius: var(--radius-sm); background: repeating-linear-gradient(90deg, var(--color-border) 0 1px, transparent 1px calc(100% * var(--tick) / var(--span))); }
+.gantt-bar { position: absolute; top: 0.2rem; bottom: 0.2rem; left: calc(100% * var(--from) / var(--span)); width: calc(100% * (var(--to) - var(--from)) / var(--span)); min-width: 0.6rem; border-radius: var(--radius-sm); background: var(--color-brand-muted); transform-origin: left; }
+/* The label: just past the bar end, in muted text; a bar that runs to the end of the scale (.is-ongoing) carries it inside, on a navy tag. */
 .gantt-when { position: absolute; top: 50%; left: calc(100% * var(--to) / var(--span) + 0.5rem); transform: translateY(-50%); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); white-space: nowrap; }
-.gantt li.is-ongoing .gantt-when { left: calc(100% * var(--from) / var(--span) + 0.4rem); padding: 0.1rem 0.5rem; border-radius: var(--radius-pill); background: var(--color-dark); color: var(--color-on-fill); }
+.gantt li.is-ongoing .gantt-when { left: calc(100% * var(--from) / var(--span) + 0.4rem); padding: 0.1rem 0.5rem; border-radius: var(--radius-sm); background: var(--color-dark); color: var(--color-on-fill); }
 .gantt li.is-key .gantt-bar { background: var(--color-amber); }
 .gantt li.is-key .gantt-when { color: var(--color-text); }
 .gantt li.is-end .gantt-when { left: auto; right: calc(100% - 100% * var(--from) / var(--span) + 0.5rem); }  /* a bar that ends at the scale's end: its label before the bar instead */
@@ -5722,9 +5676,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .ci-row { display: grid; gap: 0.4rem; }
 .ci-row p { margin: 0; display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-small); color: var(--color-muted); }
 .ci-row p b { color: var(--color-text); font-weight: 600; }
-.ci-track { position: relative; height: 2.2rem; border-radius: var(--radius-pill); background: var(--color-surface); }
+.ci-track { position: relative; height: 2.2rem; border-radius: var(--radius-sm); background: var(--color-surface); }
 .ci-track::after { content: ""; position: absolute; top: -0.35rem; bottom: -0.35rem; left: calc(100% * (1 - 0.5) / 1.5); width: 2px; background: var(--color-text); }  /* the point estimate, 1x */
-.ci-span { position: absolute; top: 0.45rem; bottom: 0.45rem; left: calc(100% * (var(--lo) - 0.5) / 1.5); width: calc(100% * (var(--hi) - var(--lo)) / 1.5); border-radius: var(--radius-pill); background: var(--tone, var(--color-brand)); }
+.ci-span { position: absolute; top: 0.45rem; bottom: 0.45rem; left: calc(100% * (var(--lo) - 0.5) / 1.5); width: calc(100% * (var(--hi) - var(--lo)) / 1.5); border-radius: var(--radius-sm); background: var(--tone, var(--color-brand)); }
 .ci-scale { display: flex; justify-content: space-between; font-size: var(--text-label); color: var(--color-muted); font-variant-numeric: tabular-nums; }
 
 /* Formulas (.formulas): one card per formula, its name, the equation set in HTML (a fraction is .frac: numerator over a
@@ -5740,9 +5694,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .formulas p { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-muted); }
 .formulas p b { color: var(--color-text); font-weight: 600; }
 
-/* Tier tags (.tier, operating envelopes on the reliability guides, and the form tiers on /digital-inspection-program): the API RP 584 tier as a pill, critical in the
+/* Tier tags (.tier, operating envelopes on the reliability guides, and the form tiers on /digital-inspection-program): the API RP 584 tier as a tag, critical in the
    error red's tint, standard in the warning amber's, informational in gray. */
-.tier { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+.tier { display: inline-block; padding: 0.15rem 0.6rem; border-radius: var(--radius-sm); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
 .tier--critical { color: var(--color-error); background: color-mix(in srgb, var(--color-error) 10%, var(--color-bg)); }
 .tier--standard { color: var(--color-status-warn); background: var(--color-status-warn-bg); }
 .tier--info { color: var(--color-status-off); background: var(--color-status-off-bg); }
@@ -5803,7 +5757,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    groups, each a <details> with its name and count in the summary and a .rule-table inside. Closed on screen except
    the first; tools/resource-pdf.mjs opens them all. */
 .register { display: grid; gap: 0.5rem; }
-.register > details { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }  /* min-width: 0 keeps a wide table scrolling inside its group instead of widening the grid */
+.register > details { min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }  /* min-width: 0 keeps a wide table scrolling inside its group instead of widening the grid */
 .register > details > summary { display: flex; align-items: baseline; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; list-style: none; color: var(--color-text); font-weight: 600; }
 .register > details > summary::-webkit-details-marker { display: none; }
 .register > details > summary::after { content: "+"; margin-left: auto; color: var(--color-body); font-weight: 400; }
@@ -5816,7 +5770,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    type as a chip in the type bars' fills (.type-chip with .t-op, .t-static, .t-factor or .t-reg). */
 .rule-table .cite { font-size: 0.92em; color: var(--color-muted); overflow-wrap: anywhere; }
 .rule-table .cell-note { display: block; margin-top: 0.3rem; font-size: var(--text-note); color: var(--color-muted); }
-.type-chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
+.type-chip { display: inline-block; padding: 0.15rem 0.55rem; border-radius: var(--radius-sm); font-size: var(--text-label); font-weight: 650; white-space: nowrap; }
 /* Card tag (/ghg-asset-registry attribute cards): a short label in accent caps between a card's title and its text. */
 .card-tag { margin: 0; font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-accent-text); }
 .rule-table .rule-id { font-variant-numeric: tabular-nums; color: var(--color-accent-text); font-weight: 600; white-space: nowrap; }
@@ -5827,12 +5781,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 /* Two sides of one record (.twin, /reliability, /asset-data-standards, /capital-planning): what a record does for
    operations and what it proves for compliance. Each <li> names the record (h3), then .twin-ops, then .twin-rule. From
-   64rem the record sits in the middle as a navy pill on a spine that runs amber to blue, with operations on its left
+   64rem the record sits in the middle as a navy tag on a spine that runs amber to blue, with operations on its left
    and compliance on its right under .twin-head. Below that they stack, and each side shows its own label (b). */
 .twin-head { display: none; }
 .twin { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
 .twin > li { display: grid; gap: var(--space-2); padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); }
-.twin h3 { justify-self: start; margin: 0; padding: 0.55rem var(--space-2); border-radius: var(--radius-pill); background: var(--color-dark); color: var(--color-on-fill); font-size: var(--text-small); font-weight: 600; line-height: 1.25; text-align: center; }
+.twin h3 { justify-self: start; margin: 0; padding: 0.55rem var(--space-2); border-radius: var(--radius-sm); background: var(--color-dark); color: var(--color-on-fill); font-size: var(--text-small); font-weight: 600; line-height: 1.25; text-align: center; }
 .twin p { margin: 0; padding-left: var(--space-2); border-left: 3px solid var(--color-amber); color: var(--color-body); }
 .twin .twin-rule { border-left-color: var(--color-brand); }
 .twin p b { display: block; margin-bottom: 0.2rem; font-size: var(--text-small); color: var(--color-text); }
@@ -5893,7 +5847,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .pattern h4 { margin: var(--space-1) 0; min-height: 2.5em; font-size: var(--text-small); font-weight: 600; line-height: 1.25; color: var(--color-on-fill); }
 .pattern dl { margin: 0; display: grid; gap: 0.3rem; font-size: var(--text-label); font-variant-numeric: tabular-nums; }
 .pattern dl > div { display: grid; grid-template-columns: 2.4rem minmax(0, 1fr) 2.1rem; gap: 0.3rem; align-items: center; }
-.pattern dl > div::after { content: ""; grid-area: 1 / 2; height: 0.4rem; border-radius: var(--radius-pill); background: linear-gradient(var(--ink), var(--ink)) left / var(--v) 100% no-repeat, var(--color-on-fill-tint); }
+.pattern dl > div::after { content: ""; grid-area: 1 / 2; height: 0.4rem; border-radius: var(--radius-round); background: linear-gradient(var(--ink), var(--ink)) left / var(--v) 100% no-repeat, var(--color-on-fill-tint); }
 .pattern dt { color: var(--color-on-dark); }
 .pattern dd { grid-column: 3; margin: 0; text-align: right; font-weight: 600; color: var(--color-on-fill); }
 @media (max-width: 47.99rem) { .pattern dl > div { grid-template-columns: 1fr auto; } .pattern dl > div::after { grid-area: 2 / 1 / 3 / -1; } .pattern dd { grid-column: 2; } .patterns { padding-inline: var(--space-2); } }
@@ -5917,7 +5871,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .gate-out { grid-column: 2; margin-top: var(--space-1); padding: var(--space-2) var(--space-3); border-radius: var(--radius); background: var(--color-surface); }
 .gate-out p { margin: 0; color: var(--color-body); }
 .gate-out b { display: block; color: var(--color-text); }
-.gate-out b i { margin-right: 0.6rem; padding: 0.1rem 0.55rem; border-radius: var(--radius-pill); background: var(--color-brand); color: var(--color-on-fill); font-size: var(--text-label); font-style: normal; font-weight: 600; }
+.gate-out b i { margin-right: 0.6rem; padding: 0.1rem 0.55rem; border-radius: var(--radius-sm); background: var(--color-brand); color: var(--color-on-fill); font-size: var(--text-label); font-style: normal; font-weight: 600; }
 .gates > li:last-child .gate-out b i { background: var(--color-amber); color: var(--color-text); }
 @media (min-width: 64rem) {
   .gates > li { grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-4); align-items: start; }
@@ -5996,7 +5950,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .library-card thead th { font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
 .library-card tbody th { font-weight: 600; color: var(--color-text); }
 .library-card td { color: var(--color-body); }
-.need { display: inline-block; margin: 0 0.25rem 0.25rem 0; padding: 0.1rem 0.6rem; border-radius: var(--radius-pill); font-size: var(--text-label); font-weight: 600; white-space: nowrap; }
+.need { display: inline-block; margin: 0 0.25rem 0.25rem 0; padding: 0.1rem 0.6rem; border-radius: var(--radius-sm); font-size: var(--text-label); font-weight: 600; white-space: nowrap; }
 .need--ops { background: var(--color-amber); color: var(--color-text); }
 .need--rule { background: var(--color-brand); color: var(--color-on-fill); }
 .need--fin { background: var(--color-section-alt); color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-line-gray); }
@@ -6174,7 +6128,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    is its share of the longest, the count, and the share of the total. The figures are text, so they read without the bars. */
 .count-bars { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
 .count-bars li { display: grid; grid-template-columns: minmax(0, 1fr) 4rem 3rem; align-items: center; gap: 0.3rem var(--space-2); font-variant-numeric: tabular-nums; color: var(--color-text); }
-.count-bars i { grid-area: 2 / 1 / auto / -1; width: var(--w); height: 0.75rem; border-radius: 0 var(--radius-pill) var(--radius-pill) 0; background: var(--color-brand); }
+.count-bars i { grid-area: 2 / 1 / auto / -1; width: var(--w); height: 0.75rem; border-radius: 0 var(--radius-round) var(--radius-round) 0; background: var(--color-brand); }
 .count-bars :is(b, small) { text-align: right; }
 .count-bars b { font-weight: 600; }
 .count-bars small { font-size: var(--text-small); color: var(--color-muted); }

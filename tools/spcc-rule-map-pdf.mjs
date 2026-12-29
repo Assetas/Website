@@ -113,7 +113,7 @@ h1 span { display: block; margin-top: 4pt; font-size: 11pt; font-weight: 500; le
 .clocks .text { margin-top: 3pt; font-size: 6.9pt; line-height: 1.3; color: var(--color-text); }
 .clocks .src { margin-top: 3pt; font-size: 6.6pt; font-weight: 600; color: var(--color-accent-text); }
 .phase { margin: 9pt 0 0; break-inside: avoid; }
-.phase-label { display: inline-block; margin: 0 0 2pt; padding: 2pt 8pt; border-radius: 99pt; background: var(--color-dark); color: #fff; font-size: 7pt; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; }
+.phase-label { display: inline-block; margin: 0 0 2pt; padding: 2pt 8pt; border-radius: 3pt; background: var(--color-dark); color: #fff; font-size: 7pt; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; }
 .phase ol { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14pt 8pt; }
 .phase li { position: relative; display: grid; grid-template-rows: auto 1fr; }
 /* The line through the dots runs on across the gap to the next card in the row, and stops at a row's last step. */
@@ -124,7 +124,7 @@ h1 span { display: block; margin-top: 4pt; font-size: 11pt; font-weight: 500; le
 .card { padding: 14pt 9pt 7pt; border: 1px solid var(--color-border); border-top: 3pt solid var(--color-brand); border-radius: 6pt; }
 .card-head { display: flex; flex-direction: column; align-items: start; gap: 2pt; margin-bottom: 3pt; }
 .card-head strong { font-size: 9.5pt; line-height: 1.2; font-weight: 700; color: var(--color-dark); }
-.cite { padding: 1pt 6pt; border-radius: 99pt; background: var(--color-surface); color: var(--color-accent-text); font-size: 6.8pt; font-weight: 650; }
+.cite { padding: 1pt 6pt; border-radius: 3pt; background: var(--color-surface); color: var(--color-accent-text); font-size: 6.8pt; font-weight: 650; }
 .card p:last-child { color: var(--color-muted); font-size: 7.3pt; line-height: 1.33; }
 /* The Facility Response Plan card: amber-topped on ice, set level with the step cards under their dots. */
 .aside { grid-column: span 2; padding-top: 10.5pt; }

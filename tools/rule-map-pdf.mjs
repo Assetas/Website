@@ -7,7 +7,7 @@
 //
 // The guide: US Letter, landscape. A navy title band with the white logo, the page's H1 statement, the as-of month
 // (taken from the hero's "as of <Month Year>"), the disclaimer, then the federal table and the state table, each row
-// as on the page (rule and citation, a dot per segment, what it requires, the status pill and its note, the source
+// as on the page (rule and citation, a dot per segment, what it requires, the status tag and its note, the source
 // links, which stay clickable). Every page's footer repeats the title, the as-of month and "For information only".
 // The disclaimer text here is the PDF's own; the page's is in partials/resource-get.njk. Keep the two saying the same.
 import fs from "node:fs";
@@ -110,7 +110,7 @@ th { background: var(--color-surface); color: var(--color-text); font-size: 6.5p
 .c-name code { display: block; margin-top: 1pt; font-family: ui-monospace, Consolas, monospace; font-size: 6.8pt; color: var(--color-muted); }
 .dot { display: inline-block; width: 7pt; height: 7pt; border: 1.3pt solid var(--color-border-input); border-radius: 50%; }
 .dot.is-on { border-color: var(--color-accent); background: var(--color-accent); }
-.pill { display: inline-block; padding: 1pt 5pt; border-radius: 99pt; font-size: 7pt; font-weight: 650; }
+.pill { display: inline-block; padding: 1pt 5pt; border-radius: 3pt; font-size: 7pt; font-weight: 650; }
 .pill--ok { color: var(--color-status-ok); background: var(--color-status-ok-bg); }
 .pill--warn { color: var(--color-status-warn); background: var(--color-status-warn-bg); }
 .pill--off { color: var(--color-status-off); background: var(--color-status-off-bg); }

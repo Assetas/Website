@@ -11,6 +11,7 @@ cta:
 videos: ["managing-assets"]
 ---
 {% from "partials/shot.njk" import shot %}
+{% from "partials/netmap.njk" import netmap %}
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), the installation
     (what you own), parts, readiness with the shadow board, the integration map (the page's one gray band), the
     obligations as a bento, the owners rail, then the Air Force story. The hero's credentials are the ones this page
@@ -131,31 +132,20 @@ videos: ["managing-assets"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Connected to the systems you already run. <span>Directory, controls, maintenance, and supply.</span></h2>
     </div>
-    {#- Integration map (.arch, documented in main.css): the /oilandgas map with the installation's systems; every
-        product named here is named on /oilandgas or earlier on this page. -#}
-    <div class="arch">
-      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Microsoft Entra ID</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
-      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
-
-      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Installation · OT</p><h3>Utility controls</h3><ul class="tags"><li>AVEVA PI</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Power, water, gas, steam</span></div>
-      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field</p><h3>Crews &amp; tool cribs</h3><ul class="tags"><li>Trek, offline</li><li>Barcode &amp; QR scans</li><li>Photos &amp; GPS</li><li>Signatures</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l2"><span>Check-ins, inspections, closed work</span></div>
-
-      <div class="arch-hub" style="grid-area: hub">
-        <p class="arch-tier">Assetas</p>
-        <h3>One asset record</h3>
-        <ul class="tags tags--on-dark"><li>Assets</li><li>Smart Forms</li><li>Tasks</li><li>Workflows</li><li>Compliance</li><li>Reporting</li></ul>
-      </div>
-
-      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Assets, work orders, costs</span></div>
-      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Maintenance &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>Oracle EAM</li></ul></div>
-      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Requisitions and status</span></div>
-      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Logistics</p><h3>Supply</h3><ul class="tags"><li>DLA supply data</li><li>NSN inventory</li></ul></div>
-
-      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Reports and inspections</span></div>
-      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Command &amp; inspectors</p><h3>Readiness &amp; audit</h3><ul class="tags"><li>FMC / PMC / NMC</li><li>AFI self-inspection</li><li>DoD audit</li></ul></div>
-    </div>
+    {#- Network map (partials/netmap.njk): the /oilandgas map with the installation's systems. Every product named here
+        is named on /oilandgas or earlier on this page. -#}
+    {{ netmap({
+      left: [
+        { tier: "Installation · OT", title: "Utility controls", icon: "sensor-feeds", link: "Power, water, gas, steam", flow: "in", items: ["AVEVA PI", "OPC UA", "Modbus", "DNP3"] },
+        { tier: "Field", title: "Crews & tool cribs", icon: "user-roles", link: "Check-ins, inspections, closed work", flow: "in", items: ["Trek, offline", ["Barcode & QR scans", "link-assets"], "Photos & GPS", "Signatures"] }
+      ],
+      units: ["Assets", "Smart Forms", "Tasks", "Workflows", "Compliance", "Reporting"],
+      right: [
+        { tier: "Enterprise", title: "Maintenance & ERP", icon: "server", link: "Assets, work orders, costs", items: ["SAP EAM", "IBM Maximo", "Oracle EAM"] },
+        { tier: "Logistics", title: "Supply", icon: "associate", link: "Requisitions and status", items: [["DLA supply data", "database"], ["NSN inventory", "check-box"]] }
+      ],
+      bottom: { tier: "Command & inspectors", title: "Readiness & audit", icon: "sector-defense", link: "Reports and inspections", flow: "out", items: [["FMC / PMC / NMC", "readiness"], ["AFI self-inspection", "menu/forms"], ["DoD audit", "shield-check"]] }
+    }) }}
   </div>
 </section>
 

@@ -11,6 +11,7 @@ cta:
 videos: ["telemetry-and-anomaly-detection"]
 ---
 {% from "partials/shot.njk" import shot %}
+{% from "partials/netmap.njk" import netmap %}
 {#- Follows /oilandgas section for section: photo hero (half drawn already, so without the HUD gears), the video, the record in three steps (.approach), what you own,
     the three segments, the integration map (the page's one gray band), the obligations as a bento, the owners rail,
     then Water Mission (its figures and quote as published on /platform; keep them in step). The figures under
@@ -99,31 +100,20 @@ videos: ["telemetry-and-anomaly-detection"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Connected to the systems you already run. <span>SCADA, GIS, ERP, and your directory.</span></h2>
     </div>
-    {#- Integration map (.arch, documented in main.css): the /oilandgas map with the infrastructure systems; every
-        product named here is named on /oilandgas or home. -#}
-    <div class="arch">
-      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Microsoft Entra ID</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
-      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
-
-      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Field · OT</p><h3>SCADA &amp; historian</h3><ul class="tags"><li>AVEVA PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
-      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field</p><h3>Inspectors &amp; contractors</h3><ul class="tags"><li>Trek, offline</li><li>QR codes on assets</li><li>Photos &amp; GPS</li><li>Signatures</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l2"><span>Inspections and closed work</span></div>
-
-      <div class="arch-hub" style="grid-area: hub">
-        <p class="arch-tier">Assetas</p>
-        <h3>One asset record</h3>
-        <ul class="tags tags--on-dark"><li>Assets</li><li>Smart Forms</li><li>Tasks</li><li>Workflows</li><li>Compliance</li><li>Reporting</li></ul>
-      </div>
-
-      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Assets, work orders, costs</span></div>
-      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>SiteView</li><li>Oracle EAM</li><li>Hexagon EAM</li></ul></div>
-      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Locations and documents</span></div>
-      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Engineering</p><h3>GIS &amp; documents</h3><ul class="tags"><li>Esri ArcGIS</li><li>SharePoint</li></ul></div>
-
-      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Reports and filings</span></div>
-      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Agencies &amp; funders</p><h3>Regulatory &amp; grant reporting</h3><ul class="tags"><li>FHWA</li><li>FTA</li><li>EPA</li><li>FEMA</li><li>NERC</li></ul></div>
-    </div>
+    {#- Network map (partials/netmap.njk): the /oilandgas map with the infrastructure systems. Every product named here
+        is named on /oilandgas or home. -#}
+    {{ netmap({
+      left: [
+        { tier: "Field · OT", title: "SCADA & historian", icon: "sensor-feeds", link: "Tags and readings", flow: "in", items: ["AVEVA PI", "Wonderware", "OPC UA", "Modbus", "DNP3", "Ignition", "FactoryTalk"] },
+        { tier: "Field", title: "Inspectors & contractors", icon: "user-roles", link: "Inspections and closed work", flow: "in", items: ["Trek, offline", "QR codes on assets", "Photos & GPS", "Signatures"] }
+      ],
+      units: ["Assets", "Smart Forms", "Tasks", "Workflows", "Compliance", "Reporting"],
+      right: [
+        { tier: "Enterprise", title: "Asset & ERP", icon: "server", link: "Assets, work orders, costs", items: ["SAP EAM", "IBM Maximo", "SiteView", "Oracle EAM", "Hexagon EAM"] },
+        { tier: "Engineering", title: "GIS & documents", icon: "map-layers", link: "Locations and documents", items: ["Esri ArcGIS", "SharePoint"] }
+      ],
+      bottom: { tier: "Agencies & funders", title: "Regulatory & grant reporting", icon: "menu/compliance", link: "Reports and filings", flow: "out", items: [["FHWA", "menu/roadmap"], ["FTA", "menu/roadmap"], ["EPA", "menu/remediation"], ["FEMA", "menu/pha"], ["NERC", "sector-infrastructure"]] }
+    }) }}
   </div>
 </section>
 

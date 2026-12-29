@@ -11,6 +11,7 @@ cta:
 videos: ["oil-and-gas-explainer"]
 ---
 {% from "partials/shot.njk" import shot %}
+{% from "partials/netmap.njk" import netmap %}
 {#- The page follows the asset model: what you own (the registry), one production pad drawn as linked records (route to tank battery),
     and the rules it answers to, then the rule maps and registers (a Resources panel), then what each owner gets (a rail of owners, each linked to its platform page). The client
     figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages. -#}
@@ -99,33 +100,20 @@ videos: ["oil-and-gas-explainer"]
     <div class="section-head section-head--run">
       <h2 class="headline-run">Connected to the systems you already run. <span>Prebuilt connectors, APIs, and webhooks.</span></h2>
     </div>
-    {#- Integration map (.arch): an enterprise architecture view with Assetas as the hub. Field and OT systems feed it from
-        the left, enterprise and engineering systems sync both ways on the right, identity runs across the top as a
-        layer, and filings go out to the agencies below. Each line is a .arch-link with what crosses it. Below 64rem
-        the systems stack under the hub and the links hide. -#}
-    <div class="arch">
-      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Microsoft Entra ID</li><li>Microsoft Graph</li><li>SAML / Okta</li></ul></div>
-      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
-
-      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Field · OT</p><h3>SCADA &amp; industrial</h3><ul class="tags"><li>AVEVA PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
-      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field · OT</p><h3>Well data &amp; production</h3><ul class="tags"><li>WellView</li><li>IFS Merrick</li><li>Enertia</li><li>Quorum WellEz</li><li>Wynne Systems</li><li>Prometheus</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l2"><span>Wells and volumes</span></div>
-
-      <div class="arch-hub" style="grid-area: hub">
-        <p class="arch-tier">Assetas</p>
-        <h3>One asset record</h3>
-        <ul class="tags tags--on-dark"><li>Assets</li><li>Smart Forms</li><li>Tasks</li><li>Workflows</li><li>Compliance</li><li>Emissions</li><li>Trek</li></ul>
-      </div>
-
-      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Procurement, assets, work orders, costs</span></div>
-      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>SiteView</li><li>Oracle EAM</li><li>Hexagon EAM</li></ul></div>
-      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Locations and land</span></div>
-      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Engineering</p><h3>Geospatial &amp; GIS</h3><ul class="tags"><li>Esri ArcGIS</li><li>Petrel</li><li>Enverus</li><li>Landmark</li><li>IFS Tobin</li><li>Production Accounting</li></ul></div>
-
-      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Reports and filings</span></div>
-      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Agencies &amp; disclosure</p><h3>Regulatory &amp; compliance</h3><ul class="tags"><li>EPA e-GGRT</li><li>EPA CEDRI</li><li>OSHA</li><li>State portals</li><li>CDP</li></ul></div>
-    </div>
+    {#- Network map (partials/netmap.njk). Field systems feed the record from the left, enterprise and engineering
+        systems sync both ways on the right, and filings go out to the agencies below. -#}
+    {{ netmap({
+      left: [
+        { tier: "Field · OT", title: "SCADA & industrial", icon: "sensor-feeds", link: "Tags and readings", flow: "in", items: ["AVEVA PI", "Wonderware", "OPC UA", "Modbus", "DNP3", "Ignition", "FactoryTalk"] },
+        { tier: "Field · OT", title: "Well data & production", icon: "menu/bradenhead", link: "Wells and volumes", flow: "in", items: ["WellView", "IFS Merrick", "Enertia", "Quorum WellEz", ["Wynne Systems", "equipment"], ["Prometheus", "work-orders"]] }
+      ],
+      units: ["Assets", "Smart Forms", "Tasks", "Workflows", "Compliance", "Emissions", "Trek"],
+      right: [
+        { tier: "Enterprise", title: "Asset & ERP", icon: "server", link: "Procurement, assets, work orders, costs", items: ["SAP EAM", "IBM Maximo", "SiteView", "Oracle EAM", "Hexagon EAM"] },
+        { tier: "Engineering", title: "Geospatial & GIS", icon: "map-layers", link: "Locations and land", items: ["Esri ArcGIS", "Petrel", "Enverus", "Landmark", "IFS Tobin", "Production accounting"] }
+      ],
+      bottom: { tier: "Agencies & disclosure", title: "Regulatory & compliance", icon: "menu/compliance", link: "Reports and filings", flow: "out", items: ["EPA e-GGRT", "EPA CEDRI", "OSHA", ["State portals", "submit"], "CDP"] }
+    }) }}
   </div>
 </section>
 

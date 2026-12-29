@@ -24,6 +24,7 @@ A new page takes the system of its menu group. Start from the model page.
 In all four:
 - `pageClass: page--spacious`. White sections, with at most one light gray band.
 - Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead. Heroes share one type size and have no call-to-action button.
+- Tags, chips, status labels, and buttons are rounded rectangles (`--radius-sm`), never pills. `--radius-round` is for round icon buttons and thin bars.
 - The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form) and `/about` (its game).
 
 **Every Resources guide has the same order:** `resource-get.njk` (download panel, disclaimer), `resource-brief.njk` (in brief, research, one idea to try), the guide's own sections, `resource-work.njk` (four steps, a five-record check, where Assetas fits), then a "What … ask." FAQ. The shared parts read the page's `article` front matter. Each guide needs a tile scene in `tools/library-art.mjs`.
@@ -50,7 +51,7 @@ Build a page from these shared styles before you draw anything new. Each looks t
 | Spectrum words | Stages or formats | `.stat-row--spectrum.stat-row--formats` |
 | Stacking cards | A process in order | `.approach` with a photo lead and a picture per step: a drawing or screen in `.approach-art`, a photo in `.shot-slot`. `.faq-split` with `.faq-stack` for steps in words |
 | Bento | Capabilities that each have something to show | `.bento`, `.top-cards` |
-| Network map | Systems, teams, or records around one hub, when what crosses each line matters: the hub as a navy rack, up to six white boxes wired to it, each line labeled. Model: `/data-integration`. One per page | `.netmap` with `data-loop`: `.netmap-rack`, `.netmap-zone` (`--bus` above and below the rack), `.netmap-link` (`--in`, `--out`, `--two`). A product shows its maker's logo (`img/software/`), anything else an icon (`.is-generic`) |
+| Network map | Systems, teams, or records around one hub, when what crosses each line matters: the hub as a navy rack, up to six white boxes wired to it, each line labeled. On `/data-integration` and the four industry pages. One per page | The `netmap` macro in `partials/netmap.njk`, which documents its options and holds each system's logo or icon |
 | Client story | A client quote with that client's figures, or figures that each name their own client | `.story` with `.story-quote` and `.stat-row--stack.stat-row--spectrum` |
 | Statement panel | One claim that leads to a guide or another page | `.statement-panel`: buttons to a guide or a download, chevron links to a page |
 | FAQ | Every FAQ outside the Resources guides | `.faq-split` with the `.faq` accordion |

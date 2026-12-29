@@ -1,0 +1,53 @@
+{#- Network map (.netmap in main.css): Assetas as a server rack, wired to the systems around it, on /data-integration and
+    the four industry pages. A page imports the macro and calls {{ netmap({...}) }} with:
+      bottom        the box below the rack: { tier, title, icon, link, flow, items, rows }
+      left, right   two boxes a side, top to bottom, the same keys
+      units         the modules in the rack
+    The box above the rack, identity and security, is the same on every map, so it is set here (netmapIdentity).
+    link is the words on the box's cable. flow is the way the data goes: "in" to the rack, "out" of it, or "two" ways
+    (the default). rows: true sets a bottom box's items in rows of three. An item is a name; [name, icon] gives it an icon.
+    netmapMarks holds each name's mark: a maker's logo (img/software/, from the makers' own sites and Wikimedia Commons;
+    the protocols show the body that owns them, and a product
+    with no logo of its own shows its company's), or one of our icons (img/icons/) after "icon:". A name in neither place
+    fails the build. Keep the same system under the same name on every page. -#}
+{%- set netmapMarks = {
+  "Microsoft Entra ID": "microsoft-entra", "Microsoft Graph": "microsoft", "Microsoft 365": "microsoft", "SharePoint": "sharepoint",
+  "Azure Government": "azure", "SAML / Okta": "okta",
+  "AVEVA PI": "aveva", "Wonderware": "aveva", "OPC UA": "opc", "Modbus": "modbus", "DNP3": "dnp3", "Ignition": "ignition", "FactoryTalk": "rockwell",
+  "WellView": "peloton", "SiteView": "peloton", "IFS Merrick": "ifs", "IFS Tobin": "ifs", "Enertia": "enertia", "Quorum WellEz": "quorum",
+  "SAP EAM": "sap", "IBM Maximo": "ibm", "Oracle EAM": "oracle", "Hexagon EAM": "hexagon", "Esri ArcGIS": "esri",
+  "Enverus": "enverus", "Landmark": "halliburton", "Petrel": "slb",
+  "EPA e-GGRT": "epa-eggrt", "EPA CEDRI": "epa", "OSHA": "osha", "CDP": "cdp",
+  "Production accounting": "icon:menu/bradenhead", "Trek, offline": "icon:menu/trek", "QR codes on assets": "icon:link-assets",
+  "Photos & GPS": "icon:location", "Signatures": "icon:menu/moc"
+} -%}
+{%- set netmapIdentity = { tier: "Identity layer", title: "Identity & security", icon: "key", link: "Single sign-on, users, roles",
+  items: ["Microsoft Entra ID", "Microsoft Graph", "Azure Government", "SAML / Okta"] } -%}
+{%- macro icon(name) %}--icon: url({{ ('/static/img/icons/' + name + '.svg') | url }}){% endmacro -%}
+{%- macro zone(z, area, class) %}
+      <div class="netmap-zone{{ class }}" style="grid-area: {{ area }}; {{ icon(z.icon) }}"><p class="netmap-tier">{{ z.tier }}</p><h3>{{ z.title }}</h3><ul class="netmap-nodes">
+        {%- for item in z.items %}
+        {%- set name = item if item is string else item[0] %}
+        {%- set mark = netmapMarks[name] if item is string else "icon:" + item[1] %}
+        {%- if mark.startsWith("icon:") %}<li class="is-generic" style="{{ icon(mark.slice(5)) }}">{{ name }}</li>
+        {%- else %}<li><img src="/static/img/software/{{ mark }}.webp" alt="" width="26" height="18">{{ name }}</li>{% endif %}
+        {%- endfor %}</ul></div>
+{%- endmacro -%}
+{%- macro cable(z, area, class) %}
+      <div class="netmap-link{{ class }} netmap-link--{{ z.flow or 'two' }}" style="grid-area: {{ area }}"><span>{{ z.link }}</span></div>
+{%- endmacro -%}
+{% macro netmap(map) -%}
+    <div class="netmap" data-loop>
+      {{- zone(netmapIdentity, "sec", " netmap-zone--bus") }}{{ cable(netmapIdentity, "lsec", " netmap-link--v") }}
+      {{- zone(map.left[0], "scada", "") }}{{ cable(map.left[0], "l1", "") }}
+      {{- zone(map.left[1], "well", "") }}{{ cable(map.left[1], "l2", "") }}
+      <div class="netmap-rack" style="grid-area: hub">
+        <p class="netmap-tier">Assetas</p>
+        <h3>One asset record</h3>
+        <ul class="netmap-units">{% for unit in map.units %}<li>{{ unit }}</li>{% endfor %}</ul>
+      </div>
+      {{- cable(map.right[0], "r1", "") }}{{ zone(map.right[0], "erp", "") }}
+      {{- cable(map.right[1], "r2", "") }}{{ zone(map.right[1], "gis", "") }}
+      {{- cable(map.bottom, "lreg", " netmap-link--v") }}{{ zone(map.bottom, "reg", " netmap-zone--bus netmap-zone--rows" if map.bottom.rows else " netmap-zone--bus") }}
+    </div>
+{%- endmacro %}
