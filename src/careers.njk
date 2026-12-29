@@ -1,0 +1,163 @@
+---
+layout: layouts/base.njk
+title: "Careers: Work on Hard Problems That Matter | Assetas"
+description: "Work at Assetas on field software, emissions, and asset data that help clients produce more and pollute less. No posted roles today, and we welcome a note."
+permalink: /careers.html
+pageClass: page--spacious
+prints: true
+jobnote: true
+rail: true
+problems:
+  - { topic: "Telemetry", icon: "telemetry", text: "Is it a leak, or a bad sensor?" }
+  - { topic: "Trek", icon: "trek", text: "How does a form work all day with no signal?" }
+  - { topic: "Spill prevention", icon: "spcc", text: "Will the berm hold the largest tank, plus rain?" }
+  - { topic: "Reliability", icon: "reliability", text: "Which pump fails next, and why?" }
+  - { topic: "Emissions", icon: "emissions", text: "One blowdown, six reports. How do they all agree?" }
+  - { topic: "Applied AI", icon: "ai", text: "How does AI show an auditor its sources?" }
+  - { topic: "Data integration", icon: "data-integration", text: "Two systems, one compressor. Whose number wins?" }
+  - { topic: "Rules", icon: "compliance", text: "Fifty states, one tank battery. Which rules apply?" }
+  - { topic: "Leak detection", icon: "ldar", text: "How soon can a leak be found and fixed?" }
+  - { topic: "Smart Forms", icon: "forms", text: "What is the fewest taps for a good inspection?" }
+---
+{#- Careers (Home system, Company links in the footer): for people who'd like to work here, while no role is posted.
+    Styled after /about, which it shares themes with: clients, hard problems, more energy with less pollution.
+    Order: white hero (.hero--team: a centered headline run over problem cards dealt on a table, .prints with
+    data-hand, four of the ten in `problems` at a time); why the work matters, beside a photo (.photo-card); who does
+    well here (card rail); by the numbers (.figures-band, navy: the last two figures are /about's and home's, so change
+    all three pages together); how we work (.feature-runs); and the note (#write: .job-note, a legal pad, the page's one
+    amber block, beside a print of the team). A card's "Work on this one" puts its problem on the pad. jobnote.js opens the note in the visitor's
+    own email, addressed to info@assetas.com; the site stores and sends nothing. No closing band: the note is the call
+    to action.
+    When a role opens: change the H1's span, the description, and the 0 in the figures, and list the roles above the
+    note. -#}
+<section class="hero hero--light hero--team">
+  <div class="container">
+    <h1 class="headline-run">Hard problems, always open. <span><span>No posted roles today.</span> <span>Write to us anyway.</span></span></h1>
+    {#- Problem cards (.print--problem): the first four show without JavaScript. Each link jumps to the note, where
+        jobnote.js fills in data-problem. -#}
+    <div class="prints" data-prints data-hand="4">
+      <ul class="prints-table" role="list" aria-label="Problems we work on">
+        {%- for p in problems %}
+        <li class="print print--problem"{% if loop.index > 4 %} hidden{% endif %}><figure>
+          <div class="problem-face">
+            <span class="problem-topic"><span class="problem-icon" style="--icon: url({{ ('/static/img/icons/menu/' + p.icon + '.svg') | url }})" aria-hidden="true"></span>{{ p.topic }}</span>
+            <p>{{ p.text }}</p>
+          </div>
+          <figcaption><a class="text-action" href="#write" data-problem="{{ p.text }}">Work on this one<span class="visually-hidden">: {{ p.text }}</span></a></figcaption>
+        </figure></li>
+        {%- endfor %}
+      </ul>
+      <p class="prints-actions" hidden><button class="button button--outline prints-shuffle" type="button">Deal four more</button><span class="prints-count visually-hidden" aria-live="polite"></span></p>
+    </div>
+    <script>document.querySelector("[data-prints]").classList.add("is-pending");</script>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div>
+      <h2 class="headline-run">More energy, less pollution. <span>That's what the work is for.</span></h2>
+      <p>A leak fixed sooner puts less gas in the air. A berm checked on time keeps oil out of the creek.</p>
+      <p>We build the tools that help crews do both, and keep their sites producing.</p>
+      <p class="chapter-links"><a class="text-action" href="/about">Read our story</a></p>
+    </div>
+    <figure class="photo-card photo-card--wide"><img src="/static/img/about/roam/dutch-harbor-unalaska.webp" srcset="/static/img/about/roam/dutch-harbor-unalaska-800.webp 800w, /static/img/about/roam/dutch-harbor-unalaska.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 480px" width="1200" height="900" alt="A harbor and its storage yard on a bay below green hills and mountains" loading="lazy"><figcaption>On the job in Unalaska, Alaska</figcaption></figure>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="rail rail--cases rail--uses rail--plain" role="group" aria-label="Who does well here">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">Who does well here. <span>People who like the hard part.</span></h2>
+        </div>
+        <div class="rail-controls">
+          <button class="rail-btn" type="button" data-rail="prev" aria-label="Scroll cards left">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="next" aria-label="Scroll cards right">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <ul class="rail-track" tabindex="0">
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Operators</h3>
+          <p>You've run the rounds, and you know a good form from a bad one.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/reliability.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Engineers</h3>
+          <p>You find the cause before you fix the symptom.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/compliance.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Compliance practitioners</h3>
+          <p>You've filed the report and can trace every number in it.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/api.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Software developers</h3>
+          <p>You'd ride along with a crew before you design their screen.</p>
+        </li>
+        <li class="rail-card rail-card--plain">
+          <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/ai.svg' | url }})" aria-hidden="true"></span>
+          <h3 class="rail-card-name">Data &amp; AI researchers</h3>
+          <p>You test on real readings and show your sources.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section figures-band">
+  <div class="container">
+    <h2 class="headline-run">By the numbers. <span>The first one can change.</span></h2>
+    <ul class="stat-row stat-row--spectrum stat-row--spectrum-light">
+      <li><p class="stat" data-count="off">0</p><p>roles posted today</p></li>
+      <li><p class="stat">40</p><p>of the top 100 U.S. oil and gas companies served</p></li>
+      <li><p class="stat">1 in 5</p><p>of the sector's greenhouse gas reports to EPA submitted by our team</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">How we work. <span>Close to the client and the site.</span></h2>
+    </div>
+    <ul class="feature-runs feature-runs--fours">
+      <li><h3>Clients, not customers</h3><p>We learn the site, solve the problem, and stay long after the sale.</p></li>
+      <li><h3>Hard problems first</h3><p>No signal, new rules, old records. That's where we're useful.</p></li>
+      <li><h3>Cleaner and more productive</h3><p>A well-run asset produces more and leaks less.</p></li>
+      <li><h3>And have fun</h3><p>Retreats, sailing days, and a leak hunt game.</p><a class="text-action" href="/about#leak-hunt">Play leak hunt</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" id="write">
+  <div class="container split split--top">
+    <div>
+      <h2 class="headline-run">Write your own job description. <span>Start with the problem.</span></h2>
+      <p>Fill in the note and it opens in your email, ready to send. Attach a resume if you have one.</p>
+      <p>Prefer a blank page? Write to <a class="text-link" href="mailto:info@assetas.com?subject=Assetas%20-%20Careers%20Inquiry">info@assetas.com</a>.</p>
+      <div class="print print--pinned"><figure><img src="/static/img/about/annual-retreat.webp" width="700" height="933" alt="The team standing at a distillery tasting bar" loading="lazy"><figcaption>Annual Retreat, Breckenridge, Colorado</figcaption></figure></div>
+    </div>
+    {#- The note: without JavaScript the browser itself mails the named fields as plain text. jobnote.js writes them
+        out as sentences instead, and adds "Copy the note" for a visitor whose browser has no email app. -#}
+    <form class="job-note" action="mailto:info@assetas.com?subject=Assetas%20-%20Careers%20Inquiry" method="post" enctype="text/plain" data-job-note>
+      <p class="job-note-to">To: info@assetas.com</p>
+      <p class="job-note-line">Hi Assetas, I'm <label class="visually-hidden" for="note-name">Your name</label><input id="note-name" name="Name" type="text" autocomplete="name" placeholder="your name" required></p>
+      <p class="job-note-line">I know my way around <label class="visually-hidden" for="note-skill">What you know well</label><input class="job-note-wide" id="note-skill" name="I know my way around" type="text" autocomplete="off" placeholder="pump stations, Python, Part 98" required></p>
+      <p class="job-note-line"><label for="note-problem">I'd like to work on this problem:</label><textarea id="note-problem" name="The problem" rows="2" placeholder="Pick a card above, or bring your own" required></textarea></p>
+      <p class="job-note-line"><label for="note-proof">Something I've built, fixed, or filed:</label><textarea id="note-proof" name="Built, fixed, or filed" rows="2" placeholder="The one you'd tell a friend about"></textarea></p>
+      <div class="button-row">
+        <button class="button" type="submit">Open in email</button>
+        <button class="button button--outline" type="button" data-note-copy hidden>Copy the note</button>
+      </div>
+      <p class="job-note-status" role="status">This page doesn't store or send your note. You send it from your own email.</p>
+    </form>
+  </div>
+</section>

@@ -126,6 +126,7 @@
       "heading": "Company",
       "links": [
         { "label": "About", "url": "/about" },
+        { "label": "Careers", "url": "/careers" },
         { "label": "Resources", "url": "/resources" },
         { "label": "Pricing", "url": "/pricing" },
         { "label": "Contact", "url": "/contact" },

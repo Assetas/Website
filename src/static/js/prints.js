@@ -1,4 +1,4 @@
-/* Prints: deals the /about hero's photo prints onto a table. Loaded only on pages with `prints: true`.
+/* Prints: deals the /about hero's photo prints, and the /careers hero's problem cards, onto a table. Loaded only on pages with `prints: true`.
    Markup (about.njk): <div class="prints" data-prints> holding <ul class="prints-table"> of <li class="print"
    data-kind="team|work"> (a <figure> with its <img> and <figcaption>), then <p class="prints-actions" hidden> with
    the .prints-shuffle button and the .prints-count status (visually hidden: it tells screen readers how many prints were dealt). Prints with the hidden attribute are the ones a visitor
@@ -9,6 +9,7 @@
    table with a little jitter, alternately high and low, each turned a few degrees and stacked in a random order; the
    positions are --x, --y, --r and --z on each print, used from 48rem (on phones the hand is a swipeable strip). The
    chosen prints move to the front of the list in that order, so reading and tab order follow the table.
+   data-hand="4" on .prints (/careers) deals that many every time, of any kind, so data-kind isn't needed.
    The prints drop in one after another; "Shuffle" lifts the hand off and deals another. With reduced
    motion the hand is laid down at once. */
 (function () {
@@ -21,6 +22,7 @@
   var count = root.querySelector(".prints-count");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var MIN = 5, MAX = 7, TEAM_MIN = 2;
+  var HAND = +root.dataset.hand || 0;  // a fixed hand, or 0 for a random one
   var last = [];
   var busy = false;
 
@@ -33,14 +35,16 @@
     return list;
   }
   // Fresh prints first (shuffled), then the last hand's (shuffled), so a new deal repeats as little as it can.
+  // With no kind, every print is in the pool.
   function pool(kind) {
-    var all = prints.filter(function (p) { return p.dataset.kind === kind; });
+    var all = prints.filter(function (p) { return !kind || p.dataset.kind === kind; });
     var fresh = all.filter(function (p) { return last.indexOf(p) < 0; });
     var used = all.filter(function (p) { return last.indexOf(p) >= 0; });
     return shuffle(fresh).concat(shuffle(used));
   }
 
   function pick() {
+    if (HAND) return shuffle(pool().slice(0, HAND));
     var n = MIN + Math.floor(Math.random() * (MAX - MIN + 1));
     var team = pool("team"), work = pool("work");
     var t = Math.min(team.length, TEAM_MIN + (n >= 6 && Math.random() < 0.5 ? 1 : 0));

@@ -805,9 +805,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (min-width: 48rem) { .split--third { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }  /* a third for the head, two thirds for a screen (/documents click-through) */
 .small-print { font-size: var(--text-small); }
 
-/* Team hero (/about, over .hero--light): the headline run centered over the prints (.prints). */
+/* Team hero (/about and /careers, over .hero--light): the headline run centered over the prints (.prints). */
 .hero--team { text-align: center; }
 .hero.hero--team .headline-run { margin-inline: auto; }  /* more specific than the shared hero run, which sets margin */
+.hero--team .headline-run span span { display: inline-block; }  /* a follow-on of two short sentences (/careers) breaks between them */
 /* Photo card (/about, case studies): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
    on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide). */
 .photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; }
@@ -839,6 +840,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .prints-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0; }
 .prints-actions[hidden] { display: none; }
 .prints-shuffle { font: inherit; font-weight: 600; cursor: pointer; }  /* a <button> doesn't inherit the page font */
+.hero .prints-shuffle { border-color: var(--color-text); color: var(--color-text); }  /* the prints sit in a white hero, where the shared hero outline button would be white on white */
+.hero .prints-shuffle:hover { background: var(--color-text); color: var(--color-on-fill); }
 @media (max-width: 47.99rem) {
   .prints-table { justify-content: flex-start; gap: var(--space-2); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-3) var(--space-2) var(--space-4); margin-inline: calc(var(--space-3) * -1); scrollbar-width: none; }
   .print { flex: 0 0 68%; max-width: none; margin: 0; scroll-snap-align: center; }
@@ -849,6 +852,44 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .prints-table.is-dealt .print:hover, .prints-table.is-dealt .print:focus-within { z-index: 50; }
 }
 @media (prefers-reduced-motion: reduce) { .print { transition: none; } .print:hover, .print:focus-within { transform: rotate(var(--r)); } }
+
+/* Problem cards (/careers hero): prints whose picture is a question we work on, white on a square of navy, steel blue
+   or brand blue graph paper by position, its topic and menu icon at the top; the paper below holds the link to the
+   note. prints.js deals four at a time (data-hand), side by side, so every question can be read. The question scales
+   with the card (cqi). */
+.print--problem figure { container-type: inline-size; }
+@media (min-width: 48rem) { .prints-table.is-dealt .print--problem { width: 23%; } }  /* narrower than a photo print, so a tilted card doesn't cover its neighbor's words */
+.problem-face { --face: var(--color-dark); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); aspect-ratio: 1; padding: 8cqi; color: var(--color-on-fill);
+  background: linear-gradient(var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), linear-gradient(90deg, var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), var(--face); }
+.print--problem:nth-child(3n + 2) .problem-face { --face: var(--color-brand-muted); }
+.print--problem:nth-child(3n + 3) .problem-face { --face: var(--color-brand-deep); }
+.problem-topic { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-label); font-weight: 600; line-height: 1.2; }
+.problem-icon { flex: none; width: 1.75rem; height: 1.75rem; background: var(--color-amber); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.hero .problem-face p { margin: 0; color: inherit; font-size: clamp(1rem, 9cqi, 1.6rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+
+/* One print on its own, beside the job note (/careers); left out on phones, so the note follows its head */
+.print--pinned { max-width: 17rem; margin: var(--space-4) 0 0 var(--space-2); }
+@media (max-width: 47.99rem) { .print--pinned { display: none; } }
+
+/* Job note (/careers #write, jobnote.js): a legal pad, and the page's one soft amber block: a margin rule on the left
+   and a note to info@assetas.com with blanks to fill. --rule is the pad's line height. Each blank is a field with only
+   its baseline; focus gives it the form fields' ring. */
+.job-note { --rule: 2.5rem; position: relative; min-width: 0; padding: var(--space-4) var(--space-card) var(--space-card) calc(var(--space-card) + var(--space-3)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-amber-tint); color: var(--color-text); }
+.job-note::before { content: ""; position: absolute; inset: 0 auto 0 var(--space-card); width: 1px; background: var(--color-amber); }
+.job-note-to { margin: 0; font-size: var(--text-small); line-height: var(--rule); color: var(--color-muted); }
+.job-note-line { margin: 0 0 var(--space-2); font-size: var(--text-lead); font-weight: 500; line-height: var(--rule); }
+.job-note :is(input, textarea) { max-width: 100%; padding: 0 0.35rem; border: 0; border-bottom: 1px solid var(--color-border-input); border-radius: 0; background: transparent; color: var(--color-accent-text); font: inherit; font-weight: 600; }
+.job-note input { width: 14rem; height: var(--rule); }
+.job-note .job-note-wide { width: 21rem; }
+.job-note textarea { display: block; width: 100%; min-height: calc(var(--rule) * 2); resize: vertical; border-bottom: 0;
+  background: linear-gradient(transparent calc(100% - 1px), var(--color-border-input) 0) 0 0 / 100% var(--rule) local; }
+.job-note ::placeholder { color: var(--color-muted); font-weight: 400; opacity: 1; }
+.job-note :is(input, textarea):focus { outline: none; border-radius: var(--radius-sm); box-shadow: 0 0 0 2px var(--color-brand), 0 0 0 5px var(--color-field-ring); }
+.job-note input:user-invalid { border-bottom-color: var(--color-error); }
+.job-note textarea:user-invalid { box-shadow: 0 0 0 1px var(--color-error); }
+.job-note .button-row { margin-block: var(--space-3) var(--space-2); }
+.job-note .button { min-width: 0; font: inherit; font-weight: 600; cursor: pointer; }  /* a <button> doesn't inherit the page font */
+.job-note-status { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-body); }
 
 /* Leak hunt (/about "And have fun.", leakhunt.js): a navy game panel, 16:9 (4:5 on phones), the canvas filling
    it; the script draws the pad, the leaks and the bursts in the brand colors. .leak-hunt-panel lies over the canvas
