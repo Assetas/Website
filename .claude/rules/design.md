@@ -35,7 +35,7 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
 - **Color:** white pages, navy header, dark bands and footer, steel blue closing band (home's, `cta.tint`, fades into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
-- **Amber:** about 5% of a page, solid and soft together, placed where the eye should go: the demo button, the ticks, the card arrows, and one soft amber block (`--color-amber-tint`). That block is the statement panel, a tinted card, or `.amber-panel` on the list to remember. One per page, two on the long guides and /municipality; the FAQ rows are tinted everywhere.
+- **Amber:** about 5% of a page, solid and soft together, placed where the eye should go: the demo button, the ticks, the card arrows, and one soft amber block (`--color-amber-tint`). That block is `.amber-panel` on the list to remember, or a tinted card. One per page at most; the FAQ rows are tinted everywhere.
 - **Borders:** every card, panel, and frame has the same 1px `--color-border` hairline. `--color-divider` is for rows inside a card or table. Cards and buttons are flat: shadows are only for the menu, the scrolled header, the cookie prompt, photo prints, and device cut-outs.
 - **Buttons:** one `.button`: a `--radius-sm` rectangle with a 1.5px line. Blue on white, amber on navy and blue, `--outline` for the second choice.
 - **Spacing:** cards take `--space-card` padding. Body text is set at `--leading-text`, and nothing is smaller than 12px.
@@ -57,7 +57,7 @@ Build a page from these shared styles before you draw anything new. Each looks t
 | Bento | Capabilities that each have something to show | `.bento`, `.top-cards` |
 | Network map | Systems, teams, or records around one hub, when what crosses each line matters: the hub as a navy rack, up to six white boxes wired to it, each line labeled. On `/data-integration` and the four industry pages. One per page | The `netmap` macro in `partials/netmap.njk`, which documents its options and holds each system's logo or icon |
 | Client story | A client quote with that client's figures, or figures that each name their own client | `.story` with `.story-quote` and `.stat-row--stack.stat-row--spectrum` |
-| Statement panel | One claim that leads to a guide or another page | `.statement-panel`, soft amber (`--quiet` for light gray): buttons to a guide or a download, chevron links to a page |
+| Statement panel | One claim that leads to a guide or another page | `.statement-panel`, light gray, never amber: buttons to a guide or a download, chevron links to a page |
 | FAQ | Every FAQ outside the Resources guides | `.faq-split` with the `.faq` accordion |
 
 ## Motion

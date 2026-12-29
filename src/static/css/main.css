@@ -3545,7 +3545,7 @@ main > .cta-band--grid:last-child::after {
 .mix-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; padding: 0; font-size: var(--text-label); color: var(--color-muted); }
 .mix-key li::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; background: var(--k); vertical-align: -0.1em; }
 .stat-row--stack li:first-child { padding-top: 0; border-top: 0; }
-/* Amber panel (.amber-panel): the page's one soft amber block where it has no statement panel or tinted card. It goes
+/* Amber panel (.amber-panel): the page's one soft amber block, where it has no tinted card. It goes
    on the list or box to remember: the deadlines or client figures (.stat-row), the opening points (.feature-runs),
    the contents list (/privacy, /terms), or the one thing a short page is for (/contact-thanks, /trek-app-downloads).
    One per page. */
@@ -3560,10 +3560,9 @@ main > .cta-band--grid:last-child::after {
 :is(.stat-row:not(.stat-row--stack) > li, .proof-stats li, .proof-story-facts li)::before { content: ""; position: absolute; top: 0; left: -2px; width: 3px; height: var(--space-4); border-radius: 2px; background: var(--color-amber); }
 /* Statement panel (home data foundation, after the Lexington statement panel): a light rounded panel with one large
    statement, its facts in a row, each under a hairline with its name and one line, and the Assetas
-   alpha mark in pale amber in the bottom-right corner, cropped by the panel. The panel is the page's one soft amber
-   block, so it says where to look. */
-.statement-panel { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-5) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-amber-tint); }
-.statement-panel::after { content: ""; position: absolute; z-index: -1; right: -5rem; bottom: -9rem; width: 32rem; aspect-ratio: 1; background: var(--color-amber-arc); -webkit-mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; pointer-events: none; }  /* the Assetas alpha mark in one pale amber, cropped by the corner */
+   alpha mark in pale gray in the bottom-right corner, cropped by the panel. */
+.statement-panel { position: relative; isolation: isolate; overflow: hidden; padding: var(--space-5) var(--space-4); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-section-alt); }
+.statement-panel::after { content: ""; position: absolute; z-index: -1; right: -5rem; bottom: -9rem; width: 32rem; aspect-ratio: 1; background: var(--color-divider); -webkit-mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; mask: url("../img/brand/assetas_icon_dark-bg.svg") center / contain no-repeat; pointer-events: none; }  /* the Assetas alpha mark in one pale gray, cropped by the corner */
 .statement-panel-title { margin: 0 0 var(--space-5); color: var(--color-dark); }  /* the type is the shared .headline-run */
 .statement-facts { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3) var(--space-4); grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
 .statement-facts li { position: relative; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
@@ -3609,7 +3608,6 @@ main > .cta-band--grid:last-child::after {
    their narrower column; the alpha mark stays off so it doesn't sit behind the picture. One column on phones and
    tablets, the picture after the text. The caption may open with a bold lead-in before the citation. */
 .statement-panel--figure::after { display: none; }
-.statement-panel--quiet { background: var(--color-section-alt); }  /* light gray, on a short page whose amber sits elsewhere (/contact) */
 .statement-panel--figure { display: grid; gap: var(--space-5); }
 .statement-panel--figure .statement-facts { grid-template-columns: minmax(0, 1fr); }
 .statement-panel-figure { margin: 0; max-width: 22rem; }
