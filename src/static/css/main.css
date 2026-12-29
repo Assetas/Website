@@ -633,7 +633,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 /* Network map (/data-integration "Connected to the systems you already run."): the .arch map drawn as an IT network
    diagram on white paper, over a grid that opens out from the rack (::before). Assetas is a navy server rack (.netmap-rack) with one unit per module (.netmap-units).
-   Each group of systems is a subnet (.netmap-zone): a dashed boundary with its tier on the line, its icon (--icon) and
+   Each group of systems is a subnet (.netmap-zone): a white card, hairline and light shadow, with its tier on the top line, its icon (--icon) and
    name, and its systems as nodes wired to a trunk down the middle, or to a bus across the top (--bus, the identity and
    analytics subnets). The .netmap-link cells are the cables: --two is a pair, one lane each way; --in runs from the
    left to the rack; --out runs down from it; --v is vertical. Amber packets run each lane the way the data goes and the
@@ -653,8 +653,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .netmap h3 { margin: 0; font-size: var(--text-body); line-height: 1.3; color: var(--color-text); }
 .netmap ul { list-style: none; margin: 0; padding: 0; }
 .netmap-tier { margin: 0; font-size: var(--text-label); font-weight: 700; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }
-.netmap-zone { position: relative; min-width: 0; padding: var(--space-3) var(--space-2) var(--space-2); border: 1.5px dashed var(--cable); border-radius: var(--radius); background: var(--color-bg); }
-.netmap-zone .netmap-tier { position: absolute; top: 0; left: var(--space-2); padding-inline: 0.4rem; transform: translateY(-50%); background: linear-gradient(var(--color-bg), var(--color-bg)) center calc(50% - 1px) / 100% 3px no-repeat; white-space: nowrap; }  /* on the boundary, as a subnet is labeled: clear, but for a strip that breaks the dashed line */
+.netmap-zone { position: relative; min-width: 0; padding: var(--space-3) var(--space-2) var(--space-2); border-radius: var(--radius); background: var(--color-bg); box-shadow: 0 0 0 1px var(--color-border), var(--shadow-soft); }  /* the hairline is a shadow, not a border, whose rounding on dense screens would shift the phone cable */
+.netmap-zone .netmap-tier { position: absolute; top: 0; left: var(--space-2); padding-inline: 0.4rem; transform: translateY(-50%); background: linear-gradient(var(--color-bg), var(--color-bg)) center calc(50% - 1px) / 100% 3px no-repeat; white-space: nowrap; }  /* on the boundary, as a subnet is labeled: clear, but for a strip that breaks the hairline */
 .netmap-zone h3 { display: flex; align-items: center; gap: 0.6rem; }
 .netmap-zone h3::before { content: ""; flex: none; width: 1.6rem; height: 1.6rem; background: var(--color-brand); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
 /* Nodes: two columns either side of the trunk, each wired to it */
@@ -689,7 +689,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (max-width: 63.99rem) {
   .netmap-zone:not(:first-child) { margin-left: var(--drop); }
   .netmap-link::before, .netmap-zone:not(:first-child)::before { content: ""; position: absolute; top: -1.5px; bottom: -1.5px; left: calc(var(--drop) / -2 - 1px); width: 2px; background: var(--cable); }
-  .netmap-zone:not(:first-child)::before { margin-left: -1.5px; }
   .netmap-zone:last-child::before, .netmap-zone:nth-last-child(2)::before { bottom: 50%; }  /* the last subnet: its tap ends the cable (the pause button follows it when there is one) */
   .netmap-link:nth-child(2)::before { left: calc(var(--drop) / -2 - 5px); width: 10px; background: var(--color-brand); clip-path: polygon(50% 0, 100% 8px, 6px 8px, 6px calc(100% - 8px), 100% calc(100% - 8px), 50% 100%, 0 calc(100% - 8px), 4px calc(100% - 8px), 4px 8px, 0 8px); }
   .netmap-zone:not(:first-child)::after { content: ""; position: absolute; top: calc(50% - 5px); left: calc(var(--drop) / -2 - 1.5px); width: calc(var(--drop) / 2); height: 10px; background: var(--color-brand); clip-path: polygon(0 50%, 5px 0, 5px 4px, calc(100% - 5px) 4px, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, calc(100% - 5px) 6px, 5px 6px, 5px 100%); }
@@ -702,6 +701,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .netmap-zone { padding-inline: var(--space-3); }
   .netmap-zone--bus .netmap-nodes { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: auto; column-gap: 0.6rem; }
   .netmap-zone--bus .netmap-nodes li:nth-child(n):nth-last-child(n)::after { inset: auto auto 100% 50%; width: 1.5px; height: 0.75rem; background: var(--cable); }
+  .netmap-zone--rows .netmap-nodes { grid-template-columns: repeat(3, auto); grid-auto-flow: row; row-gap: 0.75rem; }  /* two rows of three: the stubs drop from the bus through the first row to the second */
 }
 @media (min-width: 64rem) {
   .netmap::before { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
