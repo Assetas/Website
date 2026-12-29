@@ -1,6 +1,7 @@
-{#- The Platform column is the five pages we want Google to show as sitelinks under a search for "assetas", in that
-    order. Google picks sitelinks itself; these links, on every page, are the hint. Each page's title and
-    description open with its label here, so change them together. -#}
+{#- The columns come from `footer` in nav.json. Every page is named as the main menu names it, so rename both together.
+    Programs and Platform are a few pages each in alphabetical order, then "More", which opens the group's own page.
+    For Google's sitelinks under a search for "assetas", the hint is the titles of /assets, /platform, /trek,
+    /programs, and /ai, which open with what each page is (Asset Management, Digital Workforce). -#}
 <footer class="site-footer">
   {%- include "partials/footer-art.njk" %}
   <div class="container footer-inner">

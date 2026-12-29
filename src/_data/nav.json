@@ -115,11 +115,11 @@
     {
       "heading": "Platform",
       "links": [
-        { "label": "Asset Management", "url": "/assets" },
-        { "label": "Operations & Compliance", "url": "/platform" },
-        { "label": "Digital Workforce", "url": "/trek" },
-        { "label": "Prebuilt Programs", "url": "/programs" },
-        { "label": "Applied AI", "url": "/ai" }
+        { "label": "Applied AI", "url": "/ai" },
+        { "label": "Assets", "url": "/assets" },
+        { "label": "Compliance", "url": "/compliance" },
+        { "label": "Trek", "url": "/trek" },
+        { "label": "More", "url": "/platform", "more": true }
       ]
     },
     {
