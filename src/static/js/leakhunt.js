@@ -2,14 +2,23 @@
    aim-and-click game: methane leaks rise from the assets on a well pad toward the sky; each click (or tap) sends a
    repair burst from the launcher at the pad's center to that point (its tubes turn to follow the pointer), where it opens into a ring that repairs every leak it touches.
    A leak that reaches the sky counts against the permit; the tenth breaks it and ends the game.
+   Scoring: a repair is worth 25 times the wave, and a burst that repairs several multiplies each by its place in the
+   catch (x2, x3). From wave 2 a repair crew's wrench crosses the sky once a wave: hit it and every leak in the air is
+   repaired. From wave 3 some leaks are big: they take two bursts and score triple. A line under the wave's name
+   introduces each the first time.
    Markup (about.njk): <div class="leak-hunt" data-leak-hunt> holding <canvas class="leak-hunt-canvas"> and
-   .leak-hunt-panel (.leak-hunt-title, .leak-hunt-text, and the .leak-hunt-start button, hidden until this runs).
-   The canvas is drawn in game units 960 wide and as tall as the panel's shape (540 at 16:9, 1200 at 4:5 on phones),
-   sharp at the device's pixel ratio, over a sky tinted from navy to brand blue and a warm amber horizon. Colors
+   .leak-hunt-panel: .leak-hunt-title, .leak-hunt-text, the .leak-hunt-form for a name, the .leak-hunt-start button
+   (hidden until this runs), and the .leak-hunt-board.
+   Leaderboard: the five best scores. A game that makes the top five asks for a name. The site has no server, so the
+   board is kept in this browser's localStorage ("leakhunt-board") and its title says so; nothing is sent. Only the
+   `store` object reads and writes it, so a shared board would replace that object alone.
+   Keyboard: the arrow keys move a sight, Space or Enter sends a burst.
+   The canvas is drawn in game units 960 wide (600 on phones, so nothing is too small to tap) and as tall as the panel's
+   shape, sharp at the device's pixel ratio, over a sky tinted from navy to brand blue and a warm amber horizon. Colors
    come from the tokens in tokens.css. Waves: each sends more leaks, faster
-   and closer together; clearing one scores a bonus. At most three bursts fly at once. The game pauses (panel with
-   Resume) when the panel scrolls out of view, the tab is hidden, or the player presses P or Esc; the best score is
-   kept in localStorage. Frames run only while a game is on. */
+   and closer together; clearing one scores a bonus. At most four bursts fly at once, one per tube: a tube's amber tip is
+   out while its burst is in the air. The game pauses (panel with
+   Resume) when the panel scrolls out of view, the tab is hidden, or the player presses P or Esc. Frames run only while a game is on. */
 (function () {
   var root = document.querySelector("[data-leak-hunt]");
   var canvas = root && root.querySelector(".leak-hunt-canvas");
@@ -18,7 +27,46 @@
   var panel = root.querySelector(".leak-hunt-panel");
   var title = panel.querySelector(".leak-hunt-title");
   var text = panel.querySelector(".leak-hunt-text");
-  var button = panel.querySelector(".leak-hunt-start");
+  var button = panel.querySelector(".leak-hunt-start[type=button]");
+  var hint = panel.querySelector(".leak-hunt-hint");
+  var form = panel.querySelector(".leak-hunt-form");
+  var nameField = form.querySelector("input");
+  var board = panel.querySelector(".leak-hunt-board");
+  var list = board.querySelector("ol");
+
+  // The leaderboard's storage: this browser only. load() gives up to five { name, score }, best first.
+  var PLACES = 5, KEY = "leakhunt-board";
+  var memory = [];  // stands in when storage is blocked
+  var store = {
+    load: function () {
+      try {
+        var rows = JSON.parse(localStorage.getItem(KEY) || "[]");
+        if (!Array.isArray(rows)) return [];
+        return rows.filter(function (r) { return r && typeof r.name === "string" && r.score > 0; }).slice(0, PLACES);
+      } catch (e) { return memory; }
+    },
+    save: function (rows) { memory = rows; try { localStorage.setItem(KEY, JSON.stringify(rows)); } catch (e) {} }
+  };
+  // A score's place on the board, from 0, or -1 when it misses the top five. A tie goes below the earlier score.
+  function placeOf(points) {
+    var rows = store.load(), i = 0;
+    while (i < rows.length && rows[i].score >= points) i++;
+    return points > 0 && i < PLACES ? i : -1;
+  }
+  function number(n) { return n.toLocaleString("en-US"); }
+  function showBoard(mine) {
+    var rows = store.load();
+    list.textContent = "";
+    for (var i = 0; i < PLACES; i++) {
+      var li = document.createElement("li"), who = document.createElement("span"), points = document.createElement("span");
+      who.textContent = rows[i] ? rows[i].name : "Open";
+      points.textContent = rows[i] ? number(rows[i].score) : "";
+      if (!rows[i]) li.className = "is-open";
+      if (i === mine) li.className = "is-mine";
+      li.appendChild(who); li.appendChild(points); list.appendChild(li);
+    }
+    board.hidden = false;
+  }
 
   var css = getComputedStyle(document.documentElement);
   function token(name, fallback) { return (css.getPropertyValue(name) || "").trim() || fallback; }
@@ -38,11 +86,13 @@
   }
   var sky = null;
 
-  var W = 960, H = 540, GROUND = 40, LIMIT = 10, MAX_BURSTS = 3;
+  var W = 960, H = 540, GROUND = 40, LIMIT = 10, MAX_BURSTS = 4;
   var BURST_R = 52, BURST_SPEED = 11;
   var state = "ready", raf = 0, last = 0;
-  var score, wave, escaped, leaks, bursts, shots, sparks, toSpawn, spawnIn, banner, flash;
-  var best = +(localStorage.getItem("leakhunt-best") || 0);
+  var score, wave, escaped, repaired, leaks, bursts, shots, sparks, floats, toSpawn, spawnIn, banner, flash;
+  var crew, crewIn, ripple;    // the repair crew's wrench, the frames until it flies, and the ring it sets off
+  var sight = null, keys = {}; // the keyboard's sight and the arrow keys held down
+  var HUD = 20;                // the score's type size, at least 13px on screen
   var assets = [];
   var TOPS = { tank: 46, well: 74, comp: 30, truck: 28 };  // where each asset's leak starts, above the ground
   var aim = -Math.PI / 3;  // the launcher's tube angle, following the pointer
@@ -50,7 +100,9 @@
   function size() {
     var r = canvas.getBoundingClientRect();
     if (!r.width) return;
+    W = r.width < 560 ? 600 : 960;
     H = Math.round(W * r.height / r.width);
+    HUD = Math.max(20, 13 * W / r.width);
     var dpr = Math.min(2, window.devicePixelRatio || 1);
     canvas.width = Math.round(W * dpr * r.width / W);
     canvas.height = Math.round(H * dpr * r.width / W);
@@ -66,8 +118,9 @@
   }
 
   function reset() {
-    score = 0; wave = 0; escaped = 0;
-    leaks = []; bursts = []; shots = []; sparks = [];
+    score = 0; wave = 0; escaped = 0; repaired = 0; flash = 0;
+    leaks = []; bursts = []; shots = []; sparks = []; floats = [];
+    crew = null; ripple = null; sight = null;
     nextWave();
   }
 
@@ -75,20 +128,38 @@
     wave += 1;
     toSpawn = 5 + wave * 2;
     spawnIn = 40;
-    banner = { text: "Wave " + wave, t: 90 };
+    crewIn = wave > 1 ? 240 + Math.random() * 240 : Infinity;
+    var news = wave === 2 ? "Hit the wrench to repair every leak" : wave === 3 ? "Big leaks take two repairs" : "";
+    banner = { text: "Wave " + wave, news: news, t: news ? 170 : 90 };
   }
 
   function spawn() {
     var a = assets[Math.floor(Math.random() * assets.length)];
     var sx = a.x + (Math.random() * 16 - 8), sy = a.y - TOPS[a.kind];
     var tx = Math.max(20, Math.min(W - 20, sx + (Math.random() * 2 - 1) * W * 0.35));
-    var speed = 0.45 + wave * 0.09 + Math.random() * 0.25;
+    var big = wave > 2 && Math.random() < 0.18;
+    var speed = (0.45 + wave * 0.09 + Math.random() * 0.25) * (big ? 0.7 : 1);
     var dx = tx - sx, dy = -sy, len = Math.hypot(dx, dy);
-    leaks.push({ ox: sx, oy: sy, x: sx, y: sy, vx: dx / len * speed, vy: dy / len * speed, wob: Math.random() * 6.3 });
+    leaks.push({ ox: sx, oy: sy, x: sx, y: sy, vx: dx / len * speed, vy: dy / len * speed, wob: Math.random() * 6.3, big: big, hits: big ? 2 : 1, by: null });
+    a.glow = 40;  // the asset lights up as it starts to leak
+  }
+
+  // Bursts still flying or opening: each holds one of the launcher's tubes.
+  function busy() { return shots.length + bursts.filter(function (b) { return b.grow; }).length; }
+
+  // One leak repaired: its points (times its place in the burst's catch), a puff of sparks, and the points floating up.
+  function repair(l, times) {
+    var points = 25 * wave * times * (l.big ? 3 : 1);
+    score += points; repaired += 1;
+    floats.push({ x: l.x, y: l.y, text: "+" + points + (times > 1 ? "  x" + times : ""), t: 50, hot: times > 1 });
+    for (var j = 0; j < (l.big ? 22 : 10); j++) {
+      var a = Math.random() * 6.3, v = 1 + Math.random() * 2.5;
+      sparks.push({ x: l.x, y: l.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 30 });
+    }
   }
 
   function fire(x, y) {
-    if (shots.length + bursts.filter(function (b) { return b.grow; }).length >= MAX_BURSTS) return;
+    if (busy() >= MAX_BURSTS) return;
     if (y > H - GROUND - 10) y = H - GROUND - 10;
     aimAt(x, y);
     var tip = muzzle(), sx = tip.x, sy = tip.y, dx = x - sx, dy = y - sy, len = Math.hypot(dx, dy) || 1;
@@ -100,10 +171,33 @@
       spawn(); toSpawn -= 1;
       spawnIn = Math.max(18, 70 - wave * 6) * (0.6 + Math.random() * 0.8);
     }
+    if ((crewIn -= k) <= 0 && (toSpawn > 0 || leaks.length)) {
+      var right = Math.random() < 0.5;
+      crew = { x: right ? -30 : W + 30, y: H * (0.2 + Math.random() * 0.15), v: right ? 1.7 : -1.7 };
+      crewIn = Infinity;
+    }
+    if (crew) {
+      crew.x += crew.v * k;
+      if (bursts.some(function (b) { return Math.hypot(crew.x - b.x, crew.y - b.y) < b.r + 18; })) {
+        leaks.forEach(function (l) { repair(l, 1); });
+        leaks = [];
+        ripple = { x: crew.x, y: crew.y, r: 10 };
+        banner = { text: "All repaired", news: "", t: 60 };
+        crew = null;
+      } else if (crew.x < -40 || crew.x > W + 40) crew = null;
+    }
+    if (ripple && (ripple.r += 16 * k) > W) ripple = null;
+    if (sight) {
+      sight.x = Math.max(10, Math.min(W - 10, sight.x + ((keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0)) * 8 * k));
+      sight.y = Math.max(10, Math.min(H - GROUND - 10, sight.y + ((keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0)) * 8 * k));
+      aimAt(sight.x, sight.y);
+    }
+    assets.forEach(function (a) { if (a.glow > 0) a.glow -= k; });
+    floats = floats.filter(function (f) { f.y -= 0.7 * k; f.t -= k; return f.t > 0; });
     shots = shots.filter(function (s) {
       s.x += s.vx * k; s.y += s.vy * k;
       if ((s.tx - s.x) * s.vx + (s.ty - s.y) * s.vy <= 0) {
-        bursts.push({ x: s.tx, y: s.ty, r: 4, grow: true });
+        bursts.push({ x: s.tx, y: s.ty, r: 4, grow: true, caught: 0 });
         return false;
       }
       return true;
@@ -117,12 +211,10 @@
       l.x += l.vx * k; l.y += l.vy * k; l.wob += 0.08 * k;
       for (var i = 0; i < bursts.length; i++) {
         var b = bursts[i];
-        if (Math.hypot(l.x - b.x, l.y - b.y) < b.r + 6) {
-          score += 25 * wave;
-          for (var j = 0; j < 10; j++) {
-            var a = Math.random() * 6.3, v = 1 + Math.random() * 2.5;
-            sparks.push({ x: l.x, y: l.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: 30 });
-          }
+        if (l.by !== b && Math.hypot(l.x - b.x, l.y - b.y) < b.r + (l.big ? 14 : 6)) {
+          l.by = b;  // one burst counts once against a big leak
+          if ((l.hits -= 1) > 0) continue;
+          repair(l, b.caught += 1);
           return false;
         }
       }
@@ -202,6 +294,17 @@
     }
   }
 
+  // The repair crew: a wrench on an amber disc.
+  function drawCrew(x, y) {
+    ctx.save(); ctx.translate(x, y);
+    ctx.fillStyle = AMBER; ctx.beginPath(); ctx.arc(0, 0, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(-Math.PI / 4);
+    ctx.fillStyle = NAVY; ctx.fillRect(-2.5, -5, 5, 18);
+    ctx.beginPath(); ctx.arc(0, -7, 7, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = AMBER; ctx.fillRect(-2.5, -15, 5, 9);
+    ctx.restore();
+  }
+
   function draw() {
     ctx.fillStyle = NAVY;
     ctx.fillRect(0, 0, W, H);
@@ -236,25 +339,42 @@
     ctx.beginPath(); ctx.moveTo(px - 18, ground - 10); ctx.lineTo(px - 10, py - 4); ctx.lineTo(px + 10, py - 4); ctx.lineTo(px + 18, ground - 10); ctx.fill();
     ctx.save();
     ctx.translate(px, py); ctx.rotate(aim);
+    var tube = 0, free = MAX_BURSTS - (shots ? busy() : 0);
     for (var row = -1; row <= 1; row += 2) for (var col = 0; col < 2; col++) {
       var off = row * (3 + col * 7) ;
       ctx.fillStyle = WHITE; ctx.fillRect(-6, off - 3, 46, 6);
-      ctx.fillStyle = AMBER; ctx.fillRect(38, off - 3, 6, 6);
+      ctx.fillStyle = tube++ < free ? AMBER : NAVY; ctx.fillRect(38, off - 3, 6, 6);
     }
     ctx.fillStyle = WHITE; ctx.fillRect(-8, -14, 12, 28);
     ctx.restore();
     if (state === "ready" && !leaks) return;
+    // A leaking asset lights up at the point the leak left from.
+    assets.forEach(function (a) {
+      if (!(a.glow > 0)) return;
+      ctx.globalAlpha = a.glow / 40 * 0.8; ctx.strokeStyle = AMBER; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(a.x, a.y - TOPS[a.kind], 10 + (40 - a.glow) * 0.4, 0, Math.PI * 2); ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
     // Leak trails and heads: a white-hot plume, as a gas-imaging camera shows it.
     leaks.forEach(function (l) {
       ctx.strokeStyle = SOFT; ctx.globalAlpha = 0.25; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(l.ox, l.oy); ctx.lineTo(l.x, l.y); ctx.stroke();
       ctx.globalAlpha = 1;
-      var r = 11 + Math.sin(l.wob) * 2;
+      var r = (l.big ? 20 : 11) + Math.sin(l.wob) * 2;
       var g = ctx.createRadialGradient(l.x, l.y, 0, l.x, l.y, r * 1.8);
       g.addColorStop(0, WHITE); g.addColorStop(0.45, SOFT); g.addColorStop(1, "rgba(181,198,230,0)");
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.arc(l.x, l.y, r * 1.8, 0, Math.PI * 2); ctx.fill();
+      if (l.big && l.hits > 1) {  // a ring marks the leak that needs a second burst
+        ctx.strokeStyle = WHITE; ctx.lineWidth = 2; ctx.globalAlpha = 0.8;
+        ctx.beginPath(); ctx.arc(l.x, l.y, r * 1.5, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      }
     });
+    if (crew) drawCrew(crew.x, crew.y);
+    if (ripple) {
+      ctx.strokeStyle = AMBER; ctx.lineWidth = 6; ctx.globalAlpha = Math.max(0, 0.8 * (1 - ripple.r / W));
+      ctx.beginPath(); ctx.arc(ripple.x, ripple.y, ripple.r, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+    }
     shots.forEach(function (s) {
       ctx.strokeStyle = AMBER; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.moveTo(s.sx, s.sy); ctx.lineTo(s.x, s.y); ctx.stroke();
@@ -269,21 +389,39 @@
     ctx.fillStyle = AMBER;
     sparks.forEach(function (p) { ctx.globalAlpha = p.t / 30; ctx.fillRect(p.x - 2, p.y - 2, 4, 4); });
     ctx.globalAlpha = 1;
-    // Score, wave and permit.
-    ctx.font = "600 20px " + FONT;
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    floats.forEach(function (f) {
+      ctx.globalAlpha = Math.min(1, f.t / 25);
+      ctx.font = "700 " + (f.hot ? HUD * 1.2 : HUD * 0.9) + "px " + FONT; ctx.fillStyle = f.hot ? AMBER : WHITE;
+      ctx.fillText(f.text, Math.max(60, Math.min(W - 60, f.x)), f.y);
+    });
+    ctx.globalAlpha = 1;
+    if (sight && state === "play") {
+      ctx.strokeStyle = AMBER; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(sight.x, sight.y, 14, 0, Math.PI * 2);
+      ctx.moveTo(sight.x - 22, sight.y); ctx.lineTo(sight.x + 22, sight.y); ctx.moveTo(sight.x, sight.y - 22); ctx.lineTo(sight.x, sight.y + 22); ctx.stroke();
+    }
+    // Score, wave and permit: a mark fills for each leak that escapes.
+    ctx.font = "600 " + HUD + "px " + FONT;
     ctx.textBaseline = "top";
     ctx.fillStyle = WHITE; ctx.textAlign = "left";
-    ctx.fillText("Score " + score, 20, 18);
-    ctx.fillStyle = SOFT; ctx.fillText("Wave " + wave, 20, 44);
+    ctx.fillText("Score " + number(score), 20, 18);
+    ctx.fillStyle = SOFT; ctx.fillText("Wave " + wave, 20, 18 + HUD * 1.3);
     ctx.textAlign = "right";
     ctx.fillStyle = escaped >= LIMIT - 3 ? AMBER : WHITE;
     ctx.fillText("Escaped " + escaped + " of " + LIMIT, W - 20, 18);
-    ctx.fillStyle = SOFT; ctx.fillText("Best " + Math.max(best, score), W - 20, 44);
-    if (banner) {
+    for (var m = 0; m < LIMIT; m++) {
+      ctx.globalAlpha = m < escaped ? 1 : 0.3;
+      ctx.fillStyle = m < escaped ? AMBER : SOFT;
+      ctx.fillRect(W - 20 - (LIMIT - m) * HUD * 0.75, 18 + HUD * 1.45, HUD * 0.55, HUD * 0.55);
+    }
+    ctx.globalAlpha = 1;
+    if (banner && state === "play") {
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.globalAlpha = Math.min(1, banner.t / 30);
       ctx.font = "700 44px " + FONT; ctx.fillStyle = WHITE;
       ctx.fillText(banner.text, W / 2, H * 0.42);
+      if (banner.news) { ctx.font = "600 " + HUD * 1.1 + "px " + FONT; ctx.fillStyle = AMBER; ctx.fillText(banner.news, W / 2, H * 0.42 + 44); }
       ctx.globalAlpha = 1;
     }
   }
@@ -296,11 +434,15 @@
     if (state === "play") raf = requestAnimationFrame(loop);
   }
 
-  function show(head, line, label) {
+  // The panel over the canvas. With asking, the name form takes the button's place.
+  function show(head, line, label, asking) {
     title.textContent = head;
     text.textContent = line;
     button.textContent = label;
-    button.hidden = false;
+    button.hidden = !!asking;
+    form.hidden = !asking;
+    board.hidden = true;
+    hint.hidden = true;
     panel.hidden = false;
     root.classList.remove("is-playing");
   }
@@ -310,6 +452,7 @@
     state = "play";
     panel.hidden = true;
     root.classList.add("is-playing");
+    keys = {};
     last = 0;
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(loop);
@@ -320,17 +463,45 @@
     if (state !== "play") return;
     state = "paused";
     cancelAnimationFrame(raf);
-    show("Paused", "Score " + score + ", wave " + wave + ", " + escaped + " of " + LIMIT + " leaks escaped.", "Resume");
+    draw();
+    show("Paused", "Score " + number(score) + ", wave " + wave + ", " + escaped + " of " + LIMIT + " leaks escaped.", "Resume");
   }
 
   function over() {
     state = "over";
     cancelAnimationFrame(raf);
-    var record = score > best;
-    if (record) { best = score; try { localStorage.setItem("leakhunt-best", String(best)); } catch (e) {} }
     draw();
-    show("Permit exceeded", "Score " + score + " over " + wave + (wave === 1 ? " wave" : " waves") + "." + (record ? " A new best." : " Best " + best + "."), "Play again");
+    var place = placeOf(score);
+    var line = "Score " + number(score) + ". You repaired " + repaired + (repaired === 1 ? " leak" : " leaks") + " and reached wave " + wave + ".";
+    if (place < 0) { show("Permit exceeded", line, "Play again"); showBoard(-1); }
+    else show("You're number " + (place + 1), line + " Add your name to the board.", "Play again", true);
+    // Clicks meant for the last leaks must not land on the panel, so it wakes after a moment.
+    panel.inert = true;
+    setTimeout(function () {
+      panel.inert = false;
+      if (state !== "over") return;
+      if (place < 0) button.focus({ preventScroll: true });
+      else if (window.matchMedia("(hover: hover)").matches) { nameField.focus({ preventScroll: true }); nameField.select(); }  // not on touch: it would open the keyboard
+    }, 700);
   }
+
+  // The name form's two ways out: onto the board, or not.
+  function finish(mine) {
+    show(mine < 0 ? "Permit exceeded" : "You're on the board", "Score " + number(score) + ".", "Play again");
+    showBoard(mine);
+    button.focus({ preventScroll: true });
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var name = nameField.value.replace(/\s+/g, " ").trim();
+    if (!name) { nameField.value = ""; nameField.focus(); return; }
+    var place = placeOf(score), rows = store.load().slice();
+    if (place < 0) return finish(-1);  // another tab filled the board meanwhile
+    rows.splice(place, 0, { name: name, score: score });
+    store.save(rows.slice(0, PLACES));
+    finish(place);
+  });
+  form.querySelector(".leak-hunt-skip").addEventListener("click", function () { finish(-1); });
 
   function point(e) {
     var r = canvas.getBoundingClientRect();
@@ -340,18 +511,32 @@
   canvas.addEventListener("pointerdown", function (e) {
     if (state !== "play") return;
     e.preventDefault();
+    sight = null;
     var p = point(e);
     fire(p.x, p.y);
   });
   canvas.addEventListener("pointermove", function (e) {
     if (state !== "play") return;
+    sight = null;
     var p = point(e);
     aimAt(p.x, p.y);
   });
   button.addEventListener("click", play);
   document.addEventListener("keydown", function (e) {
-    if (state === "play" && (e.key === "p" || e.key === "P" || e.key === "Escape")) pause();
+    if (state !== "play") return;
+    if (e.key === "p" || e.key === "P" || e.key === "Escape") return pause();
+    if (document.activeElement !== canvas) return;
+    if (e.key.indexOf("Arrow") === 0) {
+      e.preventDefault();
+      keys[e.key] = true;
+      if (!sight) sight = { x: W / 2, y: H * 0.45 };
+    } else if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+      e.preventDefault();
+      if (!sight) sight = { x: W / 2, y: H * 0.45 };
+      fire(sight.x, sight.y);
+    }
   });
+  document.addEventListener("keyup", function (e) { keys[e.key] = false; });
   document.addEventListener("visibilitychange", function () { if (document.hidden) pause(); });
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (entries) {
@@ -363,4 +548,6 @@
   leaks = null;
   size();
   button.hidden = false;
+  hint.hidden = false;
+  showBoard(-1);
 })();

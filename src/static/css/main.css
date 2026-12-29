@@ -942,21 +942,44 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .job-note .button { min-width: 0; font: inherit; font-weight: 600; cursor: pointer; }  /* a <button> doesn't inherit the page font */
 .job-note-status { margin: 0; font-size: var(--text-small); line-height: 1.5; color: var(--color-body); }
 
-/* Leak hunt (/about "And have fun.", leakhunt.js): a navy game panel, 16:9 (4:5 on phones), the canvas filling
+/* Leak hunt (/about "And have fun.", leakhunt.js): a navy game panel, 16:9 (31rem tall on phones), the canvas filling
    it; the script draws the pad, the leaks and the bursts in the brand colors. .leak-hunt-panel lies over the canvas
-   with the title, one line of rules and the Start, Resume or Play again button; it goes away while a game runs
-   (.is-playing, which also turns the pointer into a crosshair). */
+   with the title, one line of rules and the Start, Resume or Play again button, and beside them (under them on phones)
+   the leaderboard: five places, open ones muted, the player's new one in amber. A top-five score shows a name form in
+   the button's place. The panel goes away while a game runs (.is-playing, which also turns the pointer into a
+   crosshair). */
 .leak-hunt { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-dark); }
 .leak-hunt-canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .leak-hunt.is-playing .leak-hunt-canvas { cursor: crosshair; }
-.leak-hunt-panel { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--space-2); padding: var(--space-3); text-align: center; color: var(--color-on-dark); background: color-mix(in srgb, var(--color-dark) 72%, transparent); }
-.leak-hunt-panel[hidden] { display: none; }
+.leak-hunt-panel { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--space-5); padding: var(--space-3); text-align: center; color: var(--color-on-dark); background: color-mix(in srgb, var(--color-dark) 72%, transparent); }
+.leak-hunt :is(.leak-hunt-panel, .leak-hunt-form, .leak-hunt-start, .leak-hunt-hint, .leak-hunt-board)[hidden] { display: none; }
+.leak-hunt-main { display: grid; justify-items: center; gap: var(--space-2); max-width: 26rem; }
 .leak-hunt-title { margin: 0; font-size: var(--text-h3); font-weight: 700; letter-spacing: -0.02em; color: var(--color-on-fill); }
 .leak-hunt-text { margin: 0; max-width: 34rem; font-size: var(--text-small); }
 .leak-hunt-start { font: inherit; font-weight: 600; cursor: pointer; background: var(--color-amber); border-color: var(--color-amber); color: var(--color-text); }  /* on navy, so amber */
+.leak-hunt-hint { margin: 0; font-size: var(--text-label); }
+@media (hover: none) { .leak-hunt-hint { display: none; } }  /* touch screens have no keys to name */
+.leak-hunt-form { display: grid; justify-items: center; gap: var(--space-1); }
+.leak-hunt-form label { font-size: var(--text-small); font-weight: 600; color: var(--color-on-fill); }
+.leak-hunt-form input { width: 15rem; max-width: 100%; padding: 0.6rem 0.8rem; border: 1.5px solid var(--color-on-dark); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: 1rem; text-align: center; }
+.leak-hunt-form-row { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-1); }
+.leak-hunt-skip { padding: 0.6rem; border: 0; background: none; color: var(--color-on-fill); font: inherit; font-size: var(--text-small); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+.leak-hunt-board { width: 17rem; max-width: 100%; }
+.leak-hunt-board-title { margin: 0 0 var(--space-1); font-size: var(--text-small); font-weight: 700; color: var(--color-on-fill); text-align: left; }
+.leak-hunt-board ol { list-style: none; margin: 0; padding: 0; counter-reset: place; font-size: var(--text-small); }
+.leak-hunt-board li { counter-increment: place; display: flex; gap: var(--space-1); padding: 0.45rem 0; border-top: 1px solid var(--color-on-fill-line); color: var(--color-on-fill); line-height: 1.3; }
+.leak-hunt-board li::before { content: counter(place); width: 1.2rem; text-align: left; color: var(--color-on-dark); }
+.leak-hunt-board li span:first-child { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; }
+.leak-hunt-board li span:last-child { font-weight: 700; font-variant-numeric: tabular-nums; }
+.leak-hunt-board li.is-open { color: var(--color-on-dark-muted); }
+.leak-hunt-board li.is-mine, .leak-hunt-board li.is-mine::before { color: var(--color-amber); font-weight: 700; }
 .leak-hunt-start:hover { background: var(--color-amber-hover); border-color: var(--color-amber-hover); }
 .leak-hunt :focus-visible { outline-color: var(--color-focus-on-dark); }
-@media (max-width: 47.99rem) { .leak-hunt { aspect-ratio: 4 / 5; } }
+@media (max-width: 47.99rem) {  /* phones: a tall panel, the board under the button */
+  .leak-hunt { aspect-ratio: auto; height: 31rem; }  /* a set height: with a ratio, the height would push the width past the screen */
+  .leak-hunt-panel { flex-direction: column; gap: var(--space-3); padding: var(--space-2); }
+  .leak-hunt-board li { padding: 0.3rem 0; }
+}
 
 /* Figures band (/about "Where we've been", after Atomic Object's team figures): a navy band with the headline run
    in white and a .stat-row in the light spectrum (.stat-row--spectrum-light), three across from 64rem. */

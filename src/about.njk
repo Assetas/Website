@@ -104,7 +104,7 @@ leakhunt: true
       <h2 class="headline-run">How we work.</h2>
     </div>
     <ul class="feature-runs">
-      <li><figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/client-workshop-houston.webp" srcset="/static/img/about/team/client-workshop-houston-800.webp 800w, /static/img/about/team/client-workshop-houston.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 400px" width="1200" height="900" alt="Two speakers with microphones at a Chevron podium, talking with people at a round table"><figcaption>Workshop at Chevron, Houston, Texas</figcaption></figure><h3>Clients, not customers</h3><p>The sale is the start. We stay accountable long after it.</p></li>
+      <li><figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/client-workshop-houston.webp" srcset="/static/img/about/team/client-workshop-houston-800.webp 800w, /static/img/about/team/client-workshop-houston.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 400px" width="1200" height="900" alt="Two speakers with microphones at a podium, talking with people at a round table"><figcaption>Workshop, Houston, Texas</figcaption></figure><h3>Clients, not customers</h3><p>The sale is the start. We stay accountable long after it.</p></li>
       <li><div class="photo-card photo-card--wide word-tile"><span>Version 7</span></div><h3>Our product is never finished</h3><p>Always improving with client needs and technology change.</p></li>
       <li><figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/north-charleston-training.webp" srcset="/static/img/about/team/north-charleston-training-800.webp 800w, /static/img/about/team/north-charleston-training.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 400px" width="1200" height="900" alt="A room of people with laptops around a long wooden table during a training"><figcaption>Training day, North Charleston, South Carolina</figcaption></figure><h3>Service first</h3><p>With no outside investors, we answer to our clients.</p></li>
     </ul>
@@ -120,12 +120,27 @@ leakhunt: true
         repair burst from the launcher to that point, and a burst repairs every leak it touches. Ten escaped leaks break
         the permit and end the game. The panel over the canvas starts, pauses and restarts it. -#}
     <div class="leak-hunt" id="leak-hunt" data-leak-hunt>
-      <canvas class="leak-hunt-canvas" width="960" height="540" aria-label="Leak hunt: a game where you click to stop methane leaks rising from a well pad"></canvas>
+      <canvas class="leak-hunt-canvas" width="960" height="540" role="img" aria-label="Leak hunt: a game where you repair methane leaks rising from a well pad"></canvas>
       <div class="leak-hunt-panel">
-        <p class="leak-hunt-title">Leak hunt</p>
-        <p class="leak-hunt-text">Aim and click to repair a leak. Each one that escapes counts against your permit limit of 10.</p>
-        <button class="button leak-hunt-start" type="button" hidden>Start</button>
-        <noscript><p class="leak-hunt-text">The game needs JavaScript.</p></noscript>
+        <div class="leak-hunt-main">
+          <p class="leak-hunt-title">Leak hunt</p>
+          <p class="leak-hunt-text">Aim and click to repair a leak. Catch several at once to score more. Your permit limit is 10 escapes.</p>
+          <form class="leak-hunt-form" hidden>
+            <label for="leak-hunt-name">Your name</label>
+            <input id="leak-hunt-name" type="text" maxlength="16" autocomplete="nickname" spellcheck="false" required>
+            <div class="leak-hunt-form-row">
+              <button class="button leak-hunt-start" type="submit">Add my name</button>
+              <button class="leak-hunt-skip" type="button">Skip</button>
+            </div>
+          </form>
+          <button class="button leak-hunt-start" type="button" hidden>Start</button>
+          <p class="leak-hunt-hint" hidden>Keyboard: arrow keys to aim, Space to repair, P to pause.</p>
+          <noscript><p class="leak-hunt-text">The game needs JavaScript.</p></noscript>
+        </div>
+        <div class="leak-hunt-board" hidden>
+          <p class="leak-hunt-board-title" id="leak-hunt-board-title">Top five on this device</p>
+          <ol aria-labelledby="leak-hunt-board-title"></ol>
+        </div>
       </div>
     </div>
   </div>
