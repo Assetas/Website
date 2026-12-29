@@ -1,4 +1,4 @@
-/* Job note: the fill-in note to info@assetas.com on /careers. Loaded only on pages with `jobnote: true`.
+/* Job note: the fill-in note to careers@assetas.com on /careers. Loaded only on pages with `jobnote: true`.
    Markup (careers.njk): <form data-job-note action="mailto:..."> holding the fields #note-name, #note-skill,
    #note-problem and #note-proof, a [data-note-copy] button (hidden until this script runs) and a .job-note-status line.
    Links with data-problem (the hero's problem cards) jump to the note; this script puts their problem in it, unless the
@@ -42,7 +42,7 @@
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     location.href = form.getAttribute("action") + "&body=" + encodeURIComponent(note());
-    status.textContent = "Your email app should open with the note. If it doesn't, copy the note and send it to info@assetas.com.";
+    status.textContent = "Your email app should open with the note. If it doesn't, copy the note and send it to careers@assetas.com.";
   });
 
   if (copy && navigator.clipboard) {
@@ -50,9 +50,9 @@
     copy.addEventListener("click", function () {
       if (!form.reportValidity()) return;
       navigator.clipboard.writeText(note()).then(function () {
-        status.textContent = "Copied. Paste it into an email to info@assetas.com.";
+        status.textContent = "Copied. Paste it into an email to careers@assetas.com.";
       }, function () {
-        status.textContent = "The browser blocked the copy. Write to info@assetas.com directly.";
+        status.textContent = "The browser blocked the copy. Write to careers@assetas.com directly.";
       });
     });
   }

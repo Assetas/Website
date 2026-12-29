@@ -26,7 +26,7 @@ problems:
     well here (card rail); by the numbers (.figures-band, navy: the last two figures are /about's and home's, so change
     all three pages together); how we work (.feature-runs); and the note (#write: .job-note, a legal pad, the page's one
     amber block, beside a print of the team). A card's "Work on this one" puts its problem on the pad. jobnote.js opens the note in the visitor's
-    own email, addressed to info@assetas.com; the site stores and sends nothing. No closing band: the note is the call
+    own email, addressed to careers@assetas.com; the site stores and sends nothing. No closing band: the note is the call
     to action.
     When a role opens: change the H1's span, the description, and the 0 in the figures, and list the roles above the
     note. -#}
@@ -142,13 +142,13 @@ problems:
     <div>
       <h2 class="headline-run">Write your own job description. <span>Start with the problem.</span></h2>
       <p>Fill in the note and it opens in your email, ready to send. Attach a resume if you have one.</p>
-      <p>Prefer a blank page? Write to <a class="text-link" href="mailto:info@assetas.com?subject=Assetas%20-%20Careers%20Inquiry">info@assetas.com</a>.</p>
+      <p>Prefer a blank page? Write to <a class="text-link" href="mailto:careers@assetas.com?subject=Assetas%20-%20Careers%20Inquiry">careers@assetas.com</a>.</p>
       <div class="print print--pinned"><figure><img src="/static/img/about/annual-retreat.webp" width="700" height="933" alt="The team standing at a distillery tasting bar" loading="lazy"><figcaption>Annual Retreat, Breckenridge, Colorado</figcaption></figure></div>
     </div>
     {#- The note: without JavaScript the browser itself mails the named fields as plain text. jobnote.js writes them
         out as sentences instead, and adds "Copy the note" for a visitor whose browser has no email app. -#}
-    <form class="job-note" action="mailto:info@assetas.com?subject=Assetas%20-%20Careers%20Inquiry" method="post" enctype="text/plain" data-job-note>
-      <p class="job-note-to">To: info@assetas.com</p>
+    <form class="job-note" action="mailto:careers@assetas.com?subject=Assetas%20-%20Careers%20Inquiry" method="post" enctype="text/plain" data-job-note>
+      <p class="job-note-to">To: careers@assetas.com</p>
       <p class="job-note-line">Hi Assetas, I'm <label class="visually-hidden" for="note-name">Your name</label><input id="note-name" name="Name" type="text" autocomplete="name" placeholder="your name" required></p>
       <p class="job-note-line">I know my way around <label class="visually-hidden" for="note-skill">What you know well</label><input class="job-note-wide" id="note-skill" name="I know my way around" type="text" autocomplete="off" placeholder="pump stations, Python, Part 98" required></p>
       <p class="job-note-line"><label for="note-problem">I'd like to work on this problem:</label><textarea id="note-problem" name="The problem" rows="2" placeholder="Pick a card above, or bring your own" required></textarea></p>
