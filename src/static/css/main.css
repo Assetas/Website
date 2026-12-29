@@ -649,7 +649,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   border: 1px solid var(--color-border); border-radius: var(--radius-lg); color: var(--color-muted); box-shadow: var(--shadow-soft);
   isolation: isolate; background: radial-gradient(ellipse 50% 50% at 50% 50%, var(--color-arc), transparent) var(--color-bg);
 }
-.netmap::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--color-chart-highlight); opacity: 0.55; -webkit-mask: url("../img/data-integration/network-grid.svg") center top / 100% 60rem; mask: url("../img/data-integration/network-grid.svg") center top / 100% 60rem; }  /* the uneven grid */
+.netmap::before { content: ""; position: absolute; z-index: -1; inset: 4.25rem 0 0; background: var(--color-chart-highlight); opacity: 0.55; -webkit-mask: url("../img/data-integration/network-grid.svg") center top / 100% 60rem; mask: url("../img/data-integration/network-grid.svg") center top / 100% 60rem; }  /* the uneven grid: it starts behind the top subnet, so no line shows above that card */
 .netmap h3 { margin: 0; font-size: var(--text-body); line-height: 1.3; color: var(--color-text); }
 .netmap ul { list-style: none; margin: 0; padding: 0; }
 .netmap-tier { margin: 0; font-size: var(--text-label); font-weight: 700; line-height: 1.25; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-accent-text); }

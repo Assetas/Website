@@ -50,6 +50,7 @@ Build a page from these shared styles before you draw anything new. Each looks t
 | Spectrum words | Stages or formats | `.stat-row--spectrum.stat-row--formats` |
 | Stacking cards | A process in order | `.approach` with a photo lead and a picture per step: a drawing or screen in `.approach-art`, a photo in `.shot-slot`. `.faq-split` with `.faq-stack` for steps in words |
 | Bento | Capabilities that each have something to show | `.bento`, `.top-cards` |
+| Network map | Systems, teams, or records around one hub, when what crosses each line matters: the hub as a navy rack, up to six white boxes wired to it, each line labeled. Model: `/data-integration`. One per page | `.netmap` with `data-loop`: `.netmap-rack`, `.netmap-zone` (`--bus` above and below the rack), `.netmap-link` (`--in`, `--out`, `--two`). A product shows its maker's logo (`img/software/`), anything else an icon (`.is-generic`) |
 | Client story | A client quote with that client's figures, or figures that each name their own client | `.story` with `.story-quote` and `.stat-row--stack.stat-row--spectrum` |
 | Statement panel | One claim that leads to a guide or another page | `.statement-panel`: buttons to a guide or a download, chevron links to a page |
 | FAQ | Every FAQ outside the Resources guides | `.faq-split` with the `.faq` accordion |
