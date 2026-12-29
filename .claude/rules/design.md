@@ -23,7 +23,7 @@ A new page takes the system of its menu group. Start from the model page.
 
 In all four:
 - `pageClass: page--spacious`. White sections, with at most one light gray band.
-- Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead. Heroes share one type size and have no call-to-action button.
+- Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead. Heroes share one type size and have no call-to-action button, except `/careers`, whose button goes to its note.
 - Tags, chips, status labels, and buttons are rounded rectangles (`--radius-sm`), never pills. `--radius-round` is for round icon buttons and thin bars.
 - The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form), `/about` (its game), and `/careers` (its note).
 

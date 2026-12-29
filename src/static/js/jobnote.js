@@ -1,7 +1,7 @@
 /* Job note: the fill-in note to careers@assetas.com on /careers. Loaded only on pages with `jobnote: true`.
    Markup (careers.njk): <form data-job-note action="mailto:..."> holding the fields #note-name, #note-skill,
    #note-problem and #note-proof, a [data-note-copy] button (hidden until this script runs) and a .job-note-status line.
-   Links with data-problem (the hero's problem cards) jump to the note; this script puts their problem in it, unless the
+   Links with data-problem (the problem cards above it) jump to the note; this script puts their problem in it, unless the
    visitor has written their own, and moves focus to the first empty field.
    On submit the note is written out as sentences and opened in the visitor's email app through the form's own mailto:
    address. "Copy the note" is for a browser with no email app. Nothing is stored or sent by the site. */

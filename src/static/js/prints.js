@@ -1,4 +1,4 @@
-/* Prints: deals the /about hero's photo prints, and the /careers hero's problem cards, onto a table. Loaded only on pages with `prints: true`.
+/* Prints: deals the /about hero's photo prints, and the /careers problem cards, onto a table. Loaded only on pages with `prints: true`.
    Markup (about.njk): <div class="prints" data-prints> holding <ul class="prints-table"> of <li class="print"
    data-kind="team|work"> (a <figure> with its <img> and <figcaption>), then <p class="prints-actions" hidden> with
    the .prints-shuffle button and the .prints-count status (visually hidden: it tells screen readers how many prints were dealt). Prints with the hidden attribute are the ones a visitor

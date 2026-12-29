@@ -805,10 +805,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (min-width: 48rem) { .split--third { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }  /* a third for the head, two thirds for a screen (/documents click-through) */
 .small-print { font-size: var(--text-small); }
 
-/* Team hero (/about and /careers, over .hero--light): the headline run centered over the prints (.prints). */
+/* Team hero (/about, over .hero--light): the headline run centered over the prints (.prints). */
 .hero--team { text-align: center; }
 .hero.hero--team .headline-run { margin-inline: auto; }  /* more specific than the shared hero run, which sets margin */
-.hero--team .headline-run span span { display: inline-block; }  /* a follow-on of two short sentences (/careers) breaks between them */
+/* Join hero (/careers, over .hero--light, .hero-split): the headline run and the one hero button on the site, beside a team photo */
+.hero--join .headline-run span span { display: inline-block; }  /* a follow-on of two short sentences breaks between them */
+.hero--join .button { margin-top: var(--space-2); }
+.hero.hero--join .button { background: var(--color-button); border-color: var(--color-button); color: var(--color-button-text); }  /* blue on white, not the navy heroes' amber */
+.hero.hero--join .button:hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
 /* Photo card (/about, case studies): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
    on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide). */
 .photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; }
@@ -816,6 +820,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .photo-card--wide { aspect-ratio: 4 / 3; }  /* a landscape photo whose subjects span its width (/laramie-energy-case-study) */
 .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }  /* the figure sets --focus to move the crop */
 .photo-card figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
+/* Photo rows (/careers): a heading and a line beside a wide photo, one row per point, the photo's side alternating from 48rem.
+   Photo row (.photo-row, /careers): photo cards side by side in one row. A photo card also leads a point in .feature-runs (/about). */
+.photo-rows > .split > .photo-card { max-width: none; }
+@media (min-width: 48rem) { .photo-rows > .split { gap: var(--space-5); } .photo-rows > .split:nth-of-type(odd) > .photo-card { order: -1; } }
+.photo-row { display: grid; gap: var(--space-3); }
+@media (min-width: 48rem) { .photo-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.feature-runs > li > .photo-card { margin-bottom: var(--space-2); }
 
 /* Prints (/about hero, prints.js): the team's photos as square prints with a white paper border and the caption
    written on the paper below. Without JavaScript, the prints left visible sit in a loose overlapping row, each turned
@@ -835,6 +846,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .print:nth-child(4n) { --r: 4deg; }
 .print figure { margin: 0; padding: 0.6rem 0.6rem 0; border-radius: var(--radius-print); background: var(--color-bg); box-shadow: var(--shadow-print); }
 .print img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.print--wide img { aspect-ratio: 4 / 3; }  /* a group photo whose people span its width */
 .print figcaption { padding: 0.6rem 0.15rem 0.75rem; font-size: var(--text-label); line-height: 1.3; color: var(--color-text); }
 .print:hover, .print:focus-within { z-index: 50; transform: rotate(0deg) scale(1.06); }
 .prints-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--space-1) var(--space-2); margin: var(--space-3) 0 0; }
@@ -853,7 +865,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 @media (prefers-reduced-motion: reduce) { .print { transition: none; } .print:hover, .print:focus-within { transform: rotate(var(--r)); } }
 
-/* Problem cards (/careers hero): prints whose picture is a question we work on, white on a square of navy, steel blue
+/* Problem cards (/careers): prints whose picture is a question we work on, white on a square of navy, steel blue
    or brand blue graph paper by position, its topic and menu icon at the top; the paper below holds the link to the
    note. prints.js deals four at a time (data-hand), side by side, so every question can be read. The question scales
    with the card (cqi). */
@@ -865,11 +877,19 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .print--problem:nth-child(3n + 3) .problem-face { --face: var(--color-brand-deep); }
 .problem-topic { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-label); font-weight: 600; line-height: 1.2; }
 .problem-icon { flex: none; width: 1.75rem; height: 1.75rem; background: var(--color-amber); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.hero .problem-face p { margin: 0; color: inherit; font-size: clamp(1rem, 9cqi, 1.6rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.problem-face p { margin: 0; color: inherit; font-size: clamp(1rem, 9cqi, 1.6rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
 
 /* One print on its own, beside the job note (/careers); left out on phones, so the note follows its head */
 .print--pinned { max-width: 17rem; margin: var(--space-4) 0 0 var(--space-2); }
 @media (max-width: 47.99rem) { .print--pinned { display: none; } }
+
+/* Icon-topped cards (/careers "How we work"): white .bento-cards on a navy band, each led by a tinted panel with its icon */
+.icon-top { display: grid; place-items: center; height: 11rem; margin: calc(-1 * var(--space-card)) calc(-1 * var(--space-card)) var(--space-3); background: var(--color-surface); }
+.icon-top .rail-card-glyph { width: 4rem; height: 4rem; }
+.bento-card:nth-child(3n + 2) > .icon-top { background: var(--color-section-alt); }
+.bento-card:nth-child(3n + 3) > .icon-top { background: var(--color-arc); }
+.section--dark .bento-card:has(> .icon-top) h3 { color: var(--color-text); }
+.section--dark .bento-card:has(> .icon-top) > p { margin: 0; color: var(--color-body); }
 
 /* Job note (/careers #write, jobnote.js): a legal pad, and the page's one soft amber block: a margin rule on the left
    and a note to careers@assetas.com with blanks to fill. --rule is the pad's line height. Each blank is a field with only
