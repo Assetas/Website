@@ -820,7 +820,7 @@
             },
             {
               "title": "Data warehouse or lake",
-              "body": "Platform data published for your BI and analytics teams.",
+              "body": "Two-way sync with your BI and analytics data.",
               "tiers": [
                 "no",
                 "Add-on",

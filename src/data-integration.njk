@@ -5,17 +5,20 @@ description: "Two-way sync with SAP, Maximo, PI, ArcGIS, and Microsoft 365, an o
 permalink: /data-integration.html
 pageClass: page--spacious
 cta:
-  heading: "See your ERP and Assetas on one asset record."
+  heading: "Leverage data interoperability. Blend your data on one asset record."
   text: "Thirty minutes with an engineer on the systems you run."
   button: "Talk to an engineer"
   second: { button: "See the platform", url: "/platform" }
   streams: true
+  deep: true
 ---
 {#- In the Platform menu as Data Integration (menu/data-integration.svg), with an art card on home's platform rail and
     the /assets story rail and a plain card on /platform. Its hero borrows /compliance's streams (.hero--streams).
     Data Integration: how data moves in and out of Assetas, both ways. The belief (interoperability: your data moves
     as freely as your work, your IDs travel with it, and you can take it all at any time); the integration map
-    (.arch, the systems the industry pages name, across sectors); native integrations (to come, from the user); the
+    (.netmap, a network diagram of
+    the systems the industry pages name, across sectors); the connector library
+    (what each prebuilt data interface carries, one entry at a time); the
     web APIs and webhooks both ways (scheduled jobs that pull from APIs and files, with field mappings; inbound
     webhooks; the REST API; and every integration type); a client story; the FAQ; the closing band.
     Facts: pricingCompare's Integrations group (SCADA & historian: Enterprise only, as Telemetry; ERP & production accounting one- or two-way, GIS,
@@ -72,36 +75,116 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Connected to the systems you already run. <span>Control, enterprise, and sign-in systems.</span></h2>
     </div>
-    {#- Integration map (.arch, documented in main.css): the industry pages' map, across sectors. Each system named
-        here is already named on /oilandgas, /municipality, /defense or /infrastructure; keep them in step. -#}
-    <div class="arch">
-      <div class="arch-group arch-group--layer" style="grid-area: sec"><p class="arch-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="tags"><li>Active Directory</li><li>Microsoft Graph</li><li>Azure Government</li><li>SAML / Okta</li></ul></div>
-      <div class="arch-link arch-link--v arch-link--two arch-link--above" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
+    {#- Integration map as an IT network diagram (.netmap, documented in main.css): the industry pages' .arch map, across
+        sectors. Assetas is the rack, one unit per module; each group of systems is a subnet. Each system named here is
+        already named on /oilandgas, /municipality, /defense or /infrastructure; keep them in step. Each node opens with
+        its maker's logo (img/software/, from the makers' own sites and Wikimedia Commons; the protocols show the body that
+        owns them); a node that names no product (.is-generic) takes one of our icons. -#}
+    <div class="netmap" data-loop>
+      <div class="netmap-zone netmap-zone--bus" style="grid-area: sec; --icon: url({{ '/static/img/icons/key.svg' | url }})"><p class="netmap-tier">Identity layer</p><h3>Identity &amp; security</h3><ul class="netmap-nodes"><li><img src="/static/img/software/microsoft-entra.webp" alt="" width="26" height="18">Microsoft Entra ID</li><li><img src="/static/img/software/microsoft.webp" alt="" width="26" height="18">Microsoft Graph</li><li><img src="/static/img/software/azure.webp" alt="" width="26" height="18">Azure Government</li><li><img src="/static/img/software/okta.webp" alt="" width="26" height="18">SAML / Okta</li></ul></div>
+      <div class="netmap-link netmap-link--v netmap-link--two" style="grid-area: lsec"><span>Single sign-on, users, roles</span></div>
 
-      <div class="arch-group" style="grid-area: scada"><p class="arch-tier">Field · OT</p><h3>SCADA &amp; historian</h3><ul class="tags"><li>OSIsoft PI</li><li>Wonderware</li><li>OPC UA</li><li>Modbus</li><li>DNP3</li><li>Ignition</li><li>FactoryTalk</li></ul></div>
-      <div class="arch-link arch-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
-      <div class="arch-group" style="grid-area: well"><p class="arch-tier">Field · Production</p><h3>Well data &amp; production</h3><ul class="tags"><li>WellView</li><li>P2 Merrick</li><li>Enertia</li><li>Quorum WellEz</li><li>Production accounting</li></ul></div>
-      <div class="arch-link arch-link--two" style="grid-area: l2"><span>Wells, volumes, allocations</span></div>
+      <div class="netmap-zone" style="grid-area: scada; --icon: url({{ '/static/img/icons/sensor-feeds.svg' | url }})"><p class="netmap-tier">Field · OT</p><h3>SCADA &amp; historian</h3><ul class="netmap-nodes"><li><img src="/static/img/software/aveva.webp" alt="" width="26" height="18">AVEVA PI</li><li><img src="/static/img/software/aveva.webp" alt="" width="26" height="18">Wonderware</li><li><img src="/static/img/software/opc.webp" alt="" width="26" height="18">OPC UA</li><li><img src="/static/img/software/modbus.webp" alt="" width="26" height="18">Modbus</li><li><img src="/static/img/software/dnp3.webp" alt="" width="26" height="18">DNP3</li><li><img src="/static/img/software/ignition.webp" alt="" width="26" height="18">Ignition</li><li><img src="/static/img/software/rockwell.webp" alt="" width="26" height="18">FactoryTalk</li></ul></div>
+      <div class="netmap-link netmap-link--in" style="grid-area: l1"><span>Tags and readings</span></div>
+      <div class="netmap-zone" style="grid-area: well; --icon: url({{ '/static/img/icons/menu/bradenhead.svg' | url }})"><p class="netmap-tier">Field · Production</p><h3>Well data &amp; production</h3><ul class="netmap-nodes"><li><img src="/static/img/software/peloton.webp" alt="" width="26" height="18">WellView</li><li><img src="/static/img/software/ifs.webp" alt="" width="26" height="18">IFS Merrick</li><li><img src="/static/img/software/enertia.webp" alt="" width="26" height="18">Enertia</li><li><img src="/static/img/software/quorum.webp" alt="" width="26" height="18">Quorum WellEz</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/menu/bradenhead.svg' | url }})">Production accounting</li></ul></div>
+      <div class="netmap-link netmap-link--two" style="grid-area: l2"><span>Wells, volumes, allocations</span></div>
 
-      <div class="arch-hub" style="grid-area: hub">
-        <p class="arch-tier">Assetas</p>
+      <div class="netmap-rack" style="grid-area: hub">
+        <p class="netmap-tier">Assetas</p>
         <h3>One asset record</h3>
-        <ul class="tags tags--on-dark"><li>Assets</li><li>Analyses</li><li>Documents</li><li>Tasks</li><li>Smart Forms</li><li>Telemetry</li><li>Compliance</li></ul>
+        <ul class="netmap-units"><li>Assets</li><li>Analyses</li><li>Documents</li><li>Tasks</li><li>Smart Forms</li><li>Telemetry</li><li>Compliance</li></ul>
       </div>
 
-      <div class="arch-link arch-link--two" style="grid-area: r1"><span>Assets, work orders, parts, costs</span></div>
-      <div class="arch-group" style="grid-area: erp"><p class="arch-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="tags"><li>SAP EAM</li><li>IBM Maximo</li><li>Oracle EAM</li><li>Infor EAM</li><li>SiteView</li></ul></div>
-      <div class="arch-link arch-link--two" style="grid-area: r2"><span>Locations and files</span></div>
-      <div class="arch-group" style="grid-area: gis"><p class="arch-tier">Engineering</p><h3>GIS &amp; documents</h3><ul class="tags"><li>Esri ArcGIS</li><li>SharePoint</li><li>Microsoft 365</li></ul></div>
+      <div class="netmap-link netmap-link--two" style="grid-area: r1"><span>Assets, work orders, parts, costs</span></div>
+      <div class="netmap-zone" style="grid-area: erp; --icon: url({{ '/static/img/icons/server.svg' | url }})"><p class="netmap-tier">Enterprise</p><h3>Asset &amp; ERP</h3><ul class="netmap-nodes"><li><img src="/static/img/software/sap.webp" alt="" width="26" height="18">SAP EAM</li><li><img src="/static/img/software/ibm.webp" alt="" width="26" height="18">IBM Maximo</li><li><img src="/static/img/software/oracle.webp" alt="" width="26" height="18">Oracle EAM</li><li><img src="/static/img/software/hexagon.webp" alt="" width="26" height="18">Hexagon EAM</li><li><img src="/static/img/software/peloton.webp" alt="" width="26" height="18">SiteView</li></ul></div>
+      <div class="netmap-link netmap-link--two" style="grid-area: r2"><span>Locations and files</span></div>
+      <div class="netmap-zone" style="grid-area: gis; --icon: url({{ '/static/img/icons/map-layers.svg' | url }})"><p class="netmap-tier">Engineering</p><h3>GIS &amp; documents</h3><ul class="netmap-nodes"><li><img src="/static/img/software/esri.webp" alt="" width="26" height="18">Esri ArcGIS</li><li><img src="/static/img/software/sharepoint.webp" alt="" width="26" height="18">SharePoint</li><li><img src="/static/img/software/microsoft.webp" alt="" width="26" height="18">Microsoft 365</li></ul></div>
 
-      <div class="arch-link arch-link--v arch-link--out arch-link--below" style="grid-area: lreg"><span>Published data</span></div>
-      <div class="arch-group arch-group--layer" style="grid-area: reg"><p class="arch-tier">Analytics</p><h3>Data warehouse &amp; BI</h3><ul class="tags"><li>Data warehouse or lake</li><li>BI tools</li><li>REST API</li></ul></div>
+      <div class="netmap-link netmap-link--v netmap-link--two" style="grid-area: lreg"><span>Records and tables</span></div>
+      <div class="netmap-zone netmap-zone--bus" style="grid-area: reg; --icon: url({{ '/static/img/icons/database.svg' | url }})"><p class="netmap-tier">Analytics</p><h3>Data warehouse &amp; BI</h3><ul class="netmap-nodes"><li class="is-generic" style="--icon: url({{ '/static/img/icons/database.svg' | url }})">Data warehouse or lake</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/aggregate.svg' | url }})">BI tools</li><li class="is-generic" style="--icon: url({{ '/static/img/icons/link-assets.svg' | url }})">REST API</li></ul></div>
     </div>
   </div>
 </section>
 
-{#- PLACEHOLDER: native integrations. The user is writing this section: what each native connector does, which way
-    it syncs, and on what schedule. Put it here, between the map and the API, as a headline-run section. -#}
+<section class="section">
+  <div class="container">
+    <div class="section-head section-head--run section-head--wide">
+      <h2 class="headline-run">A prebuilt connector library for rapid deployment. <span>Common data interfaces for the systems we work with.</span></h2>
+    </div>
+    {#- Connector library, from the user (Dec 2026): a console with one entry per data interface. The map above says which
+        systems connect; this says what each interface carries, so keep it about the records. An entry's drawing runs from
+        the systems, through the connector (a white card), to what lands in Assetas; `both` turns the
+        wires two-way. The names are systems we have worked with, not a finished connector for each, so keep "systems we
+        work with" in the head. The foot restates /api: field mappings with rules, scheduled jobs, test runs, run logs,
+        and error emails. Radios and CSS alone switch the entries (.connect-lib in main.css). -#}
+    {%- set connectors = [
+      { name: "Asset tags", icon: "server", text: "Tags from several systems merge into one asset.",
+        systems: ["SAP", "Hexagon EAM", "IBM Maximo", "Peloton SiteView"],
+        records: [["Tag headers", "ERP, EAM, CMMS, GIS, SCADA"], ["Attributes", "Merged across systems"], ["Work orders", "If your EAM stays"], ["Inspections", "If your EAM stays"], ["Maintenance plans", "If your EAM stays"]],
+        to: "One merged asset", note: "Every source tag kept on it" },
+      { name: "Production accounting", icon: "menu/bradenhead", text: "For oil and gas producers: the route, the wells, and their volumes.",
+        systems: ["IFS Merrick", "Peloton ProdView", "Quorum"],
+        tree: ["Route", "Surface pad (stop)", "Well", "Completion"],
+        records: [["Daily volumes", "Unreconciled"], ["Monthly volumes", "Reconciled"]],
+        to: "Wells in route order", note: "With gas, oil, and condensate volumes" },
+      { name: "Telemetry", icon: "sensor-feeds", text: "Readings from your historian and SCADA, saved on the asset they describe.",
+        systems: ["AVEVA PI", "Wonderware", "Canary", "AspenTech", "CygNet"],
+        records: [["Tags", "Matched to the asset"], ["Live readings", "Value, unit, and time"], ["Historical readings", "Value, unit, and time"]],
+        to: "Readings on the asset", note: "Ready for trends and limits" },
+      { name: "Pipelines and linear assets", icon: "map-layers", text: "Lines and their attributes, from your GIS.",
+        systems: ["Esri ArcGIS", "QGIS", "MapInfo"],
+        records: [["Pipelines", "Line and location"], ["Other linear assets", "Line and location"], ["Attributes", "From the GIS layer"], ["Feature IDs", "Kept as the key"]],
+        to: "Lines on the map", note: "Same feature ID in both systems" },
+      { name: "Contacts", icon: "user-roles", text: "Your corporate directory, and one sign-on for everyone in it.",
+        systems: ["Microsoft Entra ID"], other: "Formerly Azure AD. Other directories connect too.",
+        records: [["Employee profiles", "From the directory"], ["Reporting lines", "Who reports to whom"], ["Single sign-on", "Your existing login"]],
+        to: "People and sign-on", note: "Kept in step with your directory" },
+      { name: "Data warehouses and lakes", icon: "database", both: true, text: "Read from your tables, and publish Assetas records back.",
+        systems: ["Snowflake", "Databricks", "Cloudera", "Azure", "Amazon S3", "Microsoft Fabric"],
+        records: [["Your tables", "In"], ["Assetas records", "Out"], ["Source and Assetas IDs", "Both ways"]],
+        to: "One shared set of records", note: "For your BI and analytics teams" }
+    ] %}
+    <div class="connect-lib" role="radiogroup" aria-label="Data interfaces in the connector library">
+      <p class="connect-bar"><b>Connector library, excerpt</b></p>
+      {%- for c in connectors %}
+      <label class="connect-tab" style="--icon: url({{ ('/static/img/icons/' + c.icon + '.svg') | url }})"><input class="visually-hidden" type="radio" name="connector"{% if loop.first %} checked{% endif %}><b>{{ c.name }}</b><span>{{ c.systems | length }} system{% if c.systems | length != 1 %}s{% endif %}</span></label>
+      <div class="connect-panel">
+        <h3 class="h4">{{ c.name }}</h3>
+        <p>{{ c.text }}</p>
+        <div class="connect-flow{% if c.both %} connect-flow--both{% endif %}">
+          <div class="connect-from">
+            <p class="mock-label">Systems we work with</p>
+            <ul>{% for s in c.systems %}<li>{{ s }}</li>{% endfor %}</ul>
+            {%- if c.other %}<p class="connect-other">{{ c.other }}</p>{% endif %}
+          </div>
+          <div class="connect-plug">
+            <p class="mock-label">Data interface</p>
+            {%- if c.tree %}
+            <ul class="connect-tree">{% for t in c.tree %}<li style="--i: {{ loop.index0 }}">{{ t }}</li>{% endfor %}</ul>
+            {%- endif %}
+            <ul class="connect-records">{% for r in c.records %}<li><b>{{ r[0] }}</b><span>{{ r[1] }}</span></li>{% endfor %}</ul>
+          </div>
+          <div class="connect-to">
+            <p class="mock-label">In Assetas</p>
+            <p><b>{{ c.to }}</b><span>{{ c.note }}</span></p>
+          </div>
+        </div>
+      </div>
+      {%- endfor %}
+      <div class="connect-kit">
+        <p class="mock-label">In every connector</p>
+        <ul>
+          <li><b>Field mappings</b><span>With rules for blanks and mismatches</span></li>
+          <li><b>Your own IDs</b><span>The source ID stays the key</span></li>
+          <li><b>Scheduled runs</b><span>On the schedule you set</span></li>
+          <li><b>Test runs</b><span>See the result before you go live</span></li>
+          <li><b>Logs and alerts</b><span>A full log, and an email on errors</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="chapter-links"><a class="text-action" href="/contact">Ask about your system</a></p>
+  </div>
+</section>
 
 <section class="section">
   <div class="container">
@@ -138,7 +221,7 @@ cta:
         <p>Ten record types over <a class="text-link" href="/api">the Assetas API</a>, filtered by date.</p>
       </li>
       <li class="bento-card bento-card--full">
-        <div class="mock mock--panel"><figure class="shot-frame shot-frame--sized" style="--shot-w: calc(71.32% - 51px)"><img src="/static/img/data-integration/tank-throughput-file-import.webp" width="1569" height="754" loading="lazy" alt="A scheduled job in Assetas importing Tank Throughput.xlsx: five mappings from the spreadsheet's columns to the asset ID, telemetry type, date and time, value, and unit of measure, with Trim Spaces, Ignore if Blank, Ignore if Contains End, and Process Array rules."></figure></div>
+        <div class="mock mock--panel"><figure class="shot-frame shot-frame--sized" style="--shot-w: calc(71.32% - 51px)"><img src="/static/img/data-integration/tank-throughput-file-import.webp" width="1569" height="750" loading="lazy" alt="A scheduled job in Assetas importing Tank Throughput.xlsx: five mappings from the spreadsheet's columns to the asset ID, telemetry type, date and time, value, and unit of measure, with Trim Spaces, Ignore if Blank, Ignore if Contains End, and Process Array rules."></figure></div>
         <h3 class="h4">Import flat files with the same mappings</h3>
         <p>Match spreadsheet columns to the record, and clean them on the way in.</p>
       </li>

@@ -7,8 +7,7 @@
     sections. Content comes from nav.json (each menu's intro and groups, and each page's icon or image and
     one-liner); behaviour from static/js/menu.js (the sliding amber bar, the drawer, and the bar's shadow
     once the page scrolls).
-    Below 64rem the drawer hides the nav's Book a demo, so .header-demo repeats it in the bar beside the
-    menu button: the sticky header keeps it in view on every page. Desktop hides it. -#}
+    Below 64rem the bar holds only the logo and the menu button; Sign in and Book a demo are in the drawer. -#}
 {%- set current = canonicalPath or (page.url | cleanUrl) -%}
 {%- macro panelLink(child, i, current) %}
                 <li style="--i: {{ i }}"><a href="{{ child.url }}"{% if current == child.url %} aria-current="page"{% endif %}>
@@ -70,7 +69,6 @@
       </div>
     </nav>
 
-    <a class="button header-demo" href="/contact?topic=demo#contact">Book a demo</a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <span class="visually-hidden">Menu</span>
       <span class="menu-icon" aria-hidden="true"></span>
