@@ -22,7 +22,7 @@ problems:
     Laid out after zapier.com/jobs, in the site's own styles. It shares themes with /about: clients, hard problems, more
     energy with less pollution. The photos are real ones of the team and its work, in img/about/team/.
     Order: white hero (.hero--join: the headline run and the button to the note, beside a team photo); who we look for,
-    on the page's one gray band (.photo-rows: a photo beside each trait, sides alternating); why the work matters; how we
+    on the page's one gray band (.photo-rows: a photo beside each trait, sides alternating); why the work matters (decoupling, beside the .decouple graph); how we
     work (.icon-top cards on navy); and have fun (.photo-row, three photos); problems on the table (.prints with
     data-hand, four of the ten in `problems` at a time); and the note (#write: .job-note, a legal pad, the page's one
     amber block, beside a print of the team). A card's "Work on this one" puts its problem on the pad. jobnote.js opens
@@ -76,15 +76,35 @@ problems:
   </div>
 </section>
 
+{#- Why the work matters: decoupling, summarized from Freire-González et al., Scientific Reports 14, 20480 (2024),
+    https://doi.org/10.1038/s41598-024-71101-2. Every figure is the paper's (Table 4; data to 2018): 49 of 164 countries
+    decoupled, the United States among them, 115 not. Keep the 115: the paper finds no decoupling worldwide. The study
+    publishes no yearly series, so the graph draws its inverted U shape and says it is an illustration. -#}
 <section class="section">
   <div class="container split">
     <div>
-      <h2 class="headline-run">More energy, less pollution. <span>That's what the work is for.</span></h2>
-      <p>A leak fixed sooner puts less gas in the air. A berm checked on time keeps oil out of the creek.</p>
-      <p>We build the tools that help crews do both, and keep their sites producing.</p>
-      <p class="chapter-links"><a class="text-action" href="/platform">See what we build</a></p>
+      <h2 class="headline-run">Growth and emissions can part ways. <span>49&nbsp;of&nbsp;164 countries have done it.</span></h2>
+      <p>Economic growth has long come with more CO₂. A 2024 study finds that link weakening.</p>
+      <p>In 49 countries, the United States among them, emissions per person now fall as the economy grows. The other 115 aren't there yet. That's work worth doing.</p>
+      <p class="chapter-links"><a class="text-action text-action--doc" href="https://www.nature.com/articles/s41598-024-71101-2">Read the study in Scientific Reports&nbsp;&#8599;</a><a class="text-action" href="/platform">See what we build</a></p>
     </div>
-    <figure class="photo-card photo-card--wide"><img src="/static/img/about/roam/dutch-harbor-unalaska.webp" srcset="/static/img/about/roam/dutch-harbor-unalaska-800.webp 800w, /static/img/about/roam/dutch-harbor-unalaska.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 480px" width="1200" height="900" alt="A harbor and its storage yard on a bay below green hills and mountains" loading="lazy"><figcaption>On the job in Unalaska, Alaska</figcaption></figure>
+    <figure class="decouple" data-play-once>
+      <svg viewBox="0 0 480 350" role="img" aria-label="Graph over time: GDP per person and CO₂ per person climb together, then GDP keeps climbing while CO₂ peaks and falls" focusable="false">
+        <defs><linearGradient id="decouple-gap"><stop offset="0.45" stop-opacity="0"/><stop offset="1"/></linearGradient></defs>
+        <path class="decouple-axis" d="M30 20V320H462"/>
+        <text class="decouple-time" x="462" y="344" text-anchor="end">Time</text>
+        <g class="decouple-lines">
+          <path class="decouple-gap" fill="url(#decouple-gap)" d="M30 290C110 276 185 214 245 214C305 214 370 240 450 268V60C290 180 150 262 30 290Z"/>
+          <path class="decouple-co2" d="M30 290C110 276 185 214 245 214C305 214 370 240 450 268"/>
+          <path class="decouple-gdp" d="M30 290C150 262 290 180 450 60"/>
+        </g>
+        <g class="decouple-ends"><circle class="decouple-dot" cx="450" cy="60" r="8"/><circle class="decouple-dot decouple-dot--co2" cx="450" cy="268" r="8"/></g>
+        <text class="decouple-label decouple-label--gdp" x="340" y="92" text-anchor="end">GDP per person</text>
+        <text class="decouple-label decouple-label--co2" x="432" y="302" text-anchor="end">CO₂ per person</text>
+        <text class="decouple-label decouple-label--gap" x="436" y="182" text-anchor="end">Decoupled</text>
+      </svg>
+      <figcaption>An illustration of the pattern, not the study's data. Source: Freire-González et al., <cite>Scientific Reports</cite>, 2024, with data to 2018.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -119,7 +139,7 @@ problems:
       <h2 class="headline-run">And have fun. <span>Good company helps with hard problems.</span></h2>
     </div>
     <div class="photo-row">
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/palisade.webp" srcset="/static/img/about/team/palisade-800.webp 800w, /static/img/about/team/palisade.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 400px" width="1200" height="900" alt="Four people from the team at a patio table under red umbrellas, with mesas behind them"><figcaption>Dinner in Palisade, Colorado</figcaption></figure>
+      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/roam/napa-valley.webp" srcset="/static/img/about/roam/napa-valley-800.webp 800w, /static/img/about/roam/napa-valley.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 540px" width="1200" height="675" alt="Four people from the team smiling at a restaurant table on a garden patio"><figcaption>Dinner in Napa Valley, California</figcaption></figure>
       <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/charleston-flight.webp" srcset="/static/img/about/team/charleston-flight-800.webp 800w, /static/img/about/team/charleston-flight.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 400px" width="1200" height="900" alt="A person in a headset flying a small plane over coastal marsh"><figcaption>Over the coast near Charleston, South Carolina</figcaption></figure>
       <figure class="photo-card photo-card--wide"><img src="/static/img/about/sailing-day.webp" width="700" height="525" alt="View from a sailboat across a lake toward mountains" loading="lazy"><figcaption>Assetas Sailing Day</figcaption></figure>
     </div>

@@ -818,8 +818,39 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; }
 .split > .photo-card { width: 100%; max-width: 30rem; justify-self: center; }
 .photo-card--wide { aspect-ratio: 4 / 3; }  /* a landscape photo whose subjects span its width (/laramie-energy-case-study) */
+.word-tile { display: grid; place-items: center; container-type: inline-size; border: 1px solid var(--color-border); background: var(--color-bg); }  /* words in place of a photo, at a photo card's size (/about: Version 7), filled like the spectrum stat row */
+.word-tile span { padding: 0 0.06em 0.06em; font-size: 18cqi; font-weight: 400; line-height: 1; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum-1); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 .photo-card img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 50%); }  /* the figure sets --focus to move the crop */
 .photo-card figcaption { position: absolute; inset: auto 0 0; padding: var(--space-3) var(--space-2) var(--space-2); font-size: var(--text-small); color: var(--color-on-fill); background: linear-gradient(transparent, var(--color-scrim)); }
+/* Decoupling graph (/careers): an inline SVG card. GDP and CO₂ per person climb as one line, then part; the gap between
+   them fills blue. With data-play-once (menu.js) the lines draw left to right together, then the end dots and the
+   labels appear, about 4 s in all; without JS or with reduced motion it shows finished. */
+.decouple { margin: 0; padding: var(--space-card); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+.decouple svg { display: block; width: 100%; height: auto; }
+.decouple figcaption { margin-top: var(--space-2); font-size: var(--text-label); line-height: 1.45; color: var(--color-muted); }
+.decouple path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.decouple .decouple-axis { stroke: var(--color-border); stroke-width: 1.5; }
+.decouple .decouple-gap { fill: url(#decouple-gap); }
+.decouple stop { stop-color: var(--color-arc); }
+.decouple-gdp { stroke: var(--color-brand); }
+.decouple-co2 { stroke: var(--color-amber-dark); }
+.decouple-dot { fill: var(--color-brand); stroke: var(--color-bg); stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+.decouple-dot--co2 { fill: var(--color-amber-dark); }
+.decouple text { font-size: 19px; font-weight: 700; }
+.decouple .decouple-time { font-weight: 600; fill: var(--color-muted); }
+.decouple-label--gdp { fill: var(--color-accent-text); }
+.decouple-label--co2 { fill: var(--color-amber-dark); }
+.decouple-label--gap { fill: var(--color-text); }
+.decouple.is-armed .decouple-lines { clip-path: inset(-10px 100% -10px -10px); }
+.decouple.is-armed .decouple-dot { transform: scale(0); }
+.decouple.is-armed .decouple-label { opacity: 0; }
+.decouple.is-armed.is-in .decouple-lines { clip-path: inset(-10px); transition: clip-path 3s 0.3s var(--ease-in-out); }
+.decouple.is-armed.is-in .decouple-dot { transform: none; transition: transform 0.4s 3.1s var(--ease-spring); }
+.decouple.is-armed.is-in .decouple-label { opacity: 1; transition: opacity 0.5s 3.2s var(--ease); }
+.decouple.is-armed.is-in .decouple-label--gap { transition-delay: 3.6s; }
+@media (max-width: 63.99rem) { .decouple text { font-size: 23px; } }  /* phones and tablets draw the graph smaller, so its words grow */
+@media (max-width: 22.99rem) { .decouple text { font-size: 27px; } .decouple .decouple-label--gap { transform: translate(6px, 18px); } }  /* clear of the GDP line */
+
 /* Photo rows (/careers): a heading and a line beside a wide photo, one row per point, the photo's side alternating from 48rem.
    Photo row (.photo-row, /careers): photo cards side by side in one row. A photo card also leads a point in .feature-runs (/about). */
 .photo-rows > .split > .photo-card { max-width: none; }
