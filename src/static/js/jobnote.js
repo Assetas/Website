@@ -1,8 +1,6 @@
 /* Job note: the fill-in note to careers@assetas.com on /careers. Loaded only on pages with `jobnote: true`.
    Markup (careers.njk): <form data-job-note action="mailto:..."> holding the fields #note-name, #note-skill,
    #note-problem and #note-proof, a [data-note-copy] button (hidden until this script runs) and a .job-note-status line.
-   Links with data-problem (the problem cards above it) jump to the note; this script puts their problem in it, unless the
-   visitor has written their own, and moves focus to the first empty field.
    On submit the note is written out as sentences and opened in the visitor's email app through the form's own mailto:
    address. "Copy the note" is for a browser with no email app. Nothing is stored or sent by the site. */
 (function () {
@@ -12,7 +10,6 @@
   var name = field("name"), skill = field("skill"), problem = field("problem"), proof = field("proof");
   var copy = form.querySelector("[data-note-copy]");
   var status = form.querySelector(".job-note-status");
-  var picked = "";  // the last problem a card put in the note
 
   function value(el) { return el.value.trim(); }
   function sentence(text) { return /[.!?]$/.test(text) ? text : text + "."; }
@@ -26,18 +23,6 @@
     if (value(proof)) lines.push("Something I've built, fixed, or filed: " + sentence(value(proof)));
     return lines.join("\r\n\r\n");
   }
-
-  document.querySelectorAll("[data-problem]").forEach(function (link) {
-    link.addEventListener("click", function () {
-      if (!value(problem) || value(problem) === picked) {
-        picked = link.dataset.problem;
-        problem.value = picked;
-      }
-      var next = [name, skill, problem].filter(function (el) { return !value(el); })[0] || proof;
-      // The link's own jump does the scrolling, and clears the focus, so this waits for it.
-      setTimeout(function () { next.focus({ preventScroll: true }); }, 50);
-    });
-  });
 
   form.addEventListener("submit", function (event) {
     event.preventDefault();

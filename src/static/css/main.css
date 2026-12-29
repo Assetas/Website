@@ -896,31 +896,29 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 @media (prefers-reduced-motion: reduce) { .print { transition: none; } .print:hover, .print:focus-within { transform: rotate(var(--r)); } }
 
-/* Problem cards (/careers): prints whose picture is a question we work on, white on a square of navy, steel blue
-   or brand blue graph paper by position, its topic and menu icon at the top; the paper below holds the link to the
-   note. prints.js deals four at a time (data-hand), side by side, so every question can be read. The question scales
-   with the card (cqi). */
-.print--problem figure { container-type: inline-size; }
-@media (min-width: 48rem) { .prints-table.is-dealt .print--problem { width: 23%; } }  /* narrower than a photo print, so a tilted card doesn't cover its neighbor's words */
-.problem-face { --face: var(--color-dark); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); aspect-ratio: 1; padding: 8cqi; color: var(--color-on-fill);
+/* Print cards (/careers "How we work"): three large prints side by side, each a square of navy, steel blue or brand blue
+   with a faint grid, an amber icon at the top and its title in white at the foot; the sentence is written on the paper
+   below. The title scales with the print (cqi). On phones they stack, the squares cut to 3:2. */
+.print-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+.print--card { max-width: none; margin: 0; }
+.print--card:hover { transform: rotate(0deg) scale(1.03); }
+.print--card figure { container-type: inline-size; display: flex; flex-direction: column; height: 100%; }
+.print-face { --face: var(--color-dark); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); aspect-ratio: 3 / 2; padding: 8cqi; color: var(--color-on-fill);
   background: linear-gradient(var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), linear-gradient(90deg, var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), var(--face); }
-.print--problem:nth-child(3n + 2) .problem-face { --face: var(--color-brand-muted); }
-.print--problem:nth-child(3n + 3) .problem-face { --face: var(--color-brand-deep); }
-.problem-topic { display: flex; align-items: center; gap: var(--space-1); font-size: var(--text-label); font-weight: 600; line-height: 1.2; }
-.problem-icon { flex: none; width: 1.75rem; height: 1.75rem; background: var(--color-amber); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.problem-face p { margin: 0; color: inherit; font-size: clamp(1rem, 9cqi, 1.6rem); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+.print--card:nth-child(3n + 2) .print-face { --face: var(--color-brand-muted); }
+.print--card:nth-child(3n + 3) .print-face { --face: var(--color-brand-deep); }
+.print-icon { width: 3.25rem; height: 3.25rem; background: var(--color-amber); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.print-face h3 { margin: 0; color: inherit; font-size: clamp(1.25rem, 9.5cqi, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.print--card figcaption { padding: var(--space-2) 0.4rem var(--space-3); font-size: var(--text-small); line-height: 1.5; color: var(--color-body); }
+@media (min-width: 48rem) {
+  .print-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .print-face { aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .print--card:hover { transform: rotate(var(--r)); } }
 
 /* One print on its own, beside the job note (/careers); left out on phones, so the note follows its head */
 .print--pinned { max-width: 17rem; margin: var(--space-4) 0 0 var(--space-2); }
 @media (max-width: 47.99rem) { .print--pinned { display: none; } }
-
-/* Icon-topped cards (/careers "How we work"): white .bento-cards on a navy band, each led by a tinted panel with its icon */
-.icon-top { display: grid; place-items: center; height: 11rem; margin: calc(-1 * var(--space-card)) calc(-1 * var(--space-card)) var(--space-3); background: var(--color-surface); }
-.icon-top .rail-card-glyph { width: 4rem; height: 4rem; }
-.bento-card:nth-child(3n + 2) > .icon-top { background: var(--color-section-alt); }
-.bento-card:nth-child(3n + 3) > .icon-top { background: var(--color-arc); }
-.section--dark .bento-card:has(> .icon-top) h3 { color: var(--color-text); }
-.section--dark .bento-card:has(> .icon-top) > p { margin: 0; color: var(--color-body); }
 
 /* Job note (/careers #write, jobnote.js): a legal pad, and the page's one soft amber block: a margin rule on the left
    and a note to careers@assetas.com with blanks to fill. --rule is the pad's line height. Each blank is a field with only
@@ -3865,7 +3863,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
               linear-gradient(var(--wash-angle, 120deg), var(--color-surface) 15%, color-mix(in srgb, var(--color-chart-highlight) 70%, var(--color-surface)) 55%, var(--color-brand) 100%); }
 .infographic-screen { width: 100%; max-width: 26rem; padding: var(--space-2); border-radius: var(--radius); background: var(--color-bg); }
 .infographic-panel svg { display: block; width: 100%; height: auto; font-family: var(--font-body); }
-/* Static wash behind the section, like the stages but faint */
+/* Static wash behind the section, like the stages but faint (/platform, /forms, /careers) */
 .section--wash { background: radial-gradient(60rem 30rem at 100% 0%, color-mix(in srgb, var(--color-chart-highlight) 22%, transparent), transparent 70%),
                              radial-gradient(50rem 26rem at 0% 100%, color-mix(in srgb, var(--color-amber) 18%, transparent), transparent 70%),
                              var(--color-section-alt); }
