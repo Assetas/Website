@@ -87,10 +87,10 @@
   --color-section-alt: #f4f5f7;   /* Light gray: alternate page sections. Graphite text 15.5:1, muted 6.1:1, small blue text 5.8:1 */
   --color-mist: #e6e9ee;          /* Mist gray: the far end of the sign hero's gradient (.hero--sign). Navy text 13.9:1, body 7.8:1, muted 5.4:1 */
   --color-panel-gray: #eef0f3;   /* Flat gray panel (home film): navy text 15:1, muted 5.8:1, small blue text 5.5:1 */
-  --color-panel-line: #dcdfe5;   /* hairline around a flat gray panel and what sits on it (decorative) */
-  --color-border: #d3e2f8;        /* dividers and card outlines (decorative) */
+  --color-border: #b1b8c2;        /* medium gray: the one hairline around every card, panel, frame and screen, and over every ruled text block (decorative) */
+  --color-divider: #dde1e7;       /* a lighter gray: rows inside a card or table, and the fine lines of drawings (decorative) */
   --color-border-input: #7389b0;  /* form field outlines: 3.5:1 on white, 3.2:1 on ice */
-  --color-line-gray: #9aa1ac;     /* medium gray: connector lines and the outlines they join (the /oilandgas stage cards); decorative */
+  --color-line-gray: #9aa1ac;     /* connector lines in diagrams (decorative) */
   --color-device-silver: #c8cdd5; /* silver phone bezel around product screens (/trek); decorative */
   --color-rule: rgb(2 27 78 / 0.3); /* strong table rules */
 
@@ -111,6 +111,8 @@
   --color-amber-hover: #ffd352;
   --color-amber-warm: #f2a000;    /* the warm end of the amber gradient: a fill behind navy text (7.7:1), never text */
   --color-amber-light: #ffd352;   /* big numerals on brand blue: 3.2:1 (large text only) */
+  --color-amber-tint: #fff6db;    /* soft amber panels (the statement panel, the one tinted card in a bento): navy text 15:1, muted 5.9:1, small blue text 5.7:1 */
+  --color-amber-arc: #ffe08a;     /* the alpha mark on an amber panel, behind text: navy 13:1, muted 4.9:1, small blue text 4.8:1 */
   --color-amber-dark: #9a6700;    /* amber as text on white: 4.87:1 (stacking-card step numbers) */
   --color-amber-deep: #946300;    /* small amber text on light gray: 4.75:1 on section-alt, 5.2:1 on white (/ghg calc slide labels) */
   --color-chart: #b3b8bf;         /* light gray bars in drawn charts (decorative) */
@@ -203,15 +205,12 @@
   --color-error: #c0262d;         /* invalid form fields: border and text, 5.9:1 on white */
 
 
-  /* Shadows (navy-tinted) */
-  --shadow-soft: 0 20px 50px rgb(2 27 78 / 0.06);
-  --shadow-raised: 0 30px 60px -30px rgb(2 27 78 / 0.5);
-  --shadow-float: 0 40px 80px -30px rgb(2 27 78 / 0.6);
+  /* Shadows: only on what floats over the page (menus, the cookie prompt, the scrolled header), on a cut-out device, and
+     on a photo print. Cards, panels, frames and buttons are flat: the --color-border hairline sets them apart. */
   --shadow-menu: 0 20px 50px rgb(2 27 78 / 0.3);
   --shadow-header: 0 1px 0 rgb(255 255 255 / 0.08), 0 10px 30px rgb(2 27 78 / 0.28); /* the header bar once the page scrolls: a faint light edge and a drop, so it stays apart from a navy hero */
   --shadow-node: drop-shadow(0 6px 12px rgb(2 27 78 / 0.14));  /* a filter, for SVG shapes: the nodes in the /health-safety ways drawing */
   --shadow-print: 0 1px 2px rgb(2 27 78 / 0.12), 0 18px 32px -14px rgb(2 27 78 / 0.4);  /* a photo print lying on the page: a tight contact shadow and a soft drop */
-  --shadow-hover: 0 20px 40px -24px rgb(0 109 255 / 0.6);
   /* A filter, not a box-shadow: follows the alpha edge of a cut-out image such as a phone frame */
   --shadow-cutout: drop-shadow(0 24px 28px rgb(2 27 78 / 0.45)) drop-shadow(0 4px 8px rgb(2 27 78 / 0.25));
   --shadow-cutout-light: drop-shadow(0 24px 28px rgb(110 120 135 / 0.28)) drop-shadow(0 4px 8px rgb(110 120 135 / 0.18)); /* ...in light gray, for devices on the white desk hero */
@@ -234,11 +233,13 @@
   --text-note: 0.85rem;           /* source notes under a section (.note-ref) */
   --text-run: clamp(1.5rem, 1.5vw + 0.85rem, 2.25rem);     /* headline runs: a bold statement that continues in a softer color (/ldar section heads); a clear step under the hero's */
   --text-run-hero: clamp(2rem, 2vw + 1.1rem, 3.25rem); /* ...and in every hero's H1 (the hero run), one size on every page system */
-  --text-mock: 0.72rem;           /* labels inside product placeholders */
+  --text-mock: 0.75rem;           /* labels inside product placeholders: 12px, the smallest text on the site */
   --text-shot: 0.8125rem;        /* drawn product cards in real text (.shot): 13px, readable on a phone */
-  --text-micro: 0.66rem;          /* the smallest uppercase labels (/industry field stat cards) */
+  --text-micro: 0.75rem;          /* the smallest uppercase labels: 12px */
   --text-stat-row: clamp(2.5rem, 3vw + 1.25rem, 3.75rem); /* numbers in a divided stat row */
   --text-dash: clamp(1.6rem, 1vw + 1.1rem, 2.1rem); /* figures in a drawn dashboard tile (.dash, /health-safety hero) */
+  --leading-text: 1.6;            /* line height of running text */
+  --leading-card: 1.5;            /* ...of the short lines in cards and rows */
 
   /* Spacing */
   --space-1: 0.5rem;
@@ -252,6 +253,7 @@
   --space-section-lg: clamp(5rem, 3rem + 7vw, 10rem);   /* 80 → 160px: hero, dark band, closing band */
   --space-band: clamp(3rem, 2rem + 3vw, 5rem);          /* 48 → 80px: a thin band such as the logo strip */
   --space-head: clamp(2.5rem, 1.5rem + 3vw, 4rem);      /* 40 → 64px: section head to its content */
+  --space-card: clamp(1.5rem, 1.1rem + 1.2vw, 2rem);    /* 24 → 32px: a card's inner padding, and the gutter its full-bleed picture cancels */
   --space-overlap: clamp(3.5rem, 2rem + 5vw, 7rem);     /* 56 → 112px: how far the home flow panel rises into the hero until flow.js sets --flow-overlap (a third of the panel) */
   --space-film-overlap: clamp(4rem, 1rem + 12vw, 13rem); /* 64 → 208px: how far a .film panel rises into the hero (about a third of it at full width) */
 
@@ -287,7 +289,6 @@
      more on white. Every stop is shaded toward black by --spectrum-shade (a color and its share, for color-mix), so
      the fills read a little deeper than the flat brand colors they start from. */
   --spectrum-shade: #000 12%;
-  --gradient-amber: linear-gradient(100deg, var(--color-amber-warm) 0%, var(--color-amber) 45%, var(--color-amber-light) 100%);  /* the header's Book a demo: mostly amber, warmer at its left, lighter at its right; navy text 7.7:1 at the warm end, 10.2:1 on amber */
   --spectrum-1: linear-gradient(90deg, color-mix(in oklab, var(--color-amber-dark), var(--spectrum-shade)), color-mix(in oklab, var(--color-brand), var(--spectrum-shade)));
   --spectrum-2: linear-gradient(90deg, color-mix(in oklab, var(--color-brand), var(--spectrum-shade)), color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)));
   --spectrum-3: linear-gradient(90deg, color-mix(in oklab, var(--color-accent-hover), var(--spectrum-shade)), color-mix(in oklab, var(--color-brand-muted), var(--spectrum-shade)));
