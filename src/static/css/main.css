@@ -911,7 +911,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Collage (/careers "And have fun."): six prints scattered in two overlapping rows, three wide ones, then a square one and two wide;
    three rows of two on phones. Always the same six and no script: each is turned (--r) and nudged (translate) by
    position. Pointing at one lifts it, as in .prints. */
-.collage { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.collage { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
 .collage .print { flex: 0 0 51%; max-width: none; margin: 0 -1%; scroll-snap-align: none; }
 .collage .print figcaption { padding-bottom: 1.25rem; }
 .collage .print:nth-child(1) { --r: -5deg; }
@@ -921,9 +921,9 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .collage .print:nth-child(5) { --r: -2deg; translate: 0 0.5rem; z-index: 2; }
 .collage .print:nth-child(6) { --r: 5deg; translate: 0 1rem; z-index: 3; }
 .collage .print:hover { z-index: 50; }
-.collage + .chapter-links { margin-top: calc(var(--space-5) + 1rem); }
 @media (max-width: 47.99rem) { .collage .print img { aspect-ratio: 4 / 3; } }  /* one shape, so the pairs line up and no caption is covered */
 @media (min-width: 48rem) {
+  .collage { margin-bottom: 4.5rem; }  /* the lower prints hang below their row, so the section keeps its space */
   .collage .print { flex-basis: 28.5%; margin: 0 -1% -1.5rem; }
   .collage .print--wide { flex-basis: 37%; }
   .collage .print:nth-child(-n + 3) { flex-basis: 34.5%; }  /* the top row is three wide prints, a little narrower so they fit */
