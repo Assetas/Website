@@ -1,4 +1,4 @@
-/* Card rails: a single scrolling row with arrows above. The markup works without
+/* Card rails: a single scrolling row with arrows above, or with tabs alone (/careers). The markup works without
    this script (the row still scrolls, and swipes on touch); the script adds the arrow
    buttons, tabs that name each slide ([data-rail-to]), the left and right arrow keys while the row has focus, and dragging the row
    with a mouse (a grab cursor; it snaps to a card on release, and a drag doesn't count
@@ -16,7 +16,7 @@
     var controls = rail.querySelector(".rail-controls");
     var prev = rail.querySelector('[data-rail="prev"]');
     var next = rail.querySelector('[data-rail="next"]');
-    if (!track || !prev || !next) return;
+    if (!track) return;
 
     function step() {
       var first = track.firstElementChild;
@@ -30,8 +30,8 @@
       var overflows = max > 2;
       if (controls) controls.hidden = !overflows;
       track.classList.toggle("is-draggable", overflows);
-      prev.disabled = track.scrollLeft <= 1;
-      next.disabled = track.scrollLeft >= max - 1;
+      if (prev) prev.disabled = track.scrollLeft <= 1;
+      if (next) next.disabled = track.scrollLeft >= max - 1;
       // Tabs that name each slide ([data-rail-to], home client quotes): mark the one in view
       var current = Math.round(track.scrollLeft / step());
       Array.prototype.forEach.call(track.children, function (slide, i) { slide.classList.toggle("is-current", i === current); });
@@ -59,8 +59,8 @@
 
     // A manual step restarts the auto-advance clock (set below when data-rail-auto is on), so the two never stack
     var restart = function () {};
-    prev.addEventListener("click", function () { go(-1); restart(); });
-    next.addEventListener("click", function () { go(1); restart(); });
+    if (prev) prev.addEventListener("click", function () { go(-1); restart(); });
+    if (next) next.addEventListener("click", function () { go(1); restart(); });
 
     // Arrow keys move one card at a time while the row (or a link in it) has focus
     track.addEventListener("keydown", function (e) {

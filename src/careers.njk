@@ -5,61 +5,24 @@ description: "Work at Assetas on field software, emissions, and asset data that 
 permalink: /careers.html
 pageClass: page--spacious
 jobnote: true
+rail: true
 ---
 {#- Careers (Home system, Company links in the footer): for people who'd like to work here, while no role is posted.
     Laid out after zapier.com/jobs, in the site's own styles. It shares themes with /about: clients, hard problems, more
     energy with less pollution. The photos are real ones of the team and its work, in img/about/team/.
-    Order: white hero (.hero--join: the headline run and the button to the note, beside a team photo); who we look for,
-    on the page's one gray band (.photo-rows: a photo beside each trait, sides alternating); why the work matters
-    (decoupling, beside the .decouple graph); how we work (.print-cards on the tinted gradient, .section--wash); have fun
-    (.photo-row, three photos); and the note (#write: .job-note, a legal pad, the page's one amber block, beside a print
-    of the team). jobnote.js opens the note in the visitor's own email, addressed to careers@assetas.com; the site stores
-    and sends nothing. No closing band: the note is the call to action, and the hero has a button to it.
-    When a role opens: change the H1's span and the description, and list the roles above the note. -#}
-<section class="hero hero--light hero--join">
-  <div class="container hero-split">
-    <div>
-      <h1 class="headline-run">Hard problems, always open. <span><span>No posted roles today.</span> <span>Write to us anyway.</span></span></h1>
-      <p><a class="button" href="#write">Write to us</a></p>
-    </div>
-    <figure class="photo-card photo-card--wide"><img fetchpriority="high" src="/static/img/about/team/golf-grand-junction.webp" srcset="/static/img/about/team/golf-grand-junction-800.webp 800w, /static/img/about/team/golf-grand-junction.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 600px" width="1200" height="900" alt="Four people from the Assetas team smiling on a golf course below red rock cliffs"><figcaption>Golf tournament, Grand Junction, Colorado</figcaption></figure>
-  </div>
-</section>
-
-<section class="section section--surface">
-  <div class="container photo-rows">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">We look for people who like to solve problems.</h2>
-      <p class="chapter-links"><a class="text-action" href="/about">Read our story</a></p>
-    </div>
-    <div class="split">
-      <div>
-        <h3 class="headline-run">You'd rather see the site.</h3>
-        <p>Software for crews gets better once you've stood where they work.</p>
-      </div>
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/scanner-setup.webp" srcset="/static/img/about/team/scanner-setup-800.webp 800w, /static/img/about/team/scanner-setup.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 600px" width="1200" height="900" alt="A person setting up a handheld scanner at a maintenance shop bench"><figcaption>Setting up a handheld scanner</figcaption></figure>
-    </div>
-    <div class="split">
-      <div>
-        <h3 class="headline-run">You start with the problem.</h3>
-        <p>You find the cause, then build the fix. Some days that takes wire strippers.</p>
-      </div>
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/water-mission-wiring.webp" srcset="/static/img/about/team/water-mission-wiring-800.webp 800w, /static/img/about/team/water-mission-wiring.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 600px" width="1200" height="900" alt="Hands stripping a wire beside an open field device with a solar panel and antenna"><figcaption>Wiring a field device for Water Mission</figcaption></figure>
-    </div>
-    <div class="split">
-      <div>
-        <h3 class="headline-run">You put the client first.</h3>
-        <p>You teach it, support it, and stay until it works for the crew.</p>
-      </div>
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/ldar-training.webp" srcset="/static/img/about/team/ldar-training-800.webp 800w, /static/img/about/team/ldar-training.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 600px" width="1200" height="900" alt="A trainer at a projector screen in front of a room of people with laptops"><figcaption>Leak detection training</figcaption></figure>
-    </div>
-    <div class="split">
-      <div>
-        <h3 class="headline-run">You speak up, and you listen.</h3>
-        <p>Good ideas come from every seat at the table.</p>
-      </div>
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/denver-office.webp" srcset="/static/img/about/team/denver-office-800.webp 800w, /static/img/about/team/denver-office.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 600px" width="1200" height="900" alt="Four people talking around a table of laptops in a brick-walled office"><figcaption>Our office in Denver, Colorado</figcaption></figure>
-    </div>
+    Order: white hero (.hero--join: the headline run, on the fun scale /about explains, and one line on what
+    we build, over a tilted wave whose tints change slowly); why the work matters (decoupling, beside the .decouple
+    graph); how we work (.bento--fills on the tinted gradient, .section--wash); who we look for (the case rail,
+    .rail--cases, a photo card per trait: tabs, swipe, drag, and keys move it, with no arrow buttons); have fun, on the
+    page's one gray band (.collage, six prints in two scattered rows); and the note (#write: .job-note, a legal pad, the page's one amber block, at 60% beside its
+    head). jobnote.js opens the note in the visitor's own email, addressed to careers@assetas.com; the site stores
+    and sends nothing. No closing band: the note is the call to action.
+    When a role opens: change the description and the note's first line, and list the roles above the note. -#}
+<section class="hero hero--light hero--join" data-loop>
+  {% include "partials/hero-tide.njk" %}
+  <div class="container">
+    <h1 class="headline-run">Type 2 fun people only. <span><span>Hard while it lasts.</span> <span>Better in hindsight.</span></span></h1>
+    <p class="lead">We build software for the crews who run oil and gas sites, water systems, and military bases.</p>
   </div>
 </section>
 
@@ -72,7 +35,7 @@ jobnote: true
     <div>
       <h2 class="headline-run">Growth and emissions can decouple.</h2>
       <p>Economic growth has long come with more CO₂. A 2024 study finds that link weakening.</p>
-      <p>In 49 countries, the United States among them, emissions per person now fall as the economy grows. The other 115 aren't there yet. That's work worth doing.</p>
+      <p>In 49 countries, the United States among them, emissions per person now fall as the economy grows. The other 115 aren't there yet. Our part is helping clients produce more and pollute less.</p>
       <p class="chapter-links"><a class="text-action text-action--doc" href="https://www.nature.com/articles/s41598-024-71101-2">Read the study in Scientific Reports&nbsp;&#8599;</a><a class="text-action" href="/platform">See what we build</a></p>
     </div>
     <figure class="decouple" data-play-once>
@@ -100,44 +63,85 @@ jobnote: true
     <div class="section-head section-head--run">
       <h2 class="headline-run">How we work.</h2>
     </div>
-    <ul class="print-cards" role="list">
-      <li class="print print--card"><figure>
-        <div class="print-face"><span class="print-icon" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span><h3>Clients, not customers</h3></div>
-        <figcaption>We learn the site, solve the problem, and stay long after the sale.</figcaption>
-      </figure></li>
-      <li class="print print--card"><figure>
-        <div class="print-face"><span class="print-icon" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})" aria-hidden="true"></span><h3>Hard problems first</h3></div>
-        <figcaption>No signal, new rules, old records. That's where we're useful.</figcaption>
-      </figure></li>
-      <li class="print print--card"><figure>
-        <div class="print-face"><span class="print-icon" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})" aria-hidden="true"></span><h3>Cleaner and more productive</h3></div>
-        <figcaption>A well-run asset produces more and leaks less.</figcaption>
-      </figure></li>
+    <ul class="bento bento--fills" role="list">
+      <li class="bento-card" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})">
+        <span class="bento-icon" aria-hidden="true"></span>
+        <h3>Clients, not customers</h3>
+        <p>We learn the context, solve the problem, and stay engaged.</p>
+      </li>
+      <li class="bento-card" style="--icon: url({{ '/static/img/icons/equipment.svg' | url }})">
+        <span class="bento-icon" aria-hidden="true"></span>
+        <h3>Do the hardest thing first</h3>
+        <p>Take on the part everyone puts off. The rest gets easier.</p>
+      </li>
+      <li class="bento-card" style="--icon: url({{ '/static/img/icons/pollution.svg' | url }})">
+        <span class="bento-icon" aria-hidden="true"></span>
+        <h3>One coherent view</h3>
+        <p>Energy, economic progress, and less tailpipe pollution, all at the same time.</p>
+      </li>
     </ul>
+    <p class="chapter-links"><a class="text-action" href="/about">Read our story</a></p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
+    <div class="rail rail--cases" role="group" aria-label="Who we look for">
+      <div class="rail-cases-head">
+        <div class="section-head section-head--run section-head--flush">
+          <h2 class="headline-run">We look for people who like to solve problems.</h2>
+        </div>
+      </div>
+      <ol class="case-tabs">
+        <li><a href="#trait-site" data-rail-to="0"><b>On site</b></a></li>
+        <li><a href="#trait-cause" data-rail-to="1"><b>The cause</b></a></li>
+        <li><a href="#trait-teach" data-rail-to="2"><b>Training</b></a></li>
+        <li><a href="#trait-team" data-rail-to="3"><b>Team</b></a></li>
+      </ol>
+      <ul class="rail-track" tabindex="0">
+        <li class="case-slide" id="trait-site">
+          <div class="case-copy"><h3>You'd rather see the site</h3><p>Software for crews gets better once you've stood where they work.</p></div>
+          <figure class="photo-card case-photo"><img loading="lazy" src="/static/img/about/team/scanner-setup.webp" srcset="/static/img/about/team/scanner-setup-800.webp 800w, /static/img/about/team/scanner-setup.webp 1200w" sizes="(max-width: 43.9rem) 82vw, 576px" width="1200" height="900" alt="A person setting up a handheld scanner at a maintenance shop bench"><figcaption>Setting up a handheld scanner</figcaption></figure>
+        </li>
+        <li class="case-slide" id="trait-cause">
+          <div class="case-copy"><h3>You find the cause</h3><p>Then you build the fix. Some days that takes wire strippers.</p></div>
+          <figure class="photo-card case-photo"><img loading="lazy" src="/static/img/about/team/water-mission-wiring.webp" srcset="/static/img/about/team/water-mission-wiring-800.webp 800w, /static/img/about/team/water-mission-wiring.webp 1200w" sizes="(max-width: 43.9rem) 82vw, 576px" width="1200" height="900" alt="Hands stripping a wire beside an open field device with a solar panel and antenna"><figcaption>Wiring a field device for Water Mission</figcaption></figure>
+        </li>
+        <li class="case-slide" id="trait-teach">
+          <div class="case-copy"><h3>You can teach it</h3><p>You show a room of operators how it works, then stay for the questions.</p></div>
+          <figure class="photo-card case-photo"><img loading="lazy" src="/static/img/about/team/ldar-training.webp" srcset="/static/img/about/team/ldar-training-800.webp 800w, /static/img/about/team/ldar-training.webp 1200w" sizes="(max-width: 43.9rem) 82vw, 576px" width="1200" height="900" alt="A trainer at a projector screen in front of a room of people with laptops"><figcaption>Leak detection training</figcaption></figure>
+        </li>
+        <li class="case-slide" id="trait-team">
+          <div class="case-copy"><h3>You speak up, and you listen</h3><p>Good ideas come from every seat at the table.</p></div>
+          <figure class="photo-card case-photo"><img loading="lazy" src="/static/img/about/team/denver-office.webp" srcset="/static/img/about/team/denver-office-800.webp 800w, /static/img/about/team/denver-office.webp 1200w" sizes="(max-width: 43.9rem) 82vw, 576px" width="1200" height="900" alt="Four people talking around a table of laptops in a brick-walled office"><figcaption>Our office in Denver, Colorado</figcaption></figure>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--surface">
+  <div class="container">
     <div class="section-head section-head--run">
       <h2 class="headline-run">And have fun. <span>Good company helps with hard problems.</span></h2>
     </div>
-    <div class="photo-row">
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/roam/napa-valley.webp" srcset="/static/img/about/roam/napa-valley-800.webp 800w, /static/img/about/roam/napa-valley.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 540px" width="1200" height="675" alt="Four people from the team smiling at a restaurant table on a garden patio"><figcaption>Dinner in Napa Valley, California</figcaption></figure>
-      <figure class="photo-card photo-card--wide"><img loading="lazy" src="/static/img/about/team/charleston-flight.webp" srcset="/static/img/about/team/charleston-flight-800.webp 800w, /static/img/about/team/charleston-flight.webp 1200w" sizes="(max-width: 47.99rem) 92vw, 400px" width="1200" height="900" alt="A person in a headset flying a small plane over coastal marsh"><figcaption>Over the coast near Charleston, South Carolina</figcaption></figure>
-      <figure class="photo-card photo-card--wide"><img src="/static/img/about/sailing-day.webp" width="700" height="525" alt="View from a sailboat across a lake toward mountains" loading="lazy"><figcaption>Assetas Sailing Day</figcaption></figure>
-    </div>
+    <ul class="collage" role="list">
+      <li class="print print--wide"><figure><img src="/static/img/about/roam/napa-valley-800.webp" width="800" height="450" alt="Four people from the team smiling at a restaurant table on a garden patio" loading="lazy"><figcaption>Dinner in Napa Valley, California</figcaption></figure></li>
+      <li class="print print--wide"><figure><img src="/static/img/about/team/cockpit-800.webp" width="800" height="600" alt="Two people smiling back from the pilots' seats in the cockpit of a large plane" loading="lazy"><figcaption>In the cockpit</figcaption></figure></li>
+      <li class="print print--wide"><figure><img src="/static/img/about/team/golf-grand-junction-800.webp" width="800" height="600" alt="Four people from the Assetas team smiling on a golf course below red rock cliffs" loading="lazy"><figcaption>Golf tournament, Grand Junction, Colorado</figcaption></figure></li>
+      <li class="print"><figure><img src="/static/img/about/sailing-day.webp" width="700" height="525" alt="View from a sailboat across a lake toward mountains" loading="lazy"><figcaption>Assetas Sailing Day</figcaption></figure></li>
+      <li class="print print--wide"><figure><img src="/static/img/about/team/name-in-lights-800.webp" width="800" height="600" alt="The Assetas name in lights across the wall of a dark event hall, above people at a balcony rail" loading="lazy"><figcaption>Our name in lights</figcaption></figure></li>
+      <li class="print print--wide"><figure><img src="/static/img/about/team/charleston-demo-800.webp" width="800" height="600" alt="Four people looking over a water tank rigged with meters, beside an open case of sensors" loading="lazy"><figcaption>Sensor demo, Charleston, South Carolina</figcaption></figure></li>
+    </ul>
     <p class="chapter-links"><a class="text-action" href="/about#leak-hunt">Play our leak hunt game</a></p>
   </div>
 </section>
 
 <section class="section" id="write">
-  <div class="container split split--top">
+  <div class="container split split--top split--narrow">
     <div>
       <h2 class="headline-run">Write your own job description. <span>Start with the problem.</span></h2>
-      <p>Fill in the note and it opens in your email, ready to send. Attach a resume if you have one.</p>
-      <p>Prefer a blank page? Write to <a class="text-link" href="mailto:careers@assetas.com?subject=Assetas%20-%20Careers%20Inquiry">careers@assetas.com</a>.</p>
-      <div class="print print--pinned"><figure><img src="/static/img/about/annual-retreat.webp" width="700" height="933" alt="The team standing at a distillery tasting bar" loading="lazy"><figcaption>Annual Retreat, Breckenridge, Colorado</figcaption></figure></div>
+      <p>No roles are posted today. If this sounds like you, tell us what you'd work on. Fill in the note and it opens in your email, ready to send. Attach a resume if you have one.</p>
     </div>
     {#- The note: without JavaScript the browser itself mails the named fields as plain text. jobnote.js writes them
         out as sentences instead, and adds "Copy the note" for a visitor whose browser has no email app. -#}

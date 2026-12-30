@@ -803,16 +803,34 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Top-aligned split and small print */
 .split--top { align-items: start; }
 @media (min-width: 48rem) { .split--third { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); } }  /* a third for the head, two thirds for a screen (/documents click-through) */
+@media (min-width: 48rem) { .split--narrow { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }  /* 40% for the head, 60% for a form (/careers note) */
 .small-print { font-size: var(--text-small); }
 
 /* Team hero (/about, over .hero--light): the headline run centered over the prints (.prints). */
 .hero--team { text-align: center; }
 .hero.hero--team .headline-run { margin-inline: auto; }  /* more specific than the shared hero run, which sets margin */
-/* Join hero (/careers, over .hero--light, .hero-split): the headline run and the one hero button on the site, beside a team photo */
+/* Join hero (/careers, over .hero--light): the headline run and one line, over the /api hero's tinted wave (.hero-tide,
+   partials/hero-tide.njk) tilted up to the right. The bands drift in opposite directions, one period in 60 s and 80 s,
+   while their tints change on a 32 s cycle: blue to amber and back, always through ice so the two never blend to
+   gray-green. Tints stay light enough for the headline. The hero takes data-loop for the pause button (bottom right);
+   paused offscreen; still with reduced motion or without JS. */
+.hero.hero--join { display: grid; align-items: center; min-height: 24rem; padding-block: var(--space-section-lg); }
+.hero--join .hero-tide { inset: -45% -12%; width: 124%; height: 190%; transform: rotate(-9deg); }
+.hero--join:has(> .loop-toggle) .tide-band--a { animation: tide 60s linear infinite; }
+.hero--join:has(> .loop-toggle) .tide-band--b { animation: tide 80s linear infinite reverse; }
+.hero--join:has(> .loop-toggle) :is(.tide-blue, .tide-amber, .tide-steel, .tide-cyan) { animation: tide-tint 32s ease-in-out infinite; }
+.hero--join:has(> .loop-toggle) .tide-amber { animation-delay: -16s; }  /* half a cycle apart, so blue and amber trade places */
+.hero--join:has(> .loop-toggle) .tide-steel { animation-delay: -5s; }
+.hero--join:has(> .loop-toggle) .tide-cyan { animation-delay: -11s; }
+.hero--join:is(.is-paused, .is-offscreen) :is(.tide-band, stop) { animation-play-state: paused; }
+.hero--join .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+@keyframes tide-tint {
+  0%, 100% { stop-color: color-mix(in oklab, var(--color-brand) 26%, var(--color-bg)); }
+  25%, 75% { stop-color: var(--color-surface); }
+  50% { stop-color: color-mix(in oklab, var(--color-amber) 32%, var(--color-bg)); }
+}
+.hero--join .lead { max-width: 34rem; text-wrap: balance; }
 .hero--join .headline-run span span { display: inline-block; }  /* a follow-on of two short sentences breaks between them */
-.hero--join .button { margin-top: var(--space-2); }
-.hero.hero--join .button { background: var(--color-button); border-color: var(--color-button); color: var(--color-button-text); }  /* blue on white, not the navy heroes' amber */
-.hero.hero--join .button:hover { background: var(--color-button-hover); border-color: var(--color-button-hover); }
 /* Photo card (/about, case studies): one real photo as a print, cropped to 4:5 with rounded corners, a soft shadow and its caption
    on a scrim at the foot. Stands alone beside text (in a .split, at most 30rem wide). */
 .photo-card { position: relative; margin: 0; border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 4 / 5; }
@@ -851,12 +869,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (max-width: 63.99rem) { .decouple text { font-size: 23px; } }  /* phones and tablets draw the graph smaller, so its words grow */
 @media (max-width: 22.99rem) { .decouple text { font-size: 27px; } .decouple .decouple-label--gap { transform: translate(6px, 18px); } }  /* clear of the GDP line */
 
-/* Photo rows (/careers): a heading and a line beside a wide photo, one row per point, the photo's side alternating from 48rem.
-   Photo row (.photo-row, /careers): photo cards side by side in one row. A photo card also leads a point in .feature-runs (/about). */
-.photo-rows > .split > .photo-card { max-width: none; }
-@media (min-width: 48rem) { .photo-rows > .split { gap: var(--space-5); } .photo-rows > .split:nth-of-type(odd) > .photo-card { order: -1; } }
-.photo-row { display: grid; gap: var(--space-3); }
-@media (min-width: 48rem) { .photo-row { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* A photo card also leads a point in .feature-runs (/about). */
 .feature-runs > li > .photo-card { margin-bottom: var(--space-2); }
 
 /* Prints (/about hero, prints.js): the team's photos as square prints with a white paper border and the caption
@@ -895,30 +908,51 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .prints-table.is-dealt .print:hover, .prints-table.is-dealt .print:focus-within { z-index: 50; }
 }
 @media (prefers-reduced-motion: reduce) { .print { transition: none; } .print:hover, .print:focus-within { transform: rotate(var(--r)); } }
-
-/* Print cards (/careers "How we work"): three large prints side by side, each a square of navy, steel blue or brand blue
-   with a faint grid, an amber icon at the top and its title in white at the foot; the sentence is written on the paper
-   below. The title scales with the print (cqi). On phones they stack, the squares cut to 3:2. */
-.print-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-.print--card { max-width: none; margin: 0; }
-.print--card:hover { transform: rotate(0deg) scale(1.03); }
-.print--card figure { container-type: inline-size; display: flex; flex-direction: column; height: 100%; }
-.print-face { --face: var(--color-dark); display: flex; flex-direction: column; justify-content: space-between; gap: var(--space-2); aspect-ratio: 3 / 2; padding: 8cqi; color: var(--color-on-fill);
-  background: linear-gradient(var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), linear-gradient(90deg, var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), var(--face); }
-.print--card:nth-child(3n + 2) .print-face { --face: var(--color-brand-muted); }
-.print--card:nth-child(3n + 3) .print-face { --face: var(--color-brand-deep); }
-.print-icon { width: 3.25rem; height: 3.25rem; background: var(--color-amber); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
-.print-face h3 { margin: 0; color: inherit; font-size: clamp(1.25rem, 9.5cqi, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
-.print--card figcaption { padding: var(--space-2) 0.4rem var(--space-3); font-size: var(--text-small); line-height: 1.5; color: var(--color-body); }
+/* Collage (/careers "And have fun."): six prints scattered in two overlapping rows, three wide ones, then a square one and two wide;
+   three rows of two on phones. Always the same six and no script: each is turned (--r) and nudged (translate) by
+   position. Pointing at one lifts it, as in .prints. */
+.collage { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; }
+.collage .print { flex: 0 0 51%; max-width: none; margin: 0 -1%; scroll-snap-align: none; }
+.collage .print figcaption { padding-bottom: 1.25rem; }
+.collage .print:nth-child(1) { --r: -5deg; }
+.collage .print:nth-child(2) { --r: 4deg; translate: 0 1rem; z-index: 1; }
+.collage .print:nth-child(3) { --r: 3deg; translate: 0 0.75rem; z-index: 2; }
+.collage .print:nth-child(4) { --r: -4deg; translate: 0 0.5rem; z-index: 1; }
+.collage .print:nth-child(5) { --r: -2deg; translate: 0 0.5rem; z-index: 2; }
+.collage .print:nth-child(6) { --r: 5deg; translate: 0 1rem; z-index: 3; }
+.collage .print:hover { z-index: 50; }
+.collage + .chapter-links { margin-top: calc(var(--space-5) + 1rem); }
+@media (max-width: 47.99rem) { .collage .print img { aspect-ratio: 4 / 3; } }  /* one shape, so the pairs line up and no caption is covered */
 @media (min-width: 48rem) {
-  .print-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .print-face { aspect-ratio: 1; }
+  .collage .print { flex-basis: 28.5%; margin: 0 -1% -1.5rem; }
+  .collage .print--wide { flex-basis: 37%; }
+  .collage .print:nth-child(-n + 3) { flex-basis: 34.5%; }  /* the top row is three wide prints, a little narrower so they fit */
+  .collage .print:nth-child(2) { translate: 0 2.25rem; }
+  .collage .print:nth-child(3) { translate: 0 -0.5rem; }
+  .collage .print:nth-child(4) { translate: 0 1.5rem; }
+  .collage .print:nth-child(5) { translate: 0 3rem; }
+  .collage .print:nth-child(6) { translate: 0 0.75rem; }
 }
-@media (prefers-reduced-motion: reduce) { .print--card:hover { transform: rotate(var(--r)); } }
 
-/* One print on its own, beside the job note (/careers); left out on phones, so the note follows its head */
-.print--pinned { max-width: 17rem; margin: var(--space-4) 0 0 var(--space-2); }
-@media (max-width: 47.99rem) { .print--pinned { display: none; } }
+/* Filled bento (/careers "How we work"): three .bento-cards on navy, steel blue and brand blue graph paper, with an amber
+   icon at the top and the title and sentence in white at the foot. From 48rem the first card spans two columns, above
+   the others, and from 64rem two rows as well, with the others stacked beside it; its icon is drawn again, large and
+   faint, running off the corner. */
+.bento--fills .bento-card { --face: var(--color-dark); position: relative; min-height: 15rem; border: 0; color: var(--color-on-fill);
+  background: linear-gradient(var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), linear-gradient(90deg, var(--color-grid-fine) 1px, transparent 1px) 0 0 / var(--grid-minor) var(--grid-minor), var(--face); }
+.bento--fills .bento-card:nth-child(2) { --face: var(--color-brand-muted); }
+.bento--fills .bento-card:nth-child(3) { --face: var(--color-brand-deep); }
+.bento-icon { width: 3rem; height: 3rem; margin-bottom: auto; background: var(--color-amber); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.bento--fills h3 { margin-top: var(--space-3); color: inherit; }
+.bento--fills .bento-card > p { margin: 0; max-width: 28rem; }
+@media (min-width: 48rem) {
+  .bento--fills .bento-card:first-child { grid-area: span 2 / span 2; padding: var(--space-4); }
+  .bento--fills .bento-card:first-child .bento-icon { width: 4rem; height: 4rem; }
+  .bento--fills .bento-card:first-child h3 { font-size: var(--text-h3); }
+  .bento--fills .bento-card:first-child > p { font-size: var(--text-lead); }
+  .bento--fills .bento-card:first-child::after { content: ""; position: absolute; right: -4rem; top: -3rem; width: 26rem; height: 26rem; background: var(--color-on-fill-tint); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; pointer-events: none; }
+}
+
 
 /* Job note (/careers #write, jobnote.js): a legal pad, and the page's one soft amber block: a margin rule on the left
    and a note to careers@assetas.com with blanks to fill. --rule is the pad's line height. Each blank is a field with only
@@ -5254,6 +5288,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-copy p { margin: 0; line-height: 1.5; color: var(--color-muted); }
 .case-art { display: grid; place-items: start center; min-height: 18rem; padding: var(--space-4); background: var(--color-section-alt); }
 .case-art :is(img, .drawn) { width: 100%; max-width: 28rem; height: auto; border-radius: var(--radius); }
+.case-slide > .case-photo { max-width: none; width: 100%; aspect-ratio: 3 / 2; border-radius: 0; }  /* a captioned photo in place of the art, edge to edge (/careers) */
 .case-copy p + p { margin-top: var(--space-2); }  /* the problem, then what Assetas does about it (/industry) */
 /* Outcomes panel (/industry sectors): the client figures in place of the art, in a row (stacked on phones), then their
    source and the link to the sector's page, top-aligned in the soft amber panel so every slide's figures start level. */
