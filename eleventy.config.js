@@ -1,6 +1,7 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import site from "./src/_data/site.js";
 import { minifyDir } from "./tools/minify-css.mjs";
@@ -23,6 +24,25 @@ export default function (eleventyConfig) {
   // output folder: a second server started with --output would otherwise rewrite _site's CSS while the first is still
   // copying it, which leaves a corrupt file that browsers stop reading partway through.
   eleventyConfig.on("eleventy.after", ({ directories }) => { minifyDir(join(directories.output, "static/css")); });
+
+  // Version tags: every link to a stylesheet or script in static/ gets ?v=<hash of the file>, so a page never runs with an
+  // older copy the browser saved (GitHub Pages lets browsers keep files for 10 minutes). The tag changes only when
+  // the file does. It is added here, so templates write the plain path. A file that doesn't exist gets no tag, and
+  // the check reports it.
+  const versions = new Map();
+  eleventyConfig.on("eleventy.before", () => versions.clear());
+  const version = (file) => {
+    if (!versions.has(file)) {
+      const source = `src/static/${file}`;
+      versions.set(file, existsSync(source) ? createHash("sha256").update(readFileSync(source)).digest("hex").slice(0, 8) : "");
+    }
+    return versions.get(file);
+  };
+  eleventyConfig.addTransform("version-tags", function (content) {
+    if (!(this.page.outputPath || "").endsWith(".html")) return content;
+    return content.replace(/(<(?:link|script)\b[^>]*?\s(?:href|src)="[^"?]*\/static\/)((?:css|js)\/[^"?]+\.(?:css|js))"/g, (tag, before, file) =>
+      version(file) ? `${before}${file}?v=${version(file)}"` : tag);
+  });
 
   // Sitemap <lastmod>: the date of the last commit that touched the page's template (YYYY-MM-DD), or ""
   // for a file not yet committed. Needs full history: deploy.yml checks out with fetch-depth: 0, else
