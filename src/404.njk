@@ -5,13 +5,15 @@ description: "There's no page at this address. It may have moved, or the link ha
 permalink: /404.html
 sitemap: false
 noindex: true
+needles: true
 ---
 {#- GitHub Pages serves this for any URL that doesn't exist, at that URL. The script below runs before
     the page draws: it forwards near misses (wrong case, a trailing slash, dashes or underscores in the
     slug) to the real page, since Pages URLs are case-sensitive, and old addresses to the page that
     replaced them (_data/moved.json, old to new; add only clear matches). Then it fills in the requested
     path and up to three closest pages. Without it, the page still works: the ticket reads "This address" and
-    the directory is there. The hero trace plays once in CSS ("404 page" in main.css). -#}
+    the directory is there. The hero's needles point down at the matches, or at the
+    cursor (static/js/needles.js, "404 page" in main.css). -#}
 <script>
 (() => {
   const prefix = "{{ '/' | url }}";                         // "/Website/" on the preview, "/" live
@@ -108,30 +110,10 @@ noindex: true
 })();
 </script>
 
-<section class="hero hero--signal">
+<section class="hero hero--needles">
+  <canvas class="needles-canvas" aria-hidden="true"></canvas>
   <div class="container">
     <h1 class="headline-run">This page isn't here. <span>The closest matches are below.</span></h1>
-  </div>
-  {#- Decorative: a sensor feed that spikes and drops out, then a dashed line where readings should be. -#}
-  <div class="signal" aria-hidden="true">
-    <div class="container signal-labels">
-      <span class="signal-tag">PT-404 · page feed</span>
-      <span class="signal-readout">No signal</span>
-    </div>
-    <div class="signal-plot">
-      <svg class="signal-trace" viewBox="0 0 1200 100" preserveAspectRatio="none" focusable="false">
-        <defs>
-          <linearGradient id="signal-fade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-opacity="0.15"/>
-            <stop offset="0.5" stop-opacity="0.6"/>
-            <stop offset="0.66" stop-opacity="1"/>
-          </linearGradient>
-        </defs>
-        <path class="signal-live" stroke="url(#signal-fade)" d="M0 55 L70 55 L78 50 L86 58 L94 55 L180 55 L188 48 L196 60 L204 55 L320 55 L328 51 L336 57 L344 55 L470 55 L478 46 L486 62 L494 55 L600 55 L608 50 L616 58 L624 55 L700 55 L708 40 L716 66 L724 12 L732 92 L740 30 L748 76 L756 46 L764 62 L772 58 L780 80 L790 80"/>
-        <path class="signal-lost" d="M790 80 H1200"/>
-      </svg>
-      <span class="signal-dot"></span>
-    </div>
   </div>
 </section>
 

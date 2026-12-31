@@ -35,7 +35,8 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
 - **Color:** white pages, navy header, dark bands and footer, steel blue closing band (home's, `cta.tint`, fades into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
-- **Amber:** about 5% of a page, solid and soft together, placed where the eye should go: the demo button, the ticks, the card arrows, and one soft amber block (`--color-amber-tint`). That block is `.amber-panel` on the list to remember, or a tinted card. One per page at most. The FAQ rows are light gray, with only their plus tile in amber.
+- **Amber:** under 5% of a page, always solid, placed where the eye should go: the demo button, the ticks, and the card arrows. Never a light amber fill behind a block: it reads too bright.
+- **The block to remember:** one per page at most, light gray (`--color-panel`) with the hairline: `.tint-panel` on a list, or a tinted card. On a gray band it is white.
 - **Borders:** every card, panel, and frame has the same 1px `--color-border` hairline. `--color-divider` is for rows inside a card or table. Cards and buttons are flat: shadows are only for the menu, the scrolled header, the cookie prompt, the phone's floating demo button, photo prints, device cut-outs, and popups (`--shadow-pop`).
 - **Buttons:** one `.button`: a `--radius-sm` rectangle with a 1.5px line. Blue on white, amber on navy and blue, `--outline` for the second choice.
 - **Spacing:** cards take `--space-card` padding. Body text is set at `--leading-text`, and nothing is smaller than 12px. That counts the text in a drawing as it shows on a phone, where an SVG shrinks: enlarge its labels in a phone media query, or drop the lesser ones.
@@ -69,6 +70,7 @@ Build a page from these shared styles before you draw anything new. Each looks t
 - `data-play-once` plays an element when it scrolls into view.
 - `data-loop` adds a pause button. Use it on any motion longer than 5 s (WCAG 2.2.2), and never hide the button while something moves.
 - Without JS or with reduced motion, everything shows finished and still.
+- **Cursor gravity** is on five pages, in a different style on each: orbits on `/contact` (`beacon.js`), a dotted check on `/contact-thanks` and a dotted drop on `/water-mission-case-study` (`gravity.js`), needles on the 404 page (`needles.js`), and a bending grid in the closing band of `/pricing` (`bend.js`). Keep it rare: never on a page with a photo or an app screen in the same block, or with a second moving hero.
 
 ## Images and video
 

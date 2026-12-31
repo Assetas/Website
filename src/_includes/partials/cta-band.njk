@@ -9,6 +9,7 @@
     `ribbon: wave` (/security) draws the wave hero's line ribbon there instead, mirrored (needs `wave: true`).
     `grid: true` (/pricing) gives it the navy run hero's field: the navy spotlights, the drafting grid in a pool on
     the right, and the same dim sweep across it, played once as the band comes into view (data-play-once), so no pause button.
+    With `bend: true` on the page as well, the grid sinks toward the cursor (static/js/bend.js).
     `deep: true` (/data-integration) makes the steel blue a little darker.
     `tint: true` (home) darkens the band and fades it into the footer's navy, with a brand blue glow at the top left. -#}
 <section class="cta-band{% if cta.streams %} cta-band--streams{% endif %}{% if cta.ribbon %} cta-band--ribbon{% endif %}{% if cta.ribbon == "wave" %} cta-band--wave{% endif %}{% if cta.grid %} cta-band--grid{% endif %}{% if cta.deep %} cta-band--deep{% endif %}{% if cta.tint %} cta-band--tint{% endif %}"{% if cta.ribbon %} data-loop{% elif cta.grid %} data-play-once{% endif %}>

@@ -1,22 +1,24 @@
-/* Gravity field: a halftone of dots behind the /contact-thanks hero that swells into a check mark: message received.
-   Loaded only on pages with `gravity: true`. Markup: an element with .hero--received and data-loop, holding
+/* Gravity field: a halftone of dots behind a white hero that swells into a picture: a check mark on /contact-thanks
+   (message received), a drop of water on /water-mission-case-study (data-shape="drop").
+   Loaded only on pages with `gravity: true`. Markup: a .hero with data-loop, holding
    <canvas class="gravity-canvas" aria-hidden="true"> and the h1 the drawing keeps clear of.
-   The dots stand on a staggered lattice. Inside the check they are large and blue; around it small and faint,
-   fading out with distance. Once, on load, the check fills in along its stroke. Then a soft ripple leaves its elbow
-   every few seconds, swelling the dots it passes.
+   The dots stand on a staggered lattice. Inside the picture they are large and blue; around it small and faint,
+   fading out with distance. Once, on load, the picture fills in: the check along its stroke, the drop from the bottom
+   up. Then a soft ripple leaves the check's elbow, or the middle of the drop, every few seconds, swelling the dots it
+   passes. A new picture is one more entry in SHAPES.
    Gravity, as in beacon.js: every dot within REACH of the cursor is pulled part of the way toward it on a soft
    spring, more the closer it is, so the field gathers under the cursor with a little lag; close dots grow and warm to
    amber. When the cursor leaves, or a finger lifts, they spring back.
-   From 64rem the field covers the right two-thirds of the hero, clearing around the headline's words, and the check
-   stands in the middle of the right half, above the cards; on narrower screens it sits in the open space under the
+   From 64rem the field covers the right two-thirds of the hero, clearing around the headline's words, and the picture
+   stands in the middle of the right half (above the cards that rise over /contact-thanks); on narrower screens it sits in the open space under the
    headline. Colors come from the brand tokens.
    The ripple never ends, so the hero takes data-loop for a pause button (WCAG 2.2.2). Paused, the ripple stops and the
    dots let go of the cursor; it also holds offscreen or in a background tab. With reduced motion: one still frame,
-   the check finished, no gravity. */
+   the picture finished, no gravity. */
 (function () {
-  var hero = document.querySelector(".hero--received");
-  var canvas = hero && hero.querySelector(".gravity-canvas");
-  if (!canvas || !canvas.getContext) return;
+  var canvas = document.querySelector(".gravity-canvas");
+  var hero = canvas && canvas.closest(".hero");
+  if (!hero || !canvas.getContext) return;
   var ctx = canvas.getContext("2d");
   var title = hero.querySelector("h1");
   var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -26,17 +28,18 @@
   var BRAND = token("--color-brand"), NAVY = token("--color-dark"), AMBER = token("--color-amber");
 
   var REACH = 170, PULL = 0.15;                   // px; share of the way a dot goes at the cursor itself
-  var DRAW = 1.3, PERIOD = 6.5, SPEED = 150;      // s to fill the check in, s between ripples, px a second
+  var DRAW = 1.3, PERIOD = 6.5, SPEED = 150;      // s to fill the picture in, s between ripples, px a second
   var CHECK = [[-0.5, 0.03], [-0.17, 0.36], [0.5, -0.36]];  // the stroke, in units of its width
   var WEIGHT = 0.085;                             // half the stroke's thickness, in the same units
+  var DROP = { r: 0.3, y: 0.18, tip: 0.66 };      // the round part, its center, and the tip's height above it, in units of the drop's height
 
-  var dots = [], width = 0, height = 0, fill = BRAND, elbow = { x: 0, y: 0 };
+  var dots = [], width = 0, height = 0, fill = BRAND, source = { x: 0, y: 0 };
   var clock = 0, last = 0, running = false, pointer = null;
 
   function clamp(v) { return Math.max(0, Math.min(1, v)); }
   function smooth(v) { v = clamp(v); return v * v * (3 - 2 * v); }
 
-  // Distance from a point to the check, and how far along the stroke (0 to 1) its nearest point lies.
+  // Each shape gives the distance from a point to its edge (under 0 inside) and when that point fills in (0 to 1).
   function toCheck(x, y) {
     var best = { d: Infinity, t: 0 }, run = 0, total = 0, i, a, b;
     for (i = 0; i < 2; i++) total += Math.hypot(CHECK[i + 1][0] - CHECK[i][0], CHECK[i + 1][1] - CHECK[i][1]);
@@ -48,8 +51,25 @@
       if (d < best.d) best = { d: d, t: (run + len * k) / total };
       run += len;
     }
+    best.d -= WEIGHT;
     return best;
   }
+  function toDrop(x, y) {
+    var sin = DROP.r / DROP.tip, cos = Math.sqrt(1 - sin * sin);
+    var side = Math.abs(x), down = y - DROP.y + DROP.tip;  // from the tip
+    var along = side * sin + down * cos;                  // along the straight side, which meets the circle at tip * cos
+    var d = along < 0 ? Math.hypot(side, down) : along < DROP.tip * cos ? side * cos - down * sin : Math.hypot(x, y - DROP.y) - DROP.r;
+    // A crescent of smaller dots low on the left: light on the water.
+    var ring = Math.abs(Math.hypot(x, y - DROP.y) - DROP.r * 0.68), turn = Math.atan2(y - DROP.y, -x);  // 0 at the left, up to a quarter turn at the foot
+    var shine = smooth((0.04 - ring) / 0.02) * smooth((turn + 0.35) / 0.3) * smooth((1.45 - turn) / 0.3);
+    return { d: d, t: clamp((DROP.y + DROP.r - y) / (DROP.tip + DROP.r)), shine: shine };
+  }
+  // from: where the ripple starts. blend: the gradient's two ends, navy then blue. cards: whether cards rise over the hero's foot.
+  var SHAPES = {
+    check: { edge: toCheck, from: CHECK[1], blend: [-0.5, 0.3, 0.5, -0.3], size: [0.36, 0.9, 640], cards: true },
+    drop: { edge: toDrop, from: [0, DROP.y], blend: [0, 0.48, 0, -0.35], size: [0.32, 0.84, 460], cards: false }
+  };
+  var shape = SHAPES[canvas.dataset.shape] || SHAPES.check;
 
   function build() {
     var box = hero.getBoundingClientRect(), head = title.getBoundingClientRect();
@@ -60,19 +80,19 @@
 
     var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
     var wide = window.matchMedia("(min-width: 64rem)").matches;
-    var open = height - (window.matchMedia("(min-width: 48rem)").matches ? 10 * rem : 0);  // the cards cover the rest
+    var open = height - (shape.cards && window.matchMedia("(min-width: 48rem)").matches ? 10 * rem : 0);  // the cards cover the rest
     var under = head.bottom - box.top;
     var size, cx, cy;
     if (wide) {
-      size = Math.min(width * 0.36, open * 0.9, 640);
+      size = Math.min(width * shape.size[0], open * shape.size[1], shape.size[2]);
       cx = width * 0.75; cy = open * 0.5;
     } else {
       size = Math.min(width * 0.5, (open - under) * 0.85);
       cx = width * 0.5; cy = under + (open - under) * 0.52;
     }
     var gap = Math.max(9, Math.min(17, size / 27));
-    elbow = { x: cx + CHECK[1][0] * size, y: cy + CHECK[1][1] * size };
-    fill = ctx.createLinearGradient(cx - size / 2, cy + size * 0.3, cx + size / 2, cy - size * 0.3);
+    source = { x: cx + shape.from[0] * size, y: cy + shape.from[1] * size };
+    fill = ctx.createLinearGradient(cx + shape.blend[0] * size, cy + shape.blend[1] * size, cx + shape.blend[2] * size, cy + shape.blend[3] * size);
     fill.addColorStop(0, NAVY); fill.addColorStop(0.75, BRAND);
 
     // The headline's lines, as wide as their words.
@@ -91,16 +111,16 @@
     var row = 0, fade = wide ? size * 0.95 : size * 0.75;
     for (var y = gap / 2; y < height; y += gap * 0.866, row++) {
       for (var x = row % 2 ? gap : gap / 2; x < width; x += gap) {
-        var hit = toCheck((x - cx) / size, (y - cy) / size);
-        var mark = smooth((WEIGHT + 0.028 - hit.d) / 0.056);
-        // The faint field thins out away from the check, and keeps clear of the headline.
-        var veil = 1 - smooth(hit.d * size / fade) * (wide ? 0.55 : 1);
+        var hit = shape.edge((x - cx) / size, (y - cy) / size);
+        var mark = smooth((0.028 - hit.d) / 0.056) * (1 - (hit.shine || 0) * 0.5);
+        // The faint field thins out away from the picture, and keeps clear of the headline.
+        var veil = 1 - smooth((hit.d + WEIGHT) * size / fade) * (wide ? 0.55 : 1);
         veil *= wide ? smooth((x - width / 3) / (width * 0.16)) * smooth((toWords(x, y) - 6) / 44) : smooth((y - under - gap) / (gap * 4));
-        veil *= smooth((height - y) / (wide ? 170 : 50));  // no hard edge at the hero's foot, between the cards
+        veil *= smooth((height - y) / (wide ? 170 : 50));  // no hard edge at the hero's foot
         if (veil < 0.04 && mark < 0.04) continue;
         dots.push({
           x: x, y: y, t: hit.t, mark: mark, veil: veil,
-          base: gap * 0.1, full: gap * 0.43, from: Math.hypot(x - elbow.x, y - elbow.y),
+          base: gap * 0.1, full: gap * 0.43, from: Math.hypot(x - source.x, y - source.y),
           ox: 0, oy: 0, vx: 0, vy: 0, heat: 0, r: 0
         });
       }
@@ -156,7 +176,7 @@
       ctx.fill();
     }
 
-    // The check.
+    // The picture.
     ctx.globalAlpha = 1;
     ctx.fillStyle = fill;
     ctx.beginPath();

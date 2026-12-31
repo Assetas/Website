@@ -4,14 +4,17 @@ title: "Water Mission Case Study: Water System Assets | Assetas"
 description: "How Water Mission tracks safe-water systems in 57 countries on one asset registry, with each system's status, maintenance, and history."
 permalink: /water-mission-case-study.html
 pageClass: page--spacious
+gravity: true
 cta:
   heading: "See every system's status on one registry."
   text: "Thirty minutes on your sites and their condition."
 ---
 {#- Client story (Home system, outside the menus; linked from the story quotes, /infrastructure, and the /platform
     case slide). Everything here is already published: the figures, quote, and wording as on /platform and
-    /infrastructure, and the video as on /assets. Keep them in step. -#}
-<section class="hero hero--light">
+    /infrastructure, and the video as on /assets. Keep them in step.
+    The hero draws a drop of water in halftone dots (static/js/gravity.js). -#}
+<section class="hero hero--light hero--drop" data-loop>
+  <canvas class="gravity-canvas" data-shape="drop" aria-hidden="true"></canvas>
   <div class="container">
     <h1 class="headline-run">Every water system's status, in real time. <span>Water Mission's safe-water systems in 57 countries.</span></h1>
   </div>
@@ -20,12 +23,11 @@ cta:
 <section class="section section--flush-top">
   <div class="container">
     <h2 class="visually-hidden">Results</h2>
-    <ul class="stat-row stat-row--spectrum amber-panel" data-count="off">
+    <ul class="stat-row stat-row--spectrum tint-panel" data-count="off">
       <li><p class="stat">34,632</p><p>maintainable assets</p></li>
       <li><p class="stat">2,700</p><p>projects</p></li>
       <li><p class="stat">57</p><p>countries</p></li>
     </ul>
-    <p class="stat-source">Water Mission on Assetas</p>
   </div>
 </section>
 

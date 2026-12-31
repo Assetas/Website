@@ -111,7 +111,7 @@
   --color-amber-hover: #ffd352;
   --color-amber-warm: #f2a000;    /* the warm end of the amber gradient: a fill behind navy text (7.7:1), never text */
   --color-amber-light: #ffd352;   /* big numerals on brand blue: 3.2:1 (large text only) */
-  --color-amber-tint: #fff6db;    /* soft amber blocks (.amber-panel, the tinted card in a bento): navy text 15:1, muted 5.9:1, small blue text 5.7:1 */
+  --color-panel: var(--color-section-alt);  /* light gray: the block to remember (.tint-panel), tinted cards, the 404 ticket, the /careers note */
   --color-amber-dark: #9a6700;    /* amber as text on white: 4.87:1 (stacking-card step numbers) */
   --color-amber-deep: #946300;    /* small amber text on light gray: 4.75:1 on section-alt, 5.2:1 on white (/ghg calc slide labels) */
   --color-chart: #b3b8bf;         /* light gray bars in drawn charts (decorative) */

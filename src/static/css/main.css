@@ -759,31 +759,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Trek page */
 .qr-codes { margin: var(--space-4) auto 0; max-width: 35rem; width: 100%; scroll-margin-top: var(--space-4); }
 
-/* 404 page (src/404.njk). The hero ends in a sensor feed that spikes, drops out and goes dashed; it plays
-   once on load (about 4.5 s) and shows finished with reduced motion. Then a work-order ticket for the
-   missing page, the closest matches, and a directory of the menus. */
-.hero--signal { padding-bottom: 0; }
-.signal { margin-top: var(--space-3); }
-.signal-plot { position: relative; height: 7rem; }
-.signal-trace { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 5px var(--color-amber-glow)); }
-.signal-trace stop { stop-color: var(--color-amber); }
-.signal-trace path { fill: none; stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.signal-lost { stroke: var(--color-amber); stroke-dasharray: 6 7; opacity: 0.7; }
-.signal-dot { position: absolute; left: 65.83%; top: 80%; width: 0.7rem; height: 0.7rem; margin: -0.35rem 0 0 -0.35rem; border-radius: 50%; background: var(--color-amber); box-shadow: 0 0 0 4px var(--color-amber-glow); }
-.signal-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--color-amber); opacity: 0; }
-.signal-labels { display: flex; justify-content: space-between; align-items: center; gap: var(--space-2); }
-.signal-tag { font-size: var(--text-label); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-on-fill); font-feature-settings: "tnum"; }
-.signal-readout { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.3rem 0.75rem; border-radius: var(--radius-sm); background: var(--color-amber); color: var(--color-text); font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.signal-readout::before { content: ""; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--color-text); }
-.signal-live { animation: signal-draw 2.2s cubic-bezier(0.3, 0, 0.4, 1) 0.3s both; }
-.signal-lost { animation: signal-draw 1s linear 2.5s both; }
-.signal-dot { animation: signal-pop 0.4s var(--ease-spring) 2.45s both; }
-.signal-dot::after { animation: signal-ping 0.8s var(--ease) 2.6s 2; }
-.signal-labels { animation: signal-fade 0.6s var(--ease) 2.7s both; }
-@keyframes signal-draw { from { clip-path: inset(-2rem 100% -2rem 0); } to { clip-path: inset(-2rem 0 -2rem 0); } }
-@keyframes signal-pop { from { transform: scale(0); } }
-@keyframes signal-ping { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(3.2); } }
-@keyframes signal-fade { from { opacity: 0; } }
+/* 404 page (src/404.njk). The hero is a field of needles that point down at the matches under it, or at the cursor
+   (needles.js draws them; without JS the hero is plain blue). Then a work-order ticket for the missing page, the
+   closest matches, and a directory of the menus. */
+.hero.hero--needles { display: grid; align-items: center; min-height: 22rem; }
+.hero--needles::before { display: none; }  /* no drafting grid under the needles */
+.hero--needles .headline-run { margin: 0; }
+@media (max-width: 47.99rem) { .hero.hero--needles { align-items: start; min-height: 24rem; } }  /* the needles show under the headline */
+.needles-canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .not-found { display: grid; gap: var(--space-4); align-items: start; }
 @media (min-width: 56rem) { .not-found { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-5); } }
@@ -792,7 +775,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .ticket-head p { margin: 0; font-size: var(--text-label); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .ticket-id { color: var(--color-accent-on-dark); font-feature-settings: "tnum"; }
 .ticket-status { padding: 0.2rem 0.7rem; border: 1.5px solid var(--color-amber); border-radius: var(--radius-sm); color: var(--color-accent-on-dark); }
-.ticket-body { padding: var(--space-3); background: var(--color-amber-tint); }  /* the page's one soft amber block */
+.ticket-body { padding: var(--space-3); background: var(--color-panel); }  
 .ticket-body h2 { margin-bottom: var(--space-2); }
 .ticket-fields { margin: 0; }
 .ticket-fields div { display: grid; gap: 0.15rem var(--space-2); padding-block: 0.7rem; border-top: 1px dashed var(--color-divider); }
@@ -977,10 +960,10 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 }
 
 
-/* Job note (/careers #write, jobnote.js): a legal pad, and the page's one soft amber block: a margin rule on the left
+/* Job note (/careers #write, jobnote.js): a light gray legal pad: an amber margin rule on the left
    and a note to careers@assetas.com with blanks to fill. --rule is the pad's line height. Each blank is a field with only
    its baseline; focus gives it the form fields' ring. */
-.job-note { --rule: 2.5rem; position: relative; min-width: 0; padding: var(--space-4) var(--space-card) var(--space-card) calc(var(--space-card) + var(--space-3)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-amber-tint); color: var(--color-text); }
+.job-note { --rule: 2.5rem; position: relative; min-width: 0; padding: var(--space-4) var(--space-card) var(--space-card) calc(var(--space-card) + var(--space-3)); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-panel); color: var(--color-text); }
 .job-note::before { content: ""; position: absolute; inset: 0 auto 0 var(--space-card); width: 1px; background: var(--color-amber); }
 .job-note-to { margin: 0; font-size: var(--text-small); line-height: var(--rule); color: var(--color-muted); }
 .job-note-line { margin: 0 0 var(--space-2); font-size: var(--text-lead); font-weight: 500; line-height: var(--rule); }
@@ -2478,6 +2461,11 @@ main > .cta-band--grid:last-child::after {
   -webkit-mask-composite: source-in; mask-composite: intersect;  /* lit only where the band and .hero--navy's grid pool overlap, so it stays behind the headline */
 }
 :is(.hero--run, .cta-band--grid).is-in::after { opacity: 1; animation: hero-run-sweep 4.5s ease-in-out forwards; }
+/* The closing band's grid sinks toward the cursor (bend.js, `bend: true`): while it does, a canvas draws the lines in
+   place of ::before and the sweep. The script repeats the two mask pools above, so change them together. */
+.bend-canvas { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; visibility: hidden; }
+.is-bending > .bend-canvas { visibility: visible; }
+main > .cta-band--grid.is-bending::before, main > .cta-band--grid.is-bending::after { visibility: hidden; }
 /* The alpha logo in the run hero (.alpha-logo--hero): the footer's mark at the same size and right edge, set so a
    third of it hangs below the hero into the next section (the hero clips only sideways for it). Drawn in brand blue,
    which reads on the navy and on the white below. The hero's grid is laid on the logo's frame, as the closing band
@@ -2579,6 +2567,17 @@ main > .cta-band--grid:last-child::after {
   .hero.hero--received { --bar: 5rem; }
   .hero.hero--received .headline-run { max-width: 47vw; }  /* wraps before the check, which starts at about 54% of the width */
 }
+/* Drop hero (/water-mission-case-study, over .hero--light): the headline run beside a drop of water in the same halftone
+   dots, on the same cool blue field; gravity.js draws it. Below 64rem the drop sits under the headline. */
+.hero.hero--drop {
+  display: grid; align-items: center; min-height: 32rem;
+  background: radial-gradient(67% 58% at 100% 40%, var(--color-surface) 45%, transparent), radial-gradient(22rem 15rem at 98% 48%, var(--color-arc), transparent 72%), var(--color-bg);
+}
+.hero--drop .headline-run { margin: 0; }
+.hero--drop .loop-toggle { top: auto; bottom: var(--space-3); right: var(--space-3); z-index: 2; }
+@media (min-width: 64rem) { .hero.hero--drop .headline-run { max-width: 47vw; } }
+@media (max-width: 63.99rem) { .hero.hero--drop { align-items: start; min-height: 36rem; } }
+@media (max-width: 47.99rem) { .hero.hero--drop { min-height: 31rem; padding-block: var(--space-4); } }
 /* Gear hero (/industry, over .hero--navy): the airlifter photo (static/img/industry/industry-photo-01.webp) fills the
    hero under a blue gradient, navy on the left for the headline, brand blue thinning to the right so the aircraft
    shows. partials/hero-gears.njk draws the HUD over it, low on the photo: a crosshair ring, an outline gear train,
@@ -2994,12 +2993,12 @@ main > .cta-band--grid:last-child::after {
    a row start level whatever their height. */
 .bento--top .bento-card .mock--panel { align-content: start; }
 /* --text (/compliance "Compliance by sector"): no drawing. The sector icon (its menu icon as a brand-blue mask), name,
-   line, and a small link at the foot. --tint fills a card with ice. */
+   line, and a small link at the foot. --tint fills a card with light gray. */
 .bento-card--text { padding: var(--space-4); }
 .bento-card--text > .rail-card-glyph { margin-bottom: var(--space-3); }
 .bento-card--text > p { margin: 0; color: var(--color-muted); max-width: 38rem; }
 .bento-card--text > .text-action { margin-top: auto; padding-top: var(--space-3); font-size: var(--text-small); }
-.bento-card--tint { background: var(--color-amber-tint); }
+.bento-card--tint { background: var(--color-panel); }
 /* Versus table (/ai "Drowning in data"): A against B, point for point, as a real table. Each side's cells make one
    panel: A (the old way) on light gray in muted text, B (Assetas) on ice in full text. The middle column carries a thin
    rule with each row's label as a tag on it, and a navy "vs" badge at the top. Each side is headed by a mini-chart of
@@ -3485,7 +3484,7 @@ main > .cta-band--grid:last-child::after {
 .top-card-scan > .text-action { white-space: nowrap; }
 .top-card-scan > img { flex: none; width: 7rem; height: auto; }
 
-.top-card--fill { justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-card); background: var(--color-amber-tint); }
+.top-card--fill { justify-content: center; gap: var(--space-2); padding: var(--space-4) var(--space-card); background: var(--color-panel); }
 .top-card--fill p { color: var(--color-body); }
 .top-card--fill .top-card-cite { color: var(--color-text); }
 .top-card .top-card-cite { font-size: var(--text-h3); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
@@ -3761,16 +3760,17 @@ main > .cta-band--grid:last-child::after {
 .mix-key { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin: var(--space-3) 0 0; padding: 0; font-size: var(--text-label); color: var(--color-muted); }
 .mix-key li::before { content: ""; display: inline-block; width: 0.75rem; height: 0.75rem; margin-right: 0.4rem; border-radius: 2px; background: var(--k); vertical-align: -0.1em; }
 .stat-row--stack li:first-child { padding-top: 0; border-top: 0; }
-/* Amber panel (.amber-panel): the page's one soft amber block, where it has no tinted card. It goes
+/* Tint panel (.tint-panel): the page's one light gray block to remember, where it has no tinted card. It goes
    on the list or box to remember: the deadlines or client figures (.stat-row), the opening points (.feature-runs),
    the contents list (/privacy, /terms), or the one thing a short page is for (/trek-app-downloads).
    One per page. */
-.amber-panel { padding: calc(var(--space-card) * 1.25); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-amber-tint); }
-.stat-row.amber-panel { margin-bottom: var(--space-4); }
-.stat-row.amber-panel:has(> :nth-child(2):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }  /* two figures share the whole panel */
-.amber-panel > .toc { margin-top: 0; }
-.amber-panel > .section-head { margin-bottom: var(--space-3); }
-.amber-panel > .button-row { margin-block: 0; }
+.tint-panel { padding: calc(var(--space-card) * 1.25); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-panel); }
+.section--surface .tint-panel { background: var(--color-bg); }  /* white on a gray band (/tasks) */
+.stat-row.tint-panel { margin-bottom: var(--space-4); }
+.stat-row.tint-panel:has(> :nth-child(2):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }  /* two figures share the whole panel */
+.tint-panel > .toc { margin-top: 0; }
+.tint-panel > .section-head { margin-bottom: var(--space-3); }
+.tint-panel > .button-row { margin-block: 0; }
 /* The same tick on an upright hairline: the figures side by side, on their left rules */
 :is(.stat-row:not(.stat-row--stack) > li, .proof-stats li, .proof-story-facts li) { position: relative; }
 :is(.stat-row:not(.stat-row--stack) > li, .proof-stats li, .proof-story-facts li)::before { content: ""; position: absolute; top: 0; left: -2px; width: 3px; height: var(--space-4); border-radius: 2px; background: var(--color-amber); }
@@ -5196,8 +5196,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .case-slide > .case-photo { max-width: none; width: 100%; aspect-ratio: 3 / 2; border-radius: 0; }  /* a captioned photo in place of the art, edge to edge (/careers) */
 .case-copy p + p { margin-top: var(--space-2); }  /* the problem, then what Assetas does about it (/industry) */
 /* Outcomes panel (/industry sectors): the client figures in place of the art, in a row (stacked on phones), then their
-   source and the link to the sector's page, top-aligned in the soft amber panel so every slide's figures start level. */
-.case-art--outcomes { background: var(--color-amber-tint); place-items: stretch; align-content: start; gap: var(--space-3); min-height: 0; }
+   source and the link to the sector's page, top-aligned in the light gray panel so every slide's figures start level. */
+.case-art--outcomes { background: var(--color-panel); place-items: stretch; align-content: start; gap: var(--space-3); min-height: 0; }
 .case-art--outcomes .stat-row { margin: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .case-art--outcomes .stat-source { margin: 0; font-size: var(--text-small); color: var(--color-muted); }
 .case-art--outcomes .text-action { justify-self: start; }
