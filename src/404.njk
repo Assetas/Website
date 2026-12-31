@@ -8,13 +8,15 @@ noindex: true
 ---
 {#- GitHub Pages serves this for any URL that doesn't exist, at that URL. The script below runs before
     the page draws: it forwards near misses (wrong case, a trailing slash, dashes or underscores in the
-    slug) to the real page, since Pages URLs are case-sensitive, then fills in the requested path and
-    up to three closest pages. Without it, the page still works: the ticket reads "This address" and
+    slug) to the real page, since Pages URLs are case-sensitive, and old addresses to the page that
+    replaced them (_data/moved.json, old to new; add only clear matches). Then it fills in the requested
+    path and up to three closest pages. Without it, the page still works: the ticket reads "This address" and
     the directory is there. The hero trace plays once in CSS ("404 page" in main.css). -#}
 <script>
 (() => {
   const prefix = "{{ '/' | url }}";                         // "/Website/" on the preview, "/" live
   const pages = {{ collections.all | pageIndex(nav) | safe }};
+  const moved = {{ moved | dump | safe }};
 
   const here = location.pathname;
   let asked = here.toLowerCase().startsWith(prefix.toLowerCase()) ? here.slice(prefix.length) : here.replace(/^\/+/, "");
@@ -25,8 +27,9 @@ noindex: true
   const key = (s) => s.toLowerCase().replace(/(\/index)?(\.html?)?\/*$/, "").replace(/^\/+/, "");
   const squash = (s) => key(s).replace(/[^a-z0-9/]/g, "");
   const want = key(asked);
-  const hit = want && (pages.find((p) => key(p.url) === want) || pages.find((p) => squash(p.url) === squash(want)));
-  const dest = hit && prefix + hit.url.replace(/^\//, "");
+  const targets = pages.map((p) => [p.url, p.url]).concat(Object.entries(moved));
+  const hit = want && (targets.find(([from]) => key(from) === want) || targets.find(([from]) => squash(from) === squash(want)));
+  const dest = hit && prefix + hit[1].replace(/^\//, "");
   if (dest && dest !== here) {
     location.replace(dest + location.search + location.hash);
     return;

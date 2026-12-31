@@ -57,7 +57,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 ## Architecture
 
 - **Pages:** one `src/<slug>.njk` each, with `permalink: /<slug>.html`, served without the extension. Never create a folder named after a page: `/platform/` would shadow `/platform.html`.
-- **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and suggests pages. Keep URLs stable.
+- **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and the old addresses in `_data/moved.json`, and suggests pages for the rest. Keep URLs stable.
 - **Links:** write them root-relative (`/contact`, `/static/...`). The build adds the preview's `/Website/` prefix to HTML attributes but not inside `<script>`; there, use the `url` filter.
 - **Static files:** `src/static/` publishes to `/static/`, because `/assets` is a page.
 - **Navigation:** `src/_data/nav.json` feeds the menus, footer, breadcrumbs, share cards, and 404 page.

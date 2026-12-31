@@ -1,0 +1,21 @@
+{
+  "/features": "/platform",
+  "/full-features": "/platform",
+  "/asset-tracking": "/assets",
+  "/oil-gas-emissions-tracking": "/emissions",
+  "/platform/emissions": "/emissions",
+  "/ldar-repair-tracking": "/ldar",
+  "/solutions/solutions_use-case_leak-detection": "/ldar",
+  "/spill-prevention-control-and-countermeasure": "/spcc",
+  "/solutions/compliance": "/compliance",
+  "/solutions/solutions_use-case_reg-reporting": "/reporting",
+  "/solutions/solutions_industry_oil-and-gas": "/oilandgas",
+  "/solutions/solutions_industry_defense-and-gov": "/defense",
+  "/platform/about": "/about",
+  "/team": "/about",
+  "/about-us": "/about",
+  "/company": "/about",
+  "/contact-us": "/contact",
+  "/contact-2": "/contact",
+  "/privacy-policy": "/privacy"
+}
