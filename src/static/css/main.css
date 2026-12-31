@@ -489,6 +489,28 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .media { border-radius: var(--radius-lg); overflow: hidden; background: var(--color-surface); }
 .media--video { max-width: var(--video-width); margin-inline: auto; aspect-ratio: 16 / 9; }
 .media--video video { width: 100%; height: 100%; object-fit: cover; }
+.media--video iframe { display: block; width: 100%; height: 100%; border: 0; }
+/* YouTube cover (.video-cover, youtube.js): a navy card in place of YouTube's thumbnail, with an amber play button. The
+   video takes its place when pressed. .video-story sets it beside its points from 64rem. */
+.video-cover { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-1); height: 100%; padding: var(--space-card); color: var(--color-on-fill); text-decoration: none; background: radial-gradient(70% 90% at 85% 10%, color-mix(in srgb, var(--color-brand) 60%, transparent), transparent 75%), linear-gradient(160deg, var(--color-dark), var(--color-dark-deep)); }
+.video-cover::before { content: ""; position: absolute; inset: 0; z-index: -1; background-image: linear-gradient(var(--color-grid) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid) 1px, transparent 1px); background-size: calc(var(--grid-minor) * 2) calc(var(--grid-minor) * 2); mask-image: radial-gradient(80% 90% at 85% 10%, #000, transparent 80%); }
+.video-cover-play { position: absolute; top: 40%; left: 50%; display: grid; place-items: center; width: 5rem; height: 5rem; margin: -2.5rem 0 0 -2.5rem; border-radius: 50%; background: var(--color-amber); color: var(--color-text); transition: background 0.2s var(--ease), transform 0.35s var(--ease-spring); }
+.video-cover-play svg { width: 2.25rem; height: 2.25rem; fill: currentColor; }
+.video-cover:is(:hover, :focus-visible) .video-cover-play { background: var(--color-amber-hover); transform: scale(1.08); }
+.video-cover:focus-visible { outline: 3px solid var(--color-amber); outline-offset: -6px; }
+.video-cover-title { font-size: var(--text-h4); font-weight: 700; line-height: 1.25; }
+.video-cover-by { font-size: var(--text-small); }
+.video-cover-note { font-size: var(--text-note); color: var(--color-on-dark); }
+.video-story { display: grid; gap: var(--space-4); }
+.video-story > .media--video { width: 100%; margin: 0; }
+.video-story .feature-runs > li > h3::after { content: none; }  /* a name alone, no run after it */
+@media (min-width: 64rem) { .video-story { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-5); align-items: center; } }
+@media (max-width: 47.99rem) {
+  .video-story > .media--video { aspect-ratio: 8 / 7; }  /* room for the cover's lines */
+  .video-story > .media--video:has(iframe) { aspect-ratio: 16 / 9; }
+  .video-cover-play { top: var(--space-3); left: var(--space-3); width: 4rem; height: 4rem; margin: 0; }  /* in the corner, clear of the lines */
+}
+@media (prefers-reduced-motion: reduce) { .video-cover:is(:hover, :focus-visible) .video-cover-play { transform: none; } }
 .measure { max-width: 52rem; }
 
 /* Logo band title (/platform, /assets, /ldar): a small centered label over the logo ticker (.proof-logos) under the hero */
