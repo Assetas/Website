@@ -53,11 +53,7 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">One click from the asset to its manual.</h2>
     </div>
-    <div class="shot-pan shot-pan--click shot-pan--doc" data-loop>
-      <img class="shot-pan-a" src="/static/img/documents/asset-documents.webp" width="1386" height="2124" loading="lazy" alt="An air compressor's asset record in Assetas: a Vanair 85 UDSM at Aurora East, Colfax, with its photo and QR code, and two associated documents, a name plate photo and the Vanair 85 service manual.">
-      <span class="shot-pan-click" aria-hidden="true"></span>
-      <img class="shot-pan-b" src="/static/img/documents/service-manual-viewer.webp" width="1386" height="805" loading="lazy" alt="The Vanair 85 service manual open in the Assetas document viewer at page 1 of 66: the Series 85 PTO air compressor operators and maintenance manual.">
-    </div>
+    <div class="pop-stage pop-stage--frame"><img src="/static/img/documents/asset-documents.webp" width="1386" height="2124" loading="lazy" alt="An air compressor's asset record in Assetas: a Vanair 85 UDSM at Aurora East, Colfax, with its photo and QR code, and two associated documents, a name plate photo and the Vanair 85 service manual.">{{ pops([popCards.manualFiled, popCards.manualOpened]) }}</div>
   </div>
 </section>
 

@@ -1,4 +1,160 @@
 {
+  "engineCalculated": {
+    "alt": "Nine engine calculations in one group, each naming its inputs, such as carbon monoxide from the emission factor, horsepower, and monthly run hours.",
+    "kind": "done", "icon": "calculate.svg", "label": "Engine Emissions", "time": "9 calculations",
+    "title": "Carbon monoxide, tons a month",
+    "rows": [["Emission factor", "g/hp-hr"], ["Horsepower", "bhp"], ["Run hours", "Monthly"]]
+  },
+  "limitAggregated": {
+    "alt": "One limit across two tanks, 56 and A2: at most 4.20 tons of VOC a year on the rolling 12-month total.",
+    "kind": "task", "icon": "aggregate.svg", "label": "One limit, 2 tanks",
+    "title": "VOC ≤ 4.20 tons a year",
+    "rows": [["Counted over", "Rolling 12 months"], ["Applies to", "Tanks 56 and A2"]]
+  },
+  "webhookOn": {
+    "alt": "Webhook on: Myriota Webhook v2, managed by Jane Roberts, started June 13, 2025.",
+    "kind": "done", "icon": "menu/api.svg", "label": "Webhook on", "time": "Jun 13, 2025",
+    "title": "Myriota Webhook v2",
+    "rows": [["Managed by", "Jane Roberts"], ["Address", "Its own URL"]]
+  },
+  "fieldsMapped": {
+    "alt": "Ten fields mapped, among them the device ID to the asset, temperature in degrees Celsius, and battery voltage in volts.",
+    "kind": "done", "icon": "associate.svg", "label": "Fields mapped", "time": "10 rules",
+    "rows": [["Id", "The asset"], ["Temperature", "Reading, °C"], ["Battery voltage", "Reading, V"]],
+    "pill": ["Skip row if not matched", "idle"]
+  },
+  "webhookTested": {
+    "alt": "Test run completed: one reading matched to its asset.",
+    "kind": "done", "icon": "check-box.svg", "label": "Test run", "time": "By hand",
+    "title": "1 reading, matched to its asset",
+    "pill": ["Completed", "ok"]
+  },
+  "modulesRead": {
+    "alt": "Modules read from Myriota with a GET request, each saved as an asset.",
+    "kind": "done", "icon": "sensor-feeds.svg", "label": "Modules read", "time": "Scheduled job",
+    "rows": [["From", "Myriota"], ["Request", "GET"], ["Saved as", "Assets"]]
+  },
+  "tagsTied": {
+    "alt": "Three tags on engine Orcutt AGC-ENG224: gas use in mmscf a month, temperature in degrees Fahrenheit, and a sensor count every four hours.",
+    "kind": "done", "icon": "menu/telemetry.svg", "label": "3 tags on one engine",
+    "title": "Orcutt AGC-ENG224",
+    "rows": [["Gas use", "mmscf a month"], ["Temperature", "°F"], ["Sensor count", "Every 4 hours"]]
+  },
+  "readingCorrected": {
+    "alt": "Reading corrected at 1:35 PM: 31 degrees Fahrenheit marked invalid and overridden with 35, because the sensor shifted out of place.",
+    "kind": "alert", "icon": "menu/telemetry.svg", "label": "Reading corrected", "time": "1:35 PM",
+    "text": "<p>“<mark>Sensor shifted</mark> out of place.”</p>",
+    "rows": [["Sensor read", "31 °F, invalid"], ["Corrected to", "35 °F", "ok"]]
+  },
+  "keyCreated": {
+    "alt": "API key created: it expires June 21, 2027 and can read analyses, assets, contacts, and documents.",
+    "kind": "done", "icon": "key.svg", "label": "API key created",
+    "rows": [["Expires", "Jun 21, 2027", "now"], ["Assets", "On", "ok"], ["Documents", "On", "ok"]]
+  },
+  "weatherPulled": {
+    "alt": "Weather pulled from the Open-Meteo archive with a GET request and saved as telemetry.",
+    "kind": "done", "icon": "menu/air.svg", "label": "Weather pulled", "time": "Scheduled job",
+    "rows": [["From", "Open-Meteo"], ["Request", "GET"], ["Saved as", "Telemetry"]]
+  },
+  "windMapped": {
+    "alt": "Wind speed mapped: the response's time becomes the reading's date, and the daily maximum wind speed its value, in mph.",
+    "kind": "done", "icon": "associate.svg", "label": "Wind speed mapped", "time": "5 rules",
+    "rows": [["Time", "Reading date"], ["Wind speed", "Value"], ["Unit", "mph"]]
+  },
+  "assetsRead": {
+    "alt": "Assets read out through the Assetas API with a GET request and an API key.",
+    "kind": "done", "icon": "menu/api.svg", "label": "Assets read out", "time": "Assetas API",
+    "rows": [["Request", "GET /assets"], ["Signed in with", "API key"]]
+  },
+  "fileMapped": {
+    "alt": "File mapped: five rules for Tank Throughput.xlsx, with spaces trimmed and blanks ignored.",
+    "kind": "done", "icon": "menu/data-integration.svg", "label": "File mapped", "time": "5 rules",
+    "file": ["Tank Throughput.xlsx", "To telemetry"],
+    "rows": [["Extra spaces", "Trimmed"], ["Blank cells", "Ignored"]]
+  },
+  "vehicleReported": {
+    "alt": "Vehicle incident reported by Jane Roberts on December 10 at 8:42 AM.",
+    "kind": "alert", "icon": "menu/health-safety.svg", "label": "Vehicle incident", "time": "Dec 10, 8:42 AM",
+    "title": "Incident details entered",
+    "who": ["JR", "Jane Roberts"]
+  },
+  "damageReported": {
+    "alt": "Damage reported to the employee entrance gate arms: they open only partially. High priority, new.",
+    "kind": "alert", "icon": "work-orders.svg", "label": "Damage reported", "time": "New",
+    "title": "Employee entrance gate arms",
+    "rows": [["Problem", "Open only partially"], ["Priority", "High", "now"]]
+  },
+  "concernFiled": {
+    "alt": "Safety concern filed by Jane Roberts at 9:18 AM: a loose handrail at the base of the stairs, Grand Valley CS.",
+    "kind": "alert", "icon": "menu/health-safety.svg", "label": "Safety concern", "time": "9:18 AM",
+    "title": "Loose handrail at base of stairs",
+    "rows": [["Facility", "Grand Valley CS"], ["Reported by", "Jane Roberts"]]
+  },
+  "summaryReady": {
+    "alt": "OSHA 300A generated for calendar year 2026, ready to download.",
+    "kind": "done", "icon": "menu/documents.svg", "label": "OSHA 300A ready", "time": "Just now",
+    "file": ["OSHA 300A", "Calendar year 2026"],
+    "action": "Download"
+  },
+  "detectorOnRecord": {
+    "alt": "H2S detector on record: Honeywell BWC2-H, serial number 120-03-4515, active.",
+    "kind": "done", "icon": "menu/safety-equipment.svg", "label": "Unit on record", "time": "Jul 20, 2026",
+    "title": "H₂S detector",
+    "rows": [["Model", "Honeywell BWC2-H"], ["Serial number", "120-03-4515"]],
+    "pill": ["Active", "ok"]
+  },
+  "calibrationDue": {
+    "alt": "Next calibration set for February 10, 2027. The last was August 10, 2026. Owner: Jane Roberts, Facilities Maintenance.",
+    "kind": "task", "icon": "overdue.svg", "label": "Next calibration",
+    "rows": [["Last", "Aug 10, 2026"], ["Next", "Feb 10, 2027", "now"]],
+    "who": ["JR", "Jane Roberts"], "pill": ["Owner", "idle"]
+  },
+  "readingsLogged": {
+    "alt": "Three tags on the Elm-02 Comp Engine: fuel use every month, runtime every day, and a count of startup and shutdown events.",
+    "kind": "done", "icon": "menu/telemetry.svg", "label": "3 tags on the engine",
+    "title": "Elm-02 Comp Engine",
+    "rows": [["Fuel use", "Every month"], ["Runtime", "Every day"], ["Startup/\u200bShutdown", "Event count"]]
+  },
+  "boundarySet": {
+    "alt": "Reporting boundary set: Piceance Basin, 595, onshore production, Garfield County, Colorado.",
+    "kind": "done", "icon": "location.svg", "label": "Boundary set",
+    "title": "Piceance Basin, 595",
+    "rows": [["Segment", "Onshore production"], ["County", "Garfield, CO"]]
+  },
+  "sourceLoaded": {
+    "alt": "Source loaded: engine Orcutt AGC-ENG224, a Caterpillar CAT-3508, with 16 properties its calculations read.",
+    "kind": "done", "icon": "menu/assets.svg", "label": "Source loaded", "time": "Active",
+    "title": "Orcutt AGC-ENG224",
+    "rows": [["Model", "Caterpillar CAT-3508"], ["Properties", "16"]]
+  },
+  "methodsAssigned": {
+    "alt": "Three methods assigned to one engine: the Colorado inventory, engine combustion, and 40 CFR 98 subpart C.",
+    "kind": "done", "icon": "calculate.svg", "label": "3 methods assigned",
+    "title": "Orcutt AGC-ENG224",
+    "rows": [["Colorado inventory", "Active", "ok"], ["Engine combustion", "Active", "ok"], ["Subpart C", "Active", "ok"]]
+  },
+  "gasAnalyzed": {
+    "alt": "Gas analysis on file for December 3, 2026: methane 87.99 mole percent, ethane 7.29, and a heating value of 1,145 Btu per scf.",
+    "kind": "done", "icon": "menu/analysis.svg", "label": "Gas analysis", "time": "Dec 3, 2026",
+    "title": "Inlet Fuel Gas, LACT 37957-38",
+    "rows": [["Methane", "87.99 mol %"], ["Ethane", "7.29 mol %"], ["Heating value", "1,145 Btu/scf"]]
+  },
+  "manualFiled": {
+    "alt": "Two documents on the air compressor at Aurora East: its name plate photo and its service manual.",
+    "kind": "task", "icon": "menu/assets.svg", "label": "Air Compressor", "time": "2 documents",
+    "rows": [["Photo", "Name plate"], ["Manufacturer", "Service manual", "now"]]
+  },
+  "manualOpened": {
+    "alt": "Manual opened: the Vanair 85 Service Manual, page 1 of 66.",
+    "kind": "done", "icon": "menu/documents.svg", "label": "Manual opened", "time": "Page 1 of 66",
+    "file": ["Vanair 85 Service Manual", "2.0 MB"]
+  },
+  "mocType": {
+    "alt": "Type of change picked: process change, one of five choices on the form.",
+    "kind": "task", "icon": "menu/moc.svg", "label": "Type picked", "time": "1 of 5",
+    "title": "Process change",
+    "rows": [["Next", "Impact assessment"]]
+  },
   "engineInspection": {
     "alt": "Inspection closed: the daily engine inspection on Orcutt AGC-ENG224, signed by Jane Roberts.",
     "kind": "done", "icon": "check-box.svg", "label": "Inspection closed", "time": "8:20 AM",
@@ -36,17 +192,6 @@
     "kind": "task", "icon": "menu/trek.svg", "label": "Sent to Trek", "time": "Just now",
     "title": "LDAR work order, Elm-02",
     "who": ["JR", "Jane Roberts"], "pill": ["Ready offline", "ok"]
-  },
-  "noxLimit": {
-    "alt": "NOx at 83.3 of 89.0 tons a year on the rolling 12-month total, within its permit limit.",
-    "kind": "done", "icon": "menu/emissions.svg", "label": "NOₓ checked", "time": "Rolling 12 months",
-    "title": "83.3 of 89.0 tpy",
-    "pill": ["Within limit", "ok"]
-  },
-  "permitDue": {
-    "alt": "Reminder: the Colorado APEN revision is due in August.",
-    "kind": "alert", "icon": "overdue.svg", "label": "Colorado APEN", "time": "Permit",
-    "title": "Revision due in August"
   },
   "injuryClassified": {
     "alt": "Case classified: 3 days away from work and a sprained ankle, so the safety lead marks it OSHA recordable.",

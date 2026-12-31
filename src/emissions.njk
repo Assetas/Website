@@ -16,7 +16,7 @@ cta:
     six outputs, each with its line) on the gray band; the six regimes once had their own
     top cards with drawn panels (sample data; deleted Dec 4, 2026), folded into the fan on
     Dec 2, 2026 because they repeated it; the calculation chain as stacking cards beside its head (one card per step with its product screen), with two audit points under them (lineage and factor versions dropped Dec 2, 2026, since the cards show both); the navy
-    statement; the outcome (two sourced client figures); the state inventory register panel (Resources); the FAQ beside its head (.faq-split with the plain .faq); the closing band. Delivery formats and
+    statement; the outcome (two sourced client figures); the state inventory register panel (Resources); the FAQ under its head (.faq-split with the plain .faq); the closing band. Delivery formats and
     sector rule sets live on /compliance; this page links there rather than repeating them. -#}
 <section class="hero hero--night hero--station">
   {#- Station hero: a compressor station photo (img/emissions/emissions-photo-01.webp, supplied Dec 2, 2026)
@@ -25,13 +25,13 @@ cta:
       rolling 12-month total against its permit limit (89.0 tpy, a synthetic minor cap), Sep to Oct with quarterly labels, rising but staying under
       it, its latest value (83.3 tpy) under the dot; methane by source; three permit statuses, two checked and a Colorado APEN revision coming due marked with an exclamation point in the same style on amber (.hud-status--warn). All
       values are illustrative. The panels and tiles stand still; on load (once, about 3 s, so no pause button) the
-      line draws, the bars grow and the checks tick. -#}
+      line draws, the bars grow and the checks tick. Hidden on phones, where their text would be about 7px. -#}
   <div class="hero-photo hero-photo--station">
     <img fetchpriority="high" src="/static/img/emissions/emissions-photo-01.webp" width="1280" height="720" alt="">
   </div>
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
-      <h1 class="headline-run">Air emissions tracked against every permit limit. <span>From field records to each inventory and report.</span></h1>
+      <h1 class="headline-run">Air emissions tracked against every requirement and limit. <span>Every field event, maintenance action, and SCADA reading mapped to the asset, calculation, and filing.</span></h1>
     </div>
     <div class="hud-panels">
       <svg class="engine-links" viewBox="0 0 760 384" role="img" aria-labelledby="hud-title">
@@ -92,8 +92,6 @@ cta:
           </g>
         </g>
       </svg>
-      {#- Phones: the panels' text would be about 7px, so two popups say the same. -#}
-      {{ pops([popCards.noxLimit, popCards.permitDue], "hud-pops") }}
     </div>
   </div>
 </section>
@@ -141,24 +139,23 @@ cta:
         <h2 class="headline-run">Every number traces back to a reading. <span>Emissions tracking software that shows its source.</span></h2>
       </div>
       {#- The chain as stacking cards (.faq-stack): one card per step, each with its product screen
-          (demo account screens, imported Dec 2, 2026 with import-media.mjs --sharpen), cropped to one frame (--focus
-          picks the crop). Card 4 is the generated spreadsheet with a popup
-          (partials/pop.njk) for the finished report. -#}
+          (demo account screens, imported Dec 2, 2026 with import-media.mjs --sharpen), each softened under a popup
+          (partials/pop.njk) that quotes it; card 4 is the generated spreadsheet. -#}
       <ol class="faq-stack">
         <li class="faq-card faq-card--shot" style="--i: 0">
           <h3>Capture at the source</h3>
           <p>Readings and run hours, timestamped at the asset.</p>
-          <figure class="faq-card-shot"><img src="/static/img/emissions/step-capture.webp" width="840" height="966" loading="lazy" alt="The Elm-02 Comp Engine asset record in Assetas: an active engine at the Elm-02 Production Facility in the DJ Basin, its Corken nameplate photo and QR tracking code, and two telemetry tags, monthly fuel use in scf/month and daily runtime in hr/day."></figure>
+          <figure class="faq-card-shot pop-stage pop-stage--frame"><img src="/static/img/emissions/step-capture.webp" width="840" height="966" loading="lazy" alt="The Elm-02 Comp Engine asset record in Assetas: an active engine at the Elm-02 Production Facility in the DJ Basin, its Corken nameplate photo and QR tracking code, and two telemetry tags, monthly fuel use in scf/month and daily runtime in hr/day.">{{ pops([popCards.readingsLogged]) }}</figure>
         </li>
         <li class="faq-card faq-card--shot" style="--i: 1">
           <h3>Calculate by method</h3>
           <p>The method and factor version are stored beside each result.</p>
-          <figure class="faq-card-shot" style="--focus: 50% 20%"><img src="/static/img/emissions/step-calculate.webp" srcset="/static/img/emissions/step-calculate-800.webp 800w, /static/img/emissions/step-calculate.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 634px" width="1200" height="1058" loading="lazy" alt="The Engine Emissions calculation group for engine combustion sources: monthly acetaldehyde, acrolein, and carbon monoxide calculations, each naming its inputs: emission factor, heating value, fuel use rate, brake horsepower, and monthly operating hours."></figure>
+          <figure class="faq-card-shot pop-stage pop-stage--frame"><img src="/static/img/emissions/step-calculate.webp" srcset="/static/img/emissions/step-calculate-800.webp 800w, /static/img/emissions/step-calculate.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 634px" width="1200" height="1058" loading="lazy" alt="The Engine Emissions calculation group for engine combustion sources: monthly acetaldehyde, acrolein, and carbon monoxide calculations, each naming its inputs: emission factor, heating value, fuel use rate, brake horsepower, and monthly operating hours.">{{ pops([popCards.engineCalculated]) }}</figure>
         </li>
         <li class="faq-card faq-card--shot" style="--i: 2">
           <h3>Aggregate to every threshold</h3>
           <p>Unit to site to company, by year or rolling 12 months.</p>
-          <figure class="faq-card-shot" style="--focus: 50% 50%"><img src="/static/img/emissions/step-aggregate.webp" srcset="/static/img/emissions/step-aggregate-800.webp 800w, /static/img/emissions/step-aggregate.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 634px" width="1200" height="870" loading="lazy" alt="Requirement I.A.1, condensate tank battery eligibility, at Elm Ridge Refinery: a limit of 4.20 tons of VOC per year on the rolling 12-month total of actual emissions, applied to two vessels, tanks 56 and A2."></figure>
+          <figure class="faq-card-shot pop-stage pop-stage--frame"><img src="/static/img/emissions/step-aggregate.webp" srcset="/static/img/emissions/step-aggregate-800.webp 800w, /static/img/emissions/step-aggregate.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 634px" width="1200" height="870" loading="lazy" alt="Requirement I.A.1, condensate tank battery eligibility, at Elm Ridge Refinery: a limit of 4.20 tons of VOC per year on the rolling 12-month total of actual emissions, applied to two vessels, tanks 56 and A2.">{{ pops([popCards.limitAggregated]) }}</figure>
         </li>
         <li class="faq-card faq-card--shot" style="--i: 3">
           <h3>Submit in the required format</h3>

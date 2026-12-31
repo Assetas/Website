@@ -438,22 +438,19 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Define each reporting boundary. <span>By basin, by permit, or by operational control.</span></h3></div>
-          <img class="approach-shot" src="/static/img/ghg/facility-ghg-attributes.webp" width="1200" height="746" loading="lazy" alt="GHG attributes on a facility record in Assetas: industry segment onshore petroleum and natural gas production, 98.230(a)(2); basin 595, Piceance Basin; sub-basin Garfield, CO (45); formation type other tight reservoir rock; owner and operator Assetas Exploration.">
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ghg/facility-ghg-attributes.webp" width="1200" height="746" loading="lazy" alt="GHG attributes on a facility record in Assetas: industry segment onshore petroleum and natural gas production, 98.230(a)(2); basin 595, Piceance Basin; sub-basin Garfield, CO (45); formation type other tight reservoir rock; owner and operator Assetas Exploration.">{{ pops([popCards.boundarySet]) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Load every source as an asset. <span>Entered once for every framework.</span></h3></div>
-          <div class="approach-shot shot-pan shot-pan--props" data-loop>
-            <img src="/static/img/ghg/engine-calculation-groups.webp" width="1340" height="1704" loading="lazy" alt="An engine record in Assetas, Orcutt AGC-ENG224, a Caterpillar CAT-3508 at Orcutt Hill Compressor Station, scrolled past its details to its Properties card, the 16 inputs its calculations read.">
-            <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
-          </div>
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ghg/engine-calculation-groups.webp" width="1340" height="1704" loading="lazy" alt="An engine record in Assetas, Orcutt AGC-ENG224, a Caterpillar CAT-3508 at Orcutt Hill Compressor Station, scrolled past its details to its Properties card, the 16 inputs its calculations read.">{{ pops([popCards.sourceLoaded]) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Assign each method. <span>Subpart W, subpart C, AP-42, or your own.</span></h3></div>
-          <img class="approach-shot" src="/static/img/ghg/engine-calc-groups-list.webp" width="824" height="856" loading="lazy" alt="Calculation groups on engine asset Orcutt AGC-ENG224 in Assetas: Colorado Emission Inventory natural gas combustion and Combustion engines, both active 2006-01-15, and 40 CFR Part 98 subpart C general stationary fuel combustion, active 2026-01-01.">
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ghg/engine-calc-groups-list.webp" width="824" height="856" loading="lazy" alt="Calculation groups on engine asset Orcutt AGC-ENG224 in Assetas: Colorado Emission Inventory natural gas combustion and Combustion engines, both active 2006-01-15, and 40 CFR Part 98 subpart C general stationary fuel combustion, active 2026-01-01.">{{ pops([popCards.methodsAssigned]) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Connect the inputs. <span>SCADA, production accounting, gas analyses, and <a class="text-link" href="/trek">Trek</a> field events.</span></h3></div>
-          <img class="approach-shot" src="/static/img/ghg/engine-telemetry-tags.webp" width="1200" height="1024" loading="lazy" alt="Telemetry tags on engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in degrees Fahrenheit, and a digital sensor count in four-hour blocks, all on Mountain Standard Time.">
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ghg/engine-telemetry-tags.webp" width="1200" height="1024" loading="lazy" alt="Telemetry tags on engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in degrees Fahrenheit, and a digital sensor count in four-hour blocks, all on Mountain Standard Time.">{{ pops([popCards.tagsTied]) }}</div>
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Review, sign off, and submit. <span>Your designated representative certifies in e-GGRT.</span></h3></div>

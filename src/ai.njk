@@ -22,7 +22,7 @@ cta:
     six Assistants, the data foundation (#data-foundation: the DoD, OSDU, and the CIM), the Hampel figure,
     the safeguards. The page is Applied AI; its six models are AI Assistants, each named
     "<Job> Assistant". They are stacking cards (.approach), each saying what the Assistant does, then what it
-    reads and what it means for the user and for their company, with two popups (partials/pop.njk) that play its key moment, its video, or its photo (the Report Assistant's popups are /reporting's film in two cards; it has no parade card yet); the safeguards (from the AI policy and the product) as a rail of plain cards (#safeguards); the closing band. The proof
+    reads and what it means for the user and for their company, with two popups (partials/pop.njk) that play its key moment over the real screen, its video, or its photo (the Report Assistant's popups are /reporting's film in two cards, over a frame of that film; it has no parade card yet); the safeguards (from the AI policy and the product) as a rail of plain cards (#safeguards); the closing band. The proof
     figures ("Caught early with Assetas") sit in #cost, under the industry figures they answer. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
     "editable before it runs" is read from building-a-report-with-ai.mp4 (the AI's picks, a confidence level,
     "Everything is editable"). -#}
@@ -204,7 +204,7 @@ cta:
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Assetas Assistant. <span>Ask it anything, like whether ENG-224 falls under NSPS JJJJ.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Asset records, permits, the requirement register, and regulation text</dd><dt>For you</dt><dd>One answer, with its sources and any missing data named</dd><dt>For your company</dt><dd>Regulatory know-how on hand for the whole team</dd></dl>
           <a class="text-action" href="/platform">See the platform</a>
-          <div class="approach-shot pop-stage pop-stage--frame">{{ pops([popCards.askQuestion, popCards.askAnswer]) }}</div>
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ai/assistant-step-2.webp" width="1475" height="1571" loading="lazy" alt="The Assistant's answer: Orcutt AGC-ENG224 is recorded as a stationary, 4-stroke, natural-gas Caterpillar 3508 engine, rated at 690 hp and equipped with SCR. It explains what NSPS JJJJ testing depends on, and that the record lacks the construction date, JJJJ applicability, certified status, and permit conditions needed to decide.">{{ pops([popCards.askQuestion, popCards.askAnswer]) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Anomaly Assistant. <span>It learns each tag's normal and flags what breaks the pattern.</span></h3></div>
@@ -216,7 +216,7 @@ cta:
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads crew notes and picks up a leak, a smell, or a near miss.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>For you</dt><dd>The worrying note in front of a supervisor the day it's written</dd><dt>For your company</dt><dd>Early warning on safety concerns, from notes you already collect</dd></dl>
           <a class="text-action" href="/forms">See Smart Forms</a>
-          <div class="approach-shot pop-stage pop-stage--frame">{{ pops([popCards.crewNote, popCards.crewFlag]) }}</div>
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ai/sentiment-text-analysis.webp" width="1340" height="1554" loading="lazy" alt="A survey response record in Assetas: its name, date, type, and who submitted it, with a text analysis panel below.">{{ pops([popCards.crewNote, popCards.crewFlag]) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Compliance Assistant. <span>Upload a permit, and it lists every condition with its page.</span></h3></div>
@@ -228,7 +228,7 @@ cta:
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Report Assistant. <span>Describe the report in a sentence, then check it and save.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Your request in plain English, and the records it names</dd><dt>For you</dt><dd>The list you need, without a query builder or a ticket to IT</dd><dt>For your company</dt><dd>Reports built by the people who need them</dd></dl>
           <a class="text-action" href="/reporting">See Reporting</a>
-          <div class="approach-shot pop-stage pop-stage--frame">{{ pops([popCards.askReport, popCards.reportBuilt]) }}</div>
+          <div class="approach-shot pop-stage pop-stage--frame" style="--focus: right top"><img src="/static/img/ai/report-assistant-result.webp" width="1160" height="452" loading="lazy" alt="The finished report in Assetas: four Waukesha engines in Colorado, each with its model, horsepower, in-service date, and photo.">{{ pops([popCards.askReport, popCards.reportBuilt]) }}</div>
         </li>
         <li class="approach-step approach-step--tall" style="--i: 5">
           <div class="approach-step-head"><span class="approach-num">6</span><h3>Reality Capture Assistant. <span>Take a photo, and it reads the tag and finds the asset.</span></h3></div>

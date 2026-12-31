@@ -7,7 +7,7 @@
     or with reduced motion they show finished. In home's film, call pop() with data-at in attrs instead: flow.js times it.
     An entry: alt (read in place of the card), kind (task, message, alert, done, ask), label (what happened), time, and any
     of icon (a path under img/icons), from [initials, name, to], title, text (HTML: <b>, <mark>, <ul>), rows
-    [label, value, tone], file [name, detail], who [initials, name], pill [text, tone], action (a drawn button).
+    [label, value, tone] (\u200b in a long label marks where it may break), file [name, detail], who [initials, name], pill [text, tone], action (a drawn button).
     A message shows typing dots before its text. Tones: ok, now, idle (as in shot.njk). -#}
 {% macro pop(card, i, attrs) -%}
 <div class="pop pop--{{ card.kind }}" style="--i: {{ i or 0 }}" role="img" aria-label="{{ card.alt }}" data-nosnippet{% if attrs %} {{ attrs | safe }}{% endif %}>

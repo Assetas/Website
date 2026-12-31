@@ -327,14 +327,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    any crop works. Adds a line chart (.hud-trace, .hud-limit the dashed limit, .hud-dot its latest point,
    .hud-value its figure under the dot) and status tiles (.hud-status: a glass box and a check). The panels and
    tiles stand still; the line, bars and checks play once on load, about 3 s, so they need no pause control
-   (WCAG 2.2.2); reduced motion shows it finished. On phones two popups (.hud-pops) stand in for the panels. */
+   (WCAG 2.2.2); reduced motion shows it finished. Hidden on phones, where their text would be too small to read. */
 .hero-photo--station img { object-position: 50% 65%; }
 @media (min-width: 64rem) { .hero-photo--station img { transform: none; } }  /* not the /telemetry enlargement */
 .hero-photo--station::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--color-dark) 90%, transparent) 0%, color-mix(in srgb, var(--color-dark) 74%, transparent) 45%, color-mix(in srgb, var(--color-dark) 55%, transparent) 100%); }
 .hero-photo--station::after { z-index: 1; }
 .hud-panels .engine-links { position: static; display: block; width: 100%; height: auto; overflow: visible; }  /* in the flow, not the engine hero's absolute overlay */
-.hud-pops { display: none; }
-@media (max-width: 47.99rem) { .hud-panels .engine-links { display: none; } .hud-panels > .hud-pops { display: grid; width: 100%; } }  /* phones: two popups say what the panels do */
+@media (max-width: 47.99rem) { .hud-panels { display: none; } }  /* phones: the headline over the photo */
 .hud-limit { stroke: var(--color-on-fill); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.75; }
 .hud-trace { fill: none; stroke: var(--color-hud-link); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
 .hud-dot { fill: var(--color-hud-link); filter: drop-shadow(0 0 6px var(--color-hud-glow)); transform-box: fill-box; transform-origin: center; }
@@ -548,16 +547,18 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .tags li.is-accent { background: var(--color-amber); border-color: var(--color-amber); color: var(--color-text); }
 
 /* FAQ with <details> (no JavaScript) */
-.faq { display: grid; gap: 0.75rem; max-width: 46rem; }
-.faq details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-amber-tint); transition: border-color 0.2s var(--ease); }  /* a button-shaped row under the card hairline; the amber tile shows it opens */
+.faq { display: grid; gap: 0.75rem; }
+@media (min-width: 64rem) { .faq { width: calc(100% * 2 / 3); } }  /* two thirds of the page; full width on phones and tablets */
+.faq details { border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-section-alt); transition: border-color 0.2s var(--ease); }  /* a light gray, button-shaped row under the card hairline; the amber tile shows it opens */
 .faq details:hover, .faq details[open] { border-color: var(--color-text); }
 .faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); cursor: pointer; color: var(--color-text); font-size: var(--text-body); font-weight: 500; line-height: 1.4; list-style: none; }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after { content: "+"; flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-sm); background: var(--color-amber); color: var(--color-text); font-size: 1.15rem; line-height: 1; }
 .faq details[open] summary::after { content: "\2212"; }
 .faq details > div { padding: 0 var(--space-3) var(--space-2); font-size: var(--text-body); }
-/* FAQ and stacking cards beside their head (.faq-split). A page's FAQ is always the accordion above, its head in the left
-   column. The other use is a numbered pile of cards (.faq-stack: /emissions chain, /moc considerations, /security field devices),
+.faq details > div > * { max-width: 46rem; }  /* the answer stops at a readable line */
+/* FAQ and stacking cards with their head (.faq-split). A page's FAQ is always the accordion above, under its head.
+   The other use is a numbered pile of cards beside its head (.faq-stack: /emissions chain, /moc considerations, /security field devices),
    numbered as the .approach steps are. Each card sticks a
    little lower than the one before (--i) and takes a little more of the ice tint, so as the page scrolls the cards
    slide up over each other and leave their tops showing, like a stack of index cards. From 64rem the head sits in
@@ -566,7 +567,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .faq-split { display: grid; gap: var(--space-4); }
 .faq-split > .section-head { margin: 0; }  /* the grid gap parts them; .page--spacious would add its own below */
 .page--spacious .faq-split > .section-head { margin-bottom: 0; }
-.faq-split > .faq { max-width: none; }
 .faq-stack { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); counter-reset: faq; }
 .faq-card { counter-increment: faq; position: sticky; top: calc(6.5rem + var(--i) * 2.6rem); min-height: 13rem; padding: var(--space-3) var(--space-4);
   border: 1px solid var(--color-border); border-radius: var(--radius-lg);
@@ -583,8 +583,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (max-width: 63.99rem) { .faq-card--shot { position: relative; top: auto; } }
 .faq-split + .feature-runs { margin-top: var(--space-5); }  /* room under the pile before the points that follow it */
 @media (min-width: 64rem) {
-  .faq-split { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-5); align-items: start; }
-  .faq-split > .section-head { position: sticky; top: 7rem; }
+  .faq-split:has(> .faq-stack) { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--space-5); align-items: start; }
+  .faq-split:has(> .faq-stack) > .section-head { position: sticky; top: 7rem; }
   .faq-card--shot { display: flex; flex-direction: column; height: min(36rem, calc(100vh - 16rem)); min-height: 28rem; }
   .faq-card--shot .faq-card-shot { flex: 1 1 auto; min-height: 0; aspect-ratio: auto; }
 }
@@ -2781,11 +2781,6 @@ main > .cta-band--grid:last-child::after {
 @media (min-width: 48rem) { .drawn-maps li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .drawn-rule { justify-self: start; width: fit-content; max-width: 100%; overflow-wrap: anywhere; padding: 0.1em 0.6em; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); font-weight: 700; }
 .drawn .drawn-feeds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
-.drawn-choices { display: grid; gap: var(--space-2); }
-.drawn-choices li { display: flex; align-items: center; gap: var(--space-1); }
-.drawn-choices li::before { content: ""; flex: none; width: 1rem; height: 1rem; border: 1px solid var(--color-border-input); border-radius: 50%; }
-.drawn-choices .is-picked { font-weight: 700; }
-.drawn-choices .is-picked::before { border: 5px solid var(--color-button); }
 .drawn-feeds li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-section-alt); font-weight: 600; }
 .drawn .drawn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
 .drawn-stats li { padding: var(--space-1); border-radius: var(--radius); background: var(--color-section-alt); color: var(--color-muted); }
@@ -2826,10 +2821,11 @@ main > .cta-band--grid:last-child::after {
 .pop .pop-text ul { padding-left: 1.2rem; list-style: disc; }
 .pop mark { margin-inline: -0.1em; padding: 0.05em 0.25em; border-radius: 0.2em; background: var(--color-mark-amber); color: var(--color-text); font-weight: 600; }
 .pop-rows > div { display: flex; justify-content: space-between; gap: var(--space-2); padding-block: 0.35rem; border-top: 1px solid var(--color-divider); }
-.pop-rows dt { flex: none; color: var(--color-muted); }
+.pop-rows dt { color: var(--color-muted); }  /* both sides may wrap, so a row never runs past a narrow card */
 .pop-rows dd { font-weight: 600; text-align: right; }
 .pop-rows .pop-ok { color: var(--color-ok); }
 .pop-rows .pop-now { color: var(--color-amber-deep); }
+.pop .drawn-pill { flex: 0 1 auto; white-space: normal; }  /* a long pill wraps too, or it would widen the whole card on a small phone */
 .pop .pop-file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); padding: 0.5rem 0.7rem; border: 1px solid var(--color-divider); border-radius: var(--radius-sm); background: var(--color-section-alt); overflow-wrap: anywhere; }
 .pop-file span { color: var(--color-muted); }
 .pop .pop-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-2); }
@@ -3212,14 +3208,11 @@ main > .cta-band--grid:last-child::after {
   44% { opacity: 1; transform: translate(var(--x2), var(--y2)) scale(1); }
   48%, 100% { opacity: 0; transform: translate(var(--x2), var(--y2)) scale(1.8); }
 }
-/* Still screen (.shot-frame, /health-safety bento): one screenshot, whole unless --crop, in the same soft frame as
-   .shot-scroll, at the image's own ratio. */
+/* Still screen (.shot-frame): one screenshot, whole unless --crop, at its own ratio. A dense app screen takes a .pop-stage instead. */
 .shot-frame { overflow: hidden; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
 .shot-frame > img { display: block; width: 100%; height: auto; }
-.shot-frame--sized { width: var(--shot-w); }  /* screens shot at one pixel scale but of different widths (/data-integration API): --shot-w is the image's width over the widest one's, so their text reads at one size */
 .shot-frame--crop { aspect-ratio: 16 / 10; }  /* a tall screen: cropped to the 16:10 of the other frames, showing the part at --crop-y (top, center, bottom or a %) */
 .shot-frame--crop > img { height: 100%; object-fit: cover; object-position: center var(--crop-y, top); }
-.shot-frame--tall { width: min(100%, 28rem); margin-inline: auto; }  /* a screen about as tall as wide (/industrial-hygiene registry): shown whole, at a narrower width, so its card stays short */
 .shot-caption { margin: var(--space-1) 0 0; font-size: var(--text-label); line-height: 1.4; color: var(--color-muted); }  /* where a framed photo was taken, small under the frame (/spcc evidence packet); the frame and caption share a wrapper <div> so they fill one bento row */
 .shot-frame--phone { aspect-ratio: 16 / 10; display: grid; justify-items: center; padding-top: var(--space-3); border-color: transparent; background: var(--color-surface); box-shadow: none; }  /* a phone screen (/spcc Trek card): the phone at a modest size on an ice panel, cut off by the frame below its first fields, so it reads at the same height as a 16:10 frame beside it */
 .shot-frame--phone > img { width: min(55%, 17rem); }
@@ -4091,85 +4084,10 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
 .approach-shot { display: block; width: calc(100% - var(--num-col) - var(--num-gap)); max-width: 30rem; height: auto; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); aspect-ratio: 1280 / 722; border: 1px solid var(--color-border); border-radius: var(--radius); }  /* a screen recording (white on the white card) gets the frame the drawn cards carry in their art, sized from its own ratio so the frame hugs it when the card squeezes its height (/ai) */
-/* A screen that scrolls and circles (/analysis, /ghg): a tall product screen in a frame that pans from its top down
-   to one field, draws a hand-drawn amber ring around it, holds, then pans back up (data-loop: 10 s, with a pause
-   button). Positions are in the image's own pixels (--pan-w, 1340 by default) through cqw, so they track the image at any width:
-   at the end the field's center line (--pan-to) sits at --pan-at of the frame's height, whatever that height is,
-   and the ring is placed from the same line. Without JS or with reduced motion it shows the end with the ring
-   drawn. */
-.shot-pan, .shot-seq { --pan-w: 1340; --pan-to: 1214; --pan-at: 35%; position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
-.shot-pan img { position: absolute; left: 0; top: var(--pan-at); width: 100%; height: auto; max-width: none; transform: translateY(calc(var(--pan-to) / var(--pan-w) * -100cqw)); }
-.shot-pan-ring { position: absolute; left: calc(300 / 1340 * 100cqw); top: calc(var(--pan-at) - 48 / 1340 * 100cqw); width: calc(500 / 1340 * 100cqw); height: calc(95 / 1340 * 100cqw); overflow: visible; }
-.shot-pan-ring path { fill: none; stroke: var(--color-amber); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 0; }
-.shot-pan:has(> .loop-toggle) img { animation: shot-pan-scroll 10s var(--ease-in-out) infinite; }
-.shot-pan:has(> .loop-toggle) .shot-pan-ring path { animation: shot-pan-ring 10s var(--ease) infinite; }
-.shot-pan:is(.is-paused, .is-offscreen) :is(img, .shot-pan-ring path) { animation-play-state: paused; }
-.shot-pan .loop-toggle, .shot-seq .loop-toggle { top: auto; bottom: var(--space-2); z-index: 1; }
-@keyframes shot-pan-scroll {
-  0%, 10% { top: 0%; transform: translateY(0); }
-  38%, 86% { top: var(--pan-at); transform: translateY(calc(var(--pan-to) / var(--pan-w) * -100cqw)); }
-  100% { top: 0%; transform: translateY(0); }
-}
-@keyframes shot-pan-ring {
-  0%, 40% { stroke-dashoffset: 1; opacity: 1; }
-  52%, 82% { stroke-dashoffset: 0; opacity: 1; }
-  86%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-/* Properties (.shot-pan--props, /ghg onboarding step 2): an engine record panned down past its details to its
-   Properties card (the inputs its equations read), ringed at its title. The record ends a little below that card, so
-   the title sits lower in the frame (--pan-at). */
-.shot-pan--props { --pan-to: 1256; --pan-at: 55%; }
-.shot-pan--props .shot-pan-ring { left: calc(90 / 1340 * 100cqw); top: calc(var(--pan-at) - 40 / 1340 * 100cqw); width: calc(150 / 1340 * 100cqw); height: calc(80 / 1340 * 100cqw); }
-/* Gas analysis (.shot-pan--record, /analysis): a phone-width analysis record (660 wide) in a taller frame, panned
-   from its details down its Properties table to the heating value row, ringed. In a .split from 48rem the frame
-   takes the row's height, so it ends with the spec sheet beside it; stacked, it keeps a 4:5 ratio. */
-.shot-pan--record { --pan-w: 660; --pan-to: 993; --pan-at: 50%; aspect-ratio: 4 / 5; }
-@media (min-width: 48rem) { .split > .shot-pan--record { aspect-ratio: auto; align-self: stretch; } }  /* beside the spec sheet: as tall as the sheet, not its own ratio */
-.shot-pan--record .shot-pan-ring { left: calc(24 / 660 * 100cqw); top: calc(var(--pan-at) - 30 / 660 * 100cqw); width: calc(420 / 660 * 100cqw); height: calc(60 / 660 * 100cqw); }
-/* Click-through (.shot-pan--click, the base of /documents' .shot-pan--doc): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
-   link, which takes a click (.shot-pan-click); the second (.shot-pan-b, 1468 wide) loads over it, pans down to one
-   row, and the ring marks it; then it fades back to the first. 14 s loop.
-   Each image's own pixels set where the link and the row sit (--a-to, --b-to: their center lines), and --a-at and
-   --pan-at where those lines end in the frame. Without JS or with reduced motion it shows the second screen with
-   the ring. */
-.shot-pan--click { --a-w: 1473; --b-w: 1468; --click-x: 300; --a-to: 1222; --a-at: 60%; --b-to: 1280; }
-.shot-pan--click .shot-pan-a { top: var(--a-at); transform: translateY(calc(var(--a-to) / var(--a-w) * -100cqw)); }
-.shot-pan--click .shot-pan-b { top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
-.shot-pan-click { position: absolute; left: calc(var(--click-x, 300) / var(--a-w, 1473) * 100cqw); top: var(--a-at); width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
-.shot-pan--click .shot-pan-ring { left: calc(30 / 1468 * 100cqw); top: calc(var(--pan-at) - 44 / 1468 * 100cqw); width: calc(810 / 1468 * 100cqw); height: calc(88 / 1468 * 100cqw); }
-.shot-pan--click:has(> .loop-toggle) .shot-pan-a { animation: shot-click-a 14s var(--ease-in-out) infinite; }
-.shot-pan--click:has(> .loop-toggle) .shot-pan-b { animation: shot-click-b 14s var(--ease-in-out) infinite; }
-.shot-pan--click:has(> .loop-toggle) .shot-pan-click { animation: shot-click-tap 14s var(--ease) infinite; }
-.shot-pan--click:has(> .loop-toggle) .shot-pan-ring path { animation: shot-click-ring 14s var(--ease) infinite; }
-.shot-pan--click:is(.is-paused, .is-offscreen) :is(.shot-pan-a, .shot-pan-b, .shot-pan-click) { animation-play-state: paused; }
-@keyframes shot-click-a {
-  0%, 6% { top: 0%; transform: translateY(0); }
-  20%, 90% { top: var(--a-at); transform: translateY(calc(var(--a-to) / var(--a-w) * -100cqw)); }
-  91%, 100% { top: 0%; transform: translateY(0); }
-}
-@keyframes shot-click-tap {
-  0%, 22% { opacity: 0; transform: scale(0.4); }
-  24% { opacity: 1; transform: scale(1); }
-  29%, 100% { opacity: 0; transform: scale(1.8); }
-}
-@keyframes shot-click-b {
-  0%, 29% { opacity: 0; top: 0%; transform: translateY(0); }
-  33%, 36% { opacity: 1; top: 0%; transform: translateY(0); }
-  52%, 90% { opacity: 1; top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
-  100% { opacity: 0; top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
-}
-@keyframes shot-click-ring {
-  0%, 54% { stroke-dashoffset: 1; opacity: 1; }
-  62%, 86% { stroke-dashoffset: 0; opacity: 1; }
-  90%, 100% { stroke-dashoffset: 0; opacity: 0; }
-}
-/* Document click-through (.shot-pan--doc, /documents): the click-through's timing on two screens of one width (1386, twice the widest frame shown, so they stay sharp):
-   an asset record pans down to its Associated Documents and the service manual's link takes the click; the document
-   viewer then loads over it and holds at its top, with no pan or ring. The frame takes the viewer's ratio, so
-   the viewer fills it whole. Without JS or with reduced motion it shows the viewer. */
-.shot-pan--click.shot-pan--doc { --a-w: 1386; --b-w: 1386; --click-x: 248; --a-to: 1336; --a-at: 60%; --b-to: 0; --pan-at: 0%; aspect-ratio: 1386 / 805; }
-/* Screen frame (.shot-seq, /ai detection photo): the frame of .shot-pan holding a screen (.shot-seq-screen, an image with
+/* Screen frame (.shot-seq, /ai detection photo): a frame holding a screen (.shot-seq-screen, an image with
    its overlays placed in % of it). */
+.shot-seq { position: relative; container-type: inline-size; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
+.shot-seq .loop-toggle { top: auto; bottom: var(--space-2); z-index: 1; }
 .shot-seq-screen { position: absolute; left: 0; top: 0; width: 100%; }
 .shot-seq-screen img { display: block; width: 100%; height: auto; }
 .shot-seq-screen > * { pointer-events: none; }
@@ -4260,7 +4178,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--wide-cards .approach-step > .pop-stage--frame { grid-area: 1 / 2 / -1 / 3; width: 100%; margin: 0; min-height: 0; }
   .approach--wide-cards .approach-step:has(> .pop-stage--frame) .approach-io { grid-template-columns: minmax(0, 1fr); }
   .approach--wide-cards .approach-step:has(> .pop-stage--frame) .approach-io dd + dt { margin-top: var(--space-1); }
-  .approach--wide-cards :is(.shot-pan, .shot-seq) { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
+  .approach--wide-cards .shot-seq { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run */
   .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }
 /* A phone screen (/trek): a div holding the screen (an img, or a .phone-seq-screen) in a phone frame at a fixed width.
@@ -4347,7 +4265,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes fill-form { 0%, 32% { transform: translateX(100%); } 40%, 84% { transform: translateX(0); } 91%, 100% { transform: translateX(100%); } }
 @keyframes fill-form-scroll { 0%, 50% { transform: translateY(0); } 64%, 100% { transform: translateY(-46.4%); } }
 /* Full-width screens (/ghg onboarding): every screen spans the step's text column, so all share one width, framed
-   like the .shot-pan screen (thin border, rounded corners); a drawn .mock panel may stand in for a screen. On desktop the cards are taller so more of each screen
+   (thin border, rounded corners); a drawn .mock panel may stand in for a screen. On desktop the cards are taller so more of each screen
    shows; a screen taller than the room left is cropped at its foot (object-fit: cover from the top), never shrunk. */
 .approach--full-shots .approach-shot { width: calc(100% - var(--num-col) - var(--num-gap)); max-width: none; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
 .approach--full-shots .mock.approach-shot { padding: var(--space-3); font-size: var(--text-small); }  /* a drawn panel in place of a screen (step 5) */
@@ -4449,9 +4367,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
      section its bottom still covers the cards behind it */
   .approach-step:last-child { height: calc(var(--step-height) + var(--space-4) * 2); }
 }
-/* Short laptop screens (/ai): a pinned card would cut its popups and text, so the cards scroll by at their own height */
+/* Short laptop screens (/ai, /ghg): a pinned card would cut its popups and text, so the cards scroll by at their own height */
 @media (min-width: 64rem) and (max-height: 57rem) {
-  .approach--wide-cards .approach-step, .approach--wide-cards .approach-step:last-child { position: relative; top: auto; height: auto; }
+  :is(.approach--wide-cards, .approach--full-shots) .approach-step, :is(.approach--wide-cards, .approach--full-shots) .approach-step:last-child { position: relative; top: auto; height: auto; }
   .approach--wide-cards .approach-step > .approach-shot, .approach--wide-cards .approach-step:last-child > .approach-shot { flex: none; margin-bottom: 0; }
   .approach--wide-cards video.approach-shot { width: min(48rem, 100%); height: auto; }
 }
@@ -5292,11 +5210,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .rail--uses .rail-track { grid-template-rows: auto auto 1fr; grid-auto-columns: var(--rail-card); padding-inline-end: max(var(--bleed), calc(100vw - var(--bleed) - var(--rail-card))); margin-top: var(--space-4); }
 .rail--uses .rail-track > .rail-card { grid-row: span 3; }  /* the art cards take all three rows, so they run in one line */
 /* Section head width (Dec 3, 2026, by request): every section head spans 60% of its container from 48rem up,
-   unless it sits beside an image or the sticky FAQ cards (.split, .capability, .faq-split columns, where it fills its column). */
+   unless it sits beside an image or the sticky FAQ cards (.split, .capability, .faq-split with .faq-stack, where it fills its column). */
 @media (min-width: 48rem) {
   .section-head, .section-head--run { max-width: 60%; }
   .section-head .headline-run { max-width: none; }
-  :is(.split, .capability, .faq-split) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
+  :is(.split, .capability, .faq-split:has(> .faq-stack)) .section-head { max-width: none; }  /* beside an image or the FAQ cards: the column sets the width */
   .section-head.section-head--wide { max-width: 80%; }  /* opt-in for a long run that would wrap into a tall block at 60% (/ghg problem and methods) */
 }
 

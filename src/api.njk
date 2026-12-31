@@ -11,7 +11,6 @@ cta:
   button: "Talk to an engineer"
   second: { button: "Read the API reference ↗", url: "https://api.assetas.com/scalar/" }
 ---
-{% from "partials/shot.njk" import shot %}
 {% from "partials/pop.njk" import pops %}
 {#- In the Platform menu as API (menu/api.svg), in the Data & reporting group after Analysis, with an art card on
     home's platform rail and the /assets story rail and a plain card on /platform. /data-integration links here
@@ -27,7 +26,7 @@ cta:
     (a .levels chain from an engine to its proof, then that engine's telemetry tags); the lifecycle (a .rule-flow, six stages, each naming its fields); the
     methods (a .spec-sheet--code), an API key's settings, and the panel that links to the API reference, which the hero
     and the closing band link too; the FAQ; the closing band.
-    SCREENS: real Assetas captures from the user (Dec 22, 2026), in img/api/ with 800w copies, each in a .shot-frame.
+    SCREENS: real Assetas captures from the user (Dec 22, 2026), in img/api/ with 800w copies, each under a popup (partials/pop.njk) that says what the screen shows.
     Names that aren't ours to publish are blurred before import (the facility on the overridden reading);
     Myriota is approved to show. Never show an API key.
     Facts: the v2 OpenAPI document at https://api.assetas.com/swagger/v2/swagger.json (reference:
@@ -90,7 +89,7 @@ cta:
         <h3>Read it from the owner</h3>
         <p>Assetas reads your satellite IoT modules from Myriota. Each one comes in as an asset.</p>
       </div>
-      <figure class="shot-frame"><img src="/static/img/api/myriota-api-properties.webp" srcset="/static/img/api/myriota-api-properties-800.webp 800w, /static/img/api/myriota-api-properties.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="807" loading="lazy" alt="A scheduled job's API properties in Assetas: data type Asset, a GET request to Myriota's modules endpoint, no authorization or body, time zone UTC, and buttons to test the connection and view the data."></figure>
+      <div class="pop-stage pop-stage--frame"><img src="/static/img/api/myriota-api-properties.webp" srcset="/static/img/api/myriota-api-properties-800.webp 800w, /static/img/api/myriota-api-properties.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="807" loading="lazy" alt="A scheduled job's API properties in Assetas: data type Asset, a GET request to Myriota's modules endpoint, no authorization or body, time zone UTC, and buttons to test the connection and view the data.">{{ pops([popCards.modulesRead]) }}</div>
     </div>
   </div>
 </section>
@@ -100,14 +99,14 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Make two systems talk. <span>Name it, map it, test it.</span></h2>
     </div>
-    {#- Setting up a connection in four steps, two to a row: the step, the facts a developer needs, a drawn card of the screen (step 4: the real log with a popup), then
+    {#- Setting up a connection in four steps, two to a row: the step, the facts a developer needs, the real screen under a popup, then
         what it settles. -#}
     <ul class="bento bento--query bento--halves">
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel">
           <p class="mock-label">Step 1: Name it</p>
           <p class="spec-sheet--code"><code>POST /Webhook/{id}</code> <code>X-API-Key</code></p>
-          {{ shot(shots.apiDetails) }}
+          <div class="pop-stage pop-stage--frame"><img src="/static/img/api/webhook-details.webp" srcset="/static/img/api/webhook-details-800.webp 800w, /static/img/api/webhook-details.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="466" loading="lazy" alt="The details of a webhook job in Assetas: Myriota Webhook v2, type Myriota FlexSense Webhook, managed by Jane Roberts, with its own api.assetas.com URL and a start date of June 13, 2025.">{{ pops([popCards.webhookOn]) }}</div>
         </div>
         <h3 class="h4">Every connection has an owner</h3>
         <p>A webhook job gets its own URL, start date, and manager. The sender needs an API key too.</p>
@@ -116,7 +115,7 @@ cta:
         <div class="mock mock--panel">
           <p class="mock-label">Step 2: Map it</p>
           <p class="spec-sheet--code"><code>Id → Telemetry.AssetID</code> <code>Skip Row if Not Matched</code></p>
-          {{ shot(shots.apiMapping) }}
+          <div class="pop-stage pop-stage--frame"><img src="/static/img/api/device-telemetry-mappings.webp" srcset="/static/img/api/device-telemetry-mappings-800.webp 800w, /static/img/api/device-telemetry-mappings.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="788" loading="lazy" alt="Ten field mappings in Assetas from a field device to telemetry: the device ID to the asset ID, telemetry and collection dates, and device temperature, battery voltage, analog sensor, pulse counter, and digital input values, with rules such as Ignore if Blank and Skip Row if Not Matched.">{{ pops([popCards.fieldsMapped]) }}</div>
         </div>
         <h3 class="h4">Every field has a rule</h3>
         <p>Match the device to its asset, then map each value with its unit. A reading can then open <a class="text-link" href="/work">condition-based work</a>.</p>
@@ -125,7 +124,7 @@ cta:
         <div class="mock mock--panel">
           <p class="mock-label">Step 3: Test it</p>
           <p class="spec-sheet--code"><code>Form-encoded or raw</code> <code>Up to 1 MB</code></p>
-          {{ shot(shots.apiTest) }}
+          <div class="pop-stage pop-stage--frame"><img src="/static/img/api/webhook-testing.webp" srcset="/static/img/api/webhook-testing-800.webp 800w, /static/img/api/webhook-testing.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="305" loading="lazy" alt="The Testing panel of a webhook job in Assetas: a box for a webhook data payload and a Run button.">{{ pops([popCards.webhookTested]) }}</div>
         </div>
         <h3 class="h4">Test before the sender goes live</h3>
         <p>Paste a payload, run the job by hand, and see the result first.</p>
@@ -162,7 +161,7 @@ cta:
         <h3>Tags tie readings to the asset</h3>
         <p>Every reading names its asset, type, and unit, so the next system knows what was measured.</p>
       </div>
-      <figure class="shot-frame"><img src="/static/img/api/asset-telemetry-tags.webp" srcset="/static/img/api/asset-telemetry-tags-800.webp 800w, /static/img/api/asset-telemetry-tags.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="609" loading="lazy" alt="Telemetry tags on the engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in °F, and a digital sensor count, each with its tag name and time zone."></figure>
+      <div class="pop-stage pop-stage--frame"><img src="/static/img/api/asset-telemetry-tags.webp" srcset="/static/img/api/asset-telemetry-tags-800.webp 800w, /static/img/api/asset-telemetry-tags.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="609" loading="lazy" alt="Telemetry tags on the engine asset Orcutt AGC-ENG224 in Assetas: monthly natural gas consumption in mmscf/month, temperature in °F, and a digital sensor count, each with its tag name and time zone.">{{ pops([popCards.tagsTied]) }}</div>
     </div>
   </div>
 </section>
@@ -210,7 +209,7 @@ cta:
 }]</code></pre>
           </figure>
         </div>
-        <figure class="shot-frame"><img src="/static/img/api/telemetry-override.webp" srcset="/static/img/api/telemetry-override-800.webp 800w, /static/img/api/telemetry-override.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 516px" width="1200" height="895" loading="lazy" alt="A temperature reading in Assetas marked invalid: a numeric value of 31 °F, an override of 35, the comment “Sensor shifted out of place and had incorrect reading,” and the times it was created and last changed."></figure>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/api/telemetry-override.webp" srcset="/static/img/api/telemetry-override-800.webp 800w, /static/img/api/telemetry-override.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 516px" width="1200" height="895" loading="lazy" alt="A temperature reading in Assetas marked invalid: a numeric value of 31 °F, an override of 35, the comment “Sensor shifted out of place and had incorrect reading,” and the times it was created and last changed.">{{ pops([popCards.readingCorrected]) }}</div>
       </div>
     </div>
   </div>
@@ -233,7 +232,7 @@ cta:
         <h3>You hold the keys</h3>
         <p>Give each system its own key, with an expiration date and only the access it needs. Send it in the <span style="white-space: nowrap">X-API-Key</span> header.</p>
       </div>
-      <figure class="shot-frame"><img src="/static/img/api/api-key-permissions.webp" srcset="/static/img/api/api-key-permissions-800.webp 800w, /static/img/api/api-key-permissions.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="1001" loading="lazy" alt="The settings of a new API key in Assetas: its name, an Enabled switch, an expiration date of June 21, 2027, and a switch each for analyses, assets, contacts, and documents."></figure>
+      <div class="pop-stage pop-stage--frame"><img src="/static/img/api/api-key-permissions.webp" srcset="/static/img/api/api-key-permissions-800.webp 800w, /static/img/api/api-key-permissions.webp 1200w" sizes="(max-width: 47.99rem) 90vw, 596px" width="1200" height="1001" loading="lazy" alt="The settings of a new API key in Assetas: its name, an Enabled switch, an expiration date of June 21, 2027, and a switch each for analyses, assets, contacts, and documents.">{{ pops([popCards.keyCreated]) }}</div>
     </div>
     {#- The way out to the reference: the /resources download panel (.resource-get) with the two documents. -#}
     <div class="resource-get resource-get--api">

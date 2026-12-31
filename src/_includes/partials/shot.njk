@@ -2,7 +2,7 @@
     real client's. The cards live in _data/shots.json, one entry each, shared by every page that shows one; a page
     imports this macro and calls {{ shot(shots.<key>, "<classes of the place it sits>") }}.
     An entry: alt (read in place of the card), bar, and any of title, sub, pill [text, tone]; feeds [names] (inputs
-    into the record); choices [names] with picked (a question's answers, one chosen); steps [title, sub, pill, tone]; rows [label, value, tone]; maps [record, sub, rule, note];
+    into the record); steps [title, sub, pill, tone]; rows [label, value, tone]; maps [record, sub, rule, note];
     note; stats [figure, label]; bars [name, percent, tone, text]. Tones: ok (green), now (amber), idle (gray), alert (red, bars only). data-nosnippet keeps search from quoting the sample data. -#}
 {% macro shot(card, class) -%}
 <div class="mock drawn{% if class %} {{ class }}{% endif %}" role="img" aria-label="{{ card.alt }}" data-nosnippet>
@@ -16,9 +16,6 @@
     {%- endif %}
     {%- if card.feeds %}
     <ul class="drawn-feeds">{% for feed in card.feeds %}<li>{{ feed }}</li>{% endfor %}</ul>
-    {%- endif %}
-    {%- if card.choices %}
-    <ul class="drawn-choices">{% for choice in card.choices %}<li{% if choice == card.picked %} class="is-picked"{% endif %}>{{ choice }}</li>{% endfor %}</ul>
     {%- endif %}
     {%- if card.steps %}
     <ul class="drawn-steps">

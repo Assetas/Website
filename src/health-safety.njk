@@ -12,8 +12,8 @@ cta:
 {#- Health & safety program page (Program system), for EHS leads and safety engineers at oil & gas operators.
     Order: poster hero with an animated safety dashboard (.dash); rule strip; why Assetas (feature runs); reporting clocks (stat row);
     how it works (bento, 50/50); the content package and three ways to start (.ways); FAQ; closing band.
-    The bento shows real Demo Sandbox screens (.shot-frame in main.css), and three of them carry popups (partials/pop.njk): a report
-    filed, its classification, then its email and close-out.
+    The bento shows real Demo Sandbox screens, each under popups (partials/pop.njk) that quote it: a report
+    filed, its classification, its email and close-out, then the other forms and the 300A.
     Rule figures checked against the eCFR: 29 CFR 1904.29, 1904.39 and 49 CFR 382.303, 390.15 on Dec 9, 2026; 29 CFR 1904.41
     (the electronic reporting FAQ) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product hero--digitized">
@@ -143,12 +143,12 @@ cta:
       <li class="bento-card">
         <h3 class="h4">Vehicle incidents with the DOT details</h3>
         <p>Driver, vehicle, and DOT-recordable status, with the post-accident testing deadlines.</p>
-        <figure class="shot-frame shot-frame--crop"><img src="/static/img/health-safety/vehicle-incident-form.webp" width="1247" height="1193" loading="lazy" alt="A new Vehicle Incident form in Assetas, its Incident Details entered by Jane Roberts for an incident on December 10, 2026."></figure>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/vehicle-incident-form.webp" width="1247" height="1193" loading="lazy" alt="A new Vehicle Incident form in Assetas, its Incident Details entered by Jane Roberts for an incident on December 10, 2026.">{{ pops([popCards.vehicleReported]) }}</div>
       </li>
       <li class="bento-card">
         <h3 class="h4">Property incidents on the asset</h3>
         <p>Each incident lands on the asset record with its repair task.</p>
-        <figure class="shot-frame shot-frame--crop"><img src="/static/img/health-safety/property-damage-form.webp" width="1235" height="1254" loading="lazy" alt="A new Property Damage form in Assetas, its Primary Information set to type Company Property and priority High."></figure>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/property-damage-form.webp" width="1235" height="1254" loading="lazy" alt="A new Property Damage form in Assetas, its Primary Information set to type Company Property and priority High.">{{ pops([popCards.damageReported]) }}</div>
       </li>
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Investigated through to closure</h3>
@@ -158,12 +158,12 @@ cta:
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Observations as leading indicators</h3>
         <p>Near misses and stop-work observations trended by site, contractor, and category.</p>
-        <figure class="shot-frame shot-frame--crop" style="--crop-y: bottom"><img src="/static/img/health-safety/safety-observation-form.webp" width="1249" height="1552" loading="lazy" alt="A new Safety Observation form in Assetas, entered and reported by Jane Roberts on December 10, 2026 at 9:18 AM at the Grand Valley CS facility: a loose handrailing at the base of the stairs, categorized as a safety concern."></figure>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/safety-observation-form.webp" width="1249" height="1552" loading="lazy" alt="A new Safety Observation form in Assetas, entered and reported by Jane Roberts on December 10, 2026 at 9:18 AM at the Grand Valley CS facility: a loose handrailing at the base of the stairs, categorized as a safety concern.">{{ pops([popCards.concernFiled]) }}</div>
       </li>
       <li class="bento-card">
         <h3 class="h4">300, 300A, and 301 from the record</h3>
         <p>Logs and the annual summary built from the cases.</p>
-        <figure class="shot-frame"><img src="/static/img/health-safety/osha-300a-generate.webp" width="1270" height="880" loading="lazy" alt="OSHA 300A Direct Reporting in Assetas document templates: pick the calendar year, 2026, and generate the document for download."></figure>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/osha-300a-generate.webp" width="1270" height="880" loading="lazy" alt="OSHA 300A Direct Reporting in Assetas document templates: pick the calendar year, 2026, and generate the document for download.">{{ pops([popCards.summaryReady]) }}</div>
       </li>
     </ul>
   </div>
