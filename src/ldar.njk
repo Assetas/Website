@@ -9,6 +9,7 @@ cta:
   heading: "See a leak go from survey to verified repair."
   text: "Thirty minutes on your survey management, field operations, and emissions reporting."
 ---
+{% from "partials/pop.njk" import pops %}
 {% from "partials/shot.njk" import shot %}
 {#- LDAR program page (Program system, the model page), for LDAR coordinators and environmental leads at oil & gas
     operators. Order: poster hero (a leak record over the Trek form); the oil & gas logo ticker; the exposure (spectrum
@@ -71,7 +72,7 @@ cta:
           <h3 class="h4">Auto-dispatched on each site's schedule</h3>
           <p>LDAR, AVO, and Method 22 rounds, sent to their owners.</p>
         </div>
-        <img class="bento-card-shot" src="/static/img/oilandgas/ldar-avo-dispatch.webp" width="672" height="443" loading="lazy" alt="Task calendar of LDAR and AVO tasks: 394 inspections generated automatically, each with an auto-created date, due date and annual frequency.">
+        <div class="bento-card-shot"><div class="pop-stage pop-stage--frame"><img src="/static/img/ldar/task-calendar.webp" width="790" height="414" loading="lazy" alt="Task calendar in Assetas with LDAR inspections, an AVO inspection, and a leak repair check on their due dates.">{{ pops([popCards.surveysCreated, popCards.surveyTask]) }}</div></div>
       </li>
       <li class="bento-card bento-card--wide">
         <div class="mock mock--panel">

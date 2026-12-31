@@ -11,10 +11,11 @@ cta:
   text: "Thirty minutes on one finding: its owner, its fix, and its record."
   second: { button: "See the platform", url: "/platform" }
 ---
+{% from "partials/pop.njk" import pops %}
 {% from "partials/shot.njk" import shot %}
 {#- Tasks: the work itself (the schedule, the owner, the close-out), where /forms is the record a task
     closes with and /workflows the rules that open, route and escalate tasks. Keep the three from repeating.
-    The schedule hero (headline beside the My Tasks screen, over a planner's board that keeps drawing itself in, with a pause button); what a
+    The schedule hero (headline beside the My Tasks screen with two popups, a new task and its email, over a planner's board that keeps drawing itself in, with a pause button); what a
     task carries, led by the problem (three runs, on the page's one gray band); six kinds of task (the /forms
     horizontal stack, .hstack); where tasks come from, linked to each source's page; the planner's features (plain
     rail); the same task in other sectors, each linked to its page; the outcome (a sourced client figure beside
@@ -26,8 +27,9 @@ cta:
     <div class="hero-copy">
       <h1 class="headline-run">Work orders with an owner and a due date. <span>Scheduled from the asset, worked offline, closed with proof.</span></h1>
     </div>
-    <div class="hero-screen">
+    <div class="hero-screen pop-stage">
       <img fetchpriority="high" src="/static/img/home/flow/my-tasks.webp" srcset="/static/img/home/flow/my-tasks-800.webp 800w, /static/img/home/flow/my-tasks-1200.webp 1200w, /static/img/home/flow/my-tasks.webp 1504w" sizes="(max-width: 47.99rem) 90vw, 952px" width="1504" height="940" alt="My Tasks in Assetas, filtered to open tasks for Roberts, Jane: a winter maintenance program, an LDAR work order for Elm-02, a compressor start-up maintenance task, and a critical corrective action for a potential leak, each with its due date, priority, and status.">
+      {{ pops([popCards.taskAssigned, popCards.taskMessage]) }}
     </div>
   </div>
 </section>

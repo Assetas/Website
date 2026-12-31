@@ -12,7 +12,8 @@ cta:
   second: { button: "See the platform", url: "/platform" }
 videos: ["managing-assets"]
 ---
-{#- In a buyer's order (why, how, outcome, what else the record carries): the hero with the record and its panels; the
+{% from "partials/pop.njk" import pops %}
+{#- In a buyer's order (why, how, outcome, what else the record carries): the hero with the record and its popups; the
     logo band; why (three owners of one asset list) and the statement that sums it up; the 90-second tour; the outcome
     (the Air Force tool figures) over the client stories; the Platform cards; the closing band. -#}
 <section class="hero hero--light hero--stripes">
@@ -20,16 +21,11 @@ videos: ["managing-assets"]
     <div class="hero-copy">
       <h1 class="headline-run">One registry for every asset. <span>Every inspection, work order, and permit on the asset it covers.</span></h1>
     </div>
-    {#- Panel stack (.hero-screen--stack): the record screen with six smaller panels from the same asset record
-        fading in and out slowly, one every 6 s, at one fixed spot over its lower left corner. Panels come from the same demo asset; re-export them with the screen. -#}
-    <div class="hero-screen hero-screen--stack" data-loop>
+    {#- The record screen, still, with three popups (partials/pop.njk) that say what happens on it: an inspection closes, its
+        finding becomes a work order, and the runtime counts toward the permit. All three are on the same demo engine. -#}
+    <div class="hero-screen hero-screen--whole pop-stage pop-stage--left pop-stage--low">
       <img fetchpriority="high" src="/static/img/assets/hero-asset-record-screen.webp" srcset="/static/img/assets/hero-asset-record-screen-800.webp 800w, /static/img/assets/hero-asset-record-screen-1200.webp 1200w, /static/img/assets/hero-asset-record-screen.webp 1600w" sizes="(max-width: 47.99rem) 90vw, 829px" width="1600" height="1106" alt="Assetas asset record for Orcutt AGC-ENG224, an active Caterpillar CAT-3508 engine at Orcutt Hill Compressor Station: AIRS ID 123/9187/009, serial number 23701131, in service since 2006-01-15, with a photo of the engine and its QR code.">
-      <img class="hero-panel" style="--i: 0" src="/static/img/assets/hero-panel-attributes.webp" srcset="/static/img/assets/hero-panel-attributes-800.webp 800w, /static/img/assets/hero-panel-attributes.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="1062" loading="lazy" alt="General attributes for the engine: equipment number, functional location REX Pipeline, system status Operating, installed 2016-02-13, manufactured 2005-01-01, condition Good.">
-      <img class="hero-panel" style="--i: 1" src="/static/img/assets/hero-panel-emissions.webp" srcset="/static/img/assets/hero-panel-emissions-800.webp 800w, /static/img/assets/hero-panel-emissions.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="810" loading="lazy" alt="Emissions on the asset for 2026-03-01: acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOCs, each calculated from engine emission factors.">
-      <img class="hero-panel" style="--i: 2" src="/static/img/assets/hero-panel-depreciation.webp" srcset="/static/img/assets/hero-panel-depreciation-800.webp 800w, /static/img/assets/hero-panel-depreciation.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="705" loading="lazy" alt="Depreciation on the asset: sum-of-the-years' digits, $196,000 purchase price, $15,000 salvage value, 30-year useful life, full-month convention.">
-      <img class="hero-panel" style="--i: 3" src="/static/img/assets/hero-panel-telemetry.webp" srcset="/static/img/assets/hero-panel-telemetry-800.webp 800w, /static/img/assets/hero-panel-telemetry.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="969" loading="lazy" alt="Telemetry tags for monthly fuel use and daily runtime, with univariate anomaly detection on two sensors.">
-      <img class="hero-panel" style="--i: 4" src="/static/img/assets/hero-panel-documents.webp" srcset="/static/img/assets/hero-panel-documents-800.webp 800w, /static/img/assets/hero-panel-documents.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="953" loading="lazy" alt="Associated documents filed on the asset: manufacturer diagrams, parts catalogs, operation and maintenance manuals, and photos.">
-      <img class="hero-panel" style="--i: 5" src="/static/img/assets/hero-panel-tasks.webp" srcset="/static/img/assets/hero-panel-tasks-800.webp 800w, /static/img/assets/hero-panel-tasks.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="686" loading="lazy" alt="Associated tasks on the asset: closed maintenance tasks such as an oil change and bearing lubrication, and a work order on hold for a low oil pressure alarm.">
+      {{ pops([popCards.engineInspection, popCards.engineWorkOrder, popCards.enginePermit]) }}
     </div>
   </div>
 </section>

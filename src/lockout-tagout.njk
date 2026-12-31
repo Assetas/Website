@@ -145,7 +145,7 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Prepare. <span>Read every energy source before shutdown.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/documents.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.lockoutPrepare) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Isolate. <span>Each breaker and valve, with its photo.</span></h3></div>
@@ -153,7 +153,7 @@ cta:
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Lock and tag. <span>Every device names the worker who applied it.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/lockout.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.lockoutLocks) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Verify. <span>Release stored energy, then try the start.</span></h3></div>
@@ -161,7 +161,7 @@ cta:
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Restore. <span>Clear the area, remove the locks, and tell the crew.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/check-box.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.lockoutRestore) }}</div>
         </li>
       </ol>
     </div>

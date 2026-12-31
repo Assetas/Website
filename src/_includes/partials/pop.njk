@@ -1,0 +1,50 @@
+{#- Popups (.pop): one short, readable card that says what a dense screen means: a new task, a rich-text message, an
+    alert, a sign-off. Real text at the drawn cards' size, sample data only, never a real client's. The cards live in
+    _data/popCards.json, one entry each. A page imports the macro and calls
+      {{ pops([popCards.<key>, popCards.<key>], "<classes>") }}
+    inside a .pop-stage (over a screen, which it softens) or on its own in an art panel (.approach-art). They arrive
+    one after the other, once, when they scroll into view (data-play-once, under 5 s, so no pause button). Without JS
+    or with reduced motion they show finished. In home's film, call pop() with data-at in attrs instead: flow.js times it.
+    An entry: alt (read in place of the card), kind (task, message, alert, done, ask), label (what happened), time, and any
+    of icon (a path under img/icons), from [initials, name, to], title, text (HTML: <b>, <mark>, <ul>), rows
+    [label, value, tone], file [name, detail], who [initials, name], pill [text, tone], action (a drawn button).
+    A message shows typing dots before its text. Tones: ok, now, idle (as in shot.njk). -#}
+{% macro pop(card, i, attrs) -%}
+<div class="pop pop--{{ card.kind }}" style="--i: {{ i or 0 }}" role="img" aria-label="{{ card.alt }}" data-nosnippet{% if attrs %} {{ attrs | safe }}{% endif %}>
+  {%- if card.kind == "ask" %}
+  <p class="pop-text">{{ card.text | safe }}</p>
+  {%- else %}
+  <p class="pop-head">
+    {%- if card.icon %}<span class="pop-icon" style="--icon: url({{ ('/static/img/icons/' + card.icon) | url }})"></span>{% endif -%}
+    <b>{{ card.label }}</b><span class="pop-time">{{ card.time }}</span></p>
+  {%- if card.from %}
+  <p class="pop-from"><span class="pop-face">{{ card.from[0] }}</span><span><b>{{ card.from[1] }}</b><br>{{ card.from[2] }}</span></p>
+  {%- endif %}
+  <div class="pop-body">
+    {%- if card.kind == "message" %}<span class="pop-dots"><i></i><i></i><i></i></span>{% endif %}
+    <div class="pop-said">
+      {%- if card.title %}<p class="pop-title">{{ card.title }}</p>{% endif %}
+      {%- if card.text %}<div class="pop-text">{{ card.text | safe }}</div>{% endif %}
+      {%- if card.rows %}
+      <dl class="pop-rows">{% for row in card.rows %}<div><dt>{{ row[0] }}</dt><dd{% if row[2] %} class="pop-{{ row[2] }}"{% endif %}>{{ row[1] }}</dd></div>{% endfor %}</dl>
+      {%- endif %}
+      {%- if card.file %}<p class="pop-file"><b>{{ card.file[0] }}</b><span>{{ card.file[1] }}</span></p>{% endif %}
+      {%- if card.who or card.pill or card.action %}
+      <p class="pop-foot">
+        {%- if card.who %}<span class="pop-who"><span class="pop-face">{{ card.who[0] }}</span>{{ card.who[1] }}</span>{% endif %}
+        {%- if card.action %}<span class="pop-action">{{ card.action }}</span>{% endif %}
+        {%- if card.pill %}<span class="drawn-pill drawn-pill--{{ card.pill[1] }}">{{ card.pill[0] }}</span>{% endif -%}
+      </p>
+      {%- endif %}
+    </div>
+  </div>
+  {%- endif %}
+</div>
+{%- endmacro %}
+{% macro pops(cards, class) -%}
+<div class="pops{% if class %} {{ class }}{% endif %}" data-play-once>
+  {%- for card in cards %}
+  {{ pop(card, loop.index0) }}
+  {%- endfor %}
+</div>
+{%- endmacro %}

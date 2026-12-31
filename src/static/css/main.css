@@ -327,12 +327,14 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
    any crop works. Adds a line chart (.hud-trace, .hud-limit the dashed limit, .hud-dot its latest point,
    .hud-value its figure under the dot) and status tiles (.hud-status: a glass box and a check). The panels and
    tiles stand still; the line, bars and checks play once on load, about 3 s, so they need no pause control
-   (WCAG 2.2.2); reduced motion shows it finished. Phones hide the panel text, as on home. */
+   (WCAG 2.2.2); reduced motion shows it finished. On phones two popups (.hud-pops) stand in for the panels. */
 .hero-photo--station img { object-position: 50% 65%; }
 @media (min-width: 64rem) { .hero-photo--station img { transform: none; } }  /* not the /telemetry enlargement */
 .hero-photo--station::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--color-dark) 90%, transparent) 0%, color-mix(in srgb, var(--color-dark) 74%, transparent) 45%, color-mix(in srgb, var(--color-dark) 55%, transparent) 100%); }
 .hero-photo--station::after { z-index: 1; }
 .hud-panels .engine-links { position: static; display: block; width: 100%; height: auto; overflow: visible; }  /* in the flow, not the engine hero's absolute overlay */
+.hud-pops { display: none; }
+@media (max-width: 47.99rem) { .hud-panels .engine-links { display: none; } .hud-panels > .hud-pops { display: grid; width: 100%; } }  /* phones: two popups say what the panels do */
 .hud-limit { stroke: var(--color-on-fill); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.75; }
 .hud-trace { fill: none; stroke: var(--color-hud-link); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
 .hud-dot { fill: var(--color-hud-link); filter: drop-shadow(0 0 6px var(--color-hud-glow)); transform-box: fill-box; transform-origin: center; }
@@ -667,7 +669,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .netmap .netmap-units li { padding-inline: 0.5rem; }
   .netmap .netmap-units li::after { display: none; }
 }
-.netmap-units li { display: flex; align-items: center; gap: 0.6rem; min-height: 2.1rem; padding: 0.2rem 0.75rem; border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-print); background: linear-gradient(var(--color-on-fill-tint), transparent), var(--color-dark); font-size: var(--text-shot); font-weight: 600; line-height: 1.2; color: var(--color-on-fill); }
+.netmap-units li { display: flex; align-items: center; gap: 0.6rem; min-height: 2.1rem; padding: 0.2rem 0.75rem; border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-print); background: linear-gradient(var(--color-on-fill-tint), transparent), var(--color-dark); font-size: var(--text-mock); font-weight: 600; line-height: 1.2; color: var(--color-on-fill); }
 .netmap-units li::before { content: ""; flex: none; width: 6px; height: 6px; border-radius: 50%; background: var(--color-amber); box-shadow: 0 0 8px var(--color-amber-glow); }
 .netmap-units li::after { content: ""; flex: 0 1 2.6rem; height: 0.7rem; margin-left: auto; background: repeating-linear-gradient(90deg, var(--color-on-fill-line) 0 2px, transparent 2px 6px); }
 /* Cables below 64rem: segments of one cable down the left, a tap into each subnet, and the label over it */
@@ -1905,7 +1907,7 @@ main > .cta-band--grid:last-child::after {
 .ls-name { font-family: var(--font-body); font-size: 17px; font-weight: 600; text-anchor: middle; fill: var(--color-text); }
 .ls-halo { fill: var(--color-surface); stroke: var(--color-chart-highlight); stroke-width: 1.5; }
 .ls-hub { fill: var(--color-dark); filter: drop-shadow(0 14px 22px rgb(110 120 135 / 0.35)); }
-@media (max-width: 47.99rem) { .ls-name { font-size: 20px; } }
+@media (max-width: 47.99rem) { .ls-name { font-size: 22.6px; } .ls-tile { x: -69px; width: 138px; } }
 /* Anything else in a light hero reads as it would on a white section (the .hero rules are written for blue) */
 .hero--light p, .hero--light .lead { color: var(--color-body); }
 .hero--light a:not(.button) { color: var(--color-link); }
@@ -1918,29 +1920,8 @@ main > .cta-band--grid:last-child::after {
   mask-composite: intersect;
 }
 
-/* Panel stack (.hero-screen--stack, /assets): smaller panels from the same record sit at one fixed spot, top-left
-   aligned over the screen's lower left corner, and take turns slowly: each fades in over about 2 s, holds about 3 s
-   and fades out over about 1.3 s just before the next fades in, so two never blend (6 panels, 36 s). They don't move. Panels are 85% of the screen's width, their text a touch larger than
-   the screen's. The screen takes the wide column (.hero-split--wide) and bleeds past the container on the right. The screen has no edge fades here. It loops, so data-loop adds
-   the pause button; it runs only once that button exists. Without JS or with reduced motion the first panel shows,
-   still. Below 48rem the panels stay hidden and only the screen shows. */
-.hero-screen--stack { position: relative; }
-@media (min-width: 64rem) { .hero-screen--stack { margin-right: calc(var(--space-5) * -1); } }
-.hero-screen--stack > img:first-child { -webkit-mask-image: none; mask-image: none; border-radius: var(--radius); }
-.hero-screen .hero-panel { position: absolute; z-index: 1; left: -5%; top: 50%; width: 85%; height: auto; -webkit-mask-image: none; mask-image: none; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg);  /* gray, cast up and to the right */ opacity: 0; pointer-events: none; }
-.hero-screen .hero-panel[style*="--i: 0"] { opacity: 1; }
-.hero-screen--stack .loop-toggle { top: auto; bottom: -3.5rem; right: 0; left: auto; z-index: 2; }  /* under the screen, right of the panels */
-@media (min-width: 48rem) {
-  .hero--stripes:has(.hero-screen--stack) { padding-bottom: calc(var(--space-5) * 4); }  /* room for the tallest panel */
-  .hero-screen--stack:has(> .loop-toggle) .hero-panel { opacity: 0; animation: hero-panel 36s ease-in-out calc(var(--i) * 6s) infinite both; }
-  .hero-screen--stack.is-paused .hero-panel, .hero-screen--stack.is-offscreen .hero-panel { animation-play-state: paused; }
-}
-@media (max-width: 47.99rem) { .hero-panel, .hero-screen--stack .loop-toggle { display: none; } }
-@keyframes hero-panel {
-  0% { opacity: 0; }
-  5%, 13% { opacity: 1; }
-  16.67%, 100% { opacity: 0; }
-}
+/* A screen shown whole, without the light hero's edge fades, for popups to stand on (/assets, /documents) */
+.hero-screen--whole > img { -webkit-mask-image: none; mask-image: none; border-radius: var(--radius); }
 
 /* Desk hero (/platform): real product screens (laptop, tablet, phone as cut-out PNGs) grouped as one desk layout
    (phone and laptop side by side on top, tablet under the phone, edges lined up), upright (--desk-turn: 0deg)
@@ -2668,27 +2649,27 @@ main > .cta-band--grid:last-child::after {
 .hero-twin .tw-ring-track { fill: none; stroke: var(--color-on-fill-line); stroke-width: 4; }
 .hero-twin .tw-ring { fill: none; stroke: var(--color-hud-link); stroke-width: 4; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--v)); transform: rotate(-90deg); transform-box: fill-box; transform-origin: center; }
 .hero-twin text { font-family: inherit; }
-.hero-twin .tw-ring-num { fill: var(--color-on-fill); font-size: 11px; font-weight: 700; text-anchor: middle; }
+.hero-twin .tw-ring-num { fill: var(--color-on-fill); font-size: 12px; font-weight: 700; text-anchor: middle; }
 .hero-twin .tw-ring--alert { stroke: var(--color-amber); }
 .hero-twin .tw-ring-num--alert { fill: var(--color-amber); }
 .hero-twin .tw-card { fill: var(--color-hud-fill); stroke: var(--color-hud-line); stroke-width: 1; }
 .hero-twin .tw-chip { fill: var(--color-hud-fill); stroke: var(--color-hud-line); stroke-width: 1; }
-.hero-twin .tw-chip-text { fill: var(--color-on-fill); font-size: 9.5px; font-weight: 600; }
-.hero-twin .tw-kicker { fill: var(--color-hud-link); font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.hero-twin .tw-chip-text { fill: var(--color-on-fill); font-size: 11.7px; font-weight: 600; }
+.hero-twin .tw-kicker { fill: var(--color-hud-link); font-size: 11.7px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
 .hero-twin .tw-kicker--quiet { fill: var(--color-on-dark-muted); }
 .hero-twin .tw-title { fill: var(--color-on-fill); font-size: 13px; font-weight: 700; }
-.hero-twin .tw-text { fill: var(--color-on-dark); font-size: 11px; }
-.hero-twin .tw-note { fill: var(--color-on-dark-muted); font-size: 9px; }
+.hero-twin .tw-text { fill: var(--color-on-dark); font-size: 11.7px; }
+.hero-twin .tw-note { fill: var(--color-on-dark-muted); font-size: 11.7px; }
 .hero-twin .tw-note--end { text-anchor: end; }
 .hero-twin .tw-note--mid { text-anchor: middle; }
-.hero-twin .tw-note--bright { fill: var(--color-on-fill); font-weight: 700; font-size: 10px; }
+.hero-twin .tw-note--bright { fill: var(--color-on-fill); font-weight: 700; font-size: 12px; }
 .hero-twin .tw-rule { stroke: var(--color-on-fill-line); stroke-width: 1; }
 .hero-twin .tw-dot { fill: var(--color-hud-link); }
 .hero-twin .tw-dot--alert { fill: var(--color-amber); }
 .hero-twin .tw-bar { fill: var(--color-hud-link); fill-opacity: 0.8; transform-box: fill-box; transform-origin: 50% 100%; }
 .hero-twin .tw-bar--key { fill: var(--color-amber); fill-opacity: 1; }
 .hero-twin .tw-pill rect { fill: var(--color-amber); }
-.hero-twin .tw-pill text { fill: var(--color-dark); font-size: 10px; font-weight: 700; text-anchor: middle; }
+.hero-twin .tw-pill text { fill: var(--color-dark); font-size: 11.7px; font-weight: 700; text-anchor: middle; }
 .hero-twin .tw-limit { stroke: var(--color-amber); stroke-width: 1; stroke-dasharray: 4 4; }
 .hero-twin .tw-area { fill: var(--color-hud-band); }
 .hero-twin .tw-line { fill: none; stroke: var(--color-hud-link); stroke-width: 2; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
@@ -2768,16 +2749,16 @@ main > .cta-band--grid:last-child::after {
 .mock-timeline .is-done::before { background: var(--color-accent); border-color: var(--color-accent); }
 .mock-timeline .is-now { color: var(--color-text); }
 .mock-timeline .is-now::before { background: var(--color-amber); border-color: var(--color-amber); }
-/* Drawn product cards in real text (partials/shot.njk, _data/shots.json). Type stays at --text-shot whatever the
+/* Drawn product cards in real text (partials/shot.njk, _data/shots.json). Type stays at --text-mock whatever the
    card's width, and rows wrap rather than shrink. */
-.drawn { width: 100%; font-size: var(--text-shot); line-height: 1.4; text-align: left; }
+.drawn { width: 100%; font-size: var(--text-mock); line-height: 1.4; text-align: left; }
 .drawn-body :where(p, ul, dl, dd) { margin: 0; padding: 0; list-style: none; }  /* :where, so each part below sets its own */
 .drawn .mock-bar { margin: 0; }
 .hero .drawn p { color: inherit; }  /* over the .hero p white */
 .hero .drawn :is(.mock-bar, .drawn-sub, .drawn-note) { color: var(--color-muted); }
 .drawn-body { display: grid; gap: var(--space-2); padding: var(--space-2); }
 .drawn-head, .drawn-step { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-1) var(--space-2); }
-.drawn-title { font-size: var(--text-small); font-weight: 700; }
+.drawn-title { font-size: 1rem; font-weight: 700; }
 .drawn-strong { font-weight: 700; }
 .drawn-sub, .drawn-note, .drawn-rows dt { color: var(--color-muted); }
 .drawn-note { border-top: 1px solid var(--color-divider); padding-top: var(--space-1); }
@@ -2796,13 +2777,19 @@ main > .cta-band--grid:last-child::after {
 .drawn-rows .drawn-ok { color: var(--color-ok); }
 .drawn-rows .drawn-now { color: var(--color-amber-deep); }
 .drawn .drawn-maps { display: grid; gap: var(--space-2); }
-.drawn-maps li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2); }
-.drawn-rule { justify-self: start; width: fit-content; padding: 0.1em 0.6em; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); font-weight: 700; }
+.drawn-maps li { display: grid; gap: var(--space-1) var(--space-2); }
+@media (min-width: 48rem) { .drawn-maps li { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.drawn-rule { justify-self: start; width: fit-content; max-width: 100%; overflow-wrap: anywhere; padding: 0.1em 0.6em; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-amber) 22%, var(--color-bg)); color: var(--color-amber-deep); font-weight: 700; }
 .drawn .drawn-feeds { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-1); }
+.drawn-choices { display: grid; gap: var(--space-2); }
+.drawn-choices li { display: flex; align-items: center; gap: var(--space-1); }
+.drawn-choices li::before { content: ""; flex: none; width: 1rem; height: 1rem; border: 1px solid var(--color-border-input); border-radius: 50%; }
+.drawn-choices .is-picked { font-weight: 700; }
+.drawn-choices .is-picked::before { border: 5px solid var(--color-button); }
 .drawn-feeds li { padding: 0.35rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-section-alt); font-weight: 600; }
 .drawn .drawn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); }
 .drawn-stats li { padding: var(--space-1); border-radius: var(--radius); background: var(--color-section-alt); color: var(--color-muted); }
-.drawn-stats b { display: block; color: var(--color-text); font-size: var(--text-small); }
+.drawn-stats b { display: block; color: var(--color-text); font-size: 1rem; }
 .drawn .drawn-bars { display: grid; gap: var(--space-1); }
 .drawn-bars li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem var(--space-1); --bar: var(--color-ok); }
 .drawn-bars i { grid-column: 1 / -1; height: 0.5rem; border-radius: var(--radius-round); background: linear-gradient(90deg, var(--bar) var(--v), var(--color-section-alt) var(--v)); }
@@ -2811,8 +2798,84 @@ main > .cta-band--grid:last-child::after {
 .drawn-bars .drawn-bar--alert b { color: var(--color-error); }
 .drawn--inset { margin-bottom: var(--space-3); }  /* above a bento card's title (/oilandgas) */
 .approach-shot.drawn { flex: none; }
+/* Popups (.pop, partials/pop.njk, _data/popCards.json): one short card that says what a dense screen means: a new task,
+   a rich-text message, an alert, a sign-off. The type is the drawn cards' own (--text-mock, titles at 16px). A popup
+   floats over the page, so it is the one card with a shadow (--shadow-pop).
+   .pops holds one to three of them and plays them once, one after the other (--i), when it scrolls into view
+   (data-play-once: under 5 s, so no pause button). A message shows typing dots, then its text. Its space is held from
+   the start, so nothing around it moves. Without JS or with reduced motion they show finished. */
+.pops { container-type: inline-size; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); width: min(100%, 23rem); }
+@container (max-width: 18rem) { .pop-time { display: none; } }  /* a narrow card keeps its label on one line instead */
+.pop { --pop-tone: var(--color-brand); --pop-at: calc(0.35s + var(--i) * 1.1s); width: 100%; padding: var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); color: var(--color-text); box-shadow: var(--shadow-pop); font-size: var(--text-mock); line-height: 1.45; text-align: left; }
+.pop :is(p, dl, dd, ul) { margin: 0; color: inherit; font-size: inherit; max-width: none; }
+.pop--done { --pop-tone: var(--color-ok); }
+.pop--alert { --pop-tone: var(--color-amber-dark); }
+.pop .pop-head { display: flex; align-items: center; gap: 0.6rem; }
+.pop-icon { flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--pop-tone) 12%, var(--color-bg)); }
+.pop-icon::before { content: ""; width: 1.2rem; height: 1.2rem; background: var(--pop-tone); -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.pop-time { margin-left: auto; color: var(--color-muted); white-space: nowrap; }
+.pop .pop-from { display: flex; align-items: center; gap: 0.6rem; margin-top: var(--space-2); color: var(--color-muted); }
+.pop-from b { color: var(--color-text); }
+.pop-face { flex: none; display: inline-grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%; background: var(--color-text); color: var(--color-on-fill); font-size: var(--text-micro); font-weight: 700; }
+.pop-body { position: relative; margin-top: 0.7rem; }
+.pop-said { display: grid; gap: 0.6rem; }
+.pop .pop-title { font-size: 1rem; font-weight: 700; line-height: 1.35; }
+.pop-text { color: var(--color-body); }
+.pop-text b { color: var(--color-text); }
+.pop-text :is(p, ul) + :is(p, ul) { margin-top: 0.4rem; }
+.pop .pop-text ul { padding-left: 1.2rem; list-style: disc; }
+.pop mark { margin-inline: -0.1em; padding: 0.05em 0.25em; border-radius: 0.2em; background: var(--color-mark-amber); color: var(--color-text); font-weight: 600; }
+.pop-rows > div { display: flex; justify-content: space-between; gap: var(--space-2); padding-block: 0.35rem; border-top: 1px solid var(--color-divider); }
+.pop-rows dt { flex: none; color: var(--color-muted); }
+.pop-rows dd { font-weight: 600; text-align: right; }
+.pop-rows .pop-ok { color: var(--color-ok); }
+.pop-rows .pop-now { color: var(--color-amber-deep); }
+.pop .pop-file { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 var(--space-2); padding: 0.5rem 0.7rem; border: 1px solid var(--color-divider); border-radius: var(--radius-sm); background: var(--color-section-alt); overflow-wrap: anywhere; }
+.pop-file span { color: var(--color-muted); }
+.pop .pop-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-1) var(--space-2); }
+.pop-who { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 600; }
+.pop-who .pop-face { width: 1.6rem; height: 1.6rem; }
+.pop-action { padding: 0.35rem 0.9rem; border-radius: var(--radius-sm); background: var(--color-button); color: var(--color-button-text); font-weight: 600; }
+.pop--ask { justify-self: end; width: fit-content; max-width: 88%; border-color: transparent; border-bottom-right-radius: var(--radius-print); background: var(--color-text); }
+.pop--ask :is(.pop-text, b) { color: var(--color-on-fill); }
+.pop-dots { position: absolute; left: 0; top: 0.2rem; display: flex; gap: 0.3rem; opacity: 0; }
+.pop-dots i { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-border-input); }
+.pops.is-armed .pop { opacity: 0; }
+.pops.is-armed.is-in .pop { animation: pop-in 0.55s var(--ease-spring) var(--pop-at) both; }
+.pops.is-armed.is-in .pop-icon { animation: pop-icon 0.5s var(--ease-spring) calc(var(--pop-at) + 0.25s) both; }
+.pops.is-armed.is-in .pop--message .pop-dots { animation: pop-dots 0.9s linear calc(var(--pop-at) + 0.3s) both; }
+.pops.is-armed.is-in .pop--message .pop-dots i { animation: pop-dot 0.45s ease-in-out calc(var(--pop-at) + 0.3s) 2 alternate both; }
+.pops.is-armed.is-in .pop--message .pop-dots i:nth-child(2) { animation-delay: calc(var(--pop-at) + 0.42s); }
+.pops.is-armed.is-in .pop--message .pop-dots i:nth-child(3) { animation-delay: calc(var(--pop-at) + 0.54s); }
+.pops.is-armed.is-in .pop--message .pop-said { animation: pop-said 0.4s var(--ease) calc(var(--pop-at) + 1.2s) both; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(1.25rem) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes pop-icon { from { transform: scale(0.4); } to { transform: none; } }
+@keyframes pop-dots { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes pop-dot { from { transform: none; } to { transform: translateY(-0.3rem); } }
+@keyframes pop-said { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: none; } }
+/* Popups over a screen (.pop-stage). The screen stays still. Two layouts:
+   - plain, for a screen that sets its own height (a hero): the popups stand over its lower right corner (--left: lower
+     left). Below 48rem they follow the screen, lapped over its foot, so they never cover it.
+   - --frame, for a screen in a card: the popups sit in the middle, the screen fills the frame behind them and fades
+     back as the first one lands. The frame grows with its popups, so none is cut off. */
+.pop-stage { position: relative; }
+.pop-stage > .pops { position: relative; z-index: 1; }
+@media (min-width: 48rem) {
+  .pop-stage:not(.pop-stage--frame) > .pops { position: absolute; right: var(--space-3); bottom: calc(-1 * var(--space-4)); width: min(23rem, 60%); }
+  .pop-stage.pop-stage--low > .pops { bottom: calc(-1 * var(--space-5) - var(--space-3)); }  /* lower still, so the top of the screen stays in view */
+  .hero:has(.pop-stage--low) { padding-bottom: calc(var(--space-5) * 2.5); }
+  .pop-stage--left:not(.pop-stage--frame) > .pops { right: auto; left: calc(-1 * var(--space-4)); }
+}
+@media (max-width: 47.99rem) { .pop-stage:not(.pop-stage--frame) > .pops { margin: calc(-1 * var(--space-4)) auto 0; } }
+.pop-stage--frame { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; aspect-ratio: auto; min-height: 20rem; padding: var(--space-3) var(--space-2); overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-section-alt); }
+.pop-stage.pop-stage--frame > img:first-child { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--focus, left top); opacity: 0.32; transition: opacity 0.6s var(--ease) 0.3s; }
+.pop-stage.pop-stage--frame:has(> .pops.is-armed:not(.is-in)) > img:first-child { opacity: 1; }
+/* Two popups stand side by side where the frame is wide enough (/ai, /workflows) */
+.pop-stage--frame, .approach-art:has(> .pops) { container-type: inline-size; }
+@container (min-width: 46rem) { .pops:has(> .pop + .pop) { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: var(--space-3); width: min(100%, 48rem); } }
+.approach-shot.pop-stage--frame { display: grid; max-width: none; }
 /* A filled-in record (label and value pairs) beside a field photo, cropped square on the finding */
-.mock-fields--filled { margin: 0; gap: var(--space-1) var(--space-2); align-items: baseline; font-size: var(--text-label); }
+.mock-fields--filled { margin: 0; gap: var(--space-1) var(--space-2); align-items: baseline; font-size: inherit; }
 .mock-fields--filled dt { max-width: 10rem; color: var(--color-muted); }
 .mock-fields--filled dd { margin: 0; min-width: 0; color: var(--color-text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .mock-fields--filled .mock-chip { white-space: normal; }
@@ -2827,7 +2890,7 @@ main > .cta-band--grid:last-child::after {
 .mock-shot-frame { position: relative; }
 .mock-stamp { position: absolute; left: var(--space-1); bottom: var(--space-1); padding: 0.15em var(--space-1); border-radius: var(--radius-sm); background: var(--color-scrim); color: var(--color-on-fill); font-size: var(--text-mock); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 /* Rule matching above a due-date timeline: the facility type and state pick the rule that sets each clock */
-.mock-label { margin: 0 0 var(--space-1); font-size: var(--text-mock); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
+.mock-label { margin: 0 0 var(--space-1); font-size: var(--text-micro); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
 .mock-rules { list-style: none; margin: 0 0 var(--space-3); padding: 0; display: grid; gap: var(--space-1); }
 .mock-rules li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem var(--space-1); padding: 0.4rem var(--space-1); border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-muted); font-weight: 500; }
 .mock-rules b { font-weight: 700; }
@@ -2979,6 +3042,7 @@ main > .cta-band--grid:last-child::after {
 .versus-ring--flag { stroke: var(--color-detect); }
 .versus-note { fill: var(--color-muted); font-size: 8px; font-weight: 600; }
 .versus-note--flag { fill: var(--color-detect-label); }
+@media (max-width: 47.99rem) { .versus-axis { display: none; } .versus-note { font-size: 20.5px; } .versus-note[y="58"] { transform: translateY(12px); } .versus-b .versus-note:not(.versus-note--flag) { display: none; } }  /* phones: the two charts stand side by side at a bit over half size, so only their notes stay, larger */
 @media (max-width: 47.99rem) {
   .versus, .versus thead, .versus tbody { display: block; }
   .versus colgroup, .versus thead .versus-mid { display: none; }
@@ -3149,7 +3213,7 @@ main > .cta-band--grid:last-child::after {
   48%, 100% { opacity: 0; transform: translate(var(--x2), var(--y2)) scale(1.8); }
 }
 /* Still screen (.shot-frame, /health-safety bento): one screenshot, whole unless --crop, in the same soft frame as
-   .shot-scroll and .shot-mark, at the image's own ratio. */
+   .shot-scroll, at the image's own ratio. */
 .shot-frame { overflow: hidden; margin: 0; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
 .shot-frame > img { display: block; width: 100%; height: auto; }
 .shot-frame--sized { width: var(--shot-w); }  /* screens shot at one pixel scale but of different widths (/data-integration API): --shot-w is the image's width over the widest one's, so their text reads at one size */
@@ -3161,63 +3225,6 @@ main > .cta-band--grid:last-child::after {
 .shot-frame--phone > img { width: min(55%, 17rem); }
 .split > .shot-frame--phone { aspect-ratio: auto; padding-block: 0; background: none; }  /* beside a section head (/documents Trek): a phone-framed screenshot (transparent outside the frame), shown whole on the white section, no ice panel */
 .split + .feature-runs { margin-top: var(--space-5); }  /* points under a head and its screen */
-/* Captioned screens (.shot-steps, /health-safety investigation card): two screenshots (.shot-steps-step) take turns
-   in a 16:10 frame, 5 s each on a 10 s loop. Each fades in at its top, pans down by its --pan (in cqw: the image's
-   px x 100 / its width) and crossfades into the next; an optional caption (figcaption) sits over the top-left, where
-   only the app header is covered. Set --i (0, 1) on each step for its turn. It loops, so data-loop gives it a
-   pause button and holds it offscreen; it runs only once that button exists. Without JS or with reduced motion the
-   first step shows still. */
-.shot-steps { container-type: inline-size; position: relative; overflow: hidden; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
-.shot-steps-step { position: absolute; inset: 0; margin: 0; background: var(--color-bg); opacity: 0; }
-.shot-steps-step:first-child { opacity: 1; }
-.shot-steps-step > img { display: block; width: 100%; height: auto; max-width: none; }
-.shot-steps-step > figcaption { position: absolute; left: var(--space-2); top: var(--space-2); max-width: calc(100% - 2 * var(--space-2)); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-dark); font-size: var(--text-small); font-weight: 600; line-height: 1.3; color: var(--color-bg); }
-@container (max-width: 30rem) { .shot-steps-step > figcaption { left: var(--space-1); top: var(--space-1); max-width: calc(100% - 2 * var(--space-1)); padding: 0.25rem 0.6rem; font-size: var(--text-label); } }  /* a phone-width frame: the caption keeps off most of the screen */
-.shot-steps .loop-toggle { top: auto; bottom: var(--space-2); z-index: 3; }
-.shot-steps:has(> .loop-toggle) .shot-steps-step { animation: shot-steps-step 10s linear calc(var(--i) * 5s) infinite both; }
-.shot-steps:has(> .loop-toggle) .shot-steps-step > img { animation: shot-steps-pan 10s var(--ease-in-out) calc(var(--i) * 5s) infinite both; }
-.shot-steps:is(.is-paused, .is-offscreen) :is(.shot-steps-step, .shot-steps-step > img) { animation-play-state: paused; }
-@keyframes shot-steps-step { 0% { opacity: 0; } 6%, 50% { opacity: 1; } 56%, 100% { opacity: 0; } }
-@keyframes shot-steps-pan { 0%, 12% { transform: none; } 42%, 100% { transform: translateY(calc(-1 * var(--pan, 0cqw))); } }
-/* Marked-up screen (.shot-mark, /health-safety Injury Report; /industrial-hygiene history, rings only, no field or pick): one tall screenshot in a 16:10 frame that scrolls to two
-   questions, rings each with a highlighter stroke, and fills in the answers. Played once, 13 s, when it comes into
-   view: 2 s at the top; scroll to --stop-1; ring 1 (.shot-mark-ring--1) draws on and holds 2 s; the field
-   (.shot-mark-field) takes focus and its value appears; scroll to --stop-2; ring 2 draws on and holds 2 s; the
-   answer button (.shot-mark-pick) turns blue, and it stays there. Every position is in cqw of the frame, which is the
-   image's own pixels x 100 / its width (a 1000 px image: px / 10): set --stop-1 / --stop-2 to the scroll offset of
-   each stop, and --x, --y, --w, --h on each overlay. A ring's viewBox is its own --w x --h, so its 0.8 stroke is in cqw too. It runs over 5 s, so data-loop gives it a pause button and holds
-   it while offscreen; it runs only once that button exists. Without JS or with reduced motion it rests at the end:
-   at --stop-2, ring 2 drawn, the answer picked. */
-.shot-mark { --stop-1: 0cqw; --stop-2: 0cqw; container-type: inline-size; position: relative; overflow: hidden; width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); }
-.shot-mark-page { position: relative; transform: translateY(calc(-1 * var(--stop-2))); }
-.shot-mark-page > img { display: block; width: 100%; height: auto; max-width: none; }
-.shot-mark-page > :not(img) { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); pointer-events: none; }
-.shot-mark-ring { overflow: visible; }
-.shot-mark-ring path { fill: none; stroke: var(--color-amber); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.75; mix-blend-mode: multiply; }
-.shot-mark-field { display: flex; align-items: center; padding-left: 1.5cqw; border: 2px solid transparent; border-radius: 0.8cqw; font-size: 1.9cqw; line-height: 1; color: var(--color-text); }
-.shot-mark-pick { display: grid; place-items: center; border-radius: 1cqw; background: var(--color-brand); font-size: 1.9cqw; line-height: 1; color: var(--color-bg); }
-.shot-mark .loop-toggle { top: auto; bottom: var(--space-2); z-index: 3; }
-.shot-mark:has(> .loop-toggle) .shot-mark-page { animation: shot-mark-page 13s var(--ease-in-out) both; }
-.shot-mark:has(> .loop-toggle) .shot-mark-ring--1 path { animation: shot-mark-ring-1 13s var(--ease) both; }
-.shot-mark:has(> .loop-toggle) .shot-mark-ring--2 path { animation: shot-mark-ring-2 13s var(--ease) both; }
-.shot-mark:has(> .loop-toggle) .shot-mark-field { animation: shot-mark-field 13s step-end both; }
-.shot-mark:has(> .loop-toggle) .shot-mark-field > span { animation: shot-mark-type 13s step-end both; }
-.shot-mark:has(> .loop-toggle) .shot-mark-pick { animation: shot-mark-pick 13s var(--ease) both; }
-.shot-mark:is(.is-paused, .is-offscreen) :is(.shot-mark-page, .shot-mark-ring path, .shot-mark-field, .shot-mark-field > span, .shot-mark-pick) { animation-play-state: paused; }
-@keyframes shot-mark-page {   /* 2 s at the top, 2 s scroll, ring 1, field, then a 1.2 s scroll to stop 2 */
-  0%, 15.4% { transform: none; }
-  30.8%, 63.8% { transform: translateY(calc(-1 * var(--stop-1))); }
-  73.1%, 100% { transform: translateY(calc(-1 * var(--stop-2))); }
-}
-@keyframes shot-mark-ring-1 { 0%, 30.8% { stroke-dashoffset: 1; } 36.9%, 100% { stroke-dashoffset: 0; } }
-@keyframes shot-mark-ring-2 { 0%, 73.1% { stroke-dashoffset: 1; } 79.2%, 100% { stroke-dashoffset: 0; } }
-@keyframes shot-mark-field { 0% { border-color: transparent; } 52.3% { border-color: var(--color-brand); } 66% { border-color: transparent; } }   /* focus while the value goes in */
-@keyframes shot-mark-type { 0% { opacity: 0; } 55% { opacity: 1; } }
-@keyframes shot-mark-pick {   /* the 2 s hold on ring 2 ends, then the button is pressed */
-  0%, 94.6% { opacity: 0; transform: scale(1); }
-  95.8% { opacity: 1; transform: scale(0.92); }
-  97.5%, 100% { opacity: 1; transform: none; }
-}
 @media (min-width: 48rem) {
   .bento-card--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); }
   .bento-card-text { padding: var(--space-4); }
@@ -3338,8 +3345,7 @@ main > .cta-band--grid:last-child::after {
 .ca-stop--done { fill: var(--color-ok); stroke: var(--color-bg); }
 .ca-stop--now { fill: var(--color-brand); stroke: var(--color-bg); stroke-width: 2.5; }
 .ca-stop-ring { fill: none; stroke: var(--color-brand); stroke-width: 1.5; opacity: 0.4; }
-.ca-label { font-family: inherit; font-size: 9px; font-weight: 700; fill: var(--color-muted); }
-.ca-label--on { font-size: 11px; fill: var(--color-text); }
+.ca-label { font-family: inherit; font-size: 18px; font-weight: 700; fill: var(--color-text); }
 /* Route: the stop list under the route drawing, the current stop on ice */
 
 .chain-stops { list-style: none; margin: var(--space-1) 0 var(--space-2); padding: 0; font-size: var(--text-mock); }
@@ -3418,6 +3424,7 @@ main > .cta-band--grid:last-child::after {
 .ways-art text { font-family: var(--font-body); text-anchor: middle; fill: var(--color-text); }
 .ways-ring-label { font-size: 19px; font-weight: 700; }
 .ways-ring-sub { font-size: 14px; fill: var(--color-muted); }
+@media (max-width: 47.99rem) { .ways-ring-label { font-size: 21px; } .ways-ring-sub { font-size: 17px; } }
 .ways-say { opacity: 0; }
 .ways-say--5 { opacity: 1; }  /* still: the closed ring's label */
 .ways-art:has(> .loop-toggle) .ways-run { animation: ways-run 12s linear calc(var(--k, 0) * 1.44s) infinite both; }
@@ -3528,8 +3535,8 @@ main > .cta-band--grid:last-child::after {
 .approach-step > .shot-slot { max-width: 30rem; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 .bento-card-shot > .shot-slot { height: 100%; }
 .bento-card > .shot-slot { margin-bottom: var(--space-3); }  /* a slot leading a plain bento card, in place of its .mock--panel */
-.bento-card > p:has(+ :is(.shot-slot, .shot-mark, .shot-frame, .shot-steps)) { margin-bottom: var(--space-3); }
-.bento-card > p + :is(.shot-mark, .shot-frame, .shot-steps) { margin: 0; }  /* a real screen sits right under its text, at the card's top left */
+.bento-card > p:has(+ :is(.shot-slot, .shot-frame, .pop-stage)) { margin-bottom: var(--space-3); }
+.bento-card > p + :is(.shot-frame, .pop-stage) { margin: 0; }  /* a real screen sits right under its text, at the card's top left */
 .bento-card > p + .shot-slot { margin: auto 0 0; }  /* a placeholder slot under the text: pushed to the card foot, so the slots in a row line up */
 .bento--halves > .bento-card > p + .shot-slot { width: 100%; margin: 0; align-self: start; }  /* --halves: the screens share a row, so a slot starts at its top, level with a screen beside it */
 
@@ -3635,8 +3642,9 @@ main > .cta-band--grid:last-child::after {
 .eng-flow { fill: none; stroke: var(--color-brand); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 5 4; }
 .eng-dim { fill: none; stroke: var(--color-muted); stroke-width: 1; }
 .eng-arrow { fill: var(--color-muted); }
-.eng-label { font-family: inherit; font-size: 10px; font-weight: 600; fill: var(--color-muted); }
+.eng-label { font-family: inherit; font-size: 10.4px; font-weight: 600; fill: var(--color-muted); }
 .eng-label--on { font-size: 11px; font-weight: 700; fill: var(--color-text); }
+@media (max-width: 47.99rem) { .eng-label, .eng-label--on { font-size: 14.8px; } }
 .eng-puff { fill: var(--color-sketch-fill-blue); stroke: var(--color-brand); stroke-width: 1; transform-box: fill-box; transform-origin: center; }
 .eng.is-armed .eng-puff { opacity: 0; transform: scale(0.3); }
 .eng.is-armed.is-in .eng-puff { opacity: 1; transform: none; transition: opacity 0.6s, transform 0.9s var(--ease); transition-delay: calc(1s + var(--p, 0) * 0.35s); }
@@ -3660,6 +3668,12 @@ main > .cta-band--grid:last-child::after {
 .workload-new { stroke: var(--color-brand); }
 .workload-label { font-family: inherit; font-size: 11px; font-weight: 600; fill: var(--color-muted); }
 .workload-label--on { font-weight: 700; fill: var(--color-text); }
+@media (max-width: 47.99rem) {  /* phones: the chart draws at under half size, so its labels grow and every other month drops */
+  .workload-label { font-size: 26.5px; }
+  .workload-label--month { transform: translateY(8px); }
+  .workload-label--month:nth-of-type(odd), .workload-label--year { display: none; }
+  .workload svg { overflow: visible; }
+}
 .workload figcaption { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-top: var(--space-2); font-size: var(--text-small); color: var(--color-text); }
 .workload-key::before { content: ""; display: inline-block; width: 1.4em; height: 3px; margin-right: 0.5em; border-radius: 2px; vertical-align: 0.3em; background: var(--color-brand); }
 .workload-key--old::before { background: var(--color-chart); }
@@ -4011,8 +4025,9 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .ig-band { fill: var(--color-surface); stroke: var(--color-arc); stroke-width: 1; }
 .ig-alert { fill: var(--color-amber); stroke: var(--color-bg); stroke-width: 2; }
 .ig-pulse { fill: none; stroke: var(--color-amber); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.ig-text { font-size: 10px; fill: var(--color-muted); }
+.ig-text { font-size: 11.2px; fill: var(--color-muted); }
 .ig-text--strong { fill: var(--color-text); font-weight: 600; }
+@media (max-width: 47.99rem) { .infographic-stage { padding: var(--space-3) var(--space-1); } .infographic-screen { padding: var(--space-1); } .ig-text { font-size: 12.5px; } .ig-node rect { x: 2px; width: 148px; } .ig-node .ig-text { transform: translateX(-9px); } }
 .ig-chip rect { fill: var(--color-bg); stroke: var(--color-divider); }
 .ig-chip .ig-chip-edge { fill: var(--color-amber); stroke: none; }
 .ig-node rect { fill: var(--color-bg); stroke: var(--color-divider); }
@@ -4050,41 +4065,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .survey-toggle:hover { border-color: var(--color-border-input); }
 .survey-toggle:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .survey-toggle svg { width: 1rem; height: 1rem; fill: currentColor; }
-/* Report run (/emissions, the last stacking card; /reporting templates, in a .template-run frame): three screens stacked on one spot that play in order
-   once it scrolls into view (data-play-once: data in Assetas, the agency template and year with a press on
-   Generate, the generated file), with a row of labels under them lit in step. About 3.5 s and it ends on the last
-   screen, so no pause control (WCAG 2.2.2). Held on the first screen until it plays; without JS or with reduced
-   motion it shows the last. It fills its .faq-card-shot frame: each screen cropped from its top left corner, so the
-   press on Generate lines up. Phones drop the label row, which would wrap and take half the frame. */
-.report-run { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; }
-.report-run-frames { list-style: none; margin: 0; padding: 0; display: grid; grid-template-rows: minmax(0, 1fr); min-height: 0; }
-.report-run-frames > li { position: relative; grid-area: 1 / 1; min-height: 0; }
-.report-run-frames > li:not(:last-child) { opacity: 0; }
-.report-run-frames img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; }
-.report-run-press { position: absolute; border: 2px solid var(--color-amber); border-radius: var(--radius-sm); opacity: 0; pointer-events: none; }
-.report-run-steps { list-style: none; margin: 0; padding: var(--space-2); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1) var(--space-2); border-top: 1px solid var(--color-divider); background: var(--color-bg); font-size: var(--text-label); font-weight: 600; color: var(--color-muted); }
-.report-run-steps li:not(:last-child)::after { content: "→"; margin-left: var(--space-2); color: var(--color-border-input); }  /* on the label before it, so a wrapped row never starts with an arrow */
-.report-run-steps li:last-child { color: var(--color-accent-text); }
-@media (max-width: 39.99rem) { .report-run-steps { display: none; } }
 .template-run { margin: 0; aspect-ratio: 16 / 11; }  /* the same frame outside a stacking card: taller for the label row */
-.is-armed:not(.is-in) .report-run-frames > li:first-child { opacity: 1; }
-.is-armed:not(.is-in) .report-run-frames > li:last-child { opacity: 0; }
-.is-armed:not(.is-in) .report-run-steps li:first-child { color: var(--color-accent-text); }
-.is-armed:not(.is-in) .report-run-steps li:last-child { color: var(--color-muted); }
-.is-in .report-run-frames > li:nth-child(1) { animation: report-first 1.8s 0.4s var(--ease) both; }
-.is-in .report-run-frames > li:nth-child(2) { animation: report-mid 1.9s 1.9s var(--ease) both; }
-.is-in .report-run-frames > li:nth-child(3) { animation: report-last 0.4s 3.5s var(--ease) both; }
-.is-in .report-run-press { animation: report-press 0.6s 2.9s var(--ease) both; }
-.is-in .report-run-steps li:nth-child(1) { animation: report-label-first 1.8s 0.4s both; }
-.is-in .report-run-steps li:nth-child(2) { animation: report-label-mid 1.9s 1.9s both; }
-.is-in .report-run-steps li:nth-child(3) { animation: report-label-last 0.4s 3.5s both; }
-@keyframes report-first { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes report-mid { 0% { opacity: 0; transform: translateY(var(--space-1)); } 15%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-@keyframes report-last { from { opacity: 0; transform: translateY(var(--space-1)); } to { opacity: 1; transform: none; } }
-@keyframes report-press { 0% { opacity: 0; transform: scale(1.25); } 40% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
-@keyframes report-label-first { 0%, 85% { color: var(--color-accent-text); } 100% { color: var(--color-muted); } }
-@keyframes report-label-mid { 0% { color: var(--color-muted); } 15%, 85% { color: var(--color-accent-text); } 100% { color: var(--color-muted); } }
-@keyframes report-label-last { from { color: var(--color-muted); } to { color: var(--color-accent-text); } }
 /* Approach (/industry and its four pages, /ai, /workflows; after the Carrington "Our Approach" section): one rounded block, a navy panel
    over a dimmed field photo pinned on the left, and the steps on the right as white cards on light gray. From 64rem
    each card is sticky, a --step-strip lower than the one before (--i), so the next card slides over it and leaves
@@ -4110,7 +4091,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .approach-step h3 span { font-weight: 500; color: var(--color-muted); }
 .approach-shot { display: block; width: calc(100% - var(--num-col) - var(--num-gap)); max-width: 30rem; height: auto; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); }
 video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); aspect-ratio: 1280 / 722; border: 1px solid var(--color-border); border-radius: var(--radius); }  /* a screen recording (white on the white card) gets the frame the drawn cards carry in their art, sized from its own ratio so the frame hugs it when the card squeezes its height (/ai) */
-/* A screen that scrolls and circles (/ai sentiment): a tall product screen in a frame that pans from its top down
+/* A screen that scrolls and circles (/analysis, /ghg): a tall product screen in a frame that pans from its top down
    to one field, draws a hand-drawn amber ring around it, holds, then pans back up (data-loop: 10 s, with a pause
    button). Positions are in the image's own pixels (--pan-w, 1340 by default) through cqw, so they track the image at any width:
    at the end the field's center line (--pan-to) sits at --pan-at of the frame's height, whatever that height is,
@@ -4145,25 +4126,22 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .shot-pan--record { --pan-w: 660; --pan-to: 993; --pan-at: 50%; aspect-ratio: 4 / 5; }
 @media (min-width: 48rem) { .split > .shot-pan--record { aspect-ratio: auto; align-self: stretch; } }  /* beside the spec sheet: as tall as the sheet, not its own ratio */
 .shot-pan--record .shot-pan-ring { left: calc(24 / 660 * 100cqw); top: calc(var(--pan-at) - 30 / 660 * 100cqw); width: calc(420 / 660 * 100cqw); height: calc(60 / 660 * 100cqw); }
-/* Click-through (.shot-pan--click, /ai permit card): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
+/* Click-through (.shot-pan--click, the base of /documents' .shot-pan--doc): two screens. The first (.shot-pan-a, 1473 wide) pans down to a
    link, which takes a click (.shot-pan-click); the second (.shot-pan-b, 1468 wide) loads over it, pans down to one
-   row, and the ring and a note (.shot-pan-note, real text) mark it; then it fades back to the first. 14 s loop.
+   row, and the ring marks it; then it fades back to the first. 14 s loop.
    Each image's own pixels set where the link and the row sit (--a-to, --b-to: their center lines), and --a-at and
    --pan-at where those lines end in the frame. Without JS or with reduced motion it shows the second screen with
-   the ring and the note. */
+   the ring. */
 .shot-pan--click { --a-w: 1473; --b-w: 1468; --click-x: 300; --a-to: 1222; --a-at: 60%; --b-to: 1280; }
 .shot-pan--click .shot-pan-a { top: var(--a-at); transform: translateY(calc(var(--a-to) / var(--a-w) * -100cqw)); }
 .shot-pan--click .shot-pan-b { top: var(--pan-at); transform: translateY(calc(var(--b-to) / var(--b-w) * -100cqw)); }
 .shot-pan-click { position: absolute; left: calc(var(--click-x, 300) / var(--a-w, 1473) * 100cqw); top: var(--a-at); width: 2.5rem; height: 2.5rem; margin: -1.25rem 0 0 -1.25rem; border: 3px solid var(--color-amber); border-radius: 50%; background: var(--color-amber-glow); opacity: 0; pointer-events: none; }
 .shot-pan--click .shot-pan-ring { left: calc(30 / 1468 * 100cqw); top: calc(var(--pan-at) - 44 / 1468 * 100cqw); width: calc(810 / 1468 * 100cqw); height: calc(88 / 1468 * 100cqw); }
-.shot-pan-note { position: absolute; left: calc(50 / 1468 * 100cqw); top: calc(var(--pan-at) + 72 / 1468 * 100cqw); max-width: min(30rem, calc(100% - 2 * var(--space-2))); margin: 0; padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--color-dark); color: var(--color-on-fill); font-size: var(--text-small); line-height: 1.4; }
-@container (max-width: 30rem) { .shot-pan-note { max-width: calc(100% - var(--space-4)); padding: 0.25rem var(--space-1); font-size: var(--text-mock); line-height: 1.3; } }  /* a phone-sized frame: the note shrinks with the screen, clear of the pause button */
 .shot-pan--click:has(> .loop-toggle) .shot-pan-a { animation: shot-click-a 14s var(--ease-in-out) infinite; }
 .shot-pan--click:has(> .loop-toggle) .shot-pan-b { animation: shot-click-b 14s var(--ease-in-out) infinite; }
 .shot-pan--click:has(> .loop-toggle) .shot-pan-click { animation: shot-click-tap 14s var(--ease) infinite; }
 .shot-pan--click:has(> .loop-toggle) .shot-pan-ring path { animation: shot-click-ring 14s var(--ease) infinite; }
-.shot-pan--click:has(> .loop-toggle) .shot-pan-note { animation: shot-click-note 14s var(--ease) infinite; }
-.shot-pan--click:is(.is-paused, .is-offscreen) :is(.shot-pan-a, .shot-pan-b, .shot-pan-click, .shot-pan-note) { animation-play-state: paused; }
+.shot-pan--click:is(.is-paused, .is-offscreen) :is(.shot-pan-a, .shot-pan-b, .shot-pan-click) { animation-play-state: paused; }
 @keyframes shot-click-a {
   0%, 6% { top: 0%; transform: translateY(0); }
   20%, 90% { top: var(--a-at); transform: translateY(calc(var(--a-to) / var(--a-w) * -100cqw)); }
@@ -4185,91 +4163,18 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   62%, 86% { stroke-dashoffset: 0; opacity: 1; }
   90%, 100% { stroke-dashoffset: 0; opacity: 0; }
 }
-@keyframes shot-click-note {
-  0%, 60% { opacity: 0; transform: translateY(var(--space-1)); }
-  65%, 86% { opacity: 1; transform: none; }
-  90%, 100% { opacity: 0; transform: none; }
-}
 /* Document click-through (.shot-pan--doc, /documents): the click-through's timing on two screens of one width (1386, twice the widest frame shown, so they stay sharp):
    an asset record pans down to its Associated Documents and the service manual's link takes the click; the document
-   viewer then loads over it and holds at its top, with no pan, ring, or note. The frame takes the viewer's ratio, so
+   viewer then loads over it and holds at its top, with no pan or ring. The frame takes the viewer's ratio, so
    the viewer fills it whole. Without JS or with reduced motion it shows the viewer. */
 .shot-pan--click.shot-pan--doc { --a-w: 1386; --b-w: 1386; --click-x: 248; --a-to: 1336; --a-at: 60%; --b-to: 0; --pan-at: 0%; aspect-ratio: 1386 / 805; }
-/* Screen sequence (.shot-seq, /ai AI Assistant card): the frame of .shot-pan holding screens (.shot-seq-screen, each
-   an image with its overlays) stacked in one frame and played in order on a 20 s loop with a pause button: the
-   question types into the first screen's prompt (a white mask, .shot-seq-mask, wiped off the screenshot's own text
-   in steps), the send button takes a tap (.shot-pan-click), the answer screen fades in and its first sentence is
-   marked (.shot-seq-mark), it scrolls to its prompt, where a follow-up types in (.shot-seq-type, real text in the
-   app's size), takes a tap, and the last screen fades in. Overlays are placed in % of their screen, read from the
-   screenshot's pixels. Without JS or with reduced motion it shows the last screen. */
+/* Screen frame (.shot-seq, /ai detection photo): the frame of .shot-pan holding a screen (.shot-seq-screen, an image with
+   its overlays placed in % of it). */
 .shot-seq-screen { position: absolute; left: 0; top: 0; width: 100%; }
 .shot-seq-screen img { display: block; width: 100%; height: auto; }
 .shot-seq-screen > * { pointer-events: none; }
 .shot-seq-screen > :not(img) { position: absolute; }
-.shot-seq-1 { top: 100%; transform: translateY(-100%); }
-.shot-seq-2 { transform: translateY(-21%); }
-.shot-seq-3 { transform: translateY(-18.6%); }
-.shot-seq-mask { background: var(--color-bg); clip-path: inset(0 0 0 100%); }
-.shot-seq-1 .shot-seq-mask { left: 12.1%; top: 91.06%; width: 71.28%; height: 4.47%; }
-.shot-seq-1 .shot-pan-click { left: 85.88%; top: 93.22%; }
-.shot-seq-2 .shot-seq-mask { left: 12.2%; top: 92.81%; width: 71.86%; height: 3.18%; display: flex; align-items: center; padding-left: 0.4%; clip-path: none; opacity: 0; }
-.shot-seq-2 .shot-pan-click { left: 86.44%; top: 94.27%; }
-.shot-seq-type { position: static; white-space: nowrap; font-size: calc(25 / 1475 * 100cqw); color: var(--color-text); clip-path: inset(0 100% 0 0); }
-.shot-seq-mark { left: 16.81%; height: 2.29%; background: var(--color-amber); opacity: 0.35; mix-blend-mode: multiply; transform-origin: left center; }
-.shot-seq-mark:nth-of-type(1) { top: 35.39%; width: 68.47%; }
-.shot-seq-mark:nth-of-type(2) { top: 38.13%; width: 38.24%; }
-.shot-seq:has(> .loop-toggle) .shot-seq-1 .shot-seq-mask { animation: seq-type-a 20s linear infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-1 .shot-pan-click { animation: seq-tap-a 20s var(--ease) infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-2 { animation: seq-screen-2 20s var(--ease-in-out) infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-mark:nth-of-type(1) { animation: seq-mark-1 20s var(--ease) infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-mark:nth-of-type(2) { animation: seq-mark-2 20s var(--ease) infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-2 .shot-seq-mask { animation: seq-mask-b 20s linear infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-type { animation: seq-type-b 20s linear infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-2 .shot-pan-click { animation: seq-tap-b 20s var(--ease) infinite; }
-.shot-seq:has(> .loop-toggle) .shot-seq-3 { animation: seq-screen-3 20s var(--ease) infinite; }
 .shot-seq:is(.is-paused, .is-offscreen) * { animation-play-state: paused !important; }
-@keyframes seq-type-a {
-  0%, 4% { clip-path: inset(0 0 0 0); animation-timing-function: steps(46, end); }
-  20%, 90% { clip-path: inset(0 0 0 100%); }
-  91%, 100% { clip-path: inset(0 0 0 0); }
-}
-@keyframes seq-tap-a {
-  0%, 22% { opacity: 0; transform: scale(0.4); }
-  23.5% { opacity: 1; transform: scale(1); }
-  27%, 100% { opacity: 0; transform: scale(1.8); }
-}
-@keyframes seq-screen-2 {
-  0%, 26% { opacity: 0; top: 0%; transform: translateY(-21%); }
-  29%, 50% { opacity: 1; top: 0%; transform: translateY(-21%); }
-  56%, 76% { opacity: 1; top: 100%; transform: translateY(-100%); }
-  78%, 100% { opacity: 0; top: 0%; transform: translateY(-21%); }
-}
-@keyframes seq-mark-1 {
-  0%, 31% { transform: scaleX(0); }
-  35%, 100% { transform: scaleX(1); }
-}
-@keyframes seq-mark-2 {
-  0%, 35% { transform: scaleX(0); }
-  38%, 100% { transform: scaleX(1); }
-}
-@keyframes seq-mask-b {
-  0%, 56% { opacity: 0; }
-  57%, 100% { opacity: 1; }
-}
-@keyframes seq-type-b {
-  0%, 58% { clip-path: inset(0 100% 0 0); animation-timing-function: steps(45, end); }
-  70%, 100% { clip-path: inset(0 0 0 0); }
-}
-@keyframes seq-tap-b {
-  0%, 72% { opacity: 0; transform: scale(0.4); }
-  73.5% { opacity: 1; transform: scale(1); }
-  77%, 100% { opacity: 0; transform: scale(1.8); }
-}
-@keyframes seq-screen-3 {
-  0%, 74% { opacity: 0; }
-  77%, 95% { opacity: 1; }
-  100% { opacity: 0; }
-}
 /* Detection photo (.shot-detect, /ai object recognition card): a photo "loads" (fades in from a blur), then the model's
    boxes and their labels appear one tank at a time and hold, on a 10 s loop with a pause button (.shot-seq's frame
    and pause). Boxes and labels are placed in % of the photo, read from the model's output on this photo (border and
@@ -4279,7 +4184,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .shot-detect-box { box-sizing: border-box; border: calc(3 / 600 * 100cqw) solid var(--color-detect); }
 .shot-detect-box:nth-of-type(1) { left: 24.17%; top: 22.94%; width: 21.33%; height: 51.37%; }
 .shot-detect-box:nth-of-type(2) { left: 44.67%; top: 29.43%; width: 16.5%; height: 42.64%; }
-.shot-detect { --detect-text: max(0.6rem, calc(13 / 600 * 100cqw)); }  /* one type size for every label and the stamp on the photo */
+.shot-detect { --detect-text: max(0.75rem, calc(13 / 600 * 100cqw)); }  /* one type size for every label and the stamp on the photo */
 .shot-detect-label { padding: 0.2em 0.4em; background: var(--color-detect-label); color: var(--color-on-fill); font-size: var(--detect-text); line-height: 1.2; white-space: nowrap; }  /* sits on its box's top edge, sized by its text */
 .shot-detect-label:nth-of-type(3) { left: 24.17%; bottom: 77.06%; }
 .shot-detect-label:nth-of-type(4) { left: 44.67%; bottom: 70.57%; }
@@ -4350,6 +4255,11 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
      others and the stack unpins as it scrolls on. */
   .approach--wide-cards .approach-step.approach-step--tall { height: auto; }
   .approach--wide-cards .approach-step--tall > .approach-shot { flex: none; width: min(48rem, calc(100% - var(--num-col) - var(--num-gap))); max-width: none; height: auto; }
+  /* A card with popups (/ai): the frame stands beside the text, so it takes the card's full height and both popups fit */
+  .approach--wide-cards .approach-step:has(> .pop-stage--frame) { display: grid; grid-template: auto auto 1fr / minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-4); align-content: start; }
+  .approach--wide-cards .approach-step > .pop-stage--frame { grid-area: 1 / 2 / -1 / 3; width: 100%; margin: 0; min-height: 0; }
+  .approach--wide-cards .approach-step:has(> .pop-stage--frame) .approach-io { grid-template-columns: minmax(0, 1fr); }
+  .approach--wide-cards .approach-step:has(> .pop-stage--frame) .approach-io dd + dt { margin-top: var(--space-1); }
   .approach--wide-cards :is(.shot-pan, .shot-seq) { aspect-ratio: auto; min-height: 12rem; }  /* the frame takes the room left under the run, and the pan covers what it cannot show */
   .approach--wide-cards video.approach-shot { width: auto; max-width: calc(100% - var(--num-col) - var(--num-gap)); }  /* its height from the room left, its width from the ratio, so the frame hugs it */
 }
@@ -4448,6 +4358,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach--full-shots .approach-step:last-child > .approach-shot { margin-bottom: calc(var(--space-4) * 2); }  /* ends at the same line as the others while pinned */
   .approach--full-shots img.approach-shot { flex: 0 1 auto; object-fit: cover; object-position: left top; }
   .approach--full-shots .mock.approach-shot { flex: none; }  /* a drawn panel keeps its own height */
+  .approach--full-shots .approach-step:last-child:has(> .mock) { height: auto; min-height: calc(min(46rem, 100vh - var(--sticky-top) - 2 * var(--space-3) - var(--i) * var(--step-strip)) + var(--space-4) * 2); }  /* and as the last card nothing stacks over it, so it may run past a short screen */
 }
 .approach--tight { --step-strip: var(--step-strip-tight); }  /* five or more steps: stacked cards show only their number and first line, so the later ones still fit a laptop screen */
 /* Optional, between the run and the screen (/ai): what the step reads and returns, then a link to its module */
@@ -4459,25 +4370,23 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .approach-io dd + dt { margin-top: var(--space-1); }
 }
 /* Art panel (.approach-art): a step's drawn card (partials/shot.njk) centered on a gray panel that fills the card under
-   its run, as the case rail's art panel does, so a short drawing never leaves half a card blank. A step with nothing to
-   show yet takes --icon: one large spectrum icon in the same panel, decorative, dropped on phones where cards need no fill. */
+   its run, as the case rail's art panel does, so a short drawing never leaves half a card blank. */
 .approach-art { display: grid; place-items: center; align-content: safe center; margin: var(--space-3) 0 0 calc(var(--num-col) + var(--num-gap)); padding: var(--space-3); overflow: hidden; border-radius: var(--radius); background: var(--color-section-alt); }
 .approach-art > :is(.drawn, img) { max-width: 28rem; }
 @media (max-width: 39.99rem) { .approach-art:has(> .drawn) { padding: 0; border-radius: 0; background: none; } }  /* phones: the drawn card on the step's own white, at its full width */
 .approach-art > img { width: 100%; height: auto; }
 .approach-art--screen { place-items: start center; padding-bottom: 0; }  /* a tall real screen: from its top, running off the panel's foot */
 .approach-art--screen > img { width: 100%; max-width: 26rem; height: auto; border-radius: var(--radius) var(--radius) 0 0; }
-.approach-art--icon > .rail-card-glyph { width: 6rem; height: 6rem; }
-@media (max-width: 63.99rem) { .approach-art { margin-left: 0; } .approach-art--icon { display: none; } }
+@media (max-width: 63.99rem) { .approach-art { margin-left: 0; } }
 /* Wide art (.approach--wide-art, /moc): each art panel spans the whole card, under the number too, so a landscape screen's
    text stays readable; on desktop a screen or drawing scales to show whole in the room left under the run. */
 .approach--wide-art .approach-art { margin-left: 0; padding: var(--space-2); }
-.approach--wide-art .approach-art > img { max-width: 100%; border-radius: var(--radius-sm); }
+.approach--wide-art .approach-art > img { max-width: 100%; border: 1px solid var(--color-border); border-radius: var(--radius-sm); }
 @media (min-width: 64rem) {
   .approach--wide-art .approach-art { grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-content: stretch; }
   .approach--wide-art .approach-art > img { width: auto; max-height: 100%; }
   .approach--wide-art .approach-art > .moc-flow { height: 100%; }
-  .approach--wide-art .approach-step:last-child > .approach-art { place-items: start center; }  /* the last card is taller than the screen when pinned: its picture starts at the top, so its foot shows */
+  .approach--wide-art .approach-step:last-child > .approach-art:not(.pop-stage) { place-items: start center; }  /* the last card is taller than the screen when pinned: its picture starts at the top, so its foot shows */
 }
 @media (max-width: 39.99rem) { .approach--wide-art .approach-art { padding: var(--space-1); } }
 /* MOC flowchart (.moc-flow, /moc step 1): navy start, ice data input, amber decision, white reviewers, blue approval,
@@ -4486,6 +4395,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .moc-flow text { font-family: var(--font-body); font-size: 14px; font-weight: 600; text-anchor: middle; fill: var(--color-text); }
 .moc-flow .moc-on-fill { fill: var(--color-on-fill); }
 .moc-flow .moc-note { font-size: 12.5px; font-weight: 500; fill: var(--color-muted); }
+@media (max-width: 47.99rem) { .approach-art:has(> .moc-flow) { padding: var(--space-1); } .moc-flow text, .moc-flow .moc-note { font-size: 16.2px; } }
 .moc-lines path { fill: none; stroke: var(--color-survey-line); stroke-width: 1.5; stroke-linejoin: round; marker-end: url(#moc-tip); }
 .moc-lines .moc-join { marker-end: none; }
 .moc-lines .moc-back { stroke-dasharray: 4 4; }
@@ -4539,6 +4449,12 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
      section its bottom still covers the cards behind it */
   .approach-step:last-child { height: calc(var(--step-height) + var(--space-4) * 2); }
 }
+/* Short laptop screens (/ai): a pinned card would cut its popups and text, so the cards scroll by at their own height */
+@media (min-width: 64rem) and (max-height: 57rem) {
+  .approach--wide-cards .approach-step, .approach--wide-cards .approach-step:last-child { position: relative; top: auto; height: auto; }
+  .approach--wide-cards .approach-step > .approach-shot, .approach--wide-cards .approach-step:last-child > .approach-shot { flex: none; margin-bottom: 0; }
+  .approach--wide-cards video.approach-shot { width: min(48rem, 100%); height: auto; }
+}
 
 /* Hampel identifier (.hampel, /ai #hampel; static/js/hampel.js, data from _data/hampelChart.js): a drawn chart of a
    sample sensor feed on a white card. A top bar names the tag and keys the marks; the chart holds the readings (gray
@@ -4562,7 +4478,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .hampel-svg { display: block; width: 100%; height: auto; overflow: visible; font-family: inherit; }
 @media (max-width: 47.99rem) {  /* phones: the chart keeps a readable width and scrolls inside the card; hampel.js keeps the window in view */
   .hampel-plot { margin-inline: calc(var(--space-3) * -1); padding-inline: var(--space-3); overflow-x: auto; scrollbar-width: thin; }
-  .hampel-svg { width: 44rem; max-width: none; }
+  .hampel-svg { width: 56rem; max-width: none; }
 }
 .hampel-grid line { stroke: var(--color-divider); stroke-width: 1; }
 .hampel-grid text { fill: var(--color-muted); font-size: 13px; text-anchor: end; font-variant-numeric: tabular-nums; }
@@ -4748,7 +4664,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 64rem) { .registry-chart { aspect-ratio: 1200 / 667; } }
 .registry-chart text { font-family: var(--font-body); font-size: 26px; font-weight: 600; fill: var(--color-muted); }  /* in viewBox units: larger while the crop shows the chart small */
 .rc-grid line { stroke: var(--color-divider); stroke-width: 1; }
-.rc-axis text { font-size: 22px; }
+.rc-axis text { font-size: 26px; }
 @media (min-width: 64rem) { .registry-chart text { font-size: 15px; } .rc-axis text { font-size: 13px; } }
 .rc-months .is-flag { fill: var(--color-text); font-weight: 800; }
 /* The expected range as a candlestick: the wick and its caps span the range (280.09–327.82, three spreads either
@@ -4758,9 +4674,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .rc-band .rc-mid { stroke-width: 2.5; stroke-linecap: butt; }
 .rc-band text { fill: var(--color-body); font-weight: 700; }
 .rc-band-values text { font-weight: 600; }
-.rc-band > text { font-size: 20px; translate: 0 -6px; }  /* phones: clear of the upper value */
-.rc-band-values text { font-size: 16px; }  /* beside the caps and the tick, flush left: upper, expected, lower */
-@media (min-width: 64rem) { .rc-band > text { font-size: 12px; translate: 0 6px; } .rc-band-values text { font-size: 11px; } }
+.rc-band > text { font-size: 25.6px; translate: 0 -8px; }  /* phones: clear of the upper value */
+.rc-band-values text { font-size: 25.6px; translate: 0 4px; }  /* beside the caps and the tick, flush left: upper, expected, lower */
+@media (min-width: 64rem) { .rc-band > text { font-size: 12px; translate: 0 6px; } .rc-band-values text { font-size: 11px; translate: none; } }
 .rc-line { fill: none; stroke: var(--color-brand); stroke-width: 3; stroke-linejoin: round; }
 .rc-points circle { fill: var(--color-bg); stroke: var(--color-brand); stroke-width: 3; }
 .rc-ring { fill: color-mix(in srgb, var(--color-amber) 25%, transparent); stroke: var(--color-amber); stroke-width: 2; }
@@ -5007,7 +4923,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .bento--query :is(.mock-label, p.spec-sheet--code) { margin: 0; }
 .bento--query p.spec-sheet--code code { margin: 0 0.25rem 0.35rem 0; overflow-wrap: anywhere; }  /* a row of request lines or parameter names, wrapping */
 .bento--query .mock-fields--filled { font-size: var(--text-small); }  /* the pick and the roll-forward dates, read at a glance */
-.mock-table { width: 100%; border-collapse: collapse; font-size: var(--text-label); font-variant-numeric: tabular-nums; }
+.mock-table { width: 100%; border-collapse: collapse; font-size: inherit; font-variant-numeric: tabular-nums; }
 .mock-table th { padding: 0.35rem 0.5rem; text-align: left; font-weight: 700; color: var(--color-muted); background: var(--color-section-alt); }
 .mock-table td { padding: 0.4rem 0.5rem; border-top: 1px solid var(--color-divider); color: var(--color-text); background: var(--color-bg); }
 .mock-table :is(th, td):last-child { text-align: right; }
@@ -5213,9 +5129,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .flow-links path { fill: none; stroke: var(--color-brand); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
 .flow-links .is-on path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.9s var(--ease-in-out); }
 .flow-links circle { fill: var(--color-brand); stroke: var(--color-bg); stroke-width: 3; }
-.flow .flow-caption { position: absolute; left: 3%; bottom: 1.5%; max-width: 42%; margin: 0; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-border); border-radius: var(--radius); background: var(--color-bg); font-size: var(--text-small); font-weight: 600; line-height: 1.35; color: var(--color-dark); }
-/* On phones the window is too small to hold it: the caption sits under the window instead */
-@media (max-width: 47.99rem) { .flow .flow-caption { top: calc(100% + var(--space-2)); bottom: auto; left: 0; max-width: none; font-size: var(--text-note); } }
 .flow .mock-chip { font-size: var(--text-mock); }
 
 /* Chapters: one button per scene; the playing one is filled */
@@ -5240,6 +5153,17 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .flow.is-ready .flow-pointer { transition: left 0.9s var(--ease), top 0.9s var(--ease), opacity 0.3s var(--ease); }
 .flow.is-ready [data-off]:not([data-at]) { transition: opacity 0.3s var(--ease); }
 .flow.is-ready .flow-view .flow-page[data-shift-at] { transition: opacity 0.5s var(--ease), transform 0.9s var(--ease); }
+/* Each scene's popup (.pop, partials/pop.njk) stands over the window's lower right corner (the Trek scene's over its lower
+   left, clear of the iPad); on phones it follows the window, lapped over its foot. */
+.flow-scene { position: relative; }
+.flow-scene > .pop { position: absolute; z-index: 3; right: max(0px, calc(50% - 28rem)); bottom: calc(-1 * var(--space-2)); width: 21rem; }
+.flow-scene:has(.flow-dispatch) > .pop { right: auto; left: max(0px, calc(50% - 31rem)); }
+.flow.is-ready .flow-scene > .pop[data-at] { transition: opacity 0.35s var(--ease), transform 0.6s var(--ease-spring); }
+.flow.is-live .flow-scene > .pop:not(.is-on) { transform: translateY(1.25rem) scale(0.94); }
+@media (max-width: 47.99rem) {
+  .flow-stage { align-items: start; }
+  .flow-scene > .pop, .flow-scene:has(.flow-dispatch) > .pop { position: relative; inset: auto; width: min(100%, 21rem); margin-top: calc(-1 * var(--space-4) - var(--space-3)); }
+}
 /* Compliance split: the permit PDF fills the window, then the digital record slides in from the right to cover two
    thirds of it while the PDF shifts left, keeping its EPA header in the remaining third. The record is at the same
    scale as every other screen, so its page is 150% of the panel wide (cropped on the right); it scrolls down to its
@@ -5253,7 +5177,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .flow-doc.is-shifted { translate: -19.4% 0; }
 .flow.is-ready .flow-view .flow-doc[data-shift-at]:not(.flow-pointer) { transition: opacity 0.5s var(--ease), translate 1s var(--ease); }
 .flow.is-live [data-at]:not(.is-on) { opacity: 0; }
-.flow.is-live .flow-scene[data-at]:not(.is-on), .flow.is-live .flow-caption:not(.is-on) { transform: translateY(var(--space-1)); }
+.flow.is-live .flow-scene[data-at]:not(.is-on) { transform: translateY(var(--space-1)); }
 .flow.is-live [data-off].is-off { opacity: 0; pointer-events: none; }
 .flow.is-live .flow-scene:not(.is-on) { pointer-events: none; }
 .flow.is-resetting .flow-stage { opacity: 0; }
@@ -5479,24 +5403,27 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .pf-chart .pf-axis { fill: none; stroke: var(--color-text); stroke-width: 1.5; }
 .pf-chart .pf-axis-head { fill: var(--color-text); }
 .pf-chart .pf-axis-title { font-size: 16px; font-weight: 700; fill: var(--color-text); }
-.pf-chart .pf-axis-note { font-size: 14px; font-weight: 600; fill: var(--color-muted); }
-.pf-chart .pf-axis-sub { font-size: 13px; fill: var(--color-muted); }
+.pf-chart .pf-axis-note { font-size: 14.5px; font-weight: 600; fill: var(--color-muted); }
+.pf-chart .pf-axis-sub { font-size: 14.5px; fill: var(--color-muted); }
 .pf-chart .pf-fail { fill: none; stroke: var(--color-detect-label); stroke-width: 1.25; stroke-dasharray: 5 4; }
 .pf-chart .pf-span { fill: none; stroke: var(--color-muted); stroke-width: 1.5; }
 .pf-chart .pf-curve { fill: none; stroke: var(--color-brand); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
 .pf-chart .pf-f { fill: var(--color-dark); }
 .pf-dot { transition: opacity 0.3s var(--ease); }
 .pf-dot circle { fill: var(--color-bg); stroke: var(--color-brand); stroke-width: 2.5; transform-box: fill-box; transform-origin: center; transition: transform 0.35s var(--ease-spring), fill 0.3s var(--ease), stroke 0.3s var(--ease); }
-.pf-dot text { font-size: 13px; font-weight: 600; fill: var(--color-muted); }
+.pf-dot text { font-size: 14.5px; font-weight: 600; fill: var(--color-muted); }
 .pf-dot.is-now circle { fill: var(--color-amber); stroke: var(--color-amber-warm); transform: scale(1.9); }
 .pf-dot.is-now text { font-weight: 700; fill: var(--color-text); }
 .pf-dot.is-hidden { opacity: 0; }
 .pf-callout { transition: transform 0.45s var(--ease), opacity 0.3s var(--ease); }
 .pf-callout rect { fill: var(--color-bg); stroke: var(--color-amber-warm); stroke-width: 1.5; }
-.pf-callout .pf-callout-n { font-size: 13px; font-weight: 700; fill: var(--color-text); }
-.pf-callout .pf-callout-date { font-size: 12px; fill: var(--color-muted); }
+.pf-callout .pf-callout-n { font-size: 14.5px; font-weight: 700; fill: var(--color-text); }
+.pf-callout .pf-callout-date { font-size: 14.5px; fill: var(--color-muted); }
 .pf-callout.is-hidden { opacity: 0; }
-@media (max-width: 39.99rem) { .pf-chart .pf-axis-title { font-size: 22px; } .pf-chart :is(.pf-axis-note, .pf-axis-sub) { font-size: 18px; } .pf-dot text { font-size: 18px; } }  /* phones: the chart draws at about half size, so its labels grow to stay legible */
+@media (max-width: 39.99rem) {  /* phones: the chart draws at about half size, so its labels grow; the past inspections keep their dots and only the latest its name */
+  .pf-chart :is(.pf-axis-title, .pf-axis-note, .pf-axis-sub), .pf-dot text { font-size: 25px; }
+  .pf-dot.is-past text, .pf-callout, .pf-axis-note + .pf-axis-sub { display: none; }
+}
 .pf-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
 @media (min-width: 40rem) { .pf-metrics { grid-template-columns: minmax(0, 1fr); } }
 .pf-metric { padding: var(--space-2); border-radius: var(--radius); background: var(--color-surface); }
@@ -5560,7 +5487,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .doc-stack::before, .doc-stack::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--color-border); border-radius: 0.6rem; background: var(--color-bg); }
 .doc-stack::before { transform: rotate(6deg) translate(1.2rem, 0.4rem); }
 .doc-stack::after { transform: rotate(3deg) translate(0.6rem, 0.2rem); }
-.doc-cover { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: 0.6rem; background: var(--color-bg); font-size: clamp(0.62rem, 0.4rem + 0.5vw, 0.78rem); }
+.doc-cover { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-border); border-radius: 0.6rem; background: var(--color-bg); font-size: clamp(0.75rem, 0.45rem + 0.5vw, 0.8rem); }
 .doc-cover-band { padding: 1.4em 1.4em 1.6em; color: var(--color-on-fill);
   background: linear-gradient(var(--color-grid) 1px, transparent 1px) 0 0 / 2.5em 2.5em, linear-gradient(90deg, var(--color-grid) 1px, transparent 1px) 0 0 / 2.5em 2.5em,
     radial-gradient(18em 10em at 85% 20%, var(--color-brand-glow), transparent 70%), linear-gradient(170deg, var(--color-dark), var(--color-dark-deep)); }
@@ -5575,7 +5502,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .doc-cover-body span { display: block; height: 0.45em; border-radius: 1em; background: var(--color-surface); }
 .doc-cover-body span:nth-child(3n + 1) { width: 92%; } .doc-cover-body span:nth-child(3n + 2) { width: 78%; } .doc-cover-body span:nth-child(3n) { width: 64%; }
 .doc-cover-body span.is-head { width: 45%; height: 0.7em; margin-top: 0.5em; background: var(--color-divider); }
-.doc-cover-foot { margin: 0; padding: 0.9em 1.4em; border-top: 1px solid var(--color-divider); color: var(--color-muted); font-size: 0.85em; }
+.doc-cover-foot { margin: 0; padding: 0.9em 1.4em; border-top: 1px solid var(--color-divider); color: var(--color-muted); font-size: 1em; }
 
 /* Download panel (partials/resource-get.njk, the band under every guide's hero): what the guide is, as a short
    definition list (format, coverage, as of), beside the download buttons, then the disclaimer. Every guide and its
@@ -5719,6 +5646,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .resource-card { position: relative; display: flex; flex-direction: column; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); overflow: hidden; transition: border-color 0.2s var(--ease), transform 0.2s var(--ease); }
 .resource-card:hover, .resource-card:focus-within { border-color: var(--color-brand); transform: translateY(-2px); }
 .resource-card-art { position: relative; height: 10rem; overflow: hidden; background: var(--card-glow); border-bottom: 1px solid var(--color-divider); }
+.resource-card-art :is(.doc-cover-kicker, .doc-cover-foot) { display: none; }  /* too small to read here, and the card says both below */
 .resource-card-art .doc-cover { inset: 1.5rem 22% -3rem; font-size: 0.5rem; transition: transform 0.3s var(--ease); }
 .resource-card:hover .doc-cover { transform: translateY(-0.4rem) rotate(-1.5deg); }
 .resource-card-art .doc-cover-band { background: linear-gradient(170deg, var(--tone, var(--color-dark)), var(--color-dark-deep)); }
@@ -5973,7 +5901,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    --tone from its group, with a key. Square tiles shrink with the container down to phone width. */
 .tile-map { margin: 0; }
 .tile-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: clamp(2px, 0.5vw, 6px); max-width: 44rem; }
-.tile-grid a { grid-column: var(--c); grid-row: var(--r); display: grid; place-items: center; aspect-ratio: 1; border-radius: clamp(3px, 0.6vw, 8px); background: var(--tone, var(--color-surface)); color: var(--ink, var(--color-text)); font-size: clamp(0.55rem, 1.3vw, 0.85rem); font-weight: 650; text-decoration: none; transition: transform 0.15s var(--ease); }
+.tile-grid a { grid-column: var(--c); grid-row: var(--r); display: grid; place-items: center; aspect-ratio: 1; border-radius: clamp(3px, 0.6vw, 8px); background: var(--tone, var(--color-surface)); color: var(--ink, var(--color-text)); font-size: clamp(0.75rem, 1.3vw, 0.85rem); font-weight: 650; text-decoration: none; transition: transform 0.15s var(--ease); }
 .tile-grid a:hover, .tile-grid a:focus-visible { transform: scale(1.12); position: relative; z-index: 1; }
 .tile-grid a[data-tone="1"] { --tone: var(--color-dark); --ink: var(--color-on-fill); }
 .tile-grid a[data-tone="2"] { --tone: var(--color-brand); --ink: var(--color-on-fill); }
@@ -6038,7 +5966,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    failure at --at, and the MTBF it works out to. The lane that fails most is lit (.is-bad), its marks amber where the
    cause repeats (.is-coded). With data-play-once the marks appear left to right, as they happened. */
 .lanes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
-.lanes li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 4.6rem; gap: var(--space-2); align-items: center; padding: 0.55rem var(--space-1); border-radius: var(--radius-sm); font-size: var(--text-shot); color: var(--color-body); }
+.lanes li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 4.6rem; gap: var(--space-2); align-items: center; padding: 0.55rem var(--space-1); border-radius: var(--radius-sm); font-size: var(--text-mock); color: var(--color-body); }
 .lanes b { color: var(--color-text); font-variant-numeric: tabular-nums; }
 .lanes b:last-child { text-align: right; }
 .lanes .is-bad { background: var(--color-dark); }
@@ -6049,7 +5977,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .is-bad .lane i { background: var(--color-on-dark); }
 .is-bad .lane i.is-coded { background: var(--color-amber); box-shadow: 0 0 10px var(--color-amber-glow); }
 .lanes-axis { display: flex; justify-content: space-between; margin: 0.35rem 5.6rem 0 calc(3.4rem + var(--space-2) + var(--space-1)); font-size: var(--text-mock); }
-.lanes-read { margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--color-divider); font-size: var(--text-shot); line-height: 1.5; }
+.lanes-read { margin: var(--space-3) 0 0; padding-top: var(--space-2); border-top: 1px solid var(--color-divider); font-size: var(--text-mock); line-height: 1.5; }
 .hero .mock :is(.lanes-axis, .lanes-read, .lanes-axis span) { color: var(--color-muted); }
 .lanes-read b { color: var(--color-text); }
 .lanes-head { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 4.6rem; gap: var(--space-2); padding: 0 var(--space-1); margin: 0 0 0.35rem; font-size: var(--text-mock); font-weight: 600; }
@@ -6115,7 +6043,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    through one after another (all but .is-kept, the name that becomes the tag, marked in amber), then the record's fields fill in. Side by side from 48rem, stacked on phones. */
 .oneof { display: grid; gap: var(--space-2); width: 100%; max-width: 38rem; margin-inline: auto; }
 .oneof-names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.oneof-names li { padding: 0.5rem 0.8rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font-size: var(--text-shot); font-weight: 600; line-height: 1.3; transform: rotate(var(--r)); }
+.oneof-names li { padding: 0.5rem 0.8rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font-size: var(--text-mock); font-weight: 600; line-height: 1.3; transform: rotate(var(--r)); }
 .oneof-names li span { background: linear-gradient(var(--color-amber-dark), var(--color-amber-dark)) left 55% / 100% 2px no-repeat; }
 .oneof-names .is-kept { border-color: var(--color-amber); background: var(--color-amber); }
 .oneof-names .is-kept span { background: none; }
@@ -6222,7 +6150,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (max-width: 30rem) { .bookline :is(text, .name) { font-size: 22px; } .bookline .name + .name { transform: translate(18px, -4px); } }  /* the drawing shows at about half size on phones, so this reads at about 12px; "Book value" moves clear of its line */
 .bookline .gap { stroke: var(--color-text); stroke-width: 1.5; stroke-dasharray: 3 4; }
 .bookline-ends { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-2); margin: var(--space-2) 0 0; padding: 0; }
-.bookline-ends li { padding: var(--space-2); border-radius: var(--radius); background: var(--color-surface); color: var(--color-body); font-size: var(--text-shot); }
+.bookline-ends li { padding: var(--space-2); border-radius: var(--radius); background: var(--color-surface); color: var(--color-body); font-size: var(--text-mock); }
 .bookline-ends li:first-child { background: var(--color-status-warn-bg); }
 .bookline-ends b { display: block; width: fit-content; padding-bottom: 0.06em; font-size: var(--text-dash); font-weight: 400; line-height: 1.1; letter-spacing: -0.04em; color: var(--color-accent); background: var(--spectrum, var(--spectrum-1)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }  /* the spectrum fill, as in .stat-row--spectrum */
 .bookline-ends li:nth-child(2) { --spectrum: var(--spectrum-2); }
@@ -6407,7 +6335,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .connect-panel .mock-label { color: var(--color-on-dark); }
 @media (max-width: 63.99rem) { .connect-panel h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }  /* the tab right above says it; still read out */
 /* The drawing: systems, wire, connector, wire, Assetas; top to bottom on phones */
-.connect-flow { --wire: 2.25rem; display: grid; gap: var(--wire); margin-top: var(--space-3); font-size: var(--text-shot); line-height: 1.3; }
+.connect-flow { --wire: 2.25rem; display: grid; gap: var(--wire); margin-top: var(--space-3); font-size: var(--text-mock); line-height: 1.3; }
 .connect-from, .connect-to { position: relative; align-self: center; }
 .connect-from ul { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .connect-from li { padding: 0.4rem 0.7rem; border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-sm); background: var(--color-on-fill-tint); font-weight: 600; color: var(--color-on-fill); }

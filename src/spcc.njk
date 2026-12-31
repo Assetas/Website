@@ -12,6 +12,7 @@ cta:
     button: "Talk to an engineer"
     url: /contact
 ---
+{% from "partials/pop.njk" import pops %}
 {#- SPCC program page (Program system), for facility, environmental, and operations leads at any site that stores
     oil above the threshold: hospitals, data centers, military installations, utilities, public works, and oil & gas.
     Order: poster hero; rule strip; why Assetas (tinted plain-card rail, auto-advancing); the proof, the EPA Region 8
@@ -207,7 +208,7 @@ cta:
           <h3 class="h4">A draft plan on your template</h3>
           <p>Site descriptions, container tables, and calc sheets assemble in one click, and stay current as tanks change.</p>
         </div>
-        <img class="bento-card-shot" src="/static/img/spcc/spcc-plan-draft.webp" width="672" height="417" loading="lazy" alt="A generated SPCC plan document for the Birch site open in Assetas, showing Table G-2 of oil storage containers with their type of oil and shell capacity in gallons.">
+        <div class="bento-card-shot"><div class="pop-stage pop-stage--frame" style="--focus: center bottom"><img src="/static/img/spcc/spcc-plan-draft.webp" width="672" height="417" loading="lazy" alt="A generated SPCC plan document for the Birch site open in Assetas, showing Table G-2 of oil storage containers with their type of oil and shell capacity in gallons.">{{ pops([popCards.planReady]) }}</div></div>
       </li>
       <li class="bento-card">
         <h3 class="h4">Monthly and annual inspection tasks</h3>

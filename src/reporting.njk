@@ -13,6 +13,7 @@ cta:
   second: { button: "Talk to an engineer", url: "/contact" }
 videos: ["building-a-report-with-ai"]
 ---
+{% from "partials/pop.njk" import pops %}
 {#- Laid out after /forms, varied, in a buyer's order (why, how, outputs, distribution, control): a blue hero over a
     slowly moving data mesh (.hero--data, partials/hero-data.njk; its top blends into the menu bar), headline only, and
     the report film rising into it (.hero--film); the oil and gas logo band (as on /ldar); why (the report rebuilt every month, three runs); the query the AI
@@ -296,9 +297,8 @@ videos: ["building-a-report-with-ai"]
   </div>
 </section>
 
-{#- Templates (by request Dec 3, 2026): the /emissions report run (.report-run: the emission list, the
-    state template with its year and a press on Generate, the generated spreadsheet; demo account screens, the same
-    files) in a framed shot beside the head and three points. Plays once on scroll-in, about 3.5 s. The points
+{#- Templates (by request Dec 3, 2026): the generated state spreadsheet from /emissions (the same demo
+    account screen and popup) in a framed shot beside the head and three points. The points
     (upload your own Word or Excel file, map fields once, pick template and period) are product claims to confirm. -#}
 <section class="section">
   <div class="container split split--top">
@@ -312,20 +312,7 @@ videos: ["building-a-report-with-ai"]
         <li><h3>Pick the period, generate</h3><p>Choose the year, and the file is built. Shown: a state CO emissions inventory for 2026.</p></li>
       </ul>
     </div>
-    <figure class="faq-card-shot faq-card-shot--run template-run" data-play-once>
-      <div class="report-run">
-        <ol class="report-run-frames">
-          <li><img src="/static/img/emissions/step-submit-emissions.webp" width="1200" height="697" loading="lazy" alt="The emission list for engine Orcutt AGC-ENG224: March 2026 actuals for acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC, each with the calculation that produced it."></li>
-          <li><img src="/static/img/emissions/step-submit-template.webp" width="1200" height="648" loading="lazy" alt="Generating a document from the CO emissions inventory state reporting template for upstream sources, with 2026 chosen as the calendar year."><span class="report-run-press" style="left: 3.6%; top: 72.1%; width: 10.9%; height: 6.7%"></span></li>
-          <li><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year."></li>
-        </ol>
-        <ol class="report-run-steps" aria-hidden="true">
-          <li>Data in Assetas</li>
-          <li>Template and year</li>
-          <li>Filled template</li>
-        </ol>
-      </div>
-    </figure>
+    <figure class="faq-card-shot template-run pop-stage pop-stage--frame"><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year.">{{ pops([popCards.inventoryReady]) }}</figure>
   </div>
 </section>
 

@@ -12,6 +12,7 @@ cta:
   second: { button: "Talk to an engineer", url: "/contact" }
   ribbon: true
 ---
+{% from "partials/pop.njk" import pops %}
 {#- Laid out after the finished Platform pages, varied: the light hero is the Assistants at work (.hero--assist in
     main.css), the headline over a drawn relay, one Assistant at a time: a record on the left, wired to its
     Assistant on a center spine of six and on to its finding for review on the right, the six lanes taking turns. Every input and finding
@@ -21,7 +22,7 @@ cta:
     six Assistants, the data foundation (#data-foundation: the DoD, OSDU, and the CIM), the Hampel figure,
     the safeguards. The page is Applied AI; its six models are AI Assistants, each named
     "<Job> Assistant". They are stacking cards (.approach), each saying what the Assistant does, then what it
-    reads and what it means for the user and for their company, with its drawn card or its video (the Report Assistant reuses /reporting's film; it has no parade card yet); the safeguards (from the AI policy and the product) as a rail of plain cards (#safeguards); the closing band. The proof
+    reads and what it means for the user and for their company, with two popups (partials/pop.njk) that play its key moment, its video, or its photo (the Report Assistant's popups are /reporting's film in two cards; it has no parade card yet); the safeguards (from the AI policy and the product) as a rail of plain cards (#safeguards); the closing band. The proof
     figures ("Caught early with Assetas") sit in #cost, under the industry figures they answer. Every drawn card is sample data. The model lines are the earlier capability rows, trimmed;
     "editable before it runs" is read from building-a-report-with-ai.mp4 (the AI's picks, a confidence level,
     "Everything is editable"). -#}
@@ -203,23 +204,7 @@ cta:
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Assetas Assistant. <span>Ask it anything, like whether ENG-224 falls under NSPS JJJJ.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Asset records, permits, the requirement register, and regulation text</dd><dt>For you</dt><dd>One answer, with its sources and any missing data named</dd><dt>For your company</dt><dd>Regulatory know-how on hand for the whole team</dd></dl>
           <a class="text-action" href="/platform">See the platform</a>
-          <div class="approach-shot shot-seq" data-loop>
-            <div class="shot-seq-screen shot-seq-1">
-              <img src="/static/img/ai/assistant-step-1.webp" width="1487" height="1342" loading="lazy" alt="The Assetas Assistant, fine-tuned for oil and gas regulations, with suggested prompts and a question typed in: What is the stack testing requirement for Orcutt ENG224 under NSPS JJJJ?">
-              <span class="shot-seq-mask" aria-hidden="true"></span>
-              <span class="shot-pan-click" aria-hidden="true"></span>
-            </div>
-            <div class="shot-seq-screen shot-seq-2">
-              <img src="/static/img/ai/assistant-step-2.webp" width="1475" height="1571" loading="lazy" alt="The Assistant's answer: Orcutt AGC-ENG224 is recorded as a stationary, 4-stroke, natural-gas Caterpillar 3508 engine, rated at 690 hp and equipped with SCR. It explains what NSPS JJJJ testing depends on, and that the record lacks the construction date, JJJJ applicability, certified status, and permit conditions needed to decide.">
-              <span class="shot-seq-mark" aria-hidden="true"></span>
-              <span class="shot-seq-mark" aria-hidden="true"></span>
-              <span class="shot-seq-mask" aria-hidden="true"><span class="shot-seq-type">What data is needed to make this determination?</span></span>
-              <span class="shot-pan-click" aria-hidden="true"></span>
-            </div>
-            <div class="shot-seq-screen shot-seq-3">
-              <img src="/static/img/ai/assistant-step-3.webp" width="1450" height="1769" loading="lazy" alt="The Assistant's follow-up answer lists the data needed for the NSPS JJJJ determination on Orcutt AGC-ENG224: regulatory dates, engine classification, compliance pathway, permits and agency requirements, and testing and operating records, noting what the asset record already shows.">
-            </div>
-          </div>
+          <div class="approach-shot pop-stage pop-stage--frame">{{ pops([popCards.askQuestion, popCards.askAnswer]) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Anomaly Assistant. <span>It learns each tag's normal and flags what breaks the pattern.</span></h3></div>
@@ -231,28 +216,19 @@ cta:
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Sentiment Assistant. <span>It reads crew notes and picks up a leak, a smell, or a near miss.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Inspection and work order notes, and survey responses</dd><dt>For you</dt><dd>The worrying note in front of a supervisor the day it's written</dd><dt>For your company</dt><dd>Early warning on safety concerns, from notes you already collect</dd></dl>
           <a class="text-action" href="/forms">See Smart Forms</a>
-          <div class="approach-shot shot-pan" data-loop>
-            <img src="/static/img/ai/sentiment-text-analysis.webp" width="1340" height="1554" loading="lazy" alt="A survey response record in Assetas, scrolled to its text analysis: sentiment positive at 98%, neutral 2%, negative 0%, with the key phrases coordinating and effort, and the entity Skill.">
-            <svg class="shot-pan-ring" viewBox="0 0 500 95" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 462 10 C 350 -2, 80 1, 22 31 C -12 56, 70 93, 250 91 C 432 89, 503 70, 494 42 C 487 21, 447 9, 384 7"/></svg>
-          </div>
+          <div class="approach-shot pop-stage pop-stage--frame">{{ pops([popCards.crewNote, popCards.crewFlag]) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Compliance Assistant. <span>Upload a permit, and it lists every condition with its page.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Your uploaded permits and regulation text</dd><dt>For you</dt><dd>A compliance calendar with automated checks, without retyping 80 conditions by hand</dd><dt>For your company</dt><dd>Limits watched against live data, with notice before a limit is reached</dd></dl>
           <a class="text-action" href="/compliance">See Compliance</a>
-          <div class="approach-shot shot-pan shot-pan--click" data-loop>
-            <img class="shot-pan-a" src="/static/img/ai/permit-compliance-item.webp" width="1473" height="1547" loading="lazy" alt="The Elm Ridge Refinery general permit in Assetas: active, issued July 23, 2025, managed by Fred Logevall, with 80 requirements, starting with I.A.1, condensate tank batteries eligibility.">
-            <span class="shot-pan-click" aria-hidden="true"></span>
-            <img class="shot-pan-b" src="/static/img/ai/permit-requirement-limit.webp" width="1468" height="2758" loading="lazy" alt="Requirement I.A.1, condensate tank batteries eligibility: an operational limit on the rolling 12-month VOC total, 4.20 tons per year or less, on tanks 56 and A2, assigned to the air quality engineer, with Jack Del Verde as reviewer.">
-            <svg class="shot-pan-ring" viewBox="0 0 810 88" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M 748 9 C 567 -2, 130 1, 36 29 C -19 52, 113 86, 405 84 C 700 82, 815 65, 800 39 C 789 19, 724 8, 622 6"/></svg>
-            <p class="shot-pan-note">Monitor emission limit and notify associated contacts before and at threshold.</p>
-          </div>
+          <div class="approach-shot pop-stage pop-stage--frame"><img src="/static/img/ai/permit-compliance-item.webp" width="1473" height="1547" loading="lazy" alt="The Elm Ridge Refinery general permit in Assetas: active, issued July 23, 2025, managed by Fred Logevall, with 80 requirements, starting with I.A.1, condensate tank batteries eligibility.">{{ pops([popCards.limitFound, popCards.limitNotice]) }}</div>
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Report Assistant. <span>Describe the report in a sentence, then check it and save.</span></h3></div>
           <dl class="approach-io"><dt>Reads</dt><dd>Your request in plain English, and the records it names</dd><dt>For you</dt><dd>The list you need, without a query builder or a ticket to IT</dd><dt>For your company</dt><dd>Reports built by the people who need them</dd></dl>
           <a class="text-action" href="/reporting">See Reporting</a>
-          <video class="approach-shot" autoplay muted loop playsinline controls poster="/static/video/building-a-report-with-ai.jpg" width="1280" height="720" aria-label="One typed sentence asks for active Colorado engines of 500 hp or more in service since 2008. The Report Assistant shows its data source, filters, and sort, previews the matching engines, and saves the report with a photo of each."><source src="/static/video/building-a-report-with-ai.mp4" type="video/mp4"></video>
+          <div class="approach-shot pop-stage pop-stage--frame">{{ pops([popCards.askReport, popCards.reportBuilt]) }}</div>
         </li>
         <li class="approach-step approach-step--tall" style="--i: 5">
           <div class="approach-step-head"><span class="approach-num">6</span><h3>Reality Capture Assistant. <span>Take a photo, and it reads the tag and finds the asset.</span></h3></div>

@@ -210,6 +210,7 @@
   --shadow-header: 0 1px 0 rgb(255 255 255 / 0.08), 0 10px 30px rgb(2 27 78 / 0.28); /* the header bar once the page scrolls: a faint light edge and a drop, so it stays apart from a navy hero */
   --shadow-node: drop-shadow(0 6px 12px rgb(2 27 78 / 0.14));  /* a filter, for SVG shapes: the nodes in the /health-safety ways drawing */
   --shadow-print: 0 1px 2px rgb(2 27 78 / 0.12), 0 18px 32px -14px rgb(2 27 78 / 0.4);  /* a photo print lying on the page: a tight contact shadow and a soft drop */
+  --shadow-pop: 0 2px 6px rgb(2 27 78 / 0.08), 0 16px 36px -10px rgb(2 27 78 / 0.32);  /* a popup (.pop) landing over a screen */
   /* A filter, not a box-shadow: follows the alpha edge of a cut-out image such as a phone frame */
   --shadow-cutout: drop-shadow(0 24px 28px rgb(2 27 78 / 0.45)) drop-shadow(0 4px 8px rgb(2 27 78 / 0.25));
   --shadow-cutout-light: drop-shadow(0 24px 28px rgb(110 120 135 / 0.28)) drop-shadow(0 4px 8px rgb(110 120 135 / 0.18)); /* ...in light gray, for devices on the white desk hero */
@@ -232,8 +233,7 @@
   --text-note: 0.85rem;           /* source notes under a section (.note-ref) */
   --text-run: clamp(1.5rem, 1.5vw + 0.85rem, 2.25rem);     /* headline runs: a bold statement that continues in a softer color (/ldar section heads); a clear step under the hero's */
   --text-run-hero: clamp(2rem, 2vw + 1.1rem, 3.25rem); /* ...and in every hero's H1 (the hero run), one size on every page system */
-  --text-mock: 0.75rem;           /* labels inside product placeholders: 12px, the smallest text on the site */
-  --text-shot: 0.8125rem;        /* drawn product cards in real text (.shot): 13px, readable on a phone */
+  --text-mock: 0.875rem;         /* 14px: every word in a drawn product card or a popup (.mock, .drawn, .pop), at any width; their titles are 1rem, their capital labels --text-micro */
   --text-micro: 0.75rem;          /* the smallest uppercase labels: 12px */
   --text-stat-row: clamp(2.5rem, 3vw + 1.25rem, 3.75rem); /* numbers in a divided stat row */
   --text-dash: clamp(1.6rem, 1vw + 1.1rem, 2.1rem); /* figures in a drawn dashboard tile (.dash, /health-safety hero) */

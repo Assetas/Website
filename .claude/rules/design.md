@@ -36,10 +36,11 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
 - **Color:** white pages, navy header, dark bands and footer, steel blue closing band (home's, `cta.tint`, fades into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
 - **Amber:** about 5% of a page, solid and soft together, placed where the eye should go: the demo button, the ticks, the card arrows, and one soft amber block (`--color-amber-tint`). That block is `.amber-panel` on the list to remember, or a tinted card. One per page at most; the FAQ rows are tinted everywhere.
-- **Borders:** every card, panel, and frame has the same 1px `--color-border` hairline. `--color-divider` is for rows inside a card or table. Cards and buttons are flat: shadows are only for the menu, the scrolled header, the cookie prompt, the phone's floating demo button, photo prints, and device cut-outs.
+- **Borders:** every card, panel, and frame has the same 1px `--color-border` hairline. `--color-divider` is for rows inside a card or table. Cards and buttons are flat: shadows are only for the menu, the scrolled header, the cookie prompt, the phone's floating demo button, photo prints, device cut-outs, and popups (`--shadow-pop`).
 - **Buttons:** one `.button`: a `--radius-sm` rectangle with a 1.5px line. Blue on white, amber on navy and blue, `--outline` for the second choice.
-- **Spacing:** cards take `--space-card` padding. Body text is set at `--leading-text`, and nothing is smaller than 12px.
+- **Spacing:** cards take `--space-card` padding. Body text is set at `--leading-text`, and nothing is smaller than 12px. That counts the text in a drawing as it shows on a phone, where an SVG shrinks: enlarge its labels in a phone media query, or drop the lesser ones.
 - **Font:** Inter only, self-hosted.
+- **Type in drawn cards:** 16px for the title, `--text-mock` (14px) for everything else.
 - **Section heads:** always left, never centered or split into two columns. `main.css` sets their width. `.section-head--wide` is for a long run that would wrap into a tall block.
 - **Icons:** `img/icons/*.svg` share the menu icons' drawing: a 24-unit grid, a 1.5 stroke, round ends. Draw a new one the same way, and show it as a mask (`.rail-card-glyph` with `--icon`), filled by the spectrum gradients that step along a row. Only art cards use an `<img>`.
 - **Links:** a link that closes a card, run, or section is a `.text-action` chevron on its own line. `.text-link` is for words inside a sentence.
@@ -55,6 +56,8 @@ Build a page from these shared styles before you draw anything new. Each looks t
 | Spectrum words | Stages or formats | `.stat-row--spectrum.stat-row--formats` |
 | Stacking cards | A process in order | `.approach` with a photo lead and a picture per step: a drawing or screen in `.approach-art`, a photo in `.shot-slot`. `.faq-split` with `.faq-stack` for steps in words |
 | Bento | Capabilities that each have something to show | `.bento`, `.top-cards` |
+| Drawn card | One form, record, or status that a real screen shows too small to read. Sample data only, about six lines at most | The `shot` macro in `partials/shot.njk`, with its content in `_data/shots.json` |
+| Popup | The one thing a dense screen or long animation means: a task created, a message sent, a limit reached. One to three, played once over the softened screen | The `pops` macro in `partials/pop.njk`, with its content in `_data/popCards.json`, inside a `.pop-stage` |
 | Network map | Systems, teams, or records around one hub, when what crosses each line matters: the hub as a navy rack, up to six white boxes wired to it, each line labeled. On `/data-integration` and the four industry pages. One per page | The `netmap` macro in `partials/netmap.njk`, which documents its options and holds each system's logo or icon |
 | Client story | A client quote with that client's figures, or figures that each name their own client | `.story` with `.story-quote` and `.stat-row--stack.stat-row--spectrum` |
 | Statement panel | One claim that leads to a guide or another page | `.statement-panel`, light gray, never amber: buttons to a guide or a download, chevron links to a page |

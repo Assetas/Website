@@ -9,6 +9,7 @@ cta:
   text: "Thirty minutes on your own files: where they go, and who opens them."
   second: { button: "See the platform", url: "/platform" }
 ---
+{% from "partials/pop.njk" import pops %}
 {#- In the Platform menu as Documents (menu/documents.svg), with an art card on home's platform rail and the /assets
     story rail and a plain card on /platform. Its hero variant is .hero--tint (main.css).
     Documents: any file uploaded to Assetas, filed on the records it belongs to. Facts come from the site
@@ -21,14 +22,15 @@ cta:
     models, and tasks. Keep the "Filed where it's used" rows in step with that schema.
     Assetas is not personal or company file storage: it holds the documents assets, work, and filings depend on,
     and shares controlled documents through its Microsoft SharePoint integration. Keep every page saying so.
-    The hero screen is /assets' documents panel (img/assets/hero-panel-documents.webp), a real screen. -#}
+    The hero screen is /assets' documents panel (img/assets/hero-panel-documents.webp), a real screen, with a popup for a file landing on the asset. -#}
 <section class="hero hero--light hero--tint" data-loop>
   <div class="container hero-split hero-split--wide">
     <div class="hero-copy">
       <h1 class="headline-run">Every document on the asset it describes. <span>Document management for drawings, permits, and photos, online or offline.</span></h1>
     </div>
-    <div class="hero-screen">
+    <div class="hero-screen hero-screen--whole pop-stage">
       <img fetchpriority="high" src="/static/img/assets/hero-panel-documents.webp" srcset="/static/img/assets/hero-panel-documents-800.webp 800w, /static/img/assets/hero-panel-documents.webp 1400w" sizes="(max-width: 47.99rem) 90vw, 704px" width="1400" height="953" alt="Associated documents filed on the asset: manufacturer diagrams, parts catalogs, operation and maintenance manuals, and photos.">
+      {{ pops([popCards.documentFiled]) }}
     </div>
   </div>
 </section>

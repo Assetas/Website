@@ -11,6 +11,7 @@ cta:
     button: "See the platform"
     url: "/platform"
 ---
+{% from "partials/pop.njk" import pops %}
 {#- Laid out after the finished Platform pages, varied: the dark station hero (the compressor station photo filling it, dashboard panels beside the headline); the fan (one event,
     six outputs, each with its line) on the gray band; the six regimes once had their own
     top cards with drawn panels (sample data; deleted Dec 4, 2026), folded into the fan on
@@ -91,6 +92,8 @@ cta:
           </g>
         </g>
       </svg>
+      {#- Phones: the panels' text would be about 7px, so two popups say the same. -#}
+      {{ pops([popCards.noxLimit, popCards.permitDue], "hud-pops") }}
     </div>
   </div>
 </section>
@@ -139,9 +142,8 @@ cta:
       </div>
       {#- The chain as stacking cards (.faq-stack): one card per step, each with its product screen
           (demo account screens, imported Dec 2, 2026 with import-media.mjs --sharpen), cropped to one frame (--focus
-          picks the crop). Card 4 holds .report-run: three screens that play in order once it scrolls into view (the
-          emission list, the agency template with its reporting year, the generated spreadsheet), about 3.5 s, so no
-          pause button; without motion it shows the last screen. -#}
+          picks the crop). Card 4 is the generated spreadsheet with a popup
+          (partials/pop.njk) for the finished report. -#}
       <ol class="faq-stack">
         <li class="faq-card faq-card--shot" style="--i: 0">
           <h3>Capture at the source</h3>
@@ -161,20 +163,7 @@ cta:
         <li class="faq-card faq-card--shot" style="--i: 3">
           <h3>Submit in the required format</h3>
           <p>One set of data, in each agency's format.</p>
-          <figure class="faq-card-shot faq-card-shot--run" data-play-once>
-            <div class="report-run">
-              <ol class="report-run-frames">
-                <li><img src="/static/img/emissions/step-submit-emissions.webp" width="1200" height="697" loading="lazy" alt="The emission list for engine Orcutt AGC-ENG224: March 2026 actuals for acrolein, carbon monoxide, formaldehyde, nitrogen oxides, and VOC, each with the calculation that produced it."></li>
-                <li><img src="/static/img/emissions/step-submit-template.webp" width="1200" height="648" loading="lazy" alt="Generating a document from the CO emissions inventory state reporting template for upstream sources, with 2026 chosen as the calendar year."><span class="report-run-press" style="left: 3.6%; top: 72.1%; width: 10.9%; height: 6.7%"></span></li>
-                <li><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year."></li>
-              </ol>
-              <ol class="report-run-steps" aria-hidden="true">
-                <li>Emissions in Assetas</li>
-                <li>Template and year</li>
-                <li>Agency format</li>
-              </ol>
-            </div>
-          </figure>
+          <figure class="faq-card-shot pop-stage pop-stage--frame"><img src="/static/img/emissions/step-submit-report.webp" width="1200" height="655" loading="lazy" alt="The generated report in the state's spreadsheet: the stationary engines and turbines sheet, filled with each engine's facility, AIRS ID, count, type, and manufacture year.">{{ pops([popCards.inventoryReady]) }}</figure>
         </li>
       </ol>
     </div>

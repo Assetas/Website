@@ -8,10 +8,12 @@ cta:
   heading: "See an incident go from report to closed action."
   text: "Thirty minutes on your incident types, OSHA logs, and corrective actions."
 ---
+{% from "partials/pop.njk" import pops %}
 {#- Health & safety program page (Program system), for EHS leads and safety engineers at oil & gas operators.
     Order: poster hero with an animated safety dashboard (.dash); rule strip; why Assetas (feature runs); reporting clocks (stat row);
     how it works (bento, 50/50); the content package and three ways to start (.ways); FAQ; closing band.
-    The bento shows real Demo Sandbox screens (.shot-scroll, .shot-mark, .shot-frame, .shot-steps in main.css).
+    The bento shows real Demo Sandbox screens (.shot-frame in main.css), and three of them carry popups (partials/pop.njk): a report
+    filed, its classification, then its email and close-out.
     Rule figures checked against the eCFR: 29 CFR 1904.29, 1904.39 and 49 CFR 382.303, 390.15 on Dec 9, 2026; 29 CFR 1904.41
     (the electronic reporting FAQ) on Dec 10, 2026. -#}
 <section class="hero hero--poster hero--product hero--digitized">
@@ -131,21 +133,12 @@ cta:
           <h3 class="h4">Incident forms for every employee</h3>
           <p>Photos, geotags, witnesses, and signatures, online or offline.</p>
         </div>
-        <div class="bento-card-shot"><div class="shot-scroll" data-loop style="--a-ratio: calc(1494 / 1247); --b-ratio: calc(2000 / 1025); --click-x: 13.7%; --click-y: 29.7cqw"><img class="shot-scroll-a" src="/static/img/health-safety/create-form-health-safety.webp" width="1247" height="1494" loading="lazy" alt="Create Form in Assetas with the Health &amp; Safety category open, seven forms: monthly hours worked and monthly miles driven for each establishment, Injury Report for OSHA Forms 300, 300A, and 301, Property Damage, Report a Public Health Problem or Concern, Safety Observation for near misses and safety concerns, and Vehicle Incident."><img class="shot-scroll-b" src="/static/img/health-safety/injury-report-form.webp" width="1025" height="2000" loading="lazy" alt="The Injury Report form that opens from the list: injured employee Jane Roberts, December 9, 2026 at 10:35 AM, a slip on icy parking lot stairs with a rolled left ankle, at Willow Administration Office on the east stairs, witness Bert Morrison, entered by Jane Roberts, and an automatic case number, with Submit, Save as Draft, and Cancel."><svg class="shot-scroll-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5 L4 19.5 L8.6 15.3 L11.6 21.6 L14.6 20.2 L11.6 14 L17.8 14 Z"/></svg><span class="shot-scroll-tap" aria-hidden="true"></span></div></div>
+        <div class="bento-card-shot"><div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/create-form-health-safety.webp" width="1247" height="1494" loading="lazy" alt="Create Form in Assetas with the Health &amp; Safety category open, seven forms: monthly hours worked and monthly miles driven for each establishment, Injury Report for OSHA Forms 300, 300A, and 301, Property Damage, Report a Public Health Problem or Concern, Safety Observation for near misses and safety concerns, and Vehicle Incident.">{{ pops([popCards.injuryFiled]) }}</div></div>
       </li>
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Classified under OSHA 1904</h3>
         <p>The form captures the 1904.7 facts for your safety lead's call.</p>
-        {#- .shot-mark (main.css): positions are the 1000 px image's pixels / 10, in cqw. -#}
-        <div class="shot-mark" data-loop style="--stop-1: 543cqw; --stop-2: 623cqw">
-          <div class="shot-mark-page">
-            <img src="/static/img/health-safety/injury-report-full.webp" width="1000" height="7776" loading="lazy" alt="An Injury Report in Assetas for Fred Logevall, December 10, 2026 at 7:32 AM: slipped on ice in the south parking lot at Willow Administration Office, sprained ankle, witness Jennifer Jackson, entered by Jane Roberts. The case classification records 3 days away from work, and the Health &amp; Safety review marks the case OSHA recordable.">
-            <svg class="shot-mark-ring shot-mark-ring--1" style="--x: 3cqw; --y: 567.6cqw; --w: 77cqw; --h: 6.6cqw" viewBox="0 0 77 6.6" aria-hidden="true"><path pathLength="1" d="M7.7 1 C27 -0.33 61.6 0 73.2 1.65 C78.5 3 75.5 5.6 61.6 6.27 C42.4 6.93 13.9 6.93 3.85 5.28 C-1.54 3.96 0.77 1.65 10.8 0.83 C20 0.17 30.8 0.33 40 0.5"/></svg>
-            <span class="shot-mark-field" style="--x: 5.5cqw; --y: 573.5cqw; --w: 60cqw; --h: 5.5cqw" aria-hidden="true"><span>3</span></span>
-            <svg class="shot-mark-ring shot-mark-ring--2" style="--x: 3cqw; --y: 648.4cqw; --w: 42.5cqw; --h: 5.2cqw" viewBox="0 0 42.5 5.2" aria-hidden="true"><path pathLength="1" d="M4.25 0.78 C14.9 -0.26 34 0 40.4 1.3 C43.4 2.34 41.7 4.42 34 4.94 C23.4 5.46 7.65 5.46 2.13 4.16 C-0.85 3.12 0.43 1.3 5.95 0.65 C11.05 0.13 17 0.26 22.1 0.39"/></svg>
-            <span class="shot-mark-pick" style="--x: 5.5cqw; --y: 653.7cqw; --w: 7.8cqw; --h: 5.6cqw" aria-hidden="true">Yes</span>
-          </div>
-        </div>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/injury-report-full.webp" width="1000" height="7776" loading="lazy" alt="An Injury Report in Assetas for Fred Logevall, December 10, 2026 at 7:32 AM: slipped on ice in the south parking lot at Willow Administration Office, sprained ankle, witness Jennifer Jackson, entered by Jane Roberts. The case classification records 3 days away from work, and the Health &amp; Safety review marks the case OSHA recordable.">{{ pops([popCards.injuryClassified]) }}</div>
       </li>
       <li class="bento-card">
         <h3 class="h4">Vehicle incidents with the DOT details</h3>
@@ -160,9 +153,7 @@ cta:
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Investigated through to closure</h3>
         <p>Root cause, corrective actions, and sign-off, on one case.</p>
-        <div class="shot-steps" data-loop>
-          <figure class="shot-steps-step" style="--i: 0; --pan: 30cqw"><img src="/static/img/health-safety/injury-email.webp" width="1272" height="1517" loading="lazy" alt="An automated email from Assetas Support at 7:34 AM: an injury has been reported on December 10, 2026 by Jane Roberts, with the basic information for injured employee Fred Logevall, date, and time."></figure>
-          <figure class="shot-steps-step" style="--i: 1; --pan: 26cqw"><img src="/static/img/health-safety/injury-review-sections.webp" width="1247" height="1564" loading="lazy" alt="The Injury Report's review sections: Escalation Contacts, Additional Incident/Injury Details, Investigation and Recommendations, Manager's Sign-Off, and the Health &amp; Safety Department Review, where both sign-offs close the related tasks and mark the form Closed, and the case is marked OSHA recordable."></figure>        </div>
+        <div class="pop-stage pop-stage--frame"><img src="/static/img/health-safety/injury-email.webp" width="1272" height="1517" loading="lazy" alt="An automated email from Assetas Support at 7:34 AM: an injury has been reported on December 10, 2026 by Jane Roberts, with the basic information for injured employee Fred Logevall, date, and time.">{{ pops([popCards.injuryMessage, popCards.injuryClosed]) }}</div>
       </li>
       <li class="bento-card bento-card--wide">
         <h3 class="h4">Observations as leading indicators</h3>

@@ -8,10 +8,12 @@ cta:
   heading: "See a change routed, approved, and locked."
   text: "Thirty minutes on your MOC policy and approval chain."
 ---
+{% from "partials/shot.njk" import shot %}
+{% from "partials/pop.njk" import pops %}
 {#- Management of Change program page (Program system), for process safety engineers and PSM coordinators. Order:
     poster hero; rule strip; why Assetas (bento of text cards, .bento--split, wide cards tinted); the five things
     (l)(2) requires before a change (feature runs in thirds); a company's MOC process in four steps (approach:
-    a drawn flowchart, then the real MOC form's sections, its type-of-change question, and its close-out); what follows approval (the words row as on /workflows, .stat-row--spectrum.stat-row--formats, each citing its paragraph, on the page's one
+    a drawn flowchart, then the real MOC form's sections, its type-of-change question (a drawn card), and its close-out, the first and last under a popup); what follows approval (the words row as on /workflows, .stat-row--spectrum.stat-row--formats, each citing its paragraph, on the page's one
     gray band); FAQ beside its head (.faq-split with the plain .faq); closing band. The flow follows the Assetas Content
     Pack Documentation, Management of Change. Rule text checked against the eCFR (29 CFR 1910.119(i), (l), and (o);
     40 CFR 68.75) on Dec 10, 2026. -#}
@@ -127,15 +129,15 @@ cta:
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Digitize it. <span>Request to close-out, in five sections.</span></h3></div>
-          <div class="approach-art"><img src="/static/img/moc/screen-moc-sections.webp" srcset="/static/img/moc/screen-moc-sections-800.webp 800w, /static/img/moc/screen-moc-sections.webp 1445w" sizes="(max-width: 47.99rem) 75vw, 520px" width="1445" height="1149" loading="lazy" alt="The Management of Change (MOC) Request Form in Assetas with its five sections: MOC request information, impact assessment, process and procedure changes, approvals, and execution and MOC close-out."></div>
+          <div class="approach-art pop-stage pop-stage--frame"><img src="/static/img/moc/screen-moc-sections.webp" srcset="/static/img/moc/screen-moc-sections-800.webp 800w, /static/img/moc/screen-moc-sections.webp 1445w" sizes="(max-width: 47.99rem) 75vw, 520px" width="1445" height="1149" loading="lazy" alt="The Management of Change (MOC) Request Form in Assetas with its five sections: MOC request information, impact assessment, process and procedure changes, approvals, and execution and MOC close-out.">{{ pops([popCards.mocSubmitted]) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Route by type of change. <span>The type can set the steps that follow.</span></h3></div>
-          <div class="approach-art"><img src="/static/img/moc/screen-moc-nature-of-change.webp" width="922" height="500" loading="lazy" alt="The Nature of Change question on the MOC form, with process change selected from equipment install, equipment transfer, process change, procedure change, and other."></div>
+          <div class="approach-art">{{ shot(shots.mocNature) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Execute, validate, close out. <span>As-built and final documents on the record.</span></h3></div>
-          <div class="approach-art"><img src="/static/img/moc/screen-moc-close-out.webp" srcset="/static/img/moc/screen-moc-close-out-800.webp 800w, /static/img/moc/screen-moc-close-out.webp 1356w" sizes="(max-width: 47.99rem) 75vw, 520px" width="1356" height="847" loading="lazy" alt="Section 5 of the MOC form, execution and close-out: effective date of change, links to the as-built and final documentation packages, and who closed the MOC."></div>
+          <div class="approach-art pop-stage pop-stage--frame"><img src="/static/img/moc/screen-moc-close-out.webp" srcset="/static/img/moc/screen-moc-close-out-800.webp 800w, /static/img/moc/screen-moc-close-out.webp 1356w" sizes="(max-width: 47.99rem) 75vw, 520px" width="1356" height="847" loading="lazy" alt="Section 5 of the MOC form, execution and close-out: effective date of change, links to the as-built and final documentation packages, and who closed the MOC.">{{ pops([popCards.mocClosed]) }}</div>
         </li>
       </ol>
     </div>

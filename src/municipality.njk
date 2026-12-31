@@ -11,6 +11,7 @@ cta:
   text: "Talk to a public-sector specialist who knows your department and procurement rules."
 videos: ["trek-overview"]
 ---
+{% from "partials/pop.njk" import pops %}
 {% from "partials/shot.njk" import shot %}
 {% from "partials/netmap.njk" import netmap %}
 {#- Follows /oilandgas section for section: photo hero, the video, the record in three steps (.approach), what you own,
@@ -47,7 +48,7 @@ videos: ["trek-overview"]
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>The forms you already file. <span>Built from your PDFs, and tied to the asset.</span></h3></div>
-          <div class="approach-art approach-art--screen"><img src="/static/img/home/flow/form-types-inspections.webp" srcset="/static/img/home/flow/form-types-inspections-800.webp 800w, /static/img/home/flow/form-types-inspections-1200.webp 1200w, /static/img/home/flow/form-types-inspections.webp 1504w" sizes="(max-width: 47.99rem) 90vw, 472px" width="1504" height="940" loading="lazy" alt="Create Form with the Inspections category open: backflow device, Bradenhead pressure testing, compressor, daily compressor, daily crane, and equipment maintenance forms."></div>
+          <div class="approach-art pop-stage pop-stage--frame"><img src="/static/img/home/flow/form-types-inspections.webp" srcset="/static/img/home/flow/form-types-inspections-800.webp 800w, /static/img/home/flow/form-types-inspections-1200.webp 1200w, /static/img/home/flow/form-types-inspections.webp 1504w" sizes="(max-width: 47.99rem) 90vw, 472px" width="1504" height="940" loading="lazy" alt="Create Form with the Inspections category open: backflow device, Bradenhead pressure testing, compressor, daily compressor, daily crane, and equipment maintenance forms.">{{ pops([popCards.formBuilt]) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>The storm event. <span>Post-storm inspections in Trek, offline, with photos.</span></h3></div>

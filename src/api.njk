@@ -11,6 +11,8 @@ cta:
   button: "Talk to an engineer"
   second: { button: "Read the API reference ↗", url: "https://api.assetas.com/scalar/" }
 ---
+{% from "partials/shot.njk" import shot %}
+{% from "partials/pop.njk" import pops %}
 {#- In the Platform menu as API (menu/api.svg), in the Data & reporting group after Analysis, with an art card on
     home's platform rail and the /assets story rail and a plain card on /platform. /data-integration links here
     from its web API section. Its hero is .hero--api (main.css): a static grid of hairlines, like a sheet of
@@ -98,14 +100,14 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Make two systems talk. <span>Name it, map it, test it.</span></h2>
     </div>
-    {#- Setting up a connection in four steps, two to a row: the step, the facts a developer needs, the real screen, then
+    {#- Setting up a connection in four steps, two to a row: the step, the facts a developer needs, a drawn card of the screen (step 4: the real log with a popup), then
         what it settles. -#}
     <ul class="bento bento--query bento--halves">
       <li class="bento-card bento-card--half">
         <div class="mock mock--panel">
           <p class="mock-label">Step 1: Name it</p>
           <p class="spec-sheet--code"><code>POST /Webhook/{id}</code> <code>X-API-Key</code></p>
-          <figure class="shot-frame"><img src="/static/img/api/webhook-details.webp" srcset="/static/img/api/webhook-details-800.webp 800w, /static/img/api/webhook-details.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="466" loading="lazy" alt="The details of a webhook job in Assetas: Myriota Webhook v2, type Myriota FlexSense Webhook, managed by Jane Roberts, with its own api.assetas.com URL and a start date of June 13, 2025."></figure>
+          {{ shot(shots.apiDetails) }}
         </div>
         <h3 class="h4">Every connection has an owner</h3>
         <p>A webhook job gets its own URL, start date, and manager. The sender needs an API key too.</p>
@@ -114,7 +116,7 @@ cta:
         <div class="mock mock--panel">
           <p class="mock-label">Step 2: Map it</p>
           <p class="spec-sheet--code"><code>Id → Telemetry.AssetID</code> <code>Skip Row if Not Matched</code></p>
-          <figure class="shot-frame"><img src="/static/img/api/device-telemetry-mappings.webp" srcset="/static/img/api/device-telemetry-mappings-800.webp 800w, /static/img/api/device-telemetry-mappings.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="788" loading="lazy" alt="Ten field mappings in Assetas from a field device to telemetry: the device ID to the asset ID, telemetry and collection dates, and device temperature, battery voltage, analog sensor, pulse counter, and digital input values, with rules such as Ignore if Blank and Skip Row if Not Matched."></figure>
+          {{ shot(shots.apiMapping) }}
         </div>
         <h3 class="h4">Every field has a rule</h3>
         <p>Match the device to its asset, then map each value with its unit. A reading can then open <a class="text-link" href="/work">condition-based work</a>.</p>
@@ -123,7 +125,7 @@ cta:
         <div class="mock mock--panel">
           <p class="mock-label">Step 3: Test it</p>
           <p class="spec-sheet--code"><code>Form-encoded or raw</code> <code>Up to 1 MB</code></p>
-          <figure class="shot-frame"><img src="/static/img/api/webhook-testing.webp" srcset="/static/img/api/webhook-testing-800.webp 800w, /static/img/api/webhook-testing.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="305" loading="lazy" alt="The Testing panel of a webhook job in Assetas: a box for a webhook data payload and a Run button."></figure>
+          {{ shot(shots.apiTest) }}
         </div>
         <h3 class="h4">Test before the sender goes live</h3>
         <p>Paste a payload, run the job by hand, and see the result first.</p>
@@ -132,7 +134,7 @@ cta:
         <div class="mock mock--panel">
           <p class="mock-label">Step 4: Alert on error</p>
           <p class="spec-sheet--code"><code>Email alerts</code> <code>System logs</code> <code>Error tracking</code> <code>Packaged logs</code></p>
-          <figure class="shot-frame"><img src="/static/img/api/job-execution-log.webp" srcset="/static/img/api/job-execution-log-800.webp 800w, /static/img/api/job-execution-log.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="452" loading="lazy" alt="Recent executions of a scheduled job in Assetas: five runs, each with its start and end time, a duration under a second, the status Successfully Completed, and seven log entries."></figure>
+          <div class="pop-stage pop-stage--frame"><img src="/static/img/api/job-execution-log.webp" srcset="/static/img/api/job-execution-log-800.webp 800w, /static/img/api/job-execution-log.webp 1200w" sizes="(max-width: 47.99rem) 80vw, 566px" width="1200" height="452" loading="lazy" alt="Recent executions of a scheduled job in Assetas: five runs, each with its start and end time, a duration under a second, the status Successfully Completed, and seven log entries.">{{ pops([popCards.webhookFailed]) }}</div>
         </div>
         <h3 class="h4">Errors arrive with the details</h3>
         <p>When a run fails, you get an email and a full log.</p>

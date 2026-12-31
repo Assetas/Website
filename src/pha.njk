@@ -9,9 +9,10 @@ cta:
   heading: "See a PHA from setup to sign-off."
   text: "Thirty minutes on your PHA method and open recommendations."
 ---
+{% from "partials/shot.njk" import shot %}
 {#- Process Hazard Analysis program page (Program system), for process safety engineers and PHA facilitators. Order:
     poster hero; rule strip; why Assetas (plain-card rail, auto-advancing); the clocks (stat row); what (e)(3) and (e)(4)
-    require (feature runs in thirds); the form's five-step flow (approach); the recommendation workflow (rule anatomy,
+    require (feature runs in thirds); the form's five-step flow (approach, each step with its drawn card: sample data); the recommendation workflow (rule anatomy,
     the words row as on /workflows, on the page's one gray band); FAQ; closing band. The flow follows the Assetas Content Pack
     Documentation, Process Hazard Analysis. Rule text checked against the eCFR (29 CFR 1910.119(e) and (o),
     40 CFR 68.67) on Dec 10, 2026. -#}
@@ -125,23 +126,23 @@ cta:
       <ol class="approach-steps">
         <li class="approach-step" style="--i: 0">
           <div class="approach-step-head"><span class="approach-num">1</span><h3>Set up the session. <span>Team, method, and scope.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/forms.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.phaSession) }}</div>
         </li>
         <li class="approach-step" style="--i: 1">
           <div class="approach-step-head"><span class="approach-num">2</span><h3>Work the checklist. <span>Record consequences, safeguards, and recommendations.</span></h3></div>
-          {#- Stand-in photo (Unsplash photo-1742112125567-3e8967bad60f) until the real screen: Section 3 checklist prompt with adequacy, consequence, safeguards, and recommendation fields -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/pha/pha-photo-01.webp" width="1200" height="750" loading="lazy" alt="Two workers in hard hats and high-visibility vests going over a clipboard on site."></figure>
+          <div class="approach-art">{{ shot(shots.phaChecklist) }}</div>
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Resolve the findings. <span>Each one gets an owner and a due date.</span></h3></div>
-          {#- Stand-in photo (Unsplash photo-1678984239420-43cdc183bce6) until the real screen: Recommendations list with owners, due dates, and status -#}<figure class="shot-slot shot-slot--photo"><img src="/static/img/pha/pha-photo-02.webp" width="1200" height="750" loading="lazy" alt="A steel process structure and pipe rack at a plant."></figure>
+          <div class="approach-art">{{ shot(shots.phaFindings) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Close. <span>Section 5 captures the supporting evidence, verification, and sign-off.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.phaClose) }}</div>
         </li>
         <li class="approach-step" style="--i: 4">
           <div class="approach-step-head"><span class="approach-num">5</span><h3>Revalidate. <span>At least every five years.</span></h3></div>
-          <div class="approach-art approach-art--icon" aria-hidden="true"><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/overdue.svg' | url }})"></span></div>
+          <div class="approach-art">{{ shot(shots.phaRevalidate) }}</div>
         </li>
       </ol>
     </div>

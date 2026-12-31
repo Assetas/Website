@@ -387,30 +387,6 @@
       ]
     ]
   },
-  "auditTrail": {
-    "alt": "LDAR inspection with finding, work order WO-33915, audit log: work order created automatically Nov 17 at 7:14 AM, assigned to M. Ortega at 7:15 AM, supervisor notified at 7:15 AM, due Nov 24 (7 days). Every entry logged automatically.",
-    "bar": "LDAR inspection with finding · WO-33915",
-    "rows": [
-      [
-        "Nov 17 · 7:14 AM",
-        "Work order created (auto)"
-      ],
-      [
-        "Nov 17 · 7:15 AM",
-        "Assigned to M. Ortega"
-      ],
-      [
-        "Nov 17 · 7:15 AM",
-        "Supervisor notified"
-      ],
-      [
-        "Nov 17 · 7:15 AM",
-        "Due Nov 24 (7 days)",
-        "now"
-      ]
-    ],
-    "note": "Every entry logged automatically. Nothing added by hand."
-  },
   "escalationPaths": {
     "alt": "LDAR inspection with finding, work order WO-33915: assigned to M. Ortega Nov 17 at 7:15 AM, repairs partially completed Nov 20 at 9:33 AM (2 of 4 tags), PSM priority, escalated to the ops manager at 9:37 AM, air quality engineer notified at 9:37 AM for a delay of repair review.",
     "bar": "LDAR inspection with finding · WO-33915",
@@ -921,6 +897,277 @@
         "Start tried",
         "No start, 0 V on the meter",
         "8:23 AM",
+        "ok"
+      ]
+    ]
+  },
+  "phaSession": {
+    "alt": "PHA session for compressor unit C-2 at Dry Creek Gas Plant: checklist method, a team of five from operations and engineering, scope set to the whole unit with siting and human factors.",
+    "bar": "PHA session · Setup",
+    "title": "Compressor unit C-2",
+    "sub": "Dry Creek Gas Plant",
+    "pill": [
+      "Team set",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Method",
+        "Checklist"
+      ],
+      [
+        "Team",
+        "5, operations and engineering"
+      ],
+      [
+        "Scope",
+        "Whole unit, siting included"
+      ]
+    ]
+  },
+  "phaChecklist": {
+    "alt": "PHA checklist question: Is relief sized for a blocked outlet? Marked needs work. Consequence: overpressure and loss of containment. Safeguard: high-pressure shutdown. Recommendation: recheck PSV-210 sizing.",
+    "bar": "PHA session · Checklist",
+    "title": "Is relief sized for a blocked outlet?",
+    "pill": [
+      "Needs work",
+      "now"
+    ],
+    "rows": [
+      [
+        "Consequence",
+        "Overpressure, loss of containment"
+      ],
+      [
+        "Safeguard",
+        "High-pressure shutdown"
+      ],
+      [
+        "Recommendation",
+        "Recheck PSV-210 sizing",
+        "now"
+      ]
+    ]
+  },
+  "phaFindings": {
+    "alt": "Three PHA recommendations with owners and due dates: recheck PSV-210 sizing, M. Ortega, due Nov 24; update the startup procedure, L. Park, due Dec 8; add a gas detector, J. Roberts, closed Nov 3.",
+    "bar": "PHA session · Recommendations",
+    "steps": [
+      [
+        "Recheck PSV-210 sizing",
+        "M. Ortega · due Nov 24",
+        "Assigned",
+        "now"
+      ],
+      [
+        "Update the startup procedure",
+        "L. Park · due Dec 8",
+        "Assigned",
+        "now"
+      ],
+      [
+        "Add a gas detector",
+        "J. Roberts · Nov 3",
+        "Closed",
+        "ok"
+      ]
+    ]
+  },
+  "phaClose": {
+    "alt": "PHA close-out: the relief calculation is filed as evidence, the fix is verified on the unit, and L. Park has signed off.",
+    "bar": "PHA session · Close-out",
+    "steps": [
+      [
+        "Supporting evidence",
+        "Relief calculation attached",
+        "Filed",
+        "ok"
+      ],
+      [
+        "Verification",
+        "Checked on the unit",
+        "Verified",
+        "ok"
+      ],
+      [
+        "Sign-off",
+        "L. Park",
+        "Signed",
+        "ok"
+      ]
+    ]
+  },
+  "phaRevalidate": {
+    "alt": "PHA revalidation for compressor unit C-2: last PHA closed Dec 10, 2026, next due by Dec 10, 2031, and the reminder set six months before.",
+    "bar": "Compliance calendar",
+    "title": "PHA revalidation",
+    "sub": "Compressor unit C-2",
+    "pill": [
+      "Scheduled",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Last PHA closed",
+        "Dec 10, 2026"
+      ],
+      [
+        "Next due by",
+        "Dec 10, 2031",
+        "now"
+      ],
+      [
+        "Reminder",
+        "6 months before"
+      ]
+    ]
+  },
+  "apiDetails": {
+    "alt": "Webhook job Myriota Webhook v2: type Myriota FlexSense webhook, managed by Jane Roberts, its own URL, started Jun 13, 2025.",
+    "bar": "Webhook job · Details",
+    "title": "Myriota Webhook v2",
+    "rows": [
+      [
+        "Managed by",
+        "Jane Roberts"
+      ],
+      [
+        "URL",
+        "api.assetas.com/Webhook/{id}"
+      ],
+      [
+        "Start date",
+        "Jun 13, 2025"
+      ]
+    ]
+  },
+  "apiMapping": {
+    "alt": "Field mappings: the device Id matches Telemetry.AssetID or the row is skipped; device temperature and battery voltage map to their numeric values and are ignored if blank.",
+    "bar": "Webhook job · Mappings",
+    "maps": [
+      [
+        "Id",
+        "Device",
+        "Telemetry.AssetID",
+        "Skip row if not matched"
+      ],
+      [
+        "Temperature",
+        "°C",
+        "NumericValue.Temperature",
+        "Ignore if blank"
+      ],
+      [
+        "Battery voltage",
+        "V",
+        "NumericValue.Battery",
+        "Ignore if blank"
+      ]
+    ]
+  },
+  "apiTest": {
+    "alt": "Webhook test: a payload is pasted, the job is run by hand, and the result shows one reading matched to its asset.",
+    "bar": "Webhook job · Testing",
+    "steps": [
+      [
+        "Payload pasted",
+        "Id, temperature, battery voltage",
+        "Ready",
+        "ok"
+      ],
+      [
+        "Run by hand",
+        "1 reading, matched to its asset",
+        "Completed",
+        "ok"
+      ]
+    ]
+  },
+  "mocNature": {
+    "alt": "The Nature of Change question on the MOC form, with process change selected from equipment install, equipment transfer, process change, procedure change, and other.",
+    "bar": "MOC request",
+    "title": "Nature of change",
+    "choices": [
+      "Equipment install",
+      "Equipment transfer",
+      "Process change",
+      "Procedure change",
+      "Other"
+    ],
+    "picked": "Process change"
+  },
+  "lockoutPrepare": {
+    "alt": "Before the lockout of high service pump P-3: M. Ortega reads procedure LOTO-118 and its four energy sources at 8:02 AM, and the operators on shift are told at 8:05 AM.",
+    "bar": "Trek · Prepare",
+    "title": "High service pump P-3",
+    "sub": "Procedure LOTO-118",
+    "steps": [
+      [
+        "Procedure read",
+        "4 energy sources · M. Ortega",
+        "8:02 AM",
+        "ok"
+      ],
+      [
+        "Operators told",
+        "Everyone on shift",
+        "8:05 AM",
+        "ok"
+      ]
+    ]
+  },
+  "lockoutLocks": {
+    "alt": "Four locks and tags on high service pump P-3, each named for the worker who applied it: M. Ortega on breaker MCC-2 and panel LP-1, L. Park on valves V-31 and V-32.",
+    "bar": "Trek · Locks and tags",
+    "title": "4 of 4 applied",
+    "pill": [
+      "Locked",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Breaker MCC-2",
+        "M. Ortega"
+      ],
+      [
+        "Panel LP-1",
+        "M. Ortega"
+      ],
+      [
+        "Valve V-31",
+        "L. Park"
+      ],
+      [
+        "Valve V-32",
+        "L. Park"
+      ]
+    ]
+  },
+  "lockoutRestore": {
+    "alt": "High service pump P-3 returned to service: area cleared, four locks removed by the workers who applied them, and the operators told at 10:47 AM.",
+    "bar": "Trek · Restore",
+    "title": "High service pump P-3",
+    "pill": [
+      "In service",
+      "ok"
+    ],
+    "steps": [
+      [
+        "Area cleared",
+        "Tools out, guards on",
+        "10:38 AM",
+        "ok"
+      ],
+      [
+        "Locks removed",
+        "4 of 4, by their owners",
+        "10:44 AM",
+        "ok"
+      ],
+      [
+        "Operators told",
+        "Everyone on shift",
+        "10:47 AM",
         "ok"
       ]
     ]

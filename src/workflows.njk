@@ -10,6 +10,7 @@ cta:
   text: "Thirty minutes on one finding, its owner, and its escalation path."
   second: { button: "See the platform", url: "/platform" }
 ---
+{% from "partials/pop.njk" import pops %}
 {% from "partials/shot.njk" import shot %}
 {#- Theme: assets, data, and people joined by rules, in a buyer's order (why, how, scope, outcome). The light network
     hero, headline centered, no visual; why (work stalls in the handoff) with three benefit runs; the anatomy of a rule
@@ -86,7 +87,7 @@ cta:
         </li>
         <li class="approach-step" style="--i: 2">
           <div class="approach-step-head"><span class="approach-num">3</span><h3>Action: a work order, assigned and announced. <span>WO-33915 opens for M. Ortega, due in 7 days.</span></h3></div>
-          <div class="approach-art">{{ shot(shots.auditTrail) }}</div>
+          <div class="approach-art">{{ pops([popCards.orderCreated, popCards.orderMessage]) }}</div>
         </li>
         <li class="approach-step" style="--i: 3">
           <div class="approach-step-head"><span class="approach-num">4</span><h3>Escalation: by priority. <span>Two of four repairs done by Nov 20, so the ops manager is notified.</span></h3></div>

@@ -1,0 +1,233 @@
+{
+  "engineInspection": {
+    "alt": "Inspection closed: the daily engine inspection on Orcutt AGC-ENG224, signed by Jane Roberts.",
+    "kind": "done", "icon": "check-box.svg", "label": "Inspection closed", "time": "8:20 AM",
+    "title": "Daily engine inspection",
+    "who": ["JR", "Jane Roberts"], "pill": ["Signed", "ok"]
+  },
+  "engineWorkOrder": {
+    "alt": "Work order created: low oil pressure alarm on Orcutt AGC-ENG224, assigned to Fred Logevall, due December 4.",
+    "kind": "task", "icon": "work-orders.svg", "label": "Work order created", "time": "8:21 AM",
+    "title": "Low oil pressure alarm",
+    "who": ["FL", "Fred Logevall"], "pill": ["Due Dec 4", "now"]
+  },
+  "enginePermit": {
+    "alt": "Permit checked: the engine's March runtime counts toward its rolling 12-month NOx limit, which is within limit.",
+    "kind": "alert", "icon": "menu/compliance.svg", "label": "Permit checked", "time": "8:22 AM",
+    "title": "NOₓ, rolling 12 months",
+    "pill": ["Within limit", "ok"]
+  },
+  "taskAssigned": {
+    "alt": "New task: LDAR work order for Elm-02, tag 12345, assigned to Jane Roberts, due November 25.",
+    "kind": "task", "icon": "menu/tasks.svg", "label": "New task", "time": "Just now",
+    "title": "LDAR work order, Elm-02",
+    "rows": [["Component", "Separator connector"], ["Due", "Nov 25", "now"]],
+    "who": ["JR", "Jane Roberts"], "pill": ["Assigned", "ok"]
+  },
+  "taskMessage": {
+    "alt": "Email from Assetas to Jane Roberts: the LDAR work order for Elm-02 is assigned to you, due November 25. Close it with the Leak Repair Form.",
+    "kind": "message", "icon": "email.svg", "label": "Email sent", "time": "Just now",
+    "from": ["JR", "Jane Roberts", "Your work order is ready"],
+    "text": "<p>Repair the leak at <b>Elm-02, tag 12345</b> by <mark>Nov 25</mark>. Close it with the <b>Leak Repair Form</b>.</p>",
+    "action": "Open task"
+  },
+  "taskDispatched": {
+    "alt": "Sent to Trek: the LDAR work order for Elm-02, assigned to Jane Roberts, ready to finish offline.",
+    "kind": "task", "icon": "menu/trek.svg", "label": "Sent to Trek", "time": "Just now",
+    "title": "LDAR work order, Elm-02",
+    "who": ["JR", "Jane Roberts"], "pill": ["Ready offline", "ok"]
+  },
+  "noxLimit": {
+    "alt": "NOx at 83.3 of 89.0 tons a year on the rolling 12-month total, within its permit limit.",
+    "kind": "done", "icon": "menu/emissions.svg", "label": "NOₓ checked", "time": "Rolling 12 months",
+    "title": "83.3 of 89.0 tpy",
+    "pill": ["Within limit", "ok"]
+  },
+  "permitDue": {
+    "alt": "Reminder: the Colorado APEN revision is due in August.",
+    "kind": "alert", "icon": "overdue.svg", "label": "Colorado APEN", "time": "Permit",
+    "title": "Revision due in August"
+  },
+  "injuryClassified": {
+    "alt": "Case classified: 3 days away from work and a sprained ankle, so the safety lead marks it OSHA recordable.",
+    "kind": "alert", "icon": "menu/health-safety.svg", "label": "Case classified", "time": "29 CFR 1904.7",
+    "title": "Slip on ice, sprained ankle",
+    "rows": [["Days away from work", "3"], ["OSHA recordable", "Yes", "now"]]
+  },
+  "standInspected": {
+    "alt": "Inspection filed: the periodic inspection of a hydraulic test stand, by Jane Roberts on June 22.",
+    "kind": "done", "icon": "check-box.svg", "label": "Inspection filed", "time": "Jun 22",
+    "title": "Hydraulic test stand",
+    "who": ["JR", "Jane Roberts"], "pill": ["Passed", "ok"]
+  },
+  "standReassigned": {
+    "alt": "Unit reassigned: the hydraulic test stand moved from Jane Roberts to Fred Logevall on July 6.",
+    "kind": "task", "icon": "associate.svg", "label": "Unit reassigned", "time": "Jul 6",
+    "rows": [["From", "Jane Roberts"], ["To", "Fred Logevall"]]
+  },
+  "documentFiled": {
+    "alt": "Document filed: the Engine Parts Catalog PDF, filed on the compressor it covers and ready offline in Trek.",
+    "kind": "done", "icon": "menu/documents.svg", "label": "Document filed", "time": "Just now",
+    "title": "Filed on the compressor",
+    "file": ["Engine Parts Catalog.pdf", "3.2 MB"],
+    "pill": ["Ready offline in Trek", "ok"]
+  },
+  "askQuestion": {
+    "alt": "Question to the Assetas Assistant: What is the stack testing requirement for Orcutt ENG224 under NSPS JJJJ?",
+    "kind": "ask", "text": "What is the stack testing requirement for <b>Orcutt ENG224</b> under NSPS JJJJ?"
+  },
+  "askAnswer": {
+    "alt": "The Assistant's answer: the record shows a 4-stroke, natural gas Caterpillar 3508 rated at 690 hp, with SCR. To decide, it still needs the construction date, certified status, and permit conditions. Sources: the asset record and 40 CFR part 60 subpart JJJJ.",
+    "kind": "message", "icon": "menu/ai.svg", "label": "Assetas Assistant", "time": "",
+    "text": "<p>The record shows a 4‑stroke, natural gas <b>Caterpillar 3508</b>, <b>690 hp</b>, with SCR.</p><p>To decide, I still need:</p><ul><li><mark>Construction date</mark></li><li><mark>Certified status</mark></li><li><mark>Permit conditions</mark></li></ul>",
+    "rows": [["Sources", "Asset record, 40 CFR 60 subpart JJJJ"]]
+  },
+  "crewNote": {
+    "alt": "Crew note on Skid A-114 from M. Ortega: Small leak at RV-22, strong gas smell.",
+    "kind": "message", "icon": "menu/forms.svg", "label": "Crew note", "time": "9:47 AM",
+    "from": ["MO", "M. Ortega", "Inspection, Skid A-114"],
+    "text": "<p>“<mark>Small leak</mark> at RV-22, <mark>strong gas smell</mark>.”</p>"
+  },
+  "crewFlag": {
+    "alt": "Note flagged: concerned tone, sent to the supervisor for review.",
+    "kind": "alert", "icon": "overdue.svg", "label": "Note flagged", "time": "9:48 AM",
+    "title": "Sent to the supervisor",
+    "rows": [["Tone", "Concerned", "now"], ["Key phrases", "Leak, gas smell"]]
+  },
+  "limitFound": {
+    "alt": "Condition found in the Elm Ridge Refinery permit: requirement I.A.1, condensate tank batteries, at most 4.20 tons of VOC over a rolling 12 months.",
+    "kind": "done", "icon": "menu/compliance.svg", "label": "Condition found", "time": "1 of 80",
+    "title": "I.A.1 Condensate tank batteries",
+    "rows": [["Limit", "VOC ≤ 4.20 tons a year"], ["Basis", "Rolling 12 months"]]
+  },
+  "limitNotice": {
+    "alt": "Email to the air quality engineer: VOC at Elm Ridge Refinery is near its limit, 3.90 of 4.20 tons over the rolling 12 months.",
+    "kind": "message", "icon": "email.svg", "label": "Limit notice", "time": "Just now",
+    "from": ["AQ", "Air quality engineer", "Elm Ridge Refinery"],
+    "text": "<p>VOC is at <mark>3.90 of 4.20 tons</mark> for the rolling 12 months. Review <b>tanks 56 and A2</b>.</p>"
+  },
+  "limitTracked": {
+    "alt": "Limit tracked: VOC at Elm Ridge Refinery, at most 4.20 tons over a rolling 12 months, with notice before and at the limit.",
+    "kind": "alert", "icon": "menu/compliance.svg", "label": "Limit tracked", "time": "I.A.1",
+    "title": "VOC ≤ 4.20 tons, rolling 12 months",
+    "pill": ["Notice before the limit", "now"]
+  },
+  "chartChecked": {
+    "alt": "Readings checked: 396 months of natural gas withdrawal, each against its expected value.",
+    "kind": "done", "icon": "menu/telemetry.svg", "label": "Readings checked", "time": "Just now",
+    "title": "396 months, each against its expected value"
+  },
+  "assetFound": {
+    "alt": "Asset found: Elm-02 #02-01H, an active well in the DJ Basin.",
+    "kind": "done", "icon": "menu/assets.svg", "label": "Asset found", "time": "DJ Basin",
+    "title": "Elm-02 #02-01H",
+    "pill": ["Active", "ok"]
+  },
+  "formFiled": {
+    "alt": "Form filed: the daily compressor inspection, saved on the compressor's record by Steve Coll.",
+    "kind": "done", "icon": "menu/forms.svg", "label": "Form filed", "time": "2:14 PM",
+    "title": "Daily compressor inspection",
+    "who": ["SC", "Steve Coll"], "pill": ["On the asset", "ok"]
+  },
+  "injuryFiled": {
+    "alt": "Injury report filed at 10:35 AM: East stairs, Willow Administration Office, with its location, witness, and photo.",
+    "kind": "done", "icon": "menu/health-safety.svg", "label": "Injury report filed", "time": "10:35 AM",
+    "title": "East stairs, Willow office",
+    "rows": [["Reported by", "Jane Roberts"], ["Witness", "Bert Morrison"]],
+    "pill": ["Supervisor notified", "ok"]
+  },
+  "injuryMessage": {
+    "alt": "Email from Assetas to the safety lead: an injury was reported on December 10 by Jane Roberts. Fred Logevall is the injured employee. Review it and sign off.",
+    "kind": "message", "icon": "email.svg", "label": "Email sent", "time": "7:34 AM",
+    "from": ["HS", "Safety lead", "An injury has been reported"],
+    "text": "<p><b>Jane Roberts</b> reported an injury to <b>Fred Logevall</b> on <mark>Dec 10</mark>. Add the root cause, then sign off.</p>",
+    "action": "Review the case"
+  },
+  "injuryClosed": {
+    "alt": "Case closed: both sign-offs are in, and the related tasks are closed.",
+    "kind": "done", "icon": "check-box.svg", "label": "Case closed", "time": "Dec 14",
+    "title": "Both sign-offs in, tasks closed"
+  },
+  "inventoryReady": {
+    "alt": "Report ready: the 2026 Colorado emissions inventory, filled in on the state's own spreadsheet.",
+    "kind": "done", "icon": "menu/reporting.svg", "label": "Report ready", "time": "2026",
+    "title": "Colorado emissions inventory",
+    "file": ["CO-inventory-2026.xlsx", "The state's template"],
+    "pill": ["Every engine filled in", "ok"]
+  },
+  "blowdownCalculated": {
+    "alt": "Emissions updated: blowdown BD-1187 at Compressor station 7, unit 2, calculated at 12.3 metric tons CO2e by Equation W-14A.",
+    "kind": "done", "icon": "calculate.svg", "label": "Emissions updated", "time": "BD-1187",
+    "title": "12.3 tCO₂e",
+    "rows": [["Source", "Compressor blowdown"], ["Method", "Equation W-14A"], ["Inputs", "All traced", "ok"]]
+  },
+  "orderCreated": {
+    "alt": "Work order WO-33915 created: repair 4 leaks at Elm Ridge Gas Plant, assigned to M. Ortega, due November 24.",
+    "kind": "task", "icon": "work-orders.svg", "label": "WO-33915 created", "time": "7:14 AM",
+    "title": "Repair 4 leaks",
+    "rows": [["Site", "Elm Ridge Gas Plant"], ["Due", "Nov 24", "now"]],
+    "who": ["MO", "M. Ortega"], "pill": ["Assigned", "ok"]
+  },
+  "orderMessage": {
+    "alt": "Message to M. Ortega at 7:15 AM: four leaks to repair at Elm Ridge Gas Plant by November 24, on tags LDR-1042, 1057, 1063, and 1078. The supervisor is copied.",
+    "kind": "message", "icon": "email.svg", "label": "Email sent", "time": "7:15 AM",
+    "from": ["MO", "M. Ortega", "Copied: supervisor"],
+    "text": "<p><b>4 leaks</b> to repair at Elm Ridge Gas Plant by <mark>Nov 24</mark>:</p><ul><li>LDR-1042, LDR-1057</li><li>LDR-1063, LDR-1078</li></ul>",
+    "action": "Open WO-33915"
+  },
+  "surveysCreated": {
+    "alt": "394 inspections created for the year from each site's schedule.",
+    "kind": "done", "icon": "menu/ldar.svg", "label": "Inspections created", "time": "This year",
+    "title": "394 LDAR and AVO rounds"
+  },
+  "surveyTask": {
+    "alt": "New task: annual LDAR inspection, created March 9, 2026 and due March 8, 2027.",
+    "kind": "task", "icon": "menu/tasks.svg", "label": "New task", "time": "Mar 9, 2026",
+    "title": "Annual LDAR inspection",
+    "pill": ["Due Mar 8, 2027", "now"]
+  },
+  "planReady": {
+    "alt": "Draft plan ready: the SPCC Plan for Birch, with its container table filled in from the asset record, ready for the PE's review.",
+    "kind": "done", "icon": "menu/spcc.svg", "label": "Draft plan ready", "time": "§112.7(a)(3)",
+    "title": "SPCC Plan - Birch",
+    "text": "<p>Container table filled in from the <b>asset record</b>.</p>",
+    "pill": ["Ready for PE review", "now"]
+  },
+  "mocSubmitted": {
+    "alt": "MOC request submitted: a process change, sent to operations, engineering, and compliance for review.",
+    "kind": "task", "icon": "menu/moc.svg", "label": "MOC submitted", "time": "Just now",
+    "title": "Process change",
+    "rows": [["Operations", "In review", "now"], ["Engineering", "In review", "now"], ["Compliance", "In review", "now"]]
+  },
+  "mocClosed": {
+    "alt": "MOC closed: the as-built P&ID and final documents are filed, and the record is locked.",
+    "kind": "done", "icon": "lock.svg", "label": "MOC closed", "time": "Just now",
+    "title": "As-built P&ID filed",
+    "pill": ["Record locked", "ok"]
+  },
+  "formBuilt": {
+    "alt": "Form built from your PDF: the backflow device test report is now a Smart Form tied to the asset.",
+    "kind": "done", "icon": "menu/forms.svg", "label": "Form built", "time": "From your PDF",
+    "title": "Backflow device inspection",
+    "file": ["Backflow test report.pdf", "Your form"],
+    "pill": ["Tied to the asset", "ok"]
+  },
+  "webhookFailed": {
+    "alt": "Email alert: the Myriota Webhook v2 job failed at 11:34 PM because one value did not match its field. The log is attached.",
+    "kind": "message", "icon": "email.svg", "label": "Email alert", "time": "11:34 PM",
+    "from": ["JR", "Jane Roberts", "Owner, Myriota Webhook v2"],
+    "text": "<p>The <b>11:34 PM</b> run stopped: <mark>1 value didn't match its field</mark>.</p>",
+    "file": ["Run log", "Attached"]
+  },
+  "askReport": {
+    "alt": "Request to the Report Assistant: A list of active engines in Colorado, 500 hp or more, in service since 2008.",
+    "kind": "ask", "text": "A list of <b>active engines in Colorado</b>, 500 hp or more, in service since 2008."
+  },
+  "reportBuilt": {
+    "alt": "Report built: active Colorado engines, with F2895GL at 550 hp, F3521GL at 738 hp, and F3524GSI at 840 hp. Check the filters, then save.",
+    "kind": "done", "icon": "menu/reporting.svg", "label": "Report built", "time": "Preview",
+    "title": "Active Colorado engines",
+    "rows": [["F2895GL", "550 hp"], ["F3521GL", "738 hp"], ["F3524GSI", "840 hp"]],
+    "action": "Check and save"
+  }
+}

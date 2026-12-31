@@ -7,6 +7,7 @@ sitemap: false
 noindex: true
 rail: true
 ---
+{% from "partials/pop.njk" import pops %}
 {#- Internal reference page: not in the navigation or sitemap. Values come from static/css/tokens.css. -#}
 <section class="hero">
   <div class="container">
@@ -183,6 +184,15 @@ rail: true
       <li class="faq-card" style="--i: 1"><h3>Second card</h3><p>Each card takes a little more ice.</p></li>
       <li class="faq-card" style="--i: 2"><h3>Third card</h3><p>The step cards (.approach) are the same idea with a picture in each.</p></li>
     </ol>
+  </div>
+</section>
+
+<section class="section section--flush-top">
+  <div class="container">
+    <div class="section-head section-head--run">
+      <h2 class="headline-run">Popups. <span>One short card says what a dense screen means.</span></h2>
+    </div>
+    <div class="pop-stage pop-stage--frame">{{ pops([popCards.orderCreated, popCards.orderMessage]) }}</div>
   </div>
 </section>
 

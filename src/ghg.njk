@@ -9,6 +9,7 @@ cta:
   heading: "See your inventory calculated ahead of the deadline."
   text: "Thirty minutes on your sources, with one of your blowdowns worked through."
 ---
+{% from "partials/pop.njk" import pops %}
 {#- The GHG reporting program page (Program system), for environmental leads, engineers, and executives. Order: the
     poster hero with a calculation screen; the oil & gas logo ticker; the methods strip; the problem (regulatory
     figures over the workload curve); calculated monthly (bento: the monthly chart, one liquids unloading's calculation
@@ -34,8 +35,9 @@ cta:
     <div class="hero-copy">
       <h1 class="headline-run">Emissions calculated as they happen. <span>Every number traced to its inputs.</span></h1>
     </div>
-    <div class="event-hero">
+    <div class="event-hero pop-stage pop-stage--left">
       <img class="event-hero-shot" src="/static/img/ghg/hero-blowdown-calc.webp" srcset="/static/img/ghg/hero-blowdown-calc-800.webp 800w, /static/img/ghg/hero-blowdown-calc-1200.webp 1200w, /static/img/ghg/hero-blowdown-calc.webp 1600w" sizes="(max-width: 47.99rem) 90vw, 839px" width="1600" height="795" alt="A compressor blowdown calculation in Assetas: ethane mole percent from the basin gas analysis, temperature, pressure, and compressor volume from the blowdown form, and whether the gas went to a combustor, with the Eq. W-14A volume formula converted to tons of ethane, shown as entered and formatted with units.">
+      {{ pops([popCards.blowdownCalculated]) }}
     </div>
   </div>
 </section>
@@ -78,8 +80,8 @@ cta:
           <line class="workload-axis" x1="30" y1="170" x2="630" y2="170"/>
           <path class="workload-old" pathLength="1" d="M40 160 L496 160 C522 158 532 122 556 92 S604 40 620 34"/>
           <path class="workload-new" pathLength="1" d="M40 142 Q60.7 137 81.4 142 Q102.2 137 122.9 142 Q143.6 137 164.3 142 Q185 137 205.7 142 Q226.4 137 247.1 142 Q267.9 137 288.6 142 Q309.3 137 330 142 Q350.7 137 371.4 142 Q392.1 137 412.9 142 Q433.6 137 454.3 142 Q475 137 495.7 142 Q516.4 123 537.1 128 Q557.9 123 578.6 128 Q599.3 123 620 128"/>
-          <text class="workload-label" x="40" y="190" text-anchor="middle">J</text><text class="workload-label" x="81.4" y="190" text-anchor="middle">F</text><text class="workload-label" x="122.9" y="190" text-anchor="middle">M</text><text class="workload-label" x="164.3" y="190" text-anchor="middle">A</text><text class="workload-label" x="205.7" y="190" text-anchor="middle">M</text><text class="workload-label" x="247.1" y="190" text-anchor="middle">J</text><text class="workload-label" x="288.6" y="190" text-anchor="middle">J</text><text class="workload-label" x="330" y="190" text-anchor="middle">A</text><text class="workload-label" x="371.4" y="190" text-anchor="middle">S</text><text class="workload-label" x="412.9" y="190" text-anchor="middle">O</text><text class="workload-label" x="454.3" y="190" text-anchor="middle">N</text><text class="workload-label" x="495.7" y="190" text-anchor="middle">D</text><text class="workload-label" x="537.1" y="190" text-anchor="middle">J</text><text class="workload-label" x="578.6" y="190" text-anchor="middle">F</text><text class="workload-label" x="620" y="190" text-anchor="middle">M</text>
-          <text class="workload-label" x="268" y="206" text-anchor="middle">Reporting year</text>
+          <text class="workload-label workload-label--month" x="40" y="190" text-anchor="middle">J</text><text class="workload-label workload-label--month" x="81.4" y="190" text-anchor="middle">F</text><text class="workload-label workload-label--month" x="122.9" y="190" text-anchor="middle">M</text><text class="workload-label workload-label--month" x="164.3" y="190" text-anchor="middle">A</text><text class="workload-label workload-label--month" x="205.7" y="190" text-anchor="middle">M</text><text class="workload-label workload-label--month" x="247.1" y="190" text-anchor="middle">J</text><text class="workload-label workload-label--month" x="288.6" y="190" text-anchor="middle">J</text><text class="workload-label workload-label--month" x="330" y="190" text-anchor="middle">A</text><text class="workload-label workload-label--month" x="371.4" y="190" text-anchor="middle">S</text><text class="workload-label workload-label--month" x="412.9" y="190" text-anchor="middle">O</text><text class="workload-label workload-label--month" x="454.3" y="190" text-anchor="middle">N</text><text class="workload-label workload-label--month" x="495.7" y="190" text-anchor="middle">D</text><text class="workload-label workload-label--month" x="537.1" y="190" text-anchor="middle">J</text><text class="workload-label workload-label--month" x="578.6" y="190" text-anchor="middle">F</text><text class="workload-label workload-label--month" x="620" y="190" text-anchor="middle">M</text>
+          <text class="workload-label workload-label--year" x="268" y="206" text-anchor="middle">Reporting year</text>
           <text class="workload-label" x="40" y="22">Team hours</text>
         </svg>
         <figcaption>
