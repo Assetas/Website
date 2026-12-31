@@ -16,18 +16,19 @@ videos: ["creating-a-new-form"]
 ---
 {% from "partials/shot.njk" import shot %}
 {#- In a buyer's order (why, what, benefits, scope, outcome): hero, then the form film rising into it (as on home), why
-    (three runs), the horizontal stack, capability cards and module links, feature rail, the digital inspection guide panel (Resources), the same forms in other
+    (three runs beside the leak form), the horizontal stack, capability cards and module links, feature rail, the digital inspection guide panel (Resources), the same forms in other
     sectors, client story, QR codes with a link to the form library (/form-library). The
-    hero and capability images are drawn cards (sample data), not product screens. Backgrounds as on /platform: the
+    hero is a real form on a phone, its foot behind the film; the leak form and the capability images are drawn cards
+    (sample data), not product screens. Backgrounds as on /platform: the
     capability cards on the faint wash, the QR codes on the gray band, everything else white. -#}
 {#- The brush behind the visual: .hero--brush; the room for the film: .hero--film (both in main.css). -#}
 <section class="hero hero--light hero--brush hero--film">
   <div class="container hero-split">
     <div class="hero-copy">
-      <h1 class="headline-run">Inspection forms that work offline. <span>Photos, GPS, and signatures, filed on the asset.</span></h1>
+      <h1 class="headline-run">Elevate the clipboard. <span>Offline inspections with photos and workflows, filed on the asset record.</span></h1>
     </div>
-    <div class="hero-visual">
-      {{ shot(shots.formInProgress, "") }}
+    <div class="hero-visual hero-visual--phone">
+      <img src="/static/img/forms/hero-form-phone.webp" width="544" height="1047" alt="A Pipeline Integrity Inspection form on a phone: pipeline segment KM-LNK-4693+15, 180 feet inspected, and baseline assessment selected, with risk and integrity assessment sections below.">
     </div>
   </div>
 </section>
@@ -48,16 +49,20 @@ videos: ["creating-a-new-form"]
 </section>
 
 <section class="section">
-  {#- Why: what paper costs between the field and the record, each run ending in what Smart Forms does about it. -#}
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Every finding reported from the field. <span>The follow-up starts when the form syncs.</span></h2>
+  {#- Why: what paper costs between the field and the record, each run ending in what Smart Forms does about it, beside
+      one finding being entered: a leak form, drawn. The capability cards below follow the same form (FORM-2281). -#}
+  <div class="container split">
+    <div>
+      <div class="section-head section-head--run section-head--flush">
+        <h2 class="headline-run">Every finding reported from the field. <span>The follow-up starts when the form syncs.</span></h2>
+      </div>
+      <ul class="feature-runs feature-runs--stack">
+        <li><h3>Entered once</h3><p>One entry at the asset, and the office works from it.</p></li>
+        <li><h3>Findings sent to an owner</h3><p>A failed answer opens the fix and reaches its owner.</p></li>
+        <li><h3>The current form everywhere</h3><p>Changes push to every device. Records keep their version.</p></li>
+      </ul>
     </div>
-    <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Entered once</h3><p>One entry at the asset, and the office works from it.</p></li>
-      <li><h3>Findings sent to an owner</h3><p>A failed answer opens the fix and reaches its owner.</p></li>
-      <li><h3>The current form everywhere</h3><p>Changes push to every device. Records keep their version.</p></li>
-    </ul>
+    {{ shot(shots.formInProgress, "") }}
   </div>
 </section>
 

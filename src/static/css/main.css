@@ -319,6 +319,13 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .hero-visual img { margin-inline: auto; background: var(--color-bg); border-radius: var(--radius-lg); }
 .hero-visual .mock { max-width: 36rem; margin-inline: auto; border-radius: var(--radius-lg); }  /* a drawn card in place of an image (/telemetry) */
 .hero-visual--form img { width: min(100%, 25rem); }  /* a phone-width capture of a form, at about its real size (the form pages, /spcc-inspection-form) */
+/* A phone cut-out (/forms, over .hero--film), standing with its foot behind the film. --phone is its width, kept under
+   the file's own 544 px so it stays sharp on dense screens. The box is shorter than the phone, which runs on down
+   through the hero's bottom padding, so the film starts just below the form's second section at any width. White fills
+   the hairline between the screen and its frame. */
+.hero-visual--phone { --phone: 16rem; align-self: start; height: calc(var(--phone) * 1.557 - var(--space-section-lg)); }
+.hero-visual--phone img { width: var(--phone); border-radius: 0; background: linear-gradient(var(--color-bg) 0 0) center / 88% 80% no-repeat; filter: var(--shadow-cutout-light); }
+@media (min-width: 64rem) { .hero-visual--phone { --phone: 18rem; } }
 
 /* Station hero (/emissions): the night hero's .hero-photo (see /telemetry) with a compressor station
    photo filling the hero edge to edge, under a navy wash heaviest on the left behind the headline, its top fading
