@@ -3,16 +3,56 @@ layout: layouts/base.njk
 title: "Thank You | Assetas"
 description: "Your message reached Assetas. Our team replies by email; clients with an urgent issue can email support or log a support ticket."
 permalink: /contact-thanks.html
+pageClass: page--spacious
+gravity: true
 sitemap: false
 noindex: true
 ---
-{#- Web3Forms sends people here after the contact form is submitted (see the redirect field in contact.njk). -#}
-<section class="section empty-state">
+{#- Thank-you page (Home system, after /contact): Web3Forms sends people here once the contact form is submitted (see the
+    redirect field in contact.njk). The page reads the same for every ?topic=, which is there for LinkedIn alone.
+    Order: a hero with a thank you and who answers, beside a check mark of dots that gather around the cursor
+    (.hero--received, gravity.js); then the cards, over the hero's lower part as the form is on /contact, starting
+    two-thirds of the way down the screen: the direct lines
+    (.contact-lines) on the left, beside somewhere to go next (.contact-next: the platform, with its screen, then
+    programs and guides). Keep the lines in step with /contact. No closing band: many visitors have just booked a demo. -#}
+<section class="hero hero--light hero--received" data-loop>
+  <canvas class="gravity-canvas" aria-hidden="true"></canvas>
   <div class="container">
-    <div class="amber-panel">
-      <h1 class="h3-size">Thanks. We've received your message.</h1>
-      <p>Our technical team will reply by email. Clients with an urgent issue can email <a href="mailto:support@assetas.com">support@assetas.com</a> or <a href="https://app.assetas.com/SystemTicket/Create">log a support ticket&nbsp;↗</a>. For anything else, email <a href="mailto:sales@assetas.com">sales@assetas.com</a> or call <a href="tel:+13037318629">(303) 731-8629</a>.</p>
-      <p><a class="button" href="/">Back to the home page</a></p>
-    </div>
+    <h1 class="headline-run">Thank you. <span>Our technical team will reply directly by email.</span></h1>
+  </div>
+</section>
+
+<section class="section section--form">
+  <div class="container contact-layout contact-layout--lines-first">
+    <aside class="contact-lines" aria-label="Other ways to reach us">
+      <div class="bento-card bento-card--text">
+        <h2 class="h4">Need us sooner?</h2>
+        <dl class="contact-list">
+          <div><dt>Phone</dt><dd><a href="tel:+13037318629">(303) 731-8629</a></dd></div>
+          <div><dt>Sales</dt><dd><a href="mailto:sales@assetas.com?subject=Assetas%20-%20Sales%20Inquiry">sales@assetas.com</a></dd></div>
+          <div><dt>Client support</dt><dd><a href="mailto:support@assetas.com?subject=Assetas%20-%20Support%20Inquiry">support@assetas.com</a></dd></div>
+          <div><dt>Log a support ticket</dt><dd><a class="text-action" href="https://app.assetas.com/SystemTicket/Create" aria-label="Log a support ticket at app.assetas.com">app.assetas.com</a></dd></div>
+        </dl>
+      </div>
+    </aside>
+    <ul class="bento bento--pair contact-next" role="list">
+      <li class="bento-card bento-card--sector bento-card--full">
+        <h2 class="headline-run">While you wait, see the platform. <span>Assets, work, and compliance on one data model.</span></h2>
+        <a class="rail-card-go" href="/platform"><span class="visually-hidden">See the platform</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="contact-next-screen"><img src="/static/img/platform/hero-laptop-dashboard.webp" srcset="/static/img/platform/hero-laptop-dashboard-800.webp 800w, /static/img/platform/hero-laptop-dashboard.webp 1246w" sizes="(max-width: 47.99rem) 82vw, 600px" width="1246" height="738" alt="The Foreman dashboard in Assetas on a laptop, with a task calendar, engine maintenance, and an alarms and faults log"></div>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/shield-check.svg' | url }})" aria-hidden="true"></span>
+        <h2 class="h4">Programs</h2>
+        <p>Fifteen prebuilt programs, from LDAR and SPCC to reliability.</p>
+        <a class="text-action" href="/programs">Find your program</a>
+      </li>
+      <li class="bento-card bento-card--text">
+        <span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span>
+        <h2 class="h4">Guides</h2>
+        <p>Rule maps, registers, and field guides, each with a PDF.</p>
+        <a class="text-action" href="/resources">Browse the guides</a>
+      </li>
+    </ul>
   </div>
 </section>

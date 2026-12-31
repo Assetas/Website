@@ -29,7 +29,7 @@ In all four:
 
 **Every Resources guide has the same order:** `resource-get.njk` (download panel, disclaimer), `resource-brief.njk` (in brief, research, one idea to try), the guide's own sections, `resource-work.njk` (four steps, a five-record check, where Assetas fits), then a "What … ask." FAQ. The shared parts read the page's `article` front matter. Each guide needs a tile scene in `tools/library-art.mjs`.
 
-Outside the menus: `/privacy` and `/terms` take the white hero and no closing band. The case studies are linked from the client stories. `/design-system` is noindex.
+Outside the menus: `/privacy` and `/terms` take the white hero and no closing band. `/contact-thanks` takes the layout of `/contact`, with no closing band. The case studies are linked from the client stories. `/design-system` is noindex.
 
 ## Components
 
