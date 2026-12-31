@@ -22,7 +22,7 @@ A new page takes the system of its menu group. Start from the model page.
 | Resources | `/resources` and its menu, the two rule maps included | `/reliability-engineering` | White `.hero--light.hero--resource` with the drawn cover of the guide's PDF (`partials/doc-cover.njk`). `/resources` is navy: `.hero--shelf`, a mosaic of art tiles |
 
 In all four:
-- `pageClass: page--spacious`. White sections, with at most one light gray band.
+- `pageClass: page--spacious`. White sections, with at most one light gray band. A page past about 12 phone screens adds `page--compact`, which shortens it on phones only: card stacks swipe sideways, maps and figures close up, and long tables open with a button.
 - Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead (`/careers` has one line on what we build, for readers new to us). Heroes share one type size and have no call-to-action button.
 - Tags, chips, status labels, and buttons are rounded rectangles (`--radius-sm`), never pills. `--radius-round` is for round icon buttons and thin bars.
 - The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form), `/about` (its game), and `/careers` (its note).

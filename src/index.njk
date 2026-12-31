@@ -3,7 +3,7 @@ layout: layouts/base.njk
 title: "Operations Management & Compliance Software | Assetas"
 description: "Operations management, digital inspections, and regulatory compliance on one data model, from field capture to the filed report, with a complete audit trail."
 permalink: /index.html
-pageClass: page--spacious
+pageClass: page--spacious page--compact
 rail: true
 flow: true
 cta:
@@ -587,7 +587,7 @@ cta:
     <div class="section-head section-head--run">
       <h2 class="headline-run">Every plan starts with the same record. <span>One data model, audit trail, encryption, and export.</span></h2>
     </div>
-    {% include "partials/price-cards.njk" %}
+    {% set priceSwipe = true %}{% include "partials/price-cards.njk" %}
     <p class="chapter-links"><a class="text-action" href="/pricing">See pricing</a></p>
   </div>
 </section>

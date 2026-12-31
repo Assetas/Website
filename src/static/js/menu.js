@@ -4,7 +4,7 @@
 // current section).
 // Every width: the bar's shadow once the page scrolls (is-scrolled).
 // Phones and tablets: opens and closes the drawer and its expandable sections.
-// Phones: floats Book a demo in when scrolling pauses.
+// Phones: floats Book a demo in when scrolling pauses, and folds long tables and spec sheets on compact pages.
 const header = document.querySelector(".site-header");
 const nav = document.getElementById("site-nav");
 const toggle = header && header.querySelector(".menu-toggle");
@@ -127,6 +127,39 @@ if (demo && "IntersectionObserver" in window) {
     if (ends.size) demo.classList.remove("is-shown");
   });
   document.querySelectorAll(".cta-band, .site-footer").forEach((el) => watchEnds.observe(el));
+}
+
+// Phones: on a compact page (.page--compact in main.css) a table or spec sheet over a screen and a half tall shows its first rows, with a button
+// for the rest. It opens by itself for a link, a keyboard stop, or a find-in-page match among the hidden rows. Tables inside a
+// <details> are left alone: their group already opens and closes.
+if (window.matchMedia("(max-width: 47.99rem)").matches) {
+  document.querySelectorAll(".page--compact .rule-table, .page--compact .spec-sheet").forEach((table) => {
+    const rows = table.querySelectorAll("tbody tr, .spec-row").length;
+    if (table.closest("details") || rows < 8 || table.offsetHeight < window.innerHeight * 1.5) return;
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "button button--outline table-more no-pdf";
+    more.textContent = table.matches(".spec-sheet") ? `Show all ${rows}` : `Show all ${rows} rows`;
+    const unfold = () => {
+      table.classList.remove("is-folded");
+      more.remove();
+    };
+    const linked = () => {
+      const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (target && table.contains(target)) { unfold(); target.scrollIntoView(); }
+    };
+    table.classList.add("is-folded");
+    table.after(more);
+    more.addEventListener("click", () => {
+      unfold();
+      table.tabIndex = -1;
+      table.focus({ preventScroll: true });
+    });
+    table.addEventListener("focusin", (event) => { if (event.target !== table) unfold(); });
+    table.addEventListener("scroll", () => { if (table.scrollTop > 0) unfold(); });
+    window.addEventListener("hashchange", linked);
+    linked();
+  });
 }
 
 // Footer: the telemetry trace runs and the alpha mark draws itself once, when the footer scrolls into

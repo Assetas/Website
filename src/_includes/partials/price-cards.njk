@@ -3,8 +3,9 @@
     its button (.price-card and .price-card-foot in main.css). The foot opens with the teams the tier is built for
     (.price-card-covers), from the three the site speaks to (voice.md, Reader): operations needs work orders and parts, so only
     Enterprise names all three. Every figure and line comes from the comparison rows
-    in _data/pricingCompare.json; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. The yearly figures are the monthly rate times 12, and times 15 users for Enterprise's minimum. -#}
-<ul class="price-cards">
+    in _data/pricingCompare.json; the SoftwareApplication offers in base.njk repeat the prices: keep them in step. The yearly figures are the monthly rate times 12, and times 15 users for Enterprise's minimum.
+    Set priceSwipe before the include to have the cards swipe on phones (home, a teaser); on /pricing they stay stacked. -#}
+<ul class="price-cards{{ ' price-cards--swipe' if priceSwipe }}">
   <li class="price-card">
     <div class="price-card-top"><p class="price-card-figure">$0</p><p class="price-card-term">Forever</p></div>
     <h3 class="price-card-name">Standard</h3>

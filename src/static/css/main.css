@@ -3279,7 +3279,7 @@ main > .cta-band--grid:last-child::after {
 }
 /* Asset chain (/oilandgas "One asset registry for every segment.", partials/asset-chain.njk): one production pad as
    linked record cards, each with a line drawing of what it describes. On phones the cards stack in order with a
-   short dashed line between them; from 48rem the phone sits beside the facility, well, and separator with the record
+   short dashed line between them, the facility, well, and separator as one line each (the chain already says what feeds what); from 48rem the phone sits beside the facility, well, and separator with the record
    full width below. From 80rem they sit on a fixed rem grid (each card's --x, --y, --w, --h, in rem)
    with the dashed connector SVG drawn on the same grid (viewBox units = rem × 16), and the last card, the full
    record, runs off the right edge of the page (the section clips it: .section--clip-x). */
@@ -3287,7 +3287,7 @@ main > .cta-band--grid:last-child::after {
 .asset-chain { position: relative; }
 .asset-chain-links { display: none; }
 .asset-chain-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
-@media (max-width: 47.99rem) { .asset-chain-cards > li + li::before { content: ""; position: absolute; bottom: 100%; left: var(--space-4); height: var(--space-4); border-left: 2px dashed var(--color-line-gray); } }  /* phones: the chain as one dashed line */
+@media (max-width: 47.99rem) { .asset-chain-cards { gap: var(--space-3); } .asset-chain-cards > li + li::before { content: ""; position: absolute; bottom: 100%; left: var(--space-4); height: var(--space-3); border-left: 2px dashed var(--color-line-gray); } }  /* phones: the chain as one dashed line */
 .chain-card { position: relative; display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); font-size: var(--text-small); }
 .chain-card h3 { margin: 0 0 var(--space-1); font-size: 1.1rem; line-height: 1.25; letter-spacing: -0.01em; }
 .chain-body { padding: var(--space-2) var(--space-3) var(--space-3); }
@@ -6444,3 +6444,99 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .connect-tab:has(:checked) + .connect-panel > .connect-flow { animation: connect-in 0.35s var(--ease) both; }
 }
 @keyframes connect-in { from { opacity: 0; transform: translateX(0.75rem); } }
+
+/* Compact on phones (front matter pageClass: page--compact, beside page--spacious): for a page that would run past about
+   12 phone screens. Every heading, claim, and link stays; only the network map's logos and cable labels go. Card
+   stacks become a row that swipes sideways and snaps card by card, the next card cut by the edge so it reads as more to
+   come. The network map lists its systems as a line of names, icons sit beside their points, figures sit beside
+   their claims (or three across, .stat-row--across, when each label is a word or two), a spec sheet's rows close up,
+   and a table or spec sheet over a screen and a half tall shows its first rows with a button for the rest (menu.js). The tier cards swipe on
+   home (.price-cards--swipe) but stay stacked on /pricing, where people compare them.
+   Screens only: a printed page is as narrow as a phone, and there every card and row has to show. */
+@media screen and (max-width: 47.99rem) {
+  .page--compact { --space-section: 3rem; --space-head: 1.5rem; }
+  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 24rem); gap: var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe)::-webkit-scrollbar { display: none; }
+  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) > * { scroll-snap-align: start; }
+  .page--compact .approach { grid-template-columns: minmax(0, 1fr); }
+  .page--compact .approach-lead { padding: var(--space-4) var(--space-3); }
+  .page--compact .approach-steps { padding: var(--space-2); scroll-padding-inline: var(--space-2); }
+  .page--compact .approach-step { padding: var(--space-2); }
+  .page--compact :is(.bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) { margin-inline: calc(-1 * var(--space-3)); padding: 2px var(--space-3); scroll-padding-inline: var(--space-3); }  /* the row runs to both edges of the screen */
+  .page--compact .bento-card--text { padding: var(--space-card); }
+  .page--compact .bento-card--text > .rail-card-glyph { margin-bottom: auto; }  /* the icon at the top, the words at the foot, as on the plain rail cards */
+  .page--compact .bento-card-media--crop { flex: 1 1 0; min-height: 10rem; aspect-ratio: auto; }  /* the photo takes the height its neighbors leave */
+
+  .page--compact .stage { padding-top: var(--space-4); margin-bottom: var(--space-3); }
+  .page--compact .feature-runs { gap: var(--space-3); }
+  .page--compact .feature-runs:not(.feature-runs--linked) > li { padding-top: var(--space-2); }
+  .page--compact .feature-runs--icons > li { position: relative; min-height: 2.25rem; padding-left: 3.25rem; }
+  .page--compact .feature-runs--icons > li > .rail-card-glyph { position: absolute; top: 0.2rem; left: 0; width: 2.25rem; height: 2.25rem; margin: 0; }
+  .page--compact .feature-runs--icons:not(.feature-runs--linked) > li > .rail-card-glyph { top: 1.2rem; }  /* under the point's hairline */
+  .page--compact .program-grid > .program-tile { position: relative; padding: var(--space-2) var(--space-2) var(--space-2) 4rem; }
+  .page--compact .program-grid > .program-tile > .rail-card-glyph { position: absolute; top: 1.1rem; left: var(--space-2); width: 2rem; height: 2rem; margin: 0; }
+  .page--compact .program-grid > .program-tile:has(> .rail-card-go) { padding-right: 4rem; }
+  .page--compact .program-grid > .program-tile > .rail-card-go { top: var(--space-2); right: var(--space-2); }
+  .page--compact .program-grid > .program-tile h3 { margin-bottom: 0.15rem; font-size: var(--text-body); }
+  .page--compact .feature-runs--icons + .story-stats-label { margin-top: var(--space-4); }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .proof-stats) { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2); }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) > li:has(> .stat) { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr); column-gap: var(--space-2); }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) > li:has(> .stat) > .stat { grid-row: span 3; margin: 0; font-size: 1.625rem; line-height: 1.2; }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) > li:has(> .stat) > :not(.stat) { grid-column: 2; }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) .stat-source { margin-top: 0.15rem; font-size: var(--text-label); }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--stack) > li { padding-left: 0.75rem; }
+  .page--compact .stat-row--stack > li { padding-block: var(--space-2); }
+  .page--compact .stat-row--spectrum.stat-row--stack { row-gap: 0; }
+  .page--compact .stat-row--spectrum.stat-row--across { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-1); margin-bottom: 0; }
+  .page--compact .stat-row--across > li { font-size: var(--text-small); line-height: 1.35; }
+  .page--compact .stat-row--across > li > .stat { font-size: 1.625rem; }
+
+  .page--compact .spec-row { row-gap: 0.25rem; padding-block: 0.85rem; }
+  .page--compact .spec-row dt span { display: inline; margin: 0; }  /* the note on the name's line, not under it */
+  .page--compact .spec-row dt span::before { content: "\00a0 "; }
+  .page--compact .rule-flow li { padding-top: var(--space-2); }
+  .page--compact .rule-flow + .button-row { margin-top: var(--space-4); }
+  .page--compact .toc a { padding-block: 0.5rem; }
+  .page--compact .faq-stack { gap: var(--space-2); }
+  .page--compact .formulas { grid-auto-columns: 94%; }  /* a formula needs the width */
+  .page--compact .price-card { padding: var(--space-3); }
+  .page--compact .price-card-foot { margin: var(--space-3) calc(-1 * var(--space-3)) calc(-1 * var(--space-3)); padding: var(--space-3); }
+  .page--compact .price-card-foot > ul { margin-bottom: var(--space-3); }
+  .page--compact .plan-section { margin-top: var(--space-4); }
+  .page--compact :is(.rule-table, .spec-sheet).is-folded { max-height: 30rem; overflow-y: hidden; border-bottom-left-radius: 0; border-bottom-right-radius: 0; -webkit-mask: linear-gradient(#000 calc(100% - 6rem), transparent); mask: linear-gradient(#000 calc(100% - 6rem), transparent); }  /* its first rows, fading out over the button */
+  .page--compact .table-more { display: block; width: 100%; margin-top: var(--space-1); font: inherit; font-weight: 600; cursor: pointer; }
+
+  .page--compact .netmap { padding-block: var(--space-3); }
+  .page--compact .netmap-zone { padding: var(--space-2); }
+  .page--compact .netmap .netmap-nodes { display: block; margin-top: 0.6rem; padding-top: 0.6rem; font-size: var(--text-small); line-height: 1.5; }
+  .page--compact .netmap-nodes li { display: inline; padding: 0; border: 0; background: none; font-size: inherit; }
+  .page--compact .netmap-nodes img, .page--compact .netmap-nodes .is-generic::before { display: none; }
+  .page--compact .netmap-nodes li:nth-child(n):nth-last-child(n)::after { content: ", "; position: static; background: none; }
+  .page--compact .netmap-nodes li:nth-child(n):nth-last-child(1)::after { content: none; }
+  .page--compact .netmap-link { padding: 0.85rem 0; }
+  .page--compact .netmap-link span { display: none; }  /* the box's name and the arrow say it */
+
+  .page--compact .statement-panel { padding: var(--space-4) var(--space-3); }
+  .page--compact .statement-panel-title { margin-bottom: var(--space-3); }
+  .page--compact .statement-facts { gap: var(--space-2); }
+  .page--compact .statement-facts li { padding-top: var(--space-2); }
+  .page--compact .statement-facts h3 { margin-bottom: 0.15rem; }
+}
+@media screen and (max-width: 22rem) {  /* the narrowest phones: the longest label (compressors) stays in its column, and the swiped steps get more width */
+  .page--compact .stat-row--spectrum.stat-row--across > li { padding-left: 0.5rem; font-size: var(--text-label); }
+  .page--compact .approach-steps { grid-auto-columns: 94%; }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) > li:has(> .stat) { grid-template-columns: minmax(4.75rem, max-content) minmax(0, 1fr); column-gap: var(--space-1); }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) > li:has(> .stat) > .stat { font-size: 1.25rem; }
+  .page--compact .stat-row--spectrum:not(.stat-row--formats, .stat-row--across) > li:has(> .stat) > :not(.stat, .stat-source) { font-size: var(--text-small); overflow-wrap: anywhere; }
+  .page--compact .netmap .netmap-units li { gap: 0.3rem; padding-inline: 0.3rem; }  /* Compliance inside its unit */
+}
+
+/* Asset chain on phones: the short cards as one line, kind on the left and name on the right */
+@media screen and (max-width: 47.99rem) {
+  .chain-card:not(.chain-card--route, .chain-card--record) > .chain-body { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); padding-block: 0.75rem; }
+  .chain-card:not(.chain-card--route, .chain-card--record) { border-radius: var(--radius); }  /* a one-line card would round into a pill */
+  .chain-card:not(.chain-card--route, .chain-card--record) > .chain-body > :is(h3, .chain-kind) { margin: 0; }
+  .chain-card:not(.chain-card--route, .chain-card--record) .chain-rows { display: none; }
+  .chain-tabs { display: none; }
+}
+@media print { .table-more { display: none; } }

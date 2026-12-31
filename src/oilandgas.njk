@@ -4,7 +4,7 @@ title: "Oil & Gas Asset Management & Compliance | Assetas"
 description: "One record for oil and gas operations: wells, compressors, tanks, and pipelines, with sensor data, field crews, and PHMSA, EPA, and SPCC compliance on each."
 permalink: /oilandgas.html
 preloadImage: /static/img/oilandgas/hero-compressor-twin.webp
-pageClass: page--spacious
+pageClass: page--spacious page--compact
 rail: true
 cta:
   heading: "See your wells, tanks, and pipelines on one record."
@@ -15,7 +15,8 @@ videos: ["oil-and-gas-explainer"]
 {% from "partials/netmap.njk" import netmap %}
 {#- The page follows the asset model: what you own (the registry), one production pad drawn as linked records (route to tank battery),
     and the rules it answers to, then the rule maps and registers (a Resources panel), then what each owner gets (a rail of owners, each linked to its platform page). The client
-    figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages. -#}
+    figures are the ones published on /platform, /assets and /ldar; keep them in step with those pages.
+    On phones page--compact (main.css) shortens it: the steps and the obligations swipe sideways, and the maps and figures close up. -#}
 <section class="hero hero--navy hero--gears hero--oilgas" data-loop>
   <div class="nosnippet" data-nosnippet>{% include "partials/hero-twin.njk" %}</div>
   <div class="container">
@@ -79,7 +80,7 @@ videos: ["oil-and-gas-explainer"]
       <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/field-documentation.svg' | url }})" aria-hidden="true"></span><h3>Evergreen registry</h3><p>Inventory counts and asset audits keep the registry current, through retirement.</p></li>
     </ul>
     <p class="story-stats-label">A Mid-Con E&amp;P company on Assetas</p>
-    <ul class="stat-row stat-row--spectrum" data-count="off">
+    <ul class="stat-row stat-row--spectrum stat-row--across" data-count="off">
       <li><p class="stat">$12B</p><p>in assets</p></li>
       <li><p class="stat">1,114</p><p>gas compressors</p></li>
       <li><p class="stat">4,334</p><p>storage tanks</p></li>
