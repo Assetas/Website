@@ -1,10 +1,11 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import site from "./src/_data/site.js";
 import { minifyDir } from "./tools/minify-css.mjs";
+import { pageCss } from "./tools/page-css.mjs";
 
 // "/contact.html" -> "/contact". GitHub Pages serves extensionless URLs from .html files.
 const cleanUrl = (url) => String(url).replace(/index\.html$/, "").replace(/\.html$/, "");
@@ -42,6 +43,28 @@ export default function (eleventyConfig) {
     if (!(this.page.outputPath || "").endsWith(".html")) return content;
     return content.replace(/(<(?:link|script)\b[^>]*?\s(?:href|src)="[^"?]*\/static\/)((?:css|js)\/[^"?]+\.(?:css|js))"/g, (tag, before, file) =>
       version(file) ? `${before}${file}?v=${version(file)}"` : tag);
+  });
+
+  // Page stylesheets: each page links static/css/page-<name>.css, the rules of main.css it can use (tools/page-css.mjs),
+  // about a quarter of the whole file. Templates still link main.css, and the published main.css stays complete.
+  // The version tag is a hash of the page's own CSS.
+  let cut;
+  eleventyConfig.on("eleventy.before", () => { cut = null; });
+  eleventyConfig.addTransform("page-css", function (content) {
+    const output = this.page.outputPath || "";
+    if (!output.endsWith(".html")) return content;
+    cut ??= pageCss(
+      readFileSync("src/static/css/main.css", "utf8"),
+      readdirSync("src/static/js").filter((f) => f.endsWith(".js")).map((f) => readFileSync(`src/static/js/${f}`, "utf8")).join("\n"),
+    );
+    return content.replace(/(<link\b[^>]*?\shref="[^"?]*\/static\/css\/)main\.css(?:\?v=\w+)?"/, (tag, before) => {
+      const css = cut(content);
+      const file = `page-${cleanUrl(this.page.url).replace(/^\/|\/$/g, "").replace(/\W+/g, "-") || "home"}.css`;
+      const dir = join(eleventyConfig.directories.output, "static/css");
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(join(dir, file), css);
+      return `${before}${file}?v=${createHash("sha256").update(css).digest("hex").slice(0, 8)}"`;
+    });
   });
 
   // Sitemap <lastmod>: the date of the last commit that touched the page's template (YYYY-MM-DD), or ""

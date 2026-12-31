@@ -18,7 +18,7 @@ cta:
   {#- Engine hero. img/assets/hero-engine.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
       set, not a client asset or product screen: mirrored so the machine is on the left, watermark cropped, its own
       dashboard panels painted out and its blue backdrop keyed out, so the CSS background shows through (a one-off
-      script, not in the repo; a faint blue haze remains at the seam). The SVG below draws our panels in the image's
+      script, not in the repo; a second one filled the holes the keying left and faded the base into the wireframe). The SVG below draws our panels in the image's
       1800 x 1215 coordinates; the script that wrote it isn't in the repo either, so edit the markup by hand.
       Panel values: fuel use follows PGEN.FuelUse.MCF.Monthly from telemetry-and-anomaly-detection.mp4 (August to October shown, 280.09–327.82 band),
       but September is 182.4 (60% of the others) instead of the demo's 9.66; the daily inspection is
@@ -105,6 +105,8 @@ cta:
         </g>
       </g>
     </svg>
+    {#- Phones: the panels' text would be about 5px, so three labels with the same marks stand in for them. -#}
+    <ul class="engine-chips" aria-hidden="true"><li class="engine-chip--flag">Fuel use</li><li>Inspections</li><li>Permit limits</li></ul>
   </div>
   <div class="container">
     <div class="hero-copy">

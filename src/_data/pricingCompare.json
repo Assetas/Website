@@ -144,6 +144,16 @@
               "link": "/health-safety"
             },
             {
+              "title": "Lockout/Tagout",
+              "body": "A lockout procedure per machine, under 1910.147.",
+              "tiers": [
+                "no",
+                "Add-on",
+                "Add-on"
+              ],
+              "link": "/lockout-tagout"
+            },
+            {
               "title": "Management of Change",
               "body": "Requests and approvals under 1910.119(l).",
               "tiers": [

@@ -62,6 +62,7 @@ node tools/import-media.mjs <src> <dest>   # import every image and video with t
 - **Static files:** `src/static/` publishes to `/static/`, because `/assets` is a page.
 - **Navigation:** `src/_data/nav.json` feeds the menus, footer, breadcrumbs, share cards, and 404 page.
 - **Front matter:** every page sets `layout: layouts/base.njk`, `title`, `description`, and `permalink`. `cta` fills the closing band (`partials/cta-band.njk`). `sitemap: false` also drops the page from the 404 page's suggestions. `base.njk` shows the other keys.
+- **Stylesheet:** edit `main.css` only. The build cuts each page its own `page-<name>.css` from it (`tools/page-css.mjs`), keeping rules whose class names appear in the page or in any script, so write class names whole in scripts, never built from parts.
 - **Scripts:** `static/js/<name>.js` loads only on pages with that script's front matter key, through a line in `base.njk`. `menu.js` loads everywhere and holds the shared behaviors. Write plain paths: the build adds a version tag to every stylesheet and script link (`eleventy.config.js`).
 - **Trackers:** only `static/js/consent.js` loads them, after consent where required. List any new one there and on `/privacy`.
 - **Contact form:** posts to Web3Forms, whose key in `site.js` is public by design. Each field's `name` is its label in the email. Keep `email` (the reply-to), `botcheck` (the spam control), and the `?topic=` on the `/contact-thanks` redirect (LinkedIn counts demo requests by it).

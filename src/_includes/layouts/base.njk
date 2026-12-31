@@ -10,6 +10,15 @@
   {%- if site.noindex or noindex %}
   <meta name="robots" content="noindex{% if site.noindex %}, nofollow{% endif %}">
   {%- endif %}
+  {#- `preloadImage`: a hero image that CSS, an SVG or a video poster asks for, which the browser would otherwise find
+      late. A path, or { phone, desktop } when main.css swaps the file at 48rem. Pages with an <img> hero set
+      fetchpriority="high" on it instead. -#}
+  {%- if preloadImage.phone %}
+  <link rel="preload" as="image" href="{{ preloadImage.phone }}" media="(max-width: 47.99rem)" fetchpriority="high">
+  <link rel="preload" as="image" href="{{ preloadImage.desktop }}" media="(min-width: 48rem)" fetchpriority="high">
+  {%- elif preloadImage %}
+  <link rel="preload" as="image" href="{{ preloadImage }}" fetchpriority="high">
+  {%- endif %}
   {%- set canonical = (canonicalPath or (page.url | cleanUrl)) | absoluteUrl %}
   <link rel="canonical" href="{{ canonical }}">
   <meta property="og:type" content="website">

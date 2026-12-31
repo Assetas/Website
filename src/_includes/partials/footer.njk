@@ -1,3 +1,4 @@
+{#- Phones hide the menu columns and show .footer-contact in the brand block instead: Contact and the phone number. -#}
 {#- The columns come from `footer` in nav.json. Every page is named as the main menu names it, so rename both together.
     Programs and Platform are a few pages each in alphabetical order, then "More", which opens the group's own page.
     For Google's sitelinks under a search for "assetas", the hint is the titles of /assets, /platform, /trek,
@@ -8,6 +9,10 @@
     <div class="footer-brand">
       <a class="logo" href="/"><img src="/static/img/brand/assetas_logo_dark-bg.svg" alt="Assetas" width="160" height="39"></a>
       <p>{{ nav.footerTagline }}</p>
+      <ul class="footer-contact">
+        <li><a href="/contact">Contact us</a></li>
+        <li><a href="tel:+13037318629">(303) 731-8629</a></li>
+      </ul>
       <ul class="footer-social">
         {%- for item in nav.social %}
         <li><a href="{{ item.url }}" target="_blank" rel="noopener" aria-label="Assetas on {{ item.label }}">

@@ -49,7 +49,7 @@ Ordered by impact, in the bands the score uses. Each item says where its facts s
 - **Layout shift.** The report flags CLS over 0.1, and images without width and height.
 - **Page weight.** Autoplaying videos download in full. Flag a page over about 5 MB, and re-encode its videos from the source with `tools/import-media.mjs --crf <n>` (default 28; higher is smaller). Keep the `<video>` attributes `.claude/rules/design.md` requires.
 - **Phone images.** The report flags raster images of 30 KB or more that load at over 1.5x the size a phone shows. Give each its smaller copies and a `srcset` (`.claude/rules/design.md`, Phone images). Report them as one line.
-- **Render-blocking.** `tokens.css` and `main.css` block first paint on every page, and `base.njk` preloads the Inter font. Flag only something new.
+- **Render-blocking.** `tokens.css` and the page's own cut of `main.css` (`page-<name>.css`) block first paint on every page, and `base.njk` preloads the Inter font. Flag only something new.
 - **Share cards.** The report lists the pages still on the default card. Each needs `node tools/og-images.mjs <slug>` after a build. Cards help click-through from LinkedIn and Teams, not rankings.
 - **IndexNow.** A key file at the site root and a deploy step that posts only the changed URLs tell Bing, and so Copilot, about an edit as soon as it deploys. Google doesn't take part. It is a one-time addition to `deploy.yml`: suggest it once if it isn't there, as a decision.
 
