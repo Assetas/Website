@@ -26,21 +26,15 @@ beacon: true
       {#- Web3Forms settings (https://docs.web3forms.com): access key, email subject and sender name,
           where to go after sending (the free plan only redirects within the site's own domain), and
           a hidden honeypot checkbox that bots tick and people don't. Each field's name is its label in the
-          email; the visitor's "email" field becomes the reply-to address. The topic radios and the industry
-          select are required, so the browser stops a send without them. -#}
+          email, in the order they stand here. "replyto" sends replies to sales@ instead of to the visitor, whose
+          address is the "email" field. Web3Forms sets the From address, layout and footer. The topic radios and
+          the industry select are required, so the browser stops a send without them. -#}
       <input type="hidden" name="access_key" value="{{ site.formAccessKey }}">
       <input type="hidden" name="subject" value="New inquiry from the Assetas website">
-      <input type="hidden" name="from_name" value="Assetas website">
+      <input type="hidden" name="from_name" value="Assetas Inquiry">
+      <input type="hidden" name="replyto" value="sales@assetas.com">
       <input type="hidden" name="redirect" value="{{ '/contact-thanks' | absoluteUrl }}">
       <input type="checkbox" name="botcheck" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
-      {#- Campaign source, filled by the script after the form from the UTMs menu.js saved for this session (or this
-          page's own URL); empty when the visitor came without them. -#}
-      <input type="hidden" name="utm_source">
-      <input type="hidden" name="utm_medium">
-      <input type="hidden" name="utm_campaign">
-      <input type="hidden" name="utm_content">
-      <input type="hidden" name="utm_term">
-      <input type="hidden" name="landing_page">
 
       <fieldset class="form-group">
         <legend class="visually-hidden">What can we help with?</legend>
@@ -94,6 +88,15 @@ beacon: true
       {%- if not site.formAction %}
       <p class="form-note" role="note">This preview doesn't send messages. Email <a href="mailto:sales@assetas.com">sales@assetas.com</a> instead.</p>
       {%- endif %}
+      {#- Campaign source, filled by the script after the form from the UTMs menu.js saved for this session (or this
+          page's own URL); empty when the visitor came without them.
+          They stand last so the email opens with the inquiry. -#}
+      <input type="hidden" name="utm_source">
+      <input type="hidden" name="utm_medium">
+      <input type="hidden" name="utm_campaign">
+      <input type="hidden" name="utm_content">
+      <input type="hidden" name="utm_term">
+      <input type="hidden" name="landing_page">
       <button class="button button--submit" type="submit"{% if not site.formAction %} disabled{% endif %}>Send message</button>
       {#- The privacy line: the one link to /privacy from page content, beside the form that collects the details. -#}
       <p class="form-privacy">We handle your details under our <a href="/privacy">privacy policy</a>.</p>
@@ -125,7 +128,8 @@ beacon: true
     {#- A link can preselect the topic: ?topic=demo, sales or support (the header's and footer's "Book a demo" use demo).
         On send, the same slug goes on the thank-you URL (/contact-thanks?topic=demo), so the LinkedIn conversion
         "Demo request (site)" can match topic=demo and skip sales and support messages. Without JS the redirect stays
-        plain /contact-thanks. The second script fills the campaign-source fields. -#}
+        plain /contact-thanks. The second script fills the campaign-source fields and leaves blank optional
+        fields out of the email. -#}
     <script>
       (function () {
         var topics = { demo: "Book a demo", sales: "Sales question", support: "User support" };
@@ -159,6 +163,11 @@ beacon: true
         Object.keys(source).forEach(function (k) {
           var input = form && form.querySelector('input[type="hidden"][name="' + k + '"]');
           if (input) input.value = String(source[k]);
+        });
+        if (form) form.addEventListener("formdata", function (event) {
+          keys.concat("landing_page", "Message").forEach(function (k) {
+            if (!String(event.formData.get(k) || "").trim()) event.formData.delete(k);
+          });
         });
       })();
     </script>
