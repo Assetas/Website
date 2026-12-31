@@ -540,7 +540,7 @@
       "system": "SLEIS",
       "oilgas": "Gas plants and pipeline compressor stations report as point sources. DAQ estimates upstream well sites (separators, dehydrators, tanks, engines) as nonpoint sources.",
       "citation": "45CSR30 (Title V)",
-      "sources": ["https://dep.wv.gov/daq/planning/inventory/Pages/default.aspx"],
+      "sources": ["https://dep.wv.gov/daq/planning/emissions-inventory"],
       "confirm": "The rule basis for the deadlines"
     },
     {
