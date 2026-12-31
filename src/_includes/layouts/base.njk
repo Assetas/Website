@@ -237,6 +237,10 @@
     {{ content | safe }}
   </main>
   {% include "partials/footer.njk" %}
+  {%- if cta and not registerFilter %}
+  {#- Phones only: floats in when scrolling pauses (".demo-float" in main.css, menu.js). -#}
+  <a class="button demo-float no-pdf" href="/contact?topic=demo#contact">Book a demo</a>
+  {%- endif %}
   {%- if site.gaId or site.linkedinPartnerId %}
   {#- The cookie prompt (static/js/consent.js shows it). Both answers look alike, so neither is nudged. -#}
   <section class="consent" id="consent" aria-labelledby="consent-title" data-nosnippet hidden>

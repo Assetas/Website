@@ -104,16 +104,29 @@ a { color: inherit; }
 .nav-scrim { position: absolute; left: 0; right: 0; top: 100%; z-index: -1; height: 100vh; background: var(--color-overlay); opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease); }
 .nav-ink { display: none; }
 
-/* Menu button: three lines that turn into a cross */
-/* Phones and tablets: a compact amber demo button beside the menu button, 44px tall to match it */
+/* Tablets: a compact amber demo button beside the menu button, 44px tall to match it. Desktop has its own in the bar;
+   phones, too narrow for the logo and both buttons, have .demo-float instead. */
 .header-demo { margin-left: auto; padding: 0 0.9rem; border-color: var(--color-amber); background: var(--color-amber); color: var(--color-text); font-size: var(--text-small); line-height: calc(2.75rem - 3px); white-space: nowrap; }
 .header-demo:hover { border-color: var(--color-amber-hover); background: var(--color-amber-hover); }
-@media (min-width: 64rem) { .header-demo { display: none; } }  /* the bar has its own */
-@media (max-width: 22rem) {  /* the narrowest phones: room for both buttons */
-  .header-inner { gap: var(--space-1); }
-  .header-inner > .logo img { width: 104px; }
-  .header-demo { padding-inline: 0.6rem; font-size: var(--text-label); }
+@media (max-width: 47.99rem), (min-width: 64rem) { .header-demo { display: none; } }
+
+/* Phones: Book a demo floats in at the lower right when scrolling pauses, and leaves as soon as the page moves again
+   (menu.js sets is-shown). It stays away on the first screen, while the closing band or the footer shows, and while the
+   drawer or the cookie prompt is open. base.njk adds it to pages with a closing band, except the registers, whose
+   filter bar sits in the same place. */
+.demo-float { display: none; }
+@media screen and (max-width: 47.99rem) {
+  .demo-float { display: block; position: fixed; right: var(--space-2); bottom: calc(var(--space-2) + env(safe-area-inset-bottom, 0px)); z-index: 40; padding: 0.75rem 1.25rem; border-color: var(--color-amber); background: var(--color-amber); color: var(--color-text); font-size: var(--text-small); line-height: 1.3; box-shadow: var(--shadow-print); opacity: 0; visibility: hidden; }
+  .demo-float:hover { border-color: var(--color-amber-hover); background: var(--color-amber-hover); transform: none; }
+  .demo-float.is-shown { opacity: 1; visibility: visible; }
+  .menu-open .demo-float, body:has(> .consent:not([hidden])) .demo-float { opacity: 0; visibility: hidden; }
 }
+@media screen and (max-width: 47.99rem) and (prefers-reduced-motion: no-preference) {
+  .demo-float { translate: 0 0.75rem; transition: opacity 0.25s var(--ease), translate 0.25s var(--ease), visibility 0s linear 0.25s; }
+  .demo-float.is-shown { translate: none; transition-delay: 0s; }
+}
+
+/* Menu button: three lines that turn into a cross */
 .menu-toggle { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 0; background: none; cursor: pointer; color: var(--color-on-fill); }
 .menu-icon, .menu-icon::before, .menu-icon::after { display: block; width: 1.4rem; height: 2px; border-radius: 2px; background: currentColor; content: ""; transition: transform 0.35s var(--ease), top 0.35s var(--ease), background-color 0.2s; }
 .menu-icon { position: relative; }

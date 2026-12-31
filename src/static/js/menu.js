@@ -4,6 +4,7 @@
 // current section).
 // Every width: the bar's shadow once the page scrolls (is-scrolled).
 // Phones and tablets: opens and closes the drawer and its expandable sections.
+// Phones: floats Book a demo in when scrolling pauses.
 const header = document.querySelector(".site-header");
 const nav = document.getElementById("site-nav");
 const toggle = header && header.querySelector(".menu-toggle");
@@ -20,7 +21,7 @@ if (header && nav && toggle) {
     document.documentElement.classList.toggle("menu-open", open);
     behind.forEach((el) => { el.inert = open; });
     if (open) closeButton.focus();
-    else if (returnFocus) toggle.focus();
+    else if (returnFocus) toggle.focus({ preventScroll: true });  // else the browser scrolls the page to the sticky bar
   }
 
   toggle.addEventListener("click", () => setOpen(!header.classList.contains("is-open")));
@@ -93,6 +94,39 @@ if (header && nav && toggle) {
   const markScrolled = () => header.classList.toggle("is-scrolled", window.scrollY > 0);
   window.addEventListener("scroll", markScrolled, { passive: true });
   markScrolled();
+}
+
+// Phones: Book a demo (.demo-float in main.css, where it says when it stays away) shows once the page has been still
+// for half a second, and hides when it moves again. A move under 12px is a finger landing on the button, so it stays.
+const demo = document.querySelector(".demo-float");
+
+if (demo && "IntersectionObserver" in window) {
+  const phone = window.matchMedia("(max-width: 47.99rem)");
+  const ends = new Set();  // the closing band and the footer, while on screen
+  let timer = 0;
+  let restedAt = 0;
+
+  const settle = () => {
+    restedAt = window.scrollY;
+    demo.classList.toggle("is-shown", phone.matches && !ends.size && restedAt > window.innerHeight * 0.6);
+  };
+  const wait = () => {
+    clearTimeout(timer);
+    timer = setTimeout(settle, 500);
+  };
+
+  window.addEventListener("scroll", () => {
+    if (demo.classList.contains("is-shown") && Math.abs(window.scrollY - restedAt) < 12) return;
+    demo.classList.remove("is-shown");
+    wait();
+  }, { passive: true });
+  phone.addEventListener("change", wait);
+
+  const watchEnds = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { ends[entry.isIntersecting ? "add" : "delete"](entry.target); });
+    if (ends.size) demo.classList.remove("is-shown");
+  });
+  document.querySelectorAll(".cta-band, .site-footer").forEach((el) => watchEnds.observe(el));
 }
 
 // Footer: the telemetry trace runs and the alpha mark draws itself once, when the footer scrolls into

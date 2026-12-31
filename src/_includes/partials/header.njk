@@ -7,8 +7,8 @@
     sections. Content comes from nav.json (each menu's intro and groups, and each page's icon or image and
     one-liner); behaviour from static/js/menu.js (the sliding amber bar, the drawer, and the bar's shadow
     once the page scrolls).
-    Below 64rem the bar holds the logo, a compact Book a demo (.header-demo) and the menu button; Sign in and a second
-    Book a demo are in the drawer. -#}
+    Below 64rem the bar holds the logo and the menu button; Sign in and Book a demo are in the drawer. Tablets have
+    room for a compact Book a demo in the bar too (.header-demo); on phones it floats in below (.demo-float, base.njk). -#}
 {%- set current = canonicalPath or (page.url | cleanUrl) -%}
 {%- macro panelLink(child, i, current) %}
                 <li style="--i: {{ i }}"><a href="{{ child.url }}"{% if current == child.url %} aria-current="page"{% endif %}>
