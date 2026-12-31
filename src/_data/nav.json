@@ -9,10 +9,10 @@
         "more": "All industries"
       },
       "children": [
-        { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/oil-and-gas.webp", "blurb": "Wells, tanks, and pipelines to PHMSA and EPA rules" },
-        { "label": "Defense", "url": "/defense", "image": "/static/img/menu/defense.webp", "blurb": "Custody, condition, and location on every asset" },
-        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/infrastructure.webp", "blurb": "Transportation, utilities, water, and data centers" },
-        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/municipalities.webp", "blurb": "Roads, mains, and fleets, from condition to capital plan" }
+        { "label": "Oil & Gas", "url": "/oilandgas", "image": "/static/img/menu/menu-photo-06.webp", "blurb": "Wells, tanks, and pipelines to PHMSA and EPA rules" },
+        { "label": "Defense", "url": "/defense", "image": "/static/img/menu/menu-photo-01.webp", "blurb": "Custody, condition, and location on every asset" },
+        { "label": "Infrastructure", "url": "/infrastructure", "image": "/static/img/menu/menu-photo-03.webp", "blurb": "Transportation, utilities, water, and data centers" },
+        { "label": "Municipalities", "url": "/municipality", "image": "/static/img/menu/menu-photo-05.webp", "blurb": "Roads, mains, and fleets, from condition to capital plan" }
       ]
     },
     {

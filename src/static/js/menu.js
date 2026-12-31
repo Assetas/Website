@@ -4,7 +4,8 @@
 // current section).
 // Every width: the bar's shadow once the page scrolls (is-scrolled).
 // Phones and tablets: opens and closes the drawer and its expandable sections.
-// Phones: floats Book a demo in when scrolling pauses, and folds long tables and spec sheets on compact pages.
+// Phones: floats Book a demo in when scrolling pauses, folds long tables and spec sheets on compact pages,
+// and adds small arrows above their swiping rows.
 const header = document.querySelector(".site-header");
 const nav = document.getElementById("site-nav");
 const toggle = header && header.querySelector(".menu-toggle");
@@ -160,6 +161,47 @@ if (window.matchMedia("(max-width: 47.99rem)").matches) {
     window.addEventListener("hashchange", linked);
     linked();
   });
+}
+
+// Phones: small arrows above each row that swipes on a compact page (the rows that set --swipe in main.css), in the card
+// rails' own buttons and words. One tap moves one card; an arrow goes dim at its end of the row.
+{
+  const phone = window.matchMedia("(max-width: 47.99rem)");
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const addArrows = () => {
+    document.querySelectorAll(".page--compact :is(ul, ol, [tabindex])").forEach((row) => {
+      if (getComputedStyle(row).getPropertyValue("--swipe").trim() !== "1") return;
+      const cards = row.children.length > 1 ? row.children : row.firstElementChild.children;
+      if (cards.length < 2) return;
+      const arrows = document.createElement("div");
+      arrows.className = "swipe-arrows no-pdf";
+      arrows.innerHTML = '<button class="rail-btn" type="button" aria-label="Scroll cards left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>' +
+        '<button class="rail-btn" type="button" aria-label="Scroll cards right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+      const [prev, next] = arrows.children;
+      const update = () => {
+        const max = row.scrollWidth - row.clientWidth;
+        arrows.hidden = max <= 2;
+        prev.disabled = row.scrollLeft <= 1;
+        next.disabled = row.scrollLeft >= max - 1;
+      };
+      const go = (dir) => {
+        const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+        row.scrollBy({ left: dir * step, behavior: still.matches ? "auto" : "smooth" });
+      };
+      prev.addEventListener("click", () => go(-1));
+      next.addEventListener("click", () => go(1));
+      row.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      const above = getComputedStyle(row).marginTop;
+      if (parseFloat(above) > 0) arrows.style.marginTop = above;  // the row's own space above goes over the arrows (main.css)
+      row.before(arrows);
+      update();
+    });
+  };
+
+  if (phone.matches) addArrows();
+  else phone.addEventListener("change", addArrows, { once: true });  // a phone turned upright, or a window made narrow
 }
 
 // Footer: the telemetry trace runs and the alpha mark draws itself once, when the footer scrolls into

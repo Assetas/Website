@@ -30,6 +30,7 @@ npm run check                        # broken links and assets, pages wider than
 node tools/audit.mjs                 # titles, descriptions, headings, alt text, external links
 node tools/digitize.mjs <src> <dest>       # turn a photo into the half photo, half drawing pictures
 node tools/import-media.mjs <src> <dest>   # import every image and video with this; needs ffmpeg
+node tools/strip-metadata.mjs               # remove hidden information from images added any other way
 ```
 
 - `check` is the only gate: there are no unit tests, and a failure in CI blocks the deploy.

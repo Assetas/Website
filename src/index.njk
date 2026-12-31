@@ -15,7 +15,7 @@ cta:
     url: "/platform"
 ---
 <section class="hero hero--engine">
-  {#- Engine hero. img/assets/hero-engine.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
+  {#- Engine hero. img/assets/assets-photo-01.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
       set, not a client asset or product screen: mirrored so the machine is on the left, watermark cropped, its own
       dashboard panels painted out and its blue backdrop keyed out, so the CSS background shows through (a one-off
       script, not in the repo; a second one filled the holes the keying left and faded the base into the wireframe). The SVG below draws our panels in the image's
@@ -26,11 +26,11 @@ cta:
       is labeled as permit limits, not a NESHAP: tons a year against PTE are permit terms, and RICE NESHAP ZZZZ limits
       are concentrations, not annual tons.
       Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2).
-      It is the page's LCP, so phones get a smaller copy: hero-engine-850 and -1200 are resized from the 1500 with
+      It is the page's LCP, so phones get a smaller copy: assets-photo-01-850 and -1200 are resized from the 1500 with
       `import-media.mjs --width <w> --alpha-quality 70`. Redo both whenever the 1500 changes. `sizes` follows
       .engine-art (full width on phones, at most 54rem). -#}
   <div class="engine-art">
-    <img fetchpriority="high" src="/static/img/assets/hero-engine.webp" srcset="/static/img/assets/hero-engine-850.webp 850w, /static/img/assets/hero-engine-1200.webp 1200w, /static/img/assets/hero-engine.webp 1500w" sizes="(min-width: 60rem) 54rem, 100vw" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with September flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
+    <img fetchpriority="high" src="/static/img/assets/assets-photo-01.webp" srcset="/static/img/assets/assets-photo-01-850.webp 850w, /static/img/assets/assets-photo-01-1200.webp 1200w, /static/img/assets/assets-photo-01.webp 1500w" sizes="(min-width: 60rem) 54rem, 100vw" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with September flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
     <svg class="engine-links" viewBox="0 0 1800 1215" preserveAspectRatio="xMidYMid meet" font-size="21" aria-hidden="true" focusable="false">
       <g class="engine-link-group" style="--d: 0.2s; --i: 0">
         <path class="engine-link" pathLength="1" d="M326 596 V250 H470"/>
@@ -504,19 +504,19 @@ cta:
         own page (/ldar, /reliability, /ghg, /moc, or /programs); keep them in step. The photos are stand-ins already used on the site, not client sites. -#}
     {%- set programStories = [
       { slug: "ldar", name: "LDAR", line: "Every survey round dispatched, every repair on the clock.", icon: "menu/ldar.svg",
-        photo: "/static/img/ldar/industrial-pipe-structure.webp", w: 1200, h: 800,
+        photo: "/static/img/ldar/ldar-photo-01.webp", w: 1200, h: 800,
         alt: "A steel pipe rack carrying process lines between units.",
         facts: [["45%", "less time tracking LDAR and AVO leaks at Laramie Energy"], ["25+", "federal and state LDAR rules on the Assetas rule map"], ["Repair clocks", "for first attempt and final repair, with Delay of Repair history"]] },
       { slug: "reliability", name: "Reliability Engineering", line: "Every failure on the record, every task with a reason.", icon: "menu/reliability.svg",
-        photo: "/static/img/assets/statement-turbine-1200.webp", w: 1200, h: 675,
+        photo: "/static/img/assets/assets-photo-02-1200.webp", w: 1200, h: 675,
         alt: "A turbine rotor with its casing open on a shop floor.",
         facts: [["77% to 92%", "of failures were random, not age-related, across three studies in NASA's maintenance guide"], ["Coded in the field", "component, failure, and cause picked in Trek, even offline"], ["MTBF", "by asset or by model, from the dates on corrective work orders"]] },
       { slug: "ghg", name: "GHG Reporting", line: "Subpart W calculated the month each event happens.", icon: "menu/ghg.svg",
-        photo: "/static/img/ghg/gas-plant-stacks.webp", w: 1200, h: 627,
+        photo: "/static/img/ghg/ghg-photo-01.webp", w: 1200, h: 627,
         alt: "Exhaust stacks and process units at a gas plant at dusk.",
         facts: [["120", "calculation formulas and variations in subpart W"], ["500", "calculation input types across client projects"], ["Every event", "liquids unloading, blowdowns, completions, and flares, each with its equation and inputs"]] },
       { slug: "moc", name: "Management of Change", line: "Every change approved before it's made.", icon: "menu/moc.svg",
-        photo: "/static/img/moc/stand-in-refinery-units.webp", w: 1200, h: 750,
+        photo: "/static/img/moc/moc-photo-02.webp", w: 1200, h: 750,
         alt: "Process units, columns, and stacks at a refinery under a clear sky.",
         facts: [["Mapped to the rule", "each question on the form, to 29 CFR 1910.119(l) and 40 CFR 68.75"], ["Approvals routed", "one after another or all at once, with each sign-off timestamped"], ["Locked on close", "with the final P&IDs, SOPs, and effective date on file"]] }
     ] %}

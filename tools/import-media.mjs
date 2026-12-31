@@ -10,7 +10,7 @@
 //            adds edge levels that lossless alpha stores at great cost: 70 made the home hero's variants a third smaller.
 //            --sharpen: for UI screenshots with small text. A light unsharp mask, then quality 95 unless
 //            --quality is given, so text edges stay crisp (about 1.7x the file size of the default).
-// SVGs    -> src/static/<dest>.svg   (copied as-is)
+// SVGs    -> src/static/<dest>.svg   (copied, less its metadata)
 // Videos  -> src/static/<dest>.mp4   (H.264, max 1280 wide, CRF 28, no audio unless --audio, +faststart)
 //            src/static/<dest>.jpg   (poster frame from 1s in)
 // Other   -> src/static/<dest>.<ext> (copied as-is)
@@ -18,6 +18,7 @@ import sharp from "sharp";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { stripMetadata } from "./strip-metadata.mjs";
 
 const args = process.argv.slice(2);
 const opt = (name, def) => {
@@ -48,6 +49,7 @@ if ([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"].includes(ext)) {
 } else if (ext === ".svg") {
   const out = `${base}.svg`;
   await fs.copyFile(src, out);
+  await stripMetadata(out);
   console.log(`${src} -> ${out} (${await kb(out)})`);
 } else if ([".mp4", ".mov", ".webm"].includes(ext)) {
   const out = `${base}.mp4`;
@@ -55,6 +57,7 @@ if ([".jpg", ".jpeg", ".png", ".webp", ".gif", ".avif"].includes(ext)) {
   const audio = args.includes("--audio") ? ["-c:a", "aac", "-b:a", "96k"] : ["-an"];
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", src, "-vf", "scale='min(1280,iw)':-2", "-c:v", "libx264", "-preset", "slow", "-crf", opt("crf", "28"), "-pix_fmt", "yuv420p", ...audio, "-movflags", "+faststart", out]);
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-ss", "1", "-i", src, "-frames:v", "1", "-vf", "scale='min(1280,iw)':-2", "-q:v", "4", poster]);
+  await stripMetadata(poster);
   console.log(`${src} (${await kb(src)}) -> ${out} (${await kb(out)}), poster ${poster} (${await kb(poster)})`);
 } else {
   const out = `${base}${ext}`;

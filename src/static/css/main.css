@@ -2598,12 +2598,12 @@ main > .cta-band--grid:last-child::after {
   .hero.hero--received { --bar: 5rem; }
   .hero.hero--received .headline-run { max-width: 47vw; }  /* wraps before the check, which starts at about 54% of the width */
 }
-/* Gear hero (/industry, over .hero--navy): the airlifter photo (static/img/industry/hero-airlifter.webp) fills the
+/* Gear hero (/industry, over .hero--navy): the airlifter photo (static/img/industry/industry-photo-01.webp) fills the
    hero under a blue gradient, navy on the left for the headline, brand blue thinning to the right so the aircraft
    shows. partials/hero-gears.njk draws the HUD over it, low on the photo: a crosshair ring, an outline gear train,
    leader lines and a ruler. It moves slowly (ring 2.5 min, small gears 40 s, the ruler one tick in 12 s, leaders
    drifting, two dots blinking); data-loop gives the pause button, lower right. Still with reduced motion. */
-.hero.hero--gears { min-height: 36rem; display: flex; align-items: center; background: url("../img/industry/hero-airlifter.webp") 50% 68% / cover no-repeat, var(--color-dark); }
+.hero.hero--gears { min-height: 36rem; display: flex; align-items: center; background: url("../img/industry/industry-photo-01.webp") 50% 68% / cover no-repeat, var(--color-dark); }
 .hero--gears::before { display: none; }  /* the drafting grid would fight the photo */
 .hero--gears::after { content: ""; position: absolute; z-index: -2; inset: 0; pointer-events: none; background: linear-gradient(180deg, var(--color-dark) 0%, transparent 28%), linear-gradient(90deg, var(--color-dark-deep) 0%, color-mix(in srgb, var(--color-dark) 88%, transparent) 35%, color-mix(in srgb, var(--color-brand) 55%, transparent) 75%, color-mix(in srgb, var(--color-brand) 35%, transparent) 100%); }  /* top: fades into the menu bar */
 .hero-gears { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
@@ -2637,12 +2637,12 @@ main > .cta-band--grid:last-child::after {
 /* Sector photo heroes (/municipality, /defense, /infrastructure, over .hero--gears for the gradient, HUD, headline run
    and pause button): the sector's photo from /industry's bento (/infrastructure has a data center of its own) in place
    of the airlifter, so each industry page opens like /oilandgas. The bento photos are 1200 px wide; the gradient keeps them soft on wide screens. */
-.hero.hero--gears.hero--municipal { background-image: url("../img/industry/sector-municipalities.webp"); background-position: 60% 50%; }
-.hero.hero--gears.hero--defense { background-image: url("../img/industry/sector-defense.webp"); background-position: 60% 55%; }
-.hero.hero--gears.hero--infra { background-image: url("../img/digitized/data-center.webp"); background-position: 60% 50%; }  /* half photo, half drawing (tools/digitize.mjs), so no HUD and no pause button */
+.hero.hero--gears.hero--municipal { background-image: url("../img/industry/industry-photo-04.webp"); background-position: 60% 50%; }
+.hero.hero--gears.hero--defense { background-image: url("../img/industry/industry-photo-02.webp"); background-position: 60% 55%; }
+.hero.hero--gears.hero--infra { background-image: url("../img/digitized/digitized-photo-02.webp"); background-position: 60% 50%; }  /* half photo, half drawing (tools/digitize.mjs), so no HUD and no pause button */
 .hero--infra::after { background: linear-gradient(180deg, var(--color-dark) 0%, transparent 28%), linear-gradient(90deg, var(--color-dark-deep) 0%, color-mix(in srgb, var(--color-dark) 78%, transparent) max(42%, 44rem), color-mix(in srgb, var(--color-brand-deep) 34%, transparent) max(62%, 58rem), color-mix(in srgb, var(--color-brand-deep) 16%, transparent) max(100%, 70rem)); }  /* the stops follow the headline's width, so it keeps 3 : 1 on every screen */
 @media (max-width: 47.99rem) {
-  .hero.hero--gears.hero--infra { background-image: url("../img/digitized/data-center-1200.webp"); }
+  .hero.hero--gears.hero--infra { background-image: url("../img/digitized/digitized-photo-02-1200.webp"); }
   .hero--infra::after { background: linear-gradient(180deg, var(--color-dark) 0%, color-mix(in srgb, var(--color-dark) 72%, transparent) 30%, color-mix(in srgb, var(--color-dark) 64%, transparent) 65%, color-mix(in srgb, var(--color-brand-deep) 30%, transparent) 100%); }
 }
 /* Digital-twin hero (/oilandgas, with .hero--gears for the gradient, headline run and pause button): the
@@ -3970,7 +3970,7 @@ button.tour-step:hover { background: var(--color-section-alt); }
 .stat-wave { position: relative; isolation: isolate; overflow: hidden; padding-block: var(--space-section-lg);
   background: linear-gradient(100deg, color-mix(in srgb, var(--color-dark) 78%, transparent) 15%, color-mix(in srgb, var(--color-dark) 50%, transparent) 55%, color-mix(in srgb, var(--color-dark) 20%, transparent)),
               linear-gradient(0deg, var(--color-dark) 8%, color-mix(in srgb, var(--color-dark) 80%, transparent) 26%, transparent 55%),  /* solid navy at the bottom edge: fades into the footer */
-              url("../img/platform/stats-cargo-hold.webp") center / cover no-repeat var(--color-dark); }
+              url("../img/platform/platform-photo-01.webp") center / cover no-repeat var(--color-dark); }
 .stat-wave-credit { position: absolute; left: 0; right: 0; bottom: var(--space-3); margin-inline: auto; }  /* the photo credit, lower left */
 .stat-wave-credit p { margin: 0; font-size: var(--text-label); color: var(--color-on-dark-muted); }
 .stat-wave .headline-run { max-width: 44rem; }
@@ -6468,16 +6468,27 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 /* Compact on phones (front matter pageClass: page--compact, beside page--spacious): for a page that would run past about
    12 phone screens. Every heading, claim, and link stays; only the network map's logos and cable labels go. Card
    stacks become a row that swipes sideways and snaps card by card, the next card cut by the edge so it reads as more to
-   come. The network map lists its systems as a line of names, icons sit beside their points, figures sit beside
+   come, with small arrows above it (menu.js adds them to every row that sets --swipe). The network map lists its systems as a line of names, icons sit beside their points, figures sit beside
    their claims (or three across, .stat-row--across, when each label is a word or two), a spec sheet's rows close up,
    and a table or spec sheet over a screen and a half tall shows its first rows with a button for the rest (menu.js). The tier cards swipe on
    home (.price-cards--swipe) but stay stacked on /pricing, where people compare them.
    Screens only: a printed page is as narrow as a phone, and there every card and row has to show. */
 @media screen and (max-width: 47.99rem) {
   .page--compact { --space-section: 3rem; --space-head: 1.5rem; }
-  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 24rem); gap: var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) { --swipe: 1; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 24rem); gap: var(--space-2); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe)::-webkit-scrollbar { display: none; }
-  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) > * { scroll-snap-align: start; }
+  .page--compact :is(.approach-steps, .bento, .top-cards, .plates, .qr-cards, .resource-cards, .rule-flow, .formulas, .findings, .principles, .price-cards--swipe) > * { --swipe: 0; scroll-snap-align: start; }  /* the mark is the row's alone, not its cards' */
+  .page--compact .glide-viewport { --swipe: 1; }  /* already a swiping row (/compliance) */
+  .page--compact .glide-viewport > * { --swipe: 0; }
+  .page--compact .glide { gap: var(--space-3); }
+  .page--compact .swipe-arrows { display: flex; gap: var(--space-1); margin-bottom: 0.75rem; }
+  .page--compact .swipe-arrows[hidden] { display: none; }
+  .page--compact .swipe-arrows:not([hidden]) + * { margin-top: 0 !important; }  /* menu.js gives the row's own space above to its arrows; it can be an inline style */
+  .page--compact .swipe-arrows > .rail-btn { width: 2.25rem; height: 2.25rem; }
+  .page--compact .swipe-arrows svg { width: 0.9rem; height: 0.9rem; }
+  .page--compact .approach > .swipe-arrows { margin: var(--space-2) var(--space-2) 0; }
+  .page--compact .research > .swipe-arrows { margin-bottom: calc(0.75rem - var(--space-4)); }  /* a grid: less its own gap */
+  .page--compact .glide > .swipe-arrows { margin-bottom: calc(0.75rem - var(--space-3)); }
   .page--compact .approach { grid-template-columns: minmax(0, 1fr); }
   .page--compact .approach-lead { padding: var(--space-4) var(--space-3); }
   .page--compact .approach-steps { padding: var(--space-2); scroll-padding-inline: var(--space-2); }
@@ -6559,4 +6570,5 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .chain-card:not(.chain-card--route, .chain-card--record) .chain-rows { display: none; }
   .chain-tabs { display: none; }
 }
+.swipe-arrows { display: none; }  /* shown above only on phone screens, where the rows swipe: never on a wider window or in print */
 @media print { .table-more { display: none; } }

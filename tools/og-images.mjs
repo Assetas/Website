@@ -14,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { chromium } from "playwright";
+import { stripMetadata } from "./strip-metadata.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const site = path.join(root, "_site");
@@ -83,6 +84,7 @@ for (const slug of slugs) {
   await page.evaluate(() => document.fonts.ready);
   const file = path.join(outDir, slug + ".jpg");
   await page.screenshot({ path: file, type: "jpeg", quality: 88 });
+  await stripMetadata(file);
   console.log(`${slug.padEnd(20)} ${String(Math.round(fs.statSync(file).size / 1024)).padStart(4)} KB  ${headline.replace(/<[^>]+>/g, "")}`);
 }
 await browser.close();
