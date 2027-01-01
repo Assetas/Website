@@ -1371,7 +1371,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 /* Closing call-to-action band: back to the blue block (navy with --dark) */
 .cta-band { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: var(--space-5); border-top: 4px solid var(--color-amber); color: var(--color-on-fill); background: radial-gradient(50rem 24rem at 100% 100%, var(--color-brand-shade), transparent 70%), var(--color-brand-muted); }
 .cta-band.cta-band--deep { background-color: color-mix(in srgb, var(--color-brand-muted), var(--color-dark) 28%); }  /* --deep (cta.deep, /data-integration): the steel blue a little darker. White text 8:1 or more */
-/* --tint (cta.tint, home): a dark tinted gradient, a brand blue glow at the top left over steel blue deepened with navy,
+.cta-band.cta-band--no-bar { border-top: 0; }  /* --no-bar (cta.bar: false, /assets): no amber bar along the top */
+/* --tint (cta.tint, home and /assets): a dark tinted gradient, a brand blue glow at the top left over steel blue deepened with navy,
    the whole band fading to the footer's own navy at its bottom edge, so the two meet without a seam. */
 .cta-band.cta-band--tint {
   background:
@@ -1674,10 +1675,13 @@ main > .cta-band--grid:last-child::after {
 .rail-card-name { margin: var(--space-4) 0 var(--space-1); font-size: var(--text-h4); line-height: 1.25; letter-spacing: -0.01em; color: var(--color-dark); }
 .rail-card--plain:not(:has(.rail-card-go)) p { max-width: none; }  /* no arrow to clear: the line may use the card's width */
 .rail-card--plain p { margin: 0; max-width: 17rem; line-height: 1.5; color: var(--color-muted); }  /* clear of the arrow */
-.rail-card-go { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--color-amber); color: var(--color-text); transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease); }  /* amber, as every main action */
+.rail-card-go { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: 3.75rem; height: 3.75rem; border-radius: 50%; background: var(--color-amber); color: var(--color-text); transition: background 0.2s var(--ease), color 0.2s var(--ease), transform 0.2s var(--ease); }  /* amber on tiles; light gray on rail cards (below) */
 .rail-card-go svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .rail-card-go:hover { background: var(--color-dark); color: var(--color-on-fill); transform: translateX(2px); }
 .rail-card-go:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+/* In a rail the arrows repeat across the row, so they rest in light gray, navy arrow 13.9:1, and turn brand blue when pointed at or focused, white arrow 4.5:1 */
+.rail-card > .rail-card-go { background: var(--color-mist); }
+.rail-card > .rail-card-go:is(:hover, :focus-visible) { background: var(--color-brand); color: var(--color-on-fill); }
 .rail-card-media {
   --glow: var(--color-amber);
   position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 4 / 5; margin-bottom: var(--space-1); container-type: inline-size;

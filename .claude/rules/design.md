@@ -34,8 +34,8 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 ## Components
 
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
-- **Color:** white pages, navy header, dark bands and footer, steel blue closing band (home's, `cta.tint`, fades into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
-- **Amber:** under 5% of a page, always solid, placed where the eye should go: the demo button, the ticks, and the card arrows. Never a light amber fill behind a block: it reads too bright.
+- **Color:** white pages, navy header, dark bands and footer, steel blue closing band (on home and `/assets`, `cta.tint` fades it into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
+- **Amber:** under 5% of a page, always solid, placed where the eye should go: the demo button, the ticks, and the arrows on single tiles (`/compliance`, `/industry`, `/resources`). The round arrows in a card rail are light gray (`--color-mist`) with a navy arrow, and brand blue on hover. Never a light amber fill behind a block: it reads too bright.
 - **The block to remember:** one per page at most, light gray (`--color-panel`) with the hairline: `.tint-panel` on a list, or a tinted card. On a gray band it is white.
 - **Borders:** every card, panel, and frame has the same 1px `--color-border` hairline. `--color-divider` is for rows inside a card or table. Cards and buttons are flat: shadows are only for the menu, the scrolled header, the cookie prompt, the phone's floating demo button, photo prints, device cut-outs, and popups (`--shadow-pop`).
 - **Buttons:** one `.button`: a `--radius-sm` rectangle with a 1.5px line. Blue on white, amber on navy and blue, `--outline` for the second choice.
