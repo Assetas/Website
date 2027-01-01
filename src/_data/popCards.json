@@ -155,24 +155,6 @@
     "title": "Process change",
     "rows": [["Next", "Impact assessment"]]
   },
-  "engineInspection": {
-    "alt": "Inspection closed: the daily engine inspection on Orcutt AGC-ENG224, signed by Jane Roberts.",
-    "kind": "done", "icon": "check-box.svg", "label": "Inspection closed", "time": "8:20 AM",
-    "title": "Daily engine inspection",
-    "who": ["JR", "Jane Roberts"], "pill": ["Signed", "ok"]
-  },
-  "engineWorkOrder": {
-    "alt": "Work order created: low oil pressure alarm on Orcutt AGC-ENG224, assigned to Fred Logevall, due December 4.",
-    "kind": "task", "icon": "work-orders.svg", "label": "Work order created", "time": "8:21 AM",
-    "title": "Low oil pressure alarm",
-    "who": ["FL", "Fred Logevall"], "pill": ["Due Dec 4", "now"]
-  },
-  "enginePermit": {
-    "alt": "Permit checked: the engine's March runtime counts toward its rolling 12-month NOx limit, which is within limit.",
-    "kind": "alert", "icon": "menu/compliance.svg", "label": "Permit checked", "time": "8:22 AM",
-    "title": "NOₓ, rolling 12 months",
-    "pill": ["Within limit", "ok"]
-  },
   "taskAssigned": {
     "alt": "New task: LDAR work order for Elm-02, tag 12345, assigned to Jane Roberts, due November 25.",
     "kind": "task", "icon": "menu/tasks.svg", "label": "New task", "time": "Just now",
@@ -374,5 +356,23 @@
     "title": "Active Colorado engines",
     "rows": [["F2895GL", "550 hp"], ["F3521GL", "738 hp"], ["F3524GSI", "840 hp"]],
     "action": "Check and save"
+  },
+  "airTempHigh": {
+    "alt": "Reading flagged at 6:10 AM: discharge temperature on Air Compressor AC-1 is 214 °F, above its normal range of 170 to 200 °F.",
+    "kind": "alert", "icon": "menu/telemetry.svg", "label": "Reading flagged", "time": "6:10 AM",
+    "title": "Discharge temperature is high",
+    "rows": [["Reading", "214 °F", "now"], ["Normal range", "170–200 °F"]]
+  },
+  "airCoolerTask": {
+    "alt": "Task created at 6:32 AM: clean the oil cooler on Air Compressor AC-1, from the daily inspection. Assigned to the plant mechanic, due today.",
+    "kind": "task", "icon": "work-orders.svg", "label": "Task created", "time": "6:32 AM",
+    "title": "Clean oil cooler",
+    "rows": [["From", "Daily inspection"], ["Assigned to", "Plant mechanic"], ["Due", "Today", "now"]]
+  },
+  "airBackInRange": {
+    "alt": "Task closed at 9:40 AM: the oil cooler on Air Compressor AC-1 is clean, discharge temperature is back to 186 °F, and a photo is attached.",
+    "kind": "done", "icon": "check-box.svg", "label": "Task closed", "time": "9:40 AM",
+    "title": "Cooler cleaned",
+    "rows": [["Reading", "186 °F", "ok"], ["Photo", "Attached"]]
   }
 }

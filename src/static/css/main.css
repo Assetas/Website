@@ -1874,11 +1874,11 @@ main > .cta-band--grid:last-child::after {
   .hero-shot-phone { justify-self: center; width: min(72%, 18rem); }
 }
 
-/* Light hero (/assets): white, no drafting grid, dark text. The headline run sits beside a product
+/* Light hero (.hero--light): white, no drafting grid, dark text. The headline run sits beside a product
    screenshot (50/50 from 64rem, stacked below) that fades into the page over its last fifth, right and bottom. */
 .hero.hero--light { background: var(--color-bg); color: var(--color-text); }
 .hero.hero--light::before { content: none; }
-/* Stripes (.hero--stripes, /assets): a static band of brand-color stripes of uneven widths, with gaps and two hairlines,
+/* Stripes (.hero--stripes, /form-library and the form pages): a static band of brand-color stripes of uneven widths, with gaps and two hairlines,
    at a shallow angle so it runs across the whole section, low on the left and rising under the screen on the right.
    Hard stops, no motion. */
 .hero.hero--light.hero--stripes::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(162deg, transparent 63%, var(--color-surface) 63% 66.5%, transparent 66.5% 67.3%, var(--color-dark) 67.3% 68.1%, var(--color-brand) 68.1% 73.6%, var(--color-amber) 73.6% 74.1%, transparent 74.1% 75%, var(--color-brand-muted) 75% 77%, var(--color-accent-hover) 77% 77.4%, transparent 77.4% 78.6%, var(--color-surface) 78.6% 86%, transparent 86%); }
@@ -2886,8 +2886,6 @@ main > .cta-band--grid.is-bending::before, main > .cta-band--grid.is-bending::af
 .pop-stage > .pops { position: relative; z-index: 1; }
 @media (min-width: 48rem) {
   .pop-stage:not(.pop-stage--frame) > .pops { position: absolute; right: var(--space-3); bottom: calc(-1 * var(--space-4)); width: min(23rem, 60%); }
-  .pop-stage.pop-stage--low > .pops { bottom: calc(-1 * var(--space-5) - var(--space-3)); }  /* lower still, so the top of the screen stays in view */
-  .hero:has(.pop-stage--low) { padding-bottom: calc(var(--space-5) * 2.5); }
   .pop-stage--left:not(.pop-stage--frame) > .pops { right: auto; left: calc(-1 * var(--space-4)); }
 }
 @media (max-width: 47.99rem) { .pop-stage:not(.pop-stage--frame) > .pops { margin: calc(-1 * var(--space-4)) auto 0; } }
@@ -6447,3 +6445,192 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 }
 .swipe-arrows { display: none; }  /* shown above only on phone screens, where the rows swipe: never on a wider window or in print */
 @media print { .table-more { display: none; } }
+
+/* Exploded record (.xp, /assets hero; partials/exploded-compressor.njk, exploded.js): a machine drawn in parts, each
+   numbered part tied to one section of the asset record. The drawing stands beside the open section's panel, with the
+   keys in a row under both; stacked, the drawing, the keys, then the panel. On load the parts leave the tank one
+   after another, the balloons land, and an amber wire runs from the chosen balloon to its panel. A chosen part turns
+   amber and its outline is traced again; the gauge needle drops, the belt runs, and air leaves the line, once each.
+   Every motion ends within 4 s. Without JS or with reduced motion the machine stands apart and still. */
+.hero.hero--light.hero--exploded { padding-block: var(--space-4) var(--space-5); }
+.hero.hero--light.hero--exploded::before {  /* drafting paper behind the drawing, faded out before the panel */
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: linear-gradient(var(--color-grid-light) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-light) 1px, transparent 1px), linear-gradient(var(--color-grid-light-fine) 1px, transparent 1px), linear-gradient(90deg, var(--color-grid-light-fine) 1px, transparent 1px);
+  background-size: var(--grid-major) var(--grid-major), var(--grid-major) var(--grid-major), var(--grid-minor) var(--grid-minor), var(--grid-minor) var(--grid-minor);
+  -webkit-mask-image: radial-gradient(ellipse 55% 60% at 32% 55%, #000 35%, transparent); mask-image: radial-gradient(ellipse 55% 60% at 32% 55%, #000 35%, transparent);
+}
+.hero--exploded .headline-run { max-width: 62rem; margin-bottom: var(--space-3); }  /* two lines, so the keys stay on the first screen */
+.xp { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+.xp-art { position: relative; }
+.xp-drawing { display: block; width: min(100%, 37rem); height: auto; margin-inline: auto; overflow: visible; }
+.xp-drawing path { fill: none; stroke: var(--color-text); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; transition: fill 0.35s var(--ease); }
+.xp-drawing .xp-a { fill: var(--color-bg); }
+.xp-drawing .xp-b { fill: var(--color-surface); }
+.xp-drawing .xp-c { fill: var(--color-arc); }
+.xp-drawing .xp-s { fill: var(--color-arc); stroke: none; }
+.xp-drawing .xp-d { fill: var(--color-text); }
+.xp-drawing .xp-belt { fill: var(--color-body); }
+.xp-drawing .xp-axis { stroke: var(--color-brand); stroke-width: 1.2; stroke-dasharray: 10 5 2 5; }
+.xp-drawing .xp-needle { stroke: var(--color-error); stroke-width: 0.9; transform: rotate(67deg); transition: none; }  /* 112 of 150 psi, on a dial that turns 270 degrees */
+.xp-drawing .xp-spokes { stroke-width: 0.7; }
+.xp-drawing .xp-run { stroke: var(--color-amber); stroke-width: 1.6; stroke-dasharray: 5 9; opacity: 0; }
+.xp-drawing .xp-run--air { stroke: var(--color-brand); stroke-width: 3; stroke-dasharray: 6 8; }
+.xp-part { transition: transform 0.8s var(--ease-in-out); }
+.xp :is(.xp-part[data-part], .xp-balloon) { cursor: pointer; }
+.xp .xp-part[data-part]:hover .xp-a { fill: var(--color-surface); }
+.xp-part.is-on .xp-a, .xp .xp-part.is-on:hover .xp-a { fill: var(--color-amber-hover); }
+.xp-part.is-on .xp-b { fill: var(--color-amber); }
+.xp-part.is-on :is(.xp-c, .xp-s) { fill: var(--color-amber-warm); }
+.xp-part.is-on .xp-needle { transform: rotate(38deg); }  /* 96 psi, the low reading on the telemetry panel */
+.xp-part.is-on .xp-run--air { opacity: 1; }
+.xp-balloon { transition: opacity 0.3s var(--ease); }
+.xp-drawing .xp-balloon path { stroke-width: 1; }
+.xp-leader-end { fill: var(--color-text); }
+.xp-ball { fill: var(--color-bg); stroke: var(--color-text); stroke-width: 1.4; transition: fill 0.35s var(--ease); }
+.xp-balloon:hover .xp-ball { fill: var(--color-surface); }
+.xp-balloon.is-on .xp-ball { fill: var(--color-amber); }
+.xp-balloon text { fill: var(--color-text); font-size: 17px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.xp.is-together .xp-part { transform: translate(var(--tx), var(--ty)); }
+.xp-axes { transition: opacity 0.4s var(--ease); }
+.xp.is-together :is(.xp-axes, .xp-balloon) { opacity: 0; pointer-events: none; }
+
+/* The switch, at the drawing's upper left: over its empty corner from 80rem, above it below that. On is apart. */
+.xp-toggle { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: var(--space-2); padding: 0.5rem 0; border: 0; background: none; color: var(--color-muted); font: inherit; font-size: var(--text-small); font-weight: 600; cursor: pointer; }
+.xp-toggle > i { position: relative; flex: none; width: 2.9rem; height: 1.6rem; border-radius: var(--radius-sm); background: var(--color-text); }
+.xp-toggle > i::before { content: ""; position: absolute; top: 3px; left: 3px; width: 1.2rem; height: calc(100% - 6px); border-radius: calc(var(--radius-sm) - 2px); background: var(--color-amber); }
+.xp-toggle[aria-checked="true"] > i::before { transform: translateX(calc(1.7rem - 6px)); }
+.xp-toggle[aria-checked="true"] > span:last-child, .xp-toggle[aria-checked="false"] > span:first-child { color: var(--color-text); }
+.xp-wire { display: none; }
+
+.xp-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
+.xp-key { display: flex; align-items: center; gap: 0.7rem; min-width: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: var(--text-mock); line-height: 1.3; text-align: left; cursor: pointer; }
+.xp-key:hover { background: var(--color-section-alt); }
+.xp-key.is-on { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }  /* a second pixel of line, not a shadow */
+.xp-key > b { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--color-text); border-radius: 50%; }
+.xp-key.is-on > b { background: var(--color-amber); }
+.xp-key > span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.xp-key small { display: block; color: var(--color-muted); font-size: var(--text-micro); font-weight: 500; }
+
+.xp-panels { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.xp-panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; }  /* all six in one cell, so the hero never changes height */
+.xp-panel.is-on { visibility: visible; opacity: 1; }
+.hero .xp-panel > h2 { color: var(--color-text); margin-bottom: 0.4rem; font-size: var(--text-h4); line-height: 1.25; letter-spacing: -0.02em; }
+.xp-panel > p { margin-bottom: var(--space-2); line-height: var(--leading-card); }
+.xp-panel > .text-action { margin-top: var(--space-1); }
+
+@media (min-width: 40rem) { .xp-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) {
+  .xp { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); column-gap: var(--space-5); align-items: center; }
+  .xp-keys { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .xp-panels { grid-row: 1; grid-column: 2; }
+  .xp-panel { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
+  .xp-art, .xp-panels { z-index: 1; }  /* the wire runs behind the parts */
+  .xp-wire { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; }
+  .xp-wire path { fill: none; stroke: var(--color-amber); stroke-width: 2.5; stroke-dasharray: 1; }
+  .xp-wire circle { fill: var(--color-amber); }
+  .xp-wire.is-on { opacity: 1; }
+}
+@media (min-width: 80rem) { .xp-toggle { position: absolute; top: 0; left: 0; z-index: 1; margin: 0; } }
+@media (max-width: 47.99rem) {  /* the drawing shows at about half size: bigger balloons keep their numbers over 12px */
+  .xp-ball { r: 24px; }
+  .xp-balloon text { font-size: 26px; }
+  .xp-drawing path { stroke-width: 1.9; }
+}
+@media (scripting: none) {
+  .xp-keys, .xp-toggle { display: none; }
+  .xp { align-items: start; }
+  .xp-panels { gap: var(--space-4); }
+  .xp-panel { grid-area: auto; visibility: visible; opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .xp .xp-part { animation: xp-apart 0.9s var(--ease-in-out) calc(0.45s + var(--i) * 0.07s) backwards; }
+  .xp-toggle > i::before { transition: transform 0.25s var(--ease); }
+  .xp-axes { animation: xp-fade 0.5s var(--ease) 1.2s backwards; }
+  .xp-balloon { animation: xp-fade 0.4s var(--ease) 1.5s backwards; }
+  .xp-part.is-on path[pathLength] { stroke-dasharray: 1; animation: xp-trace 0.9s var(--ease) both; }
+  .xp-part.is-on .xp-needle { animation: xp-drop 1.1s var(--ease-spring) 0.2s backwards; }
+  .xp-part.is-on .xp-run { animation: xp-run 3s linear both; }
+  .xp-part.is-on .xp-run--air { animation: xp-air 3s linear both; }
+  .xp-part.is-on .xp-spokes { animation: xp-spin 3s cubic-bezier(0.3, 0, 0.3, 1) both; }
+  .xp-wire.is-on path { animation: xp-trace 0.7s var(--ease) both; }
+  .xp-wire.is-on circle { animation: xp-fade 0.2s linear 0.6s backwards; }
+  .xp-panel.is-on { animation: xp-fade 0.35s var(--ease); }
+  .xp-panel.is-on :is(.drawn-rows > div, .drawn-step, .drawn-note) { animation: xp-row 0.4s var(--ease) calc(0.15s + var(--r, 0) * 0.08s) backwards; }
+  .xp-panel :is(.drawn-rows > div, .drawn-step):nth-child(2) { --r: 1; }
+  .xp-panel :is(.drawn-rows > div, .drawn-step):nth-child(3) { --r: 2; }
+  .xp-panel :is(.drawn-rows > div, .drawn-step):nth-child(4) { --r: 3; }
+  .xp-panel :is(.drawn-rows > div, .drawn-step):nth-child(5) { --r: 4; }
+  .xp-panel .drawn-note { --r: 5; }
+}
+@keyframes xp-apart { from { transform: translate(var(--tx), var(--ty)); } to { transform: none; } }
+@keyframes xp-fade { from { opacity: 0; } }
+@keyframes xp-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes xp-drop { from { transform: rotate(67deg); } }
+@keyframes xp-run { 0% { opacity: 0; stroke-dashoffset: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -168; } }
+@keyframes xp-air { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -84; } }
+@keyframes xp-spin { from { transform: none; } to { transform: rotate(720deg); } }
+@keyframes xp-row { from { opacity: 0; transform: translateY(0.5rem); } }
+
+/* Three popups in a row, read left to right as one event (.pops--row, /asset-record): stacked on phones. */
+.pops--row { width: 100%; gap: var(--space-3); align-items: stretch; }
+@media (min-width: 64rem) { .pops--row:has(> .pop + .pop) { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; align-items: stretch; } }
+
+/* Record that builds itself (.bu, /asset-record hero; partials/buildup-compressor.njk, buildup.js): beside the steps, a stage
+   that stays in view holds a drawn machine over its record. Each step lands one part of the machine and fills one
+   slot of the record, both amber while the step is current; what is still to come is a gray outline. On phones the
+   stage sticks under the header at about half the screen, its slots down to their numbers. It takes the drawing's
+   lines, fills, and one-time effects from the exploded record above. Without JS everything shows finished. */
+.hero.hero--buildup { overflow: clip; }  /* hidden would stop the stage from sticking */
+.bu-parent { margin-bottom: var(--space-2); }
+.bu { display: grid; grid-template-columns: minmax(0, 1fr); }
+.bu-stage { position: sticky; top: 4.5rem; z-index: 2; display: grid; justify-items: center; gap: var(--space-1); margin-inline: calc(-1 * var(--space-3)); padding: var(--space-1) var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
+.bu-drawing { width: auto; max-width: 100%; height: min(30vh, 17rem); }
+.xp-drawing .xp-frame { stroke: var(--color-brand); }
+.xp-drawing .xp-wall { fill: var(--color-surface); }  /* the cabinet's back walls stay blue when the skid lights up */
+.xp-drawing .xp-wall-far { fill: var(--color-arc); }
+.xp-drawing .xp-screen { stroke: var(--color-amber); stroke-width: 2; }
+.bu-record .bu-count { margin-left: auto; color: var(--color-text); }
+.bu .bu-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; margin: 0; padding: 0.6rem; list-style: none; }
+.bu-slots a { display: grid; place-items: center; padding: 0.45rem 0.3rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text); font-weight: 700; text-decoration: none; transition: background-color 0.3s var(--ease); }
+.hero--light .bu-slots a { color: var(--color-text); }
+.bu-slots a:hover { background: var(--color-section-alt); }
+.bu-slots :is(span, em) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* phones: the number alone, the rest for screen readers */
+.bu-slots .is-on a { border-color: var(--color-text); background: var(--color-amber); }
+.bu.is-live .bu-slots li:not(.is-in) a { border-style: dashed; color: var(--color-muted); font-weight: 500; }
+.bu.is-live .xp-part:not(.is-in) path { fill: none; stroke: var(--color-border); }
+.bu.is-live .xp-part:not(.is-in) :is(.xp-screen, .xp-s) { stroke: none; }
+
+@media (max-width: 63.99rem) and (max-height: 30rem) { .bu-stage { position: static; } }  /* a phone on its side: stuck, it would cover the steps */
+.bu-step { scroll-margin-top: calc(min(30vh, 17rem) + 12rem); padding-block: var(--space-4); }
+.bu-step + .bu-step { border-top: 1px solid var(--color-divider); }
+.hero .bu-step > h2 { margin-bottom: 0.4rem; color: var(--color-text); font-size: var(--text-h3); line-height: 1.2; }
+.bu-step > p { margin-bottom: var(--space-3); }
+.bu-step > .bu-part { display: flex; align-items: center; gap: 0.6rem; margin-bottom: var(--space-1); color: var(--color-muted); font-size: var(--text-small); font-weight: 600; }
+.bu-part > b { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--color-amber); color: var(--color-text); font-size: var(--text-mock); }
+
+@media (min-width: 64rem) {
+  .bu { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: var(--space-5); align-items: start; }
+  .bu-stage { top: calc(var(--sticky-top) + var(--space-2)); gap: var(--space-2); margin: 0; padding: 0; border: 0; background: none; }
+  .bu-drawing { height: clamp(14rem, 100vh - 25rem, 27rem); }
+  .bu .bu-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-2); }
+  .bu-slots a { grid-template-columns: auto minmax(0, 1fr); place-items: center start; gap: 0 0.6rem; padding: 0.5rem 0.7rem; }
+  .bu-slots b { grid-row: span 2; }
+  .bu-slots :is(span, em) { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
+  .bu-slots em { color: var(--color-muted); font-style: normal; font-weight: 500; }
+  .bu-slots .is-on em { color: var(--color-text); }
+  .bu.is-live .bu-slots li:not(.is-in) em { visibility: hidden; }
+  .bu-step { display: flex; flex-direction: column; justify-content: center; min-height: min(78vh, 44rem); scroll-margin-top: var(--sticky-top); padding-block: var(--space-3); }
+  .bu-step + .bu-step { border-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bu.is-live .xp-part.is-in { animation: bu-land 0.75s var(--ease) backwards; }
+  .bu .xp-part.is-on .xp-spokes { animation: xp-spin 3s cubic-bezier(0.3, 0, 0.3, 1) both; }
+  .bu .xp-part.is-on .xp-screen { stroke-dasharray: 1; animation: xp-trace 1.2s var(--ease) 0.5s both; }
+  .bu.is-live .bu-slots .is-on a { animation: bu-snap 0.45s var(--ease-spring) 0.35s backwards; }
+}
+@media (min-width: 80rem) {
+  .hero--buildup > .container { position: relative; }
+  .bu-parent { position: absolute; top: 0.4rem; right: var(--space-3); margin: 0; }  /* level with the headline, so the record stays on the first screen */
+}
+@keyframes bu-land { from { opacity: 0; transform: translate(var(--tx), var(--ty)); } }
+@keyframes bu-snap { from { opacity: 0.4; transform: scale(0.9); } }

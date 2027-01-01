@@ -119,13 +119,18 @@ export default function (eleventyConfig) {
   });
 
   // BreadcrumbList trail for a page, from the header menus in nav.json: [menu] for a menu's own page,
-  // [menu, child] for a page in its menu. Pages outside the header menus get [] (no breadcrumb data).
+  // [menu, child] for a page in its menu, [menu, child, page] for one under it (the child's `pages` in nav.json, which
+  // the menus don't list). Pages outside the header menus get [] (no breadcrumb data).
   eleventyConfig.addFilter("breadcrumbs", (url, nav) => {
     const path = cleanUrl(url);
     for (const menu of nav.header) {
       if (menu.url === path) return [menu];
       const child = (menu.children || []).find((c) => c.url === path);
       if (child) return [menu, child];
+      for (const parent of menu.children || []) {
+        const page = (parent.pages || []).find((p) => p.url === path);
+        if (page) return [menu, parent, page];
+      }
     }
     return [];
   });
@@ -136,7 +141,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("pageIndex", (pages, nav) => {
     const labels = new Map();
     const name = (item) => { if (item.url && !labels.has(item.url)) labels.set(item.url, item.label); };
-    nav.header.forEach((item) => { name(item); (item.children || []).forEach(name); });
+    nav.header.forEach((item) => { name(item); (item.children || []).forEach((child) => { name(child); (child.pages || []).forEach(name); }); });
     nav.footer.forEach((group) => group.links.forEach(name));
     nav.legal.forEach(name);
     const index = pages

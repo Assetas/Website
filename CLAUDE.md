@@ -61,7 +61,7 @@ node tools/strip-metadata.mjs               # remove hidden information from ima
 - **No redirects:** a moved or removed URL returns 404, and `src/404.njk` forwards near misses and the old addresses in `_data/moved.json`, and suggests pages for the rest. Keep URLs stable.
 - **Links:** write them root-relative (`/contact`, `/static/...`). The build adds the preview's `/Website/` prefix to HTML attributes but not inside `<script>`; there, use the `url` filter.
 - **Static files:** `src/static/` publishes to `/static/`, because `/assets` is a page.
-- **Navigation:** `src/_data/nav.json` feeds the menus, footer, breadcrumbs, share cards, and 404 page.
+- **Navigation:** `src/_data/nav.json` feeds the menus, footer, breadcrumbs, share cards, and 404 page. A page under a menu page (`/asset-record` under Assets) goes in that item's `pages`: it gets the breadcrumb and share card, and the menus leave it out.
 - **Front matter:** every page sets `layout: layouts/base.njk`, `title`, `description`, and `permalink`. `cta` fills the closing band (`partials/cta-band.njk`). `sitemap: false` also drops the page from the 404 page's suggestions. `base.njk` shows the other keys.
 - **Stylesheet:** edit `main.css` only. The build cuts each page its own `page-<name>.css` from it (`tools/page-css.mjs`), keeping rules whose class names appear in the page or in any script, so write class names whole in scripts, never built from parts.
 - **Scripts:** `static/js/<name>.js` loads only on pages with that script's front matter key, through a line in `base.njk`. `menu.js` loads everywhere and holds the shared behaviors. Write plain paths: the build adds a version tag to every stylesheet and script link (`eleventy.config.js`).

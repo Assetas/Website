@@ -35,6 +35,10 @@ function trail(slug) {
     if (menu.url === url) return [menu.label];
     const child = (menu.children || []).find((c) => c.url === url);
     if (child) return [menu.label, child.label];
+    for (const parent of menu.children || []) {
+      const page = (parent.pages || []).find((p) => p.url === url);
+      if (page) return [menu.label, parent.label, page.label];
+    }
   }
   return [];
 }

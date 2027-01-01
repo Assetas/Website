@@ -52,7 +52,7 @@
       },
       "groups": ["Asset record", "Field & work", "Data & reporting", "Platform"],
       "children": [
-        { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry", "group": "Asset record" },
+        { "label": "Assets", "url": "/assets", "icon": "menu/assets.svg", "blurb": "Every asset in one searchable registry", "group": "Asset record", "pages": [{ "label": "Asset Record", "url": "/asset-record" }] },
         { "label": "Compliance", "url": "/compliance", "icon": "menu/compliance.svg", "blurb": "Permits mapped to the assets they govern", "group": "Asset record" },
         { "label": "Documents", "url": "/documents", "icon": "menu/documents.svg", "blurb": "Drawings and permits filed on the asset", "group": "Asset record" },
         { "label": "Telemetry", "url": "/telemetry", "icon": "menu/telemetry.svg", "blurb": "SCADA and IIoT readings on each asset", "group": "Asset record" },

@@ -1097,5 +1097,337 @@
         "ok"
       ]
     ]
+  },
+  "recordDetails": {
+    "alt": "Sample asset record, details: Air Compressor AC-2, active, in the central plant of the main hospital. Type compressor, model two-stage, 120 gallon, serial number 204-1187, with a QR code on the unit.",
+    "bar": "Asset · Details",
+    "title": "Air Compressor AC-2",
+    "sub": "Main Hospital · Central Plant",
+    "pill": [
+      "Active",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Type",
+        "Compressor"
+      ],
+      [
+        "Model",
+        "Two-stage, 120 gal"
+      ],
+      [
+        "Serial number",
+        "204-1187"
+      ],
+      [
+        "QR code",
+        "On the unit"
+      ]
+    ],
+    "note": "Scan the code to open this record."
+  },
+  "recordAttributes": {
+    "alt": "Sample asset record, attributes for Air Compressor AC-2: 10 HP, 460 V three-phase, 35 CFM, 175 psi maximum, installed June 2016, condition fair.",
+    "bar": "Asset · Attributes",
+    "title": "Specs & condition",
+    "sub": "Air Compressor AC-2",
+    "rows": [
+      [
+        "Power",
+        "10 HP"
+      ],
+      [
+        "Voltage",
+        "460 V, 3-phase"
+      ],
+      [
+        "Airflow",
+        "35 CFM"
+      ],
+      [
+        "Maximum pressure",
+        "175 psi"
+      ],
+      [
+        "Installed",
+        "June 2016"
+      ],
+      [
+        "Condition",
+        "Fair",
+        "now"
+      ]
+    ]
+  },
+  "recordLinks": {
+    "alt": "Sample asset record, associated assets for Air Compressor AC-2: its output goes to Air Dryer AD-1, which supplies building controls and sterile processing. Air Compressor AC-1 backs it up, and the central plant is its physical location.",
+    "bar": "Asset · Associated assets",
+    "title": "What this unit supplies",
+    "sub": "Air Compressor AC-2",
+    "rows": [
+      [
+        "Output goes to",
+        "Air Dryer AD-1"
+      ],
+      [
+        "Supplies",
+        "Building controls"
+      ],
+      [
+        "Supplies",
+        "Sterile processing"
+      ],
+      [
+        "Backed up by",
+        "Air Compressor AC-1",
+        "ok"
+      ],
+      [
+        "Located in",
+        "Central Plant"
+      ]
+    ]
+  },
+  "recordTelemetry": {
+    "alt": "Sample asset record, telemetry for Air Compressor AC-2: discharge pressure reads 96 psi at 6:10 AM, below its normal range of 100 to 125 psi, and is flagged low.",
+    "bar": "Asset · Telemetry tags",
+    "title": "Discharge pressure",
+    "sub": "Tag AC2.Discharge.PSI",
+    "pill": [
+      "Low",
+      "now"
+    ],
+    "rows": [
+      [
+        "Reading",
+        "96 psi",
+        "now"
+      ],
+      [
+        "Normal range",
+        "100–125 psi"
+      ],
+      [
+        "Read at",
+        "6:10 AM"
+      ],
+      [
+        "Motor runtime",
+        "18,240 hr"
+      ]
+    ],
+    "note": "Anomaly detection flags readings outside the range."
+  },
+  "recordWork": {
+    "alt": "Sample asset record, forms and tasks for Air Compressor AC-2: a daily compressor inspection submitted at 6:30 AM found a slipping belt, a corrective task to replace the belt is open and due today, and quarterly service is scheduled for March 15.",
+    "bar": "Asset · Forms & tasks",
+    "title": "Inspections & work",
+    "sub": "Air Compressor AC-2",
+    "steps": [
+      [
+        "Daily inspection",
+        "6:30 AM · belt slipping",
+        "Submitted",
+        "ok"
+      ],
+      [
+        "Replace drive belt",
+        "Plant mechanic · due today",
+        "Open",
+        "now"
+      ],
+      [
+        "Quarterly service",
+        "Due March 15",
+        "Scheduled",
+        "idle"
+      ]
+    ]
+  },
+  "recordDocuments": {
+    "alt": "Sample asset record, documents for Air Compressor AC-2: the tank's ASME data report, a safety valve test report, the service manual, and a nameplate photo.",
+    "bar": "Asset · Documents",
+    "title": "Files on this unit",
+    "sub": "Air Compressor AC-2",
+    "rows": [
+      [
+        "ASME data report",
+        "PDF"
+      ],
+      [
+        "Safety valve test",
+        "PDF"
+      ],
+      [
+        "Service manual",
+        "PDF"
+      ],
+      [
+        "Nameplate photo",
+        "JPG"
+      ]
+    ],
+    "note": "Air receiver rules: 29 CFR 1910.169."
+  },
+  "buildDetails": {
+    "alt": "Sample asset record, details: Air Compressor AC-1, active, in the central plant of the main hospital. Type compressor, model rotary screw, 20 HP, serial number 311-0452, with a QR code on the unit.",
+    "bar": "Asset · Details",
+    "title": "Air Compressor AC-1",
+    "sub": "Main Hospital · Central Plant",
+    "pill": [
+      "Active",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Type",
+        "Compressor"
+      ],
+      [
+        "Model",
+        "Rotary screw, 20 HP"
+      ],
+      [
+        "Serial number",
+        "311-0452"
+      ],
+      [
+        "QR code",
+        "On the unit"
+      ]
+    ]
+  },
+  "buildAttributes": {
+    "alt": "Sample asset record, attributes for Air Compressor AC-1: 460 V three-phase, 80 CFM at 125 psi, 31,460 runtime hours, installed September 2019, condition good.",
+    "bar": "Asset · Attributes",
+    "title": "Specs & condition",
+    "sub": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Voltage",
+        "460 V, 3-phase"
+      ],
+      [
+        "Airflow",
+        "80 CFM at 125 psi"
+      ],
+      [
+        "Runtime",
+        "31,460 hr"
+      ],
+      [
+        "Installed",
+        "September 2019"
+      ],
+      [
+        "Condition",
+        "Good",
+        "ok"
+      ]
+    ]
+  },
+  "buildLinks": {
+    "alt": "Sample asset record, associated assets for Air Compressor AC-1: its output goes to Air Dryer AD-1, which supplies building controls and sterile processing. It backs up Air Compressor AC-2, and the central plant is its physical location.",
+    "bar": "Asset · Associated assets",
+    "title": "What this unit supplies",
+    "sub": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Output goes to",
+        "Air Dryer AD-1"
+      ],
+      [
+        "Supplies",
+        "Building controls"
+      ],
+      [
+        "Supplies",
+        "Sterile processing"
+      ],
+      [
+        "Backs up",
+        "Air Compressor AC-2"
+      ],
+      [
+        "Located in",
+        "Central Plant"
+      ]
+    ]
+  },
+  "buildTelemetry": {
+    "alt": "Sample asset record, telemetry for Air Compressor AC-1: discharge temperature reads 214 °F at 6:10 AM, above its normal range of 170 to 200 °F, and is flagged high.",
+    "bar": "Asset · Telemetry tags",
+    "title": "Discharge temperature",
+    "sub": "Tag AC1.Discharge.TempF",
+    "pill": [
+      "High",
+      "now"
+    ],
+    "rows": [
+      [
+        "Reading",
+        "214 °F",
+        "now"
+      ],
+      [
+        "Normal range",
+        "170–200 °F"
+      ],
+      [
+        "Read at",
+        "6:10 AM"
+      ]
+    ]
+  },
+  "buildWork": {
+    "alt": "Sample asset record, forms and tasks for Air Compressor AC-1: a daily compressor inspection submitted at 6:30 AM found the cooler clogged, a task to clean the oil cooler is open and due today, and an oil and separator change is scheduled at 32,000 runtime hours.",
+    "bar": "Asset · Forms & tasks",
+    "title": "Inspections & work",
+    "sub": "Air Compressor AC-1",
+    "steps": [
+      [
+        "Daily inspection",
+        "6:30 AM · cooler clogged",
+        "Submitted",
+        "ok"
+      ],
+      [
+        "Clean oil cooler",
+        "Plant mechanic · due today",
+        "Open",
+        "now"
+      ],
+      [
+        "Oil & separator change",
+        "Due at 32,000 hr",
+        "Scheduled",
+        "idle"
+      ]
+    ]
+  },
+  "buildDocuments": {
+    "alt": "Sample asset record, documents for Air Compressor AC-1: the separator tank's ASME data report, a relief valve test report, the lockout procedure, and the service manual.",
+    "bar": "Asset · Documents",
+    "title": "Files on this unit",
+    "sub": "Air Compressor AC-1",
+    "rows": [
+      [
+        "ASME data report",
+        "PDF"
+      ],
+      [
+        "Relief valve test",
+        "PDF"
+      ],
+      [
+        "Lockout procedure",
+        "PDF"
+      ],
+      [
+        "Service manual",
+        "PDF"
+      ]
+    ]
   }
 }

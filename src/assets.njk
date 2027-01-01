@@ -6,26 +6,53 @@ permalink: /assets.html
 rail: true
 pageClass: page--spacious
 tour: true
+exploded: true
 cta:
   heading: "See your asset list in one registry."
   text: "Thirty minutes on the asset list you keep today."
   second: { button: "See the platform", url: "/platform" }
 videos: ["managing-assets"]
 ---
-{% from "partials/pop.njk" import pops %}
-{#- In a buyer's order (why, how, outcome, what else the record carries): the hero with the record and its popups; the
-    logo band; why (three owners of one asset list) and the statement that sums it up; the 90-second tour; the outcome
+{% from "partials/shot.njk" import shot %}
+{#- In a buyer's order (why, how, outcome, what else the record carries): the hero, an asset that comes apart into its record; the
+    logo band; why (three owners of one asset list) and the statement that sums it up; the 90-second tour, with a link to /asset-record (this page's child: the record built up as you scroll); the outcome
     (the Air Force tool figures) over the client stories; the Platform cards; the closing band. -#}
-<section class="hero hero--light hero--stripes">
-  <div class="container hero-split hero-split--wide">
-    <div class="hero-copy">
-      <h1 class="headline-run">One registry for every asset. <span>Every inspection, work order, and permit on the asset it covers.</span></h1>
-    </div>
-    {#- The record screen, still, with three popups (partials/pop.njk) that say what happens on it: an inspection closes, its
-        finding becomes a work order, and the runtime counts toward the permit. All three are on the same demo engine. -#}
-    <div class="hero-screen hero-screen--whole pop-stage pop-stage--left pop-stage--low">
-      <img fetchpriority="high" src="/static/img/assets/hero-asset-record-screen.webp" srcset="/static/img/assets/hero-asset-record-screen-800.webp 800w, /static/img/assets/hero-asset-record-screen-1200.webp 1200w, /static/img/assets/hero-asset-record-screen.webp 1600w" sizes="(max-width: 47.99rem) 90vw, 829px" width="1600" height="1106" alt="Assetas asset record for Orcutt AGC-ENG224, an active Caterpillar CAT-3508 engine at Orcutt Hill Compressor Station: AIRS ID 123/9187/009, serial number 23701131, in service since 2006-01-15, with a photo of the engine and its QR code.">
-      {{ pops([popCards.engineInspection, popCards.engineWorkOrder, popCards.enginePermit]) }}
+{#- The hero: a hospital's plant air compressor that comes apart, each numbered part opening the section of the asset record
+    it stands for (.xp in main.css, exploded.js). Sample data on a made-up unit, AC-2 (shots.json record*): name no real
+    hospital, manufacturer, or person. /asset-record builds the record of AC-1, the unit that backs it up, so keep the two in step:
+    each panel links to the step there with the same id. -#}
+<section class="hero hero--light hero--exploded">
+  <div class="container">
+    <h1 class="headline-run">One registry for every asset. <span>Every inspection, work order, and permit on the asset it covers.</span></h1>
+    <div class="xp">
+      <svg class="xp-wire" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle r="6"/></svg>
+      <div class="xp-art">
+        <button class="xp-toggle" type="button" role="switch" aria-checked="true"><span aria-hidden="true">Together</span><i aria-hidden="true"></i><span><span class="visually-hidden">Compressor </span>Apart</span></button>
+        {% include "partials/exploded-compressor.njk" %}
+      </div>
+      {%- set parts = [
+        { id: "details", part: "Nameplate", name: "Details", text: "What it is, where it sits, and how to find it.", card: shots.recordDetails },
+        { id: "attributes", part: "Motor", name: "Attributes", text: "The specs and condition your engineers plan with.", card: shots.recordAttributes },
+        { id: "links", part: "Air line", name: "Associated assets", text: "What loses air if this unit stops.", card: shots.recordLinks },
+        { id: "telemetry", part: "Pressure gauge", name: "Telemetry tags", text: "Live readings, checked against their normal range.", card: shots.recordTelemetry },
+        { id: "work", part: "Belt drive", name: "Forms & tasks", text: "Each round, what it found, and who's fixing it.", card: shots.recordWork },
+        { id: "documents", part: "Receiver tank", name: "Documents", text: "Manuals, certificates, and photos, filed on the unit.", card: shots.recordDocuments }
+      ] %}
+      <div class="xp-keys" role="tablist" aria-label="Parts of the compressor and the record section each one opens">
+        {%- for p in parts %}
+        <button class="xp-key{% if loop.first %} is-on{% endif %}" type="button" role="tab" id="xp-key-{{ p.id }}" aria-controls="xp-{{ p.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><b aria-hidden="true">{{ loop.index }}</b><span><small>{{ p.part }}</small>{{ p.name }}</span></button>
+        {%- endfor %}
+      </div>
+      <div class="xp-panels">
+        {%- for p in parts %}
+        <div class="xp-panel{% if loop.first %} is-on{% endif %}" role="tabpanel" id="xp-{{ p.id }}" aria-labelledby="xp-key-{{ p.id }}" tabindex="0">
+          <h2>{{ p.name }}</h2>
+          <p>{{ p.text }}</p>
+          {{ shot(p.card) }}
+          <a class="text-action" href="/asset-record#step-{{ p.id }}">More on {{ p.name | lower }}</a>
+        </div>
+        {%- endfor %}
+      </div>
     </div>
   </div>
 </section>
@@ -46,7 +73,7 @@ videos: ["managing-assets"]
     <ul class="feature-runs">
       <li><h3>Operations</h3><p>Crews find the asset, do the work, and the record updates.</p></li>
       <li><h3>Engineering</h3><p>Failure history, runtime, and book value show what to repair or replace.</p></li>
-      <li><h3>Compliance</h3><p>Rules sit on the asset, so inspections get scheduled and emissions get counted.</p></li>
+      <li><h3>Compliance</h3><p>Rules sit on the asset, so inspections, calibration, and emissions are accounted for.</p></li>
     </ul>
   </div>
 </section>
@@ -54,8 +81,7 @@ videos: ["managing-assets"]
 <section class="statement statement--photo">
   <img class="statement-photo" src="/static/img/assets/assets-photo-02.webp" srcset="/static/img/assets/assets-photo-02-800.webp 800w, /static/img/assets/assets-photo-02-1200.webp 1200w, /static/img/assets/assets-photo-02.webp 1920w" sizes="(max-width: 47.99rem) 90vw, 1440px" width="1920" height="1080" loading="lazy" alt="">
   <div class="container">
-    <p>A <em>record</em> for every asset.</p>
-    <p>Good inspections, work orders, and permits start there.</p>
+    <p>What is operational excellence without an accurate <em>asset registry</em>?</p>
   </div>
 </section>
 
@@ -87,6 +113,7 @@ videos: ["managing-assets"]
         <li data-t="73"><span class="tour-step"><span class="tour-time">1:13</span><span class="tour-topic">The full picture</span><span class="tour-title">Locations, contacts, correspondence, and documents</span></span></li>
       </ol>
     </div>
+    <p class="chapter-links"><a class="text-action" href="/asset-record">See an asset record come together</a></p>
   </div>
 </section>
 

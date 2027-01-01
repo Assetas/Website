@@ -28,7 +28,7 @@
       </div>
       <ul class="nav-list">
         {%- for item in nav.header %}
-        {%- set childUrls %}{% for child in item.children %}|{{ child.url }}{% endfor %}|{% endset %}
+        {%- set childUrls %}{% for child in item.children %}|{{ child.url }}{% for page in child.pages %}|{{ page.url }}{% endfor %}{% endfor %}|{% endset %}
         {%- set inSection = current == item.url or ("|" + current + "|") in childUrls %}
         <li class="nav-item{% if item.children %} has-panel{% endif %}{% if inSection %} is-current{% endif %}" style="--n: {{ loop.index0 }}">
           <a class="nav-top" href="{{ item.url }}"{% if current == item.url %} aria-current="page"{% endif %}>{{ item.label }}{% if item.children %}<span class="chev" aria-hidden="true"></span>{% endif %}</a>
