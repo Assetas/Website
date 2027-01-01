@@ -22,7 +22,7 @@ videos: ["managing-assets"]
 {#- The hero: a hospital's plant air compressor that comes apart, each numbered part opening the section of the asset record
     it stands for (.xp in main.css, exploded.js). Sample data on a made-up unit, AC-2 (shots.json record*): name no real
     hospital, manufacturer, or person. /asset-record builds the record of AC-1, the unit that backs it up, so keep the two in step:
-    each panel links to the step there with the same id. -#}
+    each panel links to the step there with the same id, or the one in its `step`. -#}
 <section class="hero hero--light hero--exploded">
   <div class="container">
     <h1 class="headline-run">One registry for every asset. <span>Every inspection, work order, and permit on the asset it covers.</span></h1>
@@ -37,7 +37,7 @@ videos: ["managing-assets"]
         { id: "attributes", part: "Motor", name: "Attributes", text: "The specs and condition your engineers plan with.", card: shots.recordAttributes },
         { id: "links", part: "Air line", name: "Associated assets", text: "What loses air if this unit stops.", card: shots.recordLinks },
         { id: "telemetry", part: "Pressure gauge", name: "Telemetry tags", text: "Live readings, checked against their normal range.", card: shots.recordTelemetry },
-        { id: "work", part: "Belt drive", name: "Forms & tasks", text: "Each round, what it found, and who's fixing it.", card: shots.recordWork },
+        { id: "work", step: "forms", part: "Belt drive", name: "Forms & tasks", text: "Each round, what it found, and who's fixing it.", card: shots.recordWork },
         { id: "documents", part: "Receiver tank", name: "Documents", text: "Manuals, certificates, and photos, filed on the unit.", card: shots.recordDocuments }
       ] %}
       <div class="xp-keys" role="tablist" aria-label="Parts of the compressor and the record section each one opens">
@@ -51,7 +51,7 @@ videos: ["managing-assets"]
           <h2>{{ p.name }}</h2>
           <p>{{ p.text }}</p>
           {{ shot(p.card) }}
-          <a class="text-action" href="/asset-record#step-{{ p.id }}">More on {{ p.name | lower }}</a>
+          <a class="text-action" href="/asset-record#step-{{ p.step or p.id }}">More on {{ p.name | lower }}</a>
         </div>
         {%- endfor %}
       </div>

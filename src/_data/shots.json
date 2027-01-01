@@ -1380,32 +1380,6 @@
       ]
     ]
   },
-  "buildWork": {
-    "alt": "Sample asset record, forms and tasks for Air Compressor AC-1: a daily compressor inspection submitted at 6:30 AM found the cooler clogged, a task to clean the oil cooler is open and due today, and an oil and separator change is scheduled at 32,000 runtime hours.",
-    "bar": "Asset · Forms & tasks",
-    "title": "Inspections & work",
-    "sub": "Air Compressor AC-1",
-    "steps": [
-      [
-        "Daily inspection",
-        "6:30 AM · cooler clogged",
-        "Submitted",
-        "ok"
-      ],
-      [
-        "Clean oil cooler",
-        "Plant mechanic · due today",
-        "Open",
-        "now"
-      ],
-      [
-        "Oil & separator change",
-        "Due at 32,000 hr",
-        "Scheduled",
-        "idle"
-      ]
-    ]
-  },
   "buildDocuments": {
     "alt": "Sample asset record, documents for Air Compressor AC-1: the separator tank's ASME data report, a relief valve test report, the lockout procedure, and the service manual.",
     "bar": "Asset · Documents",
@@ -1427,6 +1401,295 @@
       [
         "Service manual",
         "PDF"
+      ]
+    ]
+  },
+  "buildProperties": {
+    "alt": "Sample asset record, properties for Air Compressor AC-1: pressure setpoint 125 psi since March 2025, 115 psi before that, and its duty, backup to AC-2.",
+    "bar": "Asset · Properties",
+    "title": "Values by date",
+    "sub": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Pressure setpoint",
+        "125 psi"
+      ],
+      [
+        "In effect since",
+        "March 2025"
+      ],
+      [
+        "Before that",
+        "115 psi"
+      ],
+      [
+        "Duty",
+        "Backup to AC-2"
+      ]
+    ]
+  },
+  "buildDepreciation": {
+    "alt": "Sample asset record, depreciation for Air Compressor AC-1: cost $24,000, straight-line over 15 years, in service September 2019, book value $12,400.",
+    "bar": "Asset · Depreciation",
+    "title": "Book value",
+    "sub": "Air Compressor AC-1",
+    "pill": [
+      "$12,400",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Cost",
+        "$24,000"
+      ],
+      [
+        "In service",
+        "September 2019"
+      ],
+      [
+        "Method",
+        "Straight-line"
+      ],
+      [
+        "Useful life",
+        "15 years"
+      ]
+    ]
+  },
+  "buildEmissions": {
+    "alt": "Sample asset record, emissions for Air Compressor AC-1: 2.1 metric tons of CO₂e this month from purchased electricity, scope 2, from 360 run hours, 5,760 kWh, and a grid factor of 0.37 kg per kWh, version 3.",
+    "bar": "Asset · Emissions",
+    "title": "CO₂e this month",
+    "sub": "Purchased electricity, Scope 2",
+    "pill": [
+      "2.1 t",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Run hours",
+        "360 hr"
+      ],
+      [
+        "Electricity",
+        "5,760 kWh"
+      ],
+      [
+        "Grid factor",
+        "0.37 kg/kWh"
+      ],
+      [
+        "Factor version",
+        "3"
+      ]
+    ]
+  },
+  "buildLocations": {
+    "alt": "Sample asset record, locations for Air Compressor AC-1: Central Plant, basement level, pad 1, set as a point on the map.",
+    "bar": "Asset · Locations",
+    "title": "Central Plant",
+    "sub": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Campus",
+        "Main Hospital"
+      ],
+      [
+        "Level",
+        "Basement"
+      ],
+      [
+        "Position",
+        "Pad 1"
+      ],
+      [
+        "Map point",
+        "Set"
+      ]
+    ]
+  },
+  "buildContacts": {
+    "alt": "Sample asset record, contacts for Air Compressor AC-1: a plant operator, a plant mechanic, and a service contractor, each active with a role.",
+    "bar": "Asset · Contacts",
+    "title": "Who to call",
+    "sub": "Air Compressor AC-1",
+    "steps": [
+      [
+        "Plant operator",
+        "Runs the daily inspection",
+        "Active",
+        "ok"
+      ],
+      [
+        "Plant mechanic",
+        "Repairs the unit",
+        "Active",
+        "ok"
+      ],
+      [
+        "Service contractor",
+        "Oil & separator changes",
+        "Active",
+        "ok"
+      ]
+    ]
+  },
+  "buildEvaluations": {
+    "alt": "Sample asset record, a full evaluation of Air Compressor AC-1 completed in October 2026: the nameplate and location match the record, and condition is good.",
+    "bar": "Asset · Evaluations",
+    "title": "Full evaluation",
+    "sub": "October 2026",
+    "pill": [
+      "Completed",
+      "ok"
+    ],
+    "rows": [
+      [
+        "Nameplate",
+        "Matches"
+      ],
+      [
+        "Location",
+        "Matches"
+      ],
+      [
+        "Condition",
+        "Good",
+        "ok"
+      ]
+    ]
+  },
+  "buildForms": {
+    "alt": "Sample asset record, forms for Air Compressor AC-1: today's daily inspection at 6:30 AM found the cooler clogged, yesterday's passed every check, and a maintenance form was submitted December 12.",
+    "bar": "Asset · Forms",
+    "title": "Inspections",
+    "sub": "Air Compressor AC-1",
+    "steps": [
+      [
+        "Daily inspection",
+        "Today, 6:30 AM · cooler clogged",
+        "Submitted",
+        "ok"
+      ],
+      [
+        "Daily inspection",
+        "Yesterday · all checks passed",
+        "Submitted",
+        "ok"
+      ],
+      [
+        "Compressor maintenance",
+        "December 12",
+        "Submitted",
+        "ok"
+      ]
+    ]
+  },
+  "buildTasks": {
+    "alt": "Sample asset record, tasks for Air Compressor AC-1: clean the oil cooler, open and due today; an oil and separator change scheduled at 32,000 runtime hours; and a closed inlet filter change.",
+    "bar": "Asset · Tasks",
+    "title": "Work on this unit",
+    "sub": "Air Compressor AC-1",
+    "steps": [
+      [
+        "Clean oil cooler",
+        "Plant mechanic · due today",
+        "Open",
+        "now"
+      ],
+      [
+        "Oil & separator change",
+        "Due at 32,000 hr",
+        "Scheduled",
+        "idle"
+      ],
+      [
+        "Change inlet filter",
+        "December 12",
+        "Closed",
+        "ok"
+      ]
+    ]
+  },
+  "buildChanges": {
+    "alt": "Sample asset record, change log for Air Compressor AC-1: a cooler task created today at 6:32 AM, condition changed from fair to good in October 2026, and the pressure setpoint changed from 115 to 125 psi in March 2025.",
+    "bar": "Asset · Change log",
+    "title": "Latest changes",
+    "sub": "Air Compressor AC-1",
+    "steps": [
+      [
+        "Task added",
+        "Today, 6:32 AM · plant operator",
+        "New",
+        "now"
+      ],
+      [
+        "Condition",
+        "October 2026 · was Fair",
+        "Good",
+        "ok"
+      ],
+      [
+        "Pressure setpoint",
+        "March 2025 · was 115 psi",
+        "125 psi",
+        "idle"
+      ]
+    ]
+  },
+  "answerOperations": {
+    "alt": "Sample answer from three sections of one record: telemetry reads 214 °F, high; the form found the cooler clogged; the task is to clean it, due today.",
+    "bar": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Telemetry tags",
+        "214 °F, high",
+        "now"
+      ],
+      [
+        "Forms",
+        "Cooler clogged"
+      ],
+      [
+        "Tasks",
+        "Clean it, due today"
+      ]
+    ]
+  },
+  "answerEngineering": {
+    "alt": "Sample answer from three sections of one record: condition is good, runtime is 31,460 hours, and book value is $12,400.",
+    "bar": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Evaluations",
+        "Good condition",
+        "ok"
+      ],
+      [
+        "Attributes",
+        "31,460 hr"
+      ],
+      [
+        "Depreciation",
+        "$12,400 book value"
+      ]
+    ]
+  },
+  "answerCompliance": {
+    "alt": "Sample answer from three sections of one record: today's inspection at 6:30 AM, the relief valve test on file, and 2.1 metric tons of CO₂e this month.",
+    "bar": "Air Compressor AC-1",
+    "rows": [
+      [
+        "Forms",
+        "Inspected 6:30 AM"
+      ],
+      [
+        "Documents",
+        "Relief valve test"
+      ],
+      [
+        "Emissions",
+        "2.1 t CO₂e"
       ]
     ]
   }

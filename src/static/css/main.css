@@ -6585,27 +6585,23 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes xp-spin { from { transform: none; } to { transform: rotate(720deg); } }
 @keyframes xp-row { from { opacity: 0; transform: translateY(0.5rem); } }
 
-/* Three popups in a row, read left to right as one event (.pops--row, /asset-record): stacked on phones. */
-.pops--row { width: 100%; gap: var(--space-3); align-items: stretch; }
-@media (min-width: 64rem) { .pops--row:has(> .pop + .pop) { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; align-items: stretch; } }
-
 /* Record that builds itself (.bu, /asset-record hero; partials/buildup-compressor.njk, buildup.js): beside the steps, a stage
    that stays in view holds a drawn machine over its record. Each step lands one part of the machine and fills one
    slot of the record, both amber while the step is current; what is still to come is a gray outline. On phones the
-   stage sticks under the header at about half the screen, its slots down to their numbers. It takes the drawing's
+   stage sticks under the header at about half the screen, its slots down to their numbers; from 64rem they are two
+   columns of lines, each a section and its key fact. It takes the drawing's
    lines, fills, and one-time effects from the exploded record above. Without JS everything shows finished. */
 .hero.hero--buildup { overflow: clip; }  /* hidden would stop the stage from sticking */
 .bu-parent { margin-bottom: var(--space-2); }
 .bu { display: grid; grid-template-columns: minmax(0, 1fr); }
 .bu-stage { position: sticky; top: 4.5rem; z-index: 2; display: grid; justify-items: center; gap: var(--space-1); margin-inline: calc(-1 * var(--space-3)); padding: var(--space-1) var(--space-3) var(--space-2); border-bottom: 1px solid var(--color-border); background: var(--color-bg); }
-.bu-drawing { width: auto; max-width: 100%; height: min(30vh, 17rem); }
+.bu-drawing { width: auto; max-width: 100%; height: min(26vh, 15rem); }
 .xp-drawing .xp-frame { stroke: var(--color-brand); }
-.xp-drawing .xp-wall { fill: var(--color-surface); }  /* the cabinet's back walls stay blue when the skid lights up */
-.xp-drawing .xp-wall-far { fill: var(--color-arc); }
+.xp-drawing .xp-wall { fill: var(--color-surface); }  /* the cabinet's back wall stays blue when the skid lights up */
 .xp-drawing .xp-screen { stroke: var(--color-amber); stroke-width: 2; }
 .bu-record .bu-count { margin-left: auto; color: var(--color-text); }
-.bu .bu-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.4rem; margin: 0; padding: 0.6rem; list-style: none; }
-.bu-slots a { display: grid; place-items: center; padding: 0.45rem 0.3rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text); font-weight: 700; text-decoration: none; transition: background-color 0.3s var(--ease); }
+.bu .bu-slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.35rem; margin: 0; padding: 0.5rem; list-style: none; }
+.bu-slots a { display: grid; place-items: center; padding: 0.2rem 0.3rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); color: var(--color-text); font-weight: 700; text-decoration: none; transition: background-color 0.3s var(--ease); }
 .hero--light .bu-slots a { color: var(--color-text); }
 .bu-slots a:hover { background: var(--color-section-alt); }
 .bu-slots :is(span, em) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }  /* phones: the number alone, the rest for screen readers */
@@ -6615,7 +6611,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .bu.is-live .xp-part:not(.is-in) :is(.xp-screen, .xp-s) { stroke: none; }
 
 @media (max-width: 63.99rem) and (max-height: 30rem) { .bu-stage { position: static; } }  /* a phone on its side: stuck, it would cover the steps */
-.bu-step { scroll-margin-top: calc(min(30vh, 17rem) + 12rem); padding-block: var(--space-4); }
+.bu-step { scroll-margin-top: calc(min(26vh, 15rem) + 8.5rem); padding-block: var(--space-4); }
 .bu-step + .bu-step { border-top: 1px solid var(--color-divider); }
 .hero .bu-step > h2 { margin-bottom: 0.4rem; color: var(--color-text); font-size: var(--text-h3); line-height: 1.2; }
 .bu-step > p { margin-bottom: var(--space-3); }
@@ -6625,15 +6621,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 64rem) {
   .bu { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); column-gap: var(--space-5); align-items: start; }
   .bu-stage { top: calc(var(--sticky-top) + var(--space-2)); gap: var(--space-2); margin: 0; padding: 0; border: 0; background: none; }
-  .bu-drawing { height: clamp(14rem, 100vh - 25rem, 27rem); }
-  .bu .bu-slots { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: var(--space-2); }
-  .bu-slots a { grid-template-columns: auto minmax(0, 1fr); place-items: center start; gap: 0 0.6rem; padding: 0.5rem 0.7rem; }
-  .bu-slots b { grid-row: span 2; }
+  .bu-drawing { height: clamp(12rem, 100vh - 32rem, 27rem); }
+  .bu .bu-slots { grid-template: repeat(7, auto) / repeat(2, minmax(0, 1fr)); grid-auto-flow: column; gap: 0.3rem 0.5rem; padding: 0.7rem; }
+  .bu-slots a { grid-template-columns: 1.3rem minmax(0, 1fr) auto; place-items: center start; gap: 0 0.4rem; padding: 0.2rem 0.7rem; line-height: 1.4; }
   .bu-slots :is(span, em) { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; }
   .bu-slots em { color: var(--color-muted); font-style: normal; font-weight: 500; }
   .bu-slots .is-on em { color: var(--color-text); }
   .bu.is-live .bu-slots li:not(.is-in) em { visibility: hidden; }
-  .bu-step { display: flex; flex-direction: column; justify-content: center; min-height: min(78vh, 44rem); scroll-margin-top: var(--sticky-top); padding-block: var(--space-3); }
+  .bu-step { display: flex; flex-direction: column; justify-content: center; min-height: min(64vh, 38rem); scroll-margin-top: var(--sticky-top); padding-block: var(--space-3); }
   .bu-step + .bu-step { border-top: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -6648,3 +6643,14 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 }
 @keyframes bu-land { from { opacity: 0; transform: translate(var(--tx), var(--ty)); } }
 @keyframes bu-snap { from { opacity: 0.4; transform: scale(0.9); } }
+
+/* Answers (.answers, /asset-record): the benefit in three columns, one per team. Each asks the question that team
+   brings, answers it in a line, and shows the sections of the record the answer came from (the shot macro). */
+.answers { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+.answers h3 { margin: 0 0 0.3rem; font-size: var(--text-h4); line-height: 1.25; }
+.answers li > p { margin-bottom: var(--space-2); }
+.answers li > .answers-team { margin-bottom: 0.3rem; color: var(--color-accent-text); font-size: var(--text-small); font-weight: 600; }
+@media (min-width: 64rem) {  /* team, question, answer, and card share rows, so the three cards line up */
+  .answers { grid-template: repeat(4, auto) / repeat(3, minmax(0, 1fr)); row-gap: 0; }
+  .answers > li { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+}

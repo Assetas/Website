@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Equipment Asset Record for Hospital Facilities | Assetas"
-description: "One asset record, shown on a hospital's plant air compressor: location, attributes, connected assets, telemetry, inspections, tasks, documents, and history."
+description: "One asset record, shown on a hospital's air compressor: attributes, depreciation, telemetry, emissions, documents, inspections, tasks, and change log."
 permalink: /asset-record.html
 pageClass: page--spacious
 buildup: true
@@ -11,34 +11,43 @@ cta:
   second: { button: "See Assets", url: "/assets" }
 ---
 {% from "partials/shot.njk" import shot %}
-{% from "partials/pop.njk" import pops %}
 {#- A page under /assets (Platform system), linked from it and left out of the menus: the asset record, built section by
     section on one example, a hospital's plant air compressor. Order: the hero, where a machine and its record come
-    together as the visitor scrolls (.bu, buildup.js), each step in words beside its card; one morning on the record
-    (three popups in a row); the sections the build leaves out; the FAQ; the closing band.
-    Sections and their fields follow a real compressor record in the app (screen supplied Dec 31, 2026): Details,
-    Attributes (general, specs, operational, maintenance), Properties, Depreciation, Associated Assets, Telemetry Tags,
-    Locations, Contacts, Documents, Evaluations, Forms, Tasks, and Change Log. Recheck them when the record changes.
-    The hospital, the unit, and every value are samples (shots.json build*, popCards.json air*): name no real hospital,
-    manufacturer, or person here. The unit is AC-1, the backup to the AC-2 in the /assets hero, whose
-    panels link to the steps here by id (#step-details). It makes plant air, never
-    medical air.
-    Rules checked Dec 31, 2026: 29 CFR 1910.169(a)(2) (ASME construction), (b)(2) (drained frequently), (b)(3)(i) (visible
-    gauge, safety valves), (b)(3)(iv) (valves tested frequently and at regular intervals).
-    From other pages: ready-made attributes, bulk import, and the audit trail (pricingCompare); anomaly detection
-    (/telemetry); work due on runtime hours (/work); offline forms (/trek); QR codes that open a record (/lockout-tagout). -#}
+    together as the visitor scrolls (.bu, buildup.js), each step in words beside its card; the benefit (.answers), three
+    teams' questions, each answered from three sections of the record; the closing band.
+    The steps are the sections of a real compressor record in the app, in its order (screen supplied Dec 31, 2026):
+    Details, Attributes (general, specs, operational, maintenance), Properties, Depreciation, Associated Assets, Telemetry
+    Tags, Locations, Contacts, Documents, Evaluations, Forms, Tasks, and Change Log. Emissions, which that screen does not
+    show, follows Telemetry Tags, whose readings feed it. Recheck them when the record changes. A step's place in the list
+    is its data-part in the drawing.
+    The hospital, the unit, and every value are samples (shots.json build*, answer*): name no real hospital,
+    manufacturer, or person here. Keep the values in step across the cards: 20 HP draws about 16 kW, so 360 hr is
+    5,760 kWh, times 0.37 kg/kWh is 2.1 t; $24,000 over 15 years from September 2019 leaves $12,400. The unit is electric,
+    so its emissions are Scope 2. It is AC-1, the backup to the AC-2 in the /assets hero, whose panels link to the steps
+    here by id (#step-details). It makes plant air, never medical air.
+    From other pages: ready-made attributes and the audit trail (pricingCompare); anomaly detection (/telemetry); the
+    method and factor version stored beside each result, and run hours feeding the calculation (/emissions); work due on
+    runtime hours (/work); QR codes that open a record (/lockout-tagout). -#}
 <section class="hero hero--light hero--exploded hero--buildup">
   <div class="container">
     <h1 class="headline-run">Watch an asset record come together. <span>A&nbsp;hospital's air compressor, section by section.</span></h1>
     <p class="bu-parent"><a class="text-action" href="/assets">Explore Assets</a></p>
     <div class="bu">
       {%- set steps = [
-        { id: "details", part: "Skid and nameplate", name: "Details", fact: "Active", card: shots.buildDetails, text: "Name, type, status, model, and serial number, with a photo and a QR code. The asset sits under its building and campus." },
-        { id: "attributes", part: "Motor and air end", name: "Attributes", fact: "20 HP", card: shots.buildAttributes, text: 'General, specs, operational, and maintenance. Fields come ready-made by <a class="text-link" href="/asset-data-standards">asset class</a>.' },
-        { id: "links", part: "Air line", name: "Associated assets", fact: "5 links", card: shots.buildLinks, text: "What this unit feeds, what it backs up, and where it sits. Every link says what it means." },
+        { id: "details", part: "Skid and nameplate", name: "Details", fact: "Active", card: shots.buildDetails, text: 'Name, type, status, model, and serial number, with a photo and a QR code.' },
+        { id: "attributes", part: "Motor", name: "Attributes", fact: "20 HP", card: shots.buildAttributes, text: 'General, specs, operational, and maintenance. Fields come ready-made by <a class="text-link" href="/asset-data-standards">asset class</a>.' },
+        { id: "properties", part: "Air end", name: "Properties", fact: "125 psi", card: shots.buildProperties, text: 'Values that change over time, each with its dates.' },
+        { id: "depreciation", part: "Side panel", name: "Depreciation", fact: "$12,400", card: shots.buildDepreciation, text: 'Book value beside condition, ready for the <a class="text-link" href="/capital-planning">capital plan</a>.' },
+        { id: "links", part: "Air line", name: "Associated assets", fact: "5 links", card: shots.buildLinks, text: 'What this unit feeds, what it backs up, and where it sits.' },
         { id: "telemetry", part: "Controller", name: "Telemetry tags", fact: "214 °F", card: shots.buildTelemetry, text: 'Each reading with its tag, unit, and time. <a class="text-link" href="/telemetry">Anomaly detection</a> flags the outliers.' },
-        { id: "work", part: "Cooler and fan", name: "Forms & tasks", fact: "1 open", card: shots.buildWork, text: 'Every <a class="text-link" href="/forms">Smart Form</a> with its date and inspector. Every <a class="text-link" href="/tasks">task</a> with its owner and due date.' },
-        { id: "documents", part: "Separator tank", name: "Documents", fact: "4 files", card: shots.buildDocuments, text: 'Manuals, test reports, and photos, dated and <a class="text-link" href="/documents">searchable</a>.' }
+        { id: "emissions", part: "Power supply", name: "Emissions", fact: "2.1 t CO₂e", card: shots.buildEmissions, text: 'Run hours feed the calculation. <a class="text-link" href="/emissions">The method and factor version</a> are stored beside each result.' },
+        { id: "locations", part: "Floor pad", name: "Locations", fact: "Pad 1", card: shots.buildLocations, text: 'Where the unit is on the map.' },
+        { id: "contacts", part: "Service label", name: "Contacts", fact: "3 contacts", card: shots.buildContacts, text: 'The operator and mechanic for the unit, each with a role.' },
+        { id: "documents", part: "Separator tank", name: "Documents", fact: "4 files", card: shots.buildDocuments, text: 'Manuals, test reports, and photos, dated and <a class="text-link" href="/documents">searchable</a>.' },
+        { id: "evaluations", part: "Relief valve", name: "Evaluations", fact: "Completed", card: shots.buildEvaluations, text: 'Field reviews that confirm the record matches the unit.' },
+        { id: "forms", part: "Inlet filter", name: "Forms", fact: "6:30 AM", card: shots.buildForms, text: 'Every <a class="text-link" href="/forms">Smart Form</a> with its date and inspector.' },
+        { id: "tasks", part: "Cooler and fan", name: "Tasks", fact: "1 open", card: shots.buildTasks, text: 'Every <a class="text-link" href="/tasks">task</a> with its owner and due date.' },
+        { id: "changes", part: "Cabinet frame", name: "Change log", fact: "6:32 AM", card: shots.buildChanges, text: 'Every change, with user, time, and prior value.' }
       ] %}
       <div class="bu-stage">
         {% include "partials/buildup-compressor.njk" %}
@@ -68,52 +77,14 @@ cta:
 <section class="section section--surface">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Running hot at 6:10. Fixed by 9:40. <span>One morning on the compressor's record.</span></h2>
+      <h2 class="headline-run">So what? The answer is already on the record. <span>Every team works from the same one.</span></h2>
     </div>
-    {{ pops([popCards.airTempHigh, popCards.airCoolerTask, popCards.airBackInRange], "pops--row") }}
-    <p class="note-ref">Sample data on a sample hospital.</p>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">Also on the record. <span>Cost, people, and every change.</span></h2>
-    </div>
-    <ul class="feature-runs feature-runs--icons">
-      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/menu/capital-planning.svg' | url }})" aria-hidden="true"></span><h3>Depreciation</h3><p>Book value beside condition, ready for the <a class="text-link" href="/capital-planning">capital plan</a>.</p></li>
-      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/user-roles.svg' | url }})" aria-hidden="true"></span><h3>Contacts</h3><p>The operator and mechanic for the unit, each with a role.</p></li>
-      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/location.svg' | url }})" aria-hidden="true"></span><h3>Locations</h3><p>Where the unit is on the map.</p></li>
-      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/check-box.svg' | url }})" aria-hidden="true"></span><h3>Evaluations</h3><p>Field reviews that confirm the record matches the unit.</p></li>
-      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/calculate.svg' | url }})" aria-hidden="true"></span><h3>Properties</h3><p>Values that change over time, each with its dates.</p></li>
-      <li><span class="rail-card-glyph" style="--icon: url({{ '/static/img/icons/topics.svg' | url }})" aria-hidden="true"></span><h3>Change log</h3><p>Every change, with user, time, and prior value.</p></li>
+    <ul class="answers">
+      <li><p class="answers-team">Operations</p><h3>What needs doing today?</h3><p>The reading, the finding, and the fix sit together.</p>{{ shot(shots.answerOperations) }}</li>
+      <li><p class="answers-team">Engineering</p><h3>Repair it or replace it?</h3><p>Condition, run hours, and book value, side by side.</p>{{ shot(shots.answerEngineering) }}</li>
+      <li><p class="answers-team">Compliance</p><h3>Can we show the proof?</h3><p>Inspections, test reports, and emissions, each with its source.</p>{{ shot(shots.answerCompliance) }}</li>
     </ul>
-  </div>
-</section>
-
-<section class="section">
-  <div class="container faq-split">
-    <div class="section-head section-head--run">
-      <h2 class="headline-run">What hospital facilities teams ask. <span>The short answers.</span></h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>What does OSHA require for an air receiver?</summary>
-        <div><p>29 CFR 1910.169 calls for ASME construction, a visible pressure gauge, safety valves tested at regular intervals, and frequent draining.</p></div>
-      </details>
-      <details>
-        <summary>Can we load our current equipment list?</summary>
-        <div><p>Yes. Bulk import is on every plan, from a <a href="/data-integration">CMMS, an ERP, or a spreadsheet</a>.</p></div>
-      </details>
-      <details>
-        <summary>Which form does the daily round use?</summary>
-        <div><p>The <a href="/compressor-inspection-form">daily compressor inspection</a>: nine checks, then a cause for any fault.</p></div>
-      </details>
-      <details>
-        <summary>Does it work in a basement plant room?</summary>
-        <div><p>Yes, <a href="/trek">in Trek</a>. Forms save on the device and sync when coverage returns.</p></div>
-      </details>
-    </div>
+    <p class="note-ref">Sample data on a sample hospital.</p>
   </div>
 </section>
 

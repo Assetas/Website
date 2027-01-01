@@ -3,7 +3,7 @@
    Markup contract, inside a .bu:
    - .bu-stage, which stays in view: the drawing (partials/buildup-compressor.njk), whose .xp-part groups carry
      data-part, the step that brings them, and .bu-slots, one li per step, in order;
-   - .bu-count, the "1 of 6" line in the record's head, with its last wording in data-done;
+   - .bu-count, the "1 of 14" line in the record's head, with its last wording in data-done;
    - .bu-step, one per section of the record, in order.
    The step crossing a line partway down the screen is the current one. Its part and slot take .is-on; it and every
    step before it take .is-in; what is still to come shows as an outline. Scrolling back takes parts off again. The
