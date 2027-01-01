@@ -329,8 +329,8 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 
 /* Station hero (/emissions): the night hero's .hero-photo (see /telemetry) with a compressor station
    photo filling the hero edge to edge, under a navy wash heaviest on the left behind the headline, its top fading
-   into the menu bar's navy (.hero-photo::after). Beside the headline, .hud-panels: home's glass dashboard panels in
-   an SVG of their own (.engine-links and the .engine-* marks of the engine hero, below), not tied to the photo, so
+   into the menu bar's navy (.hero-photo::after). Beside the headline, .hud-panels: glass dashboard panels in
+   an SVG of their own (.engine-links and the .engine-* marks, below), not tied to the photo, so
    any crop works. Adds a line chart (.hud-trace, .hud-limit the dashed limit, .hud-dot its latest point,
    .hud-value its figure under the dot) and status tiles (.hud-status: a glass box and a check). The panels and
    tiles stand still; the line, bars and checks play once on load, about 3 s, so they need no pause control
@@ -339,7 +339,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 @media (min-width: 64rem) { .hero-photo--station img { transform: none; } }  /* not the /telemetry enlargement */
 .hero-photo--station::before { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--color-dark) 90%, transparent) 0%, color-mix(in srgb, var(--color-dark) 74%, transparent) 45%, color-mix(in srgb, var(--color-dark) 55%, transparent) 100%); }
 .hero-photo--station::after { z-index: 1; }
-.hud-panels .engine-links { position: static; display: block; width: 100%; height: auto; overflow: visible; }  /* in the flow, not the engine hero's absolute overlay */
+.hud-panels .engine-links { display: block; width: 100%; height: auto; overflow: visible; }
 @media (max-width: 47.99rem) { .hud-panels { display: none; } }  /* phones: the headline over the photo */
 .hud-limit { stroke: var(--color-on-fill); stroke-width: 1.5; stroke-dasharray: 6 6; opacity: 0.75; }
 .hud-trace { fill: none; stroke: var(--color-hud-link); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; stroke-dasharray: 1; }
@@ -351,7 +351,6 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   .hud-trace { animation: engine-draw 1.4s 0.7s cubic-bezier(0.4, 0, 0.6, 1) both; }
   .hud-dot { animation: engine-pop 0.4s 2.1s var(--ease-spring) both; }
   .hud-value { animation: engine-fade 0.4s 2.3s both; }
-  .hud-panels .engine-panel { animation: none; }  /* the panels and tiles stand still; only their contents move */
 }
 
 /* Fan-out (/emissions, "One event feeds six outputs."; /reporting, one saved report to its four destinations on a
@@ -2327,132 +2326,47 @@ main > .cta-band--grid:last-child::after {
 .film .media--video { max-width: none; margin: 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius); box-shadow: none; }
 @keyframes hero-brush { from { background-position: 0% 0%; } to { background-position: 100% 100%; } }
 
-/* Engine hero (home): a generator drawn half as the machine and half as a blueprint wireframe, cut out of its
-   generated backdrop (transparent around the machine and between the wireframe's lines). Below 64rem it is centered
-   at the top of the hero with the headline under it; from 64rem up it sits right of the headline (below). Over it, an SVG in the image's 1800 x 1215 coordinates draws glass
-   dashboard panels above the engine, linked to points on it: monthly fuel use (the demo generator's months, with
-   August below its expected band at 60% of the others, flagged amber), a daily inspection, and cumulative NOx,
-   SOx and VOC against PTE for a NESHAP ZZZZ engine (illustrative actuals at 52 to 78% of PTE, each checked within
-   its limit). On load (CSS, once, about 3.1 s) the links draw in, the panels rise, the bars grow, August turns
-   amber, the checks tick, the emissions fill and check off; it plays once, with no pause button. As the hero
-   scrolls away the engine drifts down and fades (parallax, a CSS scroll-driven animation where supported). Reduced
-   motion: everything drawn, nothing moves. On phones the panels give way to
-   three labels (.engine-chips), and the art loses the empty space the panels stood in. */
-/* The background, behind the cut-out engine: deep navy falling to near-black, a brand-blue spotlight under the
-   engine, a cyan haze over the wireframe side, a deep blue glow under the headline, and the drafting grid, faded
-   to a pool around the engine. */
+/* Engine hero (home): an exploded engine on navy, its parts sorted into the three systems in Assetas. The drawing, cards
+   and panel are the exploded record (.xp--systems, below). Behind them: deep navy falling to near-black, a brand-blue
+   spotlight and the drafting grid pooled under the drawing, and a cyan haze at the panel. */
 .hero--engine {
   background:
-    radial-gradient(40rem 28rem at 50% 36%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
-    radial-gradient(30rem 22rem at 78% 16%, color-mix(in srgb, var(--color-hud-link) 16%, transparent), transparent 70%),
-    radial-gradient(48rem 30rem at 18% 88%, color-mix(in srgb, var(--color-brand-deep) 45%, transparent), transparent 70%),
+    radial-gradient(44rem 30rem at 32% 46%, color-mix(in srgb, var(--color-brand) 50%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 88% 14%, color-mix(in srgb, var(--color-hud-link) 14%, transparent), transparent 70%),
     linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
+  /* The bottom leaves room for the .flow film, which rises into the hero by a third of its height (--flow-overlap from
+     flow.js; --space-overlap until then) */
+  padding-block: var(--space-4) calc(var(--space-5) + var(--flow-overlap, var(--space-overlap)));
 }
 .hero--engine::before {
-  -webkit-mask-image: radial-gradient(ellipse 40% 38% at 50% 36%, #000, transparent 75%);
-  mask-image: radial-gradient(ellipse 40% 38% at 50% 36%, #000, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%);
+  mask-image: radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%);
 }
-.engine-art { position: relative; width: min(100%, 54rem); margin-inline: auto; aspect-ratio: 1800 / 1215; }
-/* From tablets up, the art also shrinks with the screen's height, so the headline and the industry links stay above
-   the fold on a 1366 x 768 laptop: its height is what the screen leaves after the header and --engine-copy (the
-   headline, the links and the hero's padding), never below 34rem wide */
-@media (min-width: 48rem) {
-  .hero--engine { --engine-copy: 20rem; }
-  .engine-art { width: min(100%, 54rem, max(34rem, (100svh - var(--sticky-top) - var(--engine-copy)) * 1800 / 1215)); }
-}
-.engine-art img, .engine-links { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hero--engine { padding-block: var(--space-3) calc(var(--space-5) + var(--flow-overlap, var(--space-overlap))); overflow: hidden; overflow: clip; }
-/* The bottom padding leaves room for the .flow film, which rises into the hero by a third of its height (--flow-overlap
-   from flow.js; --space-overlap until then). Overflow is clip, not hidden: hidden makes the hero a scroll container,
-   and the parallax view() timeline would track it instead of the page. */
-.hero--engine > .container { position: relative; z-index: 1; margin-top: var(--space-3); }
-.engine-chips { display: none; }
-@media (max-width: 47.99rem) {
-  .engine-links { display: none; }
-  .engine-art { aspect-ratio: auto; }
-  .engine-art img { position: static; height: auto; margin-top: -10%; }  /* the image's top is clear space for the panels */
-  .engine-chips { position: relative; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-1); margin: 0; padding: 0 var(--space-2); list-style: none; }
-  .engine-chips li { display: flex; align-items: center; gap: 0.4rem; padding: 0.35rem 0.6rem; border: 1px solid var(--color-hud-line); border-radius: var(--radius-sm); background: var(--color-hud-fill); color: var(--color-on-fill); font-size: var(--text-label); font-weight: 600; white-space: nowrap; }
-  .engine-chips li::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--color-hud-link); }
-  .engine-chips .engine-chip--flag::before { background: var(--color-amber); }
-}
-/* From 64rem up, two columns splitting the container 50-50: the headline and the industry links (on one row) in the left half,
-   starting at the container's left edge, centered on the art's height; the art in the right half and a little past it (at most 52rem,
-   and no taller than the screen leaves) and aligned to the container's right edge. The spotlight, the cyan haze and
-   the grid's pool move right with it. The art sits at the end of its column, on the container's right edge; the grid's
-   pool is wide and set right of the art's center, so its lines run behind the whole engine and on to the right edge.
-   The hero's padding is deeper here (about 11.5rem above, about 16rem more below), so the headline and art sit lower and the
-   film rises in further down. */
-@media (min-width: 64rem) {
-  .hero--engine {
-    --engine-gutter: max(var(--space-3), (100vw - var(--container)) / 2 + var(--space-3));  /* the container's left edge */
-    padding-block: calc(var(--space-5) * 2 + var(--space-3)) calc(var(--space-5) * 2 + var(--space-6) - var(--space-3) + var(--flow-overlap, var(--space-overlap)));  /* headline and art lower, about midway between the header and the film; the film about 16rem under the art */
-    display: grid; grid-template-columns: var(--engine-gutter) minmax(31rem, 1fr) minmax(0, 1fr) var(--engine-gutter);  /* the container split 50-50; the copy never under 31rem, the width the four links need on one row */ align-items: center;
-    background:
-      radial-gradient(34rem 24rem at 64% 44%, color-mix(in srgb, var(--color-brand) 55%, transparent), transparent 70%),
-      radial-gradient(28rem 20rem at 86% 18%, color-mix(in srgb, var(--color-hud-link) 16%, transparent), transparent 70%),
-      radial-gradient(40rem 30rem at 12% 60%, color-mix(in srgb, var(--color-brand-deep) 45%, transparent), transparent 70%),
-      linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
-  }
-  .hero--engine::before {
-    -webkit-mask-image: radial-gradient(ellipse 58% 48% at 74% 44%, #000 30%, transparent 85%);
-    mask-image: radial-gradient(ellipse 58% 48% at 74% 44%, #000 30%, transparent 85%);
-  }
-  .hero--engine > .container { grid-column: 2; grid-row: 1; max-width: none; margin: 0; padding: 0; }
-  .hero--engine .headline-run { max-width: 32rem; }  /* a narrower measure than the half: four lines, not three long ones */
-  .hero--engine .hero-industries { flex-wrap: nowrap; }  /* the four industry links on one row */
-  .hero--engine .hero-industries a { white-space: nowrap; }
-  .engine-art {
-    grid-column: 3; grid-row: 1; justify-self: end; margin: 0 0 0 calc(-1 * var(--space-5));  /* reaches a little into the copy's half, past the narrower headline */
-    width: min(100% + var(--space-5), 52rem, (100svh - var(--sticky-top) - var(--space-5)) * 1800 / 1215);
-  }
-}
-/* Short laptop screens (1280 x 680, 1366 x 768): less room above and below, so the headline and the whole engine
-   show on the first screen */
-@media (min-width: 64rem) and (max-height: 52rem) {
-  .hero--engine { padding-block: var(--space-4) calc(var(--space-5) + var(--flow-overlap, var(--space-overlap))); }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .engine-art { animation: engine-parallax linear both; animation-timeline: view(); animation-range: exit 0% exit 100%; }
-  }
-}
-@keyframes engine-parallax { to { translate: 0 28%; opacity: 0.35; } }
+.hero--engine .headline-run { max-width: none; margin-bottom: var(--space-3); }  /* two lines across the page, so the three cards stay on the first screen */
+.hero--engine .hero-industries { margin-top: var(--space-3); }
+@media (min-width: 40rem) { .hero--engine h1 br { display: none; } }  /* the break keeps the two statements apart on phones only */
+
+/* Glass dashboard panels and their marks, drawn in SVG (.hud-panels, /emissions hero): a bar chart and a checklist */
 .engine-links :where(text) { font-family: var(--font-body); fill: var(--color-on-fill); }
-.engine-link { fill: none; stroke: var(--color-hud-link); stroke-width: 2.5; stroke-dasharray: 1; }
-.engine-node { fill: var(--color-hud-link); filter: drop-shadow(0 0 6px var(--color-hud-glow)); }
 .engine-panel-box { fill: var(--color-hud-fill); stroke: var(--color-hud-line); stroke-width: 2; filter: drop-shadow(0 0 12px var(--color-hud-glow)); }
 .engine-panel-tag { font-weight: 600; fill: var(--color-hud-link); }
 .engine-panel-text { font-weight: 600; }
 .engine-panel-label { fill: var(--color-on-dark-muted); }
-.engine-band, .engine-track { fill: var(--color-hud-band); }
 .engine-axis { stroke: var(--color-hud-line); stroke-width: 1.5; }
 .engine-bar { fill: var(--color-hud-link); transform-box: fill-box; transform-origin: 50% 100%; }
-.engine-bar--flag { fill: var(--color-amber); }
-.engine-fill { fill: var(--color-hud-link); transform-box: fill-box; transform-origin: 0 50%; }
 .engine-check-box { fill: var(--color-hud-link); transform-box: fill-box; transform-origin: center; }
 .engine-check-mark { fill: none; stroke: var(--color-engine-field); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; }
-/* Delays: --d per panel or link, --b per bar, --c per checklist or emissions row. Plays once on load, about 3.1 s,
-   so it needs no pause control (WCAG 2.2.2). */
+/* Delays: --b per bar, --c per checklist row */
 @media (prefers-reduced-motion: no-preference) {
-  .engine-link { animation: engine-draw 0.8s var(--d) var(--ease) both; }
-  .engine-node { animation: engine-fade 0.4s var(--d) both; }
-  .engine-panel { animation: engine-rise 0.6s var(--d) var(--ease) both; }
   .engine-bar { animation: engine-grow 0.6s calc(1.1s + var(--b) * 0.12s) var(--ease) both; }
-  .engine-bar--flag { animation: engine-grow 0.6s calc(1.1s + var(--b) * 0.12s) var(--ease) both, engine-flag 0.4s 2.1s both; }
   .engine-check .engine-check-box { animation: engine-pop 0.3s calc(1.5s + var(--c) * 0.35s) var(--ease-spring) both; }
   .engine-check .engine-check-mark { animation: engine-draw 0.3s calc(1.65s + var(--c) * 0.35s) var(--ease) both; }
-  .engine-fill { animation: engine-fill 0.9s calc(1.8s + var(--c) * 0.25s) var(--ease) both; }
-  .engine-limit .engine-check-box { animation: engine-pop 0.3s calc(2.6s + var(--c) * 0.25s) var(--ease-spring) both; }
-  .engine-limit .engine-check-mark { animation: engine-draw 0.3s calc(2.75s + var(--c) * 0.25s) var(--ease) both; }
-
 }
 @keyframes engine-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes engine-fade { from { opacity: 0; } }
 @keyframes engine-rise { from { opacity: 0; translate: 0 14px; } }
 @keyframes engine-grow { from { scale: 1 0; } }
 @keyframes engine-fill { from { scale: 0 1; } }
-@keyframes engine-flag { from { fill: var(--color-hud-link); } }
 @keyframes engine-pop { from { opacity: 0; scale: 0.3; } }
 
 /* Navy hero (the home-style pages other than home: /industry, the four industry pages, /pricing): home's
@@ -6519,7 +6433,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 .xp:has(> .loop-toggle) .xp-key.is-on::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--color-amber); transform-origin: left; animation: xp-turn 7s linear both; }
 .xp:is(.is-paused, .is-offscreen, .is-away, .is-together, :has(:focus-visible:not(.loop-toggle))) .xp-key.is-on::after { animation-play-state: paused; }
-@media (hover: hover) { .xp:has(:is(.xp-art, .xp-keys, .xp-panels):hover) .xp-key.is-on::after { animation-play-state: paused; } }  /* not over the pause button, or Play would seem to do nothing */
+.xp.is-resting::after { content: ""; position: absolute; animation: xp-rest 2.8s linear both; }  /* data-xp-rejoin: how long the machine stays together between rounds */
+.xp.is-resting:is(.is-paused, .is-offscreen, .is-away, :has(:focus-visible:not(.loop-toggle)))::after { animation-play-state: paused; }
+@media (hover: hover) { .xp:has(:is(.xp-art, .xp-keys, .xp-panels):hover) .xp-key.is-on::after, .xp.is-resting:has(:is(.xp-art, .xp-keys, .xp-panels):hover)::after { animation-play-state: paused; } }  /* not over the pause button, or Play would seem to do nothing */
 .xp > .loop-toggle { top: 0; right: 0; bottom: auto; }  /* stacked: across from the switch */
 
 .xp-panels { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
@@ -6576,6 +6492,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .xp-panel .drawn-note { --r: 5; }
 }
 @keyframes xp-apart { from { transform: translate(var(--tx), var(--ty)); } to { transform: none; } }
+@keyframes xp-rest { to { visibility: hidden; } }
 @keyframes xp-turn { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes xp-fade { from { opacity: 0; } }
 @keyframes xp-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -6583,6 +6500,99 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @keyframes xp-run { 0% { opacity: 0; stroke-dashoffset: 0; } 10%, 85% { opacity: 1; } 100% { opacity: 0; stroke-dashoffset: -168; } }
 @keyframes xp-air { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -84; } }
 @keyframes xp-spin { from { transform: none; } to { transform: rotate(720deg); } }
+
+/* Three systems (.xp--systems, home hero; partials/exploded-engine.njk): the exploded record on navy. The engine's parts
+   belong to three systems, each with a card under the drawing and a panel beside it. At rest the parts are a blueprint
+   in cyan line; the chosen system's parts turn solid white, its pistons run, its screens draw, or its stack breathes,
+   once each. Put together (.is-together), the whole machine is solid and all three cards light: the Assetas platform. */
+.xp--systems { row-gap: var(--space-2); }
+.xp--systems .xp-drawing { max-width: 30rem; }
+.xp--systems .xp-parts :is(path, rect, circle) { fill: none; stroke: color-mix(in srgb, var(--color-hud-link) 80%, var(--color-dark)); stroke-width: 1.3; stroke-linejoin: round; transition: fill 0.35s var(--ease), stroke 0.35s var(--ease); }
+.xp--systems .xp-flat :is(path, rect, circle) { stroke-width: 0.65; }  /* drawn in the machine's units, about 2 to a pixel */
+.xp--systems .xp-parts .xp-a { fill: color-mix(in srgb, var(--color-brand) 46%, var(--color-dark)); }
+.xp--systems .xp-parts .xp-b { fill: color-mix(in srgb, var(--color-brand) 28%, var(--color-dark)); }
+.xp--systems .xp-parts :is(.xp-c, .xp-s) { fill: color-mix(in srgb, var(--color-brand) 12%, var(--color-dark)); }
+.xp--systems .xp-parts .xp-s { stroke: none; }
+.xp--systems .xp-parts :is(.xp-bore, .xp-screen) { fill: var(--color-dark-deep); }
+.xp--systems .xp-parts :is(.xp-d, .xp-tick-row) { fill: var(--color-hud-link); stroke: none; }
+.xp--systems .xp-parts .xp-trace { stroke: var(--color-amber); stroke-width: 1; }
+.xp--systems .xp-parts .xp-run--air { stroke: var(--color-hud-link); stroke-width: 4; }
+.xp--systems .xp-axis { stroke: var(--color-hud-link); opacity: 0.6; }
+.hero .xp--systems .xp-part:hover .xp-a { fill: color-mix(in srgb, var(--color-brand) 70%, var(--color-dark)); }
+.hero .xp--systems :is(.is-together .xp-part, .xp-part.is-on) .xp-a { fill: var(--color-on-fill); }
+.hero .xp--systems :is(.is-together .xp-part, .xp-part.is-on) .xp-b { fill: var(--color-arc); }
+.hero .xp--systems :is(.is-together .xp-part, .xp-part.is-on) :is(.xp-c, .xp-s) { fill: color-mix(in srgb, var(--color-brand) 30%, var(--color-arc)); }
+.hero .xp--systems :is(.is-together .xp-part, .xp-part.is-on) :is(.xp-a, .xp-b, .xp-c, .xp-l, .xp-bore, .xp-screen) { stroke: var(--color-dark); }
+.hero .xp--systems :is(.is-together .xp-part, .xp-part.is-on) .xp-d { fill: var(--color-dark); }
+
+.xp--systems .xp-balloon path { stroke: var(--color-on-dark); }
+.xp--systems .xp-leader-end { fill: var(--color-on-dark); }
+.xp--systems .xp-ball { r: 20px; fill: var(--color-dark); stroke: var(--color-on-fill); }
+.xp--systems .xp-balloon text { fill: var(--color-on-fill); font-size: 21px; }  /* over 12px at the drawing's smallest */
+.xp--systems .xp-balloon.is-on .xp-ball { fill: var(--color-amber); stroke: var(--color-amber); }
+.xp--systems .xp-balloon.is-on text { fill: var(--color-text); }
+
+.xp--systems .xp-toggle { color: var(--color-on-dark-muted); }
+.xp--systems .xp-toggle > i { border: 1px solid var(--color-hud-line); background: var(--color-hud-fill); }
+.xp--systems .xp-toggle > i::before { top: 2px; left: 2px; }
+.xp--systems .xp-toggle[aria-checked="true"] > span:last-child, .xp--systems .xp-toggle[aria-checked="false"] > span:first-child { color: var(--color-on-fill); }
+
+.xp--systems .xp-keys { grid-template-columns: minmax(0, 1fr); }
+.xp--systems .xp-key { gap: var(--space-2); padding: 0.85rem var(--space-2); border-color: var(--color-hud-line); background: var(--color-hud-fill); color: var(--color-on-fill); font-size: 1rem; }
+.xp--systems .xp-key:hover { background: color-mix(in srgb, var(--color-brand) 30%, transparent); }
+.xp--systems .xp-key.is-on, .xp--systems.is-together .xp-key { border-color: var(--color-amber); box-shadow: inset 0 0 0 1px var(--color-amber); }
+.xp--systems .xp-key > b { width: 1.9rem; height: 1.9rem; border-color: var(--color-on-fill); }
+.xp--systems .xp-key.is-on > b, .xp--systems.is-together .xp-key > b { border-color: var(--color-amber); background: var(--color-amber); color: var(--color-text); }
+.xp--systems .xp-key small { margin-top: 0.15rem; color: var(--color-on-dark); font-size: var(--text-mock); }
+.xp--systems.is-together .xp-key.is-on::after { visibility: hidden; }
+
+.hero .xp--systems .xp-panel > h2 { color: var(--color-on-fill); }
+.hero .xp--systems .xp-panel > p { margin-bottom: var(--space-1); color: var(--color-on-dark); }
+.xp--systems .xp-panels { align-items: stretch; }  /* one height for all three; the rows share what is left over */
+.xp--systems .xp-panel { display: flex; flex-direction: column; }
+.sys-rows { list-style: none; flex: 1; display: grid; margin: 0; padding: 0; }
+.sys-rows li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: 0.7rem; border-top: 1px solid var(--color-on-fill-line); }
+.sys-rows div { min-width: 0; }
+.hero .sys-rows h3 { margin: 0; font-size: 1rem; line-height: 1.35; letter-spacing: 0; }
+.hero .sys-rows p { margin: 0; color: var(--color-on-dark); font-size: var(--text-mock); line-height: 1.4; }
+.sys-viz { flex: none; width: 6rem; height: 2.25rem; overflow: visible; }
+.sys-viz * { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.sys-viz .sys-fill { fill: var(--color-hud-link); }
+.sys-viz .sys-flag { fill: var(--color-amber); }
+.sys-viz .sys-band { fill: var(--color-hud-band); }
+.sys-viz .sys-ink { stroke: var(--color-hud-link); stroke-width: 1.5; }
+.sys-viz .sys-node { fill: var(--color-dark); stroke: var(--color-hud-link); stroke-width: 1.5; }
+.sys-viz .sys-line { stroke: var(--color-hud-link); stroke-width: 2.5; stroke-dasharray: 1; }
+.sys-viz .sys-dots { stroke: var(--color-hud-link); stroke-width: 2; stroke-dasharray: 1 5; }
+.sys-viz .sys-tick { stroke: var(--color-dark); stroke-width: 2.5; }
+
+@media (min-width: 40rem) { .xp--systems .xp-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 64rem) {
+  .xp--systems { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  /* the drawing gives up height on a short screen, so the headline, the engine and the cards share it */
+  .xp--systems .xp-drawing { width: min(100%, max(25rem, (100svh - 32rem) * 688 / 600)); }
+  .xp--systems .xp-toggle { position: static; margin: 0 0 var(--space-1); }  /* above the drawing at every width: its labels are too long for the empty corner */
+  .xp--systems .xp-art { grid-row: 1; grid-column: 1; }
+  .xp--systems:has(> .loop-toggle) .xp-keys { margin-right: 0; }
+  .xp--systems > .loop-toggle { grid-row: 1; grid-column: 1; justify-self: start; align-self: end; z-index: 2; }  /* the drawing's empty lower left */
+  .xp--systems .xp-panel { border-color: var(--color-hud-line); background: var(--color-hud-fill); }
+}
+@media (max-width: 63.99rem) { .xp--systems .xp-panels { margin-top: var(--space-2); } }
+@media (max-width: 39.99rem) {  /* the switch: its labels wrap, clear of the pause button */
+  .xp--systems .xp-toggle { max-width: calc(100% - 3.5rem); text-align: left; line-height: 1.25; }
+  .xp--systems .xp-toggle > span:first-child { max-width: 4.5rem; }
+}
+@media (max-width: 47.99rem) { .xp--systems .xp-balloon text { font-size: 28px; } .xp--systems .xp-ball { r: 25px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .xp--systems .xp-part.is-on .xp-piston { animation: xp-piston 0.9s ease-in-out calc(var(--k) * -0.225s) 4; }
+  .xp--systems .xp-panel.is-on .sys-rows li { animation: xp-row 0.4s var(--ease) calc(0.15s + var(--r, 0) * 0.1s) backwards; }
+  .xp--systems .xp-panel.is-on .sys-line { animation: xp-trace 1s var(--ease-in-out) calc(0.4s + var(--r, 0) * 0.1s) backwards; }
+  .xp--systems .xp-panel.is-on .sys-grow { transform-origin: 0 50%; animation: engine-fill 0.9s var(--ease) 0.5s backwards; }
+  .sys-rows li:nth-child(2) { --r: 1; }
+  .sys-rows li:nth-child(3) { --r: 2; }
+  .sys-rows li:nth-child(4) { --r: 3; }
+}
+@keyframes xp-piston { 50% { transform: translateY(13px); } }
 @keyframes xp-row { from { opacity: 0; transform: translateY(0.5rem); } }
 
 /* Record that builds itself (.bu, /asset-record hero; partials/buildup-compressor.njk, buildup.js): beside the steps, a stage

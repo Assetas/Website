@@ -6,6 +6,7 @@ permalink: /index.html
 pageClass: page--spacious page--compact
 rail: true
 flow: true
+exploded: true
 cta:
   tint: true
   heading: "See operations, engineering, and compliance on one record."
@@ -15,103 +16,59 @@ cta:
     url: "/platform"
 ---
 {% from "partials/pop.njk" import pop %}
+{#- The hero: an engine and generator that come apart into the three systems in Assetas, the exploded record of /assets
+    on navy (.xp in main.css, exploded.js; the drawing's comment says which part belongs to which system). The switch
+    names the two states: together is the Assetas platform, apart is traditional enterprise architecture, a system for each job. Each system has a card under the drawing
+    and a panel beside it, one row a capability with a small drawing (.sys-viz, 96 x 36). data-xp-rejoin puts the
+    engine back together after the third system, then starts over. Sample data on a made-up unit, Engine E-4: the
+    emissions are illustrative tons a year against a made-up PTE, which are permit terms, so never label them RICE NESHAP
+    ZZZZ limits (those are concentrations). -#}
 <section class="hero hero--engine">
-  {#- Engine hero. img/assets/assets-photo-01.webp (1500 x 1012, WebP with alpha) is a generated illustration of a generator
-      set, not a client asset or product screen: mirrored so the machine is on the left, watermark cropped, its own
-      dashboard panels painted out and its blue backdrop keyed out, so the CSS background shows through (a one-off
-      script, not in the repo; a second one filled the holes the keying left and faded the base into the wireframe). The SVG below draws our panels in the image's
-      1800 x 1215 coordinates, each scaled 1.38 so its text shows at about 12px; the script that wrote it isn't in the repo either, so edit the markup by hand.
-      Panel values: fuel use follows PGEN.FuelUse.MCF.Monthly from telemetry-and-anomaly-detection.mp4 (August to October shown, 280.09–327.82 band),
-      but September is 182.4 (60% of the others) instead of the demo's 9.66; the daily inspection is
-      illustrative; the 1,500 hp engine's actual / PTE figures are made up (78, 52 and 65% of a made-up PTE). The panel
-      is labeled as permit limits, not a NESHAP: tons a year against PTE are permit terms, and RICE NESHAP ZZZZ limits
-      are concentrations, not annual tons.
-      Plays once on load in CSS (about 3.1 s), so no pause button; looping it again needs data-loop (WCAG 2.2.2).
-      It is the page's LCP, so phones get a smaller copy: assets-photo-01-850 and -1200 are resized from the 1500 with
-      `import-media.mjs --width <w> --alpha-quality 70`. Redo both whenever the 1500 changes. `sizes` follows
-      .engine-art (full width on phones, at most 54rem). -#}
-  <div class="engine-art">
-    <img fetchpriority="high" src="/static/img/assets/assets-photo-01.webp" srcset="/static/img/assets/assets-photo-01-850.webp 850w, /static/img/assets/assets-photo-01-1200.webp 1200w, /static/img/assets/assets-photo-01.webp 1500w" sizes="(min-width: 60rem) 54rem, 100vw" width="1500" height="1012" alt="A generator set drawn half as the machine and half as a blueprint wireframe, linked to dashboards above it: monthly fuel use with September flagged below its expected range, a daily inspection checking off, and cumulative NOx, SOx, and VOC emissions against the engine's potential to emit, each within its limit.">
-    <svg class="engine-links" viewBox="0 0 1800 1215" preserveAspectRatio="xMidYMid meet" font-size="21" aria-hidden="true" focusable="false">
-      <g class="engine-link-group" style="--d: 0.2s; --i: 0">
-        <path class="engine-link" pathLength="1" d="M326 596 V372 H420 V332"/>
-        <circle class="engine-node" cx="326" cy="596" r="8"/>
-      </g>
-      <g class="engine-link-group" style="--d: 0.4s; --i: 1">
-        <path class="engine-link" pathLength="1" d="M940 640 V332"/>
-        <circle class="engine-node" cx="940" cy="640" r="8"/>
-      </g>
-      <g class="engine-link-group" style="--d: 0.8s; --i: 3">
-        <path class="engine-link" pathLength="1" d="M1240 425 V332"/>
-        <circle class="engine-node" cx="1240" cy="425" r="8"/>
-      </g>
-      <g class="engine-panel" transform="translate(335 14) scale(1.38)" style="--d: 0.5s">
-        <rect class="engine-panel-box" width="300" height="230" rx="10"/>
-        <text class="engine-panel-tag" x="18" y="32" font-size="21">Fuel use, mcf a month</text>
-        <rect class="engine-band" x="22" y="73.5" width="256" height="17.2"/>
-        <line class="engine-axis" x1="22" y1="192" x2="278" y2="192"/>
-        <rect class="engine-bar" style="--b: 0" x="45" y="83.7" width="40" height="108.3" rx="3"/>
-        <text class="engine-panel-label" x="65" y="216" text-anchor="middle">Aug</text>
-        <rect class="engine-bar engine-bar--flag" style="--b: 1" x="130" y="126.1" width="40" height="65.9" rx="3"/>
-        <text class="engine-panel-label" x="150" y="216" text-anchor="middle">Sep</text>
-        <rect class="engine-bar" style="--b: 2" x="215" y="80.7" width="40" height="111.3" rx="3"/>
-        <text class="engine-panel-label" x="235" y="216" text-anchor="middle">Oct</text>
-      </g>
-      <g class="engine-panel" transform="translate(773 14) scale(1.38)" style="--d: 0.8s">
-        <rect class="engine-panel-box" width="300" height="230" rx="10"/>
-        <text class="engine-panel-tag" x="18" y="32" font-size="21">Daily inspection</text>
-        <g class="engine-check" style="--c: 0">
-          <circle class="engine-check-box" cx="34" cy="86.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 86.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="94">Load and output</text>
-        </g>
-        <g class="engine-check" style="--c: 1">
-          <circle class="engine-check-box" cx="34" cy="134.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 134.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="142">Temperatures</text>
-        </g>
-        <g class="engine-check" style="--c: 2">
-          <circle class="engine-check-box" cx="34" cy="182.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 182.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="190">Pressures</text>
-        </g>
-      </g>
-      <g class="engine-panel" transform="translate(1211 14) scale(1.38)" style="--d: 1.1s">
-        <rect class="engine-panel-box" width="300" height="230" rx="10"/>
-        <text class="engine-panel-tag" x="18" y="32" font-size="21">Actual / PTE, cumulative</text>
-        <text class="engine-panel-label" x="18" y="56" font-size="20">Permit limits, 1,500 hp</text>
-        <g class="engine-limit" style="--c: 0">
-          <circle class="engine-check-box" cx="34" cy="86.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 86.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="94">NOx</text>
-          <text class="engine-panel-label" x="282" y="94" font-size="20" text-anchor="end">11.3 / 14.5 tpy</text>
-          <rect class="engine-track" x="58" y="104" width="224" height="10" rx="5"/>
-          <rect class="engine-fill" x="58" y="104" width="174.6" height="10" rx="5"/>
-        </g>
-        <g class="engine-limit" style="--c: 1">
-          <circle class="engine-check-box" cx="34" cy="134.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 134.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="142">SOx</text>
-          <text class="engine-panel-label" x="282" y="142" font-size="20" text-anchor="end">0.21 / 0.40 tpy</text>
-          <rect class="engine-track" x="58" y="152" width="224" height="10" rx="5"/>
-          <rect class="engine-fill" x="58" y="152" width="117.6" height="10" rx="5"/>
-        </g>
-        <g class="engine-limit" style="--c: 2">
-          <circle class="engine-check-box" cx="34" cy="182.5" r="12"/>
-          <path class="engine-check-mark" pathLength="1" d="M28 182.5 l4.5 4.5 l8 -9"/>
-          <text class="engine-panel-text" x="58" y="190">VOC</text>
-          <text class="engine-panel-label" x="282" y="190" font-size="20" text-anchor="end">4.7 / 7.2 tpy</text>
-          <rect class="engine-track" x="58" y="200" width="224" height="10" rx="5"/>
-          <rect class="engine-fill" x="58" y="200" width="146.2" height="10" rx="5"/>
-        </g>
-      </g>
-    </svg>
-    {#- Phones: the panels' text would be about 5px, so three labels with the same marks stand in for them. -#}
-    <ul class="engine-chips" aria-hidden="true"><li class="engine-chip--flag">Fuel use</li><li>Inspections</li><li>Permit limits</li></ul>
-  </div>
   <div class="container">
-    <div class="hero-copy">
-      <h1 class="headline-run">Run your assets.<br> Prove your compliance. <span>One platform for operations, engineering, and compliance.</span></h1>
+    <h1 class="headline-run">Run your assets.<br> Prove your compliance. <span>One platform for operations, engineering, and compliance.</span></h1>
+    {%- set systems = [
+      { id: "assets", name: "Asset management", line: "Tracking, status, and performance.", text: "Know where every asset is and how it's running.", url: "/assets", link: "Explore asset management", rows: [
+        { name: "Tracking", text: "Engine E-4, Station 12, QR tagged", viz: '<path class="sys-ink" d="M58 2h12v12H58zM82 2h12v12H82zM58 26h12v8H58z"/><path class="sys-fill" d="M62 6h4v4h-4zM86 6h4v4h-4zM62 29h4v3h-4zM74 2h4v8h-4zM74 14h4v4h-4zM58 18h8v4h-8zM82 18h4v6h-4zM90 18h4v4h-4zM74 22h4v12h-4zM82 28h12v6H82z"/>' },
+        { name: "Status", text: "Running, 1 day down in the last 14", viz: '<path class="sys-fill" d="M0 6h5v24H0zM7 6h5v24H7zM14 6h5v24h-5zM21 6h5v24h-5zM28 6h5v24h-5zM35 6h5v24h-5zM42 6h5v24h-5zM49 6h5v24h-5zM63 6h5v24h-5zM70 6h5v24h-5zM77 6h5v24h-5zM84 6h5v24h-5zM91 6h5v24h-5z"/><path class="sys-flag" d="M56 18h5v12h-5z"/>' },
+        { name: "Performance", text: "78% load, inside its expected range", viz: '<path class="sys-band" d="M0 8h96v18H0z"/><path class="sys-line" pathLength="1" d="M0 20L10 17L20 22L30 15L40 18L50 12L60 17L70 13L80 16L90 12"/><circle class="sys-fill" cx="91" cy="12" r="4"/>' }
+      ] },
+      { id: "workforce", name: "Digital workforce", line: "Inspections, workflows, offline data, and SCADA.", text: "Crews and sensors work from the same record.", url: "/forms", link: "Explore digital inspections", rows: [
+        { name: "Digital inspections", text: "Daily round, 12 of 12 checks", viz: '<circle class="sys-fill" cx="13" cy="18" r="11"/><circle class="sys-fill" cx="48" cy="18" r="11"/><circle class="sys-fill" cx="83" cy="18" r="11"/><path class="sys-tick" d="M8 18.5l3.5 3.5L18.5 14M43 18.5l3.5 3.5L53.5 14M78 18.5l3.5 3.5L88.5 14"/>' },
+        { name: "Workflow automation", text: "Low oil pressure opens a work order", viz: '<path class="sys-line" pathLength="1" d="M20 18H76"/><path class="sys-flag" d="M11 8l11 20H0z"/><path class="sys-node" d="M37 7h22v22H37z"/><path class="sys-ink" d="M42 14h12M42 18h12M42 22h7"/><circle class="sys-node" cx="84" cy="18" r="11"/><circle class="sys-fill" cx="84" cy="14.5" r="3.2"/><path class="sys-fill" d="M78 24a6 5.5 0 0 1 12 0z"/>' },
+        { name: "Offline data", text: "Saved without signal, synced on return", viz: '<path class="sys-dots" d="M24 18H66"/><path class="sys-ink" d="M2 3h18v30H2zM8 29h6"/><path class="sys-node" d="M68 9v18c0 6 26 6 26 0V9"/><path class="sys-ink" d="M68 18c0 6 26 6 26 0"/><ellipse class="sys-node" cx="81" cy="9" rx="13" ry="4.5"/><path class="sys-fill" d="M41 12l9 6-9 6z"/>' },
+        { name: "SCADA", text: "Oil pressure 38 psi, below its range", viz: '<path class="sys-band" d="M0 4h96v16H0z"/><path class="sys-line" pathLength="1" d="M0 12L12 10L24 14L36 9L48 13L60 11L72 17L90 29"/><circle class="sys-flag" cx="90" cy="29" r="5"/>' }
+      ] },
+      { id: "environment", name: "Environmental management", line: "Permits, emissions, and agency reporting.", text: "Permit limits and reports, from the engine's own data.", url: "/compliance", link: "Explore environmental compliance", rows: [
+        { name: "Permits & regulations", text: "Title V and 40 CFR 63 subpart ZZZZ", viz: '<path class="sys-ink" d="M66 2h20l8 8v24H66zM86 2v8h8M71 16h17M71 22h17"/><circle class="sys-fill" cx="68" cy="27" r="8"/><path class="sys-tick" d="M64.4 27.4l2.6 2.6 5-5.8"/>' },
+        { name: "Emissions", text: "NOx 11.3 of 14.5 tpy, VOC 4.7 of 7.2", viz: '<path class="sys-band" d="M0 7h96v8H0zM0 22h96v8H0z"/><path class="sys-fill sys-grow" d="M0 7h74.8v8H0z"/><path class="sys-fill sys-grow" d="M0 22h62.7v8H0z"/>' },
+        { name: "Agency reporting", text: "Title V semiannual report, ready to sign", viz: '<path class="sys-ink" d="M44 2h28v32H44zM49 9h18M49 14h18M49 19h11"/><path class="sys-line" pathLength="1" d="M49 28c3-5 5-5 5 0s3 2 5-1 4 1 8 0"/><path class="sys-fill" d="M78 15h9v-5l9 8-9 8v-5h-9z"/>' }
+      ] }
+    ] %}
+    <div class="xp xp--systems" data-loop data-xp-rejoin>
+      <svg class="xp-wire" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle r="6"/></svg>
+      <div class="xp-art">
+        <button class="xp-toggle" type="button" role="switch" aria-checked="true"><span aria-hidden="true">Assetas platform</span><i aria-hidden="true"></i><span>Traditional enterprise architecture</span></button>
+        {% include "partials/exploded-engine.njk" %}
+      </div>
+      <div class="xp-keys" role="tablist" aria-label="The three systems in Assetas">
+        {%- for s in systems %}
+        <button class="xp-key{% if loop.first %} is-on{% endif %}" type="button" role="tab" id="xp-key-{{ s.id }}" aria-controls="xp-{{ s.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><b aria-hidden="true">{{ loop.index }}</b><span>{{ s.name }} <small>{{ s.line }}</small></span></button>
+        {%- endfor %}
+      </div>
+      <div class="xp-panels">
+        {%- for s in systems %}
+        <div class="xp-panel{% if loop.first %} is-on{% endif %}" role="tabpanel" id="xp-{{ s.id }}" aria-labelledby="xp-key-{{ s.id }}" tabindex="0">
+          <h2>{{ s.name }}</h2>
+          <p>{{ s.text }}</p>
+          <ul class="sys-rows">
+            {%- for row in s.rows %}
+            <li><div><h3>{{ row.name }}</h3><p data-nosnippet>{{ row.text }}</p></div><svg class="sys-viz" viewBox="0 0 96 36" aria-hidden="true" focusable="false">{{ row.viz | safe }}</svg></li>
+            {%- endfor %}
+          </ul>
+          <a class="text-action" href="{{ s.url }}">{{ s.link }}</a>
+        </div>
+        {%- endfor %}
+      </div>
     </div>
     <ul class="hero-industries">
       <li><a href="/oilandgas">Oil &amp; Gas</a></li>

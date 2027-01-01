@@ -1,12 +1,14 @@
-/* Exploded record (/assets hero): an exploded drawing whose numbered parts each open one section of the asset
-   record. Loaded only on pages with `exploded: true`.
+/* Exploded record (/assets and home heroes): an exploded drawing whose numbered parts each open one panel: a section of
+   the asset record on /assets, one of the three systems on home. Loaded only on pages with `exploded: true`.
    Markup contract, inside a .xp:
-   - the drawing (partials/exploded-compressor.njk): .xp-part and .xp-balloon groups that carry data-part="1" to "6";
+   - the drawing (partials/exploded-compressor.njk): .xp-part and .xp-balloon groups that carry data-part="1" and
+     up. Several parts can share a number (partials/exploded-engine.njk), with one balloon between them;
    - .xp-toggle, the switch (role="switch") that puts the machine together and takes it apart: on is apart;
    - .xp-keys (role="tablist") with one button.xp-key per part, and .xp-panels with one .xp-panel per key, in order;
    - svg.xp-wire holding one path and one circle: the line from the chosen balloon to its panel.
-   The drawing comes apart once by itself, in CSS. Then the six parts take turns: a bar fills along the chosen key
-   (xp-turn in main.css), and when it is full the next part opens, back to the first after the last. The .xp takes
+   The drawing comes apart once by itself, in CSS. Then the numbers take turns: a bar fills along the chosen key
+   (xp-turn in main.css), and when it is full the next part opens, back to the first after the last. With data-xp-rejoin the
+   machine first goes back together for a moment (.is-resting, timed by xp-rest in main.css). The .xp takes
    data-loop, so menu.js adds the pause button, and without that button nothing turns. The bar holds while the
    pointer is over the drawing, the keys, or the panel, while the keyboard is in them, while the machine is together,
    when paused, and when the drawing is out of view (.is-away). Where there is no hover, choosing a part pauses it.
@@ -71,6 +73,7 @@
     }
 
     function together(on) {
+      xp.classList.remove("is-resting");
       xp.classList.toggle("is-together", on);
       toggle.setAttribute("aria-checked", String(!on));
       if (on) {
@@ -103,7 +106,12 @@
     });
     toggle.addEventListener("click", function () { together(!xp.classList.contains("is-together")); });
     xp.addEventListener("animationend", function (event) {
-      if (event.animationName === "xp-turn") show((current + 1) % keys.length);
+      if (event.animationName === "xp-rest") show(0);
+      if (event.animationName !== "xp-turn") return;
+      if (current === keys.length - 1 && xp.hasAttribute("data-xp-rejoin")) {
+        together(true);
+        xp.classList.add("is-resting");
+      } else show((current + 1) % keys.length);
     });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(function (entries) {
