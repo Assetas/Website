@@ -8,6 +8,7 @@
 .site-footer :focus-visible,
 .dark-band :focus-visible,
 .section--dark :focus-visible,
+.statement-panel--navy :focus-visible,
 .statement :focus-visible { outline-color: var(--color-focus-on-dark); }
 .dark-band .eyebrow, .section--dark .eyebrow { color: var(--color-accent-on-dark); }
 *, *::before, *::after { box-sizing: border-box; }
@@ -1368,16 +1369,15 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
 .contact-list a.text-action { padding-block: 0; font-weight: inherit; }  /* the sign-in link: the site's chevron, at the list's weight */
 
 /* Closing call-to-action band: back to the blue block (navy with --dark) */
-.cta-band { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: var(--space-5); border-top: 4px solid var(--color-amber); color: var(--color-on-fill); background: radial-gradient(50rem 24rem at 100% 100%, var(--color-brand-shade), transparent 70%), var(--color-brand-muted); }
+.cta-band { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: var(--space-5); color: var(--color-on-fill); background: radial-gradient(50rem 24rem at 100% 100%, var(--color-brand-shade), transparent 70%), var(--color-brand-muted); }
 .cta-band.cta-band--deep { background-color: color-mix(in srgb, var(--color-brand-muted), var(--color-dark) 28%); }  /* --deep (cta.deep, /data-integration): the steel blue a little darker. White text 8:1 or more */
-.cta-band.cta-band--no-bar { border-top: 0; }  /* --no-bar (cta.bar: false, /assets): no amber bar along the top */
 /* --tint (cta.tint, home and /assets): a dark tinted gradient, a brand blue glow at the top left over steel blue deepened with navy,
    the whole band fading to the footer's own navy at its bottom edge, so the two meet without a seam. */
 .cta-band.cta-band--tint {
   background:
     linear-gradient(180deg, transparent 0%, var(--color-dark) 100%),
-    radial-gradient(70rem 36rem at 0% 0%, color-mix(in srgb, var(--color-brand-deep) 70%, transparent), transparent 75%),
-    color-mix(in srgb, var(--color-brand-muted) 55%, var(--color-dark));
+    radial-gradient(70rem 36rem at 0% 0%, color-mix(in srgb, var(--color-brand-deep) 58%, transparent), transparent 75%),
+    color-mix(in srgb, var(--color-brand-muted) 38%, var(--color-dark));
 }
 .cta-band::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
@@ -1386,6 +1386,7 @@ main { background: var(--color-bg); overflow: hidden; overflow: clip; }  /* clip
   -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%); mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%);
 }
 .cta-band h2 { max-width: 50rem; margin-inline: auto; color: var(--color-on-fill); }
+.cta-band.cta-band--tint h2 { width: fit-content; max-width: 56rem; padding-bottom: 0.08em; font-size: var(--text-run-home); font-weight: 500; line-height: 1.1; background: var(--fill-headline); -webkit-background-clip: text; background-clip: text; color: transparent; }  /* --tint: set like the home headline (.hero--engine h1) */
 .cta-band .lead { max-width: 50rem; margin-inline: auto; }
 .cta-band .eyebrow { color: var(--color-on-fill); }
 .cta-band .button { min-width: 14rem; margin-top: var(--space-3); }
@@ -1466,11 +1467,16 @@ main > .cta-band:last-child:not(.cta-band--ribbon, .cta-band--streams, .cta-band
   -webkit-mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
 }
-/* --tint: the same two pools, and the grid fades out before the band's bottom edge, since that edge blends into the footer */
+/* --tint: the home hero's grid instead (.hero--engine::before): its faint gray lines, its cells, and its two pools, faded
+   at the top and right edges, with the pools taller and the top fade shorter to suit a band half the height. It fades out before the band's bottom edge, since that edge blends into the
+   footer, and well before the lower right corner, where the logo stands alone, without its construction lines. */
 main > .cta-band.cta-band--tint:last-child::before {
-  mask-image: linear-gradient(#000 45%, transparent 96%), radial-gradient(ellipse 80% 90% at 50% 50%, #000 20%, transparent 80%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
-  mask-composite: intersect, add, add;
+  --color-grid: var(--color-grid-gray); --color-grid-fine: var(--color-grid-gray-fine);
+  background-size: var(--grid-major) var(--grid-major), var(--grid-major) var(--grid-major), var(--grid-minor) var(--grid-minor), var(--grid-minor) var(--grid-minor);
+  mask-image: radial-gradient(ellipse 62% 105% at 100% 100%, transparent 45%, #000), linear-gradient(#000 60%, transparent 98%), linear-gradient(transparent, #000 5rem), linear-gradient(270deg, transparent, #000 min(14rem, 30%)), radial-gradient(ellipse 60% 80% at 34% 46%, #000 45%, transparent 95%), radial-gradient(ellipse 60% 75% at 92% 12%, #000 40%, transparent 95%);
+  mask-composite: intersect, intersect, intersect, intersect, add, add;
 }
+main:has(> .cta-band--tint:last-child) + .site-footer .alpha-logo-guides { display: none; }
 main > .cta-band--grid:last-child::before {
   -webkit-mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
   mask-image: radial-gradient(ellipse 42% 60% at 74% 46%, #000, transparent 75%), radial-gradient(circle var(--alpha-w) at calc(100% - var(--alpha-right) - var(--alpha-w) / 2) calc(100% + var(--alpha-w) / 6), #000 25%, transparent 100%);
@@ -2179,7 +2185,7 @@ main > .cta-band--grid:last-child::after {
 /* --ribbon (cta-band, /ai): the closing band on white with a band of brand color behind it, its gradient drifting
    like the desk ribbon: a tall band whose ribbon rises from low on the left to above the middle on the right, under a narrower head. It drifts
    only with the pause button (data-loop). */
-.cta-band.cta-band--ribbon { border-top: 0; padding-block: var(--space-section-lg) calc(var(--space-section-lg) * 3.5); color: var(--color-body); background: var(--color-bg); }
+.cta-band.cta-band--ribbon { padding-block: var(--space-section-lg) calc(var(--space-section-lg) * 3.5); color: var(--color-body); background: var(--color-bg); }
 .cta-band--ribbon::before { display: none; }
 .cta-band--ribbon::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -2339,12 +2345,12 @@ main > .cta-band--grid:last-child::after {
   padding-block: calc(var(--space-4) + var(--space-3)) calc(var(--space-5) + var(--space-4) + var(--flow-overlap, var(--space-overlap)));
 }
 .hero--engine::before {
-  --color-grid: color-mix(in srgb, var(--color-border) 16%, transparent); --color-grid-fine: color-mix(in srgb, var(--color-border) 7%, transparent);  /* faint gray lines */
+  --color-grid: var(--color-grid-gray); --color-grid-fine: var(--color-grid-gray-fine);  /* the tinted closing band (.cta-band--tint) repeats this grid: change both */
   -webkit-mask-image: linear-gradient(transparent, #000 11rem), linear-gradient(270deg, transparent, #000 min(14rem, 30%)), radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%), radial-gradient(ellipse 60% 48% at 92% 8%, #000 35%, transparent 90%);
   mask-image: linear-gradient(transparent, #000 11rem), linear-gradient(270deg, transparent, #000 min(14rem, 30%)), radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%), radial-gradient(ellipse 60% 48% at 92% 8%, #000 35%, transparent 90%);
   -webkit-mask-composite: source-in, source-in, source-over, source-over; mask-composite: intersect, intersect, add, add;  /* the two pools together, faded out at the top and right edges */
 }
-.hero--engine h1.headline-run { max-width: none; margin-bottom: var(--space-4); font-size: var(--text-run-home); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; }  /* two lines across the page, so the three cards stay near the first screen */
+.hero--engine h1.headline-run { max-width: none; margin-bottom: calc(var(--space-4) - 0.08em); font-size: var(--text-run-home); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; width: fit-content; padding-bottom: 0.08em; background: var(--fill-headline); -webkit-background-clip: text; background-clip: text; color: transparent; }  /* two lines across the page, so the three cards stay near the first screen */
 @media (min-width: 64rem) { .hero--engine h1 br:first-of-type { display: none; } }  /* three statements: a line each, or the first two on one line beside the panel */
 
 /* Glass dashboard panels and their marks, drawn in SVG (.hud-panels, /emissions hero): a bar chart and a checklist */
@@ -3762,6 +3768,21 @@ main > .cta-band--grid.is-bending::before, main > .cta-band--grid.is-bending::af
 @media (min-width: 48rem) { .statement-panel { padding: calc(var(--space-5) * 1.2) var(--space-5); } }
 @media (max-width: 47.99rem) { .statement-panel::after { right: -4rem; bottom: -5rem; width: 18rem; } }  /* smaller on phones, clear of most of the text */
 .statement-panel:has(.statement-facts, .rule-flow, table)::after { opacity: 0.45; }  /* fainter where a column of text runs over it */
+/* --navy (home's data foundation): the home hero's field on the panel: deep navy, a brand blue spotlight, and a cyan haze
+   at the upper right, without the grid, so the logo in the corner stands alone. The text takes the light colors: white 10:1
+   or more, the softer text 6:1 or more */
+.statement-panel.statement-panel--navy {
+  border-color: var(--color-dark); color: var(--color-on-dark);
+  background:
+    radial-gradient(44rem 26rem at 30% 60%, color-mix(in srgb, var(--color-brand) 42%, transparent), transparent 70%),
+    radial-gradient(30rem 22rem at 90% 10%, color-mix(in srgb, var(--color-hud-link) 14%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
+}
+.statement-panel--navy::after { background: var(--color-on-fill-tint); }
+.statement-panel--navy :is(.statement-panel-title, .statement-facts h3, .text-action) { color: var(--color-on-fill); }
+.statement-panel--navy .statement-panel-title span { color: var(--color-on-dark); }
+.statement-panel--navy .statement-facts li { border-top-color: var(--color-on-fill-line); }
+.statement-panel--navy .statement-facts p { color: var(--color-on-dark); }
 /* Band (/pricing): the panel as a whole section, edge to edge with square corners, its content in the .container
    inside it; it keeps the panel's taller padding top and bottom and counts as the page's one gray band. */
 .statement-panel--band, .statement-panel--band.section { border-inline: 0; border-radius: 0; padding-inline: 0; }

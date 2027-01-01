@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Operations Management & Compliance Software | Assetas"
-description: "Operations management, digital inspections, and regulatory compliance on one data model, from field capture to the filed report, with a complete audit trail."
+description: "Asset management, digital inspections, and environmental compliance in one system, from field capture to the filed report, with a complete audit trail."
 permalink: /index.html
 pageClass: page--spacious page--compact
 rail: true
@@ -9,8 +9,8 @@ flow: true
 exploded: true
 cta:
   tint: true
-  heading: "See operations, engineering, and compliance on one record."
-  text: "Thirty minutes on your assets, your rules, and the results you need."
+  heading: "See all three systems in one."
+  text: "Thirty minutes on your assets, your workforce, and your compliance."
   second:
     button: "See the platform"
     url: "/platform"
@@ -32,7 +32,7 @@ cta:
         { name: "Status", text: "Running, 1 day down in the last 14", viz: '<path class="sys-fill" d="M0 6h5v24H0zM7 6h5v24H7zM14 6h5v24h-5zM21 6h5v24h-5zM28 6h5v24h-5zM35 6h5v24h-5zM42 6h5v24h-5zM49 6h5v24h-5zM63 6h5v24h-5zM70 6h5v24h-5zM77 6h5v24h-5zM84 6h5v24h-5zM91 6h5v24h-5z"/><path class="sys-flag" d="M56 18h5v12h-5z"/>' },
         { name: "Performance", text: "78% load, inside its expected range", viz: '<path class="sys-band" d="M0 8h96v18H0z"/><path class="sys-line" pathLength="1" d="M0 20L10 17L20 22L30 15L40 18L50 12L60 17L70 13L80 16L90 12"/><circle class="sys-fill" cx="91" cy="12" r="4"/>' }
       ] },
-      { id: "workforce", name: "Digital workforce", line: "Inspections, workflows, and offline data.", text: "Crews and sensors work from the same record.", url: "/forms", link: "Explore digital inspections", rows: [
+      { id: "workforce", name: "Digital workforce", line: "Inspections, workflows, and offline data.", text: "Crews and the office work from the same record.", url: "/forms", link: "Explore digital inspections", rows: [
         { name: "Digital inspections", text: "Daily round, 12 of 12 checks", viz: '<circle class="sys-fill" cx="13" cy="18" r="11"/><circle class="sys-fill" cx="48" cy="18" r="11"/><circle class="sys-fill" cx="83" cy="18" r="11"/><path class="sys-tick" d="M8 18.5l3.5 3.5L18.5 14M43 18.5l3.5 3.5L53.5 14M78 18.5l3.5 3.5L88.5 14"/>' },
         { name: "Workflow automation", text: "Low oil pressure opens a work order", viz: '<path class="sys-line" pathLength="1" d="M20 18H76"/><path class="sys-flag" d="M11 8l11 20H0z"/><path class="sys-node" d="M37 7h22v22H37z"/><path class="sys-ink" d="M42 14h12M42 18h12M42 22h7"/><circle class="sys-node" cx="84" cy="18" r="11"/><circle class="sys-fill" cx="84" cy="14.5" r="3.2"/><path class="sys-fill" d="M78 24a6 5.5 0 0 1 12 0z"/>' },
         { name: "Offline data", text: "Saved without signal, synced on return", viz: '<path class="sys-dots" d="M24 18H66"/><path class="sys-ink" d="M2 3h18v30H2zM8 29h6"/><path class="sys-node" d="M68 9v18c0 6 26 6 26 0V9"/><path class="sys-ink" d="M68 18c0 6 26 6 26 0"/><ellipse class="sys-node" cx="81" cy="9" rx="13" ry="4.5"/><path class="sys-fill" d="M41 12l9 6-9 6z"/>' }
@@ -72,11 +72,11 @@ cta:
 
 <section class="flow-section">
   <div class="container">
-    {#- A product film in five chapters (six scenes), played by flow.js: Real-time data (the Foreman dashboard on a
+    {#- A product film in five chapters (six scenes), played by flow.js: Live data (the Foreman dashboard on a
         laptop; a click on the gas chart opens the chart recording, which plays from its data-start in seconds, where
-        the chart loads), Compliance (a Title V permit,
-        then the compliance item that tracks its requirements), People (My Tasks, then the LDAR work order it opens, then that work order in Trek on an iPad, sliding in over it with lines between the matching fields),
-        then Find the asset and Fill the form. Every time is in milliseconds from the
+        the chart loads), Permit limits (a Title V permit,
+        then the compliance item that tracks its requirements), Work orders (My Tasks, then the LDAR work order it opens, then that work order in Trek on an iPad, sliding in over it with lines between the matching fields),
+        then Asset records and Field forms. Every time is in milliseconds from the
         start of the loop: data-at shows an element, data-off hides it, a .flow-pointer glides to each "ms:x,y" stop in
         its data-path (x and y in % of the window or laptop; "!" clicks), .flow-typed types its word from data-at, and
         the chart video plays once from its data-at. Each chapter button's data-chapter is the index of its first scene. The
@@ -188,11 +188,11 @@ cta:
 
       </div>
       <ol class="flow-chapters" aria-label="Film chapters">
-        <li><button type="button" data-chapter="0">Real-time data</button></li>
-        <li><button type="button" data-chapter="2">Compliance</button></li>
-        <li><button type="button" data-chapter="3">People</button></li>
-        <li><button type="button" data-chapter="4">Find the asset</button></li>
-        <li><button type="button" data-chapter="5">Fill the form</button></li>
+        <li><button type="button" data-chapter="0">Live data</button></li>
+        <li><button type="button" data-chapter="2">Permit limits</button></li>
+        <li><button type="button" data-chapter="3">Work orders</button></li>
+        <li><button type="button" data-chapter="4">Asset records</button></li>
+        <li><button type="button" data-chapter="5">Field forms</button></li>
       </ol>
     </div>
   </div>
@@ -200,15 +200,15 @@ cta:
 
 <section class="section" id="why">
   <div class="container">
-    {#- Why Assetas: the three teams the site speaks to (voice.md, Reader), each in the same three steps: the asset, its information, then the intelligence for its own work. The link sits under each run, outside its paragraph. /platform and /industry open with the
+    {#- Why Assetas: the three teams the site speaks to (voice.md, Reader), tied to the hero's three systems in the head, each with what it can know from the record. The link sits under each run, outside its paragraph. /platform and /industry open with the
         same problem in their own words. -#}
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Three teams, three different needs. <span>One asset record that all three keep current.</span></h2>
+      <h2 class="headline-run">Three teams, three different needs. <span>Three systems in one, on the same asset record.</span></h2>
     </div>
     <ul class="feature-runs feature-runs--thirds">
-      <li><h3>Operations</h3><p>See an asset's history, open work, and out-of-range readings.</p><a class="text-action" href="/trek">See Trek</a></li>
-      <li><h3>Engineering</h3><p>See its condition and failures. Rank what to repair first.</p><a class="text-action" href="/capital-planning">See Capital Planning</a></li>
-      <li><h3>Compliance</h3><p>See its permits, inspections, and emissions against each limit.</p><a class="text-action" href="/compliance">See Compliance</a></li>
+      <li><h3>Operations</h3><p>Know what's running, what's overdue, and what's out of range.</p><a class="text-action" href="/trek">See Trek</a></li>
+      <li><h3>Engineering</h3><p>Know what's failing, why, and what to repair first.</p><a class="text-action" href="/capital-planning">See Capital Planning</a></li>
+      <li><h3>Compliance</h3><p>Know where you stand on every permit, inspection, and limit.</p><a class="text-action" href="/compliance">See Compliance</a></li>
     </ul>
   </div>
 </section>
@@ -224,7 +224,7 @@ cta:
     <div class="rail rail--cases rail--uses" role="group" aria-label="Key features of Assetas">
       <div class="rail-cases-head">
         <div class="section-head section-head--run section-head--flush">
-          <h2 class="headline-run">Digital tools for the field and the office: <span>less downtime, clearer communication, better data.</span></h2>
+          <h2 class="headline-run">Digital tools for the field and the office. <span>Less downtime, clearer communication, better data.</span></h2>
           <p class="chapter-links"><a class="text-action" href="/platform">Explore the platform</a></p>
         </div>
         <div class="rail-controls">
@@ -384,24 +384,6 @@ cta:
 
 {% include "partials/proof-band.njk" %}
 
-<section class="section" id="foundation">
-  <div class="container">
-    {#- The data foundation (.statement-panel): the proof band above is the value now, this is the value later. Three
-        facts: what feeds the record, what AI does with it, and what the owner can take from it. They repeat /api and
-        /data-integration (each system keeps the facts it owns; external IDs; open export on every plan) and /ai (what
-        the Assistants do, with their sources); keep them in step. -#}
-    <div class="statement-panel">
-      <h2 class="headline-run statement-panel-title">The data foundation for operations and AI. <span>AI works best on a complete record.</span></h2>
-      <ul class="statement-facts">
-        <li><h3>Connected to your systems</h3><p>SCADA, historians, ERP, and GIS feed one record.</p></li>
-        <li><h3>Ready for Applied AI</h3><p>AI flags anomalies and reads permits. A person makes the call.</p></li>
-        <li><h3>Yours to build on</h3><p>An open API, your own IDs, and export in open formats.</p></li>
-      </ul>
-      <p class="chapter-links statement-panel-link"><a class="text-action" href="/ai">See Applied AI</a><a class="text-action" href="/data-integration">See Data Integration</a></p>
-    </div>
-  </div>
-</section>
-
 <section class="section">
   <div class="container">
     {#- After Stripe's customer quote: one centered quote per slide (large gray type, the name in bold, then the
@@ -455,23 +437,24 @@ cta:
         The open one shows its icon, its line, a "See" button at the right, a wide photo and three highlights; a closed
         one shows a thumbnail of its photo and a + toggle. The four are a chosen set with names of their own: LDAR and
         Reliability Engineering are Leak Detection & Repair and Reliability in the Programs menu. Every highlight repeats a figure or a line from the program's
-        own page (/ldar, /reliability, /ghg, /moc, or /programs); keep them in step. The photos are stand-ins already used on the site, not client sites. -#}
+        own page (/ldar, /reliability, /ghg, /moc, or /programs); keep them in step. The pictures are stand-ins, not client sites: photos
+        from the site turned half into a drawing (tools/digitize.mjs), all 1600 wide. `photo` is the path without the size and extension, for the smaller copies. -#}
     {%- set programStories = [
       { slug: "ldar", name: "LDAR", line: "Every survey round dispatched, every repair on the clock.", icon: "menu/ldar.svg",
-        photo: "/static/img/ldar/ldar-photo-01.webp", w: 1200, h: 800,
-        alt: "A steel pipe rack carrying process lines between units.",
+        photo: "/static/img/digitized/digitized-photo-11", h: 1067,
+        alt: "A steel pipe rack carrying process lines between units, its right half traced as a yellow line drawing.",
         facts: [["45%", "less time tracking LDAR and AVO leaks at Laramie Energy"], ["25+", "federal and state LDAR rules on the Assetas rule map"], ["Repair clocks", "for first attempt and final repair, with Delay of Repair history"]] },
       { slug: "reliability", name: "Reliability Engineering", line: "Every failure on the record, every task with a reason.", icon: "menu/reliability.svg",
-        photo: "/static/img/assets/assets-photo-02-1200.webp", w: 1200, h: 675,
-        alt: "A turbine rotor with its casing open on a shop floor.",
+        photo: "/static/img/digitized/digitized-photo-12", h: 900,
+        alt: "A turbine rotor with its casing open on a shop floor, its right half traced as a yellow line drawing.",
         facts: [["77% to 92%", "of failures were random, not age-related, across three studies in NASA's maintenance guide"], ["Coded in the field", "component, failure, and cause picked in Trek, even offline"], ["MTBF", "by asset or by model, from the dates on corrective work orders"]] },
       { slug: "ghg", name: "GHG Reporting", line: "Subpart W calculated the month each event happens.", icon: "menu/ghg.svg",
-        photo: "/static/img/ghg/ghg-photo-01.webp", w: 1200, h: 627,
-        alt: "Exhaust stacks and process units at a gas plant at dusk.",
+        photo: "/static/img/digitized/digitized-photo-13", h: 840,
+        alt: "Exhaust stacks and process units at a gas plant at dusk, the right half traced as a yellow line drawing.",
         facts: [["120", "calculation formulas and variations in subpart W"], ["500", "calculation input types across client projects"], ["Every event", "liquids unloading, blowdowns, completions, and flares, each with its equation and inputs"]] },
       { slug: "moc", name: "Management of Change", line: "Every change approved before it's made.", icon: "menu/moc.svg",
-        photo: "/static/img/moc/moc-photo-02.webp", w: 1200, h: 750,
-        alt: "Process units, columns, and stacks at a refinery under a clear sky.",
+        photo: "/static/img/digitized/digitized-photo-14", h: 1000,
+        alt: "Process units, columns, and stacks at a refinery under a cloudy sky, the right half traced as a yellow line drawing.",
         facts: [["Mapped to the rule", "each question on the form, to 29 CFR 1910.119(l) and 40 CFR 68.75"], ["Approvals routed", "one after another or all at once, with each sign-off timestamped"], ["Locked on close", "with the final P&IDs, SOPs, and effective date on file"]] }
     ] %}
     <div class="section-head section-head--run">
@@ -482,7 +465,7 @@ cta:
       <details class="program-story" name="program-stories"{% if loop.first %} open{% endif %}>
         <summary>
           <span class="program-story-mark" aria-hidden="true">
-            <img class="program-story-thumb" src="{{ p.photo }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" alt="">
+            <img class="program-story-thumb" src="{{ p.photo }}-800.webp" width="1600" height="{{ p.h }}" loading="lazy" alt="">
             <span class="rail-card-glyph" style="--icon: url({{ ('/static/img/icons/' + p.icon) | url }})"></span>
           </span>
           <h3 class="program-story-title"><b>{{ p.name }}.</b> {{ p.line }}</h3>
@@ -490,7 +473,7 @@ cta:
         </summary>
         <div class="program-story-body">
           <a class="program-story-go" href="/{{ p.slug }}">See {{ p.name }}</a>
-          <img class="program-story-photo" src="{{ p.photo }}" width="{{ p.w }}" height="{{ p.h }}" loading="lazy" alt="{{ p.alt }}">
+          <img class="program-story-photo" src="{{ p.photo }}.webp" srcset="{{ p.photo }}-800.webp 800w, {{ p.photo }}-1200.webp 1200w, {{ p.photo }}.webp 1600w" sizes="(max-width: 88rem) calc(100vw - 3rem), 1328px" width="1600" height="{{ p.h }}" loading="lazy" alt="{{ p.alt }}">
           <ul class="program-story-facts">
             {%- for fact in p.facts %}
             <li><b>{{ fact[0] }}</b> {{ fact[1] }}</li>
@@ -501,6 +484,24 @@ cta:
       {%- endfor %}
     </div>
     <p class="chapter-links"><a class="text-action" href="/programs">See all programs</a></p>
+  </div>
+</section>
+
+<section class="section" id="foundation">
+  <div class="container">
+    {#- The data foundation (.statement-panel--navy, on the hero's dark blue): the proof, stories, and programs above are the value now, this is the value later. Three
+        facts: what feeds the record, what AI does with it, and what the owner can take from it. They repeat /api and
+        /data-integration (each system keeps the facts it owns; external IDs; open export on every plan) and /ai (what
+        the Assistants do, with their sources); keep them in step. -#}
+    <div class="statement-panel statement-panel--navy">
+      <h2 class="headline-run statement-panel-title">The data foundation for operations and AI. <span>AI works best on a complete record.</span></h2>
+      <ul class="statement-facts">
+        <li><h3>Connected to your systems</h3><p>SCADA, historians, ERP, and GIS feed one record.</p></li>
+        <li><h3>Ready for Applied AI</h3><p>AI flags anomalies and reads permits. A person makes the call.</p></li>
+        <li><h3>Yours to build on</h3><p>An open API, your own IDs, and export in open formats.</p></li>
+      </ul>
+      <p class="chapter-links statement-panel-link"><a class="text-action" href="/ai">See Applied AI</a><a class="text-action" href="/data-integration">See Data Integration</a></p>
+    </div>
   </div>
 </section>
 
@@ -535,11 +536,12 @@ cta:
   </div>
 </section>
 
-{#- Pricing teaser: /pricing's own tier cards (partials/price-cards.njk), on white as there. -#}
+{#- Pricing teaser: /pricing's own tier cards (partials/price-cards.njk), on white as there. The head repeats /pricing's
+    "Enterprise replaces three systems with one license.": change both together. -#}
 <section class="section">
   <div class="container">
     <div class="section-head section-head--run">
-      <h2 class="headline-run">Every plan starts with the same record. <span>One data model, audit trail, encryption, and export.</span></h2>
+      <h2 class="headline-run">Every plan starts with the same record. <span>Enterprise runs all three systems on one license.</span></h2>
     </div>
     {% set priceSwipe = true %}{% include "partials/price-cards.njk" %}
     <p class="chapter-links"><a class="text-action" href="/pricing">See pricing</a></p>

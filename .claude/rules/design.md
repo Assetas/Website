@@ -23,7 +23,7 @@ A new page takes the system of its menu group. Start from the model page.
 
 In all four:
 - `pageClass: page--spacious`. White sections, with at most one light gray band. A page past about 12 phone screens adds `page--compact`, which shortens it on phones only: card stacks swipe sideways with small arrows above them, maps and figures close up, and long tables open with a button.
-- Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead (`/careers` has one line on what we build, for readers new to us). Heroes share one type size (home is larger and lighter, `--text-run-home`) and have no call-to-action button.
+- Every hero H1 and section head is a `.headline-run` (`voice.md`, Patterns), with no eyebrow or separate lead (`/careers` has one line on what we build, for readers new to us). Heroes share one type size (home is larger and lighter, `--text-run-home`, and filled with `--fill-headline`) and have no call-to-action button.
 - Tags, chips, status labels, and buttons are rounded rectangles (`--radius-sm`), never pills. `--radius-round` is for round icon buttons and thin bars.
 - The page ends with `partials/cta-band.njk` and its own `cta.heading` and `cta.text`, except `/contact` (its form), `/about` (its game), and `/careers` (its note).
 
@@ -34,7 +34,7 @@ Outside the menus: `/privacy` and `/terms` take the white hero and no closing ba
 ## Components
 
 - **Shared styles:** change a component in `main.css`, never per page. Take every color, font, size, and spacing value from `tokens.css`; if the scale lacks a value, add a token.
-- **Color:** white pages, navy header, dark bands and footer, steel blue closing band (on home and `/assets`, `cta.tint` fades it into the footer). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
+- **Color:** white pages, navy header, dark bands and footer, steel blue closing band (on home and `/assets`, `cta.tint` fades it into the footer and sets its heading like the home headline). Amber is the action color on navy and blue, never text on white. Small blue text uses `--color-accent-text`.
 - **Amber:** under 5% of a page, always solid, placed where the eye should go: the demo button, the ticks, and the arrows on single tiles (`/compliance`, `/industry`, `/resources`). The round arrows in a card rail are light gray (`--color-mist`) with a navy arrow, and brand blue on hover. Never a light amber fill behind a block: it reads too bright.
 - **The block to remember:** one per page at most, light gray (`--color-panel`) with the hairline: `.tint-panel` on a list, or a tinted card. On a gray band it is white.
 - **Borders:** every card, panel, and frame has the same 1px `--color-border` hairline. `--color-divider` is for rows inside a card or table. Cards and buttons are flat: shadows are only for the menu, the scrolled header, the cookie prompt, the phone's floating demo button, photo prints, device cut-outs, and popups (`--shadow-pop`).
@@ -61,7 +61,7 @@ Build a page from these shared styles before you draw anything new. Each looks t
 | Popup | The one thing a dense screen or long animation means: a task created, a message sent, a limit reached. One to three, played once over the softened screen | The `pops` macro in `partials/pop.njk`, with its content in `_data/popCards.json`, inside a `.pop-stage`. A real app screen always stays behind its popup: never swap it for a drawing or an empty frame. Its facts come from that screen |
 | Network map | Systems, teams, or records around one hub, when what crosses each line matters: the hub as a navy rack, up to six white boxes wired to it, each line labeled. On `/data-integration` and the four industry pages. One per page | The `netmap` macro in `partials/netmap.njk`, which documents its options and holds each system's logo or icon |
 | Client story | A client quote with that client's figures, or figures that each name their own client | `.story` with `.story-quote` and `.stat-row--stack.stat-row--spectrum` |
-| Statement panel | One claim that leads to a guide or another page | `.statement-panel`, light gray, never amber: buttons to a guide or a download, chevron links to a page |
+| Statement panel | One claim that leads to a guide or another page | `.statement-panel`, light gray, never amber (`--navy` on home only, in the hero's dark blue): buttons to a guide or a download, chevron links to a page |
 | FAQ | Every FAQ outside the Resources guides | `.faq-split` with the `.faq` accordion, under its head |
 
 ## Motion

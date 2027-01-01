@@ -131,6 +131,8 @@
   --color-on-fill-tint: rgb(255 255 255 / 0.08); /* chips and tags on navy, tiles on blue */
   --color-grid: rgb(255 255 255 / 0.09);         /* drafting grid, major lines */
   --color-grid-fine: rgb(255 255 255 / 0.05);    /* drafting grid, minor lines */
+  --color-grid-gray: color-mix(in srgb, var(--color-border) 16%, transparent);      /* drafting grid in faint gray (home hero, tinted closing band), major lines */
+  --color-grid-gray-fine: color-mix(in srgb, var(--color-border) 7%, transparent);  /* ...and minor lines */
   --color-grid-glow: rgb(111 216 255 / 0.22);     /* drafting grid lit by a passing sweep (/pricing hero), in the HUD cyan */
   --color-grid-light: rgb(0 109 255 / 0.08);       /* drafting grid on white (desk hero), major lines */
   --color-grid-ink: rgb(2 27 78 / 0.05);           /* drafting grid on a warm light field (/contact beacon), major lines */
@@ -302,4 +304,6 @@
   --spectrum-light-2: linear-gradient(90deg, var(--color-amber), var(--color-amber-warm));
   --spectrum-light-3: linear-gradient(90deg, var(--color-amber-warm), color-mix(in oklab, var(--color-amber-warm), var(--spectrum-tint)));
   --spectrum-light-4: linear-gradient(90deg, color-mix(in oklab, var(--color-amber-warm), var(--spectrum-tint)), color-mix(in oklab, var(--color-amber-light), #fff 60%));
+  /* The home headline on navy: white, easing into light gray. 11.5:1 or more */
+  --fill-headline: linear-gradient(100deg, #fff 30%, var(--color-on-dark-gray));
 }
