@@ -69,7 +69,7 @@ Word counts are what the site runs today: the usual length, then the most to all
 | Element | Words | Pattern |
 |---|---|---|
 | Headline run (every H1 and section head) | Statement 6, up to 10. Span 7, up to 12 | A bold sentence-case statement ending in a period, then a short follow-on in a softer `<span>` |
-| H1, Home and Platform | Same | A plain statement of what the reader gets ("One registry for every asset."), then a span naming the records, work, or rules. Two short statements also work ("Run your assets. Prove your compliance."). Never the old "Where X meets Y." |
+| H1, Home and Platform | Same | A plain statement of what the reader gets ("One registry for every asset."), then a span naming the records, work, or rules. Short statements alone also work, as on home ("Run your assets. Digitize your workforce. Ensure your compliance."). Never the old "Where X meets Y." |
 | H1, Program | Same | Two parallel claims ("Every BMP inspected. <span>Every fix closed before the next storm.</span>") |
 | H1, Resources | Same | The rule or topic, then its scope |
 | Rule-tag strip head | 6, up to 10 | The statement alone ("Built on the permits your sites hold.") |

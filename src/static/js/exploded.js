@@ -3,7 +3,8 @@
    Markup contract, inside a .xp:
    - the drawing (partials/exploded-compressor.njk): .xp-part and .xp-balloon groups that carry data-part="1" and
      up. Several parts can share a number (partials/exploded-engine.njk), with one balloon between them;
-   - .xp-toggle, the switch (role="switch") that puts the machine together and takes it apart: on is apart;
+   - .xp-toggle, the switch (role="switch") that puts the machine together and takes it apart: on is apart. Optional:
+     home has none;
    - .xp-keys (role="tablist") with one button.xp-key per part, and .xp-panels with one .xp-panel per key, in order;
    - svg.xp-wire holding one path and one circle: the line from the chosen balloon to its panel.
    The drawing comes apart once by itself, in CSS. Then the numbers take turns: a bar fills along the chosen key
@@ -27,7 +28,7 @@
     var marks = [].slice.call(xp.querySelectorAll(".xp-part[data-part], .xp-balloon"));
     var toggle = xp.querySelector(".xp-toggle");
     var wire = xp.querySelector(".xp-wire");
-    if (!keys.length || keys.length !== panels.length || !toggle || !wire) return;
+    if (!keys.length || keys.length !== panels.length || !wire) return;
     var line = wire.querySelector("path"), end = wire.querySelector("circle");
     var current = 0, timer = 0, ready = false;
 
@@ -75,7 +76,7 @@
     function together(on) {
       xp.classList.remove("is-resting");
       xp.classList.toggle("is-together", on);
-      toggle.setAttribute("aria-checked", String(!on));
+      if (toggle) toggle.setAttribute("aria-checked", String(!on));
       if (on) {
         clearTimeout(timer);
         wire.classList.remove("is-on");
@@ -104,7 +105,7 @@
     marks.forEach(function (m) {
       m.addEventListener("click", function () { choose(+m.getAttribute("data-part") - 1); });
     });
-    toggle.addEventListener("click", function () { together(!xp.classList.contains("is-together")); });
+    if (toggle) toggle.addEventListener("click", function () { together(!xp.classList.contains("is-together")); });
     xp.addEventListener("animationend", function (event) {
       if (event.animationName === "xp-rest") show(0);
       if (event.animationName !== "xp-turn") return;

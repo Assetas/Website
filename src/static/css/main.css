@@ -2328,7 +2328,7 @@ main > .cta-band--grid:last-child::after {
 
 /* Engine hero (home): an exploded engine on navy, its parts sorted into the three systems in Assetas. The drawing, cards
    and panel are the exploded record (.xp--systems, below). Behind them: deep navy falling to near-black, a brand-blue
-   spotlight and the drafting grid pooled under the drawing, and a cyan haze at the panel. */
+   spotlight and a cyan haze at the panel, and the drafting grid in two pools, under the drawing and at the upper right. */
 .hero--engine {
   background:
     radial-gradient(44rem 30rem at 32% 46%, color-mix(in srgb, var(--color-brand) 50%, transparent), transparent 70%),
@@ -2336,15 +2336,16 @@ main > .cta-band--grid:last-child::after {
     linear-gradient(170deg, var(--color-dark) 0%, var(--color-dark-deep) 100%);
   /* The bottom leaves room for the .flow film, which rises into the hero by a third of its height (--flow-overlap from
      flow.js; --space-overlap until then) */
-  padding-block: var(--space-4) calc(var(--space-5) + var(--flow-overlap, var(--space-overlap)));
+  padding-block: calc(var(--space-4) + var(--space-3)) calc(var(--space-5) + var(--space-4) + var(--flow-overlap, var(--space-overlap)));
 }
 .hero--engine::before {
-  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%);
-  mask-image: radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%);
+  --color-grid: color-mix(in srgb, var(--color-border) 16%, transparent); --color-grid-fine: color-mix(in srgb, var(--color-border) 7%, transparent);  /* faint gray lines */
+  -webkit-mask-image: linear-gradient(transparent, #000 11rem), linear-gradient(270deg, transparent, #000 min(14rem, 30%)), radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%), radial-gradient(ellipse 60% 48% at 92% 8%, #000 35%, transparent 90%);
+  mask-image: linear-gradient(transparent, #000 11rem), linear-gradient(270deg, transparent, #000 min(14rem, 30%)), radial-gradient(ellipse 55% 50% at 34% 44%, #000 30%, transparent 85%), radial-gradient(ellipse 60% 48% at 92% 8%, #000 35%, transparent 90%);
+  -webkit-mask-composite: source-in, source-in, source-over, source-over; mask-composite: intersect, intersect, add, add;  /* the two pools together, faded out at the top and right edges */
 }
-.hero--engine .headline-run { max-width: none; margin-bottom: var(--space-3); }  /* two lines across the page, so the three cards stay on the first screen */
-.hero--engine .hero-industries { margin-top: var(--space-3); }
-@media (min-width: 40rem) { .hero--engine h1 br { display: none; } }  /* the break keeps the two statements apart on phones only */
+.hero--engine h1.headline-run { max-width: none; margin-bottom: var(--space-4); font-size: var(--text-run-home); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; }  /* two lines across the page, so the three cards stay near the first screen */
+@media (min-width: 64rem) { .hero--engine h1 br:first-of-type { display: none; } }  /* three statements: a line each, or the first two on one line beside the panel */
 
 /* Glass dashboard panels and their marks, drawn in SVG (.hud-panels, /emissions hero): a bar chart and a checklist */
 .engine-links :where(text) { font-family: var(--font-body); fill: var(--color-on-fill); }
@@ -4914,18 +4915,6 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 
 .bento-card .text-action { margin-top: auto; padding-top: var(--space-2); }
 
-.hero-industries { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.hero .hero-industries a {
-  position: relative; isolation: isolate; display: inline-block; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-on-fill-line); border-radius: var(--radius-sm);
-  font-size: var(--text-small); font-weight: 600; text-decoration: none; color: var(--color-on-fill);
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
-}
-/* Hover and focus: an amber outline and text, over a brand blue tint that fades to the right (an amber one turns gray on navy). The tint is its own layer
-   because a gradient can't fade in as a background. */
-.hero .hero-industries a::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: calc(var(--radius-sm) - 1px); background: linear-gradient(100deg, color-mix(in srgb, var(--color-brand) 50%, transparent), color-mix(in srgb, var(--color-brand) 10%, transparent)); opacity: 0; transition: opacity 0.2s var(--ease); }
-.hero .hero-industries a:hover, .hero .hero-industries a:focus-visible { border-color: var(--color-amber); color: var(--color-accent-on-dark); }
-.hero .hero-industries a:hover::before, .hero .hero-industries a:focus-visible::before { opacity: 1; }
-
 /* Flow film (home, under the hero; static/js/flow.js), after Zapier's product film under its hero: a wide light gray
    panel, playing five scenes in one spot. Four are real Demo
    Sandbox screens in a browser window (16:10, the screenshots cropped to match), with a cursor that glides and
@@ -6505,7 +6494,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    belong to three systems, each with a card under the drawing and a panel beside it. At rest the parts are a blueprint
    in cyan line; the chosen system's parts turn solid white, its pistons run, its screens draw, or its stack breathes,
    once each. Put together (.is-together), the whole machine is solid and all three cards light: the Assetas platform. */
-.xp--systems { row-gap: var(--space-2); }
+.xp--systems { row-gap: var(--space-3); }
 .xp--systems .xp-drawing { max-width: 30rem; }
 .xp--systems .xp-parts :is(path, rect, circle) { fill: none; stroke: color-mix(in srgb, var(--color-hud-link) 80%, var(--color-dark)); stroke-width: 1.3; stroke-linejoin: round; transition: fill 0.35s var(--ease), stroke 0.35s var(--ease); }
 .xp--systems .xp-flat :is(path, rect, circle) { stroke-width: 0.65; }  /* drawn in the machine's units, about 2 to a pixel */
@@ -6532,26 +6521,36 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .xp--systems .xp-balloon.is-on .xp-ball { fill: var(--color-amber); stroke: var(--color-amber); }
 .xp--systems .xp-balloon.is-on text { fill: var(--color-text); }
 
-.xp--systems .xp-toggle { color: var(--color-on-dark-muted); }
-.xp--systems .xp-toggle > i { border: 1px solid var(--color-hud-line); background: var(--color-hud-fill); }
-.xp--systems .xp-toggle > i::before { top: 2px; left: 2px; }
-.xp--systems .xp-toggle[aria-checked="true"] > span:last-child, .xp--systems .xp-toggle[aria-checked="false"] > span:first-child { color: var(--color-on-fill); }
 
-.xp--systems .xp-keys { grid-template-columns: minmax(0, 1fr); }
-.xp--systems .xp-key { gap: var(--space-2); padding: 0.85rem var(--space-2); border-color: var(--color-hud-line); background: var(--color-hud-fill); color: var(--color-on-fill); font-size: 1rem; }
+.xp--systems .xp-keys { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+.xp--systems .xp-key { gap: var(--space-2); padding: var(--space-2); border-color: var(--color-hud-gray); background: var(--color-hud-fill); color: var(--color-on-fill); font-size: 1rem; }
 .xp--systems .xp-key:hover { background: color-mix(in srgb, var(--color-brand) 30%, transparent); }
-.xp--systems .xp-key.is-on, .xp--systems.is-together .xp-key { border-color: var(--color-amber); box-shadow: inset 0 0 0 1px var(--color-amber); }
+.xp--systems .xp-key.is-on, .xp--systems.is-together .xp-key { border-color: var(--color-mist); box-shadow: inset 0 0 0 1px var(--color-mist); }  /* light gray over the medium gray of the rest: amber is only for its number, and the line to the panel */
+.xp--systems:has(> .loop-toggle) .xp-key.is-on::after { background: var(--color-mist); }
 .xp--systems .xp-key > b { width: 1.9rem; height: 1.9rem; border-color: var(--color-on-fill); }
 .xp--systems .xp-key.is-on > b, .xp--systems.is-together .xp-key > b { border-color: var(--color-amber); background: var(--color-amber); color: var(--color-text); }
 .xp--systems .xp-key small { margin-top: 0.15rem; color: var(--color-on-dark); font-size: var(--text-mock); }
 .xp--systems.is-together .xp-key.is-on::after { visibility: hidden; }
 
-.hero .xp--systems .xp-panel > h2 { color: var(--color-on-fill); }
-.hero .xp--systems .xp-panel > p { margin-bottom: var(--space-1); color: var(--color-on-dark); }
+.hero .xp--systems .xp-panel > h2 { margin-bottom: var(--space-2); color: var(--color-on-fill); font-size: 1.25rem; line-height: 1.25; letter-spacing: -0.02em; }  /* a headline run at card size */
 .xp--systems .xp-panels { align-items: stretch; }  /* one height for all three; the rows share what is left over */
-.xp--systems .xp-panel { display: flex; flex-direction: column; }
+/* Each panel is a card with a round arrow link in a notch cut from its corner, as on the plain rail cards: a fill inset
+   1px over one in the line color, both cut by the same mask, so the hairline follows the notch */
+.xp--systems .xp-panel { position: relative; isolation: isolate; display: flex; flex-direction: column; padding: var(--space-3) var(--space-3) 3.75rem; }
+.xp--systems .xp-panel::before, .xp--systems .xp-panel::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: var(--radius-lg); background: var(--color-hud-gray);
+  --notch: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 92'%3E%3Cpath d='M0 0H92A24 24 0 0 1 68 24H62A38 38 0 0 0 24 62V68A24 24 0 0 1 0 92Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 4.6rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 4.6rem + 2px) 100% no-repeat, var(--notch) right bottom / 4.6rem 4.6rem no-repeat;
+  mask: linear-gradient(#000 0 0) left top / 100% calc(100% - 4.6rem + 2px) no-repeat, linear-gradient(#000 0 0) left top / calc(100% - 4.6rem + 2px) 100% no-repeat, var(--notch) right bottom / 4.6rem 4.6rem no-repeat;
+}
+.xp--systems .xp-panel::after { inset: 1px; border-radius: calc(var(--radius-lg) - 1px); background: color-mix(in srgb, var(--color-dark) 45%, var(--color-dark-deep)); }
+/* A quiet outline, the same as the pause button and with the card's own border */
+.hero .xp--systems .rail-card-go { width: 3rem; height: 3rem; border: 1px solid var(--color-hud-gray); background: transparent; color: var(--color-on-dark); }
+.hero .xp--systems .rail-card-go svg { width: 1.15rem; height: 1.15rem; }
+.hero .xp--systems .rail-card-go:is(:hover, :focus-visible) { border-color: var(--color-mist); color: var(--color-on-fill); }
+.xp--systems .rail-card-go:focus-visible { outline-color: var(--color-focus-on-dark); }
 .sys-rows { list-style: none; flex: 1; display: grid; margin: 0; padding: 0; }
-.sys-rows li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: 0.7rem; border-top: 1px solid var(--color-on-fill-line); }
+.sys-rows li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block: 0.65rem; border-top: 1px solid var(--color-on-fill-line); }
 .sys-rows div { min-width: 0; }
 .hero .sys-rows h3 { margin: 0; font-size: 1rem; line-height: 1.35; letter-spacing: 0; }
 .hero .sys-rows p { margin: 0; color: var(--color-on-dark); font-size: var(--text-mock); line-height: 1.4; }
@@ -6566,31 +6565,30 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .sys-viz .sys-dots { stroke: var(--color-hud-link); stroke-width: 2; stroke-dasharray: 1 5; }
 .sys-viz .sys-tick { stroke: var(--color-dark); stroke-width: 2.5; }
 
-@media (min-width: 40rem) { .xp--systems .xp-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 40rem) { .xp--systems .xp-keys { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); } }
 @media (min-width: 64rem) {
-  .xp--systems { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  .xp--systems { grid-template-columns: minmax(0, 1fr) 29rem; row-gap: clamp(1.5rem, 4svh, var(--space-4)); }
   /* the drawing gives up height on a short screen, so the headline, the engine and the cards share it */
-  .xp--systems .xp-drawing { width: min(100%, max(25rem, (100svh - 32rem) * 688 / 600)); }
-  .xp--systems .xp-toggle { position: static; margin: 0 0 var(--space-1); }  /* above the drawing at every width: its labels are too long for the empty corner */
+  .xp--systems .xp-drawing { width: min(100%, max(25rem, (100svh - 32.5rem) * 688 / 600)); }
   .xp--systems .xp-art { grid-row: 1; grid-column: 1; }
   .xp--systems:has(> .loop-toggle) .xp-keys { margin-right: 0; }
-  .xp--systems > .loop-toggle { grid-row: 1; grid-column: 1; justify-self: start; align-self: end; z-index: 2; }  /* the drawing's empty lower left */
-  .xp--systems .xp-panel { border-color: var(--color-hud-line); background: var(--color-hud-fill); }
+  .xp--systems .xp-panels { align-self: center; }  /* on the drawing's center line */
+  .xp--systems .xp-panel { padding-bottom: 3.75rem; border: 0; background: none; }  /* its fill and hairline are the two layers above */
 }
+/* The pause button: at the hero's lower right, under the cards, as a quiet outline */
+.hero .xp--systems > .loop-toggle { position: absolute; top: calc(100% + var(--space-3)); right: 0; bottom: auto; border-color: var(--color-hud-gray); background: transparent; color: var(--color-on-dark); }
+.hero .xp--systems > .loop-toggle:is(:hover, :focus-visible) { border-color: var(--color-mist); color: var(--color-on-fill); }
+.hero .xp--systems > .loop-toggle:focus-visible { outline-color: var(--color-focus-on-dark); }
 @media (max-width: 63.99rem) { .xp--systems .xp-panels { margin-top: var(--space-2); } }
-@media (max-width: 39.99rem) {  /* the switch: its labels wrap, clear of the pause button */
-  .xp--systems .xp-toggle { max-width: calc(100% - 3.5rem); text-align: left; line-height: 1.25; }
-  .xp--systems .xp-toggle > span:first-child { max-width: 4.5rem; }
-}
 @media (max-width: 47.99rem) { .xp--systems .xp-balloon text { font-size: 28px; } .xp--systems .xp-ball { r: 25px; } }
 @media (prefers-reduced-motion: no-preference) {
   .xp--systems .xp-part.is-on .xp-piston { animation: xp-piston 0.9s ease-in-out calc(var(--k) * -0.225s) 4; }
+  .xp--systems .xp-part.is-on .xp-check[pathLength] { animation: xp-trace 0.7s var(--ease-in-out) calc(0.9s + var(--c) * 1.3s) both; }  /* the tablet's check marks, one at a time, as if the round were being done */
   .xp--systems .xp-panel.is-on .sys-rows li { animation: xp-row 0.4s var(--ease) calc(0.15s + var(--r, 0) * 0.1s) backwards; }
   .xp--systems .xp-panel.is-on .sys-line { animation: xp-trace 1s var(--ease-in-out) calc(0.4s + var(--r, 0) * 0.1s) backwards; }
   .xp--systems .xp-panel.is-on .sys-grow { transform-origin: 0 50%; animation: engine-fill 0.9s var(--ease) 0.5s backwards; }
   .sys-rows li:nth-child(2) { --r: 1; }
   .sys-rows li:nth-child(3) { --r: 2; }
-  .sys-rows li:nth-child(4) { --r: 3; }
 }
 @keyframes xp-piston { 50% { transform: translateY(13px); } }
 @keyframes xp-row { from { opacity: 0; transform: translateY(0.5rem); } }

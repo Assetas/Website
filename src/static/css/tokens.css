@@ -181,6 +181,7 @@
   --color-engine-field: #0a334b;
   --color-hud-fill: rgb(4 24 44 / 0.72);     /* panel glass: white text 12:1+ on it over the field */
   --color-hud-line: rgb(111 216 255 / 0.5);
+  --color-hud-gray: #7d848e;                 /* medium gray: card borders on navy (home hero), 4.4:1 (decorative) */
   --color-hud-link: #6fd8ff;                 /* the cyan of the wireframe */
   --color-hud-glow: rgb(111 216 255 / 0.4);
   --color-hud-band: rgb(111 216 255 / 0.16); /* expected range behind the bars */
@@ -233,6 +234,7 @@
   --text-note: 0.85rem;           /* source notes under a section (.note-ref) */
   --text-run: clamp(1.5rem, 1.5vw + 0.85rem, 2.25rem);     /* headline runs: a bold statement that continues in a softer color (/ldar section heads); a clear step under the hero's */
   --text-run-hero: clamp(2rem, 2vw + 1.1rem, 3.25rem); /* ...and in every hero's H1 (the hero run), one size on every page system */
+  --text-run-home: clamp(2.05rem, 3vw + 1.3rem, 4rem); /* ...but larger on home, and lighter: the one H1 that is three short statements */
   --text-mock: 0.875rem;         /* 14px: every word in a drawn product card or a popup (.mock, .drawn, .pop), at any width; their titles are 1rem, their capital labels --text-micro */
   --text-micro: 0.75rem;          /* the smallest uppercase labels: 12px */
   --text-stat-row: clamp(2.5rem, 3vw + 1.25rem, 3.75rem); /* numbers in a divided stat row */
