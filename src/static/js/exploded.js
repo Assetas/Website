@@ -5,9 +5,12 @@
    - .xp-toggle, the switch (role="switch") that puts the machine together and takes it apart: on is apart;
    - .xp-keys (role="tablist") with one button.xp-key per part, and .xp-panels with one .xp-panel per key, in order;
    - svg.xp-wire holding one path and one circle: the line from the chosen balloon to its panel.
-   The drawing comes apart once by itself, in CSS. After that nothing moves until the visitor presses a key, a part, or
-   the switch, and each move ends within 4 s, so there is no pause button. Choosing a part sets .is-on on its key,
-   part, balloon, and panel; .is-together on the .xp holds the machine assembled. The wire shows only where the panel
+   The drawing comes apart once by itself, in CSS. Then the six parts take turns: a bar fills along the chosen key
+   (xp-turn in main.css), and when it is full the next part opens, back to the first after the last. The .xp takes
+   data-loop, so menu.js adds the pause button, and without that button nothing turns. The bar holds while the
+   pointer is over the drawing, the keys, or the panel, while the keyboard is in them, while the machine is together,
+   when paused, and when the drawing is out of view (.is-away). Where there is no hover, choosing a part pauses it.
+   Choosing a part sets .is-on on its key, part, balloon, and panel; .is-together on the .xp holds the machine assembled. The wire shows only where the panel
    stands beside the drawing (from 64rem). With reduced motion the same states change without moving. Without JS the
    keys hide and every panel shows (@media (scripting: none) in main.css). */
 (function () {
@@ -77,21 +80,36 @@
       } else mark(MOVE);
     }
 
+    // The visitor's own choice. On a touch screen nothing can hover, so it also presses the pause button
+    function choose(i, focus) {
+      var pause = xp.querySelector(".loop-toggle");
+      if (pause && !xp.classList.contains("is-paused") && window.matchMedia("(hover: none)").matches) pause.click();
+      show(i, focus);
+    }
+
     keys.forEach(function (key, i) {
-      key.addEventListener("click", function () { show(i); });
+      key.addEventListener("click", function () { choose(i); });
       key.addEventListener("keydown", function (event) {
         var last = keys.length - 1;
         var to = { ArrowRight: i === last ? 0 : i + 1, ArrowLeft: i === 0 ? last : i - 1, Home: 0, End: last }[event.key];
         if (to === undefined) return;
         event.preventDefault();
-        show(to, true);
+        choose(to, true);
       });
     });
     // The parts and balloons repeat the keys for a mouse or a finger; the keys are the keyboard's way in
     marks.forEach(function (m) {
-      m.addEventListener("click", function () { show(+m.getAttribute("data-part") - 1); });
+      m.addEventListener("click", function () { choose(+m.getAttribute("data-part") - 1); });
     });
     toggle.addEventListener("click", function () { together(!xp.classList.contains("is-together")); });
+    xp.addEventListener("animationend", function (event) {
+      if (event.animationName === "xp-turn") show((current + 1) % keys.length);
+    });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        xp.classList.toggle("is-away", !entries[0].isIntersecting);
+      }, { threshold: 0.4 }).observe(xp.querySelector(".xp-art"));
+    }
     if ("ResizeObserver" in window) new ResizeObserver(route).observe(xp);
 
     mark(INTRO);

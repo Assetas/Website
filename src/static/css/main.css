@@ -6451,7 +6451,9 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
    keys in a row under both; stacked, the drawing, the keys, then the panel. On load the parts leave the tank one
    after another, the balloons land, and an amber wire runs from the chosen balloon to its panel. A chosen part turns
    amber and its outline is traced again; the gauge needle drops, the belt runs, and air leaves the line, once each.
-   Every motion ends within 4 s. Without JS or with reduced motion the machine stands apart and still. */
+   Then the parts take turns, 7 s each: a bar fills along the chosen key, and exploded.js opens the next when it is
+   full. data-loop gives the pause button; the bar also holds on hover. Without JS or with reduced motion the
+   machine stands apart and still. */
 .hero.hero--light.hero--exploded { padding-block: var(--space-4) var(--space-5); }
 .hero.hero--light.hero--exploded::before {  /* drafting paper behind the drawing, faded out before the panel */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -6503,13 +6505,18 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 .xp-wire { display: none; }
 
 .xp-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-1); }
-.xp-key { display: flex; align-items: center; gap: 0.7rem; min-width: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: var(--text-mock); line-height: 1.3; text-align: left; cursor: pointer; }
+.xp-key { position: relative; overflow: hidden; display: flex; align-items: center; gap: 0.7rem; min-width: 0; padding: 0.6rem 0.7rem; border: 1px solid var(--color-border); border-radius: var(--radius-sm); background: var(--color-bg); color: var(--color-text); font: inherit; font-size: var(--text-mock); line-height: 1.3; text-align: left; cursor: pointer; }
 .xp-key:hover { background: var(--color-section-alt); }
 .xp-key.is-on { border-color: var(--color-text); box-shadow: inset 0 0 0 1px var(--color-text); }  /* a second pixel of line, not a shadow */
 .xp-key > b { flex: none; display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border: 1.5px solid var(--color-text); border-radius: 50%; }
 .xp-key.is-on > b { background: var(--color-amber); }
 .xp-key > span { min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .xp-key small { display: block; color: var(--color-muted); font-size: var(--text-micro); font-weight: 500; }
+
+.xp:has(> .loop-toggle) .xp-key.is-on::after { content: ""; position: absolute; inset: auto 0 0; height: 4px; background: var(--color-amber); transform-origin: left; animation: xp-turn 7s linear both; }
+.xp:is(.is-paused, .is-offscreen, .is-away, .is-together, :has(:focus-visible:not(.loop-toggle))) .xp-key.is-on::after { animation-play-state: paused; }
+@media (hover: hover) { .xp:has(:is(.xp-art, .xp-keys, .xp-panels):hover) .xp-key.is-on::after { animation-play-state: paused; } }  /* not over the pause button, or Play would seem to do nothing */
+.xp > .loop-toggle { top: 0; right: 0; bottom: auto; }  /* stacked: across from the switch */
 
 .xp-panels { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
 .xp-panel { grid-area: 1 / 1; min-width: 0; visibility: hidden; opacity: 0; }  /* all six in one cell, so the hero never changes height */
@@ -6522,6 +6529,8 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
 @media (min-width: 64rem) {
   .xp { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); column-gap: var(--space-5); align-items: center; }
   .xp-keys { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .xp:has(> .loop-toggle) .xp-keys { margin-right: 3.25rem; }
+  .xp > .loop-toggle { position: relative; top: auto; right: auto; grid-row: 2; grid-column: 1 / -1; justify-self: end; align-self: center; }  /* at the end of the keys */
   .xp-panels { grid-row: 1; grid-column: 2; }
   .xp-panel { padding: var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-lg); background: var(--color-bg); }
   .xp-art, .xp-panels { z-index: 1; }  /* the wire runs behind the parts */
@@ -6563,6 +6572,7 @@ video.approach-shot { align-self: start; width: auto; max-width: calc(100% - var
   .xp-panel .drawn-note { --r: 5; }
 }
 @keyframes xp-apart { from { transform: translate(var(--tx), var(--ty)); } to { transform: none; } }
+@keyframes xp-turn { from { transform: scaleX(0); } to { transform: none; } }
 @keyframes xp-fade { from { opacity: 0; } }
 @keyframes xp-trace { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes xp-drop { from { transform: rotate(67deg); } }
