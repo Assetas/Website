@@ -18,54 +18,25 @@ cta:
 {% from "partials/pop.njk" import pop %}
 {#- The hero: a pump driven by a reciprocating engine, which comes apart into the three systems in Assetas, the exploded record of /assets
     on navy (.xp in main.css, exploded.js; the drawing's comment says which part belongs to which system). It has
-    no switch: only the loop puts the engine together. Each system has a card under the drawing
-    and a panel beside it: one row a capability with a small drawing (.sys-viz, 96 x 36), and a round arrow link in a notch. data-xp-rejoin puts the
-    engine back together after the third system, then starts over. Sample data on a made-up unit, Engine E-4: the
-    emissions are illustrative tons a year against a made-up PTE, which are permit terms, so never label them RICE NESHAP
-    ZZZZ limits (those are concentrations). -#}
+    no switch: only the loop puts the engine together (data-xp-rejoin), after the third system. One card beside it lists all three
+    systems, each a link to its page; the engine is the only thing that moves, and the card only lights the number whose parts are lit. -#}
 <section class="hero hero--engine">
   <div class="container">
     <h1 class="headline-run">Run your assets.<br> Digitize your workforce.<br> Ensure your compliance.</h1>
     {%- set systems = [
-      { id: "assets", name: "Asset management", line: "Tracking, status, and performance.", text: "Know where every asset is and how it's running.", url: "/assets", link: "Explore asset management", rows: [
-        { name: "Tracking", text: "Engine E-4, Station 12, QR tagged", viz: '<path class="sys-ink" d="M58 2h12v12H58zM82 2h12v12H82zM58 26h12v8H58z"/><path class="sys-fill" d="M62 6h4v4h-4zM86 6h4v4h-4zM62 29h4v3h-4zM74 2h4v8h-4zM74 14h4v4h-4zM58 18h8v4h-8zM82 18h4v6h-4zM90 18h4v4h-4zM74 22h4v12h-4zM82 28h12v6H82z"/>' },
-        { name: "Status", text: "Running, 1 day down in the last 14", viz: '<path class="sys-fill" d="M0 6h5v24H0zM7 6h5v24H7zM14 6h5v24h-5zM21 6h5v24h-5zM28 6h5v24h-5zM35 6h5v24h-5zM42 6h5v24h-5zM49 6h5v24h-5zM63 6h5v24h-5zM70 6h5v24h-5zM77 6h5v24h-5zM84 6h5v24h-5zM91 6h5v24h-5z"/><path class="sys-flag" d="M56 18h5v12h-5z"/>' },
-        { name: "Performance", text: "78% load, inside its expected range", viz: '<path class="sys-band" d="M0 8h96v18H0z"/><path class="sys-line" pathLength="1" d="M0 20L10 17L20 22L30 15L40 18L50 12L60 17L70 13L80 16L90 12"/><circle class="sys-fill" cx="91" cy="12" r="4"/>' }
-      ] },
-      { id: "workforce", name: "Digital workforce", line: "Inspections, workflows, and offline data.", text: "Crews and the office work from the same record.", url: "/forms", link: "Explore digital inspections", rows: [
-        { name: "Digital inspections", text: "Daily round, 12 of 12 checks", viz: '<circle class="sys-fill" cx="13" cy="18" r="11"/><circle class="sys-fill" cx="48" cy="18" r="11"/><circle class="sys-fill" cx="83" cy="18" r="11"/><path class="sys-tick" d="M8 18.5l3.5 3.5L18.5 14M43 18.5l3.5 3.5L53.5 14M78 18.5l3.5 3.5L88.5 14"/>' },
-        { name: "Workflow automation", text: "Low oil pressure opens a work order", viz: '<path class="sys-line" pathLength="1" d="M20 18H76"/><path class="sys-flag" d="M11 8l11 20H0z"/><path class="sys-node" d="M37 7h22v22H37z"/><path class="sys-ink" d="M42 14h12M42 18h12M42 22h7"/><circle class="sys-node" cx="84" cy="18" r="11"/><circle class="sys-fill" cx="84" cy="14.5" r="3.2"/><path class="sys-fill" d="M78 24a6 5.5 0 0 1 12 0z"/>' },
-        { name: "Offline data", text: "Saved without signal, synced on return", viz: '<path class="sys-dots" d="M24 18H66"/><path class="sys-ink" d="M2 3h18v30H2zM8 29h6"/><path class="sys-node" d="M68 9v18c0 6 26 6 26 0V9"/><path class="sys-ink" d="M68 18c0 6 26 6 26 0"/><ellipse class="sys-node" cx="81" cy="9" rx="13" ry="4.5"/><path class="sys-fill" d="M41 12l9 6-9 6z"/>' }
-      ] },
-      { id: "environment", name: "Environmental management", line: "Permits, emissions, and agency reporting.", text: "Permit limits and reports, from the engine's own data.", url: "/compliance", link: "Explore environmental compliance", rows: [
-        { name: "Permits & regulations", text: "Title V and 40 CFR 63 subpart ZZZZ", viz: '<path class="sys-ink" d="M66 2h20l8 8v24H66zM86 2v8h8M71 16h17M71 22h17"/><circle class="sys-fill" cx="68" cy="27" r="8"/><path class="sys-tick" d="M64.4 27.4l2.6 2.6 5-5.8"/>' },
-        { name: "Emissions", text: "NOx 11.3 of 14.5 tpy, VOC 4.7 of 7.2", viz: '<path class="sys-band" d="M0 7h96v8H0zM0 22h96v8H0z"/><path class="sys-fill sys-grow" d="M0 7h74.8v8H0z"/><path class="sys-fill sys-grow" d="M0 22h62.7v8H0z"/>' },
-        { name: "Agency reporting", text: "Title V semiannual report, ready to sign", viz: '<path class="sys-ink" d="M44 2h28v32H44zM49 9h18M49 14h18M49 19h11"/><path class="sys-line" pathLength="1" d="M49 28c3-5 5-5 5 0s3 2 5-1 4 1 8 0"/><path class="sys-fill" d="M78 15h9v-5l9 8-9 8v-5h-9z"/>' }
-      ] }
+      { name: "Asset intelligence", text: "Know where every asset is and how it's running.", line: "Tracking, status, and performance", url: "/assets" },
+      { name: "Digital workforce", text: "Seamlessly work in the office or away from the desk, online or offline.", line: "Inspections, workflows, and offline data", url: "/forms" },
+      { name: "Environmental management", text: "Requirements, limits, and reports on the same record.", line: "Permits, emissions, and agency reporting", url: "/compliance" }
     ] %}
     <div class="xp xp--systems" data-loop data-xp-rejoin>
-      <svg class="xp-wire" aria-hidden="true" focusable="false"><path pathLength="1" d=""/><circle r="6"/></svg>
       <div class="xp-art">
         {% include "partials/exploded-engine.njk" %}
       </div>
-      <div class="xp-keys" role="tablist" aria-label="The three systems in Assetas">
+      <ol class="xp-keys" aria-label="The three systems in Assetas">
         {%- for s in systems %}
-        <button class="xp-key{% if loop.first %} is-on{% endif %}" type="button" role="tab" id="xp-key-{{ s.id }}" aria-controls="xp-{{ s.id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"{% if not loop.first %} tabindex="-1"{% endif %}><b aria-hidden="true">{{ loop.index }}</b><span>{{ s.name }} <small>{{ s.line }}</small></span></button>
+        <li><a class="xp-key{% if loop.first %} is-on{% endif %}" href="{{ s.url }}"><b aria-hidden="true">{{ loop.index }}</b><div><h2>{{ s.name }}</h2><p>{{ s.text }}</p><p><small>{{ s.line }}</small></p></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a></li>
         {%- endfor %}
-      </div>
-      <div class="xp-panels">
-        {%- for s in systems %}
-        <div class="xp-panel{% if loop.first %} is-on{% endif %}" role="tabpanel" id="xp-{{ s.id }}" aria-labelledby="xp-key-{{ s.id }}" tabindex="0">
-          <h2 class="headline-run">{{ s.name }}. <span>{{ s.text }}</span></h2>
-          <ul class="sys-rows">
-            {%- for row in s.rows %}
-            <li><div><h3>{{ row.name }}</h3><p data-nosnippet>{{ row.text }}</p></div><svg class="sys-viz" viewBox="0 0 96 36" aria-hidden="true" focusable="false">{{ row.viz | safe }}</svg></li>
-            {%- endfor %}
-          </ul>
-          <a class="rail-card-go" href="{{ s.url }}"><span class="visually-hidden">{{ s.link }}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        </div>
-        {%- endfor %}
-      </div>
+      </ol>
     </div>
   </div>
 </section>

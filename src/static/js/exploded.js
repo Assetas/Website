@@ -1,5 +1,5 @@
 /* Exploded record (/assets and home heroes): an exploded drawing whose numbered parts each open one panel: a section of
-   the asset record on /assets, one of the three systems on home. Loaded only on pages with `exploded: true`.
+   the asset record on /assets. On home the parts belong to three systems, listed in one card with no panels. Loaded only on pages with `exploded: true`.
    Markup contract, inside a .xp:
    - the drawing (partials/exploded-compressor.njk): .xp-part and .xp-balloon groups that carry data-part="1" and
      up. Several parts can share a number (partials/exploded-engine.njk), with one balloon between them;
@@ -7,6 +7,7 @@
      home has none;
    - .xp-keys (role="tablist") with one button.xp-key per part, and .xp-panels with one .xp-panel per key, in order;
    - svg.xp-wire holding one path and one circle: the line from the chosen balloon to its panel.
+   Without panels (home) the keys are links: pointing at one or tabbing to it lights its parts, and there is no wire.
    The drawing comes apart once by itself, in CSS. Then the numbers take turns: a bar fills along the chosen key
    (xp-turn in main.css), and when it is full the next part opens, back to the first after the last. With data-xp-rejoin the
    machine first goes back together for a moment (.is-resting, timed by xp-rest in main.css). The .xp takes
@@ -28,13 +29,13 @@
     var marks = [].slice.call(xp.querySelectorAll(".xp-part[data-part], .xp-balloon"));
     var toggle = xp.querySelector(".xp-toggle");
     var wire = xp.querySelector(".xp-wire");
-    if (!keys.length || keys.length !== panels.length || !wire) return;
-    var line = wire.querySelector("path"), end = wire.querySelector("circle");
+    if (!keys.length || (panels.length && (keys.length !== panels.length || !wire))) return;
+    var line = wire && wire.querySelector("path"), end = wire && wire.querySelector("circle");
     var current = 0, timer = 0, ready = false;
 
     // From the chosen balloon to the near edge of the panel, level with its heading
     function route() {
-      if (!wide.matches) return;
+      if (!wire || !wide.matches) return;
       var ball = xp.querySelector('.xp-balloon[data-part="' + (current + 1) + '"] .xp-ball').getBoundingClientRect();
       var box = xp.getBoundingClientRect(), panel = panels[current].getBoundingClientRect();
       var x0 = ball.left + ball.width / 2 - box.left, y0 = ball.top + ball.height / 2 - box.top;
@@ -49,13 +50,13 @@
     function light() {
       route();
       marks.forEach(function (m) { m.classList.toggle("is-on", +m.getAttribute("data-part") === current + 1); });
-      wire.classList.add("is-on");
+      if (wire) wire.classList.add("is-on");
     }
 
     // Marks the part once the machine is apart: at once if it already is, else after `wait` ms
     function mark(wait) {
       clearTimeout(timer);
-      wire.classList.remove("is-on");
+      if (wire) wire.classList.remove("is-on");
       marks.forEach(function (m) { m.classList.remove("is-on"); });
       timer = setTimeout(function () { ready = true; light(); }, wait || 20);  // 20 ms lets the wire's animation start over
     }
@@ -64,6 +65,7 @@
       current = i;
       keys.forEach(function (key, k) {
         key.classList.toggle("is-on", k === i);
+        if (!panels.length) return;
         key.setAttribute("aria-selected", String(k === i));
         key.tabIndex = k === i ? 0 : -1;
       });
@@ -79,7 +81,7 @@
       if (toggle) toggle.setAttribute("aria-checked", String(!on));
       if (on) {
         clearTimeout(timer);
-        wire.classList.remove("is-on");
+        if (wire) wire.classList.remove("is-on");
         marks.forEach(function (m) { m.classList.remove("is-on"); });
       } else mark(MOVE);
     }
@@ -92,6 +94,14 @@
     }
 
     keys.forEach(function (key, i) {
+      if (!panels.length) {
+        ["pointerenter", "focus"].forEach(function (type) {
+          key.addEventListener(type, function (event) {
+            if (event.pointerType !== "touch" && (i !== current || xp.classList.contains("is-together"))) show(i);
+          });
+        });
+        return;
+      }
       key.addEventListener("click", function () { choose(i); });
       key.addEventListener("keydown", function (event) {
         var last = keys.length - 1;
